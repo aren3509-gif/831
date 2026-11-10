@@ -8,6 +8,9 @@ from pathlib import Path
 REMOVALS = '手机删除记录.json'
 ALLOWED = {'方案/系统维护/20261108-余量负荷与48范围整合/R6当前执行恢复包.zip',
            '方案/系统维护/20261109-整体容量实修R8/R8当前执行恢复包.zip'}
+# 用户同意日结时直接维护的学习记录文件（不在课堂准入签名内）
+MUTABLE = {'资料/卡点表/831学习卡点与解决方法.xlsx',
+           '学习记录/个人档案/学习卡点与教学响应.json'}
 
 
 def load_mobile(root):
@@ -33,13 +36,13 @@ def verify(root):
         removed = doc['removed']
     # 除运行账与用户删除的历史恢复包外，所有基线文件逐字节一致
     for rel, info in manifest['files'].items():
-        if rel in removed or rel == m.RUNTIME:
+        if rel in removed or rel == m.RUNTIME or rel in MUTABLE:
             continue
         f = m.inside(root, rel)
         m.demand(f.is_file() and f.stat().st_size == info['bytes'] and m.sha(f) == info['sha256'],
                  '基线文件丢失或已变：' + rel)
     current = m.state_receipt(root, manifest)
-    return {'passed': True, 'baseId': manifest['baseId'], 'checkedFiles': len(manifest['files']) - len(removed) - 1,
+    return {'passed': True, 'baseId': manifest['baseId'], 'checkedFiles': len(manifest['files']) - len(removed) - 1 - len(MUTABLE),
             'userRemoved': sorted(removed), 'current': current}
 
 
