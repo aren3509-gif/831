@@ -1,0 +1,69 @@
+{
+  "taskId": "D30-IS-TAX-WHOLE",
+  "key": "D30-IS-TAX-WHOLE",
+  "day": 30,
+  "minutes": 25,
+  "sourceGroupId": "MIX:C1",
+  "sourceCheckStageId": "MIX:C1:CHECK#R5-CURRENT",
+  "sourceScopeId": "index-2024-macro-2:scope-1",
+  "scopeId": "index-2024-macro-2:scope-1",
+  "outputKeys": [
+    "index-2024-macro-2:scope-1:o1",
+    "index-2024-macro-2:scope-1:o2"
+  ],
+  "originStageId": "MIX:C1:WRITE#R5-CURRENT",
+  "beforeEventId": "R5:DAY:30:REPAIR",
+  "budgetSlotId": "R5:DAY:30:REPAIR",
+  "localDraftMilestoneId": "RECOVERY:D30-IS-TAX-WHOLE#NEW-COMPLETE-DRAFT",
+  "localStudentMaterialId": "MIX:C1:WRITE#R5-CURRENT::post-D30-IS-TAX-WHOLE-final",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "MIX:C1:WRITE#R5-CURRENT::post-D30-IS-TAX-WHOLE-locate",
+      "remainingMinutes": 0.5,
+      "concreteWork": "先核教师发送与旧稿，再确认本次实际最早错误。"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "MIX:C1:WRITE#R5-CURRENT::post-D30-IS-TAX-WHOLE-bridge",
+      "remainingMinutes": 5,
+      "concreteWork": "完整重接税后收入链、两种均衡微分与共同局部比较。"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "MIX:C1:WRITE#R5-CURRENT::post-D30-IS-TAX-WHOLE-final",
+      "remainingMinutes": 12,
+      "concreteWork": "撤掉桥稿，按完整原题另交本次最终全稿；不拿局部补句充整问。"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "MIX:C1:WRITE#R5-CURRENT::post-D30-IS-TAX-WHOLE-final",
+      "remainingMinutes": 0.5,
+      "concreteWork": "保存本次完整原问原稿、实际消息、版本及帮助史；旧C1或旧原问稿保留不覆盖。"
+    },
+    {
+      "actionId": "check",
+      "materialId": "MIX:C1:CHECK#R5-CURRENT::post-D30-IS-TAX-WHOLE-check",
+      "remainingMinutes": 7,
+      "concreteWork": "逐输出核条件、两微分及结论，按实际错点反馈并收口。"
+    }
+  ],
+  "evidenceIdentity": "assisted-complete-rebuild",
+  "defaultActivatedMinutes": 0,
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "noRetroactiveConsumersReason": "源C1 WRITE/FREEZE/CHECK保实际完成字节和日期；已发生直接后继不倒排，未完成后继仍须审真实先后；本任务没有伪造新的旧C1 CHECK。",
+  "independentCredit": false,
+  "retentionCredit": false,
+  "transferCredit": false,
+  "wholeMixedGroupCredit": false,
+  "fullScopeRebuild": true,
+  "R6HistoricalFunding": {
+    "day": 30,
+    "budgetSlotId": "R5:DAY:30:REPAIR",
+    "sourceActivityId": null,
+    "activation": "D28真实C1最终稿及已发生核答→本原问逐输出真实错误+教师准备核查→prepare-post-assessment-recovery新CID→register预约D30额外槽25→逐动作begin/clock-observe/finish→新完整稿可信冻结→7分钟逐输出核答及收口→close仅记本scope受助重建；旧C1不改不重签。",
+    "status": null
+  },
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。"
+}

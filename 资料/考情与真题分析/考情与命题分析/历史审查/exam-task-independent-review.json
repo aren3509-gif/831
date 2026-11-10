@@ -1,0 +1,748 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "reviewer": "independent-subagent",
+  "status": "independent-analysis-review-complete-with-correction-required",
+  "scope": "2018—2026五份候选真题任务分析的身份、统计、文本逻辑、输出、依赖、分值和同型断言专项审查；不批准正式教学或模块归类。",
+  "inputFiles": [
+    {
+      "path": "collaboration/exam-task-2018-2020-review.json",
+      "sha256": "1337b5f1a725f77f236338a1190c8fdd7cd832ab05b098d718e03e5a6477bdaf"
+    },
+    {
+      "path": "collaboration/exam-task-2021-2023-review.json",
+      "sha256": "733abfa92c3d67f837a0b4e04ae015778a8ce517988189c9e4417cc0c3c2e0a2"
+    },
+    {
+      "path": "collaboration/exam-task-2023-review.json",
+      "sha256": "75a9a2d3a9ef437c110af8ad9f424633b63b603c5c081a6f869a8e16ca4c42ab"
+    },
+    {
+      "path": "collaboration/exam-task-2024-review.json",
+      "sha256": "ce89c24f8b0e5bfe3e24f1d6c43948f2ad7610e1d8bcd992ebeff480bdf6d934"
+    },
+    {
+      "path": "collaboration/exam-task-2025-2026-review.json",
+      "sha256": "920e8eda7ceefc51d09a940694490dc0e71884dd5fc543ad92ba5ab540e5b085"
+    }
+  ],
+  "method": {
+    "allQuestionRecordsTextuallyRead": 90,
+    "sourceInspection": "复用既有图像，实看2018—2022全部50题的起始题号行（40张不同原图）及2026微观3/4所在PDF2/3。没有整本读取PDF、没有浏览器、没有新渲染、没有新资料下载。其余题面由主代理完成原图核对，本人只独立复查记录的逻辑和一致性。",
+    "hashInspection": "106条现存pageEvidence的路径存在且SHA256均与所记一致；2021/22只有sourcePages，不计入这106条。",
+    "writeBoundary": "仅写collaboration/exam-task-independent-review.json；五份输入及正式网页均未修改。"
+  },
+  "identityAndCounting": {
+    "mainQuestionRecords": 90,
+    "uniqueIds": 90,
+    "duplicateIds": [],
+    "expectedYearSubjectNumberCoverage": "9年×微观/宏观各5整题，身份组合完整。",
+    "representedVerifiableStems": 89,
+    "unverifiableIds": [
+      "index-2024-macro-1"
+    ],
+    "numberedSubquestionRanges": 143,
+    "unnumberedWholeQuestionRanges": 37,
+    "totalOriginalRanges": 180,
+    "countingRule": "每个题面原编号小问计1范围；未编号整题计1范围，即使包含多项输出、两种制度、多个解法或多个类型策略也不额外拆数。缺原题不造范围。180不等于180道独立整题、180个独立任务、180种题型或180道同型练习。",
+    "byYear": [
+      {
+        "year": 2018,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 27,
+        "numberedRanges": 24,
+        "unnumberedWholeRanges": 3
+      },
+      {
+        "year": 2019,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 20,
+        "numberedRanges": 17,
+        "unnumberedWholeRanges": 3
+      },
+      {
+        "year": 2020,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 20,
+        "numberedRanges": 15,
+        "unnumberedWholeRanges": 5
+      },
+      {
+        "year": 2021,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 21,
+        "numberedRanges": 17,
+        "unnumberedWholeRanges": 4
+      },
+      {
+        "year": 2022,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 25,
+        "numberedRanges": 22,
+        "unnumberedWholeRanges": 3
+      },
+      {
+        "year": 2023,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 18,
+        "numberedRanges": 14,
+        "unnumberedWholeRanges": 4
+      },
+      {
+        "year": 2024,
+        "mainQuestions": 10,
+        "verifiableStems": 9,
+        "originalRanges": 17,
+        "numberedRanges": 13,
+        "unnumberedWholeRanges": 4
+      },
+      {
+        "year": 2025,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 18,
+        "numberedRanges": 14,
+        "unnumberedWholeRanges": 4
+      },
+      {
+        "year": 2026,
+        "mainQuestions": 10,
+        "verifiableStems": 10,
+        "originalRanges": 14,
+        "numberedRanges": 7,
+        "unnumberedWholeRanges": 7
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "IR-01",
+      "severity": "must-correct-before-mathematical-adoption",
+      "questionId": "index-2021-micro-2",
+      "range": "(3)",
+      "file": "collaboration/exam-task-2021-2023-review.json",
+      "field": "questions[id=index-2021-micro-2].subquestions[label=(3)].issuesAndTeachingActions",
+      "observed": "对数域要求W>3才能完整支持此赌局",
+      "problem": "这句话把闭支撑逐点定义与随机变量几乎处处定义混为唯一界限。W=3时仅h=-3一个端点使财富0，该事件概率为0；期望对数积分仍有限。",
+      "correction": "若要求ln(W+h)在闭支撑每一点均有定义，采用W>3；若以几乎处处正财富且期望存在为准，W=3也可，说明端点处理，不能无条件排除。W<3有正概率财富非正，原对数期望不可按此模型定义。",
+      "independentDerivation": "W>3时E ln(W+h)=[(W+3)ln(W+3)−(W−3)ln(W−3)−6]/6；W=3的积分值ln6−1。精确p=W−exp(E ln(W+h))，在W=3时p=3−6/e。3/(2W)仅二阶近似；W>3只是定义域，不能保证赌局相对W足够小。",
+      "rootNotification": "已单独通知主代理；主代理确认会在汇总更正并保留轨迹。"
+    },
+    {
+      "id": "IR-02",
+      "severity": "evidence-binding",
+      "file": "collaboration/exam-task-2021-2023-review.json",
+      "observed": "文件名和scope称2021—2023，实际questions仅2021与2022共20条；每题仅sourcePages，无pageEvidence路径与SHA256。",
+      "problem": "自动按文件名算覆盖会重复/漏算2023；仅页码不能独立绑定本批源图签名。",
+      "correction": "按questions[].year统计2021/22；2023以专门文件十题为准。主代理汇总时复用已看源图，补路径及SHA256，不必重复渲染或重看。"
+    },
+    {
+      "id": "IR-03",
+      "severity": "known-source-gap",
+      "questionId": "index-2024-macro-1",
+      "observed": "整题身份存在，subquestions为空，originalMarks=null，只有局部解析/相似题线索。",
+      "assessment": "现有分析正确保留缺题干状态。统计必须是90身份、89可核题干、180已核范围；不能恢复为一道人造消费题，不补分问、分值、作图或全部输出。"
+    },
+    {
+      "id": "IR-04",
+      "severity": "counting-guardrail",
+      "observed": "多处原题含多个输出或参考解有额外编号。",
+      "assessment": "未发现五份文本把2020微观3的两种比较手段、2020微观5的四约束、2022微观5的三策略输出、2022宏观3的两种汇率制度、2023宏观4答案列点拆作原编号问。",
+      "correction": "主统计应保留180范围口径，题型/方法/教学块另行分析，不以范围数替代命题类型数。"
+    }
+  ],
+  "scoreReview2018To2022": {
+    "questionRows": [
+      {
+        "id": "index-2018-micro-1",
+        "source": "exam-six",
+        "startPdfPage": 3,
+        "image": "handbook-assets/pages/exam-six-3.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-micro-2",
+        "source": "exam-six",
+        "startPdfPage": 4,
+        "image": "handbook-assets/pages/exam-six-4.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-micro-3",
+        "source": "exam-six",
+        "startPdfPage": 4,
+        "image": "handbook-assets/pages/exam-six-4.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-micro-4",
+        "source": "exam-six",
+        "startPdfPage": 5,
+        "image": "handbook-assets/pages/exam-six-5.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-micro-5",
+        "source": "exam-six",
+        "startPdfPage": 8,
+        "image": "handbook-assets/pages/exam-six-8.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-macro-1",
+        "source": "exam-six",
+        "startPdfPage": 9,
+        "image": "handbook-assets/pages/exam-six-9.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-macro-2",
+        "source": "exam-six",
+        "startPdfPage": 10,
+        "image": "handbook-assets/pages/exam-six-10.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-macro-3",
+        "source": "exam-six",
+        "startPdfPage": 11,
+        "image": "handbook-assets/pages/exam-six-11.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-macro-4",
+        "source": "exam-six",
+        "startPdfPage": 11,
+        "image": "handbook-assets/pages/exam-six-11.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2018-macro-5",
+        "source": "exam-six",
+        "startPdfPage": 14,
+        "image": "handbook-assets/pages/exam-six-14.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-micro-1",
+        "source": "exam-six",
+        "startPdfPage": 16,
+        "image": "handbook-assets/pages/exam-six-16.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-micro-2",
+        "source": "exam-six",
+        "startPdfPage": 17,
+        "image": "handbook-assets/pages/exam-six-17.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-micro-3",
+        "source": "exam-six",
+        "startPdfPage": 18,
+        "image": "handbook-assets/pages/exam-six-18.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-micro-4",
+        "source": "exam-six",
+        "startPdfPage": 19,
+        "image": "handbook-assets/pages/exam-six-19.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-micro-5",
+        "source": "exam-six",
+        "startPdfPage": 20,
+        "image": "handbook-assets/pages/exam-six-20.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-macro-1",
+        "source": "exam-six",
+        "startPdfPage": 21,
+        "image": "handbook-assets/pages/exam-six-21.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-macro-2",
+        "source": "exam-six",
+        "startPdfPage": 21,
+        "image": "handbook-assets/pages/exam-six-21.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-macro-3",
+        "source": "exam-six",
+        "startPdfPage": 22,
+        "image": "handbook-assets/pages/exam-six-22.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-macro-4",
+        "source": "exam-six",
+        "startPdfPage": 23,
+        "image": "handbook-assets/pages/exam-six-23.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2019-macro-5",
+        "source": "exam-six",
+        "startPdfPage": 25,
+        "image": "handbook-assets/pages/exam-six-25.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-micro-1",
+        "source": "exam-six",
+        "startPdfPage": 27,
+        "image": "handbook-assets/pages/exam-six-27.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-micro-2",
+        "source": "exam-six",
+        "startPdfPage": 27,
+        "image": "handbook-assets/pages/exam-six-27.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-micro-3",
+        "source": "exam-six",
+        "startPdfPage": 29,
+        "image": "handbook-assets/pages/exam-six-29.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-micro-4",
+        "source": "exam-six",
+        "startPdfPage": 29,
+        "image": "handbook-assets/pages/exam-six-29.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-micro-5",
+        "source": "exam-six",
+        "startPdfPage": 31,
+        "image": "handbook-assets/pages/exam-six-31.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-macro-1",
+        "source": "exam-six",
+        "startPdfPage": 32,
+        "image": "handbook-assets/pages/exam-six-32.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-macro-2",
+        "source": "exam-six",
+        "startPdfPage": 32,
+        "image": "handbook-assets/pages/exam-six-32.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-macro-3",
+        "source": "exam-six",
+        "startPdfPage": 33,
+        "image": "handbook-assets/pages/exam-six-33.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-macro-4",
+        "source": "exam-six",
+        "startPdfPage": 34,
+        "image": "handbook-assets/pages/exam-six-34.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2020-macro-5",
+        "source": "exam-six",
+        "startPdfPage": 35,
+        "image": "handbook-assets/pages/exam-six-35.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-micro-1",
+        "source": "exam-six",
+        "startPdfPage": 37,
+        "image": "handbook-assets/pages/exam-six-37.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-micro-2",
+        "source": "exam-six",
+        "startPdfPage": 38,
+        "image": "handbook-assets/pages/exam-six-38.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-micro-3",
+        "source": "exam-six",
+        "startPdfPage": 40,
+        "image": "handbook-assets/pages/exam-six-40.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-micro-4",
+        "source": "exam-six",
+        "startPdfPage": 41,
+        "image": "handbook-assets/pages/exam-six-41.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-micro-5",
+        "source": "exam-six",
+        "startPdfPage": 42,
+        "image": "handbook-assets/pages/exam-six-42.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-macro-1",
+        "source": "exam-six",
+        "startPdfPage": 43,
+        "image": "handbook-assets/pages/exam-six-43.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-macro-2",
+        "source": "exam-six",
+        "startPdfPage": 44,
+        "image": "handbook-assets/pages/exam-six-44.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-macro-3",
+        "source": "exam-six",
+        "startPdfPage": 44,
+        "image": "handbook-assets/pages/exam-six-44.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-macro-4",
+        "source": "exam-six",
+        "startPdfPage": 45,
+        "image": "handbook-assets/pages/exam-six-45.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2021-macro-5",
+        "source": "exam-six",
+        "startPdfPage": 45,
+        "image": "handbook-assets/pages/exam-six-45.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-micro-1",
+        "source": "exam-six",
+        "startPdfPage": 48,
+        "image": "handbook-assets/pages/exam-six-48.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-micro-2",
+        "source": "exam-six",
+        "startPdfPage": 48,
+        "image": "handbook-assets/pages/exam-six-48.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-micro-3",
+        "source": "exam-six",
+        "startPdfPage": 49,
+        "image": "handbook-assets/pages/exam-six-49.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-micro-4",
+        "source": "exam-six",
+        "startPdfPage": 50,
+        "image": "handbook-assets/pages/exam-six-50.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-micro-5",
+        "source": "exam-six",
+        "startPdfPage": 51,
+        "image": "handbook-assets/pages/exam-six-51.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-macro-1",
+        "source": "exam-six",
+        "startPdfPage": 52,
+        "image": "handbook-assets/pages/exam-six-52.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-macro-2",
+        "source": "exam-six",
+        "startPdfPage": 53,
+        "image": "handbook-assets/pages/exam-six-53.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-macro-3",
+        "source": "exam-six",
+        "startPdfPage": 55,
+        "image": "handbook-assets/pages/exam-six-55.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-macro-4",
+        "source": "exam-six",
+        "startPdfPage": 56,
+        "image": "handbook-assets/pages/exam-six-56.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      },
+      {
+        "id": "index-2022-macro-5",
+        "source": "exam-six",
+        "startPdfPage": 56,
+        "image": "handbook-assets/pages/exam-six-56.jpg",
+        "questionScore": null,
+        "subquestionScores": null,
+        "inspection": "实看题号起始行及其题干可见区域；未见整题或分问分值。不可由科目总分平均分配。"
+      }
+    ],
+    "explicitQuestionScoresFound": 0,
+    "explicitSubquestionScoresFound": 0,
+    "explicitSubjectHeaders": [
+      {
+        "year": 2018,
+        "subject": "micro",
+        "pdfPage": 3,
+        "score": 75
+      },
+      {
+        "year": 2019,
+        "subject": "micro",
+        "pdfPage": 16,
+        "score": 75
+      },
+      {
+        "year": 2020,
+        "subject": "micro",
+        "pdfPage": 27,
+        "score": 75
+      },
+      {
+        "year": 2021,
+        "subject": "micro",
+        "pdfPage": 37,
+        "score": 75
+      },
+      {
+        "year": 2022,
+        "subject": "micro",
+        "pdfPage": 48,
+        "score": 75
+      },
+      {
+        "year": 2022,
+        "subject": "macro",
+        "pdfPage": 52,
+        "score": 75
+      }
+    ],
+    "macroHeadersWithoutPrintedScore": [
+      {
+        "year": 2018,
+        "pdfPage": 9
+      },
+      {
+        "year": 2019,
+        "pdfPage": 21
+      },
+      {
+        "year": 2020,
+        "pdfPage": 32
+      },
+      {
+        "year": 2021,
+        "pdfPage": 43
+      }
+    ],
+    "conclusion": "2018—2022全部50题整题与分问分值均保持null；75分是所见科目标题分值，不是逐题15分证据。"
+  },
+  "outputAndDependencyAudit": {
+    "noEmptyTaskOrOutputRecords": 180,
+    "interpretation": "非空只是技术检查，不能证明无漏问。独立通读90条记录后，以下高风险复合输出及真实依赖已有明确保留；未发现另一个可以确认的漏输出或错误强依赖。",
+    "spotLogicChecks": [
+      {
+        "id": "index-2018-micro-1",
+        "kept": "三消费量、原刻度V、齐次性；归一化改变效用刻度已警示。"
+      },
+      {
+        "id": "index-2018-macro-5",
+        "kept": "动态、稻田条件、收敛证明、黄金律比较；一般F不能悄改CD。"
+      },
+      {
+        "id": "index-2019-macro-4",
+        "kept": "规则/相机福利、零通胀可信性及可可信承诺；Phillips β倒置问题已警示。"
+      },
+      {
+        "id": "index-2019-macro-5",
+        "kept": "k(t)显式路径不能只交稳态或相图。"
+      },
+      {
+        "id": "index-2020-macro-2",
+        "kept": "两种制度各须交Y、e、NX；没有遗漏固定汇率NX。"
+      },
+      {
+        "id": "index-2021-micro-4",
+        "kept": "(3)重验前两问全部结论；不能用期望效用下任意单调变换作理由。"
+      },
+      {
+        "id": "index-2021-micro-5",
+        "kept": "工资效应需分效用与参与域；已否定参考解错误正号。"
+      },
+      {
+        "id": "index-2022-micro-3",
+        "kept": "垄断与社会最优两期产量→政策比较；学习成本跨期收益不应漏。"
+      },
+      {
+        "id": "index-2023-micro-4",
+        "kept": "均衡与效率分别建模；有效配置集合不只报无根据对称点。"
+      },
+      {
+        "id": "index-2024-micro-5",
+        "kept": "A产量反应进入报告激励；不能把税等于外部边际成本先作为前提。源内B产出收益遗漏已保留疑点。"
+      },
+      {
+        "id": "index-2024-macro-4",
+        "kept": "价格/产出/失业/实际利率的全部短长期输出及必要衔接。"
+      },
+      {
+        "id": "index-2025-micro-5",
+        "kept": "企业最优反应和社会基准→政府先定投资的比较，需全导数。"
+      },
+      {
+        "id": "index-2026-micro-4",
+        "kept": "固定企业数出清+价格反应→利润总导数；不能漏q*p_a。"
+      },
+      {
+        "id": "index-2026-macro-5",
+        "kept": "等号sA=n+δ的无界但零渐近增长率不能删。"
+      }
+    ],
+    "remainingCaveat": "这里只验任务分析的完整性与逻辑，不是逐题正式答案的独立全量验算；题干歧义、通用经济域、存在性和边界需按记录在正式教学前继续核。"
+  },
+  "sameTypeAudit": {
+    "newSameTypeOrCommonOriginClaimsApproved": 0,
+    "assessment": "本批未发现把共用工具直接批准为同型/同源的肯定断言。报告普遍明确区别同一任务条件变体、共享材料并列、真实输入输出依赖和方法对照。",
+    "cases": [
+      "2024公平保险与风险资产投资共用期望效用，但最终变量/状态不同，仅方法对照。",
+      "2019/2021生命周期消费之谜虽有相似问法，未因参考解称相同就批准母题同源。",
+      "2020停车罚金题的资料出处声称没有被当作教材母题已核。",
+      "2024贸易保护的固定/浮动制度变体要求分别交齐Y、e、NX，不能用一个结果覆盖。"
+    ],
+    "restriction": "原报告moduleCandidates只作为未采纳候选字段；本专项没有决定或新增模块归类。"
+  },
+  "finalAssessment": "可用于主代理汇总考情分析的独立审查证据：身份和范围统计一致，分值须按真实明示范围保守登记；2021对数赌局边界需更正，2021/22源图绑定需补入规范化数据。2024宏观一保留缺原题。未批准教学、母题关系、模块分类、正式网页全量回归或发布。"
+}

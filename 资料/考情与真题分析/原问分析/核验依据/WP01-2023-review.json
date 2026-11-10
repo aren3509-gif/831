@@ -1,0 +1,527 @@
+{
+  "taskId": "WP01-B-INDEPENDENT-REVIEW",
+  "date": "2026-11-01",
+  "reviewer": "独立审查子代理 /root/wp01_2023_review，与候选作者非同一代理",
+  "scope": "2023年18个原问的身份、共享条件、字面要求、输出及身份分层；仅范围审查",
+  "planVersion": "W1.0",
+  "clauses": [
+    "W022-W038",
+    "W047-W049",
+    "W091-W093",
+    "W107-W110"
+  ],
+  "input": {
+    "path": "工作区/原问分析/候选/2023.json",
+    "sha256": "2ca4c1ddfc5195e6b82e7dffac4cf5ad8f9d641fb5b7293f5c011053c3b4a5a8",
+    "expectedSha256": "2ca4c1ddfc5195e6b82e7dffac4cf5ad8f9d641fb5b7293f5c011053c3b4a5a8",
+    "hashMatch": true
+  },
+  "verdict": "pass-scope-only",
+  "summary": {
+    "scopeCount": 18,
+    "passCount": 18,
+    "blockingIssues": 0,
+    "uniqueOutputKeys": 24,
+    "answerApproved": false,
+    "teachingApproved": false,
+    "formalAdoptionByReviewer": false
+  },
+  "checks": [
+    {
+      "method": "逐张调用view_image实看60-67及72，其中65为png",
+      "result": "九页实际查看，按题面与答区边界核对18条"
+    },
+    {
+      "method": "PowerShell ConvertFrom-Json + Compare-Object 对照底表2023 scopes",
+      "result": "18个ID唯一，底表差集为空"
+    },
+    {
+      "method": "PowerShell Get-FileHash SHA256逐证据核签",
+      "result": "9/9与候选记录一致；输入签名与任务锁定签名一致"
+    },
+    {
+      "method": "逐条读取originalConditions、scopeConditions、literalRequirement、outputMap、teachingAuxiliary、interpretationConditions、issues及unverified",
+      "result": "全部输出无漏，必要解释与教学组织没有冒充原文字面指令"
+    }
+  ],
+  "sources": [
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-60.jpg",
+      "page": 60,
+      "sha256": "639a695da5c5df572ed50b13b8e4af766785e67acd516e3af9d0f66b2db24cb4",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-61.jpg",
+      "page": 61,
+      "sha256": "a16ad865f6e5ae21fe7aafb32e39db97ca58927489f7491891812bb3cc653eea",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-62.jpg",
+      "page": 62,
+      "sha256": "7044d56f7bd68fd0b810fb4fed5107620c7c3ce85d6ddb1be1e071ed8f655e1e",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-63.jpg",
+      "page": 63,
+      "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-64.jpg",
+      "page": 64,
+      "sha256": "b6c33830e04e98c6441d3fa57f8c6c3cf96b45bab8fa7ee2a99330c2fd5636d4",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-66.jpg",
+      "page": 66,
+      "sha256": "03878c964ed56e7c0fc582ccec9d695bcada0f49c5a92b9bf691ad781c7c1caf",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-67.jpg",
+      "page": 67,
+      "sha256": "97b5530b3cd23b0a3232b5c023730798bfab06abcdd5fd0f6445ba3df3f956cc",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam-six-72.jpg",
+      "page": 72,
+      "sha256": "81315b149a794ad7875b240711319657d34d81333de13d43f37a0913ac5f3305",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    },
+    {
+      "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-65.png",
+      "page": 65,
+      "sha256": "38bd55974a54d2bdc86270e3808d4d6476684b8d3a3f134ab6dbe7150e7f2abe",
+      "viewedByIndependentReviewer": true,
+      "hashMatch": true
+    }
+  ],
+  "entries": [
+    {
+      "scopeId": "index-2023-micro-1:scope-1",
+      "questionId": "index-2023-micro-1",
+      "verdict": "pass-scope-only",
+      "location": "entries[0]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        60
+      ],
+      "finding": "原页60核效用指数、min结构、α域、三价格与m；仅V为原问，配方与消费束属步骤，经济域身份单列。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-2:scope-1",
+      "questionId": "index-2023-micro-2",
+      "verdict": "pass-scope-only",
+      "location": "entries[1]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        61
+      ],
+      "finding": "原页61核单位补贴s、竞争价格p、政府总价值减成本目标及带负号s/p=-1/e；内点可微和弹性评价点是解释条件。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-2:scope-2",
+      "questionId": "index-2023-micro-2",
+      "verdict": "pass-scope-only",
+      "location": "entries[2]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        61
+      ],
+      "finding": "原页61第二问明确判断和为什么两输出；保留共同政府目标，一次性补贴经营边际没有伪装原条件。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-3:scope-1",
+      "questionId": "index-2023-micro-3",
+      "verdict": "pass-scope-only",
+      "location": "entries[3]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        62
+      ],
+      "finding": "原页62核首次正面终止、2^n元和0.5；仅期望收益为原问，独立抛掷明确非逐字条件，未批准参考级数。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-3:scope-2",
+      "questionId": "index-2023-micro-3",
+      "verdict": "pass-scope-only",
+      "location": "entries[4]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        62
+      ],
+      "finding": "原页62核ln(x)及期望效用；保留赌局共享材料，无凭空初始财富，独立性为通常解释。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-4:scope-1",
+      "questionId": "index-2023-micro-4",
+      "verdict": "pass-scope-only",
+      "location": "entries[5]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        62,
+        63
+      ],
+      "finding": "原页62核效用、x=x1+x2、各收入90及两价格；纳什均衡为原问，个人完整配置标necessary-interpretation，机制时序没有写回原条件。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-4:scope-2",
+      "questionId": "index-2023-micro-4",
+      "verdict": "pass-scope-only",
+      "location": "entries[6]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        62,
+        63
+      ],
+      "finding": "原页62核效率要求及共享条件；配置范围标necessary-interpretation，不宣称原题指定对称分配或社会权重；边界集合待答案审校。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-micro-5:scope-1",
+      "questionId": "index-2023-micro-5",
+      "verdict": "pass-scope-only",
+      "location": "entries[7]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        63
+      ],
+      "finding": "原页63核u=c(24-l)、c=√l、鱼价1、工资w；w/c/l三输出齐全，利润归属与非负域为解释。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-1:scope-1",
+      "questionId": "index-2023-macro-1",
+      "verdict": "pass-scope-only",
+      "location": "entries[8]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        64
+      ],
+      "finding": "原页64核IS和LM均含Y-T、四个导数符号及dT<0；产出上升条件为原问，P固定单列闭合假设，不以其他政策不变偷换。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-2:scope-1",
+      "questionId": "index-2023-macro-2",
+      "verdict": "pass-scope-only",
+      "location": "entries[9]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        64,
+        65
+      ],
+      "finding": "原页64核小国、他国投资税抵免及税收收入不变、本国未补贴；世界利率方向为原问，短长期讨论与图形未冒原问。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-2:scope-2",
+      "questionId": "index-2023-macro-2",
+      "verdict": "pass-scope-only",
+      "location": "entries[10]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        64,
+        65
+      ],
+      "finding": "原页64共享条件与65第2问共同核对；本国贸易余额方向独立保留，前问世界利率仅作候选依赖。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-2:scope-3",
+      "questionId": "index-2023-macro-2",
+      "verdict": "pass-scope-only",
+      "location": "entries[11]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        64,
+        65
+      ],
+      "finding": "原页64共享条件与65第3问共同核对；所问为实际汇率，标价与闭合未写成原文；未把名义汇率替代输出。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-3:scope-1",
+      "questionId": "index-2023-macro-3",
+      "verdict": "pass-scope-only",
+      "location": "entries[12]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        66
+      ],
+      "finding": "原页66核基础货币10000与三项比例；原问C/D而非C/M，输出完整。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-3:scope-2",
+      "questionId": "index-2023-macro-3",
+      "verdict": "pass-scope-only",
+      "location": "entries[13]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        66
+      ],
+      "finding": "原页66核货币乘数和货币供给量两项字面输出；共享条件完整。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-3:scope-3",
+      "questionId": "index-2023-macro-3",
+      "verdict": "pass-scope-only",
+      "location": "entries[14]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        66
+      ],
+      "finding": "原页66核通货占货币一半替换原比例；仅新货币供给为原问，新乘数和比率归计算步骤，其余共享条件沿用说明明确。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-4:scope-1",
+      "questionId": "index-2023-macro-4",
+      "verdict": "pass-scope-only",
+      "location": "entries[15]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        67
+      ],
+      "finding": "原页67题面仅简述通胀成本；分类条数、图形、预期/非预期组织方式均未增作原小问。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-5:scope-1",
+      "questionId": "index-2023-macro-5",
+      "verdict": "pass-scope-only",
+      "location": "entries[16]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        72
+      ],
+      "finding": "原页72核新古典生产、K动态、g/n、有效人均定义及α；原问有效人均产出对技术进步率弹性，未擅定CD或常数α。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2023-macro-5:scope-2",
+      "questionId": "index-2023-macro-5",
+      "verdict": "pass-scope-only",
+      "location": "entries[17]",
+      "checked": [
+        "identity",
+        "shared-and-local-conditions",
+        "literalRequirement",
+        "all-outputs",
+        "origin-separation",
+        "sourceLocator"
+      ],
+      "evidencePages": [
+        72
+      ],
+      "finding": "原页72核2/3、3%、1.5%、1%至2%及原字人均；保留口径差别、比较时点及α区间恒定疑点，不批准参考有限变化数值。",
+      "issueIds": [],
+      "repairRequired": false,
+      "answerApproved": false,
+      "teachingApproved": false
+    }
+  ],
+  "issues": [],
+  "retainedLimitations": [
+    "原件为现有真题解析资料页，本审不将其升级为官方原卷或官方答案。",
+    "micro3独立抛掷、micro4决策与资源机制、macro1固定P、macro2闭合及汇率口径仍须在答案阶段明示。",
+    "macro5第二问人均/有效人均口径与α有限区间恒定性疑点保留；范围通过不构成唯一数值答案批准。",
+    "methods/dependencies只作为后续候选索引，未执行WP02方法分类最终批准。"
+  ],
+  "notRun": [
+    "未求解或批准18条答案、教学正文、训练、两册排版；不在本批范围。",
+    "未修改候选、正式数据、状态或HTML。"
+  ],
+  "next": "主控复核实际报告与候选后决定是否采纳范围；任何候选变更应重核受影响条目及签名。"
+}

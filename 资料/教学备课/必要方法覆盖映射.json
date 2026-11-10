@@ -1,0 +1,4913 @@
+{
+  "status": "R2已安装，按本轮限定复核使用；当前79经济主线和27工具分别映射，不充官方方法穷尽",
+  "economicRouteCount": 79,
+  "toolCount": 27,
+  "rows": [
+    {
+      "methodId": "ROUTE:W-M01-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "从最低消费与剩余预算求三商品选择和原刻度V",
+      "steps": "先付最低消费费用得到剩余收入；解释三个最低量；正权重标准域内分配剩余支出并给全局上界；逐一除价格回数量；代回题给U求V，不换效用刻度。",
+      "selectionEvidence": "主控已批准方法选择：三商品首次用加权AM-GM上界＋等号；具体半/四分之一权重用两次平方桥，一般正实权重用明确教域/输入/等号的已核标准规则。旧ln边际M1-LOG/SHARE/GLOBAL正确源保留后续备用，不作为本次首次前置。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/0",
+      "courseIds": [
+        "W-M01-L01"
+      ],
+      "scopeIds": [
+        "index-2018-micro-1:scope-1",
+        "index-2018-micro-1:scope-3"
+      ],
+      "outputKeys": [
+        "index-2018-micro-1:scope-1:o1",
+        "index-2018-micro-1:scope-1:o2",
+        "index-2018-micro-1:scope-1:o3",
+        "index-2018-micro-1:scope-3:o1",
+        "index-2018-micro-1:scope-3:o2",
+        "index-2018-micro-1:scope-3:o3",
+        "index-2018-micro-1:scope-3:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L01",
+      "prerequisites": [
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M01-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "解释偏好不变的效用变换与参数极限",
+      "steps": "先区分原式未定义与偏好不变；指数归一化用严格递增变换；δ趋零须先减去不影响排序的常数再取极限；回核定义域与排序，不能把δ=0直接代分母。",
+      "selectionEvidence": "先做有限消费束的排序对照，再引规范化及极限；直接抄CD极限会漏原效用刻度和δ0未定义。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/1",
+      "courseIds": [
+        "W-M01-L02"
+      ],
+      "scopeIds": [
+        "index-2018-micro-1:scope-2",
+        "index-2022-micro-1:scope-3"
+      ],
+      "outputKeys": [
+        "index-2018-micro-1:scope-2:o1",
+        "index-2018-micro-1:scope-2:o2",
+        "index-2022-micro-1:scope-3:o1",
+        "index-2022-micro-1:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M01-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "按CES参数判断替代性并求全局选择与V",
+      "steps": "先由MRS求替代弹性并交代δ=1；按0<δ<1、δ=1、δ>1分别核内点或预算端点；同价时核全部最优束；V逐支回原式。",
+      "selectionEvidence": "0<δ<1可用边际关系求唯一混合买；δ≥1查线性或凸目标端点。对所有δ套内点FOC既不简单也不正确；V必须回原外层幂。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/2",
+      "courseIds": [
+        "W-M01-L03"
+      ],
+      "scopeIds": [
+        "index-2021-micro-1:scope-1",
+        "index-2021-micro-1:scope-2"
+      ],
+      "outputKeys": [
+        "index-2021-micro-1:scope-1:o1",
+        "index-2021-micro-1:scope-1:o2",
+        "index-2021-micro-1:scope-2:o1",
+        "index-2021-micro-1:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M01-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "证明位似并解释数量比变化下MRS",
+      "steps": "先写放大后效用与MRS；位似证明须用保持排序的比例变换；MRS方向按δ−1及原比值方向判断，δ=0沿已说明解释处理。",
+      "selectionEvidence": "同倍缩放直接提出t^δ比逐点求偏导短；MRS变化用幂指数符号，比对长分式反复求导稳。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/3",
+      "courseIds": [
+        "W-M01-L04"
+      ],
+      "scopeIds": [
+        "index-2022-micro-1:scope-1",
+        "index-2022-micro-1:scope-2"
+      ],
+      "outputKeys": [
+        "index-2022-micro-1:scope-1:o1",
+        "index-2022-micro-1:scope-1:o2",
+        "index-2022-micro-1:scope-2:o1",
+        "index-2022-micro-1:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M01-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "将固定配方商品合成后求原刻度间接效用",
+      "steps": "固定配方令配套量相等，以两价格之和作复合品单位成本；与x分配预算；代原U保留系数，合成不是添加原给条件。",
+      "selectionEvidence": "先以当前上限真题面作全域代数界和等号，再明确无上限一般配套关系的条件。必要知识照教，原问未释放不出原参数长解；若完整泛化已覆盖同构族，未来据实降为同构应用/保持。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/4",
+      "courseIds": [
+        "W-M01-L05"
+      ],
+      "scopeIds": [
+        "index-2023-micro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2023-micro-1:scope-1:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M01-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "在预算全域证明凸效用最大选择",
+      "steps": "列预算四顶点并比较原U；任意可行束写作顶点凸组合，以凸性给全域上界；核等号确定全部最优数量，不能把驻点当最大。",
+      "selectionEvidence": "复用v31 S-CALC已审平方上界主法；预算顶点/凸组合为正确备用，但首次不用先加凸性定理。首教平新乔max书题只是局部对照，不能替代原平方和全域证明。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/5",
+      "courseIds": [
+        "W-M01-L06"
+      ],
+      "scopeIds": [
+        "index-2024-micro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2024-micro-1:scope-1:o1",
+        "index-2024-micro-1:scope-1:o2",
+        "index-2024-micro-1:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L06",
+      "prerequisites": [
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M01-L07",
+      "kind": "当前经济任务主方法",
+      "methodName": "求劳动参与与工资变化下的劳动供给",
+      "steps": "写c=wl+n、h=1−l与可行区间；分别求内点并比较零劳动边界；工资导数仅在各适用区间取；换效用重新推，不复用旧导数。",
+      "selectionEvidence": "消去消费后做一维取最大比同时拉格朗日更短；换负倒数效用时先重查正域，不能沿平方根的参与条件。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/6",
+      "courseIds": [
+        "W-M01-L07"
+      ],
+      "scopeIds": [
+        "index-2021-micro-5:scope-1",
+        "index-2021-micro-5:scope-2",
+        "index-2021-micro-5:scope-3"
+      ],
+      "outputKeys": [
+        "index-2021-micro-5:scope-1:o1",
+        "index-2021-micro-5:scope-1:o2",
+        "index-2021-micro-5:scope-2:o1",
+        "index-2021-micro-5:scope-2:o2",
+        "index-2021-micro-5:scope-2:o3",
+        "index-2021-micro-5:scope-3:o1",
+        "index-2021-micro-5:scope-3:o2",
+        "index-2021-micro-5:scope-3:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M01-L07",
+      "prerequisites": [
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M02-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "判断需求和V的同次缩放及弹性加总",
+      "steps": "价格与收入一起乘正数核同一预算集合；由需求或V不变得零次齐次；证明弹性式须对相应齐次式或预算恒等式求导，逐项乘除保持同一指标。",
+      "selectionEvidence": "可行集相同直接证明V/需求对应不变，比代长CES式短；弹性加总才沿缩放或预算求导，不先背Euler名词。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/7",
+      "courseIds": [
+        "W-M02-L01"
+      ],
+      "scopeIds": [
+        "index-2018-micro-1:scope-4",
+        "index-2021-micro-1:scope-3",
+        "index-2025-micro-2:scope-1",
+        "index-2025-micro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2018-micro-1:scope-4:o1",
+        "index-2018-micro-1:scope-4:o2",
+        "index-2021-micro-1:scope-3:o1",
+        "index-2021-micro-1:scope-3:o2",
+        "index-2025-micro-2:scope-1:o1",
+        "index-2025-micro-2:scope-2:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M02-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M01-L03",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M02-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "证明收入影子价格等于最优值边际效用",
+      "steps": "在题给内点与可微条件下写辅助式和FOC；沿最优解对收入求导消去数量变化项；说明乘子为边际收入效用，角点不擅推广。",
+      "selectionEvidence": "先从每元边际增效解释λ，再用两行链式/预算证明包络；只说“包络定理”省字却不便重建。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/8",
+      "courseIds": [
+        "W-M02-L02"
+      ],
+      "scopeIds": [
+        "index-2019-micro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-micro-2:scope-1:o1",
+        "index-2019-micro-2:scope-1:o2",
+        "index-2019-micro-2:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M02-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.multiplier",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M02-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "解释吉芬与劣等的必要关系和非充分关系",
+      "steps": "写自身价格效应为替代与收入两项；补偿替代非正，解释吉芬须负收入效应且绝对作用足够；劣等本身不保证总效应为正。",
+      "selectionEvidence": "用同点Slutsky符号链证明一般方向，再用真实可实现例核非充分；不只堆“替代/收入效应”术语，也不把随意导数数值当真实消费者模型。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/9",
+      "courseIds": [
+        "W-M02-L03"
+      ],
+      "scopeIds": [
+        "index-2020-micro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2020-micro-1:scope-1:o1",
+        "index-2020-micro-1:scope-1:o2",
+        "index-2020-micro-1:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M02-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M02-L05",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M02-L06",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M02-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "用两期交叉支出判直接显示偏好与违例区间",
+      "steps": "把两束分别放入两期价格计算四个支出；先核直接显示偏好定义，再核反向可负担与严格处；第二问保原句方向歧义并分别说明采用读法。",
+      "selectionEvidence": "2×2实际费用表比先画抽象WARP箭头稳；先解可负担条件后谈偏好方向，避免把没买得起的束当被放弃。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/10",
+      "courseIds": [
+        "W-M02-L04"
+      ],
+      "scopeIds": [
+        "index-2025-micro-1:scope-1",
+        "index-2025-micro-1:scope-2"
+      ],
+      "outputKeys": [
+        "index-2025-micro-1:scope-1:o1",
+        "index-2025-micro-1:scope-2:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M02-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M02-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "证明有限价格变化的补偿需求不等式",
+      "steps": "固定同一目标效用，分别用各自最小费用与对方可行束作两条不等式；相加移项得有限价格差关系；不额外假设内点或Hessian。",
+      "selectionEvidence": "先教两次可行比较，有限变化结论不需要Hessian或先求导；首教书题导数符号是必要条件局部核查，不能冒作此一般有限不等式全部证明。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/11",
+      "courseIds": [
+        "W-M02-L05"
+      ],
+      "scopeIds": [
+        "index-2026-micro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2026-micro-1:scope-1:o1",
+        "index-2026-micro-1:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M02-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M02-L06",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "从状态财富求期望效用与风险厌恶",
+      "steps": "先分财富与收益、概率与货币；风险系数用−u″/u′并核正边际效用域；EU逐状态或分布积分，级数先判收敛；不把E[u(W)]写成u(EW)。",
+      "selectionEvidence": "先用有限状态算清EU与u(EW)差别，再复用矩与CARA正态工具；对无穷赌局分开检查期望钱与期望效用的收敛，不只报“风险厌恶”。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/12",
+      "courseIds": [
+        "W-M03-L01"
+      ],
+      "scopeIds": [
+        "index-2018-micro-4:scope-1",
+        "index-2022-micro-2:scope-1",
+        "index-2022-micro-2:scope-2",
+        "index-2022-micro-2:scope-3",
+        "index-2023-micro-3:scope-1",
+        "index-2023-micro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2018-micro-4:scope-1:o1",
+        "index-2022-micro-2:scope-1:o1",
+        "index-2022-micro-2:scope-1:o2",
+        "index-2022-micro-2:scope-1:o3",
+        "index-2022-micro-2:scope-2:o1",
+        "index-2022-micro-2:scope-3:o1",
+        "index-2022-micro-2:scope-3:o2",
+        "index-2022-micro-2:scope-3:o3",
+        "index-2023-micro-3:scope-1:o1",
+        "index-2023-micro-3:scope-2:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L01",
+      "prerequisites": [
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.continuous",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.normal",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.series",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:log-domain",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "区分精确风险补偿与小风险近似",
+      "steps": "从u(W−p)=E[u(W+h)]定义精确补偿；小风险才作二阶近似；财富依赖由风险厌恶形式判断；对数均匀分布另作精确积分并核W域。",
+      "selectionEvidence": "精确两点对数可直接合并对数反解，比先泰勒再当精确稳；一般小风险才用展开，原均匀分布精确积分不能省。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/13",
+      "courseIds": [
+        "W-M03-L02"
+      ],
+      "scopeIds": [
+        "index-2021-micro-2:scope-1",
+        "index-2021-micro-2:scope-2",
+        "index-2021-micro-2:scope-3"
+      ],
+      "outputKeys": [
+        "index-2021-micro-2:scope-1:o1",
+        "index-2021-micro-2:scope-1:o2",
+        "index-2021-micro-2:scope-2:o1",
+        "index-2021-micro-2:scope-2:o2",
+        "index-2021-micro-2:scope-3:o1",
+        "index-2021-micro-2:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M03-L07",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.taylor",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.continuous",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.log",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:log-domain",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较同倍率提高查获概率与罚款的威慑",
+      "steps": "把不被罚与被罚财富列齐；以同一倍率分别改变概率和罚金；凹性比较EU差而非仅期望罚款；同时核新概率≤1与财富效用域。",
+      "selectionEvidence": "有限倍率用凹性直接比较全域，比二阶Taylor短且不需近似；先画财富的中间点可避免突然抛凹性。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/14",
+      "courseIds": [
+        "W-M03-L03"
+      ],
+      "scopeIds": [
+        "index-2020-micro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2020-micro-3:scope-1:o1",
+        "index-2020-micro-3:scope-1:o2",
+        "index-2020-micro-3:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M03-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "选择公平保险或预算平衡保障并比较参数",
+      "steps": "先列两状态净财富与公平/预算平衡约束；用严格凹性核等财富是否可行且最优；求t和α后再求θ变化；换凹效用重核等财富条件而非机械代式。",
+      "selectionEvidence": "先由预算得到固定平均资源，再用凹性给平滑，比先解复杂对数导数更通俗；上限、非公平和端点重算，不能一概全额保险。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/15",
+      "courseIds": [
+        "W-M03-L04"
+      ],
+      "scopeIds": [
+        "index-2021-micro-4:scope-1",
+        "index-2021-micro-4:scope-2",
+        "index-2021-micro-4:scope-3",
+        "index-2024-micro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2021-micro-4:scope-1:o1",
+        "index-2021-micro-4:scope-1:o2",
+        "index-2021-micro-4:scope-2:o1",
+        "index-2021-micro-4:scope-2:o2",
+        "index-2021-micro-4:scope-3:o1",
+        "index-2021-micro-4:scope-3:o2",
+        "index-2021-micro-4:scope-3:o3",
+        "index-2024-micro-2:scope-1:o1",
+        "index-2024-micro-2:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M03-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "分别定持有者最低卖价与未持有者最高买价",
+      "steps": "卖价比较持有风险财富与出售确定财富；买价先从两个风险状态共同减价；分别解无差异式并回核根与财富非负域，两种参照点不能合并。",
+      "selectionEvidence": "两张财富表再反解比直接背WTA/WTP式稳；同一效用函数不代表两种交易价格相同，保留财富效应。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/16",
+      "courseIds": [
+        "W-M03-L05"
+      ],
+      "scopeIds": [
+        "index-2025-micro-3:scope-1",
+        "index-2025-micro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2025-micro-3:scope-1:o1",
+        "index-2025-micro-3:scope-1:o2",
+        "index-2025-micro-3:scope-2:o1",
+        "index-2025-micro-3:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M03-L07",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:root",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "在对数财富域选择风险投资并核概率端点",
+      "steps": "列W0+x、W0−x并先确定正财富域及允许投资区间；最大化加权对数；内点与概率0/1分支分别核，区分最大值与仅上确界。",
+      "selectionEvidence": "先用导数通分分子判方向，再按0/内点/开端点分支；不用每种概率重做一整套微分。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/17",
+      "courseIds": [
+        "W-M03-L06"
+      ],
+      "scopeIds": [
+        "index-2026-micro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2026-micro-2:scope-1:o1",
+        "index-2026-micro-2:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M03-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.logexp",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:log-domain",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:open-domain",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M03-L07",
+      "kind": "当前经济任务主方法",
+      "methodName": "将风险收入转换为同货币单位确定性等值",
+      "steps": "先算净财富的均值和方差；CARA加正态时按原效用求CE；风险中性股东CE为净收益期望；努力成本须归正确主体。",
+      "selectionEvidence": "用已核CARA正态精确工具后算均值/方差，比每次重做正态积分短；但正态与效用条件必须先交给学生，不能把期望效用值当钱。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/18",
+      "courseIds": [
+        "W-M03-L07"
+      ],
+      "scopeIds": [
+        "index-2018-micro-4:scope-2",
+        "index-2018-micro-4:scope-3"
+      ],
+      "outputKeys": [
+        "index-2018-micro-4:scope-2:o1",
+        "index-2018-micro-4:scope-2:o2",
+        "index-2018-micro-4:scope-3:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M03-L07",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M03-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.normal",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:log-domain",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M02-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "区分普通需求、补偿需求、支出函数与两种价格效应",
+      "steps": null,
+      "selectionEvidence": "先完整做钱给定与效用给定两个具体选择，再画旧/补偿/最终三点；只先报Slutsky公式会藏掉e随价格变的来源。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/19",
+      "courseIds": [
+        "W-M02-L06"
+      ],
+      "scopeIds": [],
+      "outputKeys": [],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M02-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.multiplier",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M04-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "按技术曲率与成本参数配置多厂产量",
+      "steps": "先从AC还原总成本或直接读成本；固定总量消去一个产量；凸成本用边际成本及零产量边界，凹成本比较顶点；共同线性项不影响配置，保并列最优。",
+      "selectionEvidence": "首教两凸厂用平方差直接给全局最小，比拉格朗日短；异系数凸用共同MC/加权平方，凹或混合用端点/负系数下界，不能一招通吃。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/20",
+      "courseIds": [
+        "W-M04-L01"
+      ],
+      "scopeIds": [
+        "index-2018-micro-2:scope-1",
+        "index-2018-micro-2:scope-2",
+        "index-2018-micro-2:scope-3",
+        "index-2022-micro-4:scope-1",
+        "index-2022-micro-4:scope-2",
+        "index-2022-micro-4:scope-3"
+      ],
+      "outputKeys": [
+        "index-2018-micro-2:scope-1:o1",
+        "index-2018-micro-2:scope-1:o2",
+        "index-2018-micro-2:scope-2:o1",
+        "index-2018-micro-2:scope-2:o2",
+        "index-2018-micro-2:scope-3:o1",
+        "index-2018-micro-2:scope-3:o2",
+        "index-2022-micro-4:scope-1:o1",
+        "index-2022-micro-4:scope-1:o2",
+        "index-2022-micro-4:scope-2:o1",
+        "index-2022-micro-4:scope-2:o2",
+        "index-2022-micro-4:scope-3:o1",
+        "index-2022-micro-4:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M04-L01",
+      "prerequisites": [
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M04-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "拆嵌套固定配方与替代技术求成本",
+      "steps": "逐层分清min固定配方与加法替代；先求每层单位成本再合成；CES按ρ域分内点/线性/非凸与未定义；同价时成本可唯一而投入不唯一。",
+      "selectionEvidence": "固定配方用不等式直接取最低比求导短；嵌套按由内到外算单位成本，只有真正CES层才用正域比例条件并分参数。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/21",
+      "courseIds": [
+        "W-M04-L02"
+      ],
+      "scopeIds": [
+        "index-2019-micro-1:scope-1",
+        "index-2019-micro-1:scope-2",
+        "index-2020-micro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-micro-1:scope-1:o1",
+        "index-2019-micro-1:scope-1:o2",
+        "index-2019-micro-1:scope-2:o1",
+        "index-2019-micro-1:scope-2:o2",
+        "index-2020-micro-2:scope-1:o1",
+        "index-2020-micro-2:scope-1:o2",
+        "index-2020-micro-2:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M04-L02",
+      "prerequisites": [
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M04-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "判断给定函数是否成本并反推技术",
+      "steps": "先核价格齐次、单调、凹性与产量域；若可为成本，用价格梯度/对偶约束反推技术并正向回算成本；不能只验一个性质就认定。",
+      "selectionEvidence": "从已审书题系数2的调和技术练Shephard和消元；原系数1的题不能抄同一生产函数。原非法候选直接核价格同倍缩放的幂次，比空泛罗列性质更稳。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/22",
+      "courseIds": [
+        "W-M04-L03"
+      ],
+      "scopeIds": [
+        "index-2021-micro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2021-micro-3:scope-1:o1",
+        "index-2021-micro-3:scope-1:o2",
+        "index-2021-micro-3:scope-1:o3",
+        "index-2021-micro-3:scope-1:o4",
+        "index-2021-micro-3:scope-1:o5"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M04-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M04-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.multiplier",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M02-L06",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M04-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "判断长期AC能否处处切于短期AC最低点",
+      "steps": "切于每条SAC最低点意味着其斜率为0；包络切点的LAC斜率同步为0；与U型下降上升段矛盾，区分最低点处单个切点。",
+      "selectionEvidence": "斜率直接判矛盾最短；连续包络覆盖和有限同点组的字面例外分开，比无条件喊不可能更正确。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/23",
+      "courseIds": [
+        "W-M04-L04"
+      ],
+      "scopeIds": [
+        "index-2026-micro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2026-micro-3:scope-1:o1",
+        "index-2026-micro-3:scope-1:o2",
+        "index-2026-micro-3:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M04-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M04-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M05-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "求垄断选择并与竞争基准比较福利",
+      "steps": "常弹性需求先积分并用给定点定常数；企业用MR=MC加全局/边界核，竞争用p=MC；福利按指定积分上下界和原问比值作，不把CS比当DWL。",
+      "selectionEvidence": "首教线性题用MR=MC与面积最直观；原恒弹性先积分弹性还原需求再解，CS比值用价格积分更短，不把线性三角形硬套曲线需求。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/24",
+      "courseIds": [
+        "W-M05-L01"
+      ],
+      "scopeIds": [
+        "index-2019-micro-3:scope-1",
+        "index-2019-micro-3:scope-2",
+        "index-2019-micro-3:scope-3",
+        "index-2024-micro-3:scope-1",
+        "index-2024-micro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2019-micro-3:scope-1:o1",
+        "index-2019-micro-3:scope-1:o2",
+        "index-2019-micro-3:scope-2:o1",
+        "index-2019-micro-3:scope-2:o2",
+        "index-2019-micro-3:scope-2:o3",
+        "index-2019-micro-3:scope-2:o4",
+        "index-2019-micro-3:scope-3:o1",
+        "index-2019-micro-3:scope-3:o2",
+        "index-2024-micro-3:scope-1:o1",
+        "index-2024-micro-3:scope-2:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M05-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M04-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.log",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.improper",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M05-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "区分企业与社会目标下的数量质量或投资",
+      "steps": "企业目标为价格乘数量减全部成本，社会目标为需求下总收益减成本；两变量分别求必要条件并核联合最优或边界；质量与投资的成本作用不同。",
+      "selectionEvidence": "广告书题令s=√A再配方最短；质量原题先对m配方给全局；一般投资题保留联合条件和边界，不用“分别凹”冒唯一。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/25",
+      "courseIds": [
+        "W-M05-L02"
+      ],
+      "scopeIds": [
+        "index-2019-micro-4:scope-1",
+        "index-2019-micro-4:scope-2",
+        "index-2025-micro-5:scope-1",
+        "index-2025-micro-5:scope-2"
+      ],
+      "outputKeys": [
+        "index-2019-micro-4:scope-1:o1",
+        "index-2019-micro-4:scope-1:o2",
+        "index-2019-micro-4:scope-1:o3",
+        "index-2019-micro-4:scope-2:o1",
+        "index-2019-micro-4:scope-2:o2",
+        "index-2019-micro-4:scope-2:o3",
+        "index-2025-micro-5:scope-1:o1",
+        "index-2025-micro-5:scope-1:o2",
+        "index-2025-micro-5:scope-1:o3",
+        "index-2025-micro-5:scope-2:o1",
+        "index-2025-micro-5:scope-2:o2",
+        "index-2025-micro-5:scope-2:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M05-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M05-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "设计垄断从量补贴并判断一次性补贴",
+      "steps": "社会最优边际收益为需求价；将每单位补贴放进企业边际收益使其实施有效量；用需求弹性变形；一次性款不改内点边际产量但参与/退出边界另核。",
+      "selectionEvidence": "先用MC定价书题实际检查会不会亏，再解释边际补贴/固定补贴；不套自然垄断必亏固定额救助的模板。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/26",
+      "courseIds": [
+        "W-M05-L03"
+      ],
+      "scopeIds": [
+        "index-2023-micro-2:scope-1",
+        "index-2023-micro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2023-micro-2:scope-1:o1",
+        "index-2023-micro-2:scope-2:o1",
+        "index-2023-micro-2:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M05-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M05-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "证明从量税征收方改变不改对应均衡量",
+      "steps": "统一买方支付价与卖方实收价之间税楔；两种法定纳税方分别写同一供需方程；用一一对应证明均衡量集合相同，不能强加唯一性。",
+      "selectionEvidence": "先做一次数值税楔，再用变量替换证明一般集合相同，比画两套易混税图更短。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/27",
+      "courseIds": [
+        "W-M05-L04"
+      ],
+      "scopeIds": [
+        "index-2025-micro-4:scope-1"
+      ],
+      "outputKeys": [
+        "index-2025-micro-4:scope-1:o1",
+        "index-2025-micro-4:scope-1:o2",
+        "index-2025-micro-4:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M05-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M05-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "求成本参数变化时均衡企业利润的边际变化",
+      "steps": "先联立企业边际成本等价格与市场出清求价格、产量响应；利润全导数用最优条件约去q′项；保价格反馈，不能由成本参数上升直接判利润必降。",
+      "selectionEvidence": "先用m2、给定线性需求和二次成本得到显式函数，再推一般全导数；只报−Ca漏了价格效应。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/28",
+      "courseIds": [
+        "W-M05-L05"
+      ],
+      "scopeIds": [
+        "index-2026-micro-4:scope-1"
+      ],
+      "outputKeys": [
+        "index-2026-micro-4:scope-1:o1",
+        "index-2026-micro-4:scope-1:o2",
+        "index-2026-micro-4:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M05-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M04-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M05-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "用供需机制解释住房制度的供给需求联动",
+      "steps": "逐项把住房制度对应到供给主体/保障渠道/租购选择；说明需求与供给如何影响可得性和价格；分清居住与投机需求，不编定量效果。",
+      "selectionEvidence": "用两张明示固定条件的供需图再用文字连接，比一张画满箭头却说不清对象更易检验。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/29",
+      "courseIds": [
+        "W-M05-L06"
+      ],
+      "scopeIds": [
+        "index-2018-micro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2018-micro-5:scope-1:o1",
+        "index-2018-micro-5:scope-1:o2",
+        "index-2018-micro-5:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M05-L06",
+      "prerequisites": [
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M06-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "用逐人单边偏离求全部所审纳什均衡",
+      "steps": "按对方给定数字分段写单边最优反应；检查和小于/等于/大于上限与两端；交集给全部均衡并逐人排除有利偏离，不把一个均衡当全体。",
+      "selectionEvidence": "纯策略用BR交叉覆盖所有区域；书题严格/弱劣仅按原指定口径作前置。原未限纯混时明示两类，不用“无其他”掩盖混合。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/30",
+      "courseIds": [
+        "W-M06-L01"
+      ],
+      "scopeIds": [
+        "index-2018-micro-3:scope-1",
+        "index-2018-micro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2018-micro-3:scope-1:o1",
+        "index-2018-micro-3:scope-1:o2",
+        "index-2018-micro-3:scope-2:o1",
+        "index-2018-micro-3:scope-2:o2",
+        "index-2018-micro-3:scope-2:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M06-L01",
+      "prerequisites": [
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M06-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "从空间消费者切分求价格均衡与利润",
+      "steps": "从两店到岸价格相等找边界消费者；均匀人口份额给需求并截断；写利润及价格反应；联立后检查跳到全市场等非局部偏离，再回算利润。",
+      "selectionEvidence": "平方运输差先展开相消最短；需再用截断需求核所有价格区间，全局最佳反应比局部FOC完整。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/31",
+      "courseIds": [
+        "W-M06-L02"
+      ],
+      "scopeIds": [
+        "index-2020-micro-4:scope-1",
+        "index-2020-micro-4:scope-2",
+        "index-2020-micro-4:scope-3",
+        "index-2020-micro-4:scope-4"
+      ],
+      "outputKeys": [
+        "index-2020-micro-4:scope-1:o1",
+        "index-2020-micro-4:scope-1:o2",
+        "index-2020-micro-4:scope-2:o1",
+        "index-2020-micro-4:scope-2:o2",
+        "index-2020-micro-4:scope-2:o3",
+        "index-2020-micro-4:scope-3:o1",
+        "index-2020-micro-4:scope-3:o2",
+        "index-2020-micro-4:scope-3:o3",
+        "index-2020-micro-4:scope-4:o1",
+        "index-2020-micro-4:scope-4:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M06-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M06-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "求跨期学习下企业与社会产量并解释政策",
+      "steps": "先解第二期最优产量及其受第一期影响；代回第一期目标，私人用利润、社会用总剩余；比较两期产量并解释学习收益内部化差异。",
+      "selectionEvidence": "先逆推说明时序，再用联合严格凹核全域；社会改目标为总愿付，不能逐期p=c丢掉前期对后期成本的收益。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/32",
+      "courseIds": [
+        "W-M06-L03"
+      ],
+      "scopeIds": [
+        "index-2022-micro-3:scope-1",
+        "index-2022-micro-3:scope-2",
+        "index-2022-micro-3:scope-3"
+      ],
+      "outputKeys": [
+        "index-2022-micro-3:scope-1:o1",
+        "index-2022-micro-3:scope-1:o2",
+        "index-2022-micro-3:scope-1:o3",
+        "index-2022-micro-3:scope-2:o1",
+        "index-2022-micro-3:scope-2:o2",
+        "index-2022-micro-3:scope-2:o3",
+        "index-2022-micro-3:scope-3:o1",
+        "index-2022-micro-3:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M06-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M06-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "判断政府先定投资且企业产出响应时的投资排序",
+      "steps": "先固定投资求企业全局产量反应，再将反应带入政府目标；与社会联合选择区分；分变量凹不能当联合凹，条件不足时不强定投资排序。",
+      "selectionEvidence": "具体根号成本换s后先代反应再一维配方/导数最短；一般模型只报偏导漏链式。原条件不足的比较需合法全域反例，不用本具体例证普遍。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/33",
+      "courseIds": [
+        "W-M06-L04"
+      ],
+      "scopeIds": [
+        "index-2025-micro-5:scope-3"
+      ],
+      "outputKeys": [
+        "index-2025-micro-5:scope-3:o1",
+        "index-2025-micro-5:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M06-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M07-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "求一价密封拍卖的类型均衡报价函数",
+      "steps": "以自身估值与假装类型写胜率和期望收益；对偏离类型最优化得到报价微分关系；用b(0)=0定解并核全局偏离及单调/同价边界。",
+      "selectionEvidence": "采用三人完整参数例学价值—报价—赢率—全域最佳偏离；本轮不示范两人或I人完整报价族。相同方法已教不能称完全未学，预留两人题是否同构已练须依实际泛化裁定。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/34",
+      "courseIds": [
+        "W-M07-L01"
+      ],
+      "scopeIds": [
+        "index-2019-micro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-micro-5:scope-1:o1",
+        "index-2019-micro-5:scope-1:o2",
+        "index-2019-micro-5:scope-1:o3",
+        "index-2019-micro-5:scope-1:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M07-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.bayes",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.continuous",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T10.ode",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M07-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "设计隐藏类型的最优数量总价菜单",
+      "steps": "分别积分两类需求得总支付意愿；列两参与、两自选约束与数量域；论证可绑定组合后优化菜单；回核所有约束及排除其他可行方案。",
+      "selectionEvidence": "先由约束给利润上界、再达到它比直接拉格朗日稳且更短；原与变式类型截距/成本不同不混数。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/35",
+      "courseIds": [
+        "W-M07-L02"
+      ],
+      "scopeIds": [
+        "index-2020-micro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2020-micro-5:scope-1:o1",
+        "index-2020-micro-5:scope-1:o2",
+        "index-2020-micro-5:scope-1:o3",
+        "index-2020-micro-5:scope-1:o4",
+        "index-2020-micro-5:scope-1:o5",
+        "index-2020-micro-5:scope-1:o6"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M07-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M07-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "设计隐藏努力的风险分担与激励合同",
+      "steps": "先由经理CE写努力最优反应与参与；股东选择b/F最大化净期望收益；F>0为严格约束时检查边界能否达到；所给最佳合同不存在的分支不能硬报a。",
+      "selectionEvidence": "先逆推努力、用CE把参与转成同货币量再消固定薪，短于直接对EU积分优化；原严格F>0须额外开域可达性，不能拿无约束书题冒覆盖。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/36",
+      "courseIds": [
+        "W-M07-L03"
+      ],
+      "scopeIds": [
+        "index-2018-micro-4:scope-4",
+        "index-2018-micro-4:scope-5",
+        "index-2018-micro-4:scope-6"
+      ],
+      "outputKeys": [
+        "index-2018-micro-4:scope-4:o1",
+        "index-2018-micro-4:scope-4:o2",
+        "index-2018-micro-4:scope-4:o3",
+        "index-2018-micro-4:scope-4:o4",
+        "index-2018-micro-4:scope-5:o1",
+        "index-2018-micro-4:scope-5:o2",
+        "index-2018-micro-4:scope-5:o3",
+        "index-2018-micro-4:scope-6:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M07-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M03-L07",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.normal",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M07-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "求成本私人信息下的类型产量贝叶斯均衡",
+      "steps": "分别写高/低成本类型及厂商2利润；厂商2对类型按题给概率取期望；联立三种策略并核非负边界与信念一致性。",
+      "selectionEvidence": "先求厂2一元闭环再回两类型最稳；一般矩阵法可以但首次多记号，不能省概率和信念来源。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/37",
+      "courseIds": [
+        "W-M07-L04"
+      ],
+      "scopeIds": [
+        "index-2022-micro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2022-micro-5:scope-1:o1",
+        "index-2022-micro-5:scope-1:o2",
+        "index-2022-micro-5:scope-1:o3",
+        "index-2022-micro-5:scope-1:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M07-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.bayes",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M08-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较公共品私人供给与有效配置并设计受益税",
+      "steps": "私人配置逐人边际贡献最优反应；社会配置纵向加总边际收益并处理零私人品/需求截断；受益税先明确总效用分担解释并合计总成本，不把效率族缩成对称点。",
+      "selectionEvidence": "社会量按同量纵加；私供按逐人BR；受益分税两口径分别算，不编唯一官方答案。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/38",
+      "courseIds": [
+        "W-M08-L01"
+      ],
+      "scopeIds": [
+        "index-2023-micro-4:scope-1",
+        "index-2023-micro-4:scope-2",
+        "index-2024-micro-4:scope-1",
+        "index-2024-micro-4:scope-2",
+        "index-2024-micro-4:scope-3"
+      ],
+      "outputKeys": [
+        "index-2023-micro-4:scope-1:o1",
+        "index-2023-micro-4:scope-1:o2",
+        "index-2023-micro-4:scope-2:o1",
+        "index-2023-micro-4:scope-2:o2",
+        "index-2024-micro-4:scope-1:o1",
+        "index-2024-micro-4:scope-2:o1",
+        "index-2024-micro-4:scope-3:o1",
+        "index-2024-micro-4:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M08-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T06.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M08-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "联立劳动消费与生产求单人经济均衡",
+      "steps": "分别写企业劳动需求、含利润的家庭预算及闲暇效用；市场出清联立w/c/l；回生产函数、时间域和利润归属，不把单人经济当只有消费者。",
+      "selectionEvidence": "先线性企业利润三分支定支持工资，再解家庭一维最优并双清算；无需先教sqrt完整族。必要的一般预算/所有权/支持与清算照教，若后来完整泛化sqrt原族，预留测评身份须据实调整。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/39",
+      "courseIds": [
+        "W-M08-L02"
+      ],
+      "scopeIds": [
+        "index-2023-micro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2023-micro-5:scope-1:o1",
+        "index-2023-micro-5:scope-1:o2",
+        "index-2023-micro-5:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M08-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M01-L07",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M04-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M08-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "核双报告外部性机制的均衡与效率实施",
+      "steps": "按两阶段顺序先求A对报告税的产出反应；报告阶段写双方边际激励含平方罚；联立均衡与社会外部成本条件比较，明确是否实施及边界。",
+      "selectionEvidence": "二次损害例用分段二次收益核全域；原一般须保B生产收益和全报告不等式，不能以FOC一致当实施。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/40",
+      "courseIds": [
+        "W-M08-L03"
+      ],
+      "scopeIds": [
+        "index-2024-micro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2024-micro-5:scope-1:o1",
+        "index-2024-micro-5:scope-1:o2",
+        "index-2024-micro-5:scope-1:o3",
+        "index-2024-micro-5:scope-1:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M08-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-M06-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-M08-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较自由进入船数与社会最优并设计每船税",
+      "steps": "自由进入看每船平均收益，社会看总捕捞边际收益；各自含零船/进入边界；令税后进入条件在社会船数成立解税，核原价与可行域。",
+      "selectionEvidence": "两目标对照后用凹性判船数和税；正内点存在不保证，零/无有限解都须真查。",
+      "source": "资料/教学备课/微观课程实施候选.json#/lessons/41",
+      "courseIds": [
+        "W-M08-L04"
+      ],
+      "scopeIds": [
+        "index-2026-micro-5:scope-1",
+        "index-2026-micro-5:scope-2",
+        "index-2026-micro-5:scope-3"
+      ],
+      "outputKeys": [
+        "index-2026-micro-5:scope-1:o1",
+        "index-2026-micro-5:scope-1:o2",
+        "index-2026-micro-5:scope-2:o1",
+        "index-2026-micro-5:scope-2:o2",
+        "index-2026-micro-5:scope-3:o1",
+        "index-2026-micro-5:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-M08-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L09",
+      "kind": "当前经济任务主方法",
+      "methodName": "先分清总量、可支配收入、储蓄与名义实际口径",
+      "steps": null,
+      "selectionEvidence": "先给钱和时间找位置，后面的消费、货币和政策才能接同一笔量；不从背模型名起手。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/0",
+      "courseIds": [
+        "W-A01-L09"
+      ],
+      "scopeIds": [],
+      "outputKeys": [],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L09",
+      "prerequisites": [
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "用生命周期资源解释消费之谜",
+      "steps": "先说明短期/截面与长期APC事实；用一生资源、工作退休和财富比重解释平滑消费；分别把机制接回事实，不把生命周期假说换成永久收入名词。",
+      "selectionEvidence": "题目要解释不同收入证据，先比较收入中暂时波动与终身资源，五期书题让资源和现金流同时可查。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/1",
+      "courseIds": [
+        "W-A01-L01"
+      ],
+      "scopeIds": [
+        "index-2019-macro-1:scope-1",
+        "index-2021-macro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-macro-1:scope-1:o1",
+        "index-2019-macro-1:scope-1:o2",
+        "index-2019-macro-1:scope-1:o3",
+        "index-2021-macro-5:scope-1:o1",
+        "index-2021-macro-5:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "用永久收入与信息更新解释消费及不可预测变化",
+      "steps": "先分永久与暂时收入再说明平滑消费；随机游走题需理性预期及对应一阶条件，只有新信息修正影响未预见消费变化；两个所求分开写。",
+      "selectionEvidence": "先知道钱能跨期移动，再说明为什么把一元消费从今天移到明天；最后引入未知收入和信息更新，避免一句“理性预期所以随机游走”。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/2",
+      "courseIds": [
+        "W-A01-L02"
+      ],
+      "scopeIds": [
+        "index-2018-macro-1:scope-1",
+        "index-2025-macro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2018-macro-1:scope-1:o1",
+        "index-2018-macro-1:scope-1:o2",
+        "index-2025-macro-1:scope-1:o1",
+        "index-2025-macro-1:scope-1:o2",
+        "index-2025-macro-1:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.conditional",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "建立现金管理模型并求最优货币持有",
+      "steps": "设定提款次数/每次金额、均匀支出与平均余额；列交易费用及利息机会成本并最小化；说明收入/利率/成本比较静态及假设。",
+      "selectionEvidence": "把固定收费和占用利息放在同一时期，次数增加会让前者升、后者降，因此不能只看取款越多现金越少。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/3",
+      "courseIds": [
+        "W-A01-L03"
+      ],
+      "scopeIds": [
+        "index-2018-macro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2018-macro-3:scope-1:o1",
+        "index-2018-macro-3:scope-1:o2",
+        "index-2018-macro-3:scope-1:o3",
+        "index-2018-macro-3:scope-1:o4",
+        "index-2018-macro-3:scope-1:o5"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "按决定量和传导比较货币理论",
+      "steps": "同一比较维度列两理论的需求决定量、持有资产替代和利率作用；再解释速度稳定性与收入价格关系；两组比较对象不可互换。",
+      "selectionEvidence": "先用每种理论回答同一组问题：为何持币、规模由谁定、替代资产如何影响、速度能否固定；这样比较才有共同口径。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/4",
+      "courseIds": [
+        "W-A01-L04"
+      ],
+      "scopeIds": [
+        "index-2018-macro-4:scope-1",
+        "index-2018-macro-4:scope-2"
+      ],
+      "outputKeys": [
+        "index-2018-macro-4:scope-1:o1",
+        "index-2018-macro-4:scope-1:o2",
+        "index-2018-macro-4:scope-1:o3",
+        "index-2018-macro-4:scope-2:o1",
+        "index-2018-macro-4:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "从货币需求推出速度与增长关系",
+      "steps": "先写M/P=需求、V=Y/(M/P)；增长关系用精确离散因子或说明连续近似；k与V互逆，利率未知保持一般项；变化参数比较先固定其他量。",
+      "selectionEvidence": "先写增长因子，能保有限变化精确；再解释为什么教材常将小增长率相加减，防止把8%当唯一精确值。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/5",
+      "courseIds": [
+        "W-A01-L05"
+      ],
+      "scopeIds": [
+        "index-2021-macro-1:scope-1",
+        "index-2021-macro-1:scope-2",
+        "index-2021-macro-1:scope-3",
+        "index-2022-macro-4:scope-1",
+        "index-2022-macro-4:scope-2",
+        "index-2022-macro-4:scope-3"
+      ],
+      "outputKeys": [
+        "index-2021-macro-1:scope-1:o1",
+        "index-2021-macro-1:scope-1:o2",
+        "index-2021-macro-1:scope-2:o1",
+        "index-2021-macro-1:scope-3:o1",
+        "index-2021-macro-1:scope-3:o2",
+        "index-2022-macro-4:scope-1:o1",
+        "index-2022-macro-4:scope-1:o2",
+        "index-2022-macro-4:scope-2:o1",
+        "index-2022-macro-4:scope-3:o1",
+        "index-2022-macro-4:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.growth",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "由基础货币和资产比例求货币供给",
+      "steps": "先将通货占总货币比换为C/D，另认R/D；由B=C+R、M=C+D推乘数；变通货比重再算，不能把C/M直接当C/D。",
+      "selectionEvidence": "先给每笔余额归位，再由比例还原总量，比直接背乘数更容易防分母错误。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/6",
+      "courseIds": [
+        "W-A01-L06"
+      ],
+      "scopeIds": [
+        "index-2023-macro-3:scope-1",
+        "index-2023-macro-3:scope-2",
+        "index-2023-macro-3:scope-3"
+      ],
+      "outputKeys": [
+        "index-2023-macro-3:scope-1:o1",
+        "index-2023-macro-3:scope-2:o1",
+        "index-2023-macro-3:scope-2:o2",
+        "index-2023-macro-3:scope-3:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L07",
+      "kind": "当前经济任务主方法",
+      "methodName": "解释通胀怎样造成实际成本",
+      "steps": "区分预期/非预期通胀及完全指数化；按鞋底、菜单、相对价格/税制/分配等机制解释实际成本，避免把价格都涨当全部资源损失。",
+      "selectionEvidence": "用真实资源损耗与合同再分配两条主线，能判断完全预见或指数化究竟消掉哪一项。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/7",
+      "courseIds": [
+        "W-A01-L07"
+      ],
+      "scopeIds": [
+        "index-2023-macro-4:scope-1"
+      ],
+      "outputKeys": [
+        "index-2023-macro-4:scope-1:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L07",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A01-L08",
+      "kind": "当前经济任务主方法",
+      "methodName": "解释通缩稳定效应并限定适用范围",
+      "steps": "从价格下降提高实际余额及可能的财富/利率渠道接支出产出；声明名义供给、债务与预期条件；不能以稳定效应否认债务通缩。",
+      "selectionEvidence": "同一降价同时改变现金购买力、债务负担和预期实际融资成本，先逐条算机制，不能看M/P一项就断总Y。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/8",
+      "courseIds": [
+        "W-A01-L08"
+      ],
+      "scopeIds": [
+        "index-2026-macro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2026-macro-1:scope-1:o1",
+        "index-2026-macro-1:scope-1:o2",
+        "index-2026-macro-1:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A01-L08",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A02-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较固定利率与货币约束下的财政乘数",
+      "steps": "写商品市场均衡并分固定利率与全经济闭合；平衡预算把dG=dT一次代入；节俭题先算均衡收入再核实现储蓄，意愿与实现分开。",
+      "selectionEvidence": "先从商品市场看哪笔净支出变化，再查货币市场是否抬高利率；不直接背平衡预算乘数永远1。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/9",
+      "courseIds": [
+        "W-A02-L01"
+      ],
+      "scopeIds": [
+        "index-2019-macro-2:scope-1",
+        "index-2020-macro-1:scope-1",
+        "index-2020-macro-1:scope-2",
+        "index-2026-macro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-macro-2:scope-1:o1",
+        "index-2019-macro-2:scope-1:o2",
+        "index-2020-macro-1:scope-1:o1",
+        "index-2020-macro-1:scope-1:o2",
+        "index-2020-macro-1:scope-2:o1",
+        "index-2020-macro-1:scope-2:o2",
+        "index-2026-macro-2:scope-1:o1",
+        "index-2026-macro-2:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A02-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A02-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "由题给联立系统判断政策方向与边界",
+      "steps": "逐式全微分且保题给偏导符号；联立求行列式与响应；分实际/名义利率、可支配收入需求和投资反馈；最后按题问解符号/阈值，不套标准LM符号。",
+      "selectionEvidence": "原问有非标准偏导，先照题把每个输入变化写全，再判断分母与方向，避免套一张标准图盖掉原符号。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/10",
+      "courseIds": [
+        "W-A02-L02"
+      ],
+      "scopeIds": [
+        "index-2020-macro-3:scope-1",
+        "index-2023-macro-1:scope-1",
+        "index-2025-macro-2:scope-1",
+        "index-2026-macro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2020-macro-3:scope-1:o1",
+        "index-2020-macro-3:scope-1:o2",
+        "index-2020-macro-3:scope-1:o3",
+        "index-2023-macro-1:scope-1:o1",
+        "index-2025-macro-2:scope-1:o1",
+        "index-2025-macro-2:scope-1:o2",
+        "index-2026-macro-2:scope-2:o1",
+        "index-2026-macro-2:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A02-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A02-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较内生税收与外生税收下IS陡峭度",
+      "steps": "在相同局部点微分IS；分别保留或去掉T′项解di/dY；固定其他偏导比较绝对斜率，并说明不能跨不同均衡点机械比较。",
+      "selectionEvidence": "先做复合税后收入导数，再看维持商品均衡所需利率变化；不是看T字母多一个就猜更陡。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/11",
+      "courseIds": [
+        "W-A02-L03"
+      ],
+      "scopeIds": [
+        "index-2024-macro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2024-macro-2:scope-1:o1",
+        "index-2024-macro-2:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A02-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A02-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "从利率盯住或陷阱推出LM与AD关系",
+      "steps": "先写利率盯住或陷阱承诺在i/Y坐标的关系；再把价格变动如何/是否影响实际余额与支出接AD；供给闭合另列，不混水平/竖直坐标。",
+      "selectionEvidence": "先确定价格改变时央行实际守哪个量，再问利率能不能变化，最后才画AD。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/12",
+      "courseIds": [
+        "W-A02-L04"
+      ],
+      "scopeIds": [
+        "index-2019-macro-3:scope-1",
+        "index-2019-macro-3:scope-2",
+        "index-2021-macro-2:scope-1",
+        "index-2021-macro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2019-macro-3:scope-1:o1",
+        "index-2019-macro-3:scope-1:o2",
+        "index-2019-macro-3:scope-1:o3",
+        "index-2019-macro-3:scope-2:o1",
+        "index-2019-macro-3:scope-2:o2",
+        "index-2019-macro-3:scope-2:o3",
+        "index-2021-macro-2:scope-1:o1",
+        "index-2021-macro-2:scope-1:o2",
+        "index-2021-macro-2:scope-2:o1",
+        "index-2021-macro-2:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A02-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A02-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "解释储蓄冲击的古典可贷资金调整",
+      "steps": "古典模型先固定充分就业产出；储蓄意愿变化经可贷资金利率调整投资；与交叉模型收入调整并列条件后回答是否有悖论。",
+      "selectionEvidence": "这次改的是整个闭合：让利率调投资，不再让收入下降抵消意愿；所以先声明供给和出清条件。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/13",
+      "courseIds": [
+        "W-A02-L05"
+      ],
+      "scopeIds": [
+        "index-2020-macro-1:scope-3"
+      ],
+      "outputKeys": [
+        "index-2020-macro-1:scope-3:o1",
+        "index-2020-macro-1:scope-3:o2",
+        "index-2020-macro-1:scope-3:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A02-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A02-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "从加速投资关系推导产出递推并判断稳定",
+      "steps": "把消费及加速投资代入核算式，保留G/NX时变项；整理Y_t对Y_(t−1)系数；齐次稳定核绝对值，不从一条特殊外生路径判系统稳定。",
+      "selectionEvidence": "先把所有当期Y搬同一边，否则会把本题误当滞后消费的标准乘数加速数模型。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/14",
+      "courseIds": [
+        "W-A02-L06"
+      ],
+      "scopeIds": [
+        "index-2026-macro-3:scope-1",
+        "index-2026-macro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2026-macro-3:scope-1:o1",
+        "index-2026-macro-3:scope-1:o2",
+        "index-2026-macro-3:scope-2:o1",
+        "index-2026-macro-3:scope-2:o2",
+        "index-2026-macro-3:scope-2:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A02-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.history",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较跨币种借贷收益及可识别通胀",
+      "steps": "名义利差拆实际利率与预期通胀差；汇率方向先定义，再把跨币种本金本息统一到同币种；无实际利率不能分别定两国通胀水平。",
+      "selectionEvidence": "先明确还款用哪种货币，才能看名义利差是否真利润；仅比5与2的数字没把兑换成本算全。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/15",
+      "courseIds": [
+        "W-A03-L01"
+      ],
+      "scopeIds": [
+        "index-2018-macro-2:scope-1",
+        "index-2018-macro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2018-macro-2:scope-1:o1",
+        "index-2018-macro-2:scope-1:o2",
+        "index-2018-macro-2:scope-1:o3",
+        "index-2018-macro-2:scope-2:o1",
+        "index-2018-macro-2:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L05",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "从全球储蓄投资变化传到小国贸易与汇率",
+      "steps": "先在世界S/I图确定外生世界利率变化，再小国固定其储蓄条件看投资和NX；由NX与汇率关系推方向，不能用小国决定世界利率。",
+      "selectionEvidence": "先确定冲击是本国还是世界，谁的利率会动；再用储蓄投资的差额决定需要什么净出口，不用只背升贬值。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/16",
+      "courseIds": [
+        "W-A03-L02"
+      ],
+      "scopeIds": [
+        "index-2020-macro-2:scope-1",
+        "index-2023-macro-2:scope-1",
+        "index-2023-macro-2:scope-2",
+        "index-2023-macro-2:scope-3"
+      ],
+      "outputKeys": [
+        "index-2020-macro-2:scope-1:o1",
+        "index-2020-macro-2:scope-1:o2",
+        "index-2023-macro-2:scope-1:o1",
+        "index-2023-macro-2:scope-2:o1",
+        "index-2023-macro-2:scope-3:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A02-L05",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较世界利率上升在两汇率制度下的传导",
+      "steps": "浮动汇率固定实际货币供给，先由LM推Y再由IS推e/NX；固定汇率由IS推Y并由央行调整M守汇率；世界利率作用不可只看投资。",
+      "selectionEvidence": "先由制度决定哪条市场关系钉住Y或e，再把投资变化与净出口凑回商品均衡。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/17",
+      "courseIds": [
+        "W-A03-L03"
+      ],
+      "scopeIds": [
+        "index-2020-macro-2:scope-2",
+        "index-2020-macro-2:scope-3"
+      ],
+      "outputKeys": [
+        "index-2020-macro-2:scope-2:o1",
+        "index-2020-macro-2:scope-2:o2",
+        "index-2020-macro-2:scope-2:o3",
+        "index-2020-macro-2:scope-2:o4",
+        "index-2020-macro-2:scope-3:o1",
+        "index-2020-macro-2:scope-3:o2",
+        "index-2020-macro-2:scope-3:o3",
+        "index-2020-macro-2:scope-3:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A03-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A02-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较减税在可支配收入货币需求下的开放经济效果",
+      "steps": "货币需求用Y−T；先写减税对IS及LM两边的作用；按固定/浮动各自承诺闭合，逐支列Y变化，不能套只依赖Y的标准结论。",
+      "selectionEvidence": "先让学生看到只有LM括号里的收入口径改了，浮动财政结论就会变；不能只凭“MF财政”背不变。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/18",
+      "courseIds": [
+        "W-A03-L04"
+      ],
+      "scopeIds": [
+        "index-2022-macro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2022-macro-3:scope-1:o1",
+        "index-2022-macro-3:scope-1:o2",
+        "index-2022-macro-3:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A03-L03",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较贸易保护在浮动与固定汇率下的最终影响",
+      "steps": "贸易保护先是给定汇率的NX曲线位移；浮动用货币市场定Y再求汇率抵消，固定汇率让货币量内生；最终NX不是初始冲击本身。",
+      "selectionEvidence": "先把政策写成同e处NX函数增加τ，再用制度决定汇率是否能抵消；不把函数上移和最终净出口混同。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/19",
+      "courseIds": [
+        "W-A03-L05"
+      ],
+      "scopeIds": [
+        "index-2024-macro-3:scope-1",
+        "index-2024-macro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2024-macro-3:scope-1:o1",
+        "index-2024-macro-3:scope-1:o2",
+        "index-2024-macro-3:scope-1:o3",
+        "index-2024-macro-3:scope-2:o1",
+        "index-2024-macro-3:scope-2:o2",
+        "index-2024-macro-3:scope-2:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A03-L03",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "设计保持产出汇率而提高投资的政策组合",
+      "steps": "目标先写dY=de=0和dI>0；由投资利率关系确定di；用LM选M，用国际流量与NX选贸易变化，再用IS选财政变化并联立回核三目标。",
+      "selectionEvidence": "先由目标I增反推i需降多少，再顺着CF→NX→贸易工具和预算→财政→LM供币依次闭合。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/20",
+      "courseIds": [
+        "W-A03-L06"
+      ],
+      "scopeIds": [
+        "index-2025-macro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2025-macro-3:scope-1:o1",
+        "index-2025-macro-3:scope-1:o2",
+        "index-2025-macro-3:scope-1:o3",
+        "index-2025-macro-3:scope-1:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A02-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A03-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A03-L07",
+      "kind": "当前经济任务主方法",
+      "methodName": "按实际守汇率承诺分析财政扩张",
+      "steps": "以实际守住目标汇率承诺确定闭合而非题头浮动名词；NX与CF关系约束利率，再由IS与内生M推Y与NX；保CF常规斜率的采用条件。",
+      "selectionEvidence": "先以更具体的政策承诺定de，再用外汇清算定di，最后求Y和供币；不被题头标签带跑。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/21",
+      "courseIds": [
+        "W-A03-L07"
+      ],
+      "scopeIds": [
+        "index-2026-macro-4:scope-1"
+      ],
+      "outputKeys": [
+        "index-2026-macro-4:scope-1:o1",
+        "index-2026-macro-4:scope-1:o2",
+        "index-2026-macro-4:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A03-L07",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A03-L06",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "由企业定价和聚合推导短期供给",
+      "steps": "分黏性企业预期定价与灵活企业当期定价；按占比聚合价格并整理产出意外项；核参数与坐标后得SRAS，不能直接报式省聚合。",
+      "selectionEvidence": "先从企业为何调价讲起，才能知道意外价格与产出相连；不以另一个黏性工资模型替题。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/22",
+      "courseIds": [
+        "W-A04-L01"
+      ],
+      "scopeIds": [
+        "index-2022-macro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2022-macro-1:scope-1:o1",
+        "index-2022-macro-1:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L01",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A02-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "把供给意外转换为通胀失业关系",
+      "steps": "对数价格减上期价格转为通胀及预期通胀；用额外奥肯关系把产出缺口转失业缺口；说明系数与采用桥梁，不冒全部原给。",
+      "selectionEvidence": "先把价格“意外”转换为本期通胀相对预期的意外，再把缺口从产出量换成失业率；两个桥都要落纸。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/23",
+      "courseIds": [
+        "W-A04-L02"
+      ],
+      "scopeIds": [
+        "index-2021-macro-4:scope-1"
+      ],
+      "outputKeys": [
+        "index-2021-macro-4:scope-1:o1",
+        "index-2021-macro-4:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A04-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T07.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L07",
+      "kind": "当前经济任务主方法",
+      "methodName": "从就业失业流动证明自然率与收敛",
+      "steps": "先写就业到失业与失业到就业两流量；得失业率递推、稳态和偏差系数；核s/f概率、总劳动力条件及边界下收敛/振荡。",
+      "selectionEvidence": "先算失业人数每期进多少出多少，再谈流量平衡；仅解一个固定点还没证明会收敛。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/24",
+      "courseIds": [
+        "W-A04-L07"
+      ],
+      "scopeIds": [
+        "index-2021-macro-3:scope-1"
+      ],
+      "outputKeys": [
+        "index-2021-macro-3:scope-1:o1",
+        "index-2021-macro-3:scope-1:o2",
+        "index-2021-macro-3:scope-1:o3"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L07",
+      "prerequisites": [
+        {
+          "id": "TOOL:T09.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "解释失业滞后并条件化计算牺牲率和长期关系",
+      "steps": "先说明失业滞后使自然率依赖历史；牺牲率须明确累计缺口与通胀变化及额外奥肯系数；长期关系按路径与历史闭合，不编唯一数字。",
+      "selectionEvidence": "先用固定自然率教材参照认PC对象，再看原自然率跟着历史动，才知道为什么常用4并非无条件唯一答案。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/25",
+      "courseIds": [
+        "W-A04-L03"
+      ],
+      "scopeIds": [
+        "index-2022-macro-2:scope-1",
+        "index-2022-macro-2:scope-2",
+        "index-2022-macro-2:scope-3"
+      ],
+      "outputKeys": [
+        "index-2022-macro-2:scope-1:o1",
+        "index-2022-macro-2:scope-2:o1",
+        "index-2022-macro-2:scope-2:o2",
+        "index-2022-macro-2:scope-3:o1",
+        "index-2022-macro-2:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A04-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.history",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "比较规则福利并检验可信通胀承诺",
+      "steps": "按政府承诺/居民预期/事后选择顺序；分别求规则与相机抉择的π/u/W；再检预期一致与事后偏离动机；可信承诺须可实施。",
+      "selectionEvidence": "先给定居民预期求政府真实最优，再让预期与实际相容；先相等会把制造意外的动机抹掉。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/26",
+      "courseIds": [
+        "W-A04-L04"
+      ],
+      "scopeIds": [
+        "index-2019-macro-4:scope-1",
+        "index-2019-macro-4:scope-2"
+      ],
+      "outputKeys": [
+        "index-2019-macro-4:scope-1:o1",
+        "index-2019-macro-4:scope-1:o2",
+        "index-2019-macro-4:scope-1:o3",
+        "index-2019-macro-4:scope-1:o4",
+        "index-2019-macro-4:scope-1:o5",
+        "index-2019-macro-4:scope-2:o1",
+        "index-2019-macro-4:scope-2:o2",
+        "index-2019-macro-4:scope-2:o3",
+        "index-2019-macro-4:scope-2:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A04-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T12.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "由反馈规则推导DAD并检验稳定后果",
+      "steps": "先公开处理γ/r及目标产出符号；代费雪与政策规则消去利率得DAD；泰勒总响应1+θπ与额外项区分；动态稳定再联供给预期求特征条件。",
+      "selectionEvidence": "先用费雪和预期消掉实际利率，再联立供给比较扰动；每一步有输入，不能一张向上DAD图证明全部动态。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/27",
+      "courseIds": [
+        "W-A04-L05"
+      ],
+      "scopeIds": [
+        "index-2020-macro-4:scope-1",
+        "index-2020-macro-4:scope-2",
+        "index-2020-macro-4:scope-3"
+      ],
+      "outputKeys": [
+        "index-2020-macro-4:scope-1:o1",
+        "index-2020-macro-4:scope-1:o2",
+        "index-2020-macro-4:scope-2:o1",
+        "index-2020-macro-4:scope-2:o2",
+        "index-2020-macro-4:scope-2:o3",
+        "index-2020-macro-4:scope-3:o1",
+        "index-2020-macro-4:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A02-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A04-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.history",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A04-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "分析需求供给冲击的长短期政策结果",
+      "steps": "先声明古典/极端凯恩斯/黏性短期供给设定；分别找需求与自然产出变化；每问逐交短长期结果，价格方向冲突时保不定；失业用奥肯、实际利率另核闭合。",
+      "selectionEvidence": "先按原冲击定AD、SRAS、LRAS哪条变，再找交点，最后用奥肯或费雪回所求，不能只画箭头。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/28",
+      "courseIds": [
+        "W-A04-L06"
+      ],
+      "scopeIds": [
+        "index-2019-macro-2:scope-2",
+        "index-2019-macro-2:scope-3",
+        "index-2024-macro-4:scope-1",
+        "index-2024-macro-4:scope-2",
+        "index-2024-macro-4:scope-3",
+        "index-2025-macro-4:scope-1",
+        "index-2025-macro-4:scope-2",
+        "index-2025-macro-4:scope-3"
+      ],
+      "outputKeys": [
+        "index-2019-macro-2:scope-2:o1",
+        "index-2019-macro-2:scope-2:o2",
+        "index-2019-macro-2:scope-2:o3",
+        "index-2019-macro-2:scope-2:o4",
+        "index-2019-macro-2:scope-3:o1",
+        "index-2019-macro-2:scope-3:o2",
+        "index-2019-macro-2:scope-3:o3",
+        "index-2019-macro-2:scope-3:o4",
+        "index-2024-macro-4:scope-1:o1",
+        "index-2024-macro-4:scope-1:o2",
+        "index-2024-macro-4:scope-1:o3",
+        "index-2024-macro-4:scope-1:o4",
+        "index-2024-macro-4:scope-2:o1",
+        "index-2024-macro-4:scope-2:o2",
+        "index-2024-macro-4:scope-3:o1",
+        "index-2024-macro-4:scope-3:o2",
+        "index-2025-macro-4:scope-1:o1",
+        "index-2025-macro-4:scope-1:o2",
+        "index-2025-macro-4:scope-2:o1",
+        "index-2025-macro-4:scope-2:o2",
+        "index-2025-macro-4:scope-2:o3",
+        "index-2025-macro-4:scope-2:o4",
+        "index-2025-macro-4:scope-3:o1",
+        "index-2025-macro-4:scope-3:o2",
+        "index-2025-macro-4:scope-3:o3",
+        "index-2025-macro-4:scope-3:o4",
+        "index-2025-macro-4:scope-3:o5"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A04-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A02-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A04-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TEACH:W-A04-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L01",
+      "kind": "当前经济任务主方法",
+      "methodName": "从总量生产与资本积累导出正确尺度动态",
+      "steps": "总量规模报酬不变才可除L或AL；按实际分母求导保人口/技术稀释项；源大小写及折旧符号冲突明确采用解释，不能无声改题。",
+      "selectionEvidence": "先知道分母是什么，才能判断“不变”的是哪一个量。先用齐次性消去规模，再对比率求导，避免背错n/g。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/29",
+      "courseIds": [
+        "W-A05-L01"
+      ],
+      "scopeIds": [
+        "index-2018-macro-5:scope-1",
+        "index-2018-macro-5:scope-2",
+        "index-2022-macro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2018-macro-5:scope-1:o1",
+        "index-2018-macro-5:scope-1:o2",
+        "index-2018-macro-5:scope-2:o1",
+        "index-2018-macro-5:scope-2:o2",
+        "index-2022-macro-5:scope-1:o1",
+        "index-2022-macro-5:scope-1:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L01",
+      "prerequisites": [
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T01.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T10.scale",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L02",
+      "kind": "当前经济任务主方法",
+      "methodName": "求连续增长稳态并证明存在唯一与收敛",
+      "steps": "由k动态写净投资函数；先核存在、唯一及初值域，再作正负号收敛；具体CD稳态及失业比较静态另代；稻田条件须配其他假设。",
+      "selectionEvidence": "一个代数根不能自动证明经济会走到它。先解正稳态，再用平均产出f(k)/k的单调性核唯一和方向。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/30",
+      "courseIds": [
+        "W-A05-L02"
+      ],
+      "scopeIds": [
+        "index-2018-macro-5:scope-3",
+        "index-2018-macro-5:scope-4",
+        "index-2019-macro-5:scope-1",
+        "index-2024-macro-5:scope-1",
+        "index-2024-macro-5:scope-2"
+      ],
+      "outputKeys": [
+        "index-2018-macro-5:scope-3:o1",
+        "index-2018-macro-5:scope-3:o2",
+        "index-2018-macro-5:scope-4:o1",
+        "index-2018-macro-5:scope-4:o2",
+        "index-2019-macro-5:scope-1:o1",
+        "index-2019-macro-5:scope-1:o2",
+        "index-2019-macro-5:scope-1:o3",
+        "index-2024-macro-5:scope-1:o1",
+        "index-2024-macro-5:scope-2:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L02",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T10.scale",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L03",
+      "kind": "当前经济任务主方法",
+      "methodName": "求资本完整时间路径并解释趋向",
+      "steps": "先用幂变换把资本方程转为线性动态；解齐次/常数项并代给定初值；回原微分式及正值域，最后说明长期趋向。",
+      "selectionEvidence": "√k与k同时出现，令z=√k可把两项分别化为常数强迫项和z；时变s必须原样保留，不能偷换常数。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/31",
+      "courseIds": [
+        "W-A05-L03"
+      ],
+      "scopeIds": [
+        "index-2019-macro-5:scope-3"
+      ],
+      "outputKeys": [
+        "index-2019-macro-5:scope-3:o1",
+        "index-2019-macro-5:scope-3:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L03",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T10.ode",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L04",
+      "kind": "当前经济任务主方法",
+      "methodName": "求黄金律并与给定储蓄稳态比较",
+      "steps": "稳态消费f(k)减维持资本项最大化得黄金律；给定储蓄稳态另算；比较需储蓄率/参数条件，不称所有稳态自动在黄金律一侧。",
+      "selectionEvidence": "求消费最大，先用稳态资源约束消去投资；只解sf=hk得到的是给定s的稳态，不是消费最优。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/32",
+      "courseIds": [
+        "W-A05-L04"
+      ],
+      "scopeIds": [
+        "index-2018-macro-5:scope-5",
+        "index-2019-macro-5:scope-2",
+        "index-2024-macro-5:scope-3"
+      ],
+      "outputKeys": [
+        "index-2018-macro-5:scope-5:o1",
+        "index-2018-macro-5:scope-5:o2",
+        "index-2018-macro-5:scope-5:o3",
+        "index-2019-macro-5:scope-2:o1",
+        "index-2019-macro-5:scope-2:o2",
+        "index-2024-macro-5:scope-3:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L04",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L05",
+      "kind": "当前经济任务主方法",
+      "methodName": "求离散资本迭代、不动点和稳定分支",
+      "steps": "离散资本积累除下一期有效劳动，保精确(1+g)(1+n)分母；解不动点；分别核α=0/1、零储蓄与内部参数，稳定看|T′|。",
+      "selectionEvidence": "先统一分母，才不会把总量固定点误当人均固定点。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/33",
+      "courseIds": [
+        "W-A05-L05"
+      ],
+      "scopeIds": [
+        "index-2020-macro-5:scope-1",
+        "index-2020-macro-5:scope-2"
+      ],
+      "outputKeys": [
+        "index-2020-macro-5:scope-1:o1",
+        "index-2020-macro-5:scope-1:o2",
+        "index-2020-macro-5:scope-2:o1",
+        "index-2020-macro-5:scope-2:o2",
+        "index-2020-macro-5:scope-2:o3",
+        "index-2020-macro-5:scope-2:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L05",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L01",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T09.nonlinear",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L06",
+      "kind": "当前经济任务主方法",
+      "methodName": "在平衡增长路径上比较技术进步的弹性与有限变化",
+      "steps": "对稳态平衡式隐式求导后转换为g弹性；有限变化只有在足够结构如常弹性假设下可积分/直接比较；区分有效人均与人均和局部百分比。",
+      "selectionEvidence": "目标是变化比率，隐式微分可保留一般f，不偷加CD。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/34",
+      "courseIds": [
+        "W-A05-L06"
+      ],
+      "scopeIds": [
+        "index-2023-macro-5:scope-1",
+        "index-2023-macro-5:scope-2"
+      ],
+      "outputKeys": [
+        "index-2023-macro-5:scope-1:o1",
+        "index-2023-macro-5:scope-2:o1"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L06",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T04.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.scaling",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.growth",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L07",
+      "kind": "当前经济任务主方法",
+      "methodName": "在固定资源约束下证明平衡路径并讨论停滞",
+      "steps": "按固定资源生产式构造适当规模变换；解平衡增长条件并核正根存在唯一与稳定；总产出增长率接回资源有限是否必停滞，保s=0等分支。",
+      "selectionEvidence": "找尺度的目的就是让变化的总量生产转成固定函数。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/35",
+      "courseIds": [
+        "W-A05-L07"
+      ],
+      "scopeIds": [
+        "index-2025-macro-5:scope-1",
+        "index-2025-macro-5:scope-2"
+      ],
+      "outputKeys": [
+        "index-2025-macro-5:scope-1:o1",
+        "index-2025-macro-5:scope-1:o2",
+        "index-2025-macro-5:scope-1:o3",
+        "index-2025-macro-5:scope-1:o4",
+        "index-2025-macro-5:scope-2:o1",
+        "index-2025-macro-5:scope-2:o2"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L07",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T10.scale",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T11.base",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.growth",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "ROUTE:W-A05-L08",
+      "kind": "当前经济任务主方法",
+      "methodName": "判断非稻田技术下持续增长与临界等号",
+      "steps": "先推k动态或f(k)/k；比较长期线性产出系数与稀释折旧；临界等号区分无界增长与正长期率，退化参数和源技术解释分别交代。",
+      "selectionEvidence": "先看每单位资本能生产多少，才能比较储蓄与稀释。",
+      "source": "资料/教学备课/宏观课程实施候选.json#/lessons/36",
+      "courseIds": [
+        "W-A05-L08"
+      ],
+      "scopeIds": [
+        "index-2022-macro-5:scope-2",
+        "index-2022-macro-5:scope-3",
+        "index-2022-macro-5:scope-4",
+        "index-2026-macro-5:scope-1"
+      ],
+      "outputKeys": [
+        "index-2022-macro-5:scope-2:o1",
+        "index-2022-macro-5:scope-2:o2",
+        "index-2022-macro-5:scope-3:o1",
+        "index-2022-macro-5:scope-3:o2",
+        "index-2022-macro-5:scope-4:o1",
+        "index-2022-macro-5:scope-4:o2",
+        "index-2026-macro-5:scope-1:o1",
+        "index-2026-macro-5:scope-1:o2",
+        "index-2026-macro-5:scope-1:o3",
+        "index-2026-macro-5:scope-1:o4"
+      ],
+      "necessaryMeaning": "按该任务适用主线执行；只取本问必要步骤，不把整课每种替代证明全强加",
+      "actualEvent": "TEACH:W-A05-L08",
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A05-L02",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T10.scale",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.base:powers",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:budget",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T08.growth",
+          "gapDays": 0
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "gapDays": 0
+        }
+      ]
+    },
+    {
+      "methodId": "TOOL:T01.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "分清谁选择、量的对象、单位和函数输入",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/0",
+      "courseUseCandidates": [
+        "W-M05-L06",
+        "W-A01-L09",
+        "W-A01-L01",
+        "W-A01-L04",
+        "W-A01-L07",
+        "W-A01-L08",
+        "W-A02-L04",
+        "W-A02-L05",
+        "W-A03-L03",
+        "W-A03-L05",
+        "W-A04-L01",
+        "W-A04-L02",
+        "W-A04-L06",
+        "W-A05-L01"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T01.base",
+          "day": 1,
+          "minutes": 30,
+          "prerequisites": []
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T02.base:budget",
+        "TEACH:W-A01-L09",
+        "TEACH:W-A01-L08",
+        "TOOL:T02.base:parameter",
+        "TEACH:W-A02-L05",
+        "TEACH:W-A02-L04",
+        "TEACH:W-A03-L03",
+        "TOOL:T02.base:root",
+        "TOOL:T11.base",
+        "TEACH:W-A03-L05",
+        "TEACH:W-A05-L01",
+        "TEACH:W-A04-L01",
+        "TEACH:W-A04-L02",
+        "TEACH:W-A01-L07",
+        "TEACH:W-A04-L06",
+        "TEACH:W-A01-L01",
+        "TEACH:W-M05-L06",
+        "TEACH:W-A01-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T02.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "保留可行范围，合法移项、除数与验根",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/1",
+      "courseUseCandidates": [
+        "W-M01-L01",
+        "W-M01-L05",
+        "W-M02-L04",
+        "W-M02-L05",
+        "W-M03-L05",
+        "W-M04-L01",
+        "W-M04-L02",
+        "W-M05-L03",
+        "W-M05-L04",
+        "W-M06-L01",
+        "W-M06-L02",
+        "W-M07-L04",
+        "W-M08-L02",
+        "W-M08-L04",
+        "W-A01-L09",
+        "W-A01-L01",
+        "W-A01-L02",
+        "W-A01-L03",
+        "W-A01-L05",
+        "W-A01-L06",
+        "W-A01-L08",
+        "W-A02-L01",
+        "W-A02-L02",
+        "W-A02-L03",
+        "W-A02-L05",
+        "W-A02-L06",
+        "W-A03-L01",
+        "W-A03-L02",
+        "W-A03-L04",
+        "W-A03-L06",
+        "W-A03-L07",
+        "W-A04-L01",
+        "W-A04-L02",
+        "W-A04-L03",
+        "W-A04-L04",
+        "W-A04-L05",
+        "W-A04-L06",
+        "W-A05-L01",
+        "W-A05-L02",
+        "W-A05-L04",
+        "W-A05-L05",
+        "W-A05-L08"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T02.base:budget",
+          "day": 1,
+          "minutes": 30,
+          "prerequisites": [
+            {
+              "id": "TOOL:T01.base",
+              "gapDays": 0
+            }
+          ]
+        },
+        {
+          "id": "TOOL:T02.base:parameter",
+          "day": 2,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T01.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            }
+          ]
+        },
+        {
+          "id": "TOOL:T02.base:root",
+          "day": 5,
+          "minutes": 15,
+          "prerequisites": [
+            {
+              "id": "TOOL:T01.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T08.base:powers",
+        "TEACH:W-M01-L01",
+        "TEACH:W-A01-L09",
+        "TEACH:W-A01-L06",
+        "TEACH:W-A01-L08",
+        "TOOL:T02.base:parameter",
+        "TOOL:T03.base:rate-power-chain-second",
+        "TEACH:W-M04-L01",
+        "TOOL:T07.base",
+        "TEACH:W-A02-L01",
+        "TEACH:W-A02-L02",
+        "TEACH:W-A02-L05",
+        "TEACH:W-A03-L02",
+        "TOOL:T08.base:log-domain",
+        "TOOL:T03.base:product-quotient",
+        "TEACH:W-M04-L02",
+        "TOOL:T07.series",
+        "TEACH:W-A02-L03",
+        "TOOL:T02.base:root",
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L06",
+        "TEACH:W-M03-L07",
+        "TEACH:W-M03-L05",
+        "TEACH:W-A01-L05",
+        "TEACH:W-A03-L01",
+        "TOOL:T11.base",
+        "TEACH:W-A03-L04",
+        "TEACH:W-M03-L04",
+        "TEACH:W-A03-L06",
+        "TEACH:W-A03-L07",
+        "TOOL:T09.base",
+        "TEACH:W-A05-L01",
+        "TEACH:W-A05-L05",
+        "TEACH:W-A05-L02",
+        "TEACH:W-A05-L04",
+        "TEACH:W-A02-L06",
+        "TEACH:W-A04-L01",
+        "TEACH:W-A04-L02",
+        "TEACH:W-A05-L08",
+        "TEACH:W-A04-L03",
+        "TEACH:W-A04-L06",
+        "TEACH:W-M02-L04",
+        "TEACH:W-M02-L05",
+        "TEACH:W-A04-L05",
+        "TEACH:W-A01-L01",
+        "TEACH:W-M06-L01",
+        "TEACH:W-M05-L04",
+        "TEACH:W-M08-L04",
+        "TEACH:W-M06-L02",
+        "TEACH:W-A01-L03",
+        "TEACH:W-M07-L04",
+        "TEACH:W-M08-L02",
+        "TEACH:W-A01-L02",
+        "TEACH:W-M05-L03",
+        "TEACH:W-M01-L05",
+        "TEACH:W-M03-L02",
+        "TEACH:W-A04-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T03.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "把局部变化率接到求导、二阶与乘商操作",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/2",
+      "courseUseCandidates": [
+        "W-M01-L07",
+        "W-M03-L01",
+        "W-M03-L02",
+        "W-M03-L04",
+        "W-M03-L06",
+        "W-M04-L04",
+        "W-M05-L01",
+        "W-M05-L03",
+        "W-M06-L02",
+        "W-M07-L01",
+        "W-M08-L02",
+        "W-M08-L04",
+        "W-A01-L03",
+        "W-A05-L04"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T03.base:rate-power-chain-second",
+          "day": 2,
+          "minutes": 70,
+          "prerequisites": [
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T02.base:parameter",
+              "gapDays": 0
+            }
+          ]
+        },
+        {
+          "id": "TOOL:T03.base:product-quotient",
+          "day": 3,
+          "minutes": 35,
+          "prerequisites": [
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T05.base:closed-candidates",
+        "TOOL:T04.base",
+        "TOOL:T06.base",
+        "TOOL:T03.base:product-quotient",
+        "TOOL:T05.base:open-domain",
+        "TOOL:T03.logexp",
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L06",
+        "TOOL:T11.base",
+        "TEACH:W-M03-L04",
+        "TOOL:T09.nonlinear",
+        "TOOL:T10.scale",
+        "TEACH:W-A05-L04",
+        "TEACH:W-M02-L06",
+        "TOOL:T10.ode",
+        "TEACH:W-M04-L04",
+        "TOOL:T06.log",
+        "TEACH:W-M05-L01",
+        "TEACH:W-M01-L07",
+        "TEACH:W-M08-L04",
+        "TEACH:W-M06-L02",
+        "TEACH:W-A01-L03",
+        "TEACH:W-M08-L02",
+        "TEACH:W-M05-L03",
+        "TOOL:T03.taylor",
+        "TEACH:W-M03-L02",
+        "TEACH:W-M07-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T05.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "区分有上界、取到最大与只找到候选",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/3",
+      "courseUseCandidates": [
+        "W-M01-L01",
+        "W-M01-L03",
+        "W-M01-L05",
+        "W-M01-L06",
+        "W-M01-L07",
+        "W-M02-L02",
+        "W-M03-L04",
+        "W-M03-L06",
+        "W-M04-L01",
+        "W-M04-L02",
+        "W-M04-L03",
+        "W-M05-L02",
+        "W-M05-L05",
+        "W-M06-L03",
+        "W-M06-L04",
+        "W-M07-L02",
+        "W-M07-L03",
+        "W-M08-L01",
+        "W-M08-L03",
+        "W-M08-L04",
+        "W-M02-L06",
+        "W-A01-L02",
+        "W-A01-L03",
+        "W-A04-L04",
+        "W-A05-L04"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T05.base:closed-candidates",
+          "day": 2,
+          "minutes": 20,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        },
+        {
+          "id": "TOOL:T05.base:open-domain",
+          "day": 5,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M04-L01",
+        "TEACH:W-M04-L02",
+        "TEACH:W-M03-L06",
+        "TEACH:W-M03-L04",
+        "TEACH:W-A05-L04",
+        "TOOL:T05.multiplier",
+        "TEACH:W-M02-L06",
+        "TEACH:W-M01-L03",
+        "TEACH:W-M02-L02",
+        "TEACH:W-M04-L03",
+        "TOOL:T12.base",
+        "TEACH:W-M05-L05",
+        "TEACH:W-M01-L07",
+        "TEACH:W-M05-L02",
+        "TEACH:W-M08-L04",
+        "TEACH:W-M08-L03",
+        "TEACH:W-M06-L03",
+        "TEACH:W-M08-L01",
+        "TEACH:W-M07-L03",
+        "TEACH:W-A01-L03",
+        "TEACH:W-M06-L04",
+        "TEACH:W-A01-L02",
+        "TEACH:W-M01-L06",
+        "TEACH:W-M07-L02",
+        "TEACH:W-M01-L05",
+        "TEACH:W-A04-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T08.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "正实幂、自然对数及原效用刻度",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/4",
+      "courseUseCandidates": [
+        "W-M01-L01",
+        "W-M01-L02",
+        "W-M01-L03",
+        "W-M01-L04",
+        "W-M01-L05",
+        "W-M03-L01",
+        "W-M03-L02",
+        "W-M04-L02",
+        "W-M03-L07",
+        "W-A01-L05",
+        "W-A03-L01",
+        "W-A04-L02",
+        "W-A05-L03",
+        "W-A05-L05",
+        "W-A05-L06",
+        "W-A05-L07",
+        "W-A05-L08"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T08.base:powers",
+          "day": 1,
+          "minutes": 20,
+          "prerequisites": [
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            }
+          ]
+        },
+        {
+          "id": "TOOL:T08.base:log-domain",
+          "day": 3,
+          "minutes": 35,
+          "prerequisites": [
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:powers",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M01-L01",
+        "TOOL:T08.base:log-domain",
+        "TEACH:W-M04-L02",
+        "TOOL:T07.series",
+        "TOOL:T07.continuous",
+        "TOOL:T07.normal",
+        "TOOL:T03.logexp",
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L06",
+        "TEACH:W-M03-L07",
+        "TOOL:T08.scaling",
+        "TOOL:T08.growth",
+        "TEACH:W-A01-L05",
+        "TEACH:W-A03-L01",
+        "TEACH:W-A05-L05",
+        "TEACH:W-A05-L07",
+        "TEACH:W-A04-L02",
+        "TEACH:W-A05-L08",
+        "TEACH:W-A05-L03",
+        "TEACH:W-A05-L06",
+        "TEACH:W-M01-L02",
+        "TEACH:W-M01-L03",
+        "TEACH:W-M01-L04",
+        "TOOL:T06.log",
+        "TEACH:W-M01-L05",
+        "TEACH:W-M03-L02"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T07.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "先列每种结果的最终财富，再按概率加权",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/5",
+      "courseUseCandidates": [
+        "W-M03-L01",
+        "W-M03-L02",
+        "W-M03-L03",
+        "W-M03-L04",
+        "W-M03-L05",
+        "W-M03-L06",
+        "W-M07-L01",
+        "W-M07-L03",
+        "W-M07-L04",
+        "W-M03-L07",
+        "W-A01-L02"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T07.base",
+          "day": 3,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T07.series",
+        "TOOL:T07.continuous",
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L06",
+        "TEACH:W-M03-L07",
+        "TEACH:W-M03-L05",
+        "TEACH:W-M03-L03",
+        "TEACH:W-M03-L04",
+        "TEACH:W-M07-L03",
+        "TOOL:T07.conditional",
+        "TEACH:W-M07-L04",
+        "TEACH:W-A01-L02",
+        "TOOL:T03.taylor",
+        "TEACH:W-M03-L02",
+        "TEACH:W-M07-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T06.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "用累积量和端点理解定积分、初值常数",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/6",
+      "courseUseCandidates": [
+        "W-M05-L01",
+        "W-M05-L02",
+        "W-M07-L02",
+        "W-M08-L01"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T06.base",
+          "day": 3,
+          "minutes": 35,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T07.continuous",
+        "TOOL:T10.ode",
+        "TOOL:T06.improper",
+        "TOOL:T06.log",
+        "TEACH:W-M05-L01",
+        "TEACH:W-M05-L02",
+        "TEACH:W-M08-L01",
+        "TEACH:W-M07-L02"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T07.continuous",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "把密度当连续区间的权重，核矩与合法域",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/7",
+      "courseUseCandidates": [
+        "W-M03-L01",
+        "W-M03-L02",
+        "W-M07-L01"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T07.continuous",
+          "day": 4,
+          "minutes": 30,
+          "prerequisites": [
+            {
+              "id": "TOOL:T07.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T06.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:log-domain",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T07.normal",
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L02",
+        "TEACH:W-M07-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T07.normal",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "由正态密度配方得到指数期望",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/8",
+      "courseUseCandidates": [
+        "W-M03-L01",
+        "W-M07-L03",
+        "W-M03-L07"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T07.normal",
+          "day": 4,
+          "minutes": 40,
+          "prerequisites": [
+            {
+              "id": "TOOL:T07.continuous",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:powers",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L07",
+        "TEACH:W-M07-L03"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T07.series",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "无限结果先写有限和，再辨收益与效用是否收敛",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/9",
+      "courseUseCandidates": [
+        "W-M03-L01"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T07.series",
+          "day": 4,
+          "minutes": 35,
+          "prerequisites": [
+            {
+              "id": "TOOL:T07.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:log-domain",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M03-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T03.logexp",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "固定自然底数，求导时保留内层与合法域",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/10",
+      "courseUseCandidates": [
+        "W-M01-L02",
+        "W-M01-L03",
+        "W-M01-L04",
+        "W-M01-L07",
+        "W-M03-L01",
+        "W-M03-L04",
+        "W-M03-L06"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T03.logexp",
+          "day": 5,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:powers",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:log-domain",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M03-L01",
+        "TEACH:W-M03-L06",
+        "TOOL:T08.growth",
+        "TEACH:W-M03-L04",
+        "TOOL:T10.ode",
+        "TEACH:W-M01-L02",
+        "TEACH:W-M01-L03",
+        "TEACH:W-M01-L04",
+        "TOOL:T06.improper",
+        "TOOL:T06.log",
+        "TEACH:W-M01-L07",
+        "TOOL:T03.taylor"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T11.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "分清所有、存在、反例与最优性证明",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/11",
+      "courseUseCandidates": [
+        "W-M01-L02",
+        "W-M01-L04",
+        "W-M02-L01",
+        "W-M02-L03",
+        "W-M02-L04",
+        "W-M02-L05",
+        "W-M03-L03",
+        "W-M04-L04",
+        "W-M05-L04",
+        "W-A04-L07",
+        "W-A04-L03",
+        "W-A05-L02",
+        "W-A05-L06",
+        "W-A05-L07"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T11.base",
+          "day": 7,
+          "minutes": 35,
+          "prerequisites": [
+            {
+              "id": "TOOL:T01.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M03-L03",
+        "TEACH:W-A04-L07",
+        "TEACH:W-A05-L02",
+        "TEACH:W-A05-L07",
+        "TEACH:W-A04-L03",
+        "TEACH:W-A05-L06",
+        "TEACH:W-M01-L02",
+        "TEACH:W-M02-L01",
+        "TEACH:W-M02-L04",
+        "TEACH:W-M02-L05",
+        "TEACH:W-M01-L04",
+        "TEACH:W-M02-L03",
+        "TEACH:W-M04-L04",
+        "TEACH:W-M05-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T04.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "分清固定其他量的偏导，与一起响应的全微分",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/12",
+      "courseUseCandidates": [
+        "W-M01-L03",
+        "W-M01-L04",
+        "W-M02-L01",
+        "W-M02-L02",
+        "W-M02-L03",
+        "W-M04-L03",
+        "W-M05-L02",
+        "W-M05-L05",
+        "W-M06-L03",
+        "W-M06-L04",
+        "W-M08-L03",
+        "W-M02-L06",
+        "W-A02-L01",
+        "W-A02-L02",
+        "W-A02-L03",
+        "W-A02-L04",
+        "W-A03-L02",
+        "W-A03-L03",
+        "W-A03-L04",
+        "W-A03-L05",
+        "W-A03-L06",
+        "W-A03-L07",
+        "W-A04-L05",
+        "W-A04-L06",
+        "W-A05-L01",
+        "W-A05-L06",
+        "W-M04-L02"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T04.base",
+          "day": 2,
+          "minutes": 55,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A02-L01",
+        "TEACH:W-A02-L02",
+        "TEACH:W-A03-L02",
+        "TEACH:W-M04-L02",
+        "TEACH:W-A02-L03",
+        "TEACH:W-A02-L04",
+        "TEACH:W-A03-L03",
+        "TEACH:W-A03-L04",
+        "TEACH:W-A03-L05",
+        "TEACH:W-A03-L06",
+        "TEACH:W-A03-L07",
+        "TEACH:W-A05-L01",
+        "TOOL:T05.multiplier",
+        "TEACH:W-M02-L06",
+        "TEACH:W-A04-L06",
+        "TEACH:W-A05-L06",
+        "TEACH:W-M01-L03",
+        "TEACH:W-M02-L01",
+        "TEACH:W-M01-L04",
+        "TEACH:W-A04-L05",
+        "TEACH:W-M02-L03",
+        "TEACH:W-M02-L02",
+        "TEACH:W-M04-L03",
+        "TEACH:W-M05-L05",
+        "TEACH:W-M05-L02",
+        "TEACH:W-M08-L03",
+        "TEACH:W-M06-L03",
+        "TEACH:W-M06-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T08.scaling",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "同比放大和有限变化要回原函数",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/13",
+      "courseUseCandidates": [
+        "W-M01-L02",
+        "W-M01-L04",
+        "W-M02-L01",
+        "W-A01-L05",
+        "W-A03-L01",
+        "W-A05-L05",
+        "W-A05-L06"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T08.scaling",
+          "day": 6,
+          "minutes": 15,
+          "prerequisites": [
+            {
+              "id": "TOOL:T08.base:powers",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A01-L05",
+        "TEACH:W-A03-L01",
+        "TEACH:W-A05-L05",
+        "TEACH:W-A05-L06",
+        "TEACH:W-M01-L02",
+        "TEACH:W-M02-L01",
+        "TEACH:W-M01-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T08.growth",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "瞬时对数增长与有限增长分开",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/14",
+      "courseUseCandidates": [
+        "W-A01-L05",
+        "W-A05-L06",
+        "W-A05-L07",
+        "W-A05-L08"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T08.growth",
+          "day": 6,
+          "minutes": 15,
+          "prerequisites": [
+            {
+              "id": "TOOL:T08.base:powers",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.logexp",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A01-L05",
+        "TOOL:T10.scale",
+        "TEACH:W-A05-L07",
+        "TEACH:W-A05-L08",
+        "TEACH:W-A05-L06"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T10.scale",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "把总资本转成人均量，再用变化方向判断稳态",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/15",
+      "courseUseCandidates": [
+        "W-A05-L01",
+        "W-A05-L02",
+        "W-A05-L07",
+        "W-A05-L08"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T10.scale",
+          "day": 9,
+          "minutes": 35,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.growth",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.base:product-quotient",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A05-L01",
+        "TEACH:W-A05-L02",
+        "TEACH:W-A05-L07",
+        "TEACH:W-A05-L08"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T10.ode",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "用乘积导数解一阶线性方程并代回初值",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/16",
+      "courseUseCandidates": [
+        "W-M07-L01",
+        "W-A05-L03"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T10.ode",
+          "day": 13,
+          "minutes": 40,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.logexp",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T06.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.base:product-quotient",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A05-L03",
+        "TEACH:W-M07-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T09.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "逐期递推与偏离稳态，不拿连续判据替代",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/17",
+      "courseUseCandidates": [
+        "W-A02-L06",
+        "W-A04-L07",
+        "W-A04-L03",
+        "W-A04-L05",
+        "W-A05-L05"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T09.base",
+          "day": 8,
+          "minutes": 30,
+          "prerequisites": [
+            {
+              "id": "TOOL:T02.base:budget",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T09.nonlinear",
+        "TEACH:W-A05-L05",
+        "TEACH:W-A04-L07",
+        "TOOL:T09.history",
+        "TEACH:W-A02-L06",
+        "TEACH:W-A04-L03",
+        "TEACH:W-A04-L05"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T09.nonlinear",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "局部线性判据只在对应固定点附近用",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/18",
+      "courseUseCandidates": [
+        "W-A05-L05"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T09.nonlinear",
+          "day": 9,
+          "minutes": 20,
+          "prerequisites": [
+            {
+              "id": "TOOL:T09.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A05-L05"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T09.history",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "多个滞后要保留所有初始历史",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/19",
+      "courseUseCandidates": [
+        "W-A02-L06",
+        "W-A04-L03",
+        "W-A04-L05"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T09.history",
+          "day": 11,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T09.base",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-A02-L06",
+        "TEACH:W-A04-L03",
+        "TEACH:W-A04-L05"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T05.multiplier",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "先说约束符号和内点，再理解乘子边际含义",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/20",
+      "courseUseCandidates": [
+        "W-M02-L02",
+        "W-M04-L03",
+        "W-M02-L06"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T05.multiplier",
+          "day": 12,
+          "minutes": 40,
+          "prerequisites": [
+            {
+              "id": "TOOL:T05.base:closed-candidates",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T04.base",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M02-L06",
+        "TEACH:W-M02-L02",
+        "TEACH:W-M04-L03"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T06.log",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "由求导倒推ln原函数，端点0另取极限",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/21",
+      "courseUseCandidates": [
+        "W-M03-L02",
+        "W-M05-L01"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T06.log",
+          "day": 18,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T06.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:powers",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.logexp",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T08.base:log-domain",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.base:product-quotient",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M05-L01",
+        "TEACH:W-M03-L02"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T06.improper",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "无穷上限要有限截断后判参数收敛",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/22",
+      "courseUseCandidates": [
+        "W-M05-L01"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T06.improper",
+          "day": 18,
+          "minutes": 15,
+          "prerequisites": [
+            {
+              "id": "TOOL:T06.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.logexp",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M05-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T12.base",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "先写行动顺序，再查单边偏离",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/23",
+      "courseUseCandidates": [
+        "W-M06-L01",
+        "W-M06-L02",
+        "W-M06-L03",
+        "W-M06-L04",
+        "W-M07-L01",
+        "W-M07-L02",
+        "W-M07-L03",
+        "W-M07-L04",
+        "W-M08-L01",
+        "W-M08-L03",
+        "W-A04-L04"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T12.base",
+          "day": 17,
+          "minutes": 30,
+          "prerequisites": [
+            {
+              "id": "TOOL:T05.base:closed-candidates",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M06-L01",
+        "TEACH:W-M08-L03",
+        "TEACH:W-M06-L03",
+        "TEACH:W-M06-L02",
+        "TEACH:W-M08-L01",
+        "TEACH:W-M07-L03",
+        "TEACH:W-M06-L04",
+        "TOOL:T12.bayes",
+        "TEACH:W-M07-L04",
+        "TEACH:W-M07-L02",
+        "TEACH:W-M07-L01",
+        "TEACH:W-A04-L04"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T07.conditional",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "条件事件先缩小样本范围再重新归一",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/24",
+      "courseUseCandidates": [
+        "W-A01-L02"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T07.conditional",
+          "day": 21,
+          "minutes": 20,
+          "prerequisites": [
+            {
+              "id": "TOOL:T07.base",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TOOL:T12.bayes",
+        "TEACH:W-A01-L02"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T12.bayes",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "给定自己的类型，只对未知类型取期望",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/25",
+      "courseUseCandidates": [
+        "W-M07-L01",
+        "W-M07-L04"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T12.bayes",
+          "day": 22,
+          "minutes": 25,
+          "prerequisites": [
+            {
+              "id": "TOOL:T12.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T07.conditional",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M07-L04",
+        "TEACH:W-M07-L01"
+      ],
+      "learnerEvidence": null
+    },
+    {
+      "methodId": "TOOL:T03.taylor",
+      "kind": "数学/逻辑工具能力",
+      "methodName": "明确小变化参数和余项，近似不冒精确式",
+      "source": "资料/教学备课/工具就地实施候选.json#/cards/26",
+      "courseUseCandidates": [
+        "W-M03-L02"
+      ],
+      "candidateBoundary": "useIn沿原教师卡保候选，不是每课强制先修证明；实际依赖按下列活动/现配置核",
+      "actualScheduledEvents": [
+        {
+          "id": "TOOL:T03.taylor",
+          "day": 24,
+          "minutes": 30,
+          "prerequisites": [
+            {
+              "id": "TOOL:T03.base:rate-power-chain-second",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T07.base",
+              "gapDays": 0
+            },
+            {
+              "id": "TOOL:T03.logexp",
+              "gapDays": 0
+            }
+          ]
+        }
+      ],
+      "directlyDependentEvents": [
+        "TEACH:W-M03-L02"
+      ],
+      "learnerEvidence": null
+    }
+  ],
+  "boundaries": [
+    "同一工具可跨不同任务，方法覆盖不推出完整题型覆盖",
+    "候选替代/扩展与必修主线分别保留来源，不全强加",
+    "不增加全库训练、KEEP或授掌握；实际超时仍用已有预留有上限触发"
+  ]
+}

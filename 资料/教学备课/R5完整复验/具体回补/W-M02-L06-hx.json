@@ -1,0 +1,98 @@
+{
+  "status": "当前条件回补材料；安装及准备身份按当前清单与准入核定，激活须有真实原稿和已付时段；不是学生已失败或个人用时已实测",
+  "activityId": "TEACH:W-M02-L06",
+  "normalActionsMinutes": 46,
+  "normalActionsChanged": false,
+  "reason": "原粗粒度71.75已由完整实稿逐动作细化为46正常+25.75未指定反馈；保一次具体12.5最早断点闭环，13.25付本日已必须的短休。正常讲/写/核、原独立和延迟复验不减少。不是从已发生学习节省。",
+  "trigger": "仅在教师按当前G4真实原稿确认h=x依据缺失后启用；先查教师解释与材料准备，不把系统缺陷归学生",
+  "sourceTeachingStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN",
+  "originWriteStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE",
+  "originCheckStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 1,
+      "role": "teacher-review",
+      "action": "用当前真实稿指出最早漏的是可行下界、缩束矛盾还是唯一性；不登记学生已失败"
+    },
+    {
+      "id": "bridge",
+      "minutes": 3.5,
+      "role": "teacher",
+      "action": "用当前√xy/24元例子再接一般条件讲清同一笔钱为什么对应同一束",
+      "content": "先回到本课已经算出的同一例子：效用是√(xy)，价格是(1,4)，要达到效用6，最低支出24，补偿束(12,3)。现在把24元当作普通预算。这个束本来就在预算内且达到6，所以普通最优效用至少是6。若另有一个花费不超过24元、效用严格大于6的束，把两个数量同时乘一个略小于1的数，连续性保证缩小后仍达到6；正价格及正支出使花费严格低于24。这样就与24是达到6的最低支出矛盾。因此普通最优效用恰好是6；补偿束同样达到它，普通最优唯一便使两束相同。一般题也是同一件事：在非负消费域、正价格、连续效用、正内点和正支出、给定目标绑定且需求唯一的当前条件下，用最低支出e(p,ū)当预算，得到h(p,ū)=x(p,e(p,ū))。先讲“同一笔最低钱恰能达到同一目标”，再回到两层输入；此处不必重新推整个Shephard式。"
+    },
+    {
+      "id": "rewrite",
+      "minutes": 2.5,
+      "role": "student",
+      "action": "撤讲稿重写该断点完整依据",
+      "content": "给非负消费域、正价格、连续效用、正支出、正内点且唯一的普通需求与补偿需求，补偿目标ū绑定。令m等于达到ū的最低支出e(p,ū)。说明为什么这一普通预算下的普通最优束与补偿最优束相同，写全本次结论所用条件和理由。撤去刚才讲稿后只交这个断点的完整说明。"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.25,
+      "role": "trusted-submit",
+      "action": "保存本次真实消息/版本及帮助史，不能改签第一次原稿"
+    },
+    {
+      "id": "check",
+      "minutes": 2,
+      "role": "teacher-after-freeze",
+      "action": "核条件、两次比较、矛盾和唯一性，指出本次仍缺哪行",
+      "content": "补偿束以支出m达到ū，故普通最高效用至少ū。若普通可行束带来严格更高效用，连续性使它稍同比缩小仍达到ū；正价格、正支出与非负消费保证缩小束花费更低，违背e最小。故最高效用等于ū，补偿束亦为该预算普通最优，唯一性给两束相同。必须检查“严格更高→稍缩小仍达标”和“少花钱”两步；不能把h=x直接当定义。"
+    },
+    {
+      "id": "return",
+      "minutes": 1.25,
+      "role": "student-then-teacher",
+      "action": "回原G4稿标x的第二输入e(p,ū)，补链式收入项和对应点；只改真实缺口，不重抄已正确Shephard证明"
+    },
+    {
+      "id": "response",
+      "minutes": 2,
+      "role": "student-feedback-and-wait",
+      "action": "学生阅读反馈、说明疑点或实际课堂等待；超出如实停留和重排，不把等模型当教学"
+    }
+  ],
+  "helpIdentity": "补后本轮局部撤提示；保先前帮助史，不授整原问独立/延迟保持/迁移",
+  "evidence": {
+    "author": "微观remaining62目标最终5725165实稿四轮正常46，末核含0.5具体回收",
+    "independent": "宏观已逐字核四轮及h=x一般条件桥，并给出12.5逐动作路径；当前load另实读投影goals39全文",
+    "currentActualSource": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json#/goals/39"
+  },
+  "historicalGenerationRegistrySHA256": {
+    "sourceRegistrySHA256": "b062467c2289305f163c9a86f8052d7d16ff7635ff5aaab7ae81777789cc98fc",
+    "meaning": "此值只记录生成时读到的登记版本，不作当前全登记签名；当前全文件签名从外部准入清单核，避免来源互相嵌套封签成环。"
+  },
+  "currentRegistryAuthority": {
+    "file": "方案/课堂执行/已审课堂活动登记R5.json",
+    "integrityAuthority": "方案/课堂执行/R5当前升级准入.json#/approvedSourceHashes",
+    "identityCheck": "以scopeId、activityId、stageId逐项核真实当前日期/输出/额度；文件完整性从外部准入清单核，不在来源文件内固定登记自身的哈希。"
+  },
+  "historicalGenerationStatus": "精确容量/真实内容候选，尚未安装；非学生失败或实测证明",
+  "historicalFormalSourceWritten": false,
+  "R6HistoricalFundingMetadata": {
+    "stageChange": {
+      "stageId": "TEACH:W-M02-L06#CURRENT-STUDENT-FEEDBACK-RESERVE",
+      "field": "minutes",
+      "before": 25.75,
+      "after": 12.5
+    },
+    "activityChange": {
+      "field": "minutes",
+      "before": 71.75,
+      "after": 58.5
+    },
+    "retainedFeedbackMinutes": 12.5,
+    "reassignedToSameDayRestMinutes": 13.25,
+    "capacityBoundary": "此处只保证一条12.5规划回补有价且材料齐，不保证真实总用时或一次通过；再次卡住/等待超额保原稿和实际欠项，经同日余量或30日内明确重排再继续，禁止倒填完成。"
+  },
+  "day": 7,
+  "funding": {
+    "budgetSlotId": "R5:DAY:07:REPAIR",
+    "requestedConditionalMinutes": 12.5,
+    "defaultActivatedMinutes": 0,
+    "source": "当前当日公共有价池；须未花未预约足额，不加总占用；原宿主空槽已撤销"
+  }
+}

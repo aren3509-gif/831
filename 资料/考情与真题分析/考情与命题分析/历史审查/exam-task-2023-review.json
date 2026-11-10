@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "root-stem-reviewed-teaching-not-approved",
+  "scope": "2023全部十道原问题面；主代理完成，未批准参考解/教学",
+  "questions": [
+    {
+      "id": "index-2023-micro-1",
+      "year": 2023,
+      "subject": "micro",
+      "number": "一",
+      "title": "求固定配方三商品的间接效用",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 60,
+          "path": "handbook-assets/pages/exam-six-60.jpg",
+          "sha256": "639a695da5c5df572ed50b13b8e4af766785e67acd516e3af9d0f66b2db24cb4",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "U=x^α(min{y,z})^(1−α)，0<α<1",
+        "价格P_x、P_y、P_z，收入m"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求含复合商品的间接效用函数",
+          "outputs": [
+            "原效用刻度下的V(P_x,P_y,P_z,m)",
+            "由y、z配比构成复合商品后与x分预算的推导"
+          ],
+          "conditions": [
+            "正价格及非负数量作为经济域明确说明"
+          ],
+          "moduleCandidates": [
+            "model-micro-02",
+            "model-micro-01"
+          ],
+          "models": [
+            "效用最大化",
+            "复合商品"
+          ],
+          "tools": [
+            "配方单位成本",
+            "Cobb-Douglas预算份额",
+            "代回原效用"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "固定配方求套数只是步骤，不是整题最终任务；不能只用普通两商品购买量替代V"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "计算",
+        "复合建模"
+      ],
+      "dependencyStructure": "y=z配方→复合商品有效价格→最优消费→原刻度间接效用",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-micro-2",
+      "year": 2023,
+      "subject": "micro",
+      "number": "二",
+      "title": "设计垄断单位补贴并比较一次性补贴",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 61,
+          "path": "handbook-assets/pages/exam-six-61.jpg",
+          "sha256": "a16ad865f6e5ae21fe7aafb32e39db97ca58927489f7491891812bb3cc653eea",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "政府目标为商品总价值与总成本之差最大化",
+        "企业每单位获补贴s；目标竞争价格p；需求价格弹性e"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "证明使垄断达到有效产量的单位补贴关系",
+          "outputs": [
+            "证明s/p=−1/e",
+            "社会最优与企业最优的衔接，明确弹性在目标点取值"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "models": [
+            "垄断最优",
+            "社会剩余",
+            "单位补贴"
+          ],
+          "tools": [
+            "MR与弹性",
+            "条件联立"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能无条件把e当正值的弹性绝对值，否则负号错"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "2",
+          "task": "判断一次性补贴能否达到同一效率目标并解释",
+          "outputs": [
+            "能否实现政府目标的判断",
+            "与单位补贴的边际激励差别"
+          ],
+          "conditions": [
+            "固定补贴；给定企业持续经营的决策范围"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "models": [
+            "固定补贴",
+            "边际激励"
+          ],
+          "tools": [
+            "目标函数求导比较"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "若补贴影响是否进入/停产，需区分经营边际与产量边际，不扩大结论"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "证明",
+        "政策判断"
+      ],
+      "dependencyStructure": "共同社会最优目标，两种补贴为政策条件变体",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-micro-3",
+      "year": 2023,
+      "subject": "micro",
+      "number": "三",
+      "title": "比较无限赌局的期望收益与对数期望效用",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 62,
+          "path": "handbook-assets/pages/exam-six-62.jpg",
+          "sha256": "7044d56f7bd68fd0b810fb4fed5107620c7c3ce85d6ddb1be1e071ed8f655e1e",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "公平独立抛硬币；首次正面在第n次时获2^n元，游戏结束",
+        "正反面概率均0.5"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "计算首次成功翻倍赌局的期望收益",
+          "outputs": [
+            "期望收益的级数与收敛/发散结论"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "models": [
+            "离散随机收益",
+            "圣彼得堡赌局"
+          ],
+          "tools": [
+            "首次成功概率",
+            "无穷级数"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "2",
+          "task": "计算对数效用下该赌局的期望效用",
+          "outputs": [
+            "E[ln X]的级数与结果",
+            "与ln E[X]区分"
+          ],
+          "conditions": [
+            "u(x)=ln x"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "models": [
+            "期望效用"
+          ],
+          "tools": [
+            "几何级数加权求和"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "题面未给初始财富，不把原u(收益)擅改为u(初始财富+收益)"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "计算",
+        "级数"
+      ],
+      "dependencyStructure": "独立单问或共享材料并列问",
+      "openIssues": [
+        "参考解把Σ n/2^n的代入写成T(2)，应为T(1/2)，任务不因最终数值碰巧正确而忽略过程"
+      ],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-micro-4",
+      "year": 2023,
+      "subject": "micro",
+      "number": "四",
+      "title": "比较自愿公共品供给的纳什均衡与效率配置",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 62,
+          "path": "handbook-assets/pages/exam-six-62.jpg",
+          "sha256": "7044d56f7bd68fd0b810fb4fed5107620c7c3ce85d6ddb1be1e071ed8f655e1e",
+          "rootViewed": true
+        },
+        {
+          "page": 63,
+          "path": "handbook-assets/pages/exam-six-63.jpg",
+          "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "u_i(x,y_i)=x^0.5 y_i^0.5，i=1,2",
+        "公共总量x=x1+x2；两人收入各90；P_x=5，P_y=1"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "求两人自愿提供公共品的纳什均衡",
+          "outputs": [
+            "两人x_i与y_i的均衡配置",
+            "反应关系和非负选择检查"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-micro-09",
+            "model-micro-06"
+          ],
+          "models": [
+            "公共品私人供给",
+            "纳什均衡"
+          ],
+          "tools": [
+            "预算下最优反应",
+            "联立"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "2",
+          "task": "求公共品的有效率配置",
+          "outputs": [
+            "有效公共品总量",
+            "私人品配置的可行条件及有效配置集合"
+          ],
+          "conditions": [
+            "不能未经理由只给一个对称私人品分配点"
+          ],
+          "moduleCandidates": [
+            "model-micro-09",
+            "model-micro-08"
+          ],
+          "models": [
+            "萨缪尔森条件",
+            "资源可行性"
+          ],
+          "tools": [
+            "边际替代率纵向相加",
+            "总资源约束"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "计算",
+        "效率比较"
+      ],
+      "dependencyStructure": "均衡与效率为同材料不同解概念，分别建模后比较，非(1)答案自动作为(2)最优",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-micro-5",
+      "year": 2023,
+      "subject": "micro",
+      "number": "五",
+      "title": "求Robinson生产消费经济的工资消费劳动均衡",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 63,
+          "path": "handbook-assets/pages/exam-six-63.jpg",
+          "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "u(c,l)=c(24−l)；c=√l；鱼价1",
+        "c是消费，l是劳动时间，工资w待求"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求生产消费联合均衡的工资、消费和劳动",
+          "outputs": [
+            "w、c、l全部均衡值",
+            "生产技术与消费闲暇选择一致的依据"
+          ],
+          "conditions": [
+            "劳动0≤l≤24；劳动收益及生产利润身份区分"
+          ],
+          "moduleCandidates": [
+            "model-micro-08",
+            "model-micro-07",
+            "model-micro-03"
+          ],
+          "models": [
+            "Robinson一般均衡",
+            "生产消费联合选择"
+          ],
+          "tools": [
+            "生产可行约束",
+            "边际转换与替代率",
+            "价格支持"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "计算",
+        "多输出",
+        "一般均衡"
+      ],
+      "dependencyStructure": "技术转可行集→联合最优消费劳动→生产边际支持工资；不可仅交工资",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-macro-1",
+      "year": 2023,
+      "subject": "macro",
+      "number": "六",
+      "title": "求货币需求依赖可支配收入时减税扩产的条件",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 64,
+          "path": "handbook-assets/pages/exam-six-64.jpg",
+          "sha256": "b6c33830e04e98c6441d3fa57f8c6c3cf96b45bab8fa7ee2a99330c2fd5636d4",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "封闭经济IS：Y=C(Y−T)+I(i)+G；0<C′<1，I′<0",
+        "LM：M/P=L(i,Y−T)，L_i<0，L_Y>0",
+        "其他政策不变，dT<0"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "推导减税使均衡产出上升的边际条件",
+          "outputs": [
+            "dY/dT表达式或等价推导",
+            "使dY>0的参数不等式",
+            "明确货币需求中T的直接作用"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "models": [
+            "IS LM条件变体"
+          ],
+          "tools": [
+            "两方程全微分",
+            "消元与符号判定"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能套L(i,Y)版本；同一个T同时进入IS与LM"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "条件推导",
+        "比较静态"
+      ],
+      "dependencyStructure": "独立单问或共享材料并列问",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-macro-2",
+      "year": 2023,
+      "subject": "macro",
+      "number": "七",
+      "title": "分析外国投资补贴对本国开放经济的传导",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 64,
+          "path": "handbook-assets/pages/exam-six-64.jpg",
+          "sha256": "b6c33830e04e98c6441d3fa57f8c6c3cf96b45bab8fa7ee2a99330c2fd5636d4",
+          "rootViewed": true
+        },
+        {
+          "page": 65,
+          "path": "tmp/qa/exam-task-2021-2023/exam-six-65.png",
+          "sha256": "38bd55974a54d2bdc86270e3808d4d6476684b8d3a3f134ab6dbe7150e7f2abe",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "本国为小型开放经济",
+        "其他国家实施投资税收抵免补贴投资，同时调整其他收入使税收收入不变；本国未实施"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "判断外国投资补贴对世界利率的作用",
+          "outputs": [
+            "世界利率变化及全球储蓄投资机制"
+          ],
+          "conditions": [
+            "不能从小国自身供需决定世界利率"
+          ],
+          "moduleCandidates": [
+            "model-macro-02",
+            "model-macro-06"
+          ],
+          "models": [
+            "世界可贷资金",
+            "投资需求"
+          ],
+          "tools": [
+            "世界投资移动",
+            "市场均衡"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "2",
+          "task": "判断本国贸易余额的变化",
+          "outputs": [
+            "本国NX变化及储蓄投资渠道"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "models": [
+            "小国开放经济"
+          ],
+          "tools": [
+            "NX=S−I",
+            "世界利率到国内投资"
+          ],
+          "dependencies": [
+            "第1问世界利率变化"
+          ],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "3",
+          "task": "判断本国实际汇率的变化",
+          "outputs": [
+            "实际汇率变化及定义下的方向"
+          ],
+          "conditions": [
+            "时间与价格闭合假设要说明；题面未直接给唯一短长期"
+          ],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "models": [
+            "净出口与实际汇率"
+          ],
+          "tools": [
+            "由NX反求汇率"
+          ],
+          "dependencies": [
+            "第2问本国贸易余额"
+          ],
+          "reviewRisks": [
+            "不能只写升值/贬值而不给汇率定义；不能把税收不变误说为总政府购买改变"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "机制解释",
+        "政策比较静态",
+        "组合"
+      ],
+      "dependencyStructure": "国外投资→世界利率→本国投资/NX→实际汇率",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-macro-3",
+      "year": 2023,
+      "subject": "macro",
+      "number": "八",
+      "title": "求通货存款比、货币乘数和供给变化",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 66,
+          "path": "handbook-assets/pages/exam-six-66.jpg",
+          "sha256": "03878c964ed56e7c0fc582ccec9d695bcada0f49c5a92b9bf691ad781c7c1caf",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "基础货币10000元；通货占货币1/3、存款占2/3",
+        "银行将存款1/3作准备金"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "求通货存款比",
+          "outputs": [
+            "C/D"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "models": [
+            "货币构成"
+          ],
+          "tools": [
+            "比例换算"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "通货占M的比例不是C/D"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "2",
+          "task": "求货币乘数与货币供给量",
+          "outputs": [
+            "货币乘数",
+            "货币供给量M"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "models": [
+            "货币乘数"
+          ],
+          "tools": [
+            "基础货币H=C+R",
+            "M=C+D"
+          ],
+          "dependencies": [
+            "第1问C/D"
+          ],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "3",
+          "task": "通货持有比例改为一半时求新货币供给",
+          "outputs": [
+            "新的M",
+            "相应新比率与乘数的口径"
+          ],
+          "conditions": [
+            "通货占M一半；其他条件沿用"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "models": [
+            "货币乘数条件变体"
+          ],
+          "tools": [
+            "重算C/D与乘数"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不得只改旧公式分子却不改比率定义"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "计算",
+        "多输出"
+      ],
+      "dependencyStructure": "原比例→乘数及M；新比例为同一任务变体",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-macro-4",
+      "year": 2023,
+      "subject": "macro",
+      "number": "九",
+      "title": "简述通货膨胀的成本",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 67,
+          "path": "handbook-assets/pages/exam-six-67.jpg",
+          "sha256": "97b5530b3cd23b0a3232b5c023730798bfab06abcdd5fd0f6445ba3df3f956cc",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "原问未编号：简述通货膨胀成本"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "说明预期与非预期通胀的主要成本和机制",
+          "outputs": [
+            "预期通胀的实际资源与税制等成本",
+            "非预期通胀的再分配和不确定性",
+            "区别名义数值改变与真实损失"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "models": [
+            "通胀福利成本"
+          ],
+          "tools": [
+            "分类解释",
+            "最小例子"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "答案列几个点不是原题分几个小问；不能只堆名词"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "简答",
+        "机制解释"
+      ],
+      "dependencyStructure": "独立单问或共享材料并列问",
+      "openIssues": [],
+      "originalMarks": 15,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2023-macro-5",
+      "year": 2023,
+      "subject": "macro",
+      "number": "十",
+      "title": "求索洛有效人均产出对技术进步率的弹性",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "page": 72,
+          "path": "handbook-assets/pages/exam-six-72.jpg",
+          "sha256": "81315b149a794ad7875b240711319657d34d81333de13d43f37a0913ac5f3305",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "Y=F(K,AL)；对K、L一次齐次、边际产出正且递减",
+        "K̇=sY−δK；A增长率g，L增长率n；k=K/(AL)，y=Y/(AL)",
+        "α=kf′(k)/f(k)"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "求平衡增长路径上有效人均产出对g的弹性",
+          "outputs": [
+            "d ln y*/d ln g",
+            "由稳态关系推导并说明保持不变项"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "models": [
+            "索洛稳态比较静态"
+          ],
+          "tools": [
+            "对数微分",
+            "弹性与稳态关系"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        },
+        {
+          "label": "2",
+          "task": "给定资本弹性与增长率变化时求均衡产出变化",
+          "outputs": [
+            "α=2/3，n=3%，δ=1.5%，g由1%至2%时的均衡变化量/比例",
+            "区分原问人均与有效人均的口径，说明有限变动的条件"
+          ],
+          "conditions": [],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "models": [
+            "索洛有限比较静态"
+          ],
+          "tools": [
+            "积分或有限比值",
+            "弹性常数条件"
+          ],
+          "dependencies": [
+            "第1问弹性关系"
+          ],
+          "reviewRisks": [
+            "原问(1)为有效人均产出，(2)写人均产出，不能无说明混用；把α当整个变动区间恒定也需明示条件"
+          ],
+          "points": null,
+          "originalExplicitGraphRequired": false
+        }
+      ],
+      "questionType": [
+        "弹性推导",
+        "有限变动计算"
+      ],
+      "dependencyStructure": "稳态弹性→有限参数变化；不等于只将局部弹性乘100%就能得精确变化",
+      "openIssues": [],
+      "originalMarks": null,
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    }
+  ]
+}

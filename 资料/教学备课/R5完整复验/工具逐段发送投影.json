@@ -1,0 +1,1140 @@
+{
+  "status": "R5当前备课实物；实际内容与安装依据见本轮主控采纳及独审，正式未启动。",
+  "sourceSHA256": "5d4d3a65694bda66b536ba48317c1ce7da83b40e70897a978bd4a61255b581e8",
+  "tasks": [
+    {
+      "activityId": "TOOL:T08.base:powers",
+      "taskId": "R5-TOOL:T08.base:powers",
+      "teacherText": "先把幂看成明确的运算。底数 $a>0$ 时，$a^{1/2}$ 是平方后等于 $a$ 的正数；更一般，$m,n$ 为正整数时，$a^{m/n}=(\\sqrt[n]{a})^m$，表示先开 $n$ 次方，再取 $m$ 次方。例如 $8^{2/3}$：先得立方根 $2$，再平方得 $4$。负指数表示取倒数，不表示结果为负：$a^{-r}=1/a^r$；例如 $2^{-3}=1/8$。零的正次幂为 $0$，零的负次幂因分母为 $0$ 而无定义。\n下面三条是本课操作所用的幂运算规则，先说适用域再用：对正数 $a,b$ 及固定实数指数 $r,s$，$(ab)^r=a^r b^r$，$(a/b)^r=a^r/b^r$，$(a^r)^s=a^{rs}$；同底数相乘则 $a^r a^s=a^{r+s}$。本课遇到正指数 $r$ 时，乘积这条也允许某个底数为 $0$；除法的分母仍须非零。例如 $(p x)^{1/2}=p^{1/2}x^{1/2}$ 在 $p>0,x\\ge0$ 成立。这是在同一笔乘积上换写法，不能把 $(a+b)^r$ 擅自拆成 $a^r+b^r$。\n非负数的平方根保持大小顺序：数越大，非负平方根也越大。所以本题比较 $\\sqrt{ts}$ 可以先比较 $ts$，但最后的原效用仍要开根号。随后三商品把 $(s_x/p_x)^\\beta$ 拆成固定系数与选择量，正是用上面的商与乘积规则；遇到新符号，先核底数和指数条件，不能只看样子套。\n",
+      "studentPrompt": "求 $3^{-2}$、$27^{\\frac23}$，并判断 $0^{-1}$ 是否有定义。",
+      "teacherAnswer": "$3^{-2}=\\frac19$，$27^{\\frac23}=9$；$0^{-1}$ 无定义。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T08.base:powers:o1",
+          "required": "负幂和分数幂两个数值"
+        },
+        {
+          "key": "R5-TOOL:T08.base:powers:o2",
+          "required": "0的负幂无定义"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/4",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "c3188c8e967f0efe0a631ec8c595838108aecfcd4c189a15d6cabe01b9271cac",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 13,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "负幂出错时，先把当前式写成倒数，再算正次幂；分数幂出错时先写根指数和幂指数各管哪一步。若误算 $0^{-1}$，回到倒数的分母不能为0。补后回本题三个输出，不引入尚未用到的对数或效用变换。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null,
+      "historicalOriginalPointMinutes": 20,
+      "currentMinuteAuthority": {
+        "file": "方案/课堂执行/已审课堂活动登记R5.json",
+        "activityId": "TOOL:T08.base:powers",
+        "meaning": "当前活动8分钟讲解、3分钟独写、2分钟核答；旧20为历史点估，不在当前13之外加计。"
+      }
+    },
+    {
+      "activityId": "TOOL:T02.base:parameter",
+      "taskId": "R5-TOOL:T02.base:parameter",
+      "teacherText": "这一轮要解决的是：一个乘数的正负还没有给定时，怎样把所有允许的 x 写全。这里 x 是要找的实数；参数的意思是，它在一道具体题中是固定的，但题目要求我们把它可能的情形都说明。“解不等式”要交满足原式的全部 x，不是只试出一个数。\n先用另一个自编例子 cx≤6 来看每一步为什么合法。若 c>0，两边除以同一个正数，大小顺序不变，得到 $x\\leq\\frac{6}{c}$；这些数全都满足原式，因为乘回正数 c 就回到 cx≤6。例如 c=2 时，允许 x≤3；3 是上界，不是唯一可取的 x。\n若 c<0，先不要照抄上一行。用 c=−2 看，−2x≤6 可以两边加 2x 得 0≤6+2x，再减 6 得 −6≤2x，最后除正数 2 得 −3≤x，也就是 x≥−3。x=0 满足原式，x=−4 不满足，这也核对了应当向哪一边取值。一般的负 c 也一样：把 −c 记作正数 b，原式是 −bx≤6，移项得到 bx≥−6，除正数 b 后 $x\\geq-\\frac{6}{b}=\\frac{6}{c}$。因此，两边直接除以负数时，不等号必须反向；这不是额外背的一种例外，而是前面合法移项和除正数的结果。\n还有 c=0 这一支，既不能除 c，也不能塞进 $\\frac{6}{c}$。把 c=0 代回最初的式子，得到 0≤6；它对每个实数 x 都成立，所以这一支的解集是全体实数。注意，这个结果来自本例右边为 6；若原式是 0·x≤−1，就没有任何 x 能成立，不能把“系数为零”直接背成“全体实数”。\n最后把三支并列写好：先写参数条件，再写该条件下允许的全部 x。每一支都能回到原不等式核查；正负分支检查方向，零分支直接代原式。接下来换一个右端数，由你完成一整组分支、理由和自验。",
+      "studentPrompt": "对实数参数 $a$，解关于 $x$ 的不等式 $ax\\le4$。",
+      "teacherAnswer": "$a>0$ 时 $x\\le\\frac4a$；$a<0$ 时 $x\\ge\\frac4a$；$a=0$ 时原式为 $0\\le4$，解集为全体实数。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T02.base:parameter:o1",
+          "required": "a正、负、零全部分支的解集及方向理由"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/1",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "8df1fbb1f6ecda15b082914d5803c5b2d91d2b79d1f36248252d15714b551fab",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 25,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "若漏 $a=0$，先把0代入原不等式判断；若负参数方向错，固定 $a=-2$，将 $-2x\\le4$ 两边移项成 $2x\\ge-4$ 再除正数。补后返回实数 $a$ 的正、负、零三支，不混入根号方程。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "taskId": "R5-TOOL:T03.base:rate-power-chain-second",
+      "teacherText": "用C(q)=q²说明边际。增加h时平均每单位增加为[(q+h)²−q²]/h=2q+h，h≠0；让h从允许方向靠近0，得到局部变化率2q，不等于整增1单位的2q+1。导函数是每个q处斜率的规则，再对它求导才是二阶。正域w^r用规则r w^(r−1)，参数固定；一般实数指数r的复合(4−w)^r先取4−w>0，再乘内层变化率−1。",
+      "studentPrompt": "① $C(q)=q^2$。写出数量增加 $h$ 时的平均变化率、$q=3$ 处的导数，以及从 $q=3$ 整增1单位的费用。② 题给 $w<4$，$u(w)=(4-w)^{\\frac13}$。写本题采用的域，并求一阶、二阶导数。",
+      "teacherAnswer": "① 平均变化率为 $2q+h$，须 $h\\ne0$；$C^{\\prime}(3)=6$，$C(4)-C(3)=7$。② 保题给域 $w<4$，$u^{\\prime}(w)=-\\frac13(4-w)^{-\\frac23}$，$u^{\\prime\\prime}(w)=-\\frac29(4-w)^{-\\frac53}$。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o1",
+          "required": "C的平均变化率及h条件"
+        },
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o2",
+          "required": "q=3处导数和整增1的费用区别"
+        },
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "required": "复合实幂合法域"
+        },
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o4",
+          "required": "一阶与二阶完整链式"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/2",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "5f03ef0a453659475522c1d31c6a04b6d0e1890515455575edd279b417dc14fb",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 70,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "只处理当前已放行轮：第1轮若差商混乱，保留h与括号，展开(q+h)²−q²，再除非零h；若混用6和7，分别标局部率与原函数有限差。第2轮若链式漏号，标内层4−w及它的−1，再在第二次求导时完整保留外系数、幂指数和内层−1。",
+        "returnTo": "回当前轮原净题：第1轮交平均率、h条件、q=3的导数与整增1费用；第2轮交w<4及u=(4−w)^(1/3)的一阶、二阶导数。核清该轮再进入下一轮，不转到乘商函数。",
+        "withdrawnRecheck": "撤去本次新增提示后，接手当前轮的完整净题，保留前轮正确原稿；记录实际帮助与结果，不把同题再做称未见迁移。若另要整工具完整重建，必须有独立任务与真实分钟，不能凭此字段免费追加。"
+      },
+      "result": null,
+      "deliveryRounds": [
+        {
+          "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-1",
+          "goal": "差商怎样给出局部变化率，并与整增1单位分开",
+          "sequenceWithinPaidStage": 0,
+          "teacherText": "这一轮只比较两种“增加”。总费用为 $C(q)=q^2$，从 $q$ 增加到 $q+h$，费用增加 $(q+h)^2-q^2=2qh+h^2$。把这笔增加额除以增加的数量 $h\\ne0$，得到平均每单位变化 $2q+h$。让 $h$ 从允许方向越来越接近 $0$，平均变化趋近 $2q$；这个在当前位置的局部变化率记为 $C'(q)$，撇号表示对 $q$ 求导。\n整整多做1单位则是把 $h=1$ 代回原差额，增加 $2q+1$，它与局部变化率 $2q$ 是不同问题。先把本轮净题的三项交齐并核清，再学复合函数和二阶；不要求先背后面的公式。",
+          "studentPrompt": "① $C(q)=q^2$。写出数量增加 $h$ 时的平均变化率、$q=3$ 处的导数，以及从 $q=3$ 整增1单位的费用。",
+          "teacherAnswer": "平均变化率 $2q+h$，须 $h\\ne0$；$C'(3)=6$；$C(4)-C(3)=7$。最后一项是原函数的有限差，不拿导数6代替。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:rate-power-chain-second:o1",
+            "R5-TOOL:T03.base:rate-power-chain-second:o2"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "requiredPreviousGoalCheck": null,
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        },
+        {
+          "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-2",
+          "goal": "复合幂先看内外两层，再连续求两次导数",
+          "sequenceWithinPaidStage": 1,
+          "teacherText": "导函数给每个位置的斜率；再对这条斜率规则求导，才是二阶导数，不能把一阶平方。固定常数不随变量改变，所以导数是 $0$；变量 $w$ 自身增加 $h$ 时，平均变化为 $h/h=1$，所以它的导数是 $1$。和差的变化量就是各项变化量相加减，固定倍数也跟着保留，各项都可导时，可逐项求导。这里内层 $4-w$ 的导数就是 $0-1=-1$。\n正输入 $z>0$ 时，本轮采用幂求导规则 $\\frac{d}{dz}z^r=r z^{r-1}$，指数 $r$ 在求导时固定。\n对 $(4-w)^r$，外层是取 $r$ 次幂，内层是 $4-w$。先在本轮采用的正域 $4-w>0$ 操作，外层变化率为 $r(4-w)^{r-1}$，还要乘内层对 $w$ 的变化率 $-1$，所以一阶为 $-r(4-w)^{r-1}$。求第二次时，常数 $-r$ 保留，幂的指数由 $r-1$ 再减1，内层的 $-1$ 也必须再乘一次。现在只把原净题的指数代入这条操作，写域、一阶和二阶；交稿后再给本轮核答。",
+          "studentPrompt": "② 题给 $w<4$，$u(w)=(4-w)^{\\frac13}$。写本题采用的域，并求一阶、二阶导数。",
+          "teacherAnswer": "保题给域 $w<4$；$u'(w)=-\\frac13(4-w)^{-2/3}$，$u''(w)=-\\frac29(4-w)^{-5/3}$。二阶的系数是 $(-1/3)(-2/3)(-1)=-2/9$，不是一阶导数的平方。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:rate-power-chain-second:o3",
+            "R5-TOOL:T03.base:rate-power-chain-second:o4"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-CHECKED",
+          "requiredPreviousGoalCheck": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        }
+      ],
+      "deliveryRoundSourceRef": {
+        "file": "资料/教学备课/R5完整复验/工具完整小目标分轮R5.json",
+        "jsonPointer": "/changes/0",
+        "sha256": "4b6f085743643ab45e6ec25abecadc4e821349030433a0946372365bf5f27d30",
+        "valueSHA256": "61bc3279f62af71e4f9cc96f181d70e9dbd293cb8e24fbb048ffab23d5580ced",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+      "repairSourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/2/repairByActivityId/TOOL:T03.base:rate-power-chain-second",
+        "valueSHA256": "c9be98baf7127e5503d952fc86a99379e9cc168731718b5e4575f1aabaa28324"
+      }
+    },
+    {
+      "activityId": "TOOL:T05.base:closed-candidates",
+      "taskId": "R5-TOOL:T05.base:closed-candidates",
+      "teacherText": "改成闭区间[−2,3]求x²，内部导数为0给x=0，再比较端点−2、3与0，分别4、9、0，所以最大9、最小0。驻点不是自动最大；一般连续闭区间保证最大存在，但有限候选比较还需找全不可导点等。本课先用非负平方或导数符号给全域依据，不把一阶条件当充分条件。",
+      "studentPrompt": "求 $f(x)=x^2$ 在 $[-2,3]$ 上的最大值、最小值及全部取得点。",
+      "teacherAnswer": "候选为 $x=-2,0,3$，函数值依次为4、0、9。最大值9仅在 $x=3$ 取得，最小值0仅在 $x=0$ 取得。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T05.base:closed-candidates:o1",
+          "required": "闭区间全部候选与函数值"
+        },
+        {
+          "key": "R5-TOOL:T05.base:closed-candidates:o2",
+          "required": "最大最小及全部取得点"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/3",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "e1a0a659c2a29ff9a0f7943a39e6d6a26a264fd7443d78ebfe314a0680c48a54",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 20,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "若把导数为0直接判最大，回本题比较 $f(0)=0$ 与 $f(3)=9$；若漏端点，先写当前闭区间的两端和内部候选，再逐个算值。补后交最大最小及全部取得点，不引用另一题 $x<2$ 的域。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T04.base",
+      "taskId": "R5-TOOL:T04.base",
+      "teacherText": "F(x,y)=x²+3xy中，Fx问只改x、把y固定，因此2x+3y；Fy问固定x所以3x。若 x、y 都改变，把两项都写上：精确差为 $\\Delta F=(2x+3y)\\Delta x+3x\\Delta y+(\\Delta x)^2+3\\Delta x\\Delta y$。前两项是分别只改一个变量的一阶部分；后两项含两个小量相乘。因此全微分 $dF=(2x+3y)dx+3xdy$ 是一阶近似，不能无条件当一般有限总差。用闭合自编模型Y=.5Y+10−i+G、.5Y−i=M列同时响应：.5dY+di=dG、.5dY−di=dM，相加得dY=dG+dM，再代得$di=\\frac{dG-dM}{2}$。符号d不是每个量都可由政策独立定；先认谁内生、谁给定。若两条式子的左边互为两倍，就先看右边是否也为两倍。例如 u+v=2 与 2u+2v=5 相矛盾，无解；把5换成4时，两式实为同一限制，有无穷多解。不能在第二条没有提供独立限制时还硬求唯一一对数。 这里的两条经济关系原本就是线性的；把政策改变后的两式减去原来的两式，没有二阶余项。因此本例中的 dY、di、dG、dM 也可表示精确的有限改变量，不是把一般非线性函数的一阶近似偷换成精确总差。",
+      "studentPrompt": "自编。① $F(x,y)=x^2+3xy$，求在 $(x,y)=(1,2)$ 处对 $x$ 和 $y$ 的偏导数及全微分。② 模型 $Y=\\frac12Y+10-i+G$、$\\frac12Y-i=M$ 中，$Y,i$ 由两式共同决定，$G,M$ 是外生量，所有系数不变。$G$ 增加2、$M$ 不变，求 $Y,i$ 的变化量。③ 方程 $dY+di=1$、$2dY+2di=3$ 能否求得唯一解？说明依据。",
+      "teacherAnswer": "① $F_x(1,2)=8$，$F_y(1,2)=3$，$dF=8\\,dx+3\\,dy$。② $\\Delta Y=2$，$\\Delta i=1$；此模型是线性的，有限变化量也精确满足联立变化方程。③ 无解：若第一式成立，第二式左边应为2，不能等于3。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T04.base:o1",
+          "required": "两偏导与同点全微分"
+        },
+        {
+          "key": "R5-TOOL:T04.base:o2",
+          "required": "G变M固定下两内生变量变化"
+        },
+        {
+          "key": "R5-TOOL:T04.base:o3",
+          "required": "不相容线性方程无解依据"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/12",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "ecb08206bac304099e4479e79717c40ed556bff4dbb813ac64c082c0d7d8d802",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 55,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先在当前一项旁写“谁暂时固定”；系统错先把两式原样相加/代回，不引入整套矩阵教材。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null,
+      "deliveryRounds": [
+        {
+          "roundId": "TOOL:T04.base#GOAL-1",
+          "goal": "固定一个变量求偏导，再写同一点的全微分并区分有限差",
+          "sequenceWithinPaidStage": 0,
+          "teacherText": "F(x,y)=x²+3xy中，Fx问只改x、把y固定，因此2x+3y；Fy问固定x所以3x。若 x、y 都改变，把两项都写上：精确差为 $\\Delta F=(2x+3y)\\Delta x+3x\\Delta y+(\\Delta x)^2+3\\Delta x\\Delta y$。前两项是分别只改一个变量的一阶部分；后两项含两个小量相乘。因此全微分 $dF=(2x+3y)dx+3xdy$ 是一阶近似，不能无条件当一般有限总差。",
+          "studentPrompt": "自编。$F(x,y)=x^2+3xy$，求在 $(x,y)=(1,2)$ 处对x和y的偏导数及全微分。",
+          "teacherAnswer": "$F_x(1,2)=8$，$F_y(1,2)=3$，$dF=8\\,dx+3\\,dy$。这里两偏导在同一个点取值；全微分是一阶部分，一般有限变化还含原式展开的二次余项。",
+          "originalOutputKeys": [
+            "R5-TOOL:T04.base:o1"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "requiredPreviousGoalCheck": null,
+          "sendRule": "只发本轮教师解释、净题；收本轮实际完整稿后给本轮核答。两轮全部输出核齐后才完成整工具；不能把同一整工具旧稿改签两轮。",
+          "actualResult": null
+        },
+        {
+          "roundId": "TOOL:T04.base#GOAL-2",
+          "goal": "用两条同时成立的关系求冲击响应，并判断限制是否相容",
+          "sequenceWithinPaidStage": 1,
+          "teacherText": "用闭合自编模型Y=.5Y+10−i+G、.5Y−i=M列同时响应：.5dY+di=dG、.5dY−di=dM，相加得dY=dG+dM，再代得$di=\\frac{dG-dM}{2}$。符号d不是每个量都可由政策独立定；先认谁内生、谁给定。若两条式子的左边互为两倍，就先看右边是否也为两倍。例如 u+v=2 与 2u+2v=5 相矛盾，无解；把5换成4时，两式实为同一限制，有无穷多解。不能在第二条没有提供独立限制时还硬求唯一一对数。 这里的两条经济关系原本就是线性的；把政策改变后的两式减去原来的两式，没有二阶余项。因此本例中的 dY、di、dG、dM 也可表示精确的有限改变量，不是把一般非线性函数的一阶近似偷换成精确总差。",
+          "studentPrompt": "自编。① 模型 $Y=\\frac12Y+10-i+G$、$\\frac12Y-i=M$ 中，Y、i由两式共同决定，G、M是外生量，所有系数不变。G增加2、M不变，求Y、i的变化量。② 方程 $dY+di=1$、$2dY+2di=3$ 能否求得唯一解？说明依据。",
+          "teacherAnswer": "① 两式变化量满足 $\\frac12\\Delta Y+\\Delta i=2$、$\\frac12\\Delta Y-\\Delta i=0$，相加得 $\\Delta Y=2$，代回得 $\\Delta i=1$；原关系线性，有限变化量也精确满足这两式。② 无解：第一式乘2使左边为 $2dY+2di$，右边应为2，不可能同时等于3；不能把不相容叫作有唯一解或无穷多解。",
+          "originalOutputKeys": [
+            "R5-TOOL:T04.base:o2",
+            "R5-TOOL:T04.base:o3"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-CHECKED",
+          "requiredPreviousGoalCheck": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "sendRule": "只发本轮教师解释、净题；收本轮实际完整稿后给本轮核答。两轮全部输出核齐后才完成整工具；不能把同一整工具旧稿改签两轮。",
+          "actualResult": null
+        }
+      ],
+      "deliveryRoundAuthority": "先第1轮偏导与全微分，真实提交核答后再第2轮联立冲击；两个局部任务各自绑定本轮原稿。末轮聚合原三个输出，旧CURRENT-COMPLETE只作全部输出已核后的最终CHECK；不再收费重写完整工具。"
+    },
+    {
+      "activityId": "TOOL:T07.base",
+      "taskId": "R5-TOOL:T07.base",
+      "teacherText": "期望是把每种结果乘它发生的概率后相加，不是最可能结果，也不承诺一次就拿到平均数。初始10元先付2元，收益可能0或8元、概率各1/2，最终财富是8或16，不是0或8；平均财富12。若u=√w，先分别算√8、4，再平均，不能先把12开根号当期望效用。概率为0的状态不用计算其效用；不能先写不存在的ln0再乘0。",
+      "studentPrompt": "自编同一情境：初始10元，先付2元，收益为0元或8元，概率各为 $\\frac12$。交两状态的最终财富、期望财富、$u(w)=\\sqrt w$ 时的期望效用，以及确定拿到期望财富时的效用。",
+      "teacherAnswer": "最终财富为8和16，期望财富为12；$EU=\\frac{\\sqrt8+4}{2}=\\sqrt2+2$，$u(EW)=\\sqrt{12}=2\\sqrt3$。平均效用与确定拿平均财富的效用不同。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T07.base:o1",
+          "required": "两状态最终财富"
+        },
+        {
+          "key": "R5-TOOL:T07.base:o2",
+          "required": "期望财富"
+        },
+        {
+          "key": "R5-TOOL:T07.base:o3",
+          "required": "期望效用"
+        },
+        {
+          "key": "R5-TOOL:T07.base:o4",
+          "required": "确定拿期望财富的效用及二者区别"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/5",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "9f44fa91bc2dbbce082ad3787d8a964e195e42a2f549b00aa97c1e62ed4b9161",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 25,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先写初始−费用+该状态收益一行；若平均顺序反了先列两状态效用再乘概率，不重讲已经会的加法。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T06.base",
+      "taskId": "R5-TOOL:T06.base",
+      "teacherText": "本轮从“成本变化得多快”恢复“总成本是多少”。MC(q)=2q 的意思是 $C'(q)=2q$：在当前产量 q 附近，产量小增 $\\Delta q$，成本的一阶近似增量为 $2q\\Delta q$。它不是说整增加一单位时成本恰好增加 2q；有限区间的精确增量要把沿路不断变化的边际成本累加。\n怎样找这条总成本函数？已学求导告诉我们 q² 的导数是 2q；加任何常数，导数仍不变，所以先写 C(q)=q²+常数。还不知道常数时，用题给的起点 C(0)=4 代入，得到常数为4。这里起点负责确定固定成本，边际成本负责确定随产量变化的部分。\n定积分把指定起点到终点的这些变化累积起来。若 F 的导数为被积函数，先求 F，再用终点值减起点值：$\\int_a^b 2q\\,dq=b^2-a^2$。例如从0到2，成本增量为4；这是总成本之差，不是期末总成本，也不是把2直接代进边际成本后报4的那种理由。两者此例碰巧同数，不能因此混为同一步。再看从2到3，精确增量是9−4=5，而起点边际成本是4，更能看出区别。\n最后核两次：求出的 C 对 q 求导，应回到题给 MC；代 q=0，应满足起点成本。求区间增量时再独立写出 F(终点)−F(起点)，避免漏下限。连续期望以后也用积分累积，但密度是权重密度，不是某一个点有那么大的正概率。",
+      "studentPrompt": "自编：$MC(q)=2q$，$q\\ge0$，$C(0)=4$。求 $C(q)$ 及产量从1增加到3的成本；另算 $\\int_0^2 3x^2\\,dx$。",
+      "teacherAnswer": "$C(q)=q^2+4$；$C(3)-C(1)=13-5=8=\\int_1^3 2q\\,dq$。另有 $\\int_0^2 3x^2\\,dx=[x^3]_0^2=8$。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T06.base:o1",
+          "required": "由MC与C0恢复完整C"
+        },
+        {
+          "key": "R5-TOOL:T06.base:o2",
+          "required": "从1到3的成本增量及定积分"
+        },
+        {
+          "key": "R5-TOOL:T06.base:o3",
+          "required": "另一幂函数定积分"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/6",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "36c2d4bcf6eed686d30dccbcad725307b612d4fec7d619b2aee74c611844bcad",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 35,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "常数丢了就先代q=0；只代上限就写F(b)−F(a)两栏并代回。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T08.base:log-domain",
+      "taskId": "R5-TOOL:T08.base:log-domain",
+      "teacherText": "e是固定大于1的自然底数，ln A反问e的几次方等于A，只对A>0使用。指数相加对应相乘，因此正A、B才有ln(AB)=ln A+ln B，ln(A^r)=r ln A；加法不能拆。ln在正域严格递增，所以在确定性数量优化中保留排序，但数值变了。例如两个确定方案的效用是1与4，取ln后仍是后一个更大，但第一个值已经从1变为0，所以题问原效用值时必须回原函数；对彩票先变效用再取期望则一般会改变风险选择，保持这种彩票排序需要另核允许的效用刻度变换，不能只因 ln 递增就这样换。",
+      "studentPrompt": "$A,B>0$，化简 $\\ln\\left(A^{\\frac12}B^{\\frac14}\\right)$，并判断能否按乘积规则拆开 $\\ln(A+B)$；解释比较原效用 $U$ 与 $\\ln U$ 的大小次序相同，是否意味着两者数值相等。",
+      "teacherAnswer": "结果为 $\\frac12\\ln A+\\frac14\\ln B$；加法不能照乘积规则拆开。正的确定性效用排序相同，不代表数值相等；问原效用须回原刻度。不能据此把任意递增变换放入彩票期望并认定选择不变。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T08.base:log-domain:o1",
+          "required": "合法正域的对数乘积/幂化简"
+        },
+        {
+          "key": "R5-TOOL:T08.base:log-domain:o2",
+          "required": "加法不能照拆"
+        },
+        {
+          "key": "R5-TOOL:T08.base:log-domain:o3",
+          "required": "保序不等数值相等，原U刻度保留"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/4",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "c3188c8e967f0efe0a631ec8c595838108aecfcd4c189a15d6cabe01b9271cac",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 35,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先查输入是否正，不用负数因子各取ln；把“次序相同”和“值相同”并排用U=1、4核。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T03.base:product-quotient",
+      "taskId": "R5-TOOL:T03.base:product-quotient",
+      "teacherText": "乘积变化有两条来源，所以(uv)′=u′v+uv′，可先展开简单多项式回验；商由zv=u求导得到z′=(u′v−uv′)/v²，先排v=0。",
+      "studentPrompt": "分别求 $f(x)=(3x^2+2)(x-1)$ 和 $g(x)=\\frac{x^2+2}{x+1}$ 的导数、各导函数在 $x=1$ 处的值，以及各原函数的定义域。",
+      "teacherAnswer": "$f^{\\prime}(x)=9x^2-6x+2$，$f^{\\prime}(1)=5$，原函数定义域为全体实数。$g^{\\prime}(x)=\\frac{x^2+2x-2}{(x+1)^2}$，$g^{\\prime}(1)=\\frac14$，原函数和导函数均须 $x\\ne-1$。这里的5和 $\\frac14$ 是导函数值，不是原函数值。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T03.base:product-quotient:o1",
+          "required": "乘积导数及点1值、定义域"
+        },
+        {
+          "key": "R5-TOOL:T03.base:product-quotient:o2",
+          "required": "商导数及点1值、分母非零域"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/2",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "5f03ef0a453659475522c1d31c6a04b6d0e1890515455575edd279b417dc14fb",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 35,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "只处理当前已放行轮：第1轮乘积出错，用(3x²+2)(x−1)的两条变化来源逐项核，也可展开原多项式回验。第2轮商出错，先排x=−1，再令z=(x²+2)/(x+1)，从z(x+1)=x²+2求导、移项，核分子相减及分母平方。",
+        "returnTo": "回当前轮原函数：第1轮f=(3x²+2)(x−1)，第2轮g=(x²+2)/(x+1)；各自交导数、x=1处导函数值和原函数定义域。前轮稿只保自己的输出，不替后轮提交。",
+        "withdrawnRecheck": "撤去本次新增提示后，接手当前轮的完整净题，保留前轮正确原稿；记录实际帮助与结果，不把同题再做称未见迁移。若另要整工具完整重建，必须有独立任务与真实分钟，不能凭此字段免费追加。"
+      },
+      "result": null,
+      "deliveryRounds": [
+        {
+          "roundId": "TOOL:T03.base:product-quotient#GOAL-1",
+          "goal": "两因子相乘时保留两条变化来源",
+          "sequenceWithinPaidStage": 0,
+          "teacherText": "这里的 $u(x),v(x)$ 都随 $x$ 变。乘积的求导规则是 $(uv)'=u'v+uv'$：第一项保留第二因子，第二项保留第一因子，两项相加；两因子都可导才这样用，不能把两导数直接相乘。\n本轮给的是多项式乘积，可以再把原式展开后逐项求导，作为同一结果的回验。先完成这个乘积函数的导数、点值和定义域，核清后再进入分母会变的情形。",
+          "studentPrompt": "求 $f(x)=(3x^2+2)(x-1)$ 的导数、导函数在 $x=1$ 处的值，以及原函数的定义域。",
+          "teacherAnswer": "导数为 $6x(x-1)+(3x^2+2)=9x^2-6x+2$，在 $x=1$ 为 $5$，定义域为全体实数；展开原函数后再求导可核同一结果。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:product-quotient:o1"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "requiredPreviousGoalCheck": null,
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        },
+        {
+          "roundId": "TOOL:T03.base:product-quotient#GOAL-2",
+          "goal": "由乘积关系得到商的导数，并先排零分母",
+          "sequenceWithinPaidStage": 1,
+          "teacherText": "令 $z=\\frac uv$，先要求 $v\\ne0$。把除法改写成 $zv=u$，用上一轮已经核过的乘积规则，得 $z'v+zv'=u'$。移项、除 $v$，再代回 $z=\\frac uv$，得到 $z'=\\frac{u'v-uv'}{v^2}$。\n这说明分子是两项相减，分母要平方；同时原分母不能为0。现在按原题只完成这个商函数，并代入同一个 $x=1$ 求点值。末轮再回看原工具要求的两函数结果是否都已齐全，不另重做一张题卷。",
+          "studentPrompt": "求 $g(x)=\\frac{x^2+2}{x+1}$ 的导数、导函数在 $x=1$ 处的值，以及原函数的定义域。",
+          "teacherAnswer": "导数为 $\\frac{2x(x+1)-(x^2+2)}{(x+1)^2}=\\frac{x^2+2x-2}{(x+1)^2}$，在 $x=1$ 为 $\\frac14$；原函数和导数均要求 $x\\ne-1$。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:product-quotient:o2"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-CHECKED",
+          "requiredPreviousGoalCheck": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        }
+      ],
+      "deliveryRoundSourceRef": {
+        "file": "资料/教学备课/R5完整复验/工具完整小目标分轮R5.json",
+        "jsonPointer": "/changes/1",
+        "sha256": "4b6f085743643ab45e6ec25abecadc4e821349030433a0946372365bf5f27d30",
+        "valueSHA256": "d8732327779305e43bc99cbda0714dc49e99a1d34417bd026d27a669d17b57ec",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+      "repairSourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/2/repairByActivityId/TOOL:T03.base:product-quotient",
+        "valueSHA256": "b1e884492dfedd1708e56ed4f8d66d67aba2903c3772e52d961b5b62b8d3b257"
+      }
+    },
+    {
+      "activityId": "TOOL:T07.series",
+      "taskId": "R5-TOOL:T07.series",
+      "teacherText": "这轮只解决一个完整问题：同一份随机奖金，为什么“概率加起来”“平均拿多少钱”“平均效用”可以有不同结果。先把它们写成有限项，再谈项数无限增加。\n\n独立、公平抛硬币，第一次正面出现便停。\\(\\tau\\)表示尚不知道的停止次数；“第\\(n\\)次才停”是其中一种结果，前面\\(n-1\\)次反面、本次正面，概率是\\(2^{-n}\\)。这时拿\\(3^n\\)元，代入\\(u(w)=\\ln w\\)，效用是\\(n\\ln3\\)。收益严格正，取对数合法。\\(N\\)是自己指定的截断上限，不是随机次数；三列都只加到同一个\\(N\\)。\n\n| 加总对象 | 第\\(n\\)项 |\n|---|---|\n| 概率 | \\(2^{-n}\\) |\n| 概率乘奖金 | \\(2^{-n}3^n=(3/2)^n\\) |\n| 概率乘效用 | \\(2^{-n}\\ln(3^n)=\\frac{n}{2^n}\\ln3\\) |\n\n先算前两列。对于有限\\(N\\)，记\n\\[\nG_N(r)=r+r^2+\\cdots+r^N。\n\\]\n乘\\(r\\)使每项向后移一位，再相减：\n\\[\n(r-1)G_N(r)=r^{N+1}-r，\\qquad\nG_N(r)=\\frac{r(r^N-1)}{r-1}\\quad(r\\ne1)。\n\\]\n这里的移项只涉及有限个数，没有先假设无穷和存在。概率列取\\(r=\\frac12\\)，得到\\(1-2^{-N}\\to1\\)；奖金列取\\(r=\\frac32\\)，得到\n\\[\n3\\left[\\left(\\frac32\\right)^N-1\\right]\\longrightarrow+\\infty。\n\\]\n概率总量趋1，同时平均奖金发散，并不矛盾：第二列每项还乘了越来越大的奖金。接着只剩效用列，它的权重多一个\\(n\\)，不能直接套前两列结果。\n\n效用列把固定的\\(\\ln3\\)先提出，剩下\n\\[\nS_N=\\sum_{n=1}^N\\frac{n}{2^n}。\n\\]\n怎样消掉每项前的\\(n\\)？把\\(S_N\\)的一半右移一位：\n\\[\n\\begin{aligned}\nS_N&=\\frac12+\\frac2{2^2}+\\cdots+\\frac N{2^N}，\\\\\n\\frac12S_N&=\\frac1{2^2}+\\frac2{2^3}+\\cdots+\\frac{N-1}{2^N}+\\frac N{2^{N+1}}。\n\\end{aligned}\n\\]\n逐列相减，中间每列的系数相差1，但最后一项不能丢：\n\\[\n\\begin{aligned}\nS_N-\\frac12S_N\n&=\\left(\\frac12+\\frac1{2^2}+\\cdots+\\frac1{2^N}\\right)-\\frac N{2^{N+1}}\\\\\n&=1-\\frac{N+2}{2^{N+1}}，\n\\end{aligned}\n\\]\n因此\n\\[\nS_N=2-\\frac{N+2}{2^N}。\n\\]\n到这里还不能只说“分母长得快”就取极限。令\\(a_N=\\frac{N+2}{2^N}\\)，\\(a_0=2\\)；对\\(N\\ge0\\)，\n\\[\n\\frac{a_{N+1}}{a_N}=\\frac{N+3}{2(N+2)}\\le\\frac34。\n\\]\n每往后一步至多剩四分之三，于是\n\\[\n0\\le a_N\\le2\\left(\\frac34\\right)^N\\longrightarrow0。\n\\]\n所以前\\(N\\)项平均效用是\n\\[\n\\ln3\\left[2-\\frac{N+2}{2^N}\\right]\\longrightarrow2\\ln3，\n\\]\n有限。最后对回三列：概率趋1、平均奖金发散、平均效用有限；区别来自被加权的量，而非三种不同的停止规则。下面关闭讲解，只按完整净题交一份三列答案，保留有限和的理由和尾项极限。",
+      "studentPrompt": "自编：随机停止次数 $\\tau$ 满足 $P(\\tau=n)=2^{-n}$，$n\\ge1$；收益为 $3^n$，效用为 $u(w)=\\ln w$。用另一个正整数 $N$ 截断，分别写前 $N$ 项的概率和、平均收益和平均效用，判断 $N\\to\\infty$ 时的极限，并解释三种加总的区别。",
+      "teacherAnswer": "概率和为 $1-2^{-N}\\to1$；平均收益前 $N$ 项为 $3[(\\frac32)^N-1]\\to\\infty$；平均效用前 $N$ 项为 $\\ln3\\,[2-\\frac{N+2}{2^N}]\\to2\\ln3$。$\\tau$ 为随机次数，$n$ 为一种可能取值，$N$ 为截断上限；概率、财富、效用的被加总对象不同。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T07.series:o1",
+          "required": "有限N的概率和及极限"
+        },
+        {
+          "key": "R5-TOOL:T07.series:o2",
+          "required": "有限N的平均收益与发散"
+        },
+        {
+          "key": "R5-TOOL:T07.series:o3",
+          "required": "有限N的平均效用及极限"
+        },
+        {
+          "key": "R5-TOOL:T07.series:o4",
+          "required": "随机次数/具体取值/截断上限及三种加总区别"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/9",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "37650a2729032c876cae227c75f166008c68a1ccf5798894c41bbe653d883504",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 30,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先把第1、2、3项完整写出，核概率×收益或效用，再做有限错位相减；不是从“无限”两字猜发散。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null,
+      "R6ConditionalTimeBoundary": {
+        "normalTeachingWritingFeedbackMinutes": 30,
+        "retiredHostEmptyReserveMinutes": 5,
+        "funding": "额外交流按实际当日公共池足额预约，不重复计费",
+        "normalMathAndTaskOutputsUnchanged": true
+      },
+      "R6HistoricalPointMinutes": 35
+    },
+    {
+      "activityId": "TOOL:T07.continuous",
+      "taskId": "R5-TOOL:T07.continuous",
+      "teacherText": "X在[0,2]均匀表示等长区间机会相等；密度1/2乘区间长度才给概率，单点概率为0。总面积∫0^2(1/2)dx=1。E[g(X)]=∫0^2g(x)(1/2)dx要先写积分区间和效用合法域。E[X²]不是(EX)²；方差定义展开得VarX=E[X²]−(EX)²，所以二次效用可用前两矩，不必假装X一定正态。",
+      "studentPrompt": "自编，$X$ 在 $[0,2]$ 上均匀分布。求 $P\\left(X\\le\\frac12\\right)$、$E[X]$、$E[X^2]$、$\\operatorname{Var}(X)$；并判断 $u=\\ln(W+X)$ 在整个区间逐点有定义的 $W$ 条件。",
+      "teacherAnswer": "概率为 $\\frac14$；$E[X]=[\\frac{x^2}{4}]_0^2=1$；$E[X^2]=[\\frac{x^3}{6}]_0^2=\\frac43$；方差为 $\\frac13$。全区间逐点合法须 $W>0$；$W=0$ 时不能把端点当普通对数值，若另研究几乎处处或反常积分须另列口径。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T07.continuous:o1",
+          "required": "指定区间概率"
+        },
+        {
+          "key": "R5-TOOL:T07.continuous:o2",
+          "required": "期望"
+        },
+        {
+          "key": "R5-TOOL:T07.continuous:o3",
+          "required": "二阶矩"
+        },
+        {
+          "key": "R5-TOOL:T07.continuous:o4",
+          "required": "方差"
+        },
+        {
+          "key": "R5-TOOL:T07.continuous:o5",
+          "required": "对数财富在全区间合法条件及边界口径"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/7",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "dc459ad5271a72df4811dabc718c7391ef1963bc9303d92dc0e4cb90df55ad73",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 30,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "若密度当概率，先取长度1/2的区间算面积；若混二矩先展开(X−EX)²再取期望。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T07.normal",
+      "taskId": "R5-TOOL:T07.normal",
+      "teacherText": "先固定给定 $X\\sim N(\\mu,\\sigma^2)$，σ>0。这里μ是均值E[X]，σ²是方差Var(X)，σ是标准差。正方差时的完整密度为\n$$f_X(x)=\\frac1{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left[-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right],\\qquad x\\in\\mathbb R.$$\n它在全实数上的总积分为1；前面的常数负责归一，配方时不能只留指数而丢掉它。求E[e^(tX)]时合并指数tx−(x−μ)²/(2σ²)=−[x−(μ+tσ²)]²/(2σ²)+tμ+t²σ²/2。前一项加密度常数仍是一个均值改了、方差相同的正态密度，积分为1，故期望=e^(tμ+t²σ²/2)。把配方右侧展开核回原式，不凭空报公式。σ=0为确定常数直接算。还要用到正态变量的线性变换规则：a≠0时，Y=aX+b仍为正态，均值为aμ+b、方差为a²σ²。a把原钟形的横轴伸缩，负a还使它左右翻转，b再平移；正态形状保留，方差要按距离的平方变化，不能写成负数。a=0时Y就是确定常数b，直接求值，不套正方差密度。接手题先确定Y的分布，再把本轮配方方法用于e的负Y次幂；配方后把平方展开回验常数。",
+      "studentPrompt": "自编，$X\\sim N(1,4)$，$Y=3X-2$。求 $E[Y]$、$\\operatorname{Var}(Y)$ 及 $E[e^{-Y}]$，并交合并指数时的配方恒等式。",
+      "teacherAnswer": "$Y\\sim N(1,36)$，故 $E[Y]=1$、$\\operatorname{Var}(Y)=36$。配方为 $-y-\\frac{(y-1)^2}{72}=-\\frac{(y+35)^2}{72}+17$。前一项连同密度常数积分为1，因此 $E[e^{-Y}]=e^{17}$；展开右侧可回验恒等式。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T07.normal:o1",
+          "required": "变换后均值"
+        },
+        {
+          "key": "R5-TOOL:T07.normal:o2",
+          "required": "变换后方差"
+        },
+        {
+          "key": "R5-TOOL:T07.normal:o3",
+          "required": "指数期望"
+        },
+        {
+          "key": "R5-TOOL:T07.normal:o4",
+          "required": "合并密度指数的配方恒等式及归一理由"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/8",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "c979ca1dd1d506d6afbc9f36858642277e8fdd3c54acea60aa1d2136bf91650d",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 40,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "若方差漏平方，写随机部分3(X−1)，平方后取平均为9×4=36；若配方断裂，展开当前−(y+35)²/72+17，核回−y−(y−1)²/72及密度常数。先修首次错误，再回当前指数期望。",
+        "returnTo": "只回本轮X~N(1,4)、Y=3X−2的四项：E[Y]、Var(Y)、E[e^(−Y)]及合并密度指数的配方恒等式和归一理由。此工具没有另求CE的任务；后续CE主课须按其实际条件另接。",
+        "withdrawnRecheck": "撤去新增配方/方差提示，重交本轮四项完整结果与依据；保存实际帮助，不把同题重建称未见迁移，不自动授后续CE原问完成。"
+      },
+      "result": null,
+      "repairSourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/8/repair",
+        "valueSHA256": "26e3fc3a87181e0a097779200df9d6f80ab1afcf09bae30b67ec52ddf406fe97"
+      }
+    },
+    {
+      "activityId": "TOOL:T02.base:root",
+      "taskId": "R5-TOOL:T02.base:root",
+      "teacherText": "这一轮要把根号方程的全部解找准：既不能漏掉真解，也不能把变形后多出的候选当成原方程的解。先看另一个自编例子 √(x+2)=x，最后再由你解新的净题。\n第一笔先写原式允许哪些 x。实数平方根要求根号里面 x+2≥0；同时，√(x+2) 表示非负的那个平方根，它既然等于右边的 x，右边也必须非负，所以 x≥0。两条合在一起就是 x≥0。这一步是从当前原式得到的，还没有用到任何答案。\n接着才平方。原式成立一定能推出 x+2=x²，移到一边得 x²−x−2=0，分解为 (x−2)(x+1)=0。因此平方式的候选是 x=2 或 x=−1。这时先写“候选”，因为平方会把正负号区别抹掉，例如 1²=(−1)²，却不能因此说 1=−1。\n回到原来的根号式逐个核查：代 x=2，左边 √4=2，等于右边 2，成立；代 x=−1，左边 √1=1，右边 −1，不相等，也违反刚写出的 x≥0。因此本例只有 x=2。答案最后落在“原方程的解”这一行；平方式的两个数只是中间候选，不能原样抄成最终结果。\n现在由你完成新的根号方程。交出原式合法条件、平方后全部候选、每个候选的原式核查和最终解；核查时看原根号式，不只把数代回平方后的多项式。",
+      "studentPrompt": "解方程 $\\sqrt{x+6}=x$。",
+      "teacherAnswer": "原式要求 $x\\ge0$。平方得 $x^2-x-6=0$，候选为3和 $-2$；代回原式，仅 $x=3$ 成立。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T02.base:root:o1",
+          "required": "原根号方程合法条件"
+        },
+        {
+          "key": "R5-TOOL:T02.base:root:o2",
+          "required": "全部平方候选"
+        },
+        {
+          "key": "R5-TOOL:T02.base:root:o3",
+          "required": "原式回代与唯一合法解"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/1",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "8df1fbb1f6ecda15b082914d5803c5b2d91d2b79d1f36248252d15714b551fab",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 15,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "若保留 $x=-2$，直接代入原式 $\\sqrt{x+6}=x$，核左右的值与符号；若平方候选漏根，先因式分解，再把全部候选逐个送回原式。补后交合法条件、全部候选和最终解，不混入参数不等式。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T05.base:open-domain",
+      "taskId": "R5-TOOL:T05.base:open-domain",
+      "teacherText": "这一轮分清两件事：一个最大的函数值是否真的取得，以及所有值能靠近到哪个上限。先用一个不同于接手题的例子：$0\\le z<3$，$g(z)=z$。3不在允许范围里，不能直接说最大值为3；但“端点没取到”本身还没证明其它点不可能最大。\n任取一个允许的 $z$，在它与3的中间取 $z_1=\\frac{z+3}{2}$。因为 $z<3$，有 $z_1-z=\\frac{3-z}{2}>0$，并且 $3-z_1=\\frac{3-z}{2}>0$；所以新点仍合法、值又更大。每个合法点都能这样改善，才说明没有最大值。\n接着证明3是“最小的上界”。上界是一个能压住所有函数值的数；本例每个值都小于3，所以3的确是上界。要证明它最小，还须排除每个更小的候选上界 $M<3$。若 $M<0$，合法点 $z=0$ 的值就大于M；若 $0\\le M<3$，取 $z=\\frac{M+3}{2}$，则 $M<z<3$，也找到超过M的合法值。两段盖住所有 $M<3$，所以没有更小的上界。这个最小上界称为上确界。\n最后回到问题位置：本例上确界3没有达到，故它不是最大值。“无最大值”检查每个可行点还能否改善；“最小上界”检查每个较小的上界候选为何失败。接手题换了区间端点，按它自己的条件写这两条完整理由，不照抄本例的3。",
+      "studentPrompt": "在 $0\\le x<2$ 上，$f(x)=x$ 有无最大值？上确界是什么？说明依据。",
+      "teacherAnswer": "没有最大值：任取可行 $x$，$\\frac{x+2}{2}$ 仍小于2且比 $x$ 大。2是上界，任何小于2的数都不是上界：若 $M<0$，取 $x=0>M$；若 $0\\le M<2$，取 $x=\\frac{M+2}{2}>M$。因此上确界为2，但没有可行点取得2。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T05.base:open-domain:o1",
+          "required": "半开域最大值不存在的可改善依据"
+        },
+        {
+          "key": "R5-TOOL:T05.base:open-domain:o2",
+          "required": "上确界2及未达到的区别"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/3",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "e1a0a659c2a29ff9a0f7943a39e6d6a26a264fd7443d78ebfe314a0680c48a54",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 25,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "若把2报最大，先核2是否属于 $0\\le x<2$；若只说“越来越近”却不能否定最大，给当前任意可行 $x$ 构造 $\\frac{x+2}{2}$，核它仍可行且更大。再分别检查2是上界、任何更小数压不住全部函数值；不引用另一题端点9。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T03.logexp",
+      "taskId": "R5-TOOL:T03.logexp",
+      "teacherText": "基础规则分开看域：$(\\ln w)^{\\prime}=\\frac1w$ 要求 $w>0$；$(e^w)^{\\prime}=e^w$ 对所有实数 $w$ 都成立。复合输入先识别外层和内层，外层变化率乘内层变化率；如ln(4−x)给−1/(4−x)，同时x<4。u(w)=−e^(−2w)，外负号与内−2合成正导数2e^(−2w)，再求一次成−4e^(−2w)。二阶是再求导，不是一阶平方。必要基础求导规则明确作为本操作所用数学规则，不伪称两行已证明指数极限理论。",
+      "studentPrompt": "分别求 $\\frac14\\ln(4-x)$ 和 $-e^{-2w}$ 的一阶、二阶导数，并写各自的定义域。",
+      "teacherAnswer": "第一式的域为 $x<4$，一阶为 $-\\frac{1}{4(4-x)}$，二阶为 $-\\frac{1}{4(4-x)^2}$。第二式的域为全体实数，一阶为 $2e^{-2w}$，二阶为 $-4e^{-2w}$。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T03.logexp:o1",
+          "required": "第一对数函数合法域、一二阶"
+        },
+        {
+          "key": "R5-TOOL:T03.logexp:o2",
+          "required": "第二指数函数合法域、一二阶"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/10",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "11f03a20794570c13014b456b21e0219970dfde67e2141fbc60a9794c294a30f",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 25,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先圈内层4−x/−2w，把内层导数另写在旁，再乘外层；点值检查只能排错，不能替代一般推导。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T08.scaling",
+      "taskId": "R5-TOOL:T08.scaling",
+      "teacherText": "本段K,L,w,r,Y均取严格正，缩放倍数t>0。f(K,L)=K^(1/3)L^(2/3)，两投入同乘t时得到t^(1/3+2/3)f=tf，是一次齐次；只把K翻倍却是2^(1/3)倍，不能用总次数代单投入。有限增长率=(新/旧)−1，不把导数弹性乘大幅百分数当精确式。给定候选成本表达式C=w^(2/3)r^(1/4)Y^(1/2)，只缩放价格得t^(11/12)，11/12是次数不是价格11和12。 成本函数指在既定技术下达到给定产出的最低总费用。技术和产出固定时，全部投入价格同乘t，会使每个可行投入束的费用都乘t，所以它们中的最低费用也乘t。因此真正的成本函数在全部投入价格同乘t时必须变为原来的t倍；这里11/12不等于1，所以该表达式不能直接当作有效的常规成本函数。这是判别反例。",
+      "studentPrompt": "自编。$K,L,w,r,Y$ 均为严格正数，$t>0$。给定 $f(K,L)=K^{\\frac13}L^{\\frac23}$，两投入都乘8时产出是原来的几倍？只把 $K$ 乘8而 $L$ 不变呢？另给 $C(w,r,Y)=w^{\\frac23}r^{\\frac14}Y^{\\frac12}$，保持 $Y$ 不变，把 $w,r$ 同时乘 $t$，求其关于这两个价格的齐次次数，并判断是否满足常规成本函数对全部投入价格一次齐次的必要性质。",
+      "teacherAnswer": "产出分别变为8倍和2倍。候选 $C$ 在全部价格同乘 $t$ 时变为 $t^{\\frac{11}{12}}$ 倍，价格次数为 $\\frac23+\\frac14=\\frac{11}{12}\\ne1$。固定技术和产出时，每个可行投入束的费用都同乘 $t$，最低费用也须同乘 $t$。该表达式不满足此必要性质，不能据它反推生产技术。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T08.scaling:o1",
+          "required": "两投入同乘8的产出倍数"
+        },
+        {
+          "key": "R5-TOOL:T08.scaling:o2",
+          "required": "只一投入乘8的倍数"
+        },
+        {
+          "key": "R5-TOOL:T08.scaling:o3",
+          "required": "候选成本的价格齐次次数"
+        },
+        {
+          "key": "R5-TOOL:T08.scaling:o4",
+          "required": "固定技术产出费用同乘t的最小值依据与候选不合法判断"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/13",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "e00dc4c53916a275cc820bbd9fab03be811134f8a417faf3da0a5fa9973631fd",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 17,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先只修实际断点：缩放次数卡住，在原式每个对应输入处同时代tK/tL或tw/tr再收t幂；成本判别卡住，比较同一可行投入束在全部价格乘t前后的费用，再说明取最低值仍同比乘t。回原题交次数和必要性质判断，撤掉新增提示复验，不开成本最小化整章。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T08.growth",
+      "taskId": "R5-TOOL:T08.growth",
+      "teacherText": "对严格正K(t)，对数链式给d lnK/dt=Kdot/K。若K=K0e^(gt)，瞬时增长率恒g；一年有限增幅却是e^g−1。g=.1表示瞬时率10%，一年约10.517%，二者只在小g时近似。每有效工人资本k=K/(AL)取ln得到lnk=lnK−lnA−lnL，所以其瞬时率相减；必须先核正域。",
+      "studentPrompt": "自编，$K=2e^{0.1t}$、$A=e^{0.02t}$、$L=3e^{0.03t}$。求 $K$ 的瞬时增长率、一年有限增幅，以及 $k=\\frac{K}{AL}$ 的瞬时增长率。",
+      "teacherAnswer": "$K$ 的瞬时增长率为0.1，一年有限增幅为 $e^{0.1}-1$；$k$ 的瞬时增长率为 $0.1-0.02-0.03=0.05$。初值2和3影响水平，不影响这些恒定增长率。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T08.growth:o1",
+          "required": "瞬时增长率"
+        },
+        {
+          "key": "R5-TOOL:T08.growth:o2",
+          "required": "一年有限增幅"
+        },
+        {
+          "key": "R5-TOOL:T08.growth:o3",
+          "required": "人均有效资本的瞬时率与初值边界"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/14",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "a98aba4444ba428e9cd4c63ad64076d658ad15b911e77ce1cb2b618c44b719b6",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 15,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先写是导数除水平还是一年后的比值，再回尺度化；不把“增长10%”混作两个精确口径。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T11.base",
+      "taskId": "R5-TOOL:T11.base",
+      "teacherText": "这一轮接着刚才的闭区间平方题，只解决“怎样把结果写成覆盖全部情况的证明”。前轮已经交并核过 $f(x)=x^2$、$-2\\le x\\le3$ 的候选点和值；现在不再重算那张表。若前轮候选范围或数值尚有缺口，先回那一处补清，再开始本轮，不能把未核结果当已知。\n“所有可行点都不超过9”含有“所有”，因此要写一条对区间中任意x都成立的理由。由 $-2\\le x\\le3$ 得 $|x|\\le3$，于是 $x^2\\le9$。这一步覆盖了无限多个点；前轮只算几个候选点，不能替代这一句全域上界。再写合法点 $x=3$ 达到9，上界和达到点合起来才证明最大值为9。\n“每一个驻点都是最大点”同样是对所有情况的断言；要推翻它，只要找出一个满足条件却不符合结论的例子。本题 $f'(0)=0$，但 $f(0)=0<f(1)=1$，且0、1都在原区间，所以这个驻点不是最大点。反例必须合法；拿区间外的数比较不能完成反驳。\n最后分清必要与充分：“内点可微最大点的导数为零”说最大点必须过这一关；导数为零却可能是最小点。今天写的“全域上界加可行达到点”是这里证明最大的充分依据。接手仍完整回答三项逻辑所求，前轮的数值表可引用，但本轮的全域理由与合法反例必须自己写出。",
+      "studentPrompt": "自编，$f(x)=x^2$，$x\\in[-2,3]$。$x=0$ 处导数为0，能否据此证明该点取得最大值？要证明整个区间上 $f(x)\\le9$ 需什么依据？再给一个反例推翻“每个驻点都是最大点”。",
+      "teacherAnswer": "不能，$x=0$ 取得最小值。由 $-2\\le x\\le3$ 得 $|x|\\le3$，故对所有可行 $x$ 都有 $x^2\\le9$，且 $x=3$ 达到9。同一函数在0的驻点就是反例；只试几个点不能替代全区间的依据。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T11.base:o1",
+          "required": "驻点不保证最大"
+        },
+        {
+          "key": "R5-TOOL:T11.base:o2",
+          "required": "覆盖全区间的平方上界和达到点"
+        },
+        {
+          "key": "R5-TOOL:T11.base:o3",
+          "required": "合法驻点反例"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/11",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "b4a9586e0ba27dc2d500b286d2f0d26f0f5ed6b2da362155efa4f9e2ce3c0ffd",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 35,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "把待证句改成“对每个…”或“存在一个…”，先明确要交一般理由还是一个合法反例，再回经济题。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T09.history",
+      "taskId": "R5-TOOL:T09.history",
+      "teacherText": "自编xt+1=.5xt+.25xt−1+ut，给x−1=x0=0，u0=4，之后ut=0。不能因看见xt就套一阶a^t，因为下一期还需要前一期。按原式x1=4，x2=2，x3=2。要写路径时保留两个初始数和每期外生u；若学习稳定性，二阶的特征根另推，不能用单个.5给结论。当前任务仅做指定期路径，不提前扩整章差分方程。",
+      "studentPrompt": "自编，$x_{t+1}=0.5x_t+0.25x_{t-1}+u_t$；$x_{-1}=x_0=0$，$u_0=4$，此后 $u_t=0$。计算 $x_1,x_2,x_3$，列每一步代入；指出若缺 $x_{-1}$ 且无其他限制，$x_1$ 为什么可能不确定。",
+      "teacherAnswer": "$x_1=0.5\\times0+0.25\\times0+4=4$；$x_2=0.5\\times4+0.25\\times0=2$；$x_3=0.5\\times2+0.25\\times4=2$。若缺 $x_{-1}$ 且无额外限制，$x_1=0.25x_{-1}+4$，因而不唯一。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T09.history:o1",
+          "required": "x1含两历史初值的代入"
+        },
+        {
+          "key": "R5-TOOL:T09.history:o2",
+          "required": "x2代入"
+        },
+        {
+          "key": "R5-TOOL:T09.history:o3",
+          "required": "x3代入"
+        },
+        {
+          "key": "R5-TOOL:T09.history:o4",
+          "required": "缺x−1时x1不确定的原因"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/19",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "47e61c5073e7c5b5957e8ab9bfb49264df47bc73071bd098873c55e447457013",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 25,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "画t−1,t,t+1三列填入已知，错在哪期就回哪一行，保外生政策路径。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T05.multiplier",
+      "taskId": "R5-TOOL:T05.multiplier",
+      "teacherText": "这一轮要弄清楚：预算限制了选择，为什么最优点会出现一个共同的边际量，以及怎样用它求候选，再证明候选真是全局最大。先用一个不同于后面净题的自编例子：两种连续数量 x、y 都不能为负，每单位价格都是 1，预算为 10；效用是 U=2√(xy)。要找的是两种数量、原效用值，以及多一单位预算对最优效用的作用。\n先检查选择的位置，再求导。取 x=y=1，花费 2，效用为 2，说明有正效用的可行选择；只要 x 或 y 为零，效用就是零，所以最大值不会在这样的点。若 x、y 都正而 x+y<10，仍有余钱，增加一点 x 且不超预算就能使效用增加。因此最优点必须 x>0、y>0 且 x+y=10。这里两数量严格为正，根号的偏导也有意义。\n第一笔先把“预算用满后还能怎样动”写出来：从当前正的 x、y 出发，x 增加一个足够小的 h，y 就减少同样的 h，总花费不变。沿这条预算方向的效用导数是 U_x−U_y；乘上调整量 h 得一阶部分 U_x h−U_y h=(U_x−U_y)h。对一般有限的 h，这不是精确的总效用变化。若 U_x>U_y，就可把一点钱从 y 移到 x 提高效用；若 U_x<U_y，反过来移就更好。因为内点允许这两个方向，内点最优必须 U_x=U_y。也可以把 y=10−x 代入，得到沿预算线的导数 U_x−U_y，内点极值时它应为零。这一条只给必要条件，尚未证明全局最大。\n把这两个相同的边际量暂时记作 λ，得到 U_x=λ、U_y=λ，同时保留 x+y=10。λ 是新引入的待求量，不是题目另给的价格。为把三条关系放在一起，定义辅助式 L=2√(xy)+λ(10−x−y)。对 x 求偏导得 L_x=$\\sqrt{\\frac{y}{x}}$−λ，对 y 求偏导得 L_y=$\\sqrt{\\frac{x}{y}}$−λ，对 λ 求偏导得 L_λ=10−x−y。令这三个式子为零，恰好写回前面的两条边际关系和预算用满；辅助式没有改变题目要求最大化的原效用。\n现在解候选：$\\sqrt{\\frac{y}{x}}$=$\\sqrt{\\frac{x}{y}}$，两边非负且 x、y 为正，平方并乘 xy 得 y²=x²，再由数量为正得 x=y。和 x+y=10 联立得到 x=y=5，原效用 U=2√25=10；代回任一边际式得到 λ=1。数量、原效用和 λ 分别回答不同问题，不相互代替。\n还要证明所有可行点都不会更好。对任意非负 x、y，(√x−√y)²≥0，展开得 2√(xy)≤x+y，再用预算 x+y≤10，得到 U≤10。候选 (5,5) 正好达到 10。要达到等号，既要 x=y，又要 x+y=10，因此它是唯一的最大点；这个证明同时检查了边界，不是只在内点候选之间比较。\n最后解释 λ 的经济含义和符号。把预算从 10 改成附近的 10+h，同样的全局上界是 U≤10+h，并能在两数量各为 $\\frac{10+h}{2}$ 时达到。因此最优效用每增加一单位预算就增加一单位，本例的边际预算价值是 1，与 λ 一致，单位是“每预算单位的原效用单位”。若把辅助式改写为 L=2√(xy)+μ(x+y−10)，求导式变成 U_x+μ=0、U_y+μ=0，故 μ=−λ。变的是约束写法和乘子的记号，实际放宽预算的收益没有变；这时反映预算增加价值的是 −μ。\n后面的净题换了效用刻度并把预算写成参数。由你从题目重新写数量、原效用、指定辅助式的乘子、对全部可行点的最优证明，以及改变约束符号后的解释。不能把本例的效用值或 λ 数值直接抄过去。若别的题没有先证明内点、可微或预算用满，就要先检查那些条件，不能直接套这里的三条式子。",
+      "studentPrompt": "自编。收入 $m>0$，选择连续数量 $x,y\\ge0$，在 $x+y\\le m$ 下使 $U(x,y)=\\sqrt{xy}$ 最大；定义 $L=\\sqrt{xy}+\\lambda(m-x-y)$。求 $x^*,y^*$、原刻度最优效用 $V$ 和该定义下的 $\\lambda$，并给出覆盖全部可行点的最优性依据。若改定义为 $L=\\sqrt{xy}+\\mu(x+y-m)$，求 $\\mu$ 与 $\\lambda$ 的关系，并说明是否因此改变预算增加的价值。",
+      "teacherAnswer": "$x^*=y^*=\\frac m2$，$V=\\frac m2$，$\\lambda=\\frac12$。对全部可行点，$\\sqrt{xy}\\le\\frac{x+y}{2}\\le\\frac m2$；等号要求 $x=y$ 且 $x+y=m$，唯一最大点为两数量各 $\\frac m2$。改约束写法后，$\\mu=-\\lambda=-\\frac12$；实际增加预算的边际价值未变，此时由 $-\\mu=\\frac12$ 表示。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T05.multiplier:o1",
+          "required": "最优两数量和原刻度V"
+        },
+        {
+          "key": "R5-TOOL:T05.multiplier:o2",
+          "required": "既定辅助式下λ"
+        },
+        {
+          "key": "R5-TOOL:T05.multiplier:o3",
+          "required": "全可行域最优依据及达到条件"
+        },
+        {
+          "key": "R5-TOOL:T05.multiplier:o4",
+          "required": "改约束符号时μ与λ关系及经济价值解释"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/20",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "7d80d50986a6b15ffae5eb5d7100a737e6d0312665c782e30d03b9a358570d0c",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 40,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先圈约束写法，再用已会AMGM验证候选，避免只解方程就算最大；原题角点另回可行域。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null,
+      "deliveryRounds": [
+        {
+          "roundId": "R5-TOOL:T05.multiplier:R1",
+          "goal": "说明内点及沿预算线调整的依据，列辅助式并求可行候选",
+          "teacherText": "这一轮先看预算限制下怎样找出可能最好的购买方案。下一轮再检查它是否真的最好，并解释多一点预算的作用。先用一个不同于后面净题的自编例子：两种连续数量 x、y 都不能为负，每单位价格都是 1，预算为 10；效用是 U=2√(xy)。要找的是两种数量、原效用值，以及多一单位预算对最优效用的作用。\n先检查选择的位置，再求导。取 x=y=1，花费 2，效用为 2，说明有正效用的可行选择；只要 x 或 y 为零，效用就是零，所以最大值不会在这样的点。若 x、y 都正而 x+y<10，仍有余钱，增加一点 x 且不超预算就能使效用增加。因此最优点必须 x>0、y>0 且 x+y=10。这里两数量严格为正，根号的偏导也有意义。\n第一笔先把“预算用满后还能怎样动”写出来：从当前正的 x、y 出发，x 增加一个足够小的 h，y 就减少同样的 h，总花费不变。沿这条预算方向的效用导数是 U_x−U_y；乘上调整量 h 得一阶部分 U_x h−U_y h=(U_x−U_y)h。对一般有限的 h，这不是精确的总效用变化。若 U_x>U_y，就可把一点钱从 y 移到 x 提高效用；若 U_x<U_y，反过来移就更好。因为内点允许这两个方向，内点最优必须 U_x=U_y。也可以把 y=10−x 代入，得到沿预算线的导数 U_x−U_y，内点极值时它应为零。这一条只给必要条件，尚未证明全局最大。\n把这两个相同的边际量暂时记作 λ，得到 U_x=λ、U_y=λ，同时保留 x+y=10。λ 是新引入的待求量，不是题目另给的价格。为把三条关系放在一起，定义辅助式 L=2√(xy)+λ(10−x−y)。对 x 求偏导得 L_x=$\\sqrt{\\frac{y}{x}}$−λ，对 y 求偏导得 L_y=$\\sqrt{\\frac{x}{y}}$−λ，对 λ 求偏导得 L_λ=10−x−y。令这三个式子为零，恰好写回前面的两条边际关系和预算用满；辅助式没有改变题目要求最大化的原效用。",
+          "studentPrompt": "自编接手。本例 U=2√(xy)，x、y≥0、x+y≤10，L=2√(xy)+λ(10−x−y)。说明为什么最大点若存在应为正内点且用满预算，再解本轮已经建立的两条边际关系及预算关系，交候选 x、y、原 U、λ。此时是否已经证明全局最大，也请说明。",
+          "teacherAnswer": "现在解候选：$\\sqrt{\\frac{y}{x}}$=$\\sqrt{\\frac{x}{y}}$，两边非负且 x、y 为正，平方并乘 xy 得 y²=x²，再由数量为正得 x=y。和 x+y=10 联立得到 x=y=5，原效用 U=2√25=10；代回任一边际式得到 λ=1。数量、原效用和 λ 分别回答不同问题，不相互代替。 此轮仅得到必要条件候选；还没有交覆盖全部可行点的上界证明，不能提前登记全局最大已经证成。",
+          "minutes": {
+            "teach": 9,
+            "guidedWrite": 4,
+            "freeze": 0.5,
+            "feedback": 2
+          },
+          "pointTotal": 15.5,
+          "learningIdentity": "同一示范的完整接手，不冒未见迁移，不代替后轮既有净题的全输出。",
+          "nextInput": "带着已求候选进入全可行域上界、原效用与乘子价值的核查。",
+          "actualResult": null
+        },
+        {
+          "roundId": "R5-TOOL:T05.multiplier:R2",
+          "goal": "完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出",
+          "teacherText": "还要证明所有可行点都不会更好。对任意非负 x、y，(√x−√y)²≥0，展开得 2√(xy)≤x+y，再用预算 x+y≤10，得到 U≤10。候选 (5,5) 正好达到 10。要达到等号，既要 x=y，又要 x+y=10，因此它是唯一的最大点；这个证明同时检查了边界，不是只在内点候选之间比较。\n最后解释 λ 的经济含义和符号。把预算从 10 改成附近的 10+h，同样的全局上界是 U≤10+h，并能在两数量各为 $\\frac{10+h}{2}$ 时达到。因此最优效用每增加一单位预算就增加一单位，本例的边际预算价值是 1，与 λ 一致，单位是“每预算单位的原效用单位”。若把辅助式改写为 L=2√(xy)+μ(x+y−10)，求导式变成 U_x+μ=0、U_y+μ=0，故 μ=−λ。变的是约束写法和乘子的记号，实际放宽预算的收益没有变；这时反映预算增加价值的是 −μ。\n后面的净题换了效用刻度并把预算写成参数。由你从题目重新写数量、原效用、指定辅助式的乘子、对全部可行点的最优证明，以及改变约束符号后的解释。不能把本例的效用值或 λ 数值直接抄过去。若别的题没有先证明内点、可微或预算用满，就要先检查那些条件，不能直接套这里的三条式子。",
+          "studentPrompt": "自编。收入 $m>0$，选择连续数量 $x,y\\ge0$，在 $x+y\\le m$ 下使 $U(x,y)=\\sqrt{xy}$ 最大；定义 $L=\\sqrt{xy}+\\lambda(m-x-y)$。求 $x^*,y^*$、原刻度最优效用 $V$ 和该定义下的 $\\lambda$，并给出覆盖全部可行点的最优性依据。若改定义为 $L=\\sqrt{xy}+\\mu(x+y-m)$，求 $\\mu$ 与 $\\lambda$ 的关系，并说明是否因此改变预算增加的价值。",
+          "teacherAnswer": "最优数量 $x^*=y^*=\\frac m2$，原最优效用 $V=\\frac m2$，指定辅助式下 $\\lambda=\\frac12$。对全部可行点，$\\sqrt{xy}\\leq\\frac{x+y}{2}\\leq\\frac m2$；等号同时要求 x=y 且 x+y=m，因此唯一最大点为两数量各 $\\frac m2$。把约束改为 x+y−m 时，$\\mu=-\\lambda=-\\frac12$；变化来自约束写法，不能据此说增加预算的价值变负。此时预算边际价值由 $-\\mu=\\frac12$ 表示。",
+          "minutes": {
+            "teach": 9,
+            "completeWrite": 10,
+            "freeze": 0.5,
+            "feedbackAndFramework": 4,
+            "necessaryStudentReadWriteFeedbackContingency": 1
+          },
+          "pointTotal": 24.5,
+          "learningIdentity": "保留原 R5-TOOL:T05.multiplier 净题和 requiredOutputs 全部输出；先收真实原稿，再核答。",
+          "nextInput": "回首次实际调用乘子的经济题，按它自己的条件判内点及证明最优，不迁移本例数值。",
+          "actualResult": null
+        }
+      ],
+      "deliveryAuthority": "现行发送按 deliveryRounds 逐轮执行。teacherText 是教师完整备课总览，不一次发给学生；R1 实际交稿和反馈后才能进 R2。每轮 teacherAnswer 均在本轮原稿冻结后核对。模型回复等待与课堂讲解、读写、提交、交流均计入每日总占用300分钟；等待本身不产生学习完成证据。只有用户明确因无关事务离开时才停钟。"
+    },
+    {
+      "activityId": "TOOL:T10.ode",
+      "taskId": "R5-TOOL:T10.ode",
+      "teacherText": "遇zdot+a z=b(t)，此处a是给定常数、t≥0；乘e^(at)是为了把左边凑成(e^(at)z)dot，不是凭空换公式。积分得到e^(at)z=z(0)+∫0^t e^(as)b(s)ds，再除指数。自编zdot+.1z=.2e^(−.1t)、z0=1，乘因子后导数恒.2，所以z=e^(−.1t)(1+.2t)，在t≥0严格正。若z=√k且k0=1，则k=e^(−.2t)(1+.2t)²；这替代时变储蓄模型首教，但实际原模型的正域、零解和变换依据仍要分别核。",
+      "studentPrompt": "自编，在 $t\\ge0$ 上，$\\dot z+0.1z=0.2e^{-0.1t}$，$z(0)=1$。求路径，将答案求导代回原方程并检查初值；若 $k=z^2$，写出 $k$ 的路径。",
+      "teacherAnswer": "$z(t)=e^{-0.1t}(1+0.2t)$。求导得 $\\dot z=e^{-0.1t}[0.2-0.1(1+0.2t)]$，加 $0.1z$ 后为 $0.2e^{-0.1t}$，且 $z(0)=1$。因此 $k(t)=e^{-0.2t}(1+0.2t)^2$。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T10.ode:o1",
+          "required": "完整z路径"
+        },
+        {
+          "key": "R5-TOOL:T10.ode:o2",
+          "required": "求导回原方程"
+        },
+        {
+          "key": "R5-TOOL:T10.ode:o3",
+          "required": "初值回验"
+        },
+        {
+          "key": "R5-TOOL:T10.ode:o4",
+          "required": "k=z²路径"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/16",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "9b97ae145540f7ce61dc86a1efe436f9e4bfcfa3d1d7a3018696b4ba20b9ff46",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 40,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先只核乘积求导等式；积分常数错由t=0回代修，再回资本路径，不把稳态当全路径。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T12.base",
+      "taskId": "R5-TOOL:T12.base",
+      "teacherText": "纳什均衡问别人不动时自己能不能单方面改好；不是两人一起改好。自编两人各选0或1，自己的收益=自己的选择×(1−对方选择)。对方选0时自己选1更好；对方选1时自己选0或1收益都0，都是最优反应。因此(1,0)、(0,1)、(1,1)都是均衡，(0,0)不是。等收益不能删弱最优。先后行动则先求后手在每个先手行动后的反应，再回先手比较，不把同时行动固定量直接当可控制量。",
+      "studentPrompt": "自编。两名参与人同时行动，各选 $a_i\\in\\{0,1\\}$；收益和行动集合为双方共同知道。参与人 $i$ 的收益为 $u_i(a_i,a_j)=a_i(1-a_j)$。列出双方对对方每种行动的全部最佳反应，找出全部纯策略纳什均衡，并说明 $(1,1)$ 是否应因双方收益均为0而排除。",
+      "teacherAnswer": "对手选0时，最佳反应只有1；对手选1时，0和1都是最佳反应。全部纯策略均衡为 $(1,0),(0,1),(1,1)$。在 $(1,1)$，单边改为0仍收益0，没有严格获利偏离。$(0,0)$ 不是均衡，因为任一人可单边改为1，将收益从0提高到1。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T12.base:o1",
+          "required": "双方对每一对手行动的全部最佳反应"
+        },
+        {
+          "key": "R5-TOOL:T12.base:o2",
+          "required": "全部纯策略均衡"
+        },
+        {
+          "key": "R5-TOOL:T12.base:o3",
+          "required": "对零收益均衡及被排组合的偏离检验"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/23",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "3bc3c9e79d14e0335f1a3500fc3fc256fc86993f5d8d47b9a956ba7a430789f5",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 30,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "一次只固定对方一列比较自己的两行，严格/并列分清，再返回原需求博弈收益式。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T06.improper",
+      "taskId": "R5-TOOL:T06.improper",
+      "teacherText": "∫0^∞e^(−ax)dx先算到B。a≠0时为(1−e^(−aB))/a；只有a>0指数尾趋0而积分1/a。a=0是B→∞发散，a<0被积函数增长也发散。不能写∞代进去后约掉；同样检查效用期望需要的指数矩是否存在。",
+      "studentPrompt": "自编，$a$ 为实数。求 $\\int_0^\\infty e^{-ax}\\,dx$ 收敛的参数范围与积分值，并写 $a=0$ 的单独理由。",
+      "teacherAnswer": "先取有限 $B$。$a\\ne0$ 时积分为 $\\frac{1-e^{-aB}}a$，只有 $a>0$ 时随 $B\\to\\infty$ 收敛，值为 $\\frac1a$。$a=0$ 时积分为 $B\\to\\infty$；$a<0$ 时被积函数指数增长，积分也发散。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T06.improper:o1",
+          "required": "参数a正负零的收敛判断"
+        },
+        {
+          "key": "R5-TOOL:T06.improper:o2",
+          "required": "a正的积分值和极限过程"
+        },
+        {
+          "key": "R5-TOOL:T06.improper:o3",
+          "required": "a零的独立发散理由"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/22",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "8278f96760c8ffbf2c64921e7b85f75c55e0aab3a7589b6ed9ecb800ffe04909",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 15,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先固定有限B检符号，再看指数尾；返回原风险密度/指数参数核是否属于收敛域。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T07.conditional",
+      "taskId": "R5-TOOL:T07.conditional",
+      "teacherText": "知道A发生后，只在A内比较；P(B|A)=P(A∩B)/P(A)，要求P(A)>0。自编四张等可能卡1,2,3,4，已知是偶数后只剩2与4，抽到4概率1/2而不是原1/4。条件是给定的信息，不是自己能选择使它发生。",
+      "studentPrompt": "自编。从分别写有1、2、3、4的四张卡中随机抽一张，每张概率相等。$A$ 表示所抽数字是偶数，$B$ 表示所抽数字大于2。求 $P(B)$、$P(B\\mid A)$ 及 $P(A\\cap B)$，说明条件概率使用的样本范围。",
+      "teacherAnswer": "$P(B)=\\frac12$，$P(B\\mid A)=\\frac12$，$P(A\\cap B)=\\frac14$。给定 $A$ 后只在卡2、4中比较。条件概率与无条件概率在这里数值相同，分母范围仍不同；例如 $P(4\\mid A)=\\frac12$，而 $P(4)=\\frac14$。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T07.conditional:o1",
+          "required": "P(B)"
+        },
+        {
+          "key": "R5-TOOL:T07.conditional:o2",
+          "required": "P(B|A)"
+        },
+        {
+          "key": "R5-TOOL:T07.conditional:o3",
+          "required": "交集概率"
+        },
+        {
+          "key": "R5-TOOL:T07.conditional:o4",
+          "required": "条件样本范围"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/24",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "35f8939bfafee424ece1fd1dcebcdea38419d1351999db57e3cb6d370cfe9407",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 20,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先删去不可能卡，再数剩下权重；分母为0时不能硬除，回原信息集。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    },
+    {
+      "activityId": "TOOL:T12.bayes",
+      "taskId": "R5-TOOL:T12.bayes",
+      "teacherText": "自编自己估值v=.8，对手类型T只有.4或1、概率各半，对手出价T/2。赢才付自己的b，输时净收益0。自己的估值已经知道且固定，只对未知对手类型加权：若b=.3，只赢对手出.2这一种情况，所以期望净收益=(.8−.3)×.5=.25。不能再把自己的v一起平均，也不能把输时收益写成−b。本例只计算给定报价的条件收益，不反造连续均匀类型的完整最优报价问题。",
+      "studentPrompt": "自编。你的估值 $v=0.8$ 已知；对手类型 $T$ 为0.4或1，概率各为 $\\frac12$，对手按 $\\frac T2$ 报价。你报 $b$，高价者得到物品；若你赢，付自己的报价，净收益为 $v-b$；若输，净收益为0。只比较 $b=0.1,0.3,0.6$ 三种报价，分别求赢率和期望净收益，并指出三者中哪种较好。不要求求全部实数报价的最优策略；这三个报价均不与对手报价相同。",
+      "teacherAnswer": "对应三种报价，赢率依次为 $0,\\frac12,1$，期望净收益依次为 $0,0.25,0.2$；三者中 $b=0.3$ 最好。这三个报价没有同价；另考同价须给规则。三点比较不证明全部报价中的全域最优。",
+      "requiredOutputs": [
+        {
+          "key": "R5-TOOL:T12.bayes:o1",
+          "required": "三指定报价赢率"
+        },
+        {
+          "key": "R5-TOOL:T12.bayes:o2",
+          "required": "三期望净收益"
+        },
+        {
+          "key": "R5-TOOL:T12.bayes:o3",
+          "required": "三者内较优报价"
+        },
+        {
+          "key": "R5-TOOL:T12.bayes:o4",
+          "required": "有限比较不等全域策略及同价边界"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/工具就地实施候选.json",
+        "jsonPointer": "/cards/25",
+        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "valueSHA256": "40751ef2a4b3a9192334128e5b96cee453fba7b5a3edc9a42aec3a4d93929b7e",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "pointMinutes": 25,
+      "sourceIdentity": "原实际工具卡按已付part精确截取；T09历史/T06反常只把原teacher给定补齐到净题，未新增输出或答案提示。",
+      "repair": {
+        "teacherFirst": "先核原给条件、对象/单位、术语、括号与图式显示，检查是否是教师漏讲；不把不会默认成算术弱。",
+        "earliestGapAndShortRepair": "先固定自己的v，再用两行离散状态表核赢输及权重，然后回这三种给定报价比较。本卡只放行离散条件收益；连续CDF和全域最优必须在原课首次调用时实际教核，不能凭本卡标会。",
+        "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
+        "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
+      },
+      "result": null
+    }
+  ],
+  "generationStatus": "作者精确分角色候选，待非作者/root核；不改工具分钟"
+}

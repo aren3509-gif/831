@@ -1,0 +1,62 @@
+{
+  "key": "D20-IC",
+  "day": 22,
+  "originStageId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#GUIDED-WRITE",
+  "beforeEventId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#CHECK",
+  "localDraftMilestoneId": "RECOVERY:D20-IC#LOCAL-DRAFT",
+  "localStudentMaterialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#GUIDED-WRITE::conditional-D20-IC-local",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#EXPLAIN::conditional-D20-IC-locate",
+      "remainingMinutes": 0.5,
+      "concreteWork": "先查教师是否讲明a≥0，再定位旧稿负努力的第一行。"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#EXPLAIN::conditional-D20-IC-bridge",
+      "remainingMinutes": 1.75,
+      "concreteWork": "固定合同，只比较可行努力与平方距离。"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#GUIDED-WRITE::conditional-D20-IC-local",
+      "remainingMinutes": 2,
+      "concreteWork": "撤提示写完整非负努力反应并说明固定量与最优性。"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#GUIDED-WRITE::conditional-D20-IC-local",
+      "remainingMinutes": 0.25,
+      "concreteWork": "保存本次局部最终稿与实际消息。"
+    },
+    {
+      "actionId": "check",
+      "materialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#CHECK::conditional-D20-IC-check",
+      "remainingMinutes": 1,
+      "concreteWork": "核固定量、域与所有b分支。"
+    },
+    {
+      "actionId": "return",
+      "materialId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#EXPLAIN::conditional-D20-IC-return",
+      "remainingMinutes": 0.5,
+      "concreteWork": "回原G2已正确CE与比较方向，接后续老板选合同。"
+    }
+  ],
+  "budgetSlotId": "R5:DAY:22:REPAIR",
+  "minutes": 6,
+  "eligibility": "仅给定合同下仍把负驻点当a≥0的可行努力；当前CE、风险项对a固定、正b比较方向等其余行已核。若CARA/正态CE本身仍未理解，另回该真正断点，不用6分钟冒整课重教。",
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "overrun": "先保实际超耗/原稿；只能从同日剩余有价额度支付，否则停止并在30日内逐任务审定重排，不能提前算未来额度。没有足额或间隔可行方案就如实保范围欠账，不造完成。",
+  "defaultActivated": false,
+  "R6HistoricalFunding": {
+    "day": 20,
+    "budgetSlotId": "R5:DAY:20:REPAIR",
+    "sourceActivityId": null,
+    "activation": "真实稿诊断及教师准备检查→同锁CAS实际失败与审单→register预约当前日额外槽→六动作逐一begin/clock-observe/finish→局部可信冻结→本CID局部核答→真实返回稿CID关闭；不调用整原问recordAssessment。",
+    "status": null
+  },
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。",
+  "defaultActivatedMinutes": 0
+}

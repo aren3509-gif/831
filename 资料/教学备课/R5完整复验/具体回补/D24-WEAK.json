@@ -1,0 +1,60 @@
+{
+  "key": "D24-WEAK",
+  "day": 24,
+  "activityId": "R5-MIC-WELFARE",
+  "originWriteStageId": "R5-GE-W2#WRITE",
+  "originCheckStageId": "R5-GE-W2#CHECK",
+  "sourceTeachingStageId": "R5-GE-W2#TEACH",
+  "minutes": 8,
+  "eligibility": "仅“弱改善也不能更便宜”的预算松弛/局部非饱和依据卡住；原可行生产总价值上界、两定理方向/边界已有正确稿。若这些亦缺，不能把本局部证明当完整福利重教。",
+  "localOutputKeys": [
+    "WEAK-LOCAL:预算松弛",
+    "WEAK-LOCAL:矛盾与支出下界"
+  ],
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 0.5,
+      "action": "先核教师是否实际说明弱改善和局部非饱和，再定位缺失推理。",
+      "content": "找真实旧稿：是否只写“弱改善必更贵”却没依据，或误认为局部非饱和就是任意增加任意商品都好。按实际断点，不预填错误。"
+    },
+    {
+      "id": "bridge",
+      "minutes": 2.5,
+      "action": "用预算剩余解释附近严格改善仍可负担。",
+      "content": "固定均衡价格向量p与这位消费者收入m，原束x已在预算内最优。另一束z至少不差于x。反设 $p\\cdot z<m$，意味着还剩一笔正的钱。价格对消费束的支出是连续的，所以只要在z附近改得足够小，花费仍小于m。局部非饱和给出附近一束z′比z严格好；于是z′也比x严格好，却仍买得起，这与x已经预算最优矛盾。因此弱改善必须满足 $p\\cdot z\\ge m$。若z本身严格优于x，它不能在预算内，直接有 $p\\cdot z>m$。两句话的强弱符号不同。"
+    },
+    {
+      "id": "rewrite",
+      "minutes": 2.5,
+      "action": "撤提示写弱改善支出下界的反证，区分严格改善。",
+      "content": "给定有限商品、同一均衡价格p和收入m，x是预算内最优；偏好满足本课已讲的局部非饱和。z至少不差于x。说明为什么不能有 $p\\cdot z<m$：逐步交代预算剩余、附近束仍可负担、严格改善及与原最优的冲突。再写z严格优于x时的支出不等式。"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.25,
+      "action": "保存这次局部最终稿与帮助内容。"
+    },
+    {
+      "id": "check",
+      "minutes": 1.25,
+      "action": "核附近改善的可负担性和两种支出符号。",
+      "content": "需同时使用严格预算松弛与支出连续性，再用局部非饱和取足够近的严格改善束；偏好比较接回x，才构成可负担却严格更好的矛盾。因此弱改善 $p\\cdot z\\ge m$，严格改善 $p\\cdot z>m$。局部非饱和不等于各商品越多越好。"
+    },
+    {
+      "id": "return",
+      "minutes": 1,
+      "action": "回原总支出证明，与已正确可行生产上界相接。",
+      "content": "学生在本次返回中把各人弱下界相加，至少一人严格改善，得到 $\\sum_i p\\cdot z_i>\\sum_i m_i$；指出原稿已正确的可行性与利润最大化上界 $\\sum_i p\\cdot z_i\\le\\sum_i m_i$。两者矛盾后再接原已正确的第一/第二定理边界；这次不重抄全课，不把局部稿冒整问独立。"
+    }
+  ],
+  "R6HistoricalFundingMetadata": {
+    "day": 24
+  },
+  "funding": {
+    "budgetSlotId": "R5:DAY:24:REPAIR",
+    "requestedConditionalMinutes": 8,
+    "defaultActivatedMinutes": 0,
+    "source": "当前当日公共有价池；须未花未预约足额，不加总占用；原宿主空槽已撤销"
+  }
+}

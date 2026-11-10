@@ -1,0 +1,60 @@
+{
+  "taskId": "NICH12-4.1a",
+  "teacherOnly": true,
+  "sourceAnswerRef": "M1-A2",
+  "frozenCorrectAnswerBlocks": [
+    {
+      "type": "p",
+      "text": "来源：尼克尔森第12版教材4.1(a)，教材PDF124页、印112页；配套习题PDF78页第1(a)问。按连续可分数量解释，预算$0.1t+0.25s\\le1$，且t、s非负。"
+    },
+    {
+      "type": "p",
+      "text": "原效用为$\\sqrt{ts}$，增加正的t或s可提高效用，且存在两项都正的可行组合。所以最优两项正且花完1美元。令蛋糕支出w美元，汽水支出1−w美元："
+    },
+    {
+      "type": "math",
+      "latex": "t=10w,\\quad s=4(1-w),\\quad 0\\le w\\le1"
+    },
+    {
+      "type": "p",
+      "text": "平方根递增，最大化原U可先最大化ts。这里能直接配方，采用比通用求导更短的主法：",
+      "role": "action"
+    },
+    {
+      "type": "math",
+      "latex": "ts=40w(1-w)=10-40(w-1/2)^2\\le10"
+    },
+    {
+      "type": "p",
+      "text": "等号仅w=1/2。因此两食品各分配0.5美元，购买t=5份、s=2杯，原效用为$\\sqrt{10}$。题目问怎样分配，不能只交数量而不说明金额。",
+      "role": "result"
+    },
+    {
+      "type": "p",
+      "text": "关系说明：本题是两商品、无最低量，只问支出分配；不是2018三商品原问的完整同型或同源证明。原4.1(b)价格变化后保持效用的追加预算任务另课处理，未计本课完成。",
+      "role": "check"
+    },
+    {
+      "type": "p",
+      "text": "这道补强检验你能否把效用根号变成便于比较的乘积、用更简单办法证明最大，并辨清支出和数量。卡住先做M1-R1，再遮解重做本题。"
+    }
+  ],
+  "sourceCurrentSha256": "4c41b6ab9873591d1bee41c34ee3d4695da149452a2de18acfdffc29b6c40775",
+  "actualResult": {
+    "cakeSpendingUSD": 0.5,
+    "sodaSpendingUSD": 0.5,
+    "cakeQuantity": 5,
+    "sodaQuantity": 2,
+    "utility": "sqrt(10)"
+  },
+  "allRequestedOutputs": [
+    "两食品的美元支出分配"
+  ],
+  "additionalChecks": [
+    "数量与预算代回",
+    "sqrt单调保持选择",
+    "平方项全局上界及等号可行"
+  ],
+  "officialMarkingSchemeObtained": false,
+  "status": "复用已审正文结果；新对话分段与图尚待非作者复核"
+}

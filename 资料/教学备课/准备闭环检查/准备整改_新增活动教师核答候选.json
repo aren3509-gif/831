@@ -1,0 +1,233 @@
+{
+  "identity": "新增准备闭环教师实际题/完整核答载荷；不向学生发送本文件",
+  "status": "作者候选待独审，未改正式源/未形成学习事实",
+  "totalAdditionalMinutes": 68,
+  "activities": [
+    {
+      "activityId": "FULL:W-A01-L09",
+      "currentMinutes": 0,
+      "proposedMinutes": 32,
+      "delta": 32,
+      "sameDayAs": "TEACH:W-A01-L09",
+      "orderAfter": [
+        "TEACH:W-A01-L09"
+      ],
+      "taskBreakdown": [
+        {
+          "caseId": "A0-T1",
+          "writeMinutesEstimate": 6,
+          "checkMinutesEstimate": 4
+        },
+        {
+          "caseId": "A0-GUIDE",
+          "writeMinutesEstimate": 5,
+          "checkMinutesEstimate": 3
+        },
+        {
+          "caseId": "A0-PRICE",
+          "writeMinutesEstimate": 4,
+          "checkMinutesEstimate": 2
+        },
+        {
+          "caseId": "A0-T4",
+          "writeMinutesEstimate": 5,
+          "checkMinutesEstimate": 3
+        }
+      ],
+      "execution": "四题先完整无提示作答20，再统一核答12；旧ASSESS10不替换。",
+      "basis": "不加新知识，当日闭环及早发现基础断点；各现有实际任务所需操作和核答初估，非容量倒推或实测。"
+    },
+    {
+      "activityId": "ASSESS:W-A01-L09",
+      "currentMinutes": 10,
+      "proposedMinutes": 10,
+      "delta": 0,
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A01-L09",
+          "gapDays": 1
+        }
+      ],
+      "task": "仅A0-T1完整净题与核答；真实已有独立基线才称保持，否则补救后复测/首次独立。"
+    },
+    {
+      "activityId": "SLUTSKY-ASSESS:W-M02-L06",
+      "currentMinutes": 0,
+      "proposedMinutes": 18,
+      "delta": 18,
+      "sameDayAs": "ASSESS:W-M02-L06",
+      "orderAfter": [
+        "TEACH:W-M02-L06"
+      ],
+      "basis": "逐条件说明→两支路链式→支出求导保两项→最优条件与绑定约束消调整项→同点整理及求值点；18是12作答+6核答初估，非实测，不预设次日提速。"
+    },
+    {
+      "activityId": "SLUTSKY-DELAY:W-M02-L06",
+      "currentMinutes": 0,
+      "proposedMinutes": 18,
+      "delta": 18,
+      "sameDayAs": "DELAY:W-M02-L06",
+      "prerequisites": [
+        {
+          "id": "SLUTSKY-ASSESS:W-M02-L06",
+          "gapDays": 1
+        }
+      ],
+      "basis": "同完整证明12写6核，不预设异日提速；未形成基线时不冒保持。"
+    }
+  ],
+  "a0FullCases": [
+    {
+      "caseId": "A0-T1",
+      "studentPrompt": [
+        {
+          "type": "p",
+          "text": "自编题。判断以下各量是存量还是流量，并说明各自需要标明的时点或时期：年末财富、一个月的工资、季度消费、某日货币余额。再说明在没有利息、资产价格变化和其他收支时，为什么一年储蓄不能直接当成年末财富。"
+        }
+      ],
+      "teacherAnswer": "年末财富、某日货币余额是存量，分别标明年末和具体日期；一个月工资、季度消费是流量，分别标明所属月份和季度。在题给没有利息、资产价格变化与其他收支时，年储蓄=全年收入−全年消费，年末财富=年初财富+当年储蓄；只有另给年初财富为0时，年储蓄数值才等于年末财富。",
+      "promptSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观首教净题面\\W-A01-L09.json",
+        "jsonPointer": "/studentPrompt",
+        "sha256": "386210573be535b4c5b7c76331aa2ad2365d1ef4ad65d62ac967adaead1343f1"
+      },
+      "answerSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观首教净题面\\教师完整核答.json",
+        "jsonPointer": "/entries/0/teacherAnswer",
+        "sha256": "a6b2ef58bcb303e6ed63d7fb04cdb121637ee927703e6bc47e61f9d92dce7df3"
+      },
+      "requiredOutputs": [
+        "四个量存量/流量身份及对应时点/时期",
+        "无其他收支下期末财富与期初/储蓄关系"
+      ]
+    },
+    {
+      "caseId": "A0-GUIDE",
+      "studentPrompt": "自编，同一年同一价格口径、单位亿元：Y=1200,C=720,G=180,NX=−60,T=240（净税），忽略跨境净要素收入及经常转移。求I、私人可支配收入、私人储蓄、政府储蓄、国民储蓄及S−I。",
+      "teacherAnswer": "I=Y−C−G−NX=360；Yd=960；Sp=240；Sg=60；S=300；S−I=−60=NX。",
+      "promptSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观课内净题面\\A0-GUIDE.json",
+        "jsonPointer": "/studentPrompt",
+        "sha256": "e87dc0cb0550599c2e2a6cf7cb9dbd1151fbabcadd363292cd0c44063b0a4cde"
+      },
+      "answerSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观课内净题面\\A0-GUIDE.json",
+        "jsonPointer": "/teacherAnswer",
+        "sha256": "e87dc0cb0550599c2e2a6cf7cb9dbd1151fbabcadd363292cd0c44063b0a4cde"
+      },
+      "requiredOutputs": [
+        "I",
+        "私人可支配收入",
+        "私人储蓄",
+        "政府储蓄",
+        "国民储蓄",
+        "S−I并核与NX一致"
+      ]
+    },
+    {
+      "caseId": "A0-PRICE",
+      "studentPrompt": "自编，价格指数基期1，甲乙丙三个连续时点名义余额均900元，物价依次1.5、1.8、1.8。求实际余额及相邻期通胀率；丙比甲物价高是否与丙当期通胀0矛盾？",
+      "teacherAnswer": "M/P=600、500、500；20%、0%；水平与本期增幅不同，不矛盾。",
+      "promptSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观课内净题面\\A0-PRICE.json",
+        "jsonPointer": "/studentPrompt",
+        "sha256": "e2662dbf2120609a984351525ecf681719738d2523d2eb3c8bf7264aba19c826"
+      },
+      "answerSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观课内净题面\\A0-PRICE.json",
+        "jsonPointer": "/teacherAnswer",
+        "sha256": "e2662dbf2120609a984351525ecf681719738d2523d2eb3c8bf7264aba19c826"
+      },
+      "requiredOutputs": [
+        "三时点实际余额",
+        "两相邻期通胀率",
+        "物价水平高与当期零通胀是否矛盾"
+      ]
+    },
+    {
+      "caseId": "A0-T4",
+      "studentPrompt": "自编，只给GDP用途恒等式及净税T减少10，能否保证C增10？另给C=30+.8(Y−T)、Y暂固定，求C变化；能否据此定全经济Y的最终变化或推出M/P=Y？",
+      "teacherAnswer": "不能；需要消费行为与其他闭合。固定Y的给定函数内C增8；不由局部计算定一般均衡Y，GDP恒等式不含货币市场，不推出M/P=Y。",
+      "promptSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观课内净题面\\A0-T4.json",
+        "jsonPointer": "/studentPrompt",
+        "sha256": "96883ee88ee0991758a44379a5fcfc979928d6dfa70bf7657d581b274f7063d1"
+      },
+      "answerSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观课内净题面\\A0-T4.json",
+        "jsonPointer": "/teacherAnswer",
+        "sha256": "96883ee88ee0991758a44379a5fcfc979928d6dfa70bf7657d581b274f7063d1"
+      },
+      "requiredOutputs": [
+        "仅恒等式能否推出减税消费增同额",
+        "另给行为且Y固定时消费变动",
+        "能否推出全经济Y变化或M/P=Y"
+      ]
+    }
+  ],
+  "s04FullCase": {
+    "caseId": "DUAL-SLUTSKY",
+    "studentPrompt": "设正价格、目标效用及可微内点下，普通需求x(p,m)、补偿需求h(p,u)和支出e(p,u)存在唯一兼容可微选择，效用目标绑定且约束正则。固定其他价格，证明普通需求对p_j的偏导如何由补偿需求价格偏导和收入效应表示，并标出求值对应点。",
+    "teacherAnswer": "h_i(p,u)=x_i(p,e(p,u))；对p_j链式求导：h_i,pj=x_i,pj+x_i,m e_pj。支出e=Σp_k h_k，故e_pj=h_j+Σp_k h_k,pj；内点支出最小FOC给p_k=μ u_k(h)，目标绑定u(h)=u，对价格求导得Σu_k(h)h_k,pj=0，因而Σp_k h_k,pj=0、e_pj=h_j。同一对应点h_j=x_j，得x_i,pj=h_i,pj−x_j x_i,m；x在(p,m)，h在(p,V(p,m))。此证明采用可微兼容内点、目标绑定及约束正则，非无条件使用。",
+    "promptSource": {
+      "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\微观课内净题面\\DUAL-SLUTSKY.json",
+      "jsonPointer": "/studentPrompt",
+      "sha256": "736e597f0c3d2f4aa037a5bb0899962434040c85c40a46f2927b4eaf19283935"
+    },
+    "answerSource": {
+      "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\微观课内净题面\\DUAL-SLUTSKY.json",
+      "jsonPointer": "/teacherAnswer",
+      "sha256": "736e597f0c3d2f4aa037a5bb0899962434040c85c40a46f2927b4eaf19283935"
+    },
+    "requiredOutputs": [
+      "相容可微内点、目标绑定和约束正则等原任务采用条件",
+      "h_i=x_i(p,e(p,u))两输入链式",
+      "e_pj=h_j的最优条件与绑定目标依据",
+      "同点Slutsky关系及x、h求值点"
+    ],
+    "longProofRef": {
+      "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\已有正文源\\工作区\\单元\\M02\\B06\\lesson.json",
+      "jsonPointer": "/learningSections",
+      "sha256": "9310b25121ae3e245b5c8f6c7dbeabce010c57e66a0957a1b81e1086b8ec4947"
+    },
+    "sectionIds": [
+      "D6-MATH",
+      "D6-SHEPHARD",
+      "D6-SLUTSKY"
+    ]
+  },
+  "oldA0Assessment": {
+    "activityId": "ASSESS:W-A01-L09",
+    "minutes": 10,
+    "case": {
+      "caseId": "A0-T1",
+      "studentPrompt": [
+        {
+          "type": "p",
+          "text": "自编题。判断以下各量是存量还是流量，并说明各自需要标明的时点或时期：年末财富、一个月的工资、季度消费、某日货币余额。再说明在没有利息、资产价格变化和其他收支时，为什么一年储蓄不能直接当成年末财富。"
+        }
+      ],
+      "teacherAnswer": "年末财富、某日货币余额是存量，分别标明年末和具体日期；一个月工资、季度消费是流量，分别标明所属月份和季度。在题给没有利息、资产价格变化与其他收支时，年储蓄=全年收入−全年消费，年末财富=年初财富+当年储蓄；只有另给年初财富为0时，年储蓄数值才等于年末财富。",
+      "promptSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观首教净题面\\W-A01-L09.json",
+        "jsonPointer": "/studentPrompt",
+        "sha256": "386210573be535b4c5b7c76331aa2ad2365d1ef4ad65d62ac967adaead1343f1"
+      },
+      "answerSource": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\宏观首教净题面\\教师完整核答.json",
+        "jsonPointer": "/entries/0/teacherAnswer",
+        "sha256": "a6b2ef58bcb303e6ed63d7fb04cdb121637ee927703e6bc47e61f9d92dce7df3"
+      },
+      "requiredOutputs": [
+        "四个量存量/流量身份及对应时点/时期",
+        "无其他收支下期末财富与期初/储蓄关系"
+      ]
+    },
+    "timing": "至少隔TEACH1日；可与FULL同一学习日后的另日检查匹配；前次未独立不称保持",
+    "noFullCourseClaim": "只核T1，不以此代表另三目标保持。"
+  },
+  "feedbackProtocol": "全套冻结原稿后逐任务逐输出核。先核教师漏条件/显示，再看最早真实断点；只补必要关系，回该题原行接手并撤提示。看答后当天重写记订正，异日另核；正式记录待用户明确日结。",
+  "timingProtocol": "有效专心时间计入，等待/文件生成/休息暂停，未知不填0。18/32为任务初估，超时保未完并由主控据实机动/重排，不跳必要过程；必要15分钟补救保留。",
+  "dedupProtocol": "若TEACH真实已有同一题面/全部输出的完整无提示答卷且已核同一次执行，复用证据、回收对应新增活动实际时间，不双收或强制再做。带做、跟写、短查、提示后不能充完整独立。",
+  "taskValidity": "A0四包与S04直接读现有效净题及核答字节，不从别题拼数；S04一般证明采用原可微相容内点/绑定/正则条件，不改原题。首教与原题门禁保持。"
+}

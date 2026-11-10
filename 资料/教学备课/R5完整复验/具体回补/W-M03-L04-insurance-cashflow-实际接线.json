@@ -1,0 +1,58 @@
+{
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "originStageId": "TEACH:W-M03-L04#R5-FULL-WRITE",
+  "localDraftMilestoneId": "RECOVERY:W-M03-L04:INSURANCE-CASHFLOW#LOCAL-DRAFT",
+  "localStudentMaterialId": "TEACH:W-M03-L04#R5-FULL-WRITE::conditional-cashflow-local",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN::conditional-cashflow-locate",
+      "remainingMinutes": 0.5,
+      "concreteWork": "核真实旧稿两状态的保费扣除时点，确认最早缺口仅此处。"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN::conditional-cashflow-bridge",
+      "remainingMinutes": 1.5,
+      "concreteWork": "用当前两状态现金流解释共同保费，保留原问题。"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "TEACH:W-M03-L04#R5-FULL-WRITE::conditional-cashflow-local",
+      "remainingMinutes": 2,
+      "concreteWork": "撤掉新增示范，写原符号的两状态财富、均值和差，并说明固定均值条件。"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "TEACH:W-M03-L04#R5-FULL-WRITE::conditional-cashflow-local",
+      "remainingMinutes": 0.25,
+      "concreteWork": "保存这次新局部最终稿，保原完整稿与帮助史。"
+    },
+    {
+      "actionId": "check",
+      "materialId": "TEACH:W-M03-L04#R5-FULL-CHECK::conditional-cashflow-check",
+      "remainingMinutes": 0.75,
+      "concreteWork": "逐行核两状态、加权均值、两状态差及公平条件。"
+    },
+    {
+      "actionId": "return",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN::conditional-cashflow-return",
+      "remainingMinutes": 0.5,
+      "concreteWork": "回原稿已经正确的凹性上界、等号和可行性行，接上本次修好的关系。"
+    }
+  ],
+  "budgetSlotId": "R5:DAY:10:REPAIR",
+  "day": 10,
+  "beforeEventId": "TEACH:W-M03-L04#R5-FULL-CHECK",
+  "minutes": 5.5,
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。",
+  "R6HistoricalFunding": {
+    "day": 8,
+    "budgetSlotId": "TOOL:T05.base:open-domain#CURRENT-STUDENT-FEEDBACK-RESERVE",
+    "sourceActivityId": null,
+    "activation": "同锁保存真实失败与来源完整核答/未用证据审单→register同一事务扣来源并预约本CID→六有价动作逐项begin/finish→freeze-continuation-local-draft→本CID局部核答→真实原稿返回后CID恢复审单close。局部结果不调用原问recordAssessment，不自动建立独立基线。",
+    "status": "实际课堂另填本次failure/原稿/审单，当前不是失败或可用余量"
+  },
+  "defaultActivatedMinutes": 0
+}

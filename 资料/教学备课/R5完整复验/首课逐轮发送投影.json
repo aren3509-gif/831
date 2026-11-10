@@ -1,0 +1,148 @@
+{
+  "status": "R5当前备课实物；实际内容与安装依据见本轮主控采纳及独审，正式未启动。",
+  "sourceSHA256": "17bda546b09bbebf82cbb84dee177ed4822b4c2782b439a1c9689726a1d164b7",
+  "rounds": [
+    {
+      "roundId": "A1",
+      "teacherText": "## A1 从单价、数量和收入写出能买的范围\n\n**本轮按完整净题交齐四问：对象与给定量、U的身份；两种买法的费用与可行性；全部可行域；额外数量、额外支出与扣除最低费用后的预算。**\n\n完整题面：尼克尔森《微观经济理论：基本原理与扩展》第12版练习4.1(a)。三年级学生保罗每天在学校用午餐，他只喜欢奶油小蛋糕和苏打水。蛋糕数量记为\\(t\\)，苏打水数量记为\\(s\\)，效用为\\(U(t,s)=\\sqrt{ts}\\)。每份蛋糕0.1美元，每杯苏打水0.25美元。他应怎样分配妈妈给的1美元，才能使效用最大？\n\n单价和1美元由题给定，保罗选择两种购买量。这次允许买半份、一份半：\\(t=0\\)表示不买，\\(t=0.5\\)表示半份，\\(t=1.5\\)表示一份半；买的数量不能是负数。题目未明说必须买整份，我们按能买零头来求解。\\(U\\)把一种买法对应到喜好评分，分高表示本题更喜欢，不是花费金额。根号的运算稍后在正幂工具中完整讲，这一步先不求效用数。\n\n买\\(t\\)份蛋糕花\\(0.1t\\)美元，买\\(s\\)杯苏打水花\\(0.25s\\)美元。两笔钱相加不能超过手里1美元，所以第一笔是\n\\[\nt,s\\ge0,\\qquad 0.1t+0.25s\\le1。\n\\]\n这只限定付得起的买法，还没有找最好。苏打水花费非负，所以\\(0.1t\\le1\\)，除正单价得\\(0\\le t\\le10\\)。固定这样的\\(t\\)，移去蛋糕花费，再除正单价：\n\\[\n0\\le s\\le\\frac{1-0.1t}{0.25}=4-0.4t。\n\\]\n除正数不改变不等号方向。检验一种买法时把两数量代回原花费式：例如\\((4,2)\\)花0.9美元，可行；\\((8,2)\\)花1.3美元，不可行。\n\n再把“最低量”与费用分清，为随后真题读题作准备。另一个例子中，米2元/千克、最低需要1千克，总买3千克；总量是3千克，超过最低量的是\\(3-1=2\\)千克。最低米费2元，总米费6元，额外米费4元。数量之差要再乘单价才是钱，不能把2千克说成2元。这里\\(x-1\\)是超过最低1千克多买的米，单位仍是千克；\\(2(x-1)\\)才是这部分米花的钱，单位为元。\n\n若米和菜的总量为\\(x,y\\)，菜1元/千克、最低量为0，收入12元，那么原条件为\n\\[\nx\\ge1,\\quad y\\ge0,\\quad 2x+y\\le12。\n\\]\n把\\(x=1+(x-1)\\)放进实际花费，可得\n\\[\n2+2(x-1)+y\\le12\n\\quad\\Longleftrightarrow\\quad\n2(x-1)+y\\le10。\n\\]\n先付最低2元后，余下10元才是可分配的额外费用；这里只教预算扣除，不把这例的最优购买量当作已经求出。换成厂商题时，谁决定价格还须重新读题。",
+      "studentPrompt": "一个人买米和菜。米2元/千克，至少买1千克；菜1元/千克，最低量为0。收入12元，米和菜均允许按份量购买，例如1.5千克，总购买量分别为\\(x,y\\)。\\(U(x,y)\\)表示这个人对买法的偏好评分，本题未给它的具体计算规则。\n\n①哪些是这个人可选择的量，哪些是给定量？\\(U\\)能否当作花费金额？②若买米3千克、菜4千克，写米的总量、超过最低的数量、最低米费、总米费、总花费，判断是否可行；再判断米5千克、菜4千克的买法是否可行。③写出全部可行\\((x,y)\\)的范围。④分别用额外数量与额外支出表示米的购买，说明单位，并写扣除最低费用后的预算。本题不求最优消费或效用数。",
+      "teacherAnswer": "**规范答案。** 选择\\(x,y\\)；单价、收入、最低量为给定。\\(U\\)是偏好评分，不是钱，未给规则不能从花费算出效用。第一种买法依次为3千克、2千克、2元、6元、10元，满足最低量且花费不超过12元；第二种花14元，不可行。全部可行域为\n\\[\nx\\ge1,\\quad y\\ge0,\\quad2x+y\\le12,\n\\]\n等价于\\(1\\le x\\le6,\\ 0\\le y\\le12-2x\\)。米的额外数量为\\(x-1\\)千克，额外支出为\\(2(x-1)\\)元；最低米费2元，剩余预算10元，故\\(2(x-1)+y\\le10\\)。\n\n**正价格、线性预算的操作框架。** 先写每一选择量及其数量域；用单价乘总量列总费用不超过收入；有最低量就把总量写成“最低量加额外量”，展开后扣掉固定费用；由其他费用非负推出某一量上界，除正价格保方向；以原总费用核可行点与不可行点。零价格、负系数、整数购买或额外上限要重新列域，不能套这一上界除法；含参数和验根仍由后续T02对应部分完整教。\n\n**本题复盘。** 米的总量、额外数量和额外费用是三个对象，先算数量差，再乘米价；扣最低费前后必须是同一个可行集合。\n\n**失败返回。** 若千克/元混淆，回单价乘数量；若下界漏1，回最低量原条件；若上界或可行性错，回\\(2x+y\\le12\\)代入核。补后返回本净题对应完整段，撤提示再核，不预记通过。前段按20分钟估计；未完成则不释放依赖其操作的后段，使用明确补救或重排。",
+      "minutes": 20,
+      "sourceRef": {
+        "file": "资料/教学备课/微观课程实施候选.json",
+        "jsonPointer": "/lessons/0/R5DeliveryRounds/0/teacherMarkdown",
+        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "valueSHA256": "7d573fa565abdbb8b502cfe9d2f6cc89c01ecce5611ee873ab7ab39d5c7a253e",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+      "teacherTextSHA256": "5e77a856339a49bf7fbc3266f7f3cf5bb6a42ac376296415e7cfc31e5ae657a0",
+      "studentPromptSHA256": "3819119802d5d93ea47c0dbc8957318180cf803428d5151f211d7ff901ea87fb",
+      "teacherAnswerSHA256": "7fc0cb0bbc7cb7de5b333f865f04a9eced957f913e23410003d0ff5f3e63a48f"
+    },
+    {
+      "roundId": "A2",
+      "teacherText": "## A2 把两种购买量连到同一笔支出\n\n**目标：说明最好的买法为什么花完1美元，再把两种数量写成一个量的式子。**\n\n先排除只买一种：这样ts=0，U=0；而5份蛋糕、1杯苏打水只花0.75美元，U=\\(\\sqrt5>0\\)。所以最好时两种都买。若两种都买还剩钱，多买一点苏打水，t不变、s变大，ts及其平方根都会变大。原方案还能改善，便不是最好。\n\n因此，最优时用尽预算：\n\\[\n0.1t+0.25s=1。\n\\]\n现在令w为**蛋糕花的钱，单位美元**。苏打水便花1−w美元。金额除单价才得到数量：\n\\[\n0\\le w\\le1,\\qquad t=\\frac{w}{0.1}=10w,\\qquad s=\\frac{1-w}{0.25}=4(1-w)。\n\\]\n平方根在非负数上保持大小顺序，所以比较原效用\\(\\sqrt{ts}\\)，可以先比较\n\\[\nts=40w(1-w)。\n\\]\n这样，原先的两种数量都由同一个w决定；下一步只需找哪笔蛋糕支出使这个乘积最大。",
+      "studentPrompt": "连着写出“最优为什么不能留钱→两种数量怎样由w表示→现在要比较哪个式子”。",
+      "teacherAnswer": "两种数量都要正，否则效用为0，低于已给的正效用可行例。若两项正还剩钱，增加苏打水使ts及其平方根严格增加，所以最优满足 $0.1t+0.25s=1$。令蛋糕支出为w美元，则苏打水支出为1−w美元；$0\\le w\\le1$，$t=10w$、$s=4(1-w)$。平方根递增，因此现在比较 $ts=40w(1-w)$。尚未比较全部w，不能此时宣布哪一分配最好。\n\n这段论证依赖本题两项正时的严格增加；饱和偏好须重新判断。比较ts不等于更改原题效用刻度。",
+      "minutes": 9,
+      "sourceRef": {
+        "file": "资料/教学备课/微观课程实施候选.json",
+        "jsonPointer": "/lessons/0/R5DeliveryRounds/1/teacherMarkdown",
+        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "valueSHA256": "20467ed4ca6d6304935cab53e179c11e053a100bb56e18a311559e45f1e05856",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+      "teacherTextSHA256": "d7f20e8632df12540e1de3294d6849616a32426eeedd41f9a5bccfe4cb284fb5",
+      "studentPromptSHA256": "8f211f64750b3b8e78b0cef678c21dc536ba4576d827e9cff5b5d50165024207",
+      "teacherAnswerSHA256": "eca298df01004d43158b834908d0ff93c8d46322bca8d5144c72bce7d4674323",
+      "actionMinutes": {
+        "explainAndDemonstrate": 5,
+        "guidedWriteIncludingSubmission": 2.5,
+        "feedbackAndReturn": 1.5,
+        "estimatedNotMeasured": true,
+        "submissionIncluded": true,
+        "overrunRule": "课堂中的讲解、学生读写、提交、反馈、模型回复等待及补救均计入每日总占用300分钟。只有用户明确因无关事务离开时才停钟；模型回复等待不计净学习或完成证据。实际超时只用已排且有余额的时间槽，未完须重排，不能课外免费完成。"
+      }
+    },
+    {
+      "roundId": "A3",
+      "teacherText": "## A3 比较全部买法，找到达到上界的一种\n\n当前要比较的是\\(40(w-w^2)\\)。先把\\(w-w^2\\)写成\\(-(w^2-w)\\)，再处理括号里的\\(w^2-w\\)：它有平方项\\(w^2\\)和一次项\\(-w\\)，可用\\((w-h)^2=w^2-2hw+h^2\\)配出同样的一次项。令\\(2h=1\\)，得到\\(h=\\frac12\\)，因此\n\\[\n\\left(w-\\frac12\\right)^2=w^2-w+\\frac14。\n\\]\n把这条恒等式移项，\\(w-w^2=\\frac14-(w-\\frac12)^2\\)。这时才看出“固定数减非负平方”会给所有允许\\(w\\)的共同上界：\n\\[\n40w(1-w)=10-40\\left(w-\\frac12\\right)^2\\le10。\n\\]\n右式展开为\\(10-40w^2+40w-10\\)，正好回到左式。任何平方都非负，因此所有w都不能使乘积超过10。只有\\(w=\\frac12\\)时平方为0，达到10；这个w确实在允许区间中。\n\n所以两种各花0.5美元，蛋糕5份、苏打水2杯，原效用\\(U=\\sqrt{10}\\)。前面排除了更好的未花完方案，这里又比较了全部花完方案，所以是全域唯一最优。\n\n完成上述推导后，在讲解中实际展示：\n\n![蛋糕支出与两种数量的乘积](D:/ChatGPT/831手册/带学系统/资料/教学备课/首段/教师图解/两商品支出比较.png)\n\n解释横轴是蛋糕支出w（美元），纵轴是乘积ts，不是U也不是预算线；蓝曲线表示花完1美元的各买法，绿点表示乘积10，端点代表只买一种。绿点(0.5,10)表示已经算出的0.5美元支出及乘积10；把读图并入下面的同一组接手，说明该支出对应的数量、原U和上界等号，不另设抄坐标或描点练习。这只检验本题已给图的受助读图与式图转写，不授自主作图、保持或未见迁移。图帮助读关系，不替代平方论证。独练题面不附这张答案图。",
+      "studentPrompt": "一次交两笔美元支出、两种数量、原U，并用“全部方案不超过什么；哪一方案确实达到”解释最优。",
+      "teacherAnswer": "## A交流后：按同一顺序整理答卷与框架\n\n讲解、答卷和框架同序：数量与预算条件→预算用尽并换成支出→上界及等号→还原数量、原U并验预算。先根据实际答卷指出已经成立的一步和最早缺失的一步；补后回到缺失的原行接手。不要预写学生犯错或已懂。\n\n**本题思路复盘：**先用预算限定买法，再用正效用和余钱可改善证明预算用尽；改记美元支出把两种数量接到同一个w；配方给出所有方案的上界，等号找到达到者；最后回原问交美元分配。钱对半不等于数量相等。当前接手只证明受助完成，撤提示同题重建、保持、异题迁移仍需各自真实作答。\n\n**规范参考答卷（交流、尝试后释放，无官方逐步评分认证）：**\n\n按前述允许按份量购买的解释，数量非负，预算为\\(0.1t+0.25s\\le1\\)。存在两项正的可行方案，效用大于0，故最优两项均正；若留有余钱，增加其中一项可严格提高效用，故最优预算用尽。令蛋糕支出为w，则\n\\[\n0\\le w\\le1,\\quad t=10w,\\quad s=4(1-w)。\n\\]\n由平方根递增及\n\\[\nts=40w(1-w)=10-40\\left(w-\\frac12\\right)^2\\le10,\n\\]\n等号唯一在\\(w=\\frac12\\)取得。故两食品各分配0.5美元，对应\\(t=5,s=2\\)，原效用为\\(\\sqrt{10}\\)。代回费用\\(0.1\\times5+0.25\\times2=1\\)，满足预算与数量域。\n\n**这一类的框架：**正价格p、q，收入m>0，连续非负数量，效用对乘积ts严格递增，且无最低量/额外上限时：先说明最优两项正、预算用尽；令第一项支出w，得到\\(ts=\\frac{w(m-w)}{pq}=\\frac{\\frac{m^2}{4}-(w-\\frac m2)^2}{pq}\\)；上界取等给两笔各\\(\\frac m2\\)，再除各自价格，最后代回题给原U。指数不同、最低量、数量上限、整数购买或饱和偏好时不能照搬对半。4.1(b)另求维持效用的补偿，未在本(a)完成范围。\n\n同题撤提示时只再给完整原题，不带框架、图、式子或“用配方”的标签；须如实区分已经讲过的同题重建与未见异题。需要额外重建时记入明确补救槽，不能把本稿加成免费作业。",
+      "minutes": 14,
+      "sourceRef": {
+        "file": "资料/教学备课/微观课程实施候选.json",
+        "jsonPointer": "/lessons/0/R5DeliveryRounds/2/teacherMarkdown",
+        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "valueSHA256": "246cfabbf4ffeacd942b799106d863a7914ea02768e7ca54bb11ff829fe0b044",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+      "teacherTextSHA256": "9c10bf5f6a8cfff925dc976286d74eb842bc714d1db8009e1a73f48917ccd786",
+      "studentPromptSHA256": "70fdc4ea6d86524dee424f04c9416af4aa2666dce18d1063d6b866b816c9c317",
+      "teacherAnswerSHA256": "de75db7add38547c79e8d4c15c3382f68af29d7a2f16ad89ec8ab9e09fbfd959",
+      "actionMinutes": {
+        "explainAndDemonstrate": 7,
+        "guidedWriteIncludingSubmission": 4,
+        "feedbackAndReturn": 3,
+        "estimatedNotMeasured": true,
+        "submissionIncluded": true,
+        "overrunRule": "课堂中的讲解、学生读写、提交、反馈、模型回复等待及补救均计入每日总占用300分钟。只有用户明确因无关事务离开时才停钟；模型回复等待不计净学习或完成证据。实际超时只用已排且有余额的时间槽，未完须重排，不能课外免费完成。"
+      }
+    },
+    {
+      "roundId": "B1",
+      "teacherText": "## B1 三商品选择先从完整条件和支出开始\n\n本段是完整的无最低量教学模型。三种商品连续可分，\\(x,y,z\\ge0\\)，正价格\\(p_x,p_y,p_z>0\\)，收入\\(m>0\\)，预算为\\(p_xx+p_yy+p_zz\\le m\\)。偏好评分为\n\\[\nU=x^\\beta y^\\gamma z^\\eta,\\qquad\n\\beta,\\gamma,\\eta>0,\\qquad\\beta+\\gamma+\\eta=1。\n\\]\n现在求三个最优购买量与题给原评分的最高值，并证明它们对全部可行买法最好。没有最低量扣除，不把后面2018原问的组合解先讲出。\n\n三个数量单位不同，预算却把它们都变成钱，所以先定义三笔支出\n\\[\ns_x=p_xx,\\quad s_y=p_yy,\\quad s_z=p_zz,\n\\qquad s_x+s_y+s_z\\le m。\n\\]\n它们非负；反过来，\\(x=\\frac{s_x}{p_x}\\)、\\(y=\\frac{s_y}{p_y}\\)、\\(z=\\frac{s_z}{p_z}\\)。正价格让转换一一对应，金额除单价才是数量。",
+      "studentPrompt": "写三笔支出、预算和三个数量还原式，并说明哪一量的单位是钱。",
+      "teacherAnswer": "三笔支出为 $s_x=p_xx$、$s_y=p_yy$、$s_z=p_zz$，均以钱计；预算为 $s_x,s_y,s_z\\ge0$、$s_x+s_y+s_z\\le m$。数量还原为 $x=\\frac{s_x}{p_x}$、$y=\\frac{s_y}{p_y}$、$z=\\frac{s_z}{p_z}$，各除自己的正单价。正价格保证这种变换可逆。随后接着使用本次写出的关系。",
+      "minutes": 6,
+      "sourceRef": {
+        "file": "资料/教学备课/微观课程实施候选.json",
+        "jsonPointer": "/lessons/0/R5DeliveryRounds/3/teacherMarkdown",
+        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "valueSHA256": "b1abd2ac2b2bc655743bf3d49ecccd08813004f2a7c4ce494ac51e07819a01dc",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+      "teacherTextSHA256": "d6697b21b5bbb949f0eae45a8d6c4a7774abeed392be052caf4ff897a0c6bd68",
+      "studentPromptSHA256": "0874ab10d2ce6150ef61766e05c027c536d9402ba6e1f2ae48a023663a935a76",
+      "teacherAnswerSHA256": "e752d4fb04894045951239b04dc93d8292ae261264c9e227d1a11a5272a1cb3a",
+      "actionMinutes": {
+        "explainAndDemonstrate": 3,
+        "guidedWriteIncludingSubmission": 2,
+        "feedbackAndReturn": 1,
+        "estimatedNotMeasured": true,
+        "submissionIncluded": true,
+        "overrunRule": "课堂中的讲解、学生读写、提交、反馈、模型回复等待及补救均计入每日总占用300分钟。只有用户明确因无关事务离开时才停钟；模型回复等待不计净学习或完成证据。实际超时只用已排且有余额的时间槽，未完须重排，不能课外免费完成。"
+      }
+    },
+    {
+      "roundId": "B2",
+      "teacherText": "## B2 把乘积接到已知预算\n\n**这轮交一条完整的比较链。** 三笔支出 \\(s_x,s_y,s_z\\) 都是钱，非负且 \\(s_x+s_y+s_z\\le m\\)。我们已经有“三笔钱的和”这个界，现在要让一个乘积也能用这个界。\n\n**先拿一笔钱看怎么倒推。** 例如手里12元，三样分别花6元、3元、2元，一共11元。假设三个权重是 \\(\\frac12,\\frac14,\\frac14\\)，要让“某金额的一半”恰好是第一笔6元，就用 \\(6\\div\\frac12=12\\) 元。另两笔用 \\(3\\div\\frac14=12\\) 元、\\(2\\div\\frac14=8\\) 元。三个新金额乘回各自权重就还原为 \\(6+3+2=11\\) 元。这解释了为什么要除权重。新金额供比较，用支出除各自单价才能得到购买量。\n\n**为什么乘积能用上这个和？** 先看上面的三个权重。非负数 \\(a,b\\) 满足 \\((\\sqrt a-\\sqrt b)^2\\ge0\\)，展开得 \\(\\sqrt{ab}\\le\\frac{a+b}{2}\\)，等号要求 \\(a=b\\)。于是对非负金额 \\(A,B,C\\)，先合并 \\(B,C\\)，再和 \\(A\\) 合并。\n\\[\nA^{1/2}B^{1/4}C^{1/4}=\\sqrt{A\\sqrt{BC}}\n\\le\\frac{A+\\sqrt{BC}}{2}\\le\\frac A2+\\frac B4+\\frac C4。\n\\]\n两步分别在 \\(A=\\sqrt{BC}\\)、\\(B=C\\) 时取等，同时取等就是 \\(A=B=C\\)。所以本例乘积不超过11元，11元又不超过12元。三个输入 \\(12,12,8\\) 不全相等，第一处界取不到，且还剩1元，第二处界也取不到。\n\n**回到题给权重。** 一般的正权重 \\(\\beta,\\gamma,\\eta\\) 和为1、\\(A,B,C\\) 非负时，标准规则仍给出\n\\[\n A^\\beta B^\\gamma C^\\eta\\le \\beta A+\\gamma B+\\eta C,\n \\qquad \\text{等号当且仅当 } A=B=C。\n\\]\n这叫加权算术—几何平均不等式。上面用平方说明的是特定权重，一般情形用这条标准规则。要让右侧还原成三笔支出，就先写 \\(\\beta A=s_x,\\ \\gamma B=s_y,\\ \\eta C=s_z\\)。权重为正才可相除，所得输入仍非负，所以对每个可行买法都有\n\\[\n\\underbrace{\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta}_{\\text{比较乘积 }Q}\n\\le s_x+s_y+s_z\\le m。\n\\]\n第一处等号看三个比较金额是否相等，第二处等号看总支出是否正好为 \\(m\\)。这条链下一轮用来给原评分找界。",
+      "studentPrompt": "三笔支出 \\(s_x,s_y,s_z\\) 的单位是元，均非负且 \\(s_x+s_y+s_z\\le m\\)，\\(m>0\\) 为收入。权重 \\(\\beta,\\gamma,\\eta>0\\)，和为1。\n\n请用这些条件写一条“比较乘积不超过总支出，总支出不超过收入”的完整证明。写清三个比较金额怎样由支出得到、规则为什么可用、两处等号各要求什么，并说明比较金额怎样区别于原购买量。",
+      "teacherAnswer": "要把右侧接到预算，先令 \\(\\beta A=s_x,\\ \\gamma B=s_y,\\ \\eta C=s_z\\)。三个权重都为正，因而 \\(A=\\frac{s_x}{\\beta},B=\\frac{s_y}{\\gamma},C=\\frac{s_z}{\\eta}\\)。三个输入非负且权重和为1，加权算术—几何平均不等式给出\n\\[\nQ=\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le s_x+s_y+s_z\\le m。\n\\]\n第一处等号要求 \\(\\frac{s_x}{\\beta}=\\frac{s_y}{\\gamma}=\\frac{s_z}{\\eta}\\)，第二处要求 \\(s_x+s_y+s_z=m\\)。三个比较金额的单位仍是元。购买量用每笔支出除对应单价。\n\n核实际稿时，若第一笔无依据，只退到“6元是一笔金额的一半，先求这笔金额，再乘回核对”。若两处等号混淆，回到11元支出与12元收入，分别核三个输入是否相等、总支出是否为12元。解释清楚后撤掉这组数，回原接手对应行；据本次实际稿核清比较链后再接B3。",
+      "minutes": 18,
+      "sourceRef": {
+        "file": "资料/教学备课/微观课程实施候选.json",
+        "jsonPointer": "/lessons/0/R5DeliveryRounds/4/teacherMarkdown",
+        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "valueSHA256": "9eb950735521c3084c0261eec41edf7f668793f911a4efa985c17fb34ea0d836",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+      "teacherTextSHA256": "9eb950735521c3084c0261eec41edf7f668793f911a4efa985c17fb34ea0d836",
+      "studentPromptSHA256": "9a80eaf2cc086687f2ebfd305fef7776ee77c1ad192c2a22ad20fadef76ced6c",
+      "teacherAnswerSHA256": "465aad255c527e9bdd140569d98f5ea9b86c78e9e159aaeb17e84549dbeeb8a1",
+      "actionMinutes": {
+        "explainAndDemonstrate": 10,
+        "guidedWriteIncludingSubmission": 5,
+        "feedbackAndReturn": 3,
+        "estimatedNotMeasured": true,
+        "submissionIncluded": true,
+        "overrunRule": "课堂中的讲解、学生读写、提交、反馈、模型回复等待及补救均计入每日总占用300分钟。只有用户明确因无关事务离开时才停钟；模型回复等待不计净学习或完成证据。实际超时只用已排且有余额的时间槽，未完须重排，不能课外免费完成。"
+      }
+    },
+    {
+      "roundId": "B3",
+      "teacherText": "## B3 把原效用接到上界，求达到者\n\n**这轮完成原题。** 证明哪一组购买量使题给评分最高，再交最高评分。手里已有一条覆盖所有可行买法的界。\n\\[\nQ=\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le s_x+s_y+s_z\\le m。\n\\]\n\n**先把界换成原评分的界。** 比较式第一项用 \\(\\frac{s_x}{\\beta}\\)，原评分 \\(U=x^\\beta y^\\gamma z^\\eta\\) 第一项用数量 \\(x\\)。由 \\(p_x,\\beta>0\\)，\n\\[\nx=\\frac{s_x}{p_x}=\\frac{\\beta}{p_x}\\frac{s_x}{\\beta}。\n\\]\n另两项分别用 \\(y=\\frac{\\gamma}{p_y}\\frac{s_y}{\\gamma}\\)、\\(z=\\frac{\\eta}{p_z}\\frac{s_z}{\\eta}\\)。放回原 \\(U\\)，把三项固定倍数的幂合成\n\\[\nK=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\n\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\n\\left(\\frac{\\eta}{p_z}\\right)^\\eta>0。\n\\]\n所以 \\(U=KQ\\le K(s_x+s_y+s_z)\\le Km\\)。乘同一个正数保住不等号与等号。这一界覆盖零购买量和有余钱的方案。\n\n**再找确实达到界的买法。** 第一处等号让三个比较金额相等。把它们共同的金额叫 \\(d\\)，则 \\(s_x=\\beta d,\\ s_y=\\gamma d,\\ s_z=\\eta d\\)。第二处等号要求花完 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，即 \\(d=m\\)。因此只有 \\((\\beta m,\\gamma m,\\eta m)\\) 这组支出能取等。由本题收入 \\(m>0\\) 及三个正权重，三笔均正，和正好为 \\(m\\)，所以这组确实能买，也确实达到界。\n\n**交回原单位。** 各除对应单价，得\n\\[\n(x^*,y^*,z^*)=\\left(\\frac{\\beta m}{p_x},\\frac{\\gamma m}{p_y},\\frac{\\eta m}{p_z}\\right)。\n\\]\n代回原 \\(U\\)，三项中的 \\(m\\) 合成 \\(m^{\\beta+\\gamma+\\eta}=m\\)，最高评分为 \\(V=Km\\)。这里的 \\(V\\) 是题给的偏好评分，三笔支出之和是 \\(m\\) 元。",
+      "studentPrompt": "消费者可连续选择非负数量\\(x,y,z\\)。三种单价\\(p_x,p_y,p_z\\)均为正，收入\\(m>0\\)，总支出不超过收入。偏好评分为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\n\\quad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1。\n\\]\n求全部最优购买量和题给评分的最高值，并证明其对全部可行选择最优，检验所得购买量满足原条件。",
+      "teacherAnswer": "**规范参考答案。** 令\\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过\\(m\\)。定义\n\\[\nK=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\n\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\n\\left(\\frac{\\eta}{p_z}\\right)^\\eta。\n\\]\n由非负输入、正权重和1的加权AM—GM，对每个可行束有\n\\[\nU=K\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n两处等号同时成立当且仅当三个比值等于\\(m\\)，故唯一最优为\n\\[\nx^*=\\frac{\\beta m}{p_x},\\qquad\ny^*=\\frac{\\gamma m}{p_y},\\qquad\nz^*=\\frac{\\eta m}{p_z}。\n\\]\n原效用最大值为\n\\[\nV(p_x,p_y,p_z,m)=\n\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m。\n\\]\n预算回代为\\((\\beta+\\gamma+\\eta)m=m\\)，数量均正，原\\(U\\)代回即为上式；因此可行且达到全域上界。\n\n**正指数乘积选择的操作框架。** 先识别乘积目标及线性预算，核正价格、连续非负数量、正指数和1；把数量乘价格改成支出，使预算成为支出和；为让不等式的加权和等于预算，逐项解“权重×输入=支出”；在原效用中补出相同输入并提出固定正系数；写全可行域的上界链，同时解输入相等及花完预算两条件；支出除原价，代回原评分，核全数量、预算和等号唯一。这些步骤适用于本轮所列条件下的不同数值；更多项需先给出相应多项权重规则，本轮只完成三项。指数和不为1先由后课讲保序归一与原刻度还原；有最低量、上限、整数、零或负指数时须重审可行域与上界能否达到，不自动授这些变式已掌握。\n\n**本题复盘。** 从已知“预算是支出之和”选择比较式，再构造输入，最后由等号解支出份额；没有把待求份额当起笔依据。\n\n**本小节知识总结。** 预算给可行集合，效用决定其中的排序；变换成钱或单调比较式不等于修改原所求刻度。证明全域最优要有覆盖全部允许选择的上界，以及一个确实达到的可行束。必要工具必须先核适用条件；等号条件既用来求选择，也用来判断是否唯一。\n\n**失败返回。** 除权重/除单价混淆回B1的单位；条件漏正性或和1回B2规则；会报份额却无依据回B2构造输入与B3两等号；原\\(V\\)系数丢失回B3原效用拆分。每次补后回本净题对应整段，保留首次稿，不用教师核答替代独立产物。",
+      "minutes": 14.5,
+      "sourceRef": {
+        "file": "资料/教学备课/微观课程实施候选.json",
+        "jsonPointer": "/lessons/0/R5DeliveryRounds/5/teacherMarkdown",
+        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "valueSHA256": "edcfea6ed311c82b6f8b9ad16447553a282a020a22f7dc1e39e32130da25e691",
+        "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+      },
+      "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+      "teacherTextSHA256": "e996c85ad6bc9fd91b9f11e85d27346225ffb17b5dd71ae6c3c45bdca307a2cf",
+      "studentPromptSHA256": "7675095c4f6878d0edd714b45a864e3e53e1ee583d632174967079ba05375837",
+      "teacherAnswerSHA256": "a8427e0e85d7cf672cc85ee514583c4177a46c774b3a36c8dc00ce991340fa7a"
+    }
+  ],
+  "formalStarted": false,
+  "generationStatus": "当前R5首课精确分角色投影作者候选，待根审；不改分钟或学生事实"
+}

@@ -1,0 +1,690 @@
+{
+  "lessonId": "W-F00-L04-base",
+  "toolId": "T04",
+  "capabilityIds": [
+    "T04.base"
+  ],
+  "unitId": "W-F00",
+  "title": "多个量一起变化时，怎样看清响应",
+  "learningSections": [
+    {
+      "id": "F04-START",
+      "title": "这课解决什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先会用一元导数和基本求导法则（第3课），以及移项、消元和非零除法。学完能分清固定输入与联动响应，列变化关系并检查是否有唯一解。",
+          "role": "reason",
+          "label": "前置"
+        },
+        {
+          "type": "p",
+          "text": "先看示范，再接手、小检查和独立练习；核答后按错因回补，次日另纸复测。",
+          "role": "action",
+          "label": "怎么做"
+        },
+        {
+          "type": "note",
+          "text": "首次学习、独练及核答初估109—165分钟；次日18—28分钟。用时未实测，可分段学习，触发回补另记。",
+          "role": "reason"
+        }
+      ]
+    },
+    {
+      "id": "F04-PART",
+      "title": "偏导：一次只动一个输入",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设自编规则 $f(x,y)=xy+x$。偏导询问：只改变一个输入，另一个暂时固定时，输出的瞬时变化率。",
+          "role": "reason",
+          "label": "含义"
+        },
+        {
+          "type": "p",
+          "text": "对 $x$ 求偏导时，把 $y$ 当常数；对 $y$ 求偏导时，把 $x$ 当常数。",
+          "role": "action",
+          "label": "怎么做"
+        },
+        {
+          "type": "p",
+          "text": "符号 $f_x$ 的下标 $x$ 表示对输入 $x$ 求偏导，也写作 $\\partial f/\\partial x$；$f_y$ 同理。",
+          "role": "reason",
+          "label": "记号"
+        },
+        {
+          "type": "math",
+          "latex": "f_x=y+1,\\qquad f_y=x"
+        },
+        {
+          "type": "p",
+          "text": "在 $(x,y)=(2,3)$，分别是4和2。这里的4不是说经济系统里 $y$ 一定不会跟着动；它只描述固定 $y$ 的局部反应。",
+          "role": "warning",
+          "label": "别混淆"
+        }
+      ]
+    },
+    {
+      "id": "F04-DIFF",
+      "title": "全微分：把各条变化通道加起来",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：多个输入都变化时，把各条通道的影响合起来。这里“可微”表示在考察点附近，输出变化可由下面的线性式近似；变化足够小时，相对于输入变化尺度的近似误差趋于0；不是相对于可能互相抵消的输出变化。",
+          "role": "reason",
+          "label": "条件"
+        },
+        {
+          "type": "p",
+          "text": "用 $\\Delta x,\\Delta y$ 表示两输入的实际变化，$\\Delta f$ 表示原函数算出的实际输出变化。$dx,dy$ 是微分的输入变化量，$df$ 是它们经线性式得到的输出变化量。",
+          "role": "reason",
+          "label": "符号"
+        },
+        {
+          "type": "math",
+          "latex": "df=f_x\\,dx+f_y\\,dy"
+        },
+        {
+          "type": "p",
+          "text": "用微分估算一次具体变化时，令 $dx=\\Delta x,dy=\\Delta y$，再用 $df$ 近似 $\\Delta f$。难点：$df$ 是线性部分，不自动等于有限变化。",
+          "role": "warning",
+          "label": "别混淆"
+        },
+        {
+          "type": "p",
+          "text": "为什么要把两项相加？沿用$f(x,y)=xy+x$，先把两个输入都换成新值，再减去旧值。",
+          "role": "action",
+          "label": "从原式看"
+        },
+        {
+          "type": "math",
+          "latex": "\\Delta f=(x+\\Delta x)(y+\\Delta y)+(x+\\Delta x)-(xy+x)"
+        },
+        {
+          "type": "p",
+          "text": "逐项展开乘法，消去原来的$xy$和$x$，剩下：",
+          "role": "action",
+          "label": "展开"
+        },
+        {
+          "type": "math",
+          "latex": "\\Delta f=y\\Delta x+x\\Delta y+\\Delta x\\Delta y+\\Delta x"
+        },
+        {
+          "type": "math",
+          "latex": "\\Delta f=(y+1)\\Delta x+x\\Delta y+\\Delta x\\Delta y"
+        },
+        {
+          "type": "p",
+          "text": "前两项各只含一次输入增量，合起来就是$df$；最后一项是两增量的乘积，没有被说成0。这里偏导$y+1$与$x$正好是前两项的系数。",
+          "role": "reason",
+          "label": "分清两部分"
+        },
+        {
+          "type": "p",
+          "text": "沿用 $f=xy+x$，在 $(2,3)$，取 $dx=0.1,dy=0.2$，线性部分为 $4(0.1)+2(0.2)=0.8$。",
+          "role": "action",
+          "label": "算一遍"
+        },
+        {
+          "type": "p",
+          "text": "代回原式：$f(2,3)=8$，$f(2.1,3.2)=8.82$，实际变化0.82；差0.02正是 $\\Delta x\\Delta y$。",
+          "role": "check",
+          "label": "代回"
+        },
+        {
+          "type": "p",
+          "text": "把两个增量都缩成一半：$dx=0.05,dy=0.1$。线性部分为0.4，缩为原来的一半；交叉项为0.005，缩为原来的四分之一。它相对于输入变化尺度缩得更快，这说明小变化时为何可用线性部分近似。",
+          "role": "reason",
+          "label": "再缩小一次"
+        },
+        {
+          "type": "p",
+          "text": "防错：只有题设或方程确实令某输入变化为0，才能删去它对应的一项；固定外生量不等于所有内生量不变。",
+          "role": "warning",
+          "label": "防错"
+        }
+      ]
+    },
+    {
+      "id": "F04-MODEL",
+      "title": "示范：两个量一起决定",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编模型：$x+y=t$，$2x-y=0$。$t$ 是外部给定参数，$x,y$ 同时由两式决定；求 $t$ 变化时两个量怎样变化。",
+          "role": "action",
+          "label": "读题"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "量",
+            "身份",
+            "本次变化"
+          ],
+          "rows": [
+            [
+              "$t$",
+              "外部参数",
+              "允许改变"
+            ],
+            [
+              "$x,y$",
+              "同时决定的内生量",
+              "都可能随$t$变"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第二式给 $y=2x$，代入第一式得到 $3x=t$；3非零，故两式对每个实数 $t$ 有唯一解。",
+          "role": "action",
+          "label": "先解闭合"
+        },
+        {
+          "type": "math",
+          "latex": "x=\\frac{t}{3},\\qquad y=\\frac{2t}{3}"
+        },
+        {
+          "type": "p",
+          "text": "所以 $dx/dt=1/3,dy/dt=2/3$。也可直接对两式求微分：",
+          "role": "result",
+          "label": "变化率"
+        },
+        {
+          "type": "math",
+          "latex": "dx+dy=dt,\\qquad 2dx-dy=0"
+        },
+        {
+          "type": "p",
+          "text": "由第二式 $dy=2dx$，代入第一式得 $3dx=dt$。因此 $dx=dt/3,dy=2dt/3$。",
+          "role": "action",
+          "label": "消元"
+        },
+        {
+          "type": "p",
+          "text": "代回：$dx+dy=dt$，$2dx-dy=0$。例如 $t$ 从3增至6，$x$ 从1到2，$y$ 从2到4；这里方程线性，有限变化也恰好满足上述关系。",
+          "role": "check",
+          "label": "核原式"
+        },
+        {
+          "type": "p",
+          "text": "若只看第一式且强行令 $dy=0$，会误得 $dx=dt$；第二式要求 $y$ 联动，不能忽略。",
+          "role": "warning",
+          "label": "内生响应"
+        }
+      ]
+    },
+    {
+      "id": "F04-SINGULAR",
+      "title": "除之前先看能否唯一确定",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：$x+y=t,\\ 2x+ay=2$，$a$ 固定。先由第一式得 $x=t-y$，代入第二式。",
+          "role": "action",
+          "label": "消元"
+        },
+        {
+          "type": "math",
+          "latex": "(a-2)y=2-2t"
+        },
+        {
+          "type": "p",
+          "text": "难点：除之前先检查 $a-2$。若 $a\\ne2$，解得 $y=(2-2t)/(a-2)$，再用 $x=t-y$；每个 $t$ 对应唯一解。",
+          "role": "action",
+          "label": "非零时"
+        },
+        {
+          "type": "p",
+          "text": "对 $t$ 求导时 $a$ 固定：$dy/dt=-2/(a-2)$；再对 $x=t-y$ 求导，$dx/dt=1-dy/dt=1+2/(a-2)=a/(a-2)$。",
+          "role": "reason",
+          "label": "逐步求导"
+        },
+        {
+          "type": "p",
+          "text": "防错：若 $a=2$，不能除。原式为 $0=2-2t$：$t=1$ 时两式重复，有无穷多个解；所有 $t\\ne1$ 时矛盾、无解，例如 $t=2$。",
+          "role": "warning",
+          "label": "零时另判"
+        },
+        {
+          "type": "p",
+          "text": "$a=2,t=1$时，$y$可取任意实数，$x=1-y$；这不是$t$附近唯一确定的一条响应，不能继续报唯一的$dx/dt,dy/dt$。",
+          "role": "warning",
+          "label": "多解不硬求导"
+        },
+        {
+          "type": "note",
+          "text": "非线性关系需要另查可微及局部变化关系是否唯一可解；奇异点和边界切换须另行分析。",
+          "role": "note",
+          "label": "延伸"
+        }
+      ]
+    },
+    {
+      "id": "F04-GUIDE",
+      "title": "接手：从已给第一步继续",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编：$u+v=s$，$u-v=0$。$s$ 外生，$u,v$ 内生。求 $du/ds,dv/ds$。第一步已写：两式微分为 $du+dv=ds$ 和 $du-dv=0$。",
+          "role": "action",
+          "label": "怎么做"
+        },
+        {
+          "type": "p",
+          "text": "一起做：第二式给 $dv=du$。你把它代入第一式，求两个变化率，再把结果代回两条变化式。",
+          "role": "action",
+          "label": "你接手"
+        },
+        {
+          "type": "p",
+          "text": "然后遮住第一步，自己从原方程重写并核F04-AG。",
+          "role": "check",
+          "label": "撤提示"
+        }
+      ]
+    },
+    {
+      "id": "F04-CHECK",
+      "title": "即时小检查",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编：$z=x+2y$，$y=3t$，$x=t$。求固定 $y$ 时的 $z_x$，再求模型中 $dz/dt$；解释两者不同。先独立写，后核F04-A0。",
+          "role": "check",
+          "label": "先做再核"
+        }
+      ]
+    },
+    {
+      "id": "F04-NEXT",
+      "title": "练习与复测",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "独立做练习01—04，逐项写固定量、变化关系、可解条件及结果，再核对应答案；看过提示须记录。",
+          "role": "action",
+          "label": "顺序"
+        },
+        {
+          "type": "p",
+          "text": "能无提示交齐所求、依据与代回，且不把偏导当总响应，才继续依赖本能力的应用。错项按对应回补，订正后另纸独立再做；次日练习05检查延迟重建。",
+          "role": "check",
+          "label": "继续条件"
+        }
+      ]
+    }
+  ],
+  "practiceItems": [
+    {
+      "id": "F04-P01",
+      "title": "练习 P01",
+      "source": "自编",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编：$f(x,y)=x^2+3y$。求两项偏导；在 $(2,1)$ 令 $dx=0.1,dy=-0.2$，求 $df$。",
+          "role": "action",
+          "label": "怎么做"
+        }
+      ],
+      "answerRef": "F04-A1",
+      "remediationRef": "F04-R1"
+    },
+    {
+      "id": "F04-P02",
+      "title": "练习 P02",
+      "source": "自编",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编：$x+y=t$、$x-y=2$，$t$ 外生，$x,y$ 内生。求两者关于$t$的变化率，并核两条关系。",
+          "role": "action",
+          "label": "怎么做"
+        }
+      ],
+      "answerRef": "F04-A2",
+      "remediationRef": "F04-R2"
+    },
+    {
+      "id": "F04-P03",
+      "title": "练习 P03",
+      "source": "自编",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编：$x+y=t$、$2x+ay=2$，$a$ 固定。分别讨论 $a\\ne2$ 与 $a=2$ 时的解；$a=2$ 分别取 $t=1,2$。有唯一解时求两者关于$t$的变化率。",
+          "role": "action",
+          "label": "怎么做"
+        }
+      ],
+      "answerRef": "F04-A3",
+      "remediationRef": "F04-R3"
+    },
+    {
+      "id": "F04-P04",
+      "title": "练习 P04",
+      "source": "自编",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编：$f(x,y)=xy$，从 $(2,3)$ 改为 $(2.2,3.1)$。计算线性部分及原函数的实际变化，说明差异。",
+          "role": "action",
+          "label": "怎么做"
+        }
+      ],
+      "answerRef": "F04-A4",
+      "remediationRef": "F04-R1"
+    },
+    {
+      "id": "F04-P05",
+      "title": "练习 P05",
+      "source": "自编",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编次日复测：（a）$x+2y=t$、$x-y=0$，$t$ 外生。求两变量关于$t$的变化率并核两式。",
+          "role": "action",
+          "label": "怎么做"
+        },
+        {
+          "type": "p",
+          "text": "（b）$f(x,y)=xy$ 在 $(1,2)$，且 $dx=0.1,dy=0.2$。求偏导和线性部分，并计算该有限变化的实际值。",
+          "role": "action",
+          "label": "怎么做"
+        },
+        {
+          "type": "p",
+          "text": "（c）判断 $x+y=t,2x+2y=2$ 在 $t=1$ 与 $t=2$ 的解的情况。",
+          "role": "action",
+          "label": "怎么做"
+        }
+      ],
+      "answerRef": "F04-A5",
+      "remediationRef": [
+        "F04-R1",
+        "F04-R2",
+        "F04-R3"
+      ]
+    }
+  ],
+  "answerSections": [
+    {
+      "id": "F04-AG",
+      "title": "接手核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$dv=du$，代入得 $2du=ds$，故两率均为 $1/2$；代回第一式得 $ds$，第二式得0。",
+          "role": "result",
+          "label": "得到"
+        }
+      ]
+    },
+    {
+      "id": "F04-A0",
+      "title": "即时小检查核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "固定 $y$ 时 $z_x=1$。模型中把 $x=t,y=3t$ 代入 $z=x+2y$，得 $z=7t$，所以 $dz/dt=7$。",
+          "role": "action",
+          "label": "先代入"
+        },
+        {
+          "type": "p",
+          "text": "差异来自 $y$ 随 $t$ 变化：固定一个输入的偏导不能替代模型总响应。",
+          "role": "reason",
+          "label": "为什么"
+        }
+      ]
+    },
+    {
+      "id": "F04-A1",
+      "title": "练习01核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "对 $x$ 求导时固定 $y$，得 $f_x=2x$；对 $y$ 求导时固定 $x$，得 $f_y=3$。在 $(2,1)$ 分别为4和3。",
+          "role": "action",
+          "label": "先求偏导"
+        },
+        {
+          "type": "math",
+          "latex": "df=4\\,dx+3\\,dy=4(0.1)+3(-0.2)=-0.2"
+        },
+        {
+          "type": "p",
+          "text": "负的 $dy$ 要连同符号代入；这是线性变化部分。",
+          "role": "check",
+          "label": "检查"
+        }
+      ]
+    },
+    {
+      "id": "F04-A2",
+      "title": "练习02核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "微分为 $dx+dy=dt,dx-dy=0$；两式相加得 $2dx=dt$，故两率均为 $1/2$，代回两条微分关系，右侧分别为$dt$和0。",
+          "role": "result",
+          "label": "得到"
+        }
+      ]
+    },
+    {
+      "id": "F04-A3",
+      "title": "练习03核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "从 $x=t-y$ 代入第二式，得 $(a-2)y=2-2t$。若 $a\\ne2$，$y=(2-2t)/(a-2)$，$x=t-y$。",
+          "role": "action",
+          "label": "先消元"
+        },
+        {
+          "type": "p",
+          "text": "固定 $a$ 对 $t$ 求导：$y_t=-2/(a-2)$，$x_t=1-y_t=a/(a-2)$。核对两率之和为1，且 $2x_t+ay_t=0$。",
+          "role": "check",
+          "label": "核变化式"
+        },
+        {
+          "type": "p",
+          "text": "若 $a=2$ 则回到 $0=2-2t$：$t=1$ 两式相同、有无穷多解；$t\\ne1$ 矛盾无解，特别是 $t=2$ 无解。",
+          "role": "result",
+          "label": "零分支"
+        }
+      ]
+    },
+    {
+      "id": "F04-A4",
+      "title": "练习04核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$f_x=3,f_y=2$；线性部分 $3(0.2)+2(0.1)=0.8$。原值6，新值 $2.2\\times3.1=6.82$，实际变化0.82；差0.02为两增量乘积。",
+          "role": "result",
+          "label": "得到"
+        }
+      ]
+    },
+    {
+      "id": "F04-A5",
+      "title": "次日复测核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "变化关系 $dx+2dy=dt,dx-dy=0$，故两率均为 $1/3$；代回两条微分关系，右侧分别为$dt$和0。",
+          "role": "result",
+          "label": "得到"
+        },
+        {
+          "type": "p",
+          "text": "$f_x=2,f_y=1$，线性部分 $2(0.1)+1(0.2)=0.4$；实际变化 $1.1\\times2.2-2=0.42$。",
+          "role": "result",
+          "label": "得到"
+        },
+        {
+          "type": "p",
+          "text": "最后系统 $t=1$ 时两式重复、解有无穷多个；$t=2$ 时第二式要求 $x+y=1$ 与第一式矛盾，无解。",
+          "role": "result",
+          "label": "得到"
+        }
+      ]
+    }
+  ],
+  "remediation": [
+    {
+      "id": "F04-R1",
+      "trigger": "偏导、线性部分或有限变化混淆",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F04-PART分别固定另一个输入；再回F04-DIFF从新值减旧值展开，分清线性部分和交叉项。重做F04-P01与F04-P04，核F04-A1与F04-A4。",
+          "role": "action",
+          "label": "回补动作"
+        },
+        {
+          "type": "p",
+          "text": "次日做F04-P05第(b)问。若该问失败，按上述动作回补并核F04-A5第(b)部分；订正后另纸重做只记即时重建，至少隔一天再做第(b)问，保留看题和看答记录。",
+          "role": "check",
+          "label": "延迟再查"
+        }
+      ],
+      "nextDay": {
+        "questionId": "F04-P05",
+        "part": "b",
+        "answerRef": "F04-A5"
+      }
+    },
+    {
+      "id": "F04-R2",
+      "trigger": "漏内生变化或联立错误",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F04-MODEL列出两条变化式，明确两个内生量都可变；重做F04-GUIDE，核F04-AG，再独立做F04-P02并代回两式，核F04-A2。",
+          "role": "action",
+          "label": "回补动作"
+        },
+        {
+          "type": "p",
+          "text": "次日做F04-P05第(a)问。若该问失败，回到两条关系消元，核F04-A5第(a)部分；即时订正不记延迟通过，至少隔一天另纸重做第(a)问并保留接触史。",
+          "role": "check",
+          "label": "延迟再查"
+        }
+      ],
+      "nextDay": {
+        "questionId": "F04-P05",
+        "part": "a",
+        "answerRef": "F04-A5"
+      }
+    },
+    {
+      "id": "F04-R3",
+      "trigger": "零分母或唯一性漏判",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F04-SINGULAR圈出分母；分母为零时回原方程分别查重复或矛盾。重做F04-P03并核F04-A3。",
+          "role": "action",
+          "label": "回补动作"
+        },
+        {
+          "type": "p",
+          "text": "次日做F04-P05第(c)问。若该问失败，分别代入两种参数，核F04-A5第(c)部分；即时订正后至少隔一天另纸重做第(c)问，保留提示和看答记录。",
+          "role": "check",
+          "label": "延迟再查"
+        }
+      ],
+      "nextDay": {
+        "questionId": "F04-P05",
+        "part": "c",
+        "answerRef": "F04-A5"
+      }
+    }
+  ],
+  "visualSpecs": [],
+  "estimatedMinutes": {
+    "status": "未实测初估",
+    "activities": [
+      {
+        "id": "F04-T1",
+        "activity": "偏导、全微分与有限变化示范",
+        "minutes": [
+          34,
+          50
+        ]
+      },
+      {
+        "id": "F04-T2",
+        "activity": "联立、唯一性和奇异对照",
+        "minutes": [
+          30,
+          45
+        ]
+      },
+      {
+        "id": "F04-T3",
+        "activity": "渐撤接手、即时独立小检查与核答",
+        "minutes": [
+          15,
+          25
+        ]
+      },
+      {
+        "id": "F04-T4",
+        "activity": "练习01—04及核答",
+        "minutes": [
+          30,
+          45
+        ]
+      }
+    ],
+    "firstTotal": [
+      109,
+      165
+    ],
+    "delayed": {
+      "id": "F04-T5",
+      "activity": "次日练习05及核答",
+      "minutes": [
+        18,
+        28
+      ]
+    },
+    "remediation": "按错因触发另记；完整预算待整体去重校准。",
+    "revisionReason": "增加微分符号首教、消元逐步求导与核答；各项仍为未实测初估。"
+  },
+  "authorAudit": {
+    "status": "待独立审查",
+    "inputsSha256": {
+      "AGENTS.md": "9a9f297040262ffb87d851ef67f7ae8c47e009c41c73d95e6eaa5be2ccf9959b",
+      "方案/用户补充要求_视觉与排版.md": "2f82e39d14b28257e82371af92c64493e1d1e82c9c0e58f37efeb47ab4689b3f",
+      ".agents/skills/backwards-design-unit-planner/SKILL.md": "736e2309a3c58a8062f274c1bb2e4d9fa3d1696d903cb8a2541158b12068701d",
+      ".agents/skills/explicit-instruction-sequence-builder/SKILL.md": "671f58947f76200c1c8f8c64c4b464fd456c6c76d9d1f9cfc1a6e662d97423f2",
+      "工作区/单元/F00/候选/T02.json": "d4704304ae562bcea6a8405773756f8bff1250e399ad82440bf28af0add55be3",
+      "工具/revision_layout.py": "d8737a7b35f2d4f625f12e2780192a3053da8298ccc08871f32331aff7981a1f",
+      "工作区/课程映射/WP02课程与方法映射.json": "258345a62a1ff1a0ab5de45619cd147e15d26abcd1fc8a53da2d4ed1f3b67d34"
+    },
+    "source": "全部示范及题目自编，未冒称教材题。",
+    "check": "独立代回线性方程及变化式；有限差0.02与0.02，奇异分支按原方程检查。",
+    "visualDecision": "固定与内生身份表足够直观；无须装饰图。",
+    "studentOutcome": "未实测",
+    "revision": "修复字符串控制字符；补偏导和微分记号、可微含义；删未教小o；分步求导及零分支；小检查改直接代入；补核答、回补与复测分问。待独审。",
+    "rootFix": {
+      "inputSha256": "b03af8fa0d57bec91465893e279f71d63c055dd570786b88101d6b5831463909",
+      "review": "验收/单元/F00/B02/T04-independent-review.json",
+      "resolved": [
+        "I01双增量展开与输入尺度",
+        "I02精确分问及另日复测",
+        "N01旁注与估时",
+        "N02微分代回及多解族"
+      ],
+      "status": "待独审复核"
+    }
+  }
+}

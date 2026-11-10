@@ -1,0 +1,62 @@
+{
+  "key": "D22-CS",
+  "day": 26,
+  "originStageId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE",
+  "beforeEventId": "CHECK:index-2024-micro-3#CURRENT-COMPLETE",
+  "localDraftMilestoneId": "RECOVERY:D22-CS#LOCAL-DRAFT",
+  "localStudentMaterialId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-local",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-locate",
+      "remainingMinutes": 0.5,
+      "concreteWork": "核α<−1、采用p>0和CS积分端点是否真实已教。"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-bridge",
+      "remainingMinutes": 2.5,
+      "concreteWork": "先有限上限算面积，再解释无穷尾部为何收敛。"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-local",
+      "remainingMinutes": 2.5,
+      "concreteWork": "撤提示用一般α写有限积分、极限和正号。"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-local",
+      "remainingMinutes": 0.25,
+      "concreteWork": "保存本次局部最终稿，原两问完整稿不覆盖。"
+    },
+    {
+      "actionId": "check",
+      "materialId": "CHECK:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-check",
+      "remainingMinutes": 1.25,
+      "concreteWork": "核积分变量、两端代入、收敛与正号。"
+    },
+    {
+      "actionId": "return",
+      "materialId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE::conditional-D22-CS-return",
+      "remainingMinutes": 1,
+      "concreteWork": "回原两个比值，保原已正确价格和利润行。"
+    }
+  ],
+  "budgetSlotId": "R5:DAY:26:REPAIR",
+  "minutes": 8,
+  "eligibility": "仅CS尾部积分和收敛依据是最早缺口；竞争价、垄断全域价、利润及原两个比值的代数其余行已核。若垄断最优性也未成立，另审实际未完范围，不能8分钟冒两问重讲。",
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "overrun": "先保实际超耗/原稿；只能从同日剩余有价额度支付，否则停止并在30日内逐任务审定重排，不能提前算未来额度。没有足额或间隔可行方案就如实保范围欠账，不造完成。",
+  "defaultActivated": false,
+  "R6HistoricalFunding": {
+    "day": 22,
+    "budgetSlotId": "R5:DAY:22:REPAIR",
+    "sourceActivityId": null,
+    "activation": "真实稿诊断及教师准备检查→同锁CAS实际失败与审单→register预约当前日额外槽→六动作逐一begin/clock-observe/finish→局部可信冻结→本CID局部核答→真实返回稿CID关闭；不调用整原问recordAssessment。",
+    "status": null
+  },
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。",
+  "defaultActivatedMinutes": 0
+}

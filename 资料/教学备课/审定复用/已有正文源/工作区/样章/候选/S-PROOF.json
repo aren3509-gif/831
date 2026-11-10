@@ -1,0 +1,1133 @@
+{
+  "sampleId": "S-PROOF",
+  "title": "需求弹性的两个加总证明",
+  "unitId": "W-M02",
+  "lessonId": "W-M02-L01",
+  "scopeIds": [
+    "index-2025-micro-2:scope-1",
+    "index-2025-micro-2:scope-2"
+  ],
+  "sourceEvidence": [
+    {
+      "sourceId": "exam2025",
+      "page": 2,
+      "path": "资料/证据/handbook-assets/pages/exam2025-2.jpg",
+      "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+      "identity": "资料所收题面与参考解；非官方卷认证",
+      "visuallyInspected": true
+    },
+    {
+      "path": "工作区/原问分析/2024-2026.json",
+      "sha256": "9b3ebf7086fc38d3031351b0dbdfb71f2a9f60b6e000156cda7e358ce0938ca5",
+      "identity": "WP01限定通过的原问身份与输出"
+    }
+  ],
+  "authorAudit": {
+    "status": "作者自验完成，待独立内容审查与主控采纳",
+    "formalApproved": false,
+    "learnerOutcomeVerified": false,
+    "skillsApplied": [
+      "backwards-design-unit-planner",
+      "explicit-instruction-sequence-builder"
+    ],
+    "designLogic": "先锁两证明、边界判断与延迟重建证据，再反推数学基础—最小示范—原题带做—引导接手—完整独练—条件对照—核答回补。离线自学不虚构课堂互动或固定成功率。",
+    "outputMap": [
+      {
+        "outputKey": "index-2025-micro-2:scope-1:o1",
+        "longSolution": "proof-long-1",
+        "practice": [
+          "P1",
+          "P5"
+        ],
+        "answerRefs": [
+          "proof-answer-P1",
+          "proof-answer-P5"
+        ]
+      },
+      {
+        "outputKey": "index-2025-micro-2:scope-2:o1",
+        "longSolution": "proof-long-2",
+        "practice": [
+          "P1",
+          "P5"
+        ],
+        "answerRefs": [
+          "proof-answer-P1",
+          "proof-answer-P5"
+        ]
+      }
+    ],
+    "independentDerivation": "作者自行从预算集等价和链式法则推导（1）；从预算用尽对收入求导推导（2）；不照抄原页欧拉定理压缩解。自编全部逐项算出。",
+    "sourceCaveats": [
+      "原题未逐字列可微、正需求、局部非饱和；解释条件单列，不混写为原题明给。",
+      "未全书扫描；本题原页与独立推导足以支撑样章，未冒称完成四重点选题。"
+    ],
+    "wp02LocalEvidence": "共同缩放求导比先额外讲欧拉定理负担更小，符合原WP02可选主线，无须修改方法归属。数学首次完整教学归已计划共用基础；样章估时不代表整课或全册重估。",
+    "selfCheckReport": "tmp/wp03-proof/selfcheck.json",
+    "rootFixes": [
+      "SP-01考场版与两个核答改明确最优解唯一或同预算集同选择",
+      "SP-02两问实际四级提示只放学习侧，核答引用唯一长解；去掉所有题统一5分钟提示口径"
+    ]
+  },
+  "estimatedMinutes": {
+    "measured": false,
+    "activities": [
+      {
+        "activity": "符号与必要数学基础",
+        "min": 25,
+        "max": 35,
+        "accounting": "planned-shared-foundation",
+        "note": "已由WP02共用能力T04.base/T11.base/T08.scaling计划，首次完整示范归共用基础；样章在此呈现，不重复计入课时"
+      },
+      {
+        "activity": "原题理解、域与两问带做",
+        "min": 30,
+        "max": 42,
+        "accounting": "sample-teaching",
+        "note": "W-M02-L01本样章部分"
+      },
+      {
+        "activity": "撤提示H1/H2与核答",
+        "min": 10,
+        "max": 15,
+        "accounting": "sample-teaching",
+        "note": "不把引导算独立完成"
+      },
+      {
+        "activity": "P1完整独练",
+        "min": 12,
+        "max": 18,
+        "accounting": "original-independent",
+        "note": "两原问一次完整尝试"
+      },
+      {
+        "activity": "P2—P4条件变化与无标签独练",
+        "min": 20,
+        "max": 30,
+        "accounting": "transfer-practice",
+        "note": "含已教反例恢复，不虚称全部未见迁移"
+      },
+      {
+        "activity": "首次核答与定位",
+        "min": 11,
+        "max": 17,
+        "accounting": "answer-check",
+        "note": "不含触发性补救"
+      },
+      {
+        "activity": "次日P5完整重建",
+        "min": 14,
+        "max": 20,
+        "accounting": "delayed-original",
+        "note": "与首次独练分开"
+      },
+      {
+        "activity": "次日核答",
+        "min": 6,
+        "max": 8,
+        "accounting": "delayed-check",
+        "note": ""
+      },
+      {
+        "activity": "按卡点回补",
+        "min": 10,
+        "max": 20,
+        "accounting": "optional-triggered",
+        "note": "仅需要时另加，不纳入必做合计"
+      }
+    ],
+    "mandatoryTotal": [
+      128,
+      185
+    ],
+    "sharedFoundationIncluded": [
+      25,
+      35
+    ],
+    "sampleSpecificMandatory": [
+      103,
+      150
+    ],
+    "firstSessionMandatory": [
+      108,
+      157
+    ],
+    "nextDayMandatory": [
+      20,
+      28
+    ],
+    "optionalRepair": [
+      10,
+      20
+    ],
+    "counting": "首次共用基础已在总计划单列，不在整册预算重复加。样章特定成本替换对应原问教学独练核答及次日活动，不全部叠加旧WP02。均为初估未实测。"
+  },
+  "learningSections": [
+    {
+      "id": "proof-start",
+      "title": "这一课要学会什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "同样是把弹性加起来，两问的起点不同。学完后，你要能从题意写出各自的起始等式，说明每次求导时谁在变，再把导数翻译成弹性。"
+        },
+        {
+          "type": "p",
+          "text": "顺序：先过符号与数学小检查；看两问带做；遮住答案接手；到训练册做P1—P4；次日做P5。需要会用分数、移项和一次函数；求导、偏导及链式法则在下面从最小例子教起。"
+        },
+        {
+          "type": "p",
+          "text": "是否学会，以你实际写出的条件、证明和复测为准。读懂或跟着写完后，仍要撤掉提示。"
+        },
+        {
+          "type": "note",
+          "text": "用时为初估、未实测：首次学习与核答约108—157分钟，次日重建与核答20—28分钟；已有相同数学基础可按小检查结果省去重复学习。"
+        }
+      ]
+    },
+    {
+      "id": "proof-symbols",
+      "title": "先认清下标和单位",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "符号",
+            "意思",
+            "本题怎么用"
+          ],
+          "rows": [
+            [
+              "$i$",
+              "正在考察的商品编号",
+              "第（1）问先固定$i$"
+            ],
+            [
+              "$j$",
+              "依次变化的价格编号",
+              "从1数到$n$，包括$j=i$"
+            ],
+            [
+              "$x_i$",
+              "购买商品$i$的数量",
+              "单位如公斤、件"
+            ],
+            [
+              "$p_j$",
+              "商品$j$的单价",
+              "单位如元/件"
+            ],
+            [
+              "$I$",
+              "收入",
+              "与商品支出使用同一货币单位"
+            ],
+            [
+              "$e_{i,j}$、$e_{i,I}$",
+              "价格弹性、收入弹性",
+              "百分比变化的比值，无量纲"
+            ],
+            [
+              "$s_i$",
+              "商品$i$支出占收入比例",
+              "无量纲；预算用尽时各份额之和为1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "原题称$e_{i,j}$为交叉价格弹性；当$j=i$，它就是自身价格弹性。求和符号没有排除这一项，证明时必须保留。"
+        },
+        {
+          "type": "p",
+          "text": "例如第（1）问取$i=2,n=3$，就要证明$e_{2,1}+e_{2,2}+e_{2,3}+e_{2,I}=0$；第（2）问则要证明$s_1e_{1,I}+s_2e_{2,I}+s_3e_{3,I}=1$。前者固定一种商品，后者遍历所有商品。"
+        }
+      ]
+    },
+    {
+      "id": "proof-math-1",
+      "title": "数学起步：导数、偏导与弹性",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "导数回答“输入微小增加，输出以多快的速度变化”。先取$y=3I$：收入增加$h$，输出增加$3h$，变化比为$3h/h=3$。因此$dy/dI=3$。常数不随$I$变化，其导数为0；$I$本身对$I$的导数为1。"
+        },
+        {
+          "type": "p",
+          "text": "偏导只改一个输入，把其余输入固定。用自编最小需求$x=I/(2p)$示范，取$p>0,I>0$。对$I$求偏导时，$1/(2p)$是常数："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\partial x}{\\partial I}=\\frac{1}{2p}"
+        },
+        {
+          "type": "p",
+          "text": "对$p$求偏导时，$I/2$是常数；$1/p$的变化率是$-1/p^2$。这是因为$[1/(p+h)-1/p]/h=-1/[p(p+h)]$，令$h$趋近0："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\partial x}{\\partial p}=-\\frac{I}{2p^2}"
+        },
+        {
+          "type": "p",
+          "text": "弹性把“数量变化/输入变化”改为“数量变化百分比/输入变化百分比”，所以在导数后乘输入、除原数量。代入本例："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\partial x}{\\partial I}\\frac{I}{x}=\\frac{1}{2p}\\frac{I}{I/(2p)}=1"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\partial x}{\\partial p}\\frac{p}{x}=-\\frac{I}{2p^2}\\frac{p}{I/(2p)}=-1"
+        },
+        {
+          "type": "p",
+          "text": "防错：价格弹性保留导数自带的负号；本题定义没有取绝对值。$x=0$时不能除以$x$。"
+        },
+        {
+          "type": "p",
+          "text": "小检查B1（自编，先写再核）：令$q=2I/p$，求两项偏导和两项弹性。核答在本课末“基础与接手核答”。"
+        }
+      ]
+    },
+    {
+      "id": "proof-math-2",
+      "title": "数学起步：多个输入一起变",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设$f(a,b)=a+2b$。若$a=3t,b=4t$，直接代入得$f(3t,4t)=11t$，对$t$求导为11。也可分开算两条影响：第一条是$a$每增加1使$f$增加1，而$a$随$t$增加的速度为3；贡献为$1\\times3$。第二条贡献为$2\\times4$。两条相加还是11。"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{d}{dt}f(a(t),b(t))=\\frac{\\partial f}{\\partial a}a\\prime(t)+\\frac{\\partial f}{\\partial b}b\\prime(t)"
+        },
+        {
+          "type": "p",
+          "text": "这就是链式法则：沿每一个输入找到“外层变化率×内层变化率”，再相加。偏导要在当前输入$(a(t),b(t))$处取值。这里撇号表示对$t$求导。"
+        },
+        {
+          "type": "p",
+          "text": "需求有$n$个价格输入和1个收入输入。把每个价格都变为$tp_j$、收入变为$tI$时，各内层导数分别为$p_j$、$I$；所以有$n+1$条影响，不能只写收入一条。"
+        },
+        {
+          "type": "p",
+          "text": "小检查B2（自编）：$f(a,b)=2a-b$，$a=3t,b=5t$，请用“先代入”和“链式法则”各求一次对$t$的导数。两结果应一致。"
+        }
+      ]
+    },
+    {
+      "id": "proof-math-3",
+      "title": "数学起步：求和与约分",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "求和是把相同规则的多项压成一个符号。例如$n=2$时："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{2}p_ix_i=p_1x_1+p_2x_2"
+        },
+        {
+          "type": "p",
+          "text": "若价格固定，对收入求导就把每一项分别求导，再相加。每个$p_i$都是常数，保留下来："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\partial}{\\partial I}(p_1x_1+p_2x_2)=p_1\\frac{\\partial x_1}{\\partial I}+p_2\\frac{\\partial x_2}{\\partial I}"
+        },
+        {
+          "type": "p",
+          "text": "约分只消去乘积中的同一个非零因子，不能消去加号两边的项。以后要用的关键约分是："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{p_ix_i}{I}\\cdot\\frac{\\partial x_i}{\\partial I}\\cdot\\frac{I}{x_i}=p_i\\frac{\\partial x_i}{\\partial I}"
+        },
+        {
+          "type": "p",
+          "text": "这里$I$与$I$消去、$x_i$与$x_i$消去，要求$I\\ne0,x_i\\ne0$。价格$p_i$没有被消去。"
+        },
+        {
+          "type": "p",
+          "text": "小检查B3（自编）：固定$p_1,p_2$，对$p_1x_1(p_1,p_2,I)+p_2x_2(p_1,p_2,I)=I$求收入偏导；再把左边每项改写为“份额×收入弹性”。先写在纸上，核答在课末。"
+        }
+      ]
+    },
+    {
+      "id": "proof-original",
+      "title": "原题｜2025年微观问题2",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考虑消费者在$n$种商品上的消费行为。设："
+        },
+        {
+          "type": "math",
+          "latex": "x_i(p_1,p_2,\\ldots,p_n,I)"
+        },
+        {
+          "type": "p",
+          "text": "为消费者效用最大化问题的需求函数；$p_i$表示商品$i$的价格（$i=1,2,\\ldots,n$）；$I$表示消费者收入。定义以下指标："
+        },
+        {
+          "type": "p",
+          "text": "需求收入弹性："
+        },
+        {
+          "type": "math",
+          "latex": "e_{i,I}=\\frac{\\partial x_i}{\\partial I}\\cdot\\frac{I}{x_i}"
+        },
+        {
+          "type": "p",
+          "text": "需求交叉价格弹性："
+        },
+        {
+          "type": "math",
+          "latex": "e_{i,j}=\\frac{\\partial x_i}{\\partial p_j}\\cdot\\frac{p_j}{x_i}"
+        },
+        {
+          "type": "p",
+          "text": "支出份额："
+        },
+        {
+          "type": "math",
+          "latex": "s_i=\\frac{p_ix_i}{I}"
+        },
+        {
+          "type": "p",
+          "text": "（1）证明："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}e_{i,j}+e_{i,I}=0"
+        },
+        {
+          "type": "p",
+          "text": "（2）证明："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{n}s_ie_{i,I}=1"
+        },
+        {
+          "type": "note",
+          "text": "题面据本地资料所收2025年真题第2页转写，未作官方原卷认证；保留资料的下标和两问。"
+        }
+      ]
+    },
+    {
+      "id": "proof-domain",
+      "title": "动笔前：哪些条件使证明合法",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "下面采用固定偏好、通常非负消费与预算约束的消费者模型，价格$p_j>0$、收入$I>0$。在所讨论点的邻域内，需求可微；第（1）问要求所考察$x_i>0$，第（2）问写全体弹性时要求各$x_i>0$。这些是弹性与求导成立的条件，题面未逐一明写。"
+        },
+        {
+          "type": "p",
+          "text": "共同缩放预算后，最优选择集合不变。若最优解唯一，就得到同一需求向量；若存在多解，须选用在同一预算集上作相同选择的规则。不能在两个等价预算问题中任意挑两个不同最优点，再称需求相等。"
+        },
+        {
+          "type": "p",
+          "text": "第（2）问还需：预算用尽等式在所讨论点的邻域成立。固定偏好局部非饱和、标准消费集和正价格可保证这一点：若尚有预算余量，在足够小的邻域内可以找到严格更好的消费束，并且余量足以支付它，原束就不可能最优。"
+        },
+        {
+          "type": "p",
+          "text": "“局部非饱和”是指任一消费束附近都有严格更好的消费束。严格单调偏好是更容易理解的充分条件。饱和偏好不自动满足预算用尽，后面用例子检查。仅知道某一个收入点恰好花完预算，不能据此对邻域恒等式求导。"
+        }
+      ]
+    },
+    {
+      "id": "proof-choice",
+      "title": "两问先各找一个起点",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "要求",
+            "保持什么",
+            "从哪里开始"
+          ],
+          "rows": [
+            [
+              "固定商品$i$，把所有价格弹性和收入弹性加起来",
+              "所有价格与收入一起乘同一个$t>0$",
+              "预算集不变，需求不变"
+            ],
+            [
+              "把各商品收入弹性按份额加权",
+              "固定全部价格，只改变收入",
+              "总支出等于收入"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "先看表的“保持什么”。第（1）问考查同一种购买量对各输入的反应；第（2）问考查全体商品的支出如何随收入增加。第二问的起点不能由第一问的结论替代。"
+        }
+      ]
+    },
+    {
+      "id": "proof-long-1",
+      "title": "第（1）问带做｜先让价格、收入一起缩放",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：需求对全部价格与收入共同零次齐次。难点：把多输入函数变成只随$t$变化的一条路径。"
+        },
+        {
+          "type": "p",
+          "text": "第一步，比较原预算与缩放预算。记$z_j$为任意候选购买量，避免与已经选出的需求$x_j$混淆。"
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}(tp_j)z_j\\le tI\\quad\\Longleftrightarrow\\quad\\sum_{j=1}^{n}p_jz_j\\le I\\qquad(t>0)"
+        },
+        {
+          "type": "p",
+          "text": "两边除以同一个正数$t$，可买的消费束完全一样。偏好不变，按唯一解或同一选择规则选出的需求也一样。因此，对任意$t>0$："
+        },
+        {
+          "type": "math",
+          "latex": "x_i(tp_1,\\ldots,tp_n,tI)=x_i(p_1,\\ldots,p_n,I)"
+        },
+        {
+          "type": "p",
+          "text": "这叫零次齐次：“全部价格与收入同倍缩放，数量不变”。只涨价格、收入不涨，预算集通常就变了。"
+        },
+        {
+          "type": "p",
+          "text": "第二步，固定原来的$p_1,\\ldots,p_n,I$，只对$t$求导。右边没有$t$，导数为0。左边按“数学起步：多个输入一起变”逐路相加；记$tp=(tp_1,\\ldots,tp_n)$："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}\\frac{\\partial x_i}{\\partial p_j}(tp,tI)p_j+\\frac{\\partial x_i}{\\partial I}(tp,tI)I=0"
+        },
+        {
+          "type": "p",
+          "text": "第三步，在$t=1$处取值，回到原来的价格收入点。以下未标自变量的偏导均在该点取值。"
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}p_j\\frac{\\partial x_i}{\\partial p_j}+I\\frac{\\partial x_i}{\\partial I}=0"
+        },
+        {
+          "type": "p",
+          "text": "第四步，所考察$x_i>0$，左右同除以$x_i$。把每项按原定义识别："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}\\frac{\\partial x_i}{\\partial p_j}\\frac{p_j}{x_i}+\\frac{\\partial x_i}{\\partial I}\\frac{I}{x_i}=0"
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}e_{i,j}+e_{i,I}=0"
+        },
+        {
+          "type": "p",
+          "text": "本问结论：对每个弹性有定义的商品$i$，所有价格弹性（含自身价格项）加收入弹性等于0。其经济含义是：所有价格与收入同百分比上升时，各路对同一需求量的局部影响恰好抵消。"
+        },
+        {
+          "type": "p",
+          "text": "检查动作：把$n=2,i=1$展开，应有$e_{1,1}+e_{1,2}+e_{1,I}=0$。若只剩交叉价格项，你漏了自身价格。若$x_i=0$，停在第三步的未除式；不能把未定义弹性当作0。"
+        }
+      ]
+    },
+    {
+      "id": "proof-long-2",
+      "title": "第（2）问带做｜把收入增加分到各项支出",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：预算用尽与份额加权。难点：求导后认出“份额×弹性”。这次改变收入，全部价格固定。"
+        },
+        {
+          "type": "p",
+          "text": "第一步，在预算用尽条件下写总支出等于收入："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{n}p_ix_i(p_1,\\ldots,p_n,I)=I"
+        },
+        {
+          "type": "p",
+          "text": "第二步，固定$p_1,\\ldots,p_n$，两边对$I$求偏导。左边每一项$p_i$为常数，只对$x_i$求导；右边$I$对自身求导为1："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{n}p_i\\frac{\\partial x_i}{\\partial I}=1"
+        },
+        {
+          "type": "p",
+          "text": "这句话的意思是：收入边际增加1元，各商品支出的边际增加额加起来正好为1元。部分商品需求可以随收入减少，但总支出变化仍为1。"
+        },
+        {
+          "type": "p",
+          "text": "第三步，先看一项。把$p_i\\partial x_i/\\partial I$乘上彼此抵消的$x_i/I$和$I/x_i$，原数值不变："
+        },
+        {
+          "type": "math",
+          "latex": "p_i\\frac{\\partial x_i}{\\partial I}=\\frac{p_ix_i}{I}\\left(\\frac{\\partial x_i}{\\partial I}\\frac{I}{x_i}\\right)=s_ie_{i,I}"
+        },
+        {
+          "type": "p",
+          "text": "第一因子是份额，括号内是收入弹性。此步依赖$I>0,x_i>0$，不是把微分符号任意拆成普通分数。"
+        },
+        {
+          "type": "p",
+          "text": "第四步，每一项都如此替换，得到："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{n}s_ie_{i,I}=1"
+        },
+        {
+          "type": "p",
+          "text": "本问结论：预算用尽且各弹性有定义时，各收入弹性的支出份额加权和等于1。不能删去$s_i$说“收入弹性直接相加等于1”。"
+        },
+        {
+          "type": "p",
+          "text": "检查动作：重新相乘$s_i$与$e_{i,I}$，应只剩$p_i\\partial x_i/\\partial I$；右端必须为1。第（1）问的0来自不变的需求，第（2）问的1来自收入$I$的导数。"
+        }
+      ]
+    },
+    {
+      "id": "proof-brief",
+      "title": "考场表达｜压缩理由，不省条件",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在正价格、正收入及相关需求为正、可微的区域讨论。固定偏好，最优解唯一，或在相同预算集上始终选择同一最优束；第（2）问另在局部非饱和等保证预算用尽的条件下成立。"
+        },
+        {
+          "type": "p",
+          "text": "（1）价格与收入同乘$t>0$不改变预算集，故$x_i(tp,tI)=x_i(p,I)$。对$t$求导并令$t=1$，再除以$x_i>0$，得"
+        },
+        {
+          "type": "math",
+          "latex": "0=\\frac{1}{x_i}\\left(\\sum_{j=1}^{n}p_j\\frac{\\partial x_i}{\\partial p_j}+I\\frac{\\partial x_i}{\\partial I}\\right)=\\sum_{j=1}^{n}e_{i,j}+e_{i,I}"
+        },
+        {
+          "type": "p",
+          "text": "（2）由预算用尽$\\sum_i p_ix_i=I$，固定价格对$I$求导；利用$s_ie_{i,I}=p_i\\partial x_i/\\partial I$，得"
+        },
+        {
+          "type": "math",
+          "latex": "1=\\sum_{i=1}^{n}p_i\\frac{\\partial x_i}{\\partial I}=\\sum_{i=1}^{n}s_ie_{i,I}"
+        },
+        {
+          "type": "p",
+          "text": "这是简洁作答版本。完整解释只在前两节带做；若用欧拉定理替代对$t$求导，也须先说明零次齐次及可微条件，不能只写公式名称。"
+        }
+      ]
+    },
+    {
+      "id": "proof-boundary",
+      "title": "条件变化时，先检查等式还能否成立",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "零需求：若某$x_k=0$，$e_{k,I}$含除以0。即使$s_k=0$，也不能写“0乘未定义的弹性等于0”。预算导数式$\\sum_i p_i\\partial x_i/\\partial I=1$仍可在需求可微且预算恒等式成立处使用；它不要求除以$x_i$。"
+        },
+        {
+          "type": "p",
+          "text": "饱和反例（自编）：只有一种商品，$u(x)=-(x-1)^2$，$0\\le x\\le I/p$。取$I>p>0$，最优$x=1$。它在此区域可微、为正、共同缩放后不变；收入和价格弹性均为0，所以第（1）式成立。但$s=p/I$，$s e_{1,I}=0\\ne1$。余下的钱不会提高效用，故预算没用尽。"
+        },
+        {
+          "type": "p",
+          "text": "这个反例说明：仅有“效用最大化需求”和齐次性不足以无条件推出第二式。答题时说明预算用尽的条件，保持原题要求不变。"
+        },
+        {
+          "type": "p",
+          "text": "多解：如$u(x_1,x_2)=x_1+x_2$且两价格相等，预算线上有许多最优束。若一处选全部买1，等价缩放处却选全部买2，单个被选向量就变了。集合没变与任意选择都相同是两件事。应固定一致的选择规则；可微性也必须在所用区域另行核实。"
+        }
+      ]
+    },
+    {
+      "id": "proof-handoff",
+      "title": "撤掉提示，你来接手",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "H1（自编引导题）：两种商品，一致且可微的需求在正价格、正收入的区域内满足共同缩放不变，且$x_1>0$。先只给第一行$x_1(tp_1,tp_2,tI)=x_1(p_1,p_2,I)$。遮住前文，自己写对$t$求导后的三项，令$t=1$并转换为弹性。"
+        },
+        {
+          "type": "p",
+          "text": "H2（自编引导题）：两商品需求可微、为正，且邻域内$p_1x_1+p_2x_2=I$。自己写明固定哪些量，对收入求导，再完成$s_1e_{1,I}+s_2e_{2,I}$的结论。"
+        },
+        {
+          "type": "p",
+          "text": "先检查你是否漏了一个价格通道，是否误把收入导数写成0，是否丢了份额。两题的核心步骤都能不看答案完成后，去训练册P1。若卡住，按R1—R4补一处，再换纸重做接手题；看过核答记作提示后完成。"
+        },
+        {
+          "type": "p",
+          "text": "独立尝试后先检查有没有写所求、决定性条件和第一行等式，不打开核答。若仍卡在同一步，可到“P1卡住时按级取提示”只取最少一级；不统一规定每题必须等几分钟。"
+        }
+      ]
+    },
+    {
+      "id": "proof-hints",
+      "title": "P1卡住时按级取提示",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "独立尝试后若仍卡在同一步，先只看第1级；能继续就盖住提示继续写，仍卡住才看下一级。用纸遮住后续级别，记录本次看到的最高级。任何一级都算提示后作答；看完第4级是核答学习，另隔一天再无提示重做。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问 第1级 关键条件：固定偏好，把全部价格和收入乘同一个正数，哪些消费束仍买得起？注意同一预算集要保持选择一致。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问 第2级 可用关系：从x_i(tp,tI)=x_i(p,I)出发，右边不随t改变；先固定商品i。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问 第3级 下一步：对t沿每个价格和收入分别求导，在t=1取值，再用x_i>0除去数量；价格通道包含j=i。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问 第4级 完整解释：读proof-long-1“第（1）问带做”，再核proof-answer-P1对应一问。它是本问唯一长解。"
+        },
+        {
+          "type": "p",
+          "text": "第（2）问 第1级 关键条件：这次固定价格、改变收入。收入有没有在所讨论邻域全部用来购买商品？"
+        },
+        {
+          "type": "p",
+          "text": "第（2）问 第2级 可用关系：在预算用尽的条件下，全部商品支出之和等于I。逐项写出这条恒等式。"
+        },
+        {
+          "type": "p",
+          "text": "第（2）问 第3级 下一步：固定所有价格对I求导；对每项p_i∂x_i/∂I乘除非零的x_i和I，再识别份额与弹性。"
+        },
+        {
+          "type": "p",
+          "text": "第（2）问 第4级 完整解释：读proof-long-2“第（2）问带做”，再核proof-answer-P1对应一问。不要把第（1）问的结论当成本问起点。"
+        }
+      ]
+    }
+  ],
+  "practiceItems": [
+    {
+      "id": "P1",
+      "title": "练习P1",
+      "identity": {
+        "kind": "真题原问重做",
+        "questionId": "index-2025-micro-2",
+        "scopeIds": [
+          "index-2025-micro-2:scope-1",
+          "index-2025-micro-2:scope-2"
+        ],
+        "contact": "已用于本课带做，不作未见题"
+      },
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "考虑消费者在$n$种商品上的消费行为。设："
+        },
+        {
+          "type": "math",
+          "latex": "x_i(p_1,p_2,\\ldots,p_n,I)"
+        },
+        {
+          "type": "p",
+          "text": "为消费者效用最大化问题的需求函数；$p_i$表示商品$i$的价格（$i=1,2,\\ldots,n$）；$I$表示消费者收入。定义以下指标："
+        },
+        {
+          "type": "p",
+          "text": "需求收入弹性："
+        },
+        {
+          "type": "math",
+          "latex": "e_{i,I}=\\frac{\\partial x_i}{\\partial I}\\cdot\\frac{I}{x_i}"
+        },
+        {
+          "type": "p",
+          "text": "需求交叉价格弹性："
+        },
+        {
+          "type": "math",
+          "latex": "e_{i,j}=\\frac{\\partial x_i}{\\partial p_j}\\cdot\\frac{p_j}{x_i}"
+        },
+        {
+          "type": "p",
+          "text": "支出份额："
+        },
+        {
+          "type": "math",
+          "latex": "s_i=\\frac{p_ix_i}{I}"
+        },
+        {
+          "type": "p",
+          "text": "（1）证明："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}e_{i,j}+e_{i,I}=0"
+        },
+        {
+          "type": "p",
+          "text": "（2）证明："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{n}s_ie_{i,I}=1"
+        },
+        {
+          "type": "p",
+          "text": "作答：先写所求、决定性条件及第一步理由，再交齐全部要求。另纸作答；完成后核对学习册proof-answer-P1，卡点查R2/R3/R4。"
+        }
+      ],
+      "answerRef": "proof-answer-P1",
+      "remediationRef": "R2/R3/R4",
+      "delay": "首次带做与接手后，闭卷独立重做"
+    },
+    {
+      "id": "P2",
+      "title": "练习P2",
+      "identity": {
+        "kind": "自编条件变化"
+      },
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "某消费者只有一种商品，效用$u(x)=-(x-1)^2$，约束$0\\le x\\le I/p$，其中$I>p>0$。沿用$e_{1,1}=(\\partial x/\\partial p)p/x$、$e_{1,I}=(\\partial x/\\partial I)I/x$、$s_1=px/I$。求最优需求、两弹性及份额；判断$e_{1,1}+e_{1,I}=0$与$s_1e_{1,I}=1$是否成立，并说明原因。"
+        },
+        {
+          "type": "p",
+          "text": "作答：先写所求、决定性条件及第一步理由，再交齐全部要求。另纸作答；完成后核对学习册proof-answer-P2，卡点查R5。"
+        }
+      ],
+      "answerRef": "proof-answer-P2",
+      "remediationRef": "R5",
+      "delay": "P1之后；与讲解相同反例，仅作条件恢复，不作未见迁移"
+    },
+    {
+      "id": "P3",
+      "title": "练习P3",
+      "identity": {
+        "kind": "自编无标签选择",
+        "sharedResults": "无前问结果；独立给定完整需求"
+      },
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "两种商品，正价格、正收入。已给定需求$x_1=I/(p_1+p_2)$、$x_2=I/(p_1+p_2)$。沿用$e_{i,j}=(\\partial x_i/\\partial p_j)p_j/x_i$、$e_{i,I}=(\\partial x_i/\\partial I)I/x_i$、$s_i=p_ix_i/I$。求两商品收入弹性、商品1的两个价格弹性和两份额；检验$e_{1,1}+e_{1,2}+e_{1,I}$与$s_1e_{1,I}+s_2e_{2,I}$。若需求改为$x_1=I/(2p_1),x_2=I/(4p_2)$，重新求全部弹性与份额并检验这两个和，解释差别。"
+        },
+        {
+          "type": "p",
+          "text": "作答：先写所求、决定性条件及第一步理由，再交齐全部要求。另纸作答；完成后核对学习册proof-answer-P3，卡点查R1/R2/R3/R5。"
+        }
+      ],
+      "answerRef": "proof-answer-P3",
+      "remediationRef": "R1/R2/R3/R5",
+      "delay": "P2之后；不看前文题型名，先判断所需关系"
+    },
+    {
+      "id": "P4",
+      "title": "练习P4",
+      "identity": {
+        "kind": "自编边界判断"
+      },
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "两商品价格与收入为正。需求在所讨论区域可微，且对区域内所有收入满足$p_1x_1+p_2x_2=I$。在一点，$x_1=0,x_2>0$。有人说：“$s_1=0$，所以$s_1e_{1,I}=0$；从而原题第二式仍可直接写。”判断这句话，说明此点能合法保留的导数关系，及固定价格、收入变化时这两个导数分别是多少。约定需求在该点两侧收入邻域非负。"
+        },
+        {
+          "type": "p",
+          "text": "作答：先写所求、决定性条件及第一步理由，再交齐全部要求。另纸作答；完成后核对学习册proof-answer-P4，卡点查R1/R4。"
+        }
+      ],
+      "answerRef": "proof-answer-P4",
+      "remediationRef": "R1/R4",
+      "delay": "P3之后；边界检查"
+    },
+    {
+      "id": "P5",
+      "title": "练习P5",
+      "identity": {
+        "kind": "真题延迟重建",
+        "questionId": "index-2025-micro-2",
+        "scopeIds": [
+          "index-2025-micro-2:scope-1",
+          "index-2025-micro-2:scope-2"
+        ],
+        "contact": "已接触原题，非未见测评"
+      },
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "考虑消费者在$n$种商品上的消费行为。设："
+        },
+        {
+          "type": "math",
+          "latex": "x_i(p_1,p_2,\\ldots,p_n,I)"
+        },
+        {
+          "type": "p",
+          "text": "为消费者效用最大化问题的需求函数；$p_i$表示商品$i$的价格（$i=1,2,\\ldots,n$）；$I$表示消费者收入。定义以下指标："
+        },
+        {
+          "type": "p",
+          "text": "需求收入弹性："
+        },
+        {
+          "type": "math",
+          "latex": "e_{i,I}=\\frac{\\partial x_i}{\\partial I}\\cdot\\frac{I}{x_i}"
+        },
+        {
+          "type": "p",
+          "text": "需求交叉价格弹性："
+        },
+        {
+          "type": "math",
+          "latex": "e_{i,j}=\\frac{\\partial x_i}{\\partial p_j}\\cdot\\frac{p_j}{x_i}"
+        },
+        {
+          "type": "p",
+          "text": "支出份额："
+        },
+        {
+          "type": "math",
+          "latex": "s_i=\\frac{p_ix_i}{I}"
+        },
+        {
+          "type": "p",
+          "text": "（1）证明："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{j=1}^{n}e_{i,j}+e_{i,I}=0"
+        },
+        {
+          "type": "p",
+          "text": "（2）证明："
+        },
+        {
+          "type": "math",
+          "latex": "\\sum_{i=1}^{n}s_ie_{i,I}=1"
+        },
+        {
+          "type": "p",
+          "text": "作答：先写所求、决定性条件及第一步理由，再交齐全部要求。另纸作答；完成后核对学习册proof-answer-P5，卡点查R2/R3/R4。"
+        }
+      ],
+      "answerRef": "proof-answer-P5",
+      "remediationRef": "R2/R3/R4",
+      "delay": "首次独练后的次日；遮住讲解、接手题及核答；写完再核对"
+    }
+  ],
+  "answerSections": [
+    {
+      "id": "proof-answer-basics",
+      "title": "基础与接手核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "B1：$\\partial q/\\partial I=2/p$，$\\partial q/\\partial p=-2I/p^2$。分别乘$I/q$和$p/q$，得收入弹性1、价格弹性−1。符号错先重做倒数差商。"
+        },
+        {
+          "type": "p",
+          "text": "B2：先代入得$f=6t-5t=t$，导数1；链式法则为$2\\times3+(-1)\\times5=1$。第二条负号来自$f_b=-1$。"
+        },
+        {
+          "type": "p",
+          "text": "B3：收入导数为$p_1x_{1,I}+p_2x_{2,I}=1$，其中$x_{i,I}$表示$\\partial x_i/\\partial I$。每项等于$(p_ix_i/I)(x_{i,I}I/x_i)$，故$s_1e_{1,I}+s_2e_{2,I}=1$；要说明正需求。"
+        },
+        {
+          "type": "p",
+          "text": "H1：三条导数贡献为$p_1x_{1,p_1}+p_2x_{1,p_2}+Ix_{1,I}=0$（先在缩放点，再令$t=1$）。除以$x_1>0$得三个弹性之和为0。H2：固定$p_1,p_2$，得$p_1x_{1,I}+p_2x_{2,I}=1$；按B3逐项换成份额与弹性。"
+        }
+      ]
+    },
+    {
+      "id": "proof-answer-P1",
+      "title": "核答｜P1",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "两项必须交齐：（1）对每个弹性有定义的商品$i$，$\\sum_{j=1}^n e_{i,j}+e_{i,I}=0$；（2）在邻域预算用尽及全体弹性有定义时，$\\sum_{i=1}^n s_i e_{i,I}=1$。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问核预算集共同缩放不变、最优解唯一或相同预算集上的一致选择、可微、正需求；起点为$x_i(tp,tI)=x_i(p,I)$。第（2）问核预算用尽及固定价格；起点为$\\sum_i p_ix_i=I$。从起点到导数再到弹性都必须写出，不能只报结论。"
+        },
+        {
+          "type": "p",
+          "text": "完整长解仅见本课“第（1）问带做”“第（2）问带做”。允许在条件交代完整时用欧拉定理证明（1）。无效写法：漏$j=i$，把弹性取绝对值，从（1）直接跳（2），把未定义弹性当0。"
+        },
+        {
+          "type": "p",
+          "text": "若答案有提示才能补齐，在原记录写所用提示与卡点。次日P5再闭卷检查两问。"
+        }
+      ]
+    },
+    {
+      "id": "proof-answer-P5",
+      "title": "核答｜P5",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "两项必须交齐：（1）对每个弹性有定义的商品$i$，$\\sum_{j=1}^n e_{i,j}+e_{i,I}=0$；（2）在邻域预算用尽及全体弹性有定义时，$\\sum_{i=1}^n s_i e_{i,I}=1$。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问核预算集共同缩放不变、最优解唯一或相同预算集上的一致选择、可微、正需求；起点为$x_i(tp,tI)=x_i(p,I)$。第（2）问核预算用尽及固定价格；起点为$\\sum_i p_ix_i=I$。从起点到导数再到弹性都必须写出，不能只报结论。"
+        },
+        {
+          "type": "p",
+          "text": "完整长解仅见本课“第（1）问带做”“第（2）问带做”。允许在条件交代完整时用欧拉定理证明（1）。无效写法：漏$j=i$，把弹性取绝对值，从（1）直接跳（2），把未定义弹性当0。"
+        },
+        {
+          "type": "p",
+          "text": "若答案有提示才能补齐，在原记录写所用提示与卡点。若次日失败，按R2/R3修复；隔至少一天再用P1完整重做，不把当天订正当延迟通过。"
+        }
+      ]
+    },
+    {
+      "id": "proof-answer-P2",
+      "title": "核答｜P2",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "因为$-(x-1)^2\\le0$且$x=1$可行，最优需求为$x=1$，效用达到0。$I>p$是开区域，小幅改变价格收入仍不触及约束端点，所以两项需求偏导都为0。"
+        },
+        {
+          "type": "math",
+          "latex": "e_{1,1}=0,\\qquad e_{1,I}=0,\\qquad s_1=\\frac{p}{I}"
+        },
+        {
+          "type": "p",
+          "text": "第一和为0，成立；第二和为0，不等于1。预算支出$p<I$，预算用尽前提失效。共同缩放后仍有$I/p>1$，需求仍为1；齐次性与预算用尽互不替代。"
+        }
+      ]
+    },
+    {
+      "id": "proof-answer-P3",
+      "title": "核答｜P3",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "原需求两项相同，收入偏导均为$1/(p_1+p_2)$，所以两收入弹性都为1。商品1对每个价格的偏导均为$-I/(p_1+p_2)^2$。"
+        },
+        {
+          "type": "math",
+          "latex": "e_{1,1}=-\\frac{p_1}{p_1+p_2},\\qquad e_{1,2}=-\\frac{p_2}{p_1+p_2}"
+        },
+        {
+          "type": "math",
+          "latex": "s_1=\\frac{p_1}{p_1+p_2},\\qquad s_2=\\frac{p_2}{p_1+p_2}"
+        },
+        {
+          "type": "p",
+          "text": "故第一和为$-(p_1+p_2)/(p_1+p_2)+1=0$，第二和为$(p_1+p_2)/(p_1+p_2)=1$。总支出等于$I$。"
+        },
+        {
+          "type": "p",
+          "text": "改变需求后：$\\partial x_1/\\partial I=1/(2p_1)$、$\\partial x_2/\\partial I=1/(4p_2)$，两收入弹性仍为1。自身价格偏导分别为$-I/(2p_1^2)$、$-I/(4p_2^2)$，两自身价格弹性为−1；两交叉偏导及交叉价格弹性均为0。份额为$s_1=1/2,s_2=1/4$。"
+        },
+        {
+          "type": "p",
+          "text": "商品1的第一和为$-1+0+1=0$；第二和为$1/2+1/4=3/4$。总支出为$3I/4$，随收入边际增加1元只增加3/4元，所以不能沿用第二式等于1的结论。两需求仍共同零次齐次：把$p_1,p_2,I$同乘$t$，每一比值中的$t$相消。"
+        },
+        {
+          "type": "p",
+          "text": "这里是给定函数的性质检验；没有额外声称改变后的函数可由局部非饱和消费者推出。选法先看起始关系，再执行求导。"
+        }
+      ]
+    },
+    {
+      "id": "proof-answer-P4",
+      "title": "核答｜P4",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "这句话不合法：$e_{1,I}$因$x_1=0$未定义，$0\\times$未定义量不能当作0。可以对邻域预算恒等式求导，保留："
+        },
+        {
+          "type": "math",
+          "latex": "p_1\\frac{\\partial x_1}{\\partial I}+p_2\\frac{\\partial x_2}{\\partial I}=1"
+        },
+        {
+          "type": "p",
+          "text": "价格固定时，非负的$x_1(I)$在两侧邻域内于该点达到最小值0。可微函数在内点最小值处导数为0（左侧差商非正、右侧非负，两侧极限相同，只能为0），故$\\partial x_1/\\partial I=0$；进而$\\partial x_2/\\partial I=1/p_2$。"
+        },
+        {
+          "type": "p",
+          "text": "这正是用未除式避开0分母。若只给单侧边界，不能直接套上述双侧极小值导数结论。"
+        }
+      ]
+    }
+  ],
+  "remediation": [
+    {
+      "id": "R1",
+      "title": "符号或数学运算卡住",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先回“先认清下标和单位”，把$n=2$的两个求和各展开一遍。再回“数学起步：导数、偏导与弹性”，重算B1；不会链式求导则用B2的两种算法交叉检查。能解释固定谁、改变谁后重测P3。"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "漏价格项或不会从共同缩放开始",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回“第（1）问带做”第一步，把预算两边除$t$写完整；再回“数学起步：多个输入一起变”，在纸上给$n=2$列出价格1、价格2、收入三条通道。只看H1第一行接手，核答后换纸做P1（1）。次日P5复测。"
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "第二问起点或份额出错",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回“第（2）问带做”前两步，口头说出“价格固定、收入变化”，再从$p_1x_1+p_2x_2=I$逐项求导。按“数学起步：求和与约分”把一项$s_ie_{i,I}$乘开，圈出被消去的$I$和$x_i$。做H2后换纸做P1（2），用P3检验份额不加到1时的变化。"
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "0分母、域或选择规则遗漏",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回“动笔前”与“条件变化时”，分别写出正需求为何需要、预算用尽需要在哪个邻域成立、多解为何须保持选择一致。重做P4，停在不含$x_i$分母的导数式；再做P1并在开头补全条件。"
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "把齐次性等同于预算用尽",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回“条件变化时”的饱和例，实际算支出$p$与收入$I$的差。再独立算P3改变后两个比值的共同缩放与总支出；用这两个结果各解释一个弹性和。若只能复述结论，重新做P2完整求解，再隔日做P5。"
+        }
+      ]
+    }
+  ],
+  "visualSpecs": [
+    {
+      "id": "proof-start-comparison",
+      "kind": "对照表",
+      "sectionId": "proof-choice",
+      "purpose": "消除两个加总式共同起点的误解：横向比较固定量、变化量及依据。",
+      "actualRepresentation": "三列表已直接写入learningSections；不用占位流程图。",
+      "equations": [
+        "x_i(tp,tI)=x_i(p,I)",
+        "sum_i p_i x_i=I"
+      ],
+      "readingInstruction": "先比较保持什么，再各读起点；两问不画前后依赖箭头。",
+      "graphRequiredByOriginal": false,
+      "newFigureAssetRequired": false
+    }
+  ]
+}

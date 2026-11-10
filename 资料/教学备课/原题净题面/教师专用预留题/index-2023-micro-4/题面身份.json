@@ -1,0 +1,109 @@
+{
+  "questionId": "index-2023-micro-4",
+  "year": 2023,
+  "subject": "micro",
+  "parentQuestion": true,
+  "reserved": true,
+  "scopes": [
+    {
+      "scopeId": "index-2023-micro-4:scope-1",
+      "label": "(1)",
+      "outputKeys": [
+        "index-2023-micro-4:scope-1:o1",
+        "index-2023-micro-4:scope-1:o2"
+      ],
+      "literalRequirement": "求解纳什均衡",
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-4:scope-1:o1",
+          "requirement": "该两人经济的纳什均衡"
+        },
+        {
+          "outputKey": "index-2023-micro-4:scope-1:o2",
+          "requirement": "明确均衡配置中两人的x_i与y_i（及共享x=x_1+x_2），避免只给总量而未识别策略配置"
+        }
+      ],
+      "wp01Reference": {
+        "analysisFile": "资料/原问分析/2021-2023.json",
+        "entryIndex": 51
+      },
+      "parentPromptFiles": [
+        "教师专用预留题\\index-2023-micro-4\\完整净题面.png"
+      ],
+      "locationInParentPrompt": "按原题已有小问标号定位；未编号整题按全部原问；本映射不把完整父题可见记成全部已做。"
+    },
+    {
+      "scopeId": "index-2023-micro-4:scope-2",
+      "label": "(2)",
+      "outputKeys": [
+        "index-2023-micro-4:scope-2:o1",
+        "index-2023-micro-4:scope-2:o2"
+      ],
+      "literalRequirement": "求解有效率的配置",
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-4:scope-2:o1",
+          "requirement": "该两人经济的有效率配置"
+        },
+        {
+          "outputKey": "index-2023-micro-4:scope-2:o2",
+          "requirement": "明确有效率的共享x与私人品y_1、y_2的可行配置范围，不无理由缩为一个对称点"
+        }
+      ],
+      "wp01Reference": {
+        "analysisFile": "资料/原问分析/2021-2023.json",
+        "entryIndex": 52
+      },
+      "parentPromptFiles": [
+        "教师专用预留题\\index-2023-micro-4\\完整净题面.png"
+      ],
+      "locationInParentPrompt": "按原题已有小问标号定位；未编号整题按全部原问；本映射不把完整父题可见记成全部已做。"
+    }
+  ],
+  "status": "作者候选，待独立审查",
+  "studentExposureRecorded": false,
+  "originalConditionsPolicy": "原页像素保真，不将答案推得或采用假设混入题面",
+  "cleanPromptFiles": [
+    "教师专用预留题\\index-2023-micro-4\\完整净题面.png"
+  ],
+  "cleanPromptSha256": "f1ac9db121871039ba3f81c91bd8f121c2219733d04508a4d2478f93fe47d618",
+  "pixelSize": [
+    1177,
+    444
+  ],
+  "sourceId": "six",
+  "sourceSha256": "cfc343d62962eb2b54cf9d1b26794de0821c5f6acee36d98abcc8a4f9c2eaf04",
+  "clips": [
+    {
+      "sequence": 1,
+      "sourceId": "six",
+      "pdfPage": 62,
+      "rectPoints": [
+        85,
+        441,
+        522,
+        593
+      ],
+      "pixelSize": [
+        1137,
+        396
+      ]
+    }
+  ],
+  "sourceBoundaryReview": "作者已逐段核原页题面/解析边界；89题完成逐张最终PNG原尺寸实看，检查中文、公式上下标分母、首末行与全部原小问；候选待独立审查。",
+  "originalNumber": "四",
+  "upstreamSourceId": "exam-six",
+  "sourceIdentity": "现有含答案重排/整理资料；不是独立官方原卷认证",
+  "authorVisualCheck": {
+    "date": "2026-11-04",
+    "finalIndividualPngOpened": true,
+    "boundSha256": "f1ac9db121871039ba3f81c91bd8f121c2219733d04508a4d2478f93fe47d618",
+    "mechanicalCheckIsNotContentApproval": true
+  },
+  "teacherSourceIssuesReference": {
+    "policy": "保持原题像素，不将采用条件/答案纠错写进净题面；数学解释与核答须另包处理。",
+    "wp01Issues": [
+      "题面写x为两个人消费x的和，公共品/自愿供给与预算机制属模型解释，不能伪装为题面逐字定义。"
+    ]
+  }
+}

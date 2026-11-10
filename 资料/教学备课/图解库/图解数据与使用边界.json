@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-04",
+  "purpose": "教师实际教学辅助图，按具体困难选用，不整包发学生、不作未见测评。",
+  "models": {
+    "risk": {
+      "wealth": [
+        1,
+        9
+      ],
+      "probability": [
+        0.5,
+        0.5
+      ],
+      "meanWealth": 5,
+      "expectedUtility": 1.0986122886681098,
+      "utilityAtMean": 1.6094379124341003,
+      "certaintyEquivalent": 3,
+      "riskPremium": 2,
+      "domain": "财富严格正，u=ln w；明确自编。"
+    },
+    "cost": {
+      "totalCost": "4+q²",
+      "domain": "q>0",
+      "averageCost": "4/q+q",
+      "marginalCost": "2q",
+      "minimumAverageCostQuantity": 2,
+      "minimumAverageCostValue": 4,
+      "derivativeSign": "AC′=(q²−4)/q²，与MC−AC同号；不从图反推证明。",
+      "finiteChangeBoundary": "MC是局部变化率；本例新增整1单位的成本C(q+1)−C(q)=2q+1，不等于MC(q)=2q。"
+    },
+    "islm": {
+      "source": "明确自编线性封闭模型；不是2025大型开放经济原题",
+      "baseline": [
+        30,
+        5
+      ],
+      "afterFiscal": [
+        35,
+        7.5
+      ],
+      "afterMoney": [
+        40,
+        5
+      ],
+      "goodsEquationAtBaseline": 30.0,
+      "goodsAfterFiscal": 35.0,
+      "goodsAfterBoth": 40.0,
+      "moneyDemandValues": [
+        10.0,
+        10.0,
+        15.0
+      ]
+    },
+    "discreteGrowth": {
+      "map": ".8k+.4sqrt(k)",
+      "domain": "k>=0，图上迭代采用严格正起点1",
+      "fixedPoints": [
+        0,
+        4
+      ],
+      "sequence": [
+        1.0,
+        1.2000000000000002,
+        1.398178046004133,
+        1.5915207527551707,
+        1.7778385601497133,
+        1.955613298730965,
+        2.1238636163415214,
+        2.2820301511564614,
+        2.429879716004796,
+        2.5674266308938734
+      ],
+      "localDerivativeAt4": 0.9,
+      "explicitlyNotContinuousTime": true
+    },
+    "contract": {
+      "timing": "股东合同→经理接受→隐藏努力→可见利润→支付→净结果",
+      "principalControls": [
+        "b",
+        "F"
+      ],
+      "managerControls": [
+        "a"
+      ],
+      "observable": "合同、实现利润与支付；不是努力a",
+      "teacherSupplement": true
+    }
+  },
+  "rootVisualInspection": false,
+  "independentReview": false,
+  "files": {
+    "增长-逐期转移与稳态.png": "853b184e5481cb4bf13c2f3852300b835503be978e7345f6322298b1876e0c8e",
+    "增长-逐期转移与稳态.svg": "8a19d75944f07a471b8c5e221af72cc87a34703110dc203fdf858729af354076",
+    "成本-MC与AC的关系.png": "f5a0fd610623a9ca2f5f50d66fb40ca1151f1937058b77f41a8f2b2248f1311d",
+    "成本-MC与AC的关系.svg": "05d204fa77c9ff63e2c39a2c6f2f8c9e6dc1396de5c8b9f7548cc49420f4c184",
+    "政策-ISLM两步调整.png": "86bca5a3db004f1e65f0c9292f93e3f0b14ca92eac856a9594c19a6b9833b9c7",
+    "政策-ISLM两步调整.svg": "9afe307a353ad5221b724df71e21b6fe76e64b7379272096b3f26e8b2fd76e6b",
+    "政策-ISLM阶段1.png": "bf65ce999763703de93744a070afe860d1e4ac4acc24c0a5c3354e15c5aa72fa",
+    "政策-ISLM阶段1.svg": "d6401bce29938d96e5c8b4e0e58fc4a0818b218038e1fe19dd955a09f0e2b86b",
+    "政策-ISLM阶段2.png": "d6ec7298b8bc40a9d04d63f24a913bd830569caa50df4a52293da3010de26560",
+    "政策-ISLM阶段2.svg": "0d326b2d8f3e826c7e206e432fe400a6f84c6a10feec931f17015ffcdc054c1e",
+    "激励-合同与隐努力时序.png": "3ac272dd47aa4eac2e09b6806d8bf5125a45f61be1c1cd65a99ba5e01091c5ba",
+    "激励-合同与隐努力时序.svg": "a7316a33d72cc4046620a5896f9d15383142f9f72c86752e4ec62275db416b33",
+    "风险-两种平均与确定性等值.png": "079908df9b994af88e695dec6baf9a6092c15640dfe5ea71753af91de27979a9",
+    "风险-两种平均与确定性等值.svg": "5e05a2ccafe8afaa090cc359843cbddb9c340d3720992a434ecb447f969d71aa"
+  }
+}

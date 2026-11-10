@@ -1,0 +1,152 @@
+{
+  "questionId": "index-2020-macro-5",
+  "year": 2020,
+  "subject": "macro",
+  "parentQuestion": true,
+  "reserved": false,
+  "scopes": [
+    {
+      "scopeId": "index-2020-macro-5:scope-1",
+      "label": "（1）",
+      "outputKeys": [
+        "index-2020-macro-5:scope-1:o1",
+        "index-2020-macro-5:scope-1:o2"
+      ],
+      "literalRequirement": "将k_(t+1)表示为k_t的函数",
+      "outputs": [
+        {
+          "outputKey": "index-2020-macro-5:scope-1:o1",
+          "requirement": "离散迭代函数k_(t+1)=T(k_t)"
+        },
+        {
+          "outputKey": "index-2020-macro-5:scope-1:o2",
+          "requirement": "共同增长的精确分母与定义域"
+        }
+      ],
+      "wp01Reference": {
+        "analysisFile": "资料/原问分析/2018-2020.json",
+        "entryIndex": 65
+      },
+      "parentPromptFiles": [
+        "普通题\\index-2020-macro-5\\完整净题面.png"
+      ],
+      "locationInParentPrompt": "按原题已有小问标号定位；未编号整题按全部原问；本映射不把完整父题可见记成全部已做。"
+    },
+    {
+      "scopeId": "index-2020-macro-5:scope-2",
+      "label": "（2）",
+      "outputKeys": [
+        "index-2020-macro-5:scope-2:o1",
+        "index-2020-macro-5:scope-2:o2",
+        "index-2020-macro-5:scope-2:o3",
+        "index-2020-macro-5:scope-2:o4"
+      ],
+      "literalRequirement": "求均衡的资本水平k，该均衡稳定吗",
+      "outputs": [
+        {
+          "outputKey": "index-2020-macro-5:scope-2:o1",
+          "requirement": "均衡资本水平"
+        },
+        {
+          "outputKey": "index-2020-macro-5:scope-2:o2",
+          "requirement": "该均衡是否稳定"
+        },
+        {
+          "outputKey": "index-2020-macro-5:scope-2:o3",
+          "requirement": "α=0、α=1与内部参数的稳态分支"
+        },
+        {
+          "outputKey": "index-2020-macro-5:scope-2:o4",
+          "requirement": "存在、非负域及离散稳定性条件"
+        }
+      ],
+      "wp01Reference": {
+        "analysisFile": "资料/原问分析/2018-2020.json",
+        "entryIndex": 66
+      },
+      "parentPromptFiles": [
+        "普通题\\index-2020-macro-5\\完整净题面.png"
+      ],
+      "locationInParentPrompt": "按原题已有小问标号定位；未编号整题按全部原问；本映射不把完整父题可见记成全部已做。"
+    }
+  ],
+  "status": "作者候选，待独立审查",
+  "studentExposureRecorded": false,
+  "originalConditionsPolicy": "原页像素保真，不将答案推得或采用假设混入题面",
+  "cleanPromptFiles": [
+    "普通题\\index-2020-macro-5\\完整净题面.png"
+  ],
+  "cleanPromptSha256": "16a4d50f19c34495339f689ab639378071ae21bf1b8a154e44abde3779d6b846",
+  "pixelSize": [
+    1177,
+    629
+  ],
+  "sourceId": "six",
+  "sourceSha256": "cfc343d62962eb2b54cf9d1b26794de0821c5f6acee36d98abcc8a4f9c2eaf04",
+  "clips": [
+    {
+      "sequence": 1,
+      "sourceId": "six",
+      "pdfPage": 35,
+      "rectPoints": [
+        85,
+        316,
+        522,
+        478
+      ],
+      "pixelSize": [
+        1137,
+        422
+      ]
+    },
+    {
+      "sequence": 2,
+      "sourceId": "six",
+      "pdfPage": 35,
+      "rectPoints": [
+        85,
+        529,
+        522,
+        551
+      ],
+      "pixelSize": [
+        1137,
+        58
+      ]
+    },
+    {
+      "sequence": 3,
+      "sourceId": "six",
+      "pdfPage": 35,
+      "rectPoints": [
+        85,
+        706,
+        522,
+        726
+      ],
+      "pixelSize": [
+        1137,
+        53
+      ]
+    }
+  ],
+  "sourceBoundaryReview": "作者已逐段核原页题面/解析边界；89题完成逐张最终PNG原尺寸实看，检查中文、公式上下标分母、首末行与全部原小问；候选待独立审查。",
+  "originalNumber": "五",
+  "upstreamSourceId": "exam-six",
+  "sourceIdentity": "现有含答案重排/整理资料；不是独立官方原卷认证",
+  "authorVisualCheck": {
+    "date": "2026-11-04",
+    "finalIndividualPngOpened": true,
+    "boundSha256": "16a4d50f19c34495339f689ab639378071ae21bf1b8a154e44abde3779d6b846",
+    "mechanicalCheckIsNotContentApproval": true
+  },
+  "teacherSourceIssuesReference": {
+    "policy": "保持原题像素，不将采用条件/答案纠错写进净题面；数学解释与核答须另包处理。",
+    "wp01Issues": [
+      "α端点明给，不能只交0<α<1的正稳态。",
+      "参数可行域与初值未充分明给，后续须声明。参考解稳态幂与分母排版存在错误风险；本批不批答案。",
+      "资料第36页稳态指数写1/α，标准内区间应由1−α推导；分母(n+g+ng+δ)与连续版不同。",
+      "资料只写稻田条件成立所以稳定，未核α端点，也未给离散|T′|<1条件，不能当完整证明。"
+    ]
+  }
+}

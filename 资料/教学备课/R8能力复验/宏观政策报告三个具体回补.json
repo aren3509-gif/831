@@ -1,0 +1,687 @@
+{
+  "status": "52分钟任务绑定修订；五回补教学/净题/核答/费用逐字冻结；未安装、未运行、未写学生事实",
+  "boundTaskId": "R8-ABILITY-MAC-POLICY",
+  "repairs": [
+    {
+      "taskId": "R8-REBUILD-POLICY-CLOSURE",
+      "sourceGoalIds": [
+        "R8-ABILITY-MAC-POLICY:G2"
+      ],
+      "title": "补清政策承诺，再交三种闭合的完整小报告",
+      "eligibleFailure": "本次报告G2真实稿混淆只固定P与同时固定M/P、或守i却也固定实际余额；先核教师净题是否完整。未发现真实错误不激活。",
+      "bridge": "先看你原稿实际写出的政策承诺。价格 \\(P\\) 不变，只说明实际余额 \\(M/P\\) 的分母不变；若 \\(M\\) 没有固定，实际余额还会变。所以“价格不变”这句话本身没有选定一条货币调整方式。\n\n央行若承诺名义利率不变，就先把 \\(di=0\\) 放进商品市场；求得收入变化后，再由货币需求算央行必须供应多少实际余额。央行若固定名义货币量且价格也固定，则放入的是 \\(dm=0\\)，利率要跟着货币需求调整。两条承诺不能同时任意叠加。\n\n回到原稿最早写错的那一行，把政策声明改写准确，再用本报告前面的消费输入、投资输入重新接下去。下面换一组完整数值条件，你交一份新小报告；原报告及这段帮助保留，不把本次当成未受助的原题保持。",
+      "studentPrompt": "某封闭经济在允许的内点附近满足\n\\[\nY=10+\\tfrac12(Y-T)+(20-2r)+G,\\qquad\n\\frac MP=\\tfrac12Y-i,\\qquad r=i-e.\n\\]\n\\(Y,T,G\\) 分别为收入、税收和政府购买；\\(i,r,e\\) 分别为名义利率、实际利率和预期通胀，利率采用同一单位；\\(M,P>0\\)，实际余额记 \\(m=M/P\\)。下列情境各从自身合法内点出发，预期通胀不变，\\(dG=dT=2\\)，讨论一阶变化。\n\n甲固定价格并维持名义利率，货币量可以适应；乙同时固定名义货币量和价格；丙只说价格固定，未说明货币量。\n\n请分别给甲、乙能够确定的收入变化，说明消费与投资的变化，甲另给所需实际货币变化；判断丙能否唯一确定收入变化并给依据。交完整过程，用原商品市场和货币市场核答案。",
+      "teacherAnswer": "商品市场变化为 \\(\\tfrac12dY=-2di+1\\)。货币市场变化为 \\(dm=\\tfrac12dY-di\\)，且本次 \\(dr=di\\)。\n\n甲：\\(di=0\\)，故 \\(dY=2\\)、\\(dm=1\\)。税后收入变化为0，\\(dC=0\\)；实际利率不变，\\(dI=0\\)。政府购买增加2正好增加收入2。\n\n乙：\\(dm=0\\)，所以 \\(di=\\tfrac12dY\\)。代商品市场得 \\(\\tfrac32dY=1\\)，故 \\(dY=\\tfrac23\\)、\\(di=dr=\\tfrac13\\)。消费变化 \\(dC=\\tfrac12(\\tfrac23-2)=-\\tfrac23\\)，投资变化 \\(dI=-2\\cdot\\tfrac13=-\\tfrac23\\)，核 \\(-\\tfrac23-\\tfrac23+2=\\tfrac23\\)。利率反馈使收入增量小于甲。\n\n丙未给货币变化。一般 \\(di=\\tfrac12dY-dm\\)，代商品市场得 \\(\\tfrac32dY=1+2dm\\)。甲、乙都满足价格固定而结果不同，所以不能唯一确定。",
+      "framework": "先将政策声明翻成di=0或dm=0；只固定P时不擅填dm。消费核税后收入，投资核实际利率，求完再回货币市场检央行是否兑现承诺。",
+      "summary": "价格、货币量、利率是不同承诺；先明确实际固定谁，再算收入。",
+      "outputs": [
+        "甲的完整收入/消费/投资/货币适应",
+        "乙的完整收入/消费/投资/内生利率与回代",
+        "丙不足闭合的完整理由"
+      ],
+      "budget": {
+        "locate": 0.5,
+        "bridge": 2,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 2.5,
+        "return": 1
+      },
+      "returnToSource": "返回原报告G2相应三声明，标明原最终稿错误位置和本次新稿修复位置；只更新G2相关断点状态，不把原报告其余目标或原4scope重新记通过。",
+      "minutes": 10.5,
+      "formalStarted": false,
+      "studentFactsWritten": false,
+      "defaultActivatedMinutes": 0,
+      "evidenceIdentity": "assisted-goal-rebuild",
+      "claimBoundary": {
+        "newOwnCompleteDraftRequired": true,
+        "oldReportFailureAndHelpPreserved": true,
+        "wholeOriginalScopeCredit": false,
+        "wholeReportCredit": false,
+        "retentionCredit": false,
+        "unseenTransferCredit": false,
+        "meaning": "本轮讲后撤提示新稿只证实际受助重建；不能覆盖原报告独立尝试，也不自动升级整原问或整报告。"
+      },
+      "actions": [
+        {
+          "actionId": "locate",
+          "stageId": "R8-REBUILD-POLICY-CLOSURE#LOCATE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "读本次真实失败稿与教师实际发送，确认最早断点和选定范围；不能预造学生错误。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "bridge",
+          "stageId": "R8-REBUILD-POLICY-CLOSURE#BRIDGE",
+          "minutes": 2,
+          "materialField": "bridge",
+          "action": "只教本小目标的具体断点，不整包发送教师材料。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "write",
+          "stageId": "R8-REBUILD-POLICY-CLOSURE#WRITE",
+          "minutes": 4,
+          "materialField": "studentPrompt",
+          "action": "关闭桥稿，按新净题另交本次完整局部目标稿；保持帮助史。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "freeze",
+          "stageId": "R8-REBUILD-POLICY-CLOSURE#FREEZE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "冻结本次新稿、真实消息、范围和帮助，不覆盖原报告。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "check",
+          "stageId": "R8-REBUILD-POLICY-CLOSURE#CHECK",
+          "minutes": 2.5,
+          "materialField": "teacherAnswer",
+          "action": "对本次冻结新稿逐全部输出核答；错误稿也如实保存；不提前放答案。",
+          "requiresOwnFrozenDraft": true
+        },
+        {
+          "actionId": "return",
+          "stageId": "R8-REBUILD-POLICY-CLOSURE#RETURN",
+          "minutes": 1,
+          "materialField": "returnToSource",
+          "action": "先指出原报告断点与新稿修复位置，再同序给本题框架和短小结；仅关闭实已核局部。",
+          "requiresOwnFrozenDraft": false
+        }
+      ]
+    },
+    {
+      "taskId": "R8-REBUILD-NOMINAL-REAL",
+      "sourceGoalIds": [
+        "R8-ABILITY-MAC-POLICY:G3"
+      ],
+      "title": "补清名实利率，再交预期变化的完整小报告",
+      "eligibleFailure": "本次G3真实稿把i固定、把名义/实际利率同向抄写，或漏掉内生货币市场调整；先核教师是否说明r=i-e及实际余额固定。",
+      "bridge": "把你稿中的三种利率量放回同一等式：\\(r=i-e\\)。预期通胀下降并不自动说明名义利率不动。实际余额固定时，收入变化也会改变货币需求，名义利率必须和收入一起满足货币市场。\n\n实际利率先影响投资，商品市场随之调整收入；货币需求再与这个收入相适应。这两条市场关系要同时成立，不能选一条先假定名义利率固定。最后检查 \\(dr=di-de\\)：两种利率变动之差必须对得上预期变化。\n\n先修原稿最早混淆的量，再独立整理下面这个完整数值任务。本次桥稿的帮助事实保留。",
+      "studentPrompt": "某封闭经济在允许的内点附近满足\n\\[\nY=10+\\tfrac12(Y-T)+(20-2r)+G,\\qquad\nm=\\frac MP=\\tfrac12Y-i,\\qquad r=i-e.\n\\]\n\\(Y,T,G\\) 是收入、税收、政府购买；\\(i,r,e\\) 分别为名义利率、实际利率、预期通胀。三个利率量统一按比例数值计量，例如0.01表示一个百分点。函数及数值单位按上述关系给定，\\(M,P>0\\)。\n\n税收、政府购买和实际货币余额固定，预期通胀微小下降 \\(de=-0.03\\)。求 \\(dY,di,dr\\)，比较两种利率变化的方向和幅度，并解释投资、收入与名义利率的调整。交完整过程，核两市场和名实利率关系。",
+      "teacherAnswer": "商品市场给 \\(\\tfrac12dY=-2dr\\)，固定余额的货币市场给 \\(di=\\tfrac12dY\\)。名实关系是 \\(dr=di+0.03\\)。\n\n代入可得 \\(\\tfrac12dY=-dY-0.06\\)，故 \\(dY=-0.04\\)、\\(di=-0.02\\)、\\(dr=0.01\\)。预期通胀下降3个百分点，名义利率下降2个百分点，实际利率上升1个百分点；不能把比率数值和百分点再相乘一次。\n\n投资变化 \\(dI=-2dr=-0.02\\)，消费变化 \\(dC=\\tfrac12dY=-0.02\\)，两者之和为收入变化−0.04。收入减少使货币需求下降，名义利率随之下降；下降幅度不足以抵消预期通胀下降，所以实际利率上升。货币变化 \\(\\tfrac12(-0.04)-(-0.02)=0\\)，并且 \\(-0.02-(-0.03)=0.01\\)。",
+      "framework": "先保r=i-e的时点和单位；固定实际余额不等于固定i。联立商品与货币关系，最后用dr=di-de和支出加总双重检查。",
+      "summary": "预期下降时名义利率也能下降；真正影响本题投资的是二者之差。",
+      "outputs": [
+        "完整dY、di、dr及两市场推导",
+        "三种变化的单位、方向与幅度",
+        "投资/收入/货币需求机制及名实回验"
+      ],
+      "budget": {
+        "locate": 0.5,
+        "bridge": 2.5,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 2.5,
+        "return": 1
+      },
+      "returnToSource": "返回原报告G3，标真实混淆行与本次三个变化/单位核验；只收该断点，不将本受助新稿当作原2025问无提示保持。",
+      "minutes": 11.0,
+      "formalStarted": false,
+      "studentFactsWritten": false,
+      "defaultActivatedMinutes": 0,
+      "evidenceIdentity": "assisted-goal-rebuild",
+      "claimBoundary": {
+        "newOwnCompleteDraftRequired": true,
+        "oldReportFailureAndHelpPreserved": true,
+        "wholeOriginalScopeCredit": false,
+        "wholeReportCredit": false,
+        "retentionCredit": false,
+        "unseenTransferCredit": false,
+        "meaning": "本轮讲后撤提示新稿只证实际受助重建；不能覆盖原报告独立尝试，也不自动升级整原问或整报告。"
+      },
+      "actions": [
+        {
+          "actionId": "locate",
+          "stageId": "R8-REBUILD-NOMINAL-REAL#LOCATE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "读本次真实失败稿与教师实际发送，确认最早断点和选定范围；不能预造学生错误。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "bridge",
+          "stageId": "R8-REBUILD-NOMINAL-REAL#BRIDGE",
+          "minutes": 2.5,
+          "materialField": "bridge",
+          "action": "只教本小目标的具体断点，不整包发送教师材料。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "write",
+          "stageId": "R8-REBUILD-NOMINAL-REAL#WRITE",
+          "minutes": 4,
+          "materialField": "studentPrompt",
+          "action": "关闭桥稿，按新净题另交本次完整局部目标稿；保持帮助史。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "freeze",
+          "stageId": "R8-REBUILD-NOMINAL-REAL#FREEZE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "冻结本次新稿、真实消息、范围和帮助，不覆盖原报告。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "check",
+          "stageId": "R8-REBUILD-NOMINAL-REAL#CHECK",
+          "minutes": 2.5,
+          "materialField": "teacherAnswer",
+          "action": "对本次冻结新稿逐全部输出核答；错误稿也如实保存；不提前放答案。",
+          "requiresOwnFrozenDraft": true
+        },
+        {
+          "actionId": "return",
+          "stageId": "R8-REBUILD-NOMINAL-REAL#RETURN",
+          "minutes": 1,
+          "materialField": "returnToSource",
+          "action": "先指出原报告断点与新稿修复位置，再同序给本题框架和短小结；仅关闭实已核局部。",
+          "requiresOwnFrozenDraft": false
+        }
+      ]
+    },
+    {
+      "taskId": "R8-REBUILD-INVESTMENT-SIGNS",
+      "sourceGoalIds": [
+        "R8-ABILITY-MAC-POLICY:G1",
+        "R8-ABILITY-MAC-POLICY:G4"
+      ],
+      "title": "补清投资双输入与货币符号，再交全分支小报告",
+      "eligibleFailure": "G4真实稿漏I_Y、把h>0擅改负、用Y方向代投资方向、除零或不等号方向错误；若基础全微分完全未建立，13分钟不承诺重教全部前置。",
+      "bridge": "先看本题投资里有什么。若投资同时随收入和实际利率变，变化就有两笔：\\(dI=I_YdY+I_rdr\\)。收入怎样变，不足以单独判断投资。\n\n固定实际余额时，货币市场要求 \\(\\ell dY+hdi=0\\)。\\(h>0\\) 与 \\(h<0\\) 使收入和利率的关系不同，要保留眼前给定的符号。把它接回商品市场后，先检查收入变化前面的系数能否为0，再除；若非零财政变化要求 \\(0=dG\\)，就没有该冲击的有限一阶响应。\n\n最后回投资的两笔变化合计。若比较不等式时要乘一个负数，先在那行写出它是负的再反向。对照原稿实际断点修这一行，随后交下面完整的新分支报告。",
+      "studentPrompt": "某封闭经济在允许的内点附近满足\n\\[\nY=10+\\tfrac12(Y-T)+I(r,Y)+G,\\qquad\nI(r,Y)=20-r+\\tfrac14Y,\n\\]\n\\[\nm=\\frac MP=Y+hi,\\qquad r=i-e.\n\\]\n\\(Y,T,G\\) 为收入、税收、政府购买；\\(i,r,e\\) 为同一单位的名义利率、实际利率、预期通胀。\\(M,P>0\\)。每个h值代表一个单独局部情境，从其合法内点出发。\n\n固定税收、实际货币余额与预期通胀，政府购买微小增加 \\(dG=s>0\\)。分别取 \\(h=8,2,4,-4\\)，求能够确定的收入、实际利率与投资变化；若不能得到有限一阶响应，解释原因。最后对一般 \\(h<0\\)，给投资增加、不变、减少的完整范围。交必要过程，不改题给h符号，并核投资的两个输入及两市场。",
+      "teacherAnswer": "本题投资变化 \\(dI=-dr+\\tfrac14dY\\)，且 \\(dr=di\\)。商品市场给 \\(\\tfrac14dY+di=s\\)，货币市场给 \\(dY+hdi=0\\)。当 \\(h\\ne0\\) 时，\\(di=-dY/h\\)，所以\n\\[\n\\left(\\tfrac14-\\tfrac1h\\right)dY=s,\\qquad\ndI=\\left(\\tfrac14+\\tfrac1h\\right)dY.\n\\]\n先核括号是否为0。\n\n\\(h=8\\)：\\(dY=8s\\)，\\(dr=di=-s\\)，\\(dI=3s\\)。收入与降低实际利率两项都增加投资。\n\n\\(h=2\\)：\\(dY=-4s\\)，\\(dr=di=2s\\)，\\(dI=-3s\\)。不能因政府支出增加而跳过这组特殊符号下的联立结果。\n\n\\(h=4\\)：商品市场要求 \\(0=s\\)，与 \\(s>0\\) 不相容；没有此次冲击的有限一阶响应，不能除0后报无限乘数为普通答案。\n\n\\(h=-4\\)：\\(dY=2s\\)，\\(dr=di=\\tfrac12s\\)，\\(dI=0\\)。收入增加的 \\(\\tfrac12s\\) 恰被实际利率效应 \\(-\\tfrac12s\\) 抵消。\n\n一般 \\(h<0\\) 时，\\(\\tfrac14-\\tfrac1h>0\\)，故 \\(dY>0\\)。投资方向由 \\(\\tfrac14+\\tfrac1h\\) 决定：\\(h<-4\\) 时增加，\\(h=-4\\) 时不变，\\(-4<h<0\\) 时减少。每一非奇异结果代回 \\(\\tfrac14dY+di=s\\) 与 \\(dY+hdi=0\\) 核对。",
+      "framework": "先写投资的两个输入，再接真实h符号下的货币约束；收入式除法前检查零分母。求出收入与利率后才判投资，常规负h也保等号与两侧。",
+      "summary": "特殊符号必须照题处理；收入增加不能替代投资增加，等号和奇异支都要单独交代。",
+      "outputs": [
+        "由原经济模型自行建立两市场与双输入投资变化",
+        "h=8/2/4/-4全部收入、实际利率、投资分支及奇异理由",
+        "一般h<0投资三方向完整范围与回代"
+      ],
+      "budget": {
+        "locate": 0.5,
+        "bridge": 3,
+        "write": 5,
+        "freeze": 0.5,
+        "check": 3,
+        "return": 1
+      },
+      "returnToSource": "返回原报告G4，逐符号/分母/投资输入标实际修复；若G1一般系统仍缺其他部分，不把本数值小报告当整份一般推导已修复。原2020完整37分钟资源仍保留。",
+      "minutes": 13.0,
+      "formalStarted": false,
+      "studentFactsWritten": false,
+      "defaultActivatedMinutes": 0,
+      "evidenceIdentity": "assisted-goal-rebuild",
+      "claimBoundary": {
+        "newOwnCompleteDraftRequired": true,
+        "oldReportFailureAndHelpPreserved": true,
+        "wholeOriginalScopeCredit": false,
+        "wholeReportCredit": false,
+        "retentionCredit": false,
+        "unseenTransferCredit": false,
+        "meaning": "本轮讲后撤提示新稿只证实际受助重建；不能覆盖原报告独立尝试，也不自动升级整原问或整报告。"
+      },
+      "actions": [
+        {
+          "actionId": "locate",
+          "stageId": "R8-REBUILD-INVESTMENT-SIGNS#LOCATE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "读本次真实失败稿与教师实际发送，确认最早断点和选定范围；不能预造学生错误。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "bridge",
+          "stageId": "R8-REBUILD-INVESTMENT-SIGNS#BRIDGE",
+          "minutes": 3,
+          "materialField": "bridge",
+          "action": "只教本小目标的具体断点，不整包发送教师材料。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "write",
+          "stageId": "R8-REBUILD-INVESTMENT-SIGNS#WRITE",
+          "minutes": 5,
+          "materialField": "studentPrompt",
+          "action": "关闭桥稿，按新净题另交本次完整局部目标稿；保持帮助史。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "freeze",
+          "stageId": "R8-REBUILD-INVESTMENT-SIGNS#FREEZE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "冻结本次新稿、真实消息、范围和帮助，不覆盖原报告。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "check",
+          "stageId": "R8-REBUILD-INVESTMENT-SIGNS#CHECK",
+          "minutes": 3,
+          "materialField": "teacherAnswer",
+          "action": "对本次冻结新稿逐全部输出核答；错误稿也如实保存；不提前放答案。",
+          "requiresOwnFrozenDraft": true
+        },
+        {
+          "actionId": "return",
+          "stageId": "R8-REBUILD-INVESTMENT-SIGNS#RETURN",
+          "minutes": 1,
+          "materialField": "returnToSource",
+          "action": "先指出原报告断点与新稿修复位置，再同序给本题框架和短小结；仅关闭实已核局部。",
+          "requiresOwnFrozenDraft": false
+        }
+      ]
+    },
+    {
+      "taskId": "R8-REBUILD-GENERAL-SYSTEM",
+      "sourceGoalIds": [
+        "R8-ABILITY-MAC-POLICY:G1"
+      ],
+      "title": "回到两市场，重建一般四响应与奇异分支",
+      "eligibleFailure": "本报告G1真实稿在已有全微分基础上漏一个函数输入、名实利率链或奇异分支。若最早断点是尚未理解全微分/联立方程，13.5分钟不承诺重教完整前置，须保未完并另排工具补学。",
+      "bridge": "先找到原稿最早漏掉的那一项。收入与税收一起决定消费的输入，所以消费变化是 \\(c(dY-dT)\\)；投资有实际利率和收入两个输入，所以投资变化是 \\(b\\,dr+j\\,dY\\)。实际利率又满足 \\(dr=di-de\\)。这三句先各写完整，不能把收入影响的投资项或预期项吞掉。\n\n把它们放回商品市场，先得到\n\\[\ndY=c(dY-dT)+b(di-de)+j\\,dY+dG.\n\\]\n移项时只把含收入、名义利率的项移到左边。货币市场则直接写 \\(dm=\\ell dY+hdi\\)。因为本题 \\(h\\ne0\\)，可以先由货币式解出 \\(di\\)，再代商品式；这一步产生的是“某个系数乘 \\(dY\\) 等于某个冲击合计”。先看那个系数是否为0，再除。\n\n若左边系数为0但右边不为0，一阶变化式矛盾；若两边都为0，现有一阶关系不能选定唯一收入变化。后者不能直接称原非线性经济有无穷均衡。得到收入与名义利率后，再回到 \\(dr=di-de\\)、\\(dI=bdr+jdY\\)，交齐四个所求。\n\n现在关闭这段解释，按下面完整题目另交一份G1稿。不得从旧稿拼接一个未重新核清的结论。",
+      "studentPrompt": "一个封闭经济在当前合法内点附近满足\n\\[\nY=C(Y-T)+I(r,Y)+G,\\qquad m=\\frac MP=L(i,Y),\\qquad r=i-e.\n\\]\n\\(Y,T,G\\) 是收入、税收、政府购买；\\(i,r,e\\) 是同一单位的名义利率、实际利率、预期通胀；\\(M,P>0\\)。各函数在当前点可微，令\n\\[\nc=C'(Y-T),\\quad b=I_r,\\quad j=I_Y,\\quad h=L_i,\\quad \\ell=L_Y,\n\\]\n其中 \\(0<c<1,b<0,0\\le j<1-c,\\ell>0,h\\ne0\\)。各系数按当前同一基点取值，不预设h正负。\n\n给定微小变化 \\(dG,dT,dm,de\\)，自行求 \\(dY,di,dr,dI\\)，并说明一阶变化何时唯一确定。对不能唯一确定的情形分别说明能判断到哪一步，不对非线性均衡数量作无依据断言。交完整推导，并把所得变化代回两个市场及名实关系核对。",
+      "teacherAnswer": "由各函数的输入先得\n\\[\ndY=c(dY-dT)+b(di-de)+j\\,dY+dG,\\qquad\ndm=\\ell dY+hdi.\n\\]\n令 \\(a=1-c-j>0\\)。商品市场整理为\n\\[\na\\,dY-bdi=dG-cdT-bde.\n\\]\n货币市场给 \\(di=(dm-\\ell dY)/h\\)。代入后，记\n\\[\nD=a+\\frac{b\\ell}{h},\\qquad\nN=dG-cdT-bde+\\frac bhdm,\n\\]\n就有 \\(D\\,dY=N\\)。若 \\(D\\ne0\\)，完整结果是\n\\[\ndY=\\frac ND,\\qquad di=\\frac{dm-\\ell dY}{h},\\qquad\ndr=di-de,\\qquad dI=bdr+jdY.\n\\]\n这四式中的后两项不能漏，投资须保收入和实际利率两项。\n\n若 \\(D=0,N\\ne0\\)，不存在满足本冲击的有限一阶响应。若 \\(D=N=0\\)，一阶关系对收入没有唯一约束，必须补充信息或查看更高阶关系；不能据此断定原非线性经济均衡的个数。\n\n代回货币式可得 \\(hdi+\\ell dY=dm\\)，代回商品式可得 \\(a dY-bdi=dG-cdT-bde\\)，再恢复为原支出全微分。名实关系由 \\(di-dr=de\\) 核对。",
+      "framework": "先逐函数列输入，保消费税后收入、投资双输入与r=i-e；货币式消元前核h非零，收入除法前核D；最后补四响应和两种奇异结论，逐市场回验。",
+      "summary": "一般响应是一整组结果；先判断能不能除，再求齐四项，奇异结论只落在当前一阶关系。",
+      "outputs": [
+        "从原模型自主建立两市场及名实利率变化",
+        "全部dY/di/dr/dI一般响应与适用条件",
+        "D非零唯一、D零N非零、D=N零三种一阶结论及原式回验"
+      ],
+      "budget": {
+        "locate": 0.5,
+        "bridge": 2.5,
+        "write": 6,
+        "freeze": 0.5,
+        "check": 3,
+        "return": 1
+      },
+      "returnToSource": "本次新净题直接回到原报告G1的完整所求；冻结新G1稿后逐全部输出核答，将最早断点、完整重建结果与旧G1稿并列。只关闭已核G1，G2至G5若曾受同一错误影响，须分别保原未通过状态，不能自动随G1通过。",
+      "minutes": 13.5,
+      "formalStarted": false,
+      "studentFactsWritten": false,
+      "defaultActivatedMinutes": 0,
+      "evidenceIdentity": "assisted-goal-rebuild",
+      "claimBoundary": {
+        "newOwnCompleteDraftRequired": true,
+        "oldReportFailureAndHelpPreserved": true,
+        "wholeOriginalScopeCredit": false,
+        "wholeReportCredit": false,
+        "retentionCredit": false,
+        "unseenTransferCredit": false,
+        "meaning": "本轮讲后撤提示新稿只证实际受助重建；不能覆盖原报告独立尝试，也不自动升级整原问或整报告。"
+      },
+      "actions": [
+        {
+          "actionId": "locate",
+          "stageId": "R8-REBUILD-GENERAL-SYSTEM#LOCATE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "读本次真实失败稿与教师实际发送，确认最早断点和选定范围；不能预造学生错误。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "bridge",
+          "stageId": "R8-REBUILD-GENERAL-SYSTEM#BRIDGE",
+          "minutes": 2.5,
+          "materialField": "bridge",
+          "action": "只教本小目标的具体断点，不整包发送教师材料。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "write",
+          "stageId": "R8-REBUILD-GENERAL-SYSTEM#WRITE",
+          "minutes": 6,
+          "materialField": "studentPrompt",
+          "action": "关闭桥稿，按新净题另交本次完整局部目标稿；保持帮助史。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "freeze",
+          "stageId": "R8-REBUILD-GENERAL-SYSTEM#FREEZE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "冻结本次新稿、真实消息、范围和帮助，不覆盖原报告。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "check",
+          "stageId": "R8-REBUILD-GENERAL-SYSTEM#CHECK",
+          "minutes": 3,
+          "materialField": "teacherAnswer",
+          "action": "对本次冻结新稿逐全部输出核答；错误稿也如实保存；不提前放答案。",
+          "requiresOwnFrozenDraft": true
+        },
+        {
+          "actionId": "return",
+          "stageId": "R8-REBUILD-GENERAL-SYSTEM#RETURN",
+          "minutes": 1,
+          "materialField": "returnToSource",
+          "action": "先指出原报告断点与新稿修复位置，再同序给本题框架和短小结；仅关闭实已核局部。",
+          "requiresOwnFrozenDraft": false
+        }
+      ]
+    },
+    {
+      "taskId": "R8-REBUILD-COMBINED-SHOCK",
+      "sourceGoalIds": [
+        "R8-ABILITY-MAC-POLICY:G5"
+      ],
+      "title": "回到共同政策承诺，重建组合冲击阈值",
+      "eligibleFailure": "G5真实稿只保财政增量、漏预期通胀作用，或把守i误成守r/守m，或漏阈值等号与所需货币。若更早G1/G2/G3断点尚未核清，先处理最早断点，本任务不得替它们授证。",
+      "bridge": "这次两个变化同时发生，央行只承诺名义利率不变。先把承诺和预期变化放到 \\(r=i-e\\)：\\(di=0\\)、\\(de=-v\\)，所以 \\(dr=v\\)。实际利率会升，投资那一笔不能漏。\n\n税收与政府购买同增s时，消费变化仍是 \\(c(dY-s)\\)，不是先替收入填s。把消费变化、实际利率引起的投资变化和政府购买增量都放回同一条商品市场关系。求得收入后，央行要适应的实际货币来自当前利率不变时的货币需求，而不是再假设实际余额固定。\n\n收入表达式里一项为正、一项为负，先比较它们大小；相等支也要写。现在回原G5的完整条件另交新稿，独立给阈值、三方向、货币适应和经济解释。",
+      "studentPrompt": "一个封闭经济在当前合法内点附近满足\n\\[\nY=C(Y-T)+I(r)+G,\\qquad m=\\frac MP=L(i,Y),\\qquad r=i-e.\n\\]\n\\(Y,T,G\\) 为收入、税收、政府购买；\\(i,r,e\\) 是同一单位的名义利率、实际利率、预期通胀；\\(M,P>0\\)。各函数在当前点可微，\\(c=C'(Y-T)\\in(0,1)\\)、\\(b=I'(r)<0\\)、\\(h=L_i<0\\)、\\(\\ell=L_Y>0\\)。本小题投资不另依收入；系数按同一基点取值。\n\n政府同时使 \\(dG=dT=s>0\\)，预期通胀下降 \\(de=-v\\)，\\(v>0\\)。央行维持名义利率，价格固定、名义货币量随需要适应。给出收入变化的完整方向与分界条件，以及兑现央行承诺所需的实际货币变化。说明为何单独平衡预算政策的结论不能直接套用；给完整过程及回验。",
+      "teacherAnswer": "名义利率固定，\\(di=0\\)；预期通胀下降，\\(de=-v\\)，故 \\(dr=v>0\\)。投资变化 \\(dI=bv<0\\)。商品市场变化为\n\\[\ndY=c(dY-s)+bv+s,\n\\]\n所以\n\\[\ndY=s+\\frac b{1-c}v,\\qquad\ndm=hdi+\\ell dY=\\ell\\left(s+\\frac b{1-c}v\\right).\n\\]\n由于 \\(1-c>0\\)，\\(s>\\frac{-b}{1-c}v\\) 时收入增加，等号时不变，小于时收入减少；所需实际货币变化与收入同号。\n\n财政的正自主需求与实际利率上升造成的负投资变化同时存在，不能只用财政乘数1。\\(v=0\\) 时回到单独财政情境 \\(dY=s\\)；令 \\(dC=c(dY-s)\\)，核 \\(dC+bv+s=dY\\)，且货币式与名实关系都成立。",
+      "framework": "先兑现本次di=0和de=-v，再把消费、投资与政府购买三笔放回同一商品关系；求阈值保三支，最后用货币适应和v=0回验。",
+      "summary": "同一承诺下合并真实发生的两项冲击，不能把一个冲击的口诀覆盖另一个。",
+      "outputs": [
+        "名实利率与消费/投资/财政三项变化关系",
+        "收入完整阈值和正零负三分支",
+        "所需实际货币、经济解释与单冲击/两市场回验"
+      ],
+      "budget": {
+        "locate": 0.5,
+        "bridge": 2.5,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 3,
+        "return": 1
+      },
+      "returnToSource": "本次新稿完整返回原报告G5本身的阈值、三分支和货币适应，冻结后逐项核清；保本轮补讲帮助，只关闭G5真实局部重建，不把原报告整体或前四goal自动改成成功。",
+      "minutes": 11.5,
+      "formalStarted": false,
+      "studentFactsWritten": false,
+      "defaultActivatedMinutes": 0,
+      "evidenceIdentity": "assisted-goal-rebuild",
+      "claimBoundary": {
+        "newOwnCompleteDraftRequired": true,
+        "oldReportFailureAndHelpPreserved": true,
+        "wholeOriginalScopeCredit": false,
+        "wholeReportCredit": false,
+        "retentionCredit": false,
+        "unseenTransferCredit": false,
+        "meaning": "本轮讲后撤提示新稿只证实际受助重建；不能覆盖原报告独立尝试，也不自动升级整原问或整报告。"
+      },
+      "actions": [
+        {
+          "actionId": "locate",
+          "stageId": "R8-REBUILD-COMBINED-SHOCK#LOCATE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "读本次真实失败稿与教师实际发送，确认最早断点和选定范围；不能预造学生错误。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "bridge",
+          "stageId": "R8-REBUILD-COMBINED-SHOCK#BRIDGE",
+          "minutes": 2.5,
+          "materialField": "bridge",
+          "action": "只教本小目标的具体断点，不整包发送教师材料。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "write",
+          "stageId": "R8-REBUILD-COMBINED-SHOCK#WRITE",
+          "minutes": 4,
+          "materialField": "studentPrompt",
+          "action": "关闭桥稿，按新净题另交本次完整局部目标稿；保持帮助史。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "freeze",
+          "stageId": "R8-REBUILD-COMBINED-SHOCK#FREEZE",
+          "minutes": 0.5,
+          "materialField": null,
+          "action": "冻结本次新稿、真实消息、范围和帮助，不覆盖原报告。",
+          "requiresOwnFrozenDraft": false
+        },
+        {
+          "actionId": "check",
+          "stageId": "R8-REBUILD-COMBINED-SHOCK#CHECK",
+          "minutes": 3,
+          "materialField": "teacherAnswer",
+          "action": "对本次冻结新稿逐全部输出核答；错误稿也如实保存；不提前放答案。",
+          "requiresOwnFrozenDraft": true
+        },
+        {
+          "actionId": "return",
+          "stageId": "R8-REBUILD-COMBINED-SHOCK#RETURN",
+          "minutes": 1,
+          "materialField": "returnToSource",
+          "action": "先指出原报告断点与新稿修复位置，再同序给本题框架和短小结；仅关闭实已核局部。",
+          "requiresOwnFrozenDraft": false
+        }
+      ]
+    }
+  ],
+  "scheduleRevision": {
+    "replacesCorePacketScheduleCandidate": true,
+    "newReportDay": 19,
+    "removeFixedActivities": [
+      "KEEP:R6:26",
+      "KEEP:W-A02-F02"
+    ],
+    "moveCompleteActivities": [
+      {
+        "activityId": "KEEP:R6:15",
+        "fromDay": 19,
+        "toDay": 18,
+        "minutes": 21.5,
+        "allOriginalStagesPreserved": true,
+        "incoming": [
+          {
+            "activityId": "TEACH:W-A04-L06",
+            "candidateDay": 15,
+            "gapDays": 2
+          }
+        ],
+        "outgoing": []
+      },
+      {
+        "activityId": "R5-POLICY-LAGS",
+        "fromDay": 21,
+        "toDay": 18,
+        "minutes": 9,
+        "allOriginalStagesPreserved": true,
+        "incoming": [
+          {
+            "activityId": "TEACH:W-A04-L04",
+            "candidateDay": 13,
+            "gapDays": 0
+          }
+        ],
+        "outgoing": []
+      },
+      {
+        "activityId": "R5-INFORMATION-TIMING",
+        "fromDay": 20,
+        "toDay": 19,
+        "minutes": 7.0,
+        "allOriginalStagesPreserved": true,
+        "incoming": [
+          {
+            "activityId": "TOOL:T07.base",
+            "candidateDay": 2,
+            "gapDays": 0
+          },
+          {
+            "activityId": "TEACH:W-M03-L01",
+            "candidateDay": 6,
+            "gapDays": 0
+          }
+        ],
+        "outgoing": []
+      }
+    ],
+    "dayBudgets": [
+      {
+        "day": 18,
+        "oldFixed": 274.5,
+        "newFixed": 276.0,
+        "opening": 2.0,
+        "rest": 15,
+        "oldPool": 8.5,
+        "newPool": 7.0,
+        "totalOccupied": 300
+      },
+      {
+        "day": 19,
+        "oldFixed": 276.0,
+        "newFixed": 276.5,
+        "opening": 2.0,
+        "rest": 15,
+        "oldPool": 7.0,
+        "newPool": 6.5,
+        "totalOccupied": 300
+      },
+      {
+        "day": 20,
+        "oldFixed": 275.5,
+        "newFixed": 268.5,
+        "opening": 2.0,
+        "rest": 15,
+        "oldPool": 7.5,
+        "newPool": 14.5,
+        "totalOccupied": 300
+      },
+      {
+        "day": 21,
+        "oldFixed": 275.75,
+        "newFixed": 266.75,
+        "opening": 2.0,
+        "rest": 15,
+        "oldPool": 7.25,
+        "newPool": 16.25,
+        "totalOccupied": 300
+      }
+    ],
+    "netDesignMinutesReleased": 14,
+    "activityAndCrossActivityStageDayDAG": {
+      "issues": [],
+      "pass": true,
+      "limit": "本次重新核活动日距及3项完整移动；同日阶段/休息与第9成本前置修改后的整体DAG由组装器统一核，不借旧50阶段报告放行。"
+    },
+    "sameDayOrdering": [
+      "D18 KEEP:R6:15放原KEEP:R6:26位置；R5-POLICY-LAGS放D18已结束完整目标后的合法位置；保持各讲写核及轮次先后。",
+      "D19 R5-INFORMATION-TIMING放原KEEP:R6:15位置；新52报告放原KEEP:W-A02-F02位置。KEEP:R6:27留在D19，不作本项移动。",
+      "D20/D21删去已前移完整活动，其他完整活动相对顺序不变；释放7/9分钟转入各日公共池。",
+      "第9move经济成本完整6分钟D2到D1末另按专门精确补丁执行，D1池33、D2池18；全期不节省。",
+      "按新大目标边界重排既有三次5分钟短休和逐段占用区间；未重建前不能整轮准入。"
+    ],
+    "newReportMinutes": 52,
+    "afterReportPoolIncrease": 16,
+    "earlierPoolUsedForReadTime": 2,
+    "capacityAccounting": "报告后D20/D21池较R7合增16；其中14来自52报告替换66的净释放，另2来自D18/D19合计较R7少2的前段池。不能把16均称新节省。",
+    "globalBudgetIfAdopted": {
+      "fixed": 8185.25,
+      "openingClosing": 63,
+      "rest": 450,
+      "repairAndWait": 301.75,
+      "total": 9000
+    },
+    "additionalMoveAuthority": "经济成本6分钟前移精确补丁.json#/ninthMove；其他5项邻日移动由主控组装spec统一维护，不能据此局部三移动覆盖全部9项"
+  },
+  "funding": {
+    "defaultReservations": [],
+    "source": "D20/D21各自当前真实未花未预约公共池；准备布局不登记真实预约或支出",
+    "plannedWindows": [
+      {
+        "day": 20,
+        "budgetSlotId": "R5:DAY:20:REPAIR",
+        "pool": 14.5,
+        "conditionalMaximum": 13.5,
+        "eligibleTasks": [
+          "R8-REBUILD-POLICY-CLOSURE",
+          "R8-REBUILD-NOMINAL-REAL",
+          "R8-REBUILD-INVESTMENT-SIGNS",
+          "R8-REBUILD-GENERAL-SYSTEM",
+          "R8-REBUILD-COMBINED-SHOCK"
+        ],
+        "simultaneousTasksMaximum": 1,
+        "minimumUnreservedIfWorstBranch": 1
+      },
+      {
+        "day": 21,
+        "budgetSlotId": "R5:DAY:21:REPAIR",
+        "pool": 16.25,
+        "conditionalMaximum": 13.5,
+        "eligibleTasks": [
+          "R8-REBUILD-POLICY-CLOSURE",
+          "R8-REBUILD-NOMINAL-REAL",
+          "R8-REBUILD-INVESTMENT-SIGNS",
+          "R8-REBUILD-GENERAL-SYSTEM",
+          "R8-REBUILD-COMBINED-SHOCK"
+        ],
+        "simultaneousTasksMaximum": 1,
+        "minimumUnreservedIfWorstBranch": 2.75
+      }
+    ],
+    "selection": "D19完整报告已冻结并真实核答后，按最早真实断点选择至多一个完整回补目标。D20先处理最早断点，D21可处理另一未闭合目标或同目标仍需的合法重建；同一活动不得共用尝试/冻结稿。",
+    "wholeSetBoundary": "原三类10.5+11+13=34.5分钟；另备G1完整13.5与G5完整11.5，五项合59.5。D20/D21公共池合30.75，不能承诺三类或五项同时发生全部容纳。两天各至多一项、单项不超过13.5是条件方案，仍须先扣真实等待、已用与已预约。",
+    "notGuaranteedIfPoolsSpent": "若模型等待或其他真实困难已用池额，预约必须拒绝不足。先保未完，再核30日内未开始活动的具体合法重排；未有足额新去向不得执行依赖性的下一步或宣布问题关闭。",
+    "retainedWholeOriginalResources": [
+      {
+        "activityId": "KEEP:W-A02-F02",
+        "minutes": 37
+      },
+      {
+        "activityId": "KEEP:R6:26",
+        "minutes": 29
+      }
+    ],
+    "globalBudget": {
+      "fixed": 8185.25,
+      "openingClosing": 63,
+      "rest": 450,
+      "repairAndWait": 301.75,
+      "total": 9000
+    },
+    "incrementalFundingAccounting": "报告后D20/D21池较R7合增16；其中14来自52报告替换66的净释放，另2来自D18/D19合计较R7少2的前段池。不能把16均称新节省。"
+  },
+  "runtimeContract": {
+    "sourceRequired": "D19新报告本次真实冻结稿及CHECK记录；逐goal失败/教师表达审查证据，不能凭候选预造错误",
+    "sourceGoalIdsRequired": true,
+    "fundingDayAfterSourceCheck": true,
+    "sameLockReserveBeginClockFinishRequired": true,
+    "costIsWallClockOccupied": true,
+    "oneRepairOneOwnAttemptAndFreeze": true,
+    "bridgeHelpPropagates": true,
+    "noRewritingOriginalReportOrOriginalScopeFacts": true,
+    "partialAndWrongNewFinalDraftCanBeSaved": true,
+    "checkMustBindExactFrozenDraftAndConfig": true,
+    "successClosesOnlyExplicitGoalSlice": true,
+    "neverAutoDay31": true
+  },
+  "goalReturnCoverage": {
+    "R8-ABILITY-MAC-POLICY:G1": [
+      "R8-REBUILD-INVESTMENT-SIGNS",
+      "R8-REBUILD-GENERAL-SYSTEM"
+    ],
+    "R8-ABILITY-MAC-POLICY:G2": [
+      "R8-REBUILD-POLICY-CLOSURE"
+    ],
+    "R8-ABILITY-MAC-POLICY:G3": [
+      "R8-REBUILD-NOMINAL-REAL"
+    ],
+    "R8-ABILITY-MAC-POLICY:G4": [
+      "R8-REBUILD-INVESTMENT-SIGNS"
+    ],
+    "R8-ABILITY-MAC-POLICY:G5": [
+      "R8-REBUILD-COMBINED-SHOCK"
+    ]
+  },
+  "remainingAcceptance": [
+    "非作者逐正文/费用/三类及G1-G5完整返回独审",
+    "当前版本新任务与回补完整运行/同锁拒错/费用演练",
+    "完整日内顺序与短休及各消费者同步",
+    "当前安装及恢复读回",
+    "公平说明净14仍未解决整体容量风险；不得把报告后16池增量混称新节省。"
+  ],
+  "boundTaskPacket": "宏观政策闭合52分钟候选.json",
+  "historicalAuthorCorePacketSHA256": "bd4562c5d8a81138a8f850d20b09a8e0d0249fe9b5154070f855a218b778588f"
+}

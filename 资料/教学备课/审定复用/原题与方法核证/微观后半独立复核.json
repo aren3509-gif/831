@@ -1,0 +1,2837 @@
+{
+  "schemaVersion": "independent-original-answer-review-v1",
+  "role": "非本教师卡作者的实质独立复核；主控仍须亲核争议与最终采纳",
+  "input": {
+    "file": "831手册word版/工作区/带学准备核查/原题备课/微观后半.json",
+    "sha256": "1a967839430d6c3ab3f5a460c06031bfd2092688251ae95de96194870ba421d7"
+  },
+  "status": "PASS_WITH_PRESERVED_SOURCE_QUALIFICATIONS",
+  "coverage": {
+    "scopesReadAndReviewed": 51,
+    "outputsReadAndReviewed": 129,
+    "lessons": 22,
+    "scopesPassed": 51,
+    "outputsPassed": 129,
+    "notReviewedScopeIds": [],
+    "notReviewedOutputKeys": [],
+    "openRequiredFixes": [],
+    "sourceImageFilesReviewed": 33,
+    "sourceHashFailures": []
+  },
+  "reviewBoundary": "批准冻结教师要点卡在各项明示域和采用解释下的结果/推导/边界；不是批准全部原参考解、唯一官方原意、学生掌握、整模块/全站验收或全程开课ready。未制作学生课文。",
+  "reviewMethod": [
+    "逐scope读取所有teacherResult/derivation/checks/adoptedDomain及allMixedEquilibria/generalRankingCounterexamples完整附录；确认逐输出派生段落与scope主段无未读额外分支",
+    "实看全部33个独立原问锚页，逐题核原条件/原问及参考解错漏；只定点读源，不整本提取",
+    "从原目标另行推导并核全域、边界、所有原输出；对核心反例做独立精确符号重建与解析域证明",
+    "作者12项检查不作为本审结论依据；本审另行核了CES回代、CARA18组阈值、高投资多项式及Bernstein系数、Nash全域类、机制全报告偏离等",
+    "作者卡、宏观文件、原资料、系统规则及学生学习档案均未修改；独审只写本报告"
+  ],
+  "scopeReviews": [
+    {
+      "scopeId": "index-2018-micro-2:scope-1",
+      "questionId": "index-2018-micro-2",
+      "lessonId": "W-M04-L01",
+      "field": "entries[0]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "originalPath": "handbook-assets/pages/exam-six-4.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-2:scope-1:o1",
+          "field": "entries[0].outputs[0].teacherResult",
+          "requirement": "第（1）种技术下总成本函数C(y)",
+          "reviewedTeacherResultSha256": "dde22c825a0e868751ea0909c19a9056099abfe9ab2e3553b052942ea8d99309",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "成本两段y²/4与y−1正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-2:scope-1:o2",
+          "field": "entries[0].outputs[1].teacherResult",
+          "requirement": "完整产出区间的分段与适用条件",
+          "reviewedTeacherResultSha256": "f405600471fabf86580bf01a9fda0e4d48cdeaac9e8a0bd8cec7d12d1dd04718",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "全体最优为y1=min(y,2)、y2=max(y−2,0)，在y2唯一衔接。"
+        }
+      ],
+      "independentDerivation": [
+        "对固定总量消元，费用为(y1−2)²/4+y−1；在[0,y]中将2投影，严格凸给唯一解。y0、y2均核。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-2:scope-2",
+      "questionId": "index-2018-micro-2",
+      "lessonId": "W-M04-L01",
+      "field": "entries[1]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "originalPath": "handbook-assets/pages/exam-six-4.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-2:scope-2:o1",
+          "field": "entries[1].outputs[0].teacherResult",
+          "requirement": "第（2）种技术下总成本函数C(y)",
+          "reviewedTeacherResultSha256": "7ebd4eaf0a0deeb5dad514d3d68c6bf4796377f7539265039dd681c6444780d3",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "C(y)=√y，y>0全投厂1，y0全零正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-2:scope-2:o2",
+          "field": "entries[1].outputs[1].teacherResult",
+          "requirement": "可行端点比较依据",
+          "reviewedTeacherResultSha256": "c59204bd7d36c352b4290e2dbce12ccd77e08a36c4f9adf7fca172445028be4b",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "平方根凹成本最小在端点，不能以内点MC相等作为最小依据。"
+        }
+      ],
+      "independentDerivation": [
+        "对任意分配，√y1+4√y2≥√y1+√y2≥√(y1+y2)=√y；y>0时等号迫y2=0。这还独立验证唯一性。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-2:scope-3",
+      "questionId": "index-2018-micro-2",
+      "lessonId": "W-M04-L01",
+      "field": "entries[2]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "originalPath": "handbook-assets/pages/exam-six-4.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-2:scope-3:o1",
+          "field": "entries[2].outputs[0].teacherResult",
+          "requirement": "第（3）种技术下总成本函数C(y)",
+          "reviewedTeacherResultSha256": "485f7ff6dc63fc9c2a6bbd664efff13fec762c78ac024bb498f267a9ee2d45cd",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "C=2y²/3、y1=2y/3、y2=y/3正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-2:scope-3:o2",
+          "field": "entries[2].outputs[1].teacherResult",
+          "requirement": "最低成本的最优性依据",
+          "reviewedTeacherResultSha256": "e17253fba44ca56fcb4a72c49e110e34a2c5c410f387b3695ba4c82ccc1b4492",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "配方全局下界与唯一等号条件正确。"
+        }
+      ],
+      "independentDerivation": [
+        "直接展开y1²+2(y−y1)²=3(y1−2y/3)²+2y²/3；最优点落非负可行域，含y0。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-4:scope-1",
+      "questionId": "index-2022-micro-4",
+      "lessonId": "W-M04-L01",
+      "field": "entries[3]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "originalPath": "handbook-assets/pages/exam-six-50.jpg",
+          "authorViewed": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "originalPath": "handbook-assets/pages/exam-six-51.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-4:scope-1:o1",
+          "field": "entries[3].outputs[0].teacherResult",
+          "requirement": "所有b_k>0时如何分配各工厂产量",
+          "reviewedTeacherResultSha256": "3c94b8911b8afaac4642a7952bedb5d55eba0c9a33881cdfadeb69bd4101eed3",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "所有bk>0时qk=q/(bkΣ1/bj)唯一，最小费用aq+q²/(Σ1/bj)。"
+        },
+        {
+          "outputKey": "index-2022-micro-4:scope-1:o2",
+          "field": "entries[3].outputs[1].teacherResult",
+          "requirement": "满足总量与最低成本的依据",
+          "reviewedTeacherResultSha256": "ab6f6a1230eae921aea7868350f12d62b37b21f2229879c81476a55624827aa1",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "按TC=AC·q推得二次成本，再用加权Cauchy证明；q上界保持原条件。"
+        }
+      ],
+      "independentDerivation": [
+        "令uk=√bk qk、vk=1/√bk；Cauchy给Σbkqk²≥q²/H，等号qk∝1/bk，非负且总量恰q。q0仅全零。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-4:scope-2",
+      "questionId": "index-2022-micro-4",
+      "lessonId": "W-M04-L01",
+      "field": "entries[4]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "originalPath": "handbook-assets/pages/exam-six-50.jpg",
+          "authorViewed": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "originalPath": "handbook-assets/pages/exam-six-51.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-4:scope-2:o1",
+          "field": "entries[4].outputs[0].teacherResult",
+          "requirement": "所有b_k<0时如何分配各工厂产量",
+          "reviewedTeacherResultSha256": "1d436a6e357a9f9bf47979a32e9e777c171ef542ccc889efa8f288325718d516",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "只在最负bmin厂的单厂全产顶点取最优，C=aq+bminq²。"
+        },
+        {
+          "outputKey": "index-2022-micro-4:scope-2:o2",
+          "field": "entries[4].outputs[1].teacherResult",
+          "requirement": "并列工厂条件与最低成本依据",
+          "reviewedTeacherResultSha256": "229b8df22c88e1d5ced392c3e4c8a3bc5d1652876769c38bc9220e3789109fe1",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "最负并列时也不能分摊；全部最优为并列顶点，q0全零。"
+        }
+      ],
+      "independentDerivation": [
+        "逐厂bk≥bmin使Σbkqk²≥bminΣqk²；qk非负给Σqk²≤q²，而bmin<0翻向，得下界bminq²。q>0等号同时要求仅一家正产且bk=bmin。"
+      ],
+      "preservedQualification": [
+        "混合正负中允许其余有bk0，证明仍覆盖；未遗漏非原问零参数新题。q<a/max|bk|保AC正，不保MC正。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-4:scope-3",
+      "questionId": "index-2022-micro-4",
+      "lessonId": "W-M04-L01",
+      "field": "entries[5]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "originalPath": "handbook-assets/pages/exam-six-50.jpg",
+          "authorViewed": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "originalPath": "handbook-assets/pages/exam-six-51.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-4:scope-3:o1",
+          "field": "entries[5].outputs[0].teacherResult",
+          "requirement": "同时存在正负b_k时如何分配各工厂产量",
+          "reviewedTeacherResultSha256": "1d436a6e357a9f9bf47979a32e9e777c171ef542ccc889efa8f288325718d516",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "只在最负bmin厂的单厂全产顶点取最优，C=aq+bminq²。"
+        },
+        {
+          "outputKey": "index-2022-micro-4:scope-3:o2",
+          "field": "entries[5].outputs[1].teacherResult",
+          "requirement": "完整可行最优分配及并列情况",
+          "reviewedTeacherResultSha256": "229b8df22c88e1d5ced392c3e4c8a3bc5d1652876769c38bc9220e3789109fe1",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "最负并列时也不能分摊；全部最优为并列顶点，q0全零。"
+        }
+      ],
+      "independentDerivation": [
+        "逐厂bk≥bmin使Σbkqk²≥bminΣqk²；qk非负给Σqk²≤q²，而bmin<0翻向，得下界bminq²。q>0等号同时要求仅一家正产且bk=bmin。"
+      ],
+      "preservedQualification": [
+        "混合正负中允许其余有bk0，证明仍覆盖；未遗漏非原问零参数新题。q<a/max|bk|保AC正，不保MC正。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-1:scope-1",
+      "questionId": "index-2019-micro-1",
+      "lessonId": "W-M04-L02",
+      "field": "entries[6]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 16,
+          "path": "资料/证据/handbook-assets/pages/exam-six-16.jpg",
+          "sha256": "8ef2807a6a151e705c90d412007b301378121585c29c55f37b72f65ce3104180",
+          "originalPath": "handbook-assets/pages/exam-six-16.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 17,
+          "path": "资料/证据/handbook-assets/pages/exam-six-17.jpg",
+          "sha256": "eb48d4efd0c12840557c9756641ad2f5d73e6b7067a8a33d3dfb3b6e2b8981ec",
+          "originalPath": "handbook-assets/pages/exam-six-17.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-1:scope-1:o1",
+          "field": "entries[6].outputs[0].teacherResult",
+          "requirement": "技术min(x₁,2x₂)+x₃的成本函数",
+          "reviewedTeacherResultSha256": "8007966e8065fab6bcc6f83ba5f724574cb7065ad22602750cf6b7e36fd9528f",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "C=y min(w1+w2/2,w3)正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-1:scope-1:o2",
+          "field": "entries[6].outputs[1].teacherResult",
+          "requirement": "不同相对要素价格含相等情形的完整成本关系",
+          "reviewedTeacherResultSha256": "a6d90e70c83eb526435e6c810b33dc500dc50d8920c45e301c46ad7b4b4418db",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "便宜配套/便宜x3/同价全部线段配置均正确。"
+        }
+      ],
+      "independentDerivation": [
+        "内层有效量z要求x1≥z、x2≥z/2，正价格最低费(w1+w2/2)z；外层z+x3≥y是线性分配。按两通道单位价比较并在同价保留整段。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-1:scope-2",
+      "questionId": "index-2019-micro-1",
+      "lessonId": "W-M04-L02",
+      "field": "entries[7]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 16,
+          "path": "资料/证据/handbook-assets/pages/exam-six-16.jpg",
+          "sha256": "8ef2807a6a151e705c90d412007b301378121585c29c55f37b72f65ce3104180",
+          "originalPath": "handbook-assets/pages/exam-six-16.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 17,
+          "path": "资料/证据/handbook-assets/pages/exam-six-17.jpg",
+          "sha256": "eb48d4efd0c12840557c9756641ad2f5d73e6b7067a8a33d3dfb3b6e2b8981ec",
+          "originalPath": "handbook-assets/pages/exam-six-17.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-1:scope-2:o1",
+          "field": "entries[7].outputs[0].teacherResult",
+          "requirement": "技术min(x₁+2x₂,x₃)的成本函数",
+          "reviewedTeacherResultSha256": "b1d02e5104dbd7eeb74237d1a481e7c0b0da139300d1e559e7c1a5adc04b6f26",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "C=y[w3+min(w1,w2/2)]正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-1:scope-2:o2",
+          "field": "entries[7].outputs[1].teacherResult",
+          "requirement": "内层替代价格相等与不等时完整成本关系",
+          "reviewedTeacherResultSha256": "2dcb60a5b6e3e9824735acb70fdb87e27f85f07e9bc0a0a5727dca4f5b2b1900",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "相对价两支与同价(t,(y−t)/2,y)全族正确。"
+        }
+      ],
+      "independentDerivation": [
+        "外层配套使x3≥y且x1+2x2≥y；正价下x3=y，另一部分有效单位价格w1与w2/2，分别角点及同价线段。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2020-micro-2:scope-1",
+      "questionId": "index-2020-micro-2",
+      "lessonId": "W-M04-L02",
+      "field": "entries[8]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 27,
+          "path": "资料/证据/handbook-assets/pages/exam-six-27.jpg",
+          "sha256": "e125a7f5b25a22a60b312e70e96cb37163cb2e3fdc91710077bc946b49d37aac",
+          "originalPath": "handbook-assets/pages/exam-six-27.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 28,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-28.png",
+          "sha256": "26071da5cfefba5a015dfe02982429a77b24edc7e28efb4ec53447cc3be0f88f",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-28.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 29,
+          "path": "资料/证据/handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "originalPath": "handbook-assets/pages/exam-six-29.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-2:scope-1:o1",
+          "field": "entries[8].outputs[0].teacherResult",
+          "requirement": "企业成本函数C(w₁,w₂,w₃,y)",
+          "reviewedTeacherResultSha256": "2be2403baafa7121e7035537704bc03d79bb002cbfbb36caf3f662a6018fb462",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "rho<1非零的成本幂公式、rho≥1廉价轴成本均正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-2:scope-1:o2",
+          "field": "entries[8].outputs[1].teacherResult",
+          "requirement": "ρ取值下公式成立的域与退化/线性/非凸分支",
+          "reviewedTeacherResultSha256": "31f7391551a393b802e2f60704e1299e56ccbd0b91fa4210b06825086fd117fa",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "rho负仍内点；rho1同价全线段、rho>1同价仅两轴；完整配置关系正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-2:scope-1:o3",
+          "field": "entries[8].outputs[2].teacherResult",
+          "requirement": "ρ=0时原式未定义的说明",
+          "reviewedTeacherResultSha256": "bf410a3a0e4ddec1105f02b8af18e57f247d3822d6abfe0f91974ac7e37085c4",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "rho0原式不定义，不能以未归一化CES硬报CD。"
+        }
+      ],
+      "independentDerivation": [
+        "令z=min(x2,x3)，正价使x2=x3=z、有效价v=w2+w3。rho<1非零凹技术正内点，从FOC比值x1/z=(w1/v)^(1/(rho−1))与产出等式得到C=y(w1^r+v^r)^(1/r)，r=rho/(rho−1)。用成本价导数独立还原x1,z并对rho=-3,-1,.2,.7代原生产和费用均相符。",
+        "rho>1时范数≤x1+z，费用≥min(w1,v)y，轴端点取等；严格不等式排除同价内部。rho1是线性，rho0既外层除0且无归一化，不存在作者所否定的通常CD极限。"
+      ],
+      "preservedQualification": [
+        "正要素价格与连续非负边界为采用经济域；原rho未限制，卡已完整分域。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2021-micro-3:scope-1",
+      "questionId": "index-2021-micro-3",
+      "lessonId": "W-M04-L03",
+      "field": "entries[9]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 40,
+          "path": "资料/证据/handbook-assets/pages/exam-six-40.jpg",
+          "sha256": "3b92b57e5aaf8a742e2d56a9e77b813fa9e46335fbb74d7362ec4fb811f9c844",
+          "originalPath": "handbook-assets/pages/exam-six-40.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2021-micro-3:scope-1:o1",
+          "field": "entries[9].outputs[0].teacherResult",
+          "requirement": "是否为成本函数的判断",
+          "reviewedTeacherResultSha256": "2edce4cf1eac74b43fa68a944ea8f7b3df6c52ae8bfb52cc7d2b2815dc6acdd6",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "函数可作为成本函数。"
+        },
+        {
+          "outputKey": "index-2021-micro-3:scope-1:o2",
+          "field": "entries[9].outputs[1].teacherResult",
+          "requirement": "若是，说明理由",
+          "reviewedTeacherResultSha256": "16e565ea7abcaf8ec2e08ac63cc7e433f7e13626f031e0fc10a2b6d3799fdf89",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "价格Hessian、联合半负定与一次齐次正确。"
+        },
+        {
+          "outputKey": "index-2021-micro-3:scope-1:o3",
+          "field": "entries[9].outputs[2].teacherResult",
+          "requirement": "若是，求对应的生产函数",
+          "reviewedTeacherResultSha256": "ce33cfacc8675412a78ccd6a912f5833815b98eaa28326ffbe496b0dee550569",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "小根生产函数2/3[x1+x2−√(x1²−x1x2+x2²)]正确。"
+        },
+        {
+          "outputKey": "index-2021-micro-3:scope-1:o4",
+          "field": "entries[9].outputs[3].teacherResult",
+          "requirement": "若不是，说明理由",
+          "reviewedTeacherResultSha256": "f5b1f4128cfa4bb2a685af7c443bb0deb53311538b2798d6a2f864e980c58b5d",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "否定分支不触发，未漏原条件判断。"
+        },
+        {
+          "outputKey": "index-2021-micro-3:scope-1:o5",
+          "field": "entries[9].outputs[4].teacherResult",
+          "requirement": "对应技术的可行分支与适用域",
+          "reviewedTeacherResultSha256": "46eea6d753682de68341491a5417e36bc9f4c6c2f8d62d438c3d3cfe04cfb7d1",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "技术要求xi≥q及4(x1−q)(x2−q)≥q²，零投入边界与大根舍弃正确。"
+        }
+      ],
+      "independentDerivation": [
+        "独立价导得xi=q[1+.5√(wj/wi)]。移去q得s1s2=q²/4；生产可行集合为xi≥q且s1s2≥q²/4。二次方程3q²−4(x1+x2)q+4x1x2=0小根落q≤min xi，大根除全零外不落合法域。",
+        "反向用w1s1+w2s2≥2√(w1w2s1s2)≥q√(w1w2)，再加q(w1+w2)；等号可取，重建恰原成本。价Hessian二次型为负平方，因此不是只查对角。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2026-micro-3:scope-1",
+      "questionId": "index-2026-micro-3",
+      "lessonId": "W-M04-L04",
+      "field": "entries[10]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2026",
+          "page": 2,
+          "path": "资料/证据/handbook-assets/pages/exam2026-2.jpg",
+          "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802"
+        },
+        {
+          "sourceId": "exam2026",
+          "page": 3,
+          "path": "资料/证据/handbook-assets/pages/exam2026-3.jpg",
+          "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2026-micro-3:scope-1:o1",
+          "field": "entries[10].outputs[0].teacherResult",
+          "requirement": "能否画出题述U型AC的判断",
+          "reviewedTeacherResultSha256": "c3fb11b155b162cfeaeb983815b1972985cd5a3ad4a897cce24244e71a49750b",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "常规连续覆盖包络解释下“不能”成立；字面有限曲线特殊解释已保留。"
+        },
+        {
+          "outputKey": "index-2026-micro-3:scope-1:o2",
+          "field": "entries[10].outputs[1].teacherResult",
+          "requirement": "为什么：与每条SAC相切且切点为其最低点的可行性理由",
+          "reviewedTeacherResultSha256": "92e3ca30c69253374e927780b7c19259722d50731105b2f95bda7463065de11e",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "相切及SAC内点最小合给AC′0，连续产量区间全如此不可能严格U型。"
+        },
+        {
+          "outputKey": "index-2026-micro-3:scope-1:o3",
+          "field": "entries[10].outputs[2].teacherResult",
+          "requirement": "用切线斜率说明下降段、最低点、上升段的关系",
+          "reviewedTeacherResultSha256": "ffafe5037c1abb1ad2ce4517340c7d13de505fb7d467e91d2a78be2b95f46a7d",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "下降/最低/上升与SAC侧别的解释在单谷SAC域成立。"
+        }
+      ],
+      "independentDerivation": [
+        "按真实假设分别核相切AC′=SAC′及内点极值SAC′0，若包络切点覆盖区间则AC常数。仅“一组”有限曲线与完整长期包络并非同一假设，作者没有将额外覆盖条件倒写原题。"
+      ],
+      "preservedQualification": [
+        "有限组共同最低点的U型相切曲线只是字面几何例外；正式讲长期成本仍先声明完整包络含义。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-3:scope-1",
+      "questionId": "index-2019-micro-3",
+      "lessonId": "W-M05-L01",
+      "field": "entries[11]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 18,
+          "path": "资料/证据/handbook-assets/pages/exam-six-18.jpg",
+          "sha256": "745985cecfe757cb321a1de032841539b8b274c0dee5c7237fd04047bcaf72e0",
+          "originalPath": "handbook-assets/pages/exam-six-18.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 19,
+          "path": "资料/证据/handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "originalPath": "handbook-assets/pages/exam-six-19.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-3:scope-1:o1",
+          "field": "entries[11].outputs[0].teacherResult",
+          "requirement": "需求函数Q(P)",
+          "reviewedTeacherResultSha256": "b72cdc4f98bcbfad7ca5125be25d2d8844dbae8138ff5bb0fd0ea37aa4bf3747",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "Q=P^(−epsilon)、反需求及积分常数1正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-3:scope-1:o2",
+          "field": "entries[11].outputs[1].teacherResult",
+          "requirement": "由P=1、Q=1确定积分常数",
+          "reviewedTeacherResultSha256": "11caa78b656e12517e1e2b843950d92e82a4159371aeec0937a3eecc2331f99a",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "P1Q1唯一固定需求比例常数。"
+        }
+      ],
+      "independentDerivation": [
+        "价格弹性ODE为dlnQ=−epsilon dlnP，积分后按原锚点定标；不是任意幂函数族。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-3:scope-2",
+      "questionId": "index-2019-micro-3",
+      "lessonId": "W-M05-L01",
+      "field": "entries[12]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 18,
+          "path": "资料/证据/handbook-assets/pages/exam-six-18.jpg",
+          "sha256": "745985cecfe757cb321a1de032841539b8b274c0dee5c7237fd04047bcaf72e0",
+          "originalPath": "handbook-assets/pages/exam-six-18.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 19,
+          "path": "资料/证据/handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "originalPath": "handbook-assets/pages/exam-six-19.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-3:scope-2:o1",
+          "field": "entries[12].outputs[0].teacherResult",
+          "requirement": "最优价格P*",
+          "reviewedTeacherResultSha256": "d312975a5593c6fa9e09a9fa5d0ffeb7bf2da06a6a49f70f9bf3fc6157c4a0da",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "P*=epsilon c/(epsilon−1)正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-3:scope-2:o2",
+          "field": "entries[12].outputs[1].teacherResult",
+          "requirement": "最优产量Q*",
+          "reviewedTeacherResultSha256": "6e5b63184e32ab7c78898a5ab3e31d5ad628afbf9110195b81b6fd0471d425bd",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "Q*=((epsilon−1)/(epsilon c))^epsilon正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-3:scope-2:o3",
+          "field": "entries[12].outputs[2].teacherResult",
+          "requirement": "利润最大化决策",
+          "reviewedTeacherResultSha256": "98e01373432fbeeaae8e8bcd46f3a3b22a39befb63818275ff8ad1b4135b46d1",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "最优利润c^(1−epsilon)k^(epsilon−1)/epsilon正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-3:scope-2:o4",
+          "field": "entries[12].outputs[3].teacherResult",
+          "requirement": "证明所给决策确为最大而非仅驻点",
+          "reviewedTeacherResultSha256": "dc1b48d0ddcb7671d24a20985a5dd081ebc65074558e508284a90e60d3e565a6",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "严格凹总收入减线性成本保证唯一全局最大。"
+        }
+      ],
+      "independentDerivation": [
+        "令k=1−1/epsilon∈(0,1)，利润Q^k−cQ；FOC给Q=(k/c)^epsilon，代回价格与利润。Q0利润0、Q∞利润负无穷，二阶严格负保证全局。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-3:scope-3",
+      "questionId": "index-2019-micro-3",
+      "lessonId": "W-M05-L01",
+      "field": "entries[13]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 18,
+          "path": "资料/证据/handbook-assets/pages/exam-six-18.jpg",
+          "sha256": "745985cecfe757cb321a1de032841539b8b274c0dee5c7237fd04047bcaf72e0",
+          "originalPath": "handbook-assets/pages/exam-six-18.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 19,
+          "path": "资料/证据/handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "originalPath": "handbook-assets/pages/exam-six-19.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-3:scope-3:o1",
+          "field": "entries[13].outputs[0].teacherResult",
+          "requirement": "垄断造成的无谓损失",
+          "reviewedTeacherResultSha256": "3f25f925480b082caa520fc52523e13b4ccaf1830bc24ce8df431f17ff5dfb52",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "DWL的积分及化简式正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-3:scope-3:o2",
+          "field": "entries[13].outputs[1].teacherResult",
+          "requirement": "效率基准与福利差额的计算依据",
+          "reviewedTeacherResultSha256": "70d2b1187e56396602cb54078bce150536e3e0f328b99367f951917d64cf65cf",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "竞争基准Qc=c^(−epsilon)，损失只算未交易净受益正确。"
+        }
+      ],
+      "independentDerivation": [
+        "独立对Q^(−1/epsilon)−c积分，原函数Q^k/k−cQ；代上下限产生作者式。取epsilon2c1独立算面积为.25与卡一致。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2024-micro-3:scope-1",
+      "questionId": "index-2024-micro-3",
+      "lessonId": "W-M05-L01",
+      "field": "entries[14]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2024",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+          "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2024-micro-3:scope-1:o1",
+          "field": "entries[14].outputs[0].teacherResult",
+          "requirement": "CS_c/CS_m",
+          "reviewedTeacherResultSha256": "a57acd05cfbd882f1c6d919d91297a12df7b6c38c9b5455c89cf9de022f9dc23",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "CS_c/CS_m=k^(−alpha−1)正确，原比值方向保真。"
+        }
+      ],
+      "independentDerivation": [
+        "CS(p)=−p^(alpha+1)/(alpha+1)，pc=c、pm=kc，k=alpha/(alpha+1)>1；直接相除得该式。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2024-micro-3:scope-2",
+      "questionId": "index-2024-micro-3",
+      "lessonId": "W-M05-L01",
+      "field": "entries[15]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2024",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+          "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2024-micro-3:scope-2:o1",
+          "field": "entries[15].outputs[0].teacherResult",
+          "requirement": "π_m/CS_c",
+          "reviewedTeacherResultSha256": "7094d225f878ff48be1a97c7be1c8f3e4ae762f34c04baaa51553adc4d758588",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "pi_m/CS_c=k^alpha正确。"
+        }
+      ],
+      "independentDerivation": [
+        "pi_m=(pm−c)pm^alpha=−k^alpha c^(alpha+1)/(alpha+1)；与竞争CS相除，alpha<-1确保面积有限。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-4:scope-1",
+      "questionId": "index-2019-micro-4",
+      "lessonId": "W-M05-L02",
+      "field": "entries[16]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 19,
+          "path": "资料/证据/handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "originalPath": "handbook-assets/pages/exam-six-19.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 20,
+          "path": "资料/证据/handbook-assets/pages/exam-six-20.jpg",
+          "sha256": "4edb763e9df1aebbd73d06088cf7f7429692ca096e64ac592ba16afa3d709517",
+          "originalPath": "handbook-assets/pages/exam-six-20.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-4:scope-1:o1",
+          "field": "entries[16].outputs[0].teacherResult",
+          "requirement": "垄断最优产量q",
+          "reviewedTeacherResultSha256": "cc4266ebd97ea0f2645ae4083dbc1e292cc85fe3eed4f4a46cde472877704d2f",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "企业最优q1正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-4:scope-1:o2",
+          "field": "entries[16].outputs[1].teacherResult",
+          "requirement": "垄断最优质量m",
+          "reviewedTeacherResultSha256": "94b9b38a46fdce8585acc4af5cec682b0eafd7662a348e4d98a3c7e9a7c5f561",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "最优m1/2与利润1/4正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-4:scope-1:o3",
+          "field": "entries[16].outputs[2].teacherResult",
+          "requirement": "联合最大化及可行边界依据",
+          "reviewedTeacherResultSha256": "ea8a7866dad1e3b3baf92822d1ed50fcc86ee6a0be97fdc845fbf5957324a3d8",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "联合全域及q,m非负边界证明正确。"
+        }
+      ],
+      "independentDerivation": [
+        "先对m配方：π=−(m−h/2)²+h²/4，h=q(2−q)；m≥0投影给h+²/4，而q≥0上h最大1仅在q1。q>2选择m0只给0。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-4:scope-2",
+      "questionId": "index-2019-micro-4",
+      "lessonId": "W-M05-L02",
+      "field": "entries[17]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 19,
+          "path": "资料/证据/handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "originalPath": "handbook-assets/pages/exam-six-19.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 20,
+          "path": "资料/证据/handbook-assets/pages/exam-six-20.jpg",
+          "sha256": "4edb763e9df1aebbd73d06088cf7f7429692ca096e64ac592ba16afa3d709517",
+          "originalPath": "handbook-assets/pages/exam-six-20.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-4:scope-2:o1",
+          "field": "entries[17].outputs[0].teacherResult",
+          "requirement": "社会最优产量q",
+          "reviewedTeacherResultSha256": "d3fcd02aada19069bfb4f593d2363aef17619cf18f9e156cd2c668ef9c19239d",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会最优q2正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-4:scope-2:o2",
+          "field": "entries[17].outputs[1].teacherResult",
+          "requirement": "社会最优质量m",
+          "reviewedTeacherResultSha256": "f14d8788ffa5fb645fcdd3ea9d78583194cafa7f2a2015ce70c21ab4e483fdd6",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "最优m1、总剩余1正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-4:scope-2:o3",
+          "field": "entries[17].outputs[2].teacherResult",
+          "requirement": "社会目标及联合最优依据",
+          "reviewedTeacherResultSha256": "565a3acb68192a7d7f54e29f0b6b4b594dc87a187ed7c51dfd1526d2a359ac60",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "积分总受益并联合最大化的全局依据正确。"
+        }
+      ],
+      "independentDerivation": [
+        "W=m(2q−q²/2)−m²，hS=2−(q−2)²/2≤2。优化非负m后最大hS+²/4，峰值1只在q2m1；不混用企业总收入。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-1",
+      "questionId": "index-2025-micro-5",
+      "lessonId": "W-M05-L02",
+      "field": "entries[18]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2025",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2025-micro-5:scope-1:o1",
+          "field": "entries[18].outputs[0].teacherResult",
+          "requirement": "垄断利润最大化的产量条件",
+          "reviewedTeacherResultSha256": "496b2dae69df94f63fb191dd70d925544d4c1a88dca51f6763c819505f0ed98c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "企业正内点MR=c及q0方向条件正确。"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-1:o2",
+          "field": "entries[18].outputs[1].teacherResult",
+          "requirement": "垄断利润最大化的投资条件",
+          "reviewedTeacherResultSha256": "c542cfe9467c8ef5b32a2758edb71ec3185b984c91f1f2be02c36d654752343d",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "正内点−qc′=1及I0方向条件正确。"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-1:o3",
+          "field": "entries[18].outputs[2].teacherResult",
+          "requirement": "利润目标及内点/边界适用说明",
+          "reviewedTeacherResultSha256": "e8586abbbf1f5a63212961438e4e261136e264d869c07854cc568d75fd699873",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "利润函数和仅分别凹不保证联合全局充分的限定正确。"
+        }
+      ],
+      "independentDerivation": [
+        "直接偏导pq−cq−I，交叉−c′非零，联合Hessian是否半负定还须行列式，原“关于q和I均凹”不足以保证。卡没有伪称FOC全局充分。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-2",
+      "questionId": "index-2025-micro-5",
+      "lessonId": "W-M05-L02",
+      "field": "entries[19]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2025",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2025-micro-5:scope-2:o1",
+          "field": "entries[19].outputs[0].teacherResult",
+          "requirement": "社会最优的产量条件",
+          "reviewedTeacherResultSha256": "729f498e2fbc4e6f5411a2bbcb9e23d1a0474720a7844e49e4b69d3a108af85b",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会正内点p=c与q0方向条件正确。"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-2:o2",
+          "field": "entries[19].outputs[1].teacherResult",
+          "requirement": "社会最优的投资条件",
+          "reviewedTeacherResultSha256": "a48f48265f899d22284a7fe1c5e801f81cfcc3a0b6719839d12ff84349bea310",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会投资内点−qc′=1与I0方向条件正确。"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-2:o3",
+          "field": "entries[19].outputs[2].teacherResult",
+          "requirement": "社会总剩余目标",
+          "reviewedTeacherResultSha256": "7d08bd1c4b8e95a03e2e67909cfed67836edb64fbd2f4c4a579bef789e15d123",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会目标为反需求积分减cq−I正确。"
+        }
+      ],
+      "independentDerivation": [
+        "对积分社会收益与成本分别求偏导，投资对给定q的边际收益与企业相同，但社会产量边际收益为p而非MR。需全域候选/边界比较的限定保留。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2023-micro-2:scope-1",
+      "questionId": "index-2023-micro-2",
+      "lessonId": "W-M05-L03",
+      "field": "entries[20]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 61,
+          "path": "资料/证据/handbook-assets/pages/exam-six-61.jpg",
+          "sha256": "a16ad865f6e5ae21fe7aafb32e39db97ca58927489f7491891812bb3cc653eea",
+          "originalPath": "handbook-assets/pages/exam-six-61.jpg",
+          "viewedByAuthor": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-2:scope-1:o1",
+          "field": "entries[20].outputs[0].teacherResult",
+          "requirement": "证明s/p=−1/e",
+          "reviewedTeacherResultSha256": "aaeed289403458cdc93f7bf445d08dff34d9c422cca453768e813de0eb1dd8fa",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "目标效率处s/p=−1/e正确，并未无条件承诺全域实施。"
+        }
+      ],
+      "independentDerivation": [
+        "政府目标W′=P−C′；在目标MC=P，企业含单位补贴FOC为P+QP′+s=MC，故s=−QP′，除P并用有符号弹性e得原式。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2023-micro-2:scope-2",
+      "questionId": "index-2023-micro-2",
+      "lessonId": "W-M05-L03",
+      "field": "entries[21]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 61,
+          "path": "资料/证据/handbook-assets/pages/exam-six-61.jpg",
+          "sha256": "a16ad865f6e5ae21fe7aafb32e39db97ca58927489f7491891812bb3cc653eea",
+          "originalPath": "handbook-assets/pages/exam-six-61.jpg",
+          "viewedByAuthor": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-2:scope-2:o1",
+          "field": "entries[21].outputs[0].teacherResult",
+          "requirement": "判断一次性补贴是否能够达到题给政府目标",
+          "reviewedTeacherResultSha256": "d2444c794bb147d67c4d47b68e44223ceb5ed367c6116dab81cf9b7e13d71a32",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "纯固定额补贴一般不能纠正既有垄断边际限产正确。"
+        },
+        {
+          "outputKey": "index-2023-micro-2:scope-2:o2",
+          "field": "entries[21].outputs[1].teacherResult",
+          "requirement": "解释上述判断的原因",
+          "reviewedTeacherResultSha256": "8b5bcca8a24783a857b5f62f9b3fd7860c4cbf835a635cd9590e1062e232db68",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "利润排序完全不变而非仅FOC不变的证明正确。"
+        }
+      ],
+      "independentDerivation": [
+        "任意两同一经营选择Q,Q′，加固定M后的利润差等于原差，argmax集合不变；进入/存续和原已效率的特殊情形已明确分开。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2025-micro-4:scope-1",
+      "questionId": "index-2025-micro-4",
+      "lessonId": "W-M05-L04",
+      "field": "entries[22]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2025",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2025-4.jpg",
+          "sha256": "8ac4711b99fc6bd2ffa7111a67f673b73c9659288cbb7249b0603bd9cc3a7a91"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2025-micro-4:scope-1:o1",
+          "field": "entries[22].outputs[0].teacherResult",
+          "requirement": "证明向消费者或生产者征收相同从量税时均衡消费量不变",
+          "reviewedTeacherResultSha256": "466f018081813ab79c466e6d6c9c2c992bf6308b4e78003a47b4117672b03886",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "两个征税对象对应同一均衡数量集合正确。"
+        },
+        {
+          "outputKey": "index-2025-micro-4:scope-1:o2",
+          "field": "entries[22].outputs[1].teacherResult",
+          "requirement": "两种征收方式的消费者支付价和生产者实收价",
+          "reviewedTeacherResultSha256": "9aad5f085458d3e43e50307838c66f5750627af24dd5cfb3248115a1e2e33030",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "消费者付价与厂商实收价变换正确。"
+        },
+        {
+          "outputKey": "index-2025-micro-4:scope-1:o3",
+          "field": "entries[22].outputs[2].teacherResult",
+          "requirement": "两者相同均衡条件及多重均衡时的集合解释",
+          "reviewedTeacherResultSha256": "dfaea826466f6fee4f7c6618678cdb9a083f6ca6003461ebdcc5857dc6423f1e",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "以v=p+t的双射处理多重均衡，不伪造唯一性正确。"
+        }
+      ],
+      "independentDerivation": [
+        "无论法定纳税者，实际税楔pc−ps=t，出清x(pc)=y(ps)。将两种标价一一转换即可，原题不是税前税后量相同命题。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2026-micro-4:scope-1",
+      "questionId": "index-2026-micro-4",
+      "lessonId": "W-M05-L05",
+      "field": "entries[23]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2026",
+          "page": 3,
+          "path": "资料/证据/handbook-assets/pages/exam2026-3.jpg",
+          "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485"
+        },
+        {
+          "sourceId": "exam2026",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2026-micro-4:scope-1:o1",
+          "field": "entries[23].outputs[0].teacherResult",
+          "requirement": "dπ*(a)/da的表达",
+          "reviewedTeacherResultSha256": "25fb62634a618977c60850411501d52e7705ce7acec34dcb899309a833a65cc7",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "dπ*/da=q*m cqa/(m−cqq x′)−ca正确。"
+        },
+        {
+          "outputKey": "index-2026-micro-4:scope-1:o2",
+          "field": "entries[23].outputs[1].teacherResult",
+          "requirement": "结合企业最优、内生价格反应与市场出清展开表达",
+          "reviewedTeacherResultSha256": "53f75093a5e51f4167ee822dc983bf180512c984beefbcf13526e30ee204c806",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "内生价格反应与包络消项公式正确。"
+        },
+        {
+          "outputKey": "index-2026-micro-4:scope-1:o3",
+          "field": "entries[23].outputs[2].teacherResult",
+          "requirement": "说明边际利润变化符号不能仅由c_a>0确定",
+          "reviewedTeacherResultSha256": "12c85abea944055f32943e0b0f0469160ad392e43bb370fd196f9739e9164212",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "ca>0不能单独定利润导数符号正确。"
+        }
+      ],
+      "independentDerivation": [
+        "在采用内点C2正则域，联立dp=cqq dq+cqa da、m dq=x′dp解dp/da；利润全微分的(p−cq)dq消失。cqq≥0、x′<0使分母正，包括cqq0。"
+      ],
+      "preservedQualification": [
+        "原只说可微，C2及内点是本显式公式的采用正则域；边界/二阶不存在时使用包络方向式q dp−ca，不能无条件硬套。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-5:scope-1",
+      "questionId": "index-2018-micro-5",
+      "lessonId": "W-M05-L06",
+      "field": "entries[24]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam-six-8.jpg",
+          "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+          "originalPath": "handbook-assets/pages/exam-six-8.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-5:scope-1:o1",
+          "field": "entries[24].outputs[0].teacherResult",
+          "requirement": "用供给原理解释题引住房制度政策",
+          "reviewedTeacherResultSha256": "d19bab9182e5c9f962b8c7238c78c327a9a7d4c7d51ce7423efca84a9b9e5992",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "住房服务有效供给机制解释与原引文相符。"
+        },
+        {
+          "outputKey": "index-2018-micro-5:scope-1:o2",
+          "field": "entries[24].outputs[1].teacherResult",
+          "requirement": "用需求原理解释题引住房制度政策",
+          "reviewedTeacherResultSha256": "5e4e380e65ffc6487bf9a05bddbcdfea12de56292bbd28ff0425e721b4da0f51",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "购房投资需求及租购替代解释与原引文相符。"
+        },
+        {
+          "outputKey": "index-2018-micro-5:scope-1:o3",
+          "field": "entries[24].outputs[2].teacherResult",
+          "requirement": "解释主体供给、多渠道保障、租购并举与住有所居之间的机制联系",
+          "reviewedTeacherResultSha256": "d75b1647efd258eec978a6e8c73be77bf2a4f7b5b92a0e993ae982cbad215296",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "多主体、多渠道、租购并举联系居住可得性，未编实效或评分。"
+        }
+      ],
+      "independentDerivation": [
+        "核其供需方向均有其余条件固定限定，并将商品买卖和租赁两市场分开；未沿参考解“需求旺盛必高于均衡”的错误论述。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-3:scope-1",
+      "questionId": "index-2018-micro-3",
+      "lessonId": "W-M06-L01",
+      "field": "entries[25]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "originalPath": "handbook-assets/pages/exam-six-4.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "originalPath": "handbook-assets/pages/exam-six-5.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-3:scope-1:o1",
+          "field": "entries[25].outputs[0].teacherResult",
+          "requirement": "纳什均衡点及其解释",
+          "reviewedTeacherResultSha256": "b481a484b0cc4a651efc91ce9aebbcb13f9fed75c503de61d877644cc08f23c7",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "纯NE为a+b100全线加(100,100)正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-3:scope-1:o2",
+          "field": "entries[25].outputs[1].teacherResult",
+          "requirement": "逐人单边偏离检验",
+          "reviewedTeacherResultSha256": "be84ff4faed6ed7bff49f5f8f952e550995e95d3f5b01caf93b772059c6a67d0",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "全域逐人BR与端点偏离检验正确。"
+        }
+      ],
+      "independentDerivation": [
+        "对b<100，唯一BR100−b；对b100，所有a收益0均是BR。交叉即全线与高和角点；其他区域至少一人可改至正的100−对手而获利。"
+      ],
+      "preservedQualification": [
+        "原数域未写整数，实数解释已明示；整数解释只留整数行动，纯集相同形式。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-3:scope-2",
+      "questionId": "index-2018-micro-3",
+      "lessonId": "W-M06-L01",
+      "field": "entries[26]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "originalPath": "handbook-assets/pages/exam-six-4.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "originalPath": "handbook-assets/pages/exam-six-5.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-3:scope-2:o1",
+          "field": "entries[26].outputs[0].teacherResult",
+          "requirement": "是否还有其他均衡点的判断",
+          "reviewedTeacherResultSha256": "b11d4a9145ff0d588ff5538d2a75e7fcaa567695bb19de05945ae0f1ba65629b",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "还有非退化混合均衡的判断正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-3:scope-2:o2",
+          "field": "entries[26].outputs[1].teacherResult",
+          "requirement": "对应原因",
+          "reviewedTeacherResultSha256": "3ba065db6d658028970c663f764b97484e86470881e20d4caccf9acdd1a0b754",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "给出的正收益及零收益CDF类具有必要性与充分性。"
+        },
+        {
+          "outputKey": "index-2018-micro-3:scope-2:o3",
+          "field": "entries[26].outputs[2].teacherResult",
+          "requirement": "未列区域和端点的遗漏检查",
+          "reviewedTeacherResultSha256": "1029c7edaadef33966dd8946c3c6313400e6b363a696e10b8e3a973725b8bdf3",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "原子、间隙、非对称及0/100端点均已覆盖。"
+        }
+      ],
+      "independentDerivation": [
+        "期望收益为z Fj(100−z)，是紧行动集上的上半连续函数，故最优集合闭；混合NE支撑内各点都获最优收益。正收益迫ai>0。若bi+aj>100，靠近bi的支撑收益0矛盾；若bi+aj<100，对方最小报告可小幅上调而保持必胜矛盾。故bi+aj100，最低报告ai必胜且收益ai，所以ui=ai。",
+        "对任意z∈[ai,bi]，无偏离当且仅当Fj(100−z)≤ai/z；在支撑必须取等。z<ai最多得z，z>bi胜率0，故作者CDF界在相应区间已覆盖全部行动，支撑等式又给充分性。端点等式迫最小点正原子，与任意允许间隙兼容。",
+        "若一方u0，对手在100以下任一点正累计概率都会使某正z获正收益，故对手纯100。该对手偏离收益z F(100−z)必须≤100F0，恰等价作者零收益类全域界；交换两人覆盖全部至少一方0情形。两点显式族用各阈值分段验算，不依赖抽样证明。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2020-micro-4:scope-1",
+      "questionId": "index-2020-micro-4",
+      "lessonId": "W-M06-L02",
+      "field": "entries[27]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 29,
+          "path": "资料/证据/handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "originalPath": "handbook-assets/pages/exam-six-29.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 30,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "sha256": "447415660ab1229d1ea80fe4795faf4087560d7a1b4d32b348c0f6b76ce231d7",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 31,
+          "path": "资料/证据/handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "originalPath": "handbook-assets/pages/exam-six-31.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-4:scope-1:o1",
+          "field": "entries[27].outputs[0].teacherResult",
+          "requirement": "价格差限制的经济学含义",
+          "reviewedTeacherResultSha256": "11040cb05fc294f2ef30265d2e17f4abb5bc33ddfdc56e6b2ca17040ba5982a0",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "内点价差含义与无差异位置正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-1:o2",
+          "field": "entries[27].outputs[1].teacherResult",
+          "requirement": "联系内部无差异消费者与两店均有需求",
+          "reviewedTeacherResultSha256": "ea9c5d8cad30aa44995f2ecdb85c8c8d4c5ac92d427d680ea5d365acc7dd4f3c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "两商需求/端点含义正确。"
+        }
+      ],
+      "independentDerivation": [
+        "原二次交通成本相等消去x²，得xhat=(b+p2−p1)/(2b)；均匀分布量为位置，截到0和1。价差严格小b恰给内点。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2020-micro-4:scope-2",
+      "questionId": "index-2020-micro-4",
+      "lessonId": "W-M06-L02",
+      "field": "entries[28]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 29,
+          "path": "资料/证据/handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "originalPath": "handbook-assets/pages/exam-six-29.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 30,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "sha256": "447415660ab1229d1ea80fe4795faf4087560d7a1b4d32b348c0f6b76ce231d7",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 31,
+          "path": "资料/证据/handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "originalPath": "handbook-assets/pages/exam-six-31.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-4:scope-2:o1",
+          "field": "entries[28].outputs[0].teacherResult",
+          "requirement": "商店1需求函数",
+          "reviewedTeacherResultSha256": "06e8c7ad2b1f33d10ceb537f8299eb0b817799e5489bdb1e0a1510af4924fece",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "D1内点式正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-2:o2",
+          "field": "entries[28].outputs[1].teacherResult",
+          "requirement": "商店2需求函数",
+          "reviewedTeacherResultSha256": "969f9c908103f7e3e82b81ed0b9af2ebf63980a43f39fd026e7aa9b92ef31bac",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "D2内点式正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-2:o3",
+          "field": "entries[28].outputs[2].teacherResult",
+          "requirement": "无差异消费者位置与需求有效范围",
+          "reviewedTeacherResultSha256": "835365522035a24421ed0b2b935463293bc7b92357f78fadb8ad2f6d24809850",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "全域clip及边界分支正确。"
+        }
+      ],
+      "independentDerivation": [
+        "原二次交通成本相等消去x²，得xhat=(b+p2−p1)/(2b)；均匀分布量为位置，截到0和1。价差严格小b恰给内点。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2020-micro-4:scope-3",
+      "questionId": "index-2020-micro-4",
+      "lessonId": "W-M06-L02",
+      "field": "entries[29]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 29,
+          "path": "资料/证据/handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "originalPath": "handbook-assets/pages/exam-six-29.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 30,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "sha256": "447415660ab1229d1ea80fe4795faf4087560d7a1b4d32b348c0f6b76ce231d7",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 31,
+          "path": "资料/证据/handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "originalPath": "handbook-assets/pages/exam-six-31.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-4:scope-3:o1",
+          "field": "entries[29].outputs[0].teacherResult",
+          "requirement": "商店1均衡价格",
+          "reviewedTeacherResultSha256": "2fbb72a314da21f0b663559d9f30fdcab579eae821e094e12a58acd110e19e48",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "p1*=c+b正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-3:o2",
+          "field": "entries[29].outputs[1].teacherResult",
+          "requirement": "商店2均衡价格",
+          "reviewedTeacherResultSha256": "88fdf320860d7830754115732bd6008da3dcad6c82c7a10b22d625337db6a665",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "p2*=c+b正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-3:o3",
+          "field": "entries[29].outputs[2].teacherResult",
+          "requirement": "最优反应与偏离/需求域核验",
+          "reviewedTeacherResultSha256": "89c75274aae44365e019f56dccf6fdde3630a9f25ec57183fe36909d7ab77b9c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "给定对方均衡时全部实价格域偏离不改进，未仅核局部FOC。"
+        }
+      ],
+      "independentDerivation": [
+        "给对方c+b：自己≤c只能非正利润；[c,c+2b]利润为(p−c)(c+2b−p)/(2b)，顶点c+b值b/2；更高无需求。两BR联立唯一内点候选并通过全域检验。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2020-micro-4:scope-4",
+      "questionId": "index-2020-micro-4",
+      "lessonId": "W-M06-L02",
+      "field": "entries[30]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 29,
+          "path": "资料/证据/handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "originalPath": "handbook-assets/pages/exam-six-29.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 30,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "sha256": "447415660ab1229d1ea80fe4795faf4087560d7a1b4d32b348c0f6b76ce231d7",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 31,
+          "path": "资料/证据/handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "originalPath": "handbook-assets/pages/exam-six-31.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-4:scope-4:o1",
+          "field": "entries[30].outputs[0].teacherResult",
+          "requirement": "商店1均衡利润",
+          "reviewedTeacherResultSha256": "1327aca7f5979e295465d9e6e07112802a26781fda8a58d27184ba02c2c9a563",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "店1利润b/2正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-4:o2",
+          "field": "entries[30].outputs[1].teacherResult",
+          "requirement": "商店2均衡利润",
+          "reviewedTeacherResultSha256": "f0c1985ef8da2f67d1d30dd78730faa74841004f37e8196d32812ad90126e45c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "店2利润b/2正确。"
+        }
+      ],
+      "independentDerivation": [
+        "均衡每家量1/2、单位毛利b，直接回代收入减成本，需求及总量归一化无漏因子。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-3:scope-1",
+      "questionId": "index-2022-micro-3",
+      "lessonId": "W-M06-L03",
+      "field": "entries[31]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "originalPath": "handbook-assets/pages/exam-six-49.jpg",
+          "authorViewed": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "originalPath": "handbook-assets/pages/exam-six-50.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-3:scope-1:o1",
+          "field": "entries[31].outputs[0].teacherResult",
+          "requirement": "垄断情况下第一期产量q₁",
+          "reviewedTeacherResultSha256": "89a817b4788a9b01afe6fa289db9303c53707870cafdb29d9061692e0bf5b0fb",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "q1M=max(0,(a−c)/(2b−lambda))正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-3:scope-1:o2",
+          "field": "entries[31].outputs[1].teacherResult",
+          "requirement": "垄断情况下第二期产量q₂",
+          "reviewedTeacherResultSha256": "d52ab9d0a1d68e248571499720f4a72413b0349221819a299331e5383fb4f01c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "q2M同值正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-3:scope-1:o3",
+          "field": "entries[31].outputs[2].teacherResult",
+          "requirement": "第二期学习成本对第一期选择的内生影响",
+          "reviewedTeacherResultSha256": "9429b2d7bdba16e3a483103478a709b855c9d38e0e47b86bb4621282e6a49997",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "第一期对后期学习收益lambda q2已保留。"
+        }
+      ],
+      "independentDerivation": [
+        "总利润=(a−c)(q1+q2)−b(q1²+q2²)+lambda q1q2；Hessian特征−2b±lambda均负。正分子时对称FOC给解，非正分子时所有非负方向线性非正且二次严格负，唯一全零。逆推与联合可承诺求解在同一动态主体无冲突。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-3:scope-2",
+      "questionId": "index-2022-micro-3",
+      "lessonId": "W-M06-L03",
+      "field": "entries[32]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "originalPath": "handbook-assets/pages/exam-six-49.jpg",
+          "authorViewed": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "originalPath": "handbook-assets/pages/exam-six-50.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-3:scope-2:o1",
+          "field": "entries[32].outputs[0].teacherResult",
+          "requirement": "帕累托最优下第一期产量q₁",
+          "reviewedTeacherResultSha256": "be28355e52f800d2c3246294184383ba4c565d76d9cb674f7191006b12bd97de",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会q1S=max(0,(a−c)/(b−lambda))正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-3:scope-2:o2",
+          "field": "entries[32].outputs[1].teacherResult",
+          "requirement": "帕累托最优下第二期产量q₂",
+          "reviewedTeacherResultSha256": "e740d6ec5c77a1dc54d1a4bb27d7c1914dba63f878fd31addb681573d95065ca",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "q2S同值正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-3:scope-2:o3",
+          "field": "entries[32].outputs[2].teacherResult",
+          "requirement": "社会目标中的跨期学习收益",
+          "reviewedTeacherResultSha256": "4e23ab99b39f9e4b9d1ded1f6a966cee0153d3a4f9353626aa6284d231e47526",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "反需求积分并计学习交叉收益的社会目标正确。"
+        }
+      ],
+      "independentDerivation": [
+        "总受益积分把每期二次系数变b/2；真实第二期成本含−lambda q1q2。Hessian−b±lambda负定，解两FOC即对称分母b−lambda；这纠正参考解漏学习项。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-3:scope-3",
+      "questionId": "index-2022-micro-3",
+      "lessonId": "W-M06-L03",
+      "field": "entries[33]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "originalPath": "handbook-assets/pages/exam-six-49.jpg",
+          "authorViewed": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "originalPath": "handbook-assets/pages/exam-six-50.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-3:scope-3:o1",
+          "field": "entries[33].outputs[0].teacherResult",
+          "requirement": "政府是否会要求厂商第一期增加产量",
+          "reviewedTeacherResultSha256": "336cceaf0065d5ee261c57c7918847e97fdaf5e8e2c7aa4066cd64048ed49dc8",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "a>c时应提高第一期量，a≤c不严格提高的分支正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-3:scope-3:o2",
+          "field": "entries[33].outputs[1].teacherResult",
+          "requirement": "上述判断的原因",
+          "reviewedTeacherResultSha256": "5eb258bd9698a2d7fe4117c578f899e0c7d822e7d456d675a7a82f71163d848d",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "生产外部学习收益与限产纠偏的机制解释正确。"
+        }
+      ],
+      "independentDerivation": [
+        "主域b>lambda>0给b−lambda<2b−lambda，正分子时社会量严格大；非正分子两者0。没有擅加价格或成本非负的新可行域。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-3",
+      "questionId": "index-2025-micro-5",
+      "lessonId": "W-M06-L04",
+      "field": "entries[34]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2025",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2025-micro-5:scope-3:o1",
+          "field": "entries[34].outputs[0].teacherResult",
+          "requirement": "政府所定投资是否低于社会最优水平的判断",
+          "reviewedTeacherResultSha256": "5012847320445ca6881cd466a2b9a481bf2237acd4f4011a6d4a82188a767c4c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "原条件不足以定政府投资必低于社会最优，两个相反方向全局反例成立。"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-3:o2",
+          "field": "entries[34].outputs[1].teacherResult",
+          "requirement": "政府目标、企业产量反应及判断依据",
+          "reviewedTeacherResultSha256": "4e575073bcbdb2ec81e3e484cadf802f09c906a1ce3c9cdbb9d5b0e951994c84",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "政府全导数含[p−c]qM′，以及正确企业反应和原条件限定均成立。"
+        }
+      ],
+      "independentDerivation": [
+        "独立从G(I)=W(qM(I),I)链式求得G′=(p−c)qM′−qM c′−1。收入单维凹不杀掉第一项，不能用企业包络删掉社会目标的产量效应。",
+        "高投资例独立重算p′全负、MR′=−(q−1)²−1/60全负，c′=−E/2、c″5E，故满足原分别凹。先优化社会I(q)得两段导数；q0=2e^−.1，末端正、后段导数严格降且q2零，唯一(qS,IS)=(2,.01)。",
+        "将G′乘正D重建多项式分子，精确得到作者N；在q=(3+t)/4区间的7个Bernstein系数逐一符号重算均等于作者值且正。于是I≤.01全部G′正；I∞时企业量有界而G→−∞，真实全局Ig存在且全部>.01。不是只用G′(.01)>0。",
+        "低投资例独立得qM=(41−E)/40及G′=123E/160−3E²/160−1。在0<E≤e^.1<10/9该式递增而上端仍负，故全域Ig0。社会两段约化导数给同样唯一IS.01。两个例子的c始终正且c′<0、c″>0、企业对q及I均凹，最优q处价格正；大q价若限非负，所有所用最优点仍在合法正价域，截断不推翻反例。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2019-micro-5:scope-1",
+      "questionId": "index-2019-micro-5",
+      "lessonId": "W-M07-L01",
+      "field": "entries[35]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 20,
+          "path": "资料/证据/handbook-assets/pages/exam-six-20.jpg",
+          "sha256": "4edb763e9df1aebbd73d06088cf7f7429692ca096e64ac592ba16afa3d709517",
+          "originalPath": "handbook-assets/pages/exam-six-20.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 21,
+          "path": "资料/证据/handbook-assets/pages/exam-six-21.jpg",
+          "sha256": "e45e31ab05c47a64f5253e4cbab561d47520cdd836f06790b2528291206f2207",
+          "originalPath": "handbook-assets/pages/exam-six-21.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o1",
+          "field": "entries[35].outputs[0].teacherResult",
+          "requirement": "投标人1的均衡投标函数b₁(v₁)",
+          "reviewedTeacherResultSha256": "dfd31dc4c06e82e907271361c1a679c61081944fccdb3bd980054582bed5c46f",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "b1=v1/2为BNE策略正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o2",
+          "field": "entries[35].outputs[1].teacherResult",
+          "requirement": "投标人2的均衡投标函数b₂(v₂)",
+          "reviewedTeacherResultSha256": "6fa75b4006147b638e405e6a7124835e7ca542c0c57eeb8baca3fc8e76356d36",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "b2=v2/2为BNE策略正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o3",
+          "field": "entries[35].outputs[2].teacherResult",
+          "requirement": "胜率与期望收益下最优偏离检验",
+          "reviewedTeacherResultSha256": "ed0d0c57a3c5f7ddf1a87d8d3780af05d18eb255c8533c3bf501c7ae055d668a",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "全报价域最佳反应证明正确。"
+        },
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o4",
+          "field": "entries[35].outputs[3].teacherResult",
+          "requirement": "题给边界和策略正则性满足情况",
+          "reviewedTeacherResultSha256": "afdebdc43485b0b75f78a72ff0ae8b27dba68f7a91b7931b2629da55a6c09d55",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "正则性、0/1类型边界与不扩大唯一性声称正确。"
+        }
+      ],
+      "independentDerivation": [
+        "给定对方报价v/2，偏离z∈[0,.5]收益2z(v−z)=v²/2−2(z−v/2)²；z>.5收益v−z≤v−.5≤v²/2；负报价至多0。故候选无需借对称假设即可被独立全域验证。原问求策略非要求证明所有非对称均衡唯一。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2020-micro-5:scope-1",
+      "questionId": "index-2020-micro-5",
+      "lessonId": "W-M07-L02",
+      "field": "entries[36]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 31,
+          "path": "资料/证据/handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "originalPath": "handbook-assets/pages/exam-six-31.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 32,
+          "path": "资料/证据/handbook-assets/pages/exam-six-32.jpg",
+          "sha256": "a6cc75b578ee16ccfdad364cf50fe51d12e5c760ffbf88800a05e5c1ea2060c8",
+          "originalPath": "handbook-assets/pages/exam-six-32.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-5:scope-1:o1",
+          "field": "entries[36].outputs[0].teacherResult",
+          "requirement": "最优计划1的数量q₁",
+          "reviewedTeacherResultSha256": "6586c59ff1b9f9bf6fcaf5c0ffcb42db3f064a9fa9dcfe554c1676c3221531be",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "低型q2正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-5:scope-1:o2",
+          "field": "entries[36].outputs[1].teacherResult",
+          "requirement": "最优计划1的总付费T₁",
+          "reviewedTeacherResultSha256": "b82ec41f8c605cc4eb06661bc2294fe1376a25661df1ebfcab66f66f1d8113c9",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "低型T14正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-5:scope-1:o3",
+          "field": "entries[36].outputs[2].teacherResult",
+          "requirement": "最优计划2的数量q₂",
+          "reviewedTeacherResultSha256": "5d7957b90fda9a8e6075c070eb9106de55b419cd80ea1321b5a9fd21c035383e",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "高型q6正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-5:scope-1:o4",
+          "field": "entries[36].outputs[3].teacherResult",
+          "requirement": "最优计划2的总付费T₂",
+          "reviewedTeacherResultSha256": "e9b3ecb9bd5cccf43fda82c1b06b3c578556f6dfc84fea84540913e984462b19",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "高型T38正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-5:scope-1:o5",
+          "field": "entries[36].outputs[4].teacherResult",
+          "requirement": "类型自选择与参与可行性",
+          "reviewedTeacherResultSha256": "454c9913128f8e8a5f28c404fb1bc440a3a526f309083e77abfb9ebdbcdef8e2",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "四IR/IC、H无差异的弱实施条件正确。"
+        },
+        {
+          "outputKey": "index-2020-micro-5:scope-1:o6",
+          "field": "entries[36].outputs[5].teacherResult",
+          "requirement": "相对其他可行菜单的利润最大化依据",
+          "reviewedTeacherResultSha256": "12bd7ef2129a5ea4fd6e74b5189d336dd0682296ec77edb6b1a08e3840abb974",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "全可行菜单利润上界20且该菜单取到，严格IC时仅上确界的限定正确。"
+        }
+      ],
+      "independentDerivation": [
+        "低IR给TL≤VL(qL)，高IC给TH≤VH(qH)−VH(qL)+TL。相加减总成本4(qH+qL)得利润≤6qH−qH²/2+2qL−qL²/2≤20；等号数量6和2并取付款38与14，直接验四约束。低型排除或高型排除等所有满足IR/IC的菜单均被上界包含。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-4:scope-4",
+      "questionId": "index-2018-micro-4",
+      "lessonId": "W-M07-L03",
+      "field": "entries[37]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "originalPath": "handbook-assets/pages/exam-six-5.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 6,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "sha256": "db29761d4d18fa892a881145ef60766fef855cda8b61c506b774ff540840e894",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 7,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "sha256": "b87fd61114e9090f9fa573a5eb8e6863085ea9070380bb9aedd543fa83d20747",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam-six-8.jpg",
+          "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+          "originalPath": "handbook-assets/pages/exam-six-8.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-4:scope-4:o1",
+          "field": "entries[37].outputs[0].teacherResult",
+          "requirement": "薪酬设计的描述",
+          "reviewedTeacherResultSha256": "f21fe5a89e6b08400cafcbfec6bb854ebaf9551efa77c407190ff1a5fd9451a4",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "线性合约角色与时序正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-4:scope-4:o2",
+          "field": "entries[37].outputs[1].teacherResult",
+          "requirement": "股东选择对象与目标",
+          "reviewedTeacherResultSha256": "6cfc775cd8b0e8d155c9b857d96be061b3c8c7fa0522b5e07e5836cfc668b55c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "股东选b、严格正F并最大化期望净收入正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-4:scope-4:o3",
+          "field": "entries[37].outputs[2].teacherResult",
+          "requirement": "经理参与约束",
+          "reviewedTeacherResultSha256": "94bf5f8f08bc51873190f49c77c446d5353c6077f1926e95fea28f3ed976c9b3",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "参与条件是CE≥x0而非CE≥保留效用指数值，正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-4:scope-4:o4",
+          "field": "entries[37].outputs[3].teacherResult",
+          "requirement": "经理努力激励相容约束",
+          "reviewedTeacherResultSha256": "01520879800eb122096cb7d9d547fea251aa5ea55cd2d6cab0f8bba43cbda967",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "经理BR=max(b,0)，正分支a=b正确。"
+        }
+      ],
+      "independentDerivation": [
+        "正态工资净努力成本均值ba+F−a²/2、方差b²sigma²；CARA正态矩母函数给CE均值−rho方差/2。经理最大化ba−a²/2，股东风险中性目标(1−b)a−F。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-4:scope-5",
+      "questionId": "index-2018-micro-4",
+      "lessonId": "W-M07-L03",
+      "field": "entries[38]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "originalPath": "handbook-assets/pages/exam-six-5.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 6,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "sha256": "db29761d4d18fa892a881145ef60766fef855cda8b61c506b774ff540840e894",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 7,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "sha256": "b87fd61114e9090f9fa573a5eb8e6863085ea9070380bb9aedd543fa83d20747",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam-six-8.jpg",
+          "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+          "originalPath": "handbook-assets/pages/exam-six-8.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-4:scope-5:o1",
+          "field": "entries[38].outputs[0].teacherResult",
+          "requirement": "最佳激励合同中的b",
+          "reviewedTeacherResultSha256": "a7f44ce7ada8d3cca7390db97dbe2f3f74eac131c5fe8376bc2c3379f17adb8c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "可达最优仅在x0>(1−r)/[2(1+r)²]时b=1/(1+r)，阈值与严格性正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-4:scope-5:o2",
+          "field": "entries[38].outputs[1].teacherResult",
+          "requirement": "最佳激励合同中的F",
+          "reviewedTeacherResultSha256": "68dd63c1d2c62ac3d9997d9754df711448cd0b46d60c0440cc28f8ea500a4e95",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "存在域F=x0−(1−r)/[2(1+r)²]；其他域F0松弛解及逼近序列正确。"
+        },
+        {
+          "outputKey": "index-2018-micro-4:scope-5:o3",
+          "field": "entries[38].outputs[2].teacherResult",
+          "requirement": "方案在ρσ²<1及F>0等题面限制下的可行性与最优性",
+          "reviewedTeacherResultSha256": "652736414392d8aa10225a0e81593bbcedfb64503ee7b6b12f2aec14c7ee59f9",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "闭域全局最优若F0则严格F>0无最大，含临界等号，正确。"
+        }
+      ],
+      "independentDerivation": [
+        "a=b≥0后CE=F+d b²，d=(1−r)/2>0。对给定b最小闭域F=max(0,x0−d b²)；目标分为b−b²或b−(1+r)b²/2−x0，两峰分别.5及bU。交接B=√(max(x0,0)/d)给bR=clip(B,.5,bU)。",
+        "若B>bU则最优处F正可达；B≤bU闭域唯一最优F0，对任何实际F>0都严格低于闭域峰，但同bR取epsilon可逼近，故只有上确界。r0、x0非正和两个切换边界另核；以18组数值辅助复查，不用网格代解析。负b在a0分支不优于正激励分支。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2018-micro-4:scope-6",
+      "questionId": "index-2018-micro-4",
+      "lessonId": "W-M07-L03",
+      "field": "entries[39]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "originalPath": "handbook-assets/pages/exam-six-5.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 6,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "sha256": "db29761d4d18fa892a881145ef60766fef855cda8b61c506b774ff540840e894",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 7,
+          "path": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "sha256": "b87fd61114e9090f9fa573a5eb8e6863085ea9070380bb9aedd543fa83d20747",
+          "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam-six-8.jpg",
+          "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+          "originalPath": "handbook-assets/pages/exam-six-8.jpg",
+          "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2018-micro-4:scope-6:o1",
+          "field": "entries[39].outputs[0].teacherResult",
+          "requirement": "最佳合同下A的最优努力程度",
+          "reviewedTeacherResultSha256": "670e5a6645144ab0e012fecdf3521bcb57e92dda014f8d1da08d7a4a0676b440",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "最优合同存在时a=1/(1+r)，否则最佳合同下努力无可达值，正确。"
+        }
+      ],
+      "independentDerivation": [
+        "先核第5问合约是否在严格F>0域取到，再用真实经理BR恢复努力；松弛序列极限bR只作极限，不冒最佳合约。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2022-micro-5:scope-1",
+      "questionId": "index-2022-micro-5",
+      "lessonId": "W-M07-L04",
+      "field": "entries[40]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "originalPath": "handbook-assets/pages/exam-six-51.jpg",
+          "authorViewed": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2022-micro-5:scope-1:o1",
+          "field": "entries[40].outputs[0].teacherResult",
+          "requirement": "厂商1高成本类型的均衡产量",
+          "reviewedTeacherResultSha256": "8a04f591761f1c0e4f2e31ccfce31e8b3bb2033afa82ca0fbeb09b9ab4b4d114",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "高成本类型产量表达正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-5:scope-1:o2",
+          "field": "entries[40].outputs[1].teacherResult",
+          "requirement": "厂商1低成本类型的均衡产量",
+          "reviewedTeacherResultSha256": "ffb30bf78af3a44a628b0dbef1ef1cb75371cebb5054da6bd40763ede810784d",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "低成本类型产量表达正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-5:scope-1:o3",
+          "field": "entries[40].outputs[2].teacherResult",
+          "requirement": "厂商2的均衡产量",
+          "reviewedTeacherResultSha256": "2e741dc086d56b60a4057aa4e9ef2ac28f0c3849ea7ca63a5b9131ecf4f93695",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "厂2产量[10a−8c−2cbar]/15正确。"
+        },
+        {
+          "outputKey": "index-2022-micro-5:scope-1:o4",
+          "field": "entries[40].outputs[3].teacherResult",
+          "requirement": "类型策略、信念概率与最优反应的一致性",
+          "reviewedTeacherResultSha256": "dfc17604a7eac0b212e24fd036f1c78f48f36ac77c2d4b1d142dbdde485a6952",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "类型信念、严格凹单人反应与正量边界核验正确。"
+        }
+      ],
+      "independentDerivation": [
+        "厂1类型BR=(a−cj)/2+q2/4，期望q1=(a−cbar)/2+q2/4；厂2BR=(a−c)/2+E q1/4。解(15/16)q2=(5a−4c−cbar)/8得原式，再代回两类型。原成本顺序确保全正，theta0/1无奇异。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2023-micro-4:scope-1",
+      "questionId": "index-2023-micro-4",
+      "lessonId": "W-M08-L01",
+      "field": "entries[41]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 62,
+          "path": "资料/证据/handbook-assets/pages/exam-six-62.jpg",
+          "sha256": "7044d56f7bd68fd0b810fb4fed5107620c7c3ce85d6ddb1be1e071ed8f655e1e",
+          "originalPath": "handbook-assets/pages/exam-six-62.jpg",
+          "viewedByAuthor": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 63,
+          "path": "资料/证据/handbook-assets/pages/exam-six-63.jpg",
+          "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+          "originalPath": "handbook-assets/pages/exam-six-63.jpg",
+          "viewedByAuthor": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-4:scope-1:o1",
+          "field": "entries[41].outputs[0].teacherResult",
+          "requirement": "该两人经济的纳什均衡",
+          "reviewedTeacherResultSha256": "c1a1e66188ddaf9760b6eddd403c57a770ede6b33e29ab25ae173fcfe862d2be",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "唯一NE的x1=x2=6、y1=y2=60正确。"
+        },
+        {
+          "outputKey": "index-2023-micro-4:scope-1:o2",
+          "field": "entries[41].outputs[1].teacherResult",
+          "requirement": "明确均衡配置中两人的x_i与y_i（及共享x=x_1+x_2），避免只给总量而未识别策略配置",
+          "reviewedTeacherResultSha256": "fd41c97a34a454f2f01bbc4ef0befa4dd5bf447ad3cd3c364b6e8716439e6688",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "共享x12及个人预算、完整BR与无非退化混合的论证正确。"
+        }
+      ],
+      "independentDerivation": [
+        "纯BR来自(xi+xj)(90−5xi)，得max(0,9−xj/2)。面对任意对手分布，原平方根效用对xi严格凹（端点连续），期望仍严格凹、BR唯一，所以混合NE支撑只能为一点；再解纯BR即唯一解。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2023-micro-4:scope-2",
+      "questionId": "index-2023-micro-4",
+      "lessonId": "W-M08-L01",
+      "field": "entries[42]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 62,
+          "path": "资料/证据/handbook-assets/pages/exam-six-62.jpg",
+          "sha256": "7044d56f7bd68fd0b810fb4fed5107620c7c3ce85d6ddb1be1e071ed8f655e1e",
+          "originalPath": "handbook-assets/pages/exam-six-62.jpg",
+          "viewedByAuthor": true
+        },
+        {
+          "sourceId": "exam-six",
+          "page": 63,
+          "path": "资料/证据/handbook-assets/pages/exam-six-63.jpg",
+          "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+          "originalPath": "handbook-assets/pages/exam-six-63.jpg",
+          "viewedByAuthor": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-4:scope-2:o1",
+          "field": "entries[42].outputs[0].teacherResult",
+          "requirement": "该两人经济的有效率配置",
+          "reviewedTeacherResultSha256": "5d7ff92be5bfd38503a569f8a6d5269163f3cf3c0bda6edb41dbdf51fc3c8f8f",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "完整Pareto族x18、y1+y2=90含端点正确。"
+        },
+        {
+          "outputKey": "index-2023-micro-4:scope-2:o2",
+          "field": "entries[42].outputs[1].teacherResult",
+          "requirement": "明确有效率的共享x与私人品y_1、y_2的可行配置范围，不无理由缩为一个对称点",
+          "reviewedTeacherResultSha256": "02a42983ef8faa8802145abb3e0c45d24b32e4dc90f778db98368dfea5d3b5a8",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "私人品任意t∈[0,90]及相应融资贡献可行族正确。"
+        }
+      ],
+      "independentDerivation": [
+        "效用平方ai=x yi保持序；给定a总维持效用所需最少资源min_{x>0}(5x+a总/x)=2√(5a总)。可行a总≤x(180−5x)≤1620，唯一最大点x18；此点任意私人分配不容再提高某ai而不减另一个。离开该族a总严格小，可在x18分配私人物保所有ai并严格改善至少一人。t0/90也有效率。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-1",
+      "questionId": "index-2024-micro-4",
+      "lessonId": "W-M08-L01",
+      "field": "entries[43]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2024",
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2024-micro-4:scope-1:o1",
+          "field": "entries[43].outputs[0].teacherResult",
+          "requirement": "社会最优总产量",
+          "reviewedTeacherResultSha256": "09db66211cc8ff739345acdaaa28b5d97783454c1c6137e74fe4bc5b6c1569fc",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会Q9正确。"
+        }
+      ],
+      "independentDerivation": [
+        "纵加MB分段30−2Q、20−Q、0，与MC12交于第一段Q9；净收益导数该点前正、后负给全局唯一。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-2",
+      "questionId": "index-2024-micro-4",
+      "lessonId": "W-M08-L01",
+      "field": "entries[44]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2024",
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2024-micro-4:scope-2:o1",
+          "field": "entries[44].outputs[0].teacherResult",
+          "requirement": "私人供给下总产量",
+          "reviewedTeacherResultSha256": "9bcb6106e490b109a95e710c31dbe667db3df53df38a882d6150c0cd5a2cc27e",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "在明确采用自愿贡献模型下，甲0、乙8、总Q8正确。"
+        }
+      ],
+      "independentDerivation": [
+        "甲最高MB10<12不贡献；乙BR=max(0,8−甲量)，唯一纯解0,8。该明确机制不是任意私人收费/排他模型通解。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-3",
+      "questionId": "index-2024-micro-4",
+      "lessonId": "W-M08-L01",
+      "field": "entries[45]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2024",
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2024-micro-4:scope-3:o1",
+          "field": "entries[45].outputs[0].teacherResult",
+          "requirement": "甲应承担税额",
+          "reviewedTeacherResultSha256": "e629392f70c0d9f04299c600df01164a7bc44b341c8b0bc5255ee21fe6450553",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "甲总受益比例税198/7及Lindahl税9两口径正确。"
+        },
+        {
+          "outputKey": "index-2024-micro-4:scope-3:o2",
+          "field": "entries[45].outputs[1].teacherResult",
+          "requirement": "乙应承担税额",
+          "reviewedTeacherResultSha256": "1e4814acd3bed310da41fabcab7a048963e7c5ddc3ef96e7a17efa2e7693bc0a",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "乙总受益比例税558/7及Lindahl税99两口径正确。"
+        }
+      ],
+      "independentDerivation": [
+        "Q9时总价值99/2与279/2，比例11:31，分摊总成本108得198/7、558/7。边际价值为1与11，个性化单位税共12，乘9得9和99。总效用比例融资与边际个性化价格作用不同，作者没有将前者自动称激励相容。"
+      ],
+      "preservedQualification": [
+        "原题“按受到的效用”有真实解释歧义，参考页6首段明确将给两口径，教师卡保留二者不是未核的单一官方答。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2023-micro-5:scope-1",
+      "questionId": "index-2023-micro-5",
+      "lessonId": "W-M08-L02",
+      "field": "entries[46]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam-six",
+          "page": 63,
+          "path": "资料/证据/handbook-assets/pages/exam-six-63.jpg",
+          "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+          "originalPath": "handbook-assets/pages/exam-six-63.jpg",
+          "viewedByAuthor": true
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2023-micro-5:scope-1:o1",
+          "field": "entries[46].outputs[0].teacherResult",
+          "requirement": "均衡工资率w",
+          "reviewedTeacherResultSha256": "0f2d23396833fec021e80c082a16b85ca56819c7bad0fe515910d6defd033e16",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "工资sqrt2/8正确。"
+        },
+        {
+          "outputKey": "index-2023-micro-5:scope-1:o2",
+          "field": "entries[46].outputs[1].teacherResult",
+          "requirement": "均衡鱼消费量c",
+          "reviewedTeacherResultSha256": "9d5795005b527e750cd87558a6bc2249d1639ddb6e8e8522f39972a7d952bfaa",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "鱼消费2sqrt2正确。"
+        },
+        {
+          "outputKey": "index-2023-micro-5:scope-1:o3",
+          "field": "entries[46].outputs[2].teacherResult",
+          "requirement": "均衡劳动时间l",
+          "reviewedTeacherResultSha256": "f71c112e8093303505b9e8e3e102659dc91bdcaf96ae2e7e4b0812c7addc5a23",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "劳动8、闲暇16、利润sqrt2且预算成立正确。"
+        }
+      ],
+      "independentDerivation": [
+        "先社会可行边界代u=√l(24−l)，导数(24−3l)/(2√l)峰l8；企业支撑工资等MP1/(2√8)，股东利润归自身后消费者预算和MRS一致。漏利润会错，卡已保留。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2024-micro-5:scope-1",
+      "questionId": "index-2024-micro-5",
+      "lessonId": "W-M08-L03",
+      "field": "entries[47]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2024",
+          "page": 10,
+          "path": "资料/证据/handbook-assets/pages/exam2024-10.jpg",
+          "sha256": "3b840e46bca95159407ea753f820379498b55fec39f009ff85acabe0c3e2dc33"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o1",
+          "field": "entries[47].outputs[0].teacherResult",
+          "requirement": "政府机制是否有效的判断及理由",
+          "reviewedTeacherResultSha256": "66c7ee57a6697af8883145c96b171044ae62a46159515e4919fa3d4147a79b3f",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "不保证全局有效的结论，在原未给全局形状/报告域的字面范围成立。"
+        },
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o2",
+          "field": "entries[47].outputs[1].teacherResult",
+          "requirement": "机制均衡的产量/税率条件及推导",
+          "reviewedTeacherResultSha256": "9155c0abd5a747cb2b0bbedc90394e63a6fc333c23c9896d2cb2653c5e8fd7ac",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "全报告偏离不等式及多值A反应须选真实子博弈均衡的条件正确。"
+        },
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o3",
+          "field": "entries[47].outputs[2].teacherResult",
+          "requirement": "社会有效率条件",
+          "reviewedTeacherResultSha256": "1dae38e696f59ea40091bc723bc6115cdc336c6aa65c5d449318a2261592e885",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会目标保留B优化经营净收益正确，没有删生产侧。"
+        },
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o4",
+          "field": "entries[47].outputs[3].teacherResult",
+          "requirement": "均衡与效率条件的比较及成立边界",
+          "reviewedTeacherResultSha256": "512856ec229a21412c8997eaba539fd5bff1fe70b0599acbf1483877abb1d660",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "共同报告局部FOC不等于社会全局最大，所给全域无效率反例正确。"
+        }
+      ],
+      "independentDerivation": [
+        "给B报s，第二阶段A只看s决定x(s)；A首报只影响平方罚，故同域BR与s相同。固定A报t，B真实报告目标为B(x(s))+t x(s)−(t−s)²，作者全域不等式即必要充分，无需用局部FOC冒充。",
+        "反例p2、C1=x²/2给x(s)=max(2−s,0)，B=−x+.75(x−1)²e^−(x−2)²。共同t1诱导x1，A任何改报只增罚；B在s≤2的收益差=(x−1)²(.75e^−(x−2)²−1)≤−.25(x−1)²，s>2时x0，收益差=.75e^−4−(1−s)²<0。覆盖所有实报告，也覆盖非负报告。",
+        "社会W1=.5而W2=.75，已给严格改进点就足以证明该真实全域NE无效率，不需要把x2误说社会最优。f(l2,x)=g(x)是原未限制生产函数的非负有限特例，内层l2可任意达到同样收益，C2=x；没有忽略B生产。若另给更强生产凹性/外部性单调，需另验新模型，不能以原未给的条件驳此反例。"
+      ],
+      "preservedQualification": [
+        "B经营优化若不存在或输入/产出价格未知，原给不能识别唯一数值结论；卡已使用条件化值函数及实际合法特例，不编唯一题源结论。"
+      ],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-1",
+      "questionId": "index-2026-micro-5",
+      "lessonId": "W-M08-L04",
+      "field": "entries[48]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2026",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9"
+        },
+        {
+          "sourceId": "exam2026",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2026-micro-5:scope-1:o1",
+          "field": "entries[48].outputs[0].teacherResult",
+          "requirement": "推导自由捕鱼下均衡船数所满足的条件",
+          "reviewedTeacherResultSha256": "8a92640c57d8ec2f1e88298f111d1fb5a53b12fdad1f79f66274c09b1f2ceb7a",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "自由进入正有限条件P f(n)/n=c及零/不存在分支正确。"
+        },
+        {
+          "outputKey": "index-2026-micro-5:scope-1:o2",
+          "field": "entries[48].outputs[1].teacherResult",
+          "requirement": "平均收益与成本及进入机制",
+          "reviewedTeacherResultSha256": "3c4e2b78314f086b3bcaacd1fbf49760659e7fd50af3c160f1c1e924037b43d2",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "严格凹使平均收益降，交点唯一；不将AP误作MP。"
+        }
+      ],
+      "independentDerivation": [
+        "由f0及严格凹，n f′(n)<f(n)，故AP′=(n f′−f)/n²<0；右端起点f′0与成本比较，若始终未交无有限进入均衡。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-2",
+      "questionId": "index-2026-micro-5",
+      "lessonId": "W-M08-L04",
+      "field": "entries[49]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2026",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9"
+        },
+        {
+          "sourceId": "exam2026",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2026-micro-5:scope-2:o1",
+          "field": "entries[49].outputs[0].teacherResult",
+          "requirement": "推导社会最优船数所满足的条件",
+          "reviewedTeacherResultSha256": "398c8cc950188bab752d5a03fd272155992263c1202ed05cf215a38d5d9b3ae7",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "社会正有限条件P f′=c及边界/无有限最大分支正确。"
+        },
+        {
+          "outputKey": "index-2026-micro-5:scope-2:o2",
+          "field": "entries[49].outputs[1].teacherResult",
+          "requirement": "社会总净收益目标及边际条件",
+          "reviewedTeacherResultSha256": "5394bb1cd80ee476fe77566f157da45761766a565544575d554a919a8e504c93",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "W=Pf−cn严格凹，有限FOC足够全局唯一。"
+        }
+      ],
+      "independentDerivation": [
+        "直接W′=Pf′−c、W″<0。若所有有限n导数仍正，可能无限增加或仅趋上确界，不能虚造有限n*；初始非正则零最优。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-3",
+      "questionId": "index-2026-micro-5",
+      "lessonId": "W-M08-L04",
+      "field": "entries[50]",
+      "verdict": "pass-under-explicit-domain",
+      "sourceOriginalPagesRead": [
+        {
+          "sourceId": "exam2026",
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9"
+        },
+        {
+          "sourceId": "exam2026",
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f"
+        }
+      ],
+      "outputs": [
+        {
+          "outputKey": "index-2026-micro-5:scope-3:o1",
+          "field": "entries[50].outputs[0].teacherResult",
+          "requirement": "使均衡船数等于社会最优船数的每船税t",
+          "reviewedTeacherResultSha256": "fe76fb2e6f7855dc0ff7ab23707b24c56c361ae9cdb080e2b8213d2e104d90ab",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "正有限nS处每船税P[f/n−f′]>0正确；零目标用不等式正确。"
+        },
+        {
+          "outputKey": "index-2026-micro-5:scope-3:o2",
+          "field": "entries[50].outputs[1].teacherResult",
+          "requirement": "税后进入条件与社会最优船数的衔接",
+          "reviewedTeacherResultSha256": "747de21ba3857bce954ea0a4fbecd03b88fd773cc6870dc0fb30bbac0e90cc2c",
+          "verdict": "pass-under-explicit-domain",
+          "independentConclusion": "税后AP=c+t与社会MP条件相接，目标唯一实现；不存在有限社会最优时不编税额。"
+        }
+      ],
+      "independentDerivation": [
+        "把已独立求出的nS代入税后零进入利润，解t=Pf(nS)/nS−c，再用c=Pf′得到Pigou式；严格凹保证正与AP严格降的唯一性。n0不可除，需成本加税超过起点AP极限。"
+      ],
+      "preservedQualification": [],
+      "requiredFixes": []
+    }
+  ],
+  "sourcePageHashAudit": [
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-4.jpg",
+      "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-50.jpg",
+      "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-51.jpg",
+      "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-16.jpg",
+      "sha256": "8ef2807a6a151e705c90d412007b301378121585c29c55f37b72f65ce3104180",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-17.jpg",
+      "sha256": "eb48d4efd0c12840557c9756641ad2f5d73e6b7067a8a33d3dfb3b6e2b8981ec",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-27.jpg",
+      "sha256": "e125a7f5b25a22a60b312e70e96cb37163cb2e3fdc91710077bc946b49d37aac",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/tmp/qa/exam-task-2018-2020/exam-six-28.png",
+      "sha256": "26071da5cfefba5a015dfe02982429a77b24edc7e28efb4ec53447cc3be0f88f",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-29.jpg",
+      "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-40.jpg",
+      "sha256": "3b92b57e5aaf8a742e2d56a9e77b813fa9e46335fbb74d7362ec4fb811f9c844",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2026-2.jpg",
+      "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2026-3.jpg",
+      "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-18.jpg",
+      "sha256": "745985cecfe757cb321a1de032841539b8b274c0dee5c7237fd04047bcaf72e0",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-19.jpg",
+      "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2024-4.jpg",
+      "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-20.jpg",
+      "sha256": "4edb763e9df1aebbd73d06088cf7f7429692ca096e64ac592ba16afa3d709517",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2025-5.jpg",
+      "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-61.jpg",
+      "sha256": "a16ad865f6e5ae21fe7aafb32e39db97ca58927489f7491891812bb3cc653eea",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2025-4.jpg",
+      "sha256": "8ac4711b99fc6bd2ffa7111a67f673b73c9659288cbb7249b0603bd9cc3a7a91",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2026-4.jpg",
+      "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-8.jpg",
+      "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-5.jpg",
+      "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/tmp/qa/exam-task-2018-2020/exam-six-30.png",
+      "sha256": "447415660ab1229d1ea80fe4795faf4087560d7a1b4d32b348c0f6b76ce231d7",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-31.jpg",
+      "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-49.jpg",
+      "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-21.jpg",
+      "sha256": "e45e31ab05c47a64f5253e4cbab561d47520cdd836f06790b2528291206f2207",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-32.jpg",
+      "sha256": "a6cc75b578ee16ccfdad364cf50fe51d12e5c760ffbf88800a05e5c1ea2060c8",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/tmp/qa/exam-task-2018-2020/exam-six-6.png",
+      "sha256": "db29761d4d18fa892a881145ef60766fef855cda8b61c506b774ff540840e894",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/tmp/qa/exam-task-2018-2020/exam-six-7.png",
+      "sha256": "b87fd61114e9090f9fa573a5eb8e6863085ea9070380bb9aedd543fa83d20747",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-62.jpg",
+      "sha256": "7044d56f7bd68fd0b810fb4fed5107620c7c3ce85d6ddb1be1e071ed8f655e1e",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam-six-63.jpg",
+      "sha256": "ea717b912c65c173a29bea304a112deb4feda1835c07d311ef18903332670640",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2024-6.jpg",
+      "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2024-10.jpg",
+      "sha256": "3b840e46bca95159407ea753f820379498b55fec39f009ff85acabe0c3e2dc33",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    },
+    {
+      "path": "831手册word版/资料/证据/handbook-assets/pages/exam2026-5.jpg",
+      "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+      "visualReadThisReview": true,
+      "matchesBoundOriginal": true
+    }
+  ],
+  "unclosedMathematicalErrors": [],
+  "preservedSourceQualifications": [
+    "rho0在原未归一化表达式中未定义；不假装全rho有同一公式。",
+    "原Nash数字域、长期包络覆盖、一般投资分别凹/联合凹、C2正则内点与角点等均沿卡内显式区分。",
+    "2024公共品“按效用分税”及“私人市场”机制未唯一指定，保留经独立验算的两融资口径和明确自愿贡献解释。",
+    "2024外部性机制未给全局生产形状/投入价格/报告域，保留B值函数和全实/非负域合法无效率特例，不伪造唯一经济数值。"
+  ],
+  "reservedMaterial": {
+    "years": [
+      2019,
+      2023
+    ],
+    "purpose": "teacherStudyOnly",
+    "studentQuestionOrSolutionReleasedByReport": false,
+    "learnerExposureInferred": false,
+    "learnerRecordChanged": false
+  },
+  "controllerNextStep": "冻结本报告和输入原SHA后，主控亲核关键原页与算式并作最终教师准备采纳；来源歧义按条件化解释保留，不能改成唯一官方答案。",
+  "readyForTeaching": false,
+  "readyForTeachingOwner": "主控结合全范围与个人适配/课程准备验收决定，本独审不单独开课。"
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "A2-MARTINGALE",
+  "identity": "明确教师自编的课内短重建任务；不冒教材原问或新真题",
+  "studentPrompt": "自编，财富/收入支撑位于消费正且u′>0的区域，效用u(c)=bc+dc²、d<0，允许两期内点转移、无借贷约束，β(1+r)=1。今天信息为I_t，满足Euler边际条件。写出该条件并推出下一期消费变化在今天信息下的平均；说明这是否等于实际变化总为0。",
+  "teacherAnswer": "u′(Ct)=β(1+r)Et[u′(Ct+1)]；代b+2dCt，固定参数且d≠0，得Et Ct+1=Ct，故Et ΔCt+1=0。实际可有正负消息；不推出独立同分布、平稳或价格随机游走。",
+  "sourceBasis": "v31 A2-MARTINGALE/A2-NEWS的已审限定推导。",
+  "budget": "仅替换当前实施goal已有短接手/撤提示任务，不额外加一轮整题；若另单独执行则需单列活动，不当免费。",
+  "release": "仅发studentPrompt；teacherAnswer与当前goal标题不发。",
+  "independentApproved": false
+}

@@ -1,0 +1,10 @@
+{
+  "caseId": "CONSTANT-SAVING-PATH",
+  "identity": "教师自编常储蓄率条件对照，非原题",
+  "studentPrompt": "自编，连续时间 t≥0，人均资本满足 k′(t)=0.4√k(t)−0.2k(t)，初值 k(0)=1。求完整资本路径，并核初值、正性、原动态方程与长期趋向。",
+  "teacherAnswer": "设 z=√k>0，得 z′=0.2−0.1z，z(0)=1，因此 z=2−e^(−0.1t)，k=(2−e^(−0.1t))²>0。k(0)=1；k′=0.2e^(−0.1t)(2−e^(−0.1t))，等于0.4√k−0.2k；长期 k→4。正性使换元除z合法。",
+  "sourceBasis": "明确自编常储蓄率对照；与2019资本路径题有模型结构重合，学生实际见题后同模型暴露如实记录，不视为纯未见迁移。",
+  "budget": "仅替换W-A05-L03:goal-4已有短重建；若另安排完整活动应单列预算。",
+  "release": "仅发studentPrompt；teacherAnswer不发。",
+  "independentApproved": false
+}

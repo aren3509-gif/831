@@ -1,0 +1,2171 @@
+{
+  "status": "已安装自身产物细分；主控全文核目标，非作者课稿审与本次表达精确差分审另据凭证；不是学生事实",
+  "author": {
+    "agent": "/root/max_teaching_content",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "max"
+  },
+  "scope": "微22共27轮、宏11共17轮的原净题所求分解；不新增教学或改分钟；非182原问输出",
+  "identityPolicy": "每个key只属这份自编共同课的该轮。局部帮助/提交/正确仅记对应产物，不能回填所关联原问425输出或整卡掌握。",
+  "acceptancePolicy": "criteria是核答条件与结果范围，不是逐字范文或唯一方法门；合法异解同样验条件/完整输出。未最终提交或求助保过程事实；本轮反馈后改稿与原无提示稿分开。",
+  "costPolicy": "所有产物均为当前净题已有要求。分钟复制当前每轮预算且总和相等；细拆key不新增练习，不以拆分自动缩时。实际超时回真实余量/补救，无法安置就欠账。",
+  "validation": {
+    "allRoundsHaveUniqueTaskIds": true,
+    "allPromptsAndAnswersBoundByValueHash": true,
+    "contentOrMinutesChangedByThisSidecar": false,
+    "studentFactsWritten": false
+  },
+  "micro": {
+    "sourcePath": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+    "sourceSHA256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+    "units": 22,
+    "rounds": 27,
+    "requiredOutputCountForNavigationOnly": 101,
+    "grossMinutesUnchanged": 268.0,
+    "roundTasks": [
+      {
+        "learningTaskId": "R5-PREFERENCE-CONDITIONS:R1",
+        "unitId": "R5-PREFERENCE-CONDITIONS",
+        "roundId": "R5-PREFERENCE-CONDITIONS:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/0/deliveryRounds/0",
+          "studentPromptSHA256": "378ccda37405977d4b8838035cca1507c4917531b81f2c37397e515480078e8e",
+          "teacherAnswerSHA256": "45d1d2b161818071643737e9155b908c2c68fc4d140f59211711a824029ba87c"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R1:O:transitivity",
+            "requiredProduct": "判断三束循环是否传递并给链条",
+            "acceptanceCriterion": "A严格胜B、B严格胜C与C严格胜A矛盾，违传递。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R1:O:utility-representation",
+            "requiredProduct": "判断是否有实数效用表示并给理由",
+            "acceptanceCriterion": "若有则U(A)>U(B)>U(C)>U(A)，不可能。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R1:O:completeness",
+            "requiredProduct": "判断A与B无差异是否违完备",
+            "acceptanceCriterion": "双向弱偏好允许无差异，满足完备，不是不可比。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 2.5,
+          "feedbackAndFramework": 1.5
+        },
+        "totalMinutesUnchanged": 8.0,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-PREFERENCE-CONDITIONS:R2",
+        "unitId": "R5-PREFERENCE-CONDITIONS",
+        "roundId": "R5-PREFERENCE-CONDITIONS:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/0/deliveryRounds/1",
+          "studentPromptSHA256": "1e2ea6c8b41313dec1a4ba62859ff07d7812d21d2be384af87a509e36f4bf15b",
+          "teacherAnswerSHA256": "5c57958c1e91e2fc977e94caee10d98e310c01606d7a0160db9b41949af8fff9"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R2:O:continuity",
+            "requiredProduct": "分别判断两个给定效用在(1,1)的连续性",
+            "acceptanceCriterion": "x+y与负平方和都连续。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R2:O:local-nonsatiation",
+            "requiredProduct": "分别判断在非负消费集合内的局部非饱和并给理由",
+            "acceptanceCriterion": "U附近增x可改善；V在理想点附近没有严格更好束。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R2:O:budget-counterexample",
+            "requiredProduct": "给定两价1、收入3下V的最优束与余钱，判断正价正收入是否保证花光",
+            "acceptanceCriterion": "(1,1)全域最大，支出2余1；正价正收入不足以推出预算等号。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PREFERENCE-CONDITIONS:R2:O:conditions-purpose",
+            "requiredProduct": "分别说明连续/紧预算集与局部非饱和的用途",
+            "acceptanceCriterion": "连续配非空紧集保存在；局部非饱和配仍可行的小改进排除最优有余钱。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 2.5,
+          "feedbackAndFramework": 1.5
+        },
+        "totalMinutesUnchanged": 8.0,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-MRS-FIRST-USE:R1",
+        "unitId": "R5-MRS-FIRST-USE",
+        "roundId": "R5-MRS-FIRST-USE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/1/deliveryRounds/0",
+          "studentPromptSHA256": "2d46e158dab085df4c23d86433ec1e43c5008fa1cf31c20c716213f857e8133c",
+          "teacherAnswerSHA256": "fbb08f5d98b26562a7fd57e4be90ca9607e2678dc9478cf3373fad6d5cd695d2"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-MRS-FIRST-USE:R1:O:marginal-utilities",
+            "requiredProduct": "求(2,3)的两个边际效用并注明分别固定另一量",
+            "acceptanceCriterion": "MUx=3、MUy=2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MRS-FIRST-USE:R1:O:slope-mrs",
+            "requiredProduct": "从同效用小变动交斜率与正牺牲量MRS",
+            "acceptanceCriterion": "dU=3dx+2dy=0，斜率−3/2，MRS=3/2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MRS-FIRST-USE:R1:O:finite-change",
+            "requiredProduct": "x由2变3时求保持原效用的y和减少量",
+            "acceptanceCriterion": "原U=6，y=2、少1。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MRS-FIRST-USE:R1:O:local-versus-finite",
+            "requiredProduct": "解释局部变化率与上述有限变化不同",
+            "acceptanceCriterion": "dy≈−1.5dx只在该点小步近似，沿曲线斜率会变。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MRS-FIRST-USE:R1:O:zero-denominator",
+            "requiredProduct": "说明MUy=0时能否直接用商",
+            "acceptanceCriterion": "不可直接除0，回原约束或改用合法表达。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 10,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-EXPENDITURE-CONCAVITY:R1",
+        "unitId": "R5-EXPENDITURE-CONCAVITY",
+        "roundId": "R5-EXPENDITURE-CONCAVITY:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/2/deliveryRounds/0",
+          "studentPromptSHA256": "923615e18c6e36b7a9e4430624c3bbacdcee9a458d6a3aef3239c0daf6b4289c",
+          "teacherAnswerSHA256": "f1be5de3967b8674f453f3e44d2bae11631f9e94eaa50ab0d192bc7b35276638"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-EXPENDITURE-CONCAVITY:R1:O:concavity-proof",
+            "requiredProduct": "对同一X证明价格凹性",
+            "acceptanceCriterion": "对任意x先下界混合价费用，再取inf；保≥方向。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-EXPENDITURE-CONCAVITY:R1:O:homogeneity-proof",
+            "requiredProduct": "证明正倍价格的一次齐次",
+            "acceptanceCriterion": "t>0时inf(tp·x)=t inf(p·x)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-EXPENDITURE-CONCAVITY:R1:O:fixed-set",
+            "requiredProduct": "说明为何X必须相同",
+            "acceptanceCriterion": "混合及端点价格都在相同达标集合比较，否则推理不成立。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-EXPENDITURE-CONCAVITY:R1:O:candidate-rejection",
+            "requiredProduct": "给C=w²+r²一条足够的必要性质实际反证",
+            "acceptanceCriterion": "同倍价格得到t²C而非tC即可；合法凹性反例也可，不强做两种。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 4,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 11,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-MONEY-WELFARE:R1",
+        "unitId": "R5-MONEY-WELFARE",
+        "roundId": "R5-MONEY-WELFARE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/3/deliveryRounds/0",
+          "studentPromptSHA256": "3b477230951a28e92fa55bce48fc17cf1bb2d277ce922a735da2598c754d2dc2",
+          "teacherAnswerSHA256": "566ff81644acbb14cd26188f02687405e13befe0bd44e3bd072151626fdd47aa"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-MONEY-WELFARE:R1:O:old-new-utility",
+            "requiredProduct": "求旧、新最优效用",
+            "acceptanceCriterion": "u0=6、u1=3；可由等支出对应消费核。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MONEY-WELFARE:R1:O:expenditure",
+            "requiredProduct": "给支出函数及充分依据",
+            "acceptanceCriterion": "e=2u√(pxpy)，费用下界由两项AMGM且等支出可达到。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MONEY-WELFARE:R1:O:cv",
+            "requiredProduct": "按新价补回旧水平求损失为正的CV",
+            "acceptanceCriterion": "e(new,6)−12=12。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MONEY-WELFARE:R1:O:ev",
+            "requiredProduct": "按旧价降到新水平求损失为正的EV",
+            "acceptanceCriterion": "12−e(old,3)=6。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MONEY-WELFARE:R1:O:cs-comparison",
+            "requiredProduct": "求普通需求面积损失并与CV、EV比较",
+            "acceptanceCriterion": "x=6/px，积分得6ln4，既不等12也不等6；不强加一般大小定理。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 7,
+          "completeWrite": 5,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 14,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-CROSS-EFFECT:R1",
+        "unitId": "R5-CROSS-EFFECT",
+        "roundId": "R5-CROSS-EFFECT:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/4/deliveryRounds/0",
+          "studentPromptSHA256": "be89e9272e6d8504b86df791601328bdc7f605c8d1e3ed4d287d4efbcc244126",
+          "teacherAnswerSHA256": "608cf16936f2bb9465f9f10dea474d7c2265565cf7fdefb674082345cdaf90df"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CROSS-EFFECT:R1:O:ordinary-cross",
+            "requiredProduct": "固定m求x对py偏导",
+            "acceptanceCriterion": "0，明确固定收入与px。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CROSS-EFFECT:R1:O:compensated-cross",
+            "requiredProduct": "固定u求hx对py偏导",
+            "acceptanceCriterion": "u/(2√(pxpy))>0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CROSS-EFFECT:R1:O:slutsky",
+            "requiredProduct": "在给定同最优点检验交叉Slutsky",
+            "acceptanceCriterion": "补偿项与y·x_m均m/(4pxpy)，相减为0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CROSS-EFFECT:R1:O:net-substitute",
+            "requiredProduct": "解释普通交叉0与净替代并存",
+            "acceptanceCriterion": "净替代固定效用，普通需求固定收入，两者条件不同。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 9,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-VNM-TRANSFORM:R1",
+        "unitId": "R5-VNM-TRANSFORM",
+        "roundId": "R5-VNM-TRANSFORM:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/5/deliveryRounds/0",
+          "studentPromptSHA256": "91f34ea25bcecfb82cda818eb5f8b98b794a834398daa3b559e63ef3198bc993",
+          "teacherAnswerSHA256": "2b9f9b8acc9bbf8fc24ed361f15ab3eba3ab4348563eda1a378ed06f6e2aee7e"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-VNM-TRANSFORM:R1:O:original-ranking",
+            "requiredProduct": "按u比较A与B",
+            "acceptanceCriterion": "期望均3，无差异。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-VNM-TRANSFORM:R1:O:affine-ranking",
+            "requiredProduct": "按v比较并说明一般保序依据",
+            "acceptanceCriterion": "均9；E[2u+3]=2Eu+3，正仿射保彩票排序。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-VNM-TRANSFORM:R1:O:nonlinear-ranking",
+            "requiredProduct": "按z比较并辨变换范围",
+            "acceptanceCriterion": "A=18、B=9，平方破坏原无差异；确定金额单调不够。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-VNM-TRANSFORM:R1:O:common-mixture",
+            "requiredProduct": "写共同混合后的期望差及消去理由",
+            "acceptanceCriterion": "(EA−EB)/4=0，同一C项抵消。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 10,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-GAME-DOMINANCE:R1",
+        "unitId": "R5-GAME-DOMINANCE",
+        "roundId": "R5-GAME-DOMINANCE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/6/deliveryRounds/0",
+          "studentPromptSHA256": "5c96459eed1f1d2c4520fc416eaf0fbab63d5f2864195b4c4dbae5927b3f4a16",
+          "teacherAnswerSHA256": "8a85bc5aa8c4c4c38b22e0c96101e6130165bf7f53ba1af1fb29de72bf5f1628"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-GAME-DOMINANCE:R1:O:strict-dominance",
+            "requiredProduct": "给双方逐对手行动的严格优势依据",
+            "acceptanceCriterion": "对手合作5>3、对手背叛1>0，双方背叛严格优势。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-GAME-DOMINANCE:R1:O:pure-nash",
+            "requiredProduct": "给全部纯纳什与单边检查",
+            "acceptanceCriterion": "唯一双方背叛，单人改合作从1降0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-GAME-DOMINANCE:R1:O:pareto",
+            "requiredProduct": "判该纳什是否Pareto有效并说明联合改变区别",
+            "acceptanceCriterion": "合作(3,3)严格改善(1,1)；纳什只排单边，不排联合。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2.5,
+          "feedbackAndFramework": 1.5
+        },
+        "totalMinutesUnchanged": 7.0,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-FINITE-MIX:R1",
+        "unitId": "R5-FINITE-MIX",
+        "roundId": "R5-FINITE-MIX:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/7/deliveryRounds/0",
+          "studentPromptSHA256": "023d02721f244928117d9b48f677a54d45fbec3ee92c324aa439cd18696eed81",
+          "teacherAnswerSHA256": "272f7b9fea92107b007ae37cab352ce35383234853ff2bf49bf4f5c91a93b13a"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-FINITE-MIX:R1:O:no-pure",
+            "requiredProduct": "逐格排除纯纳什",
+            "acceptanceCriterion": "同面乙改、异面甲改均由−1升1。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-FINITE-MIX:R1:O:indifference",
+            "requiredProduct": "交两条无差异关系及概率所属",
+            "acceptanceCriterion": "甲2q−1=1−2q求乙q；乙1−2p=2p−1求甲p。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-FINITE-MIX:R1:O:probabilities",
+            "requiredProduct": "给混合均衡概率",
+            "acceptanceCriterion": "p=q=1/2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-FINITE-MIX:R1:O:all-deviations",
+            "requiredProduct": "检验全部混合偏离",
+            "acceptanceCriterion": "对方各半时各纯收益0，任意混合是其加权平均仍0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-FINITE-MIX:R1:O:existence-domain",
+            "requiredProduct": "准确说明有限博弈存在结论范围",
+            "acceptanceCriterion": "有限人数/有限行动允许混合；不无条件扩到无限行动。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 7,
+          "completeWrite": 5,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 14,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-COURNOT-BOUNDARY:R1",
+        "unitId": "R5-COURNOT-BOUNDARY",
+        "roundId": "R5-COURNOT-BOUNDARY:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/8/deliveryRounds/0",
+          "studentPromptSHA256": "94d12ea040d02198e66553b50ffa1f4e2f49921f74ae3d8f328a18f099183ccf",
+          "teacherAnswerSHA256": "f55c636a6c8ab966ab9b7630b360139a49b05627fee7547d62764ac7f3c6f1ec"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-COURNOT-BOUNDARY:R1:O:best-response",
+            "requiredProduct": "给对全部非负对手产量的完整BR及全域依据",
+            "acceptanceCriterion": "BR=max((12−qj)/2,0)；正价凹峰/零量/截零亏损分域核。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-COURNOT-BOUNDARY:R1:O:all-nash",
+            "requiredProduct": "交全部纯纳什并排零量均衡",
+            "acceptanceCriterion": "正支联立q1=q2=4；一方0则另一方6而对6最佳3，非均衡。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-COURNOT-BOUNDARY:R1:O:price-profit",
+            "requiredProduct": "给市场价格和两厂利润",
+            "acceptanceCriterion": "P=7，双方利润16；代回价格域。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 7,
+          "completeWrite": 5,
+          "feedbackAndFramework": 3
+        },
+        "totalMinutesUnchanged": 15,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-ECONOMIC-COST:R1",
+        "unitId": "R5-ECONOMIC-COST",
+        "roundId": "R5-ECONOMIC-COST:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/9/deliveryRounds/0",
+          "studentPromptSHA256": "40afc0ba9e31c79594437fd7959e11d31fe18482d05a14b7d783237ed801d15d",
+          "teacherAnswerSHA256": "c35f0ac8652581efd499a1241d5cd63bcd7b53cca0893ab5687562c4fbd90590"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-ECONOMIC-COST:R1:O:decision",
+            "requiredProduct": "比较开工与出租的相关收益并决策",
+            "acceptanceCriterion": "开工110、出租80，开工多30。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-ECONOMIC-COST:R1:O:sunk-opportunity",
+            "requiredProduct": "解释500与80处理不同",
+            "acceptanceCriterion": "500已不可回收且两行动相同；80是放弃的可得收入。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-ECONOMIC-COST:R1:O:horizon",
+            "requiredProduct": "说明短期不可取消与长期可不续租费的决策作用",
+            "acceptanceCriterion": "短期两行动同付仅影响总利润；长期可避免，退出比较须计入。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 6,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-COST-SHARE:R1",
+        "unitId": "R5-COST-SHARE",
+        "roundId": "R5-COST-SHARE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/10/deliveryRounds/0",
+          "studentPromptSHA256": "f2ab64d03b76cb6484efd946c7afe9e7c1abe5696720ad9de15eb5cf8df3e005",
+          "teacherAnswerSHA256": "8561c7c4eb77d6f1b4f0091ea943662016229f0ac29e91416405f3bc94c61975"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-COST-SHARE:R1:O:conditional-inputs",
+            "requiredProduct": "求两条件投入",
+            "acceptanceCriterion": "hw=C/(3w)、hr=2C/(3r)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-COST-SHARE:R1:O:shares",
+            "requiredProduct": "给两费用份额并核和",
+            "acceptanceCriterion": "1/3、2/3，加总1。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-COST-SHARE:R1:O:elasticities",
+            "requiredProduct": "给成本对两价格的弹性与固定量",
+            "acceptanceCriterion": "分别1/3、2/3；固定q及另一价格。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 2,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 5,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-SHUTDOWN-ENTRY:R1",
+        "unitId": "R5-SHUTDOWN-ENTRY",
+        "roundId": "R5-SHUTDOWN-ENTRY:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/11/deliveryRounds/0",
+          "studentPromptSHA256": "ec69089c51729505c9484db0e04c2c73cc8d415a092fe918e1646f06cc01b879",
+          "teacherAnswerSHA256": "d3460f12ab11819ec5c41e559468978d0b08a4618bfe166d1c4efe84b2b26a23"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R1:O:short-supply",
+            "requiredProduct": "给完整短期供给和停产界",
+            "acceptanceCriterion": "p≤4取0，p>4取(p−4)/2；与停产收益−16比较。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R1:O:p8-quantity",
+            "requiredProduct": "求p=8时产量",
+            "acceptanceCriterion": "q=2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R1:O:surplus-profit",
+            "requiredProduct": "求p=8时PS与利润",
+            "acceptanceCriterion": "PS=4，利润−12，二者差固定成本16。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R1:O:operate-at-loss",
+            "requiredProduct": "比较停产并解释亏损仍生产",
+            "acceptanceCriterion": "−12优于−16，继续生产减亏4。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 10,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-SHUTDOWN-ENTRY:R2",
+        "unitId": "R5-SHUTDOWN-ENTRY",
+        "roundId": "R5-SHUTDOWN-ENTRY:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/11/deliveryRounds/1",
+          "studentPromptSHA256": "53bebcd05be48e227fdfc313d7a8b052eaead19777378f246c456cce7878e0f0",
+          "teacherAnswerSHA256": "1489fc4109eb8b5a095b7c28d1c981afd7a46b5d56cd0ae347f75b648ab5075c"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R2:O:minimum-ac",
+            "requiredProduct": "求最小AC量/价及依据",
+            "acceptanceCriterion": "16/q+4+q≥12，在q=4达到。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R2:O:long-equilibrium",
+            "requiredProduct": "交长期价格、总量、每厂量与厂数",
+            "acceptanceCriterion": "p=12、Q=12、每厂4、n=3，零利润。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SHUTDOWN-ENTRY:R2:O:short-long",
+            "requiredProduct": "解释长期退出与短期停产标准差",
+            "acceptanceCriterion": "长期全部成本可避免须覆盖AC；短期固定16仍付，比较AVC。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 4,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 11,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-LUMP-SUM-OPPORTUNITY:R1",
+        "unitId": "R5-LUMP-SUM-OPPORTUNITY",
+        "roundId": "R5-LUMP-SUM-OPPORTUNITY:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/12/deliveryRounds/0",
+          "studentPromptSHA256": "fa9a96c95dfb015c2362cdc8cbedbe69cf6a8446f485cb02f0e0afa3712396c2",
+          "teacherAnswerSHA256": "fba529b62099c4cb7a810af50ab3ff27a661f80d084b9bd6fdaf71360b5d76ab"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-LUMP-SUM-OPPORTUNITY:R1:O:feasibility-proof",
+            "requiredProduct": "从原从量税预算证明原束在固定税后可行",
+            "acceptanceCriterion": "移项得px xτ+py yτ=m−R，R=t xτ。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-LUMP-SUM-OPPORTUNITY:R1:O:welfare-order",
+            "requiredProduct": "比较两制度最大效用并判断是否总严格",
+            "acceptanceCriterion": "新可选集含原束，最大效用弱提高；可相等，不能普遍说严格。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-LUMP-SUM-OPPORTUNITY:R1:O:numerical-tax",
+            "requiredProduct": "交从量税方案数量、税额和效用",
+            "acceptanceCriterion": "(3,6)、R=3、U=18。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-LUMP-SUM-OPPORTUNITY:R1:O:numerical-lump",
+            "requiredProduct": "交同额固定税方案数量、税额和效用",
+            "acceptanceCriterion": "(4.5,4.5)、R=3、U=20.25。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 9,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-MARKET-AGGREGATION:R1",
+        "unitId": "R5-MARKET-AGGREGATION",
+        "roundId": "R5-MARKET-AGGREGATION:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/13/deliveryRounds/0",
+          "studentPromptSHA256": "5689ecfaefcfa238a3f101c89d1ea1d335175ce2e2d4e891edef873fee40ca63",
+          "teacherAnswerSHA256": "8b27cb067c7cb893ee22cd0f541f5aac95ab74ca3c2784061072bee9ca277592"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-MARKET-AGGREGATION:R1:O:piecewise-demand",
+            "requiredProduct": "交全部非负价格域的市场需求",
+            "acceptanceCriterion": "[0,3]为16−3p；[3,10]为10−p；p≥10为0，端点一致。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MARKET-AGGREGATION:R1:O:candidate-domains",
+            "requiredProduct": "检验每段清算候选和断点",
+            "acceptanceCriterion": "首段16/5越界、第三段0越界，p=3/10非均衡。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MARKET-AGGREGATION:R1:O:equilibrium-allocation",
+            "requiredProduct": "给均衡价、总量与两人量",
+            "acceptanceCriterion": "p=10/3、Q=20/3、A=20/3、B=0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MARKET-AGGREGATION:R1:O:negative-demand",
+            "requiredProduct": "解释不能全域沿16−3p",
+            "acceptanceCriterion": "B在p>3退出，不能计负需求。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 4,
+          "feedbackAndFramework": 3
+        },
+        "totalMinutesUnchanged": 12,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-TAX-WELFARE-BOUNDARY:R1",
+        "unitId": "R5-TAX-WELFARE-BOUNDARY",
+        "roundId": "R5-TAX-WELFARE-BOUNDARY:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/14/deliveryRounds/0",
+          "studentPromptSHA256": "7d2c1356541464ca9de89a7033b399fe89bd25cf4e2f61613f2c7a3fc338a32f",
+          "teacherAnswerSHA256": "6df67bba1e3fed52474bf496580ab9f28c3c3ca95bb998f5d695753985bba205"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-TAX-WELFARE-BOUNDARY:R1:O:before-after",
+            "requiredProduct": "交税前/后两价与数量",
+            "acceptanceCriterion": "税前买卖价均6、Q6；税后pb7、ps5、Q5。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-TAX-WELFARE-BOUNDARY:R1:O:revenue-surpluses",
+            "requiredProduct": "给税收、CS、PS",
+            "acceptanceCriterion": "税10，CS=PS=12.5。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-TAX-WELFARE-BOUNDARY:R1:O:dwl-check",
+            "requiredProduct": "给DWL及一种独立面积核对",
+            "acceptanceCriterion": "总剩余36降35，DWL1；三角形0.5×(6−5)×2=1。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-TAX-WELFARE-BOUNDARY:R1:O:price-cap",
+            "requiredProduct": "限价4时短缺及实际CS未唯一原因",
+            "acceptanceCriterion": "需求8供给4短缺4，配给对象/执行成本未给。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-TAX-WELFARE-BOUNDARY:R1:O:identification",
+            "requiredProduct": "判断价格数量同升能否识别向上需求",
+            "acceptanceCriterion": "不能，供需曲线与其他给定可移动，观察点不是沿同一曲线。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 6,
+          "completeWrite": 5,
+          "feedbackAndFramework": 3
+        },
+        "totalMinutesUnchanged": 14,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-PRICING-MECHANISMS:R1",
+        "unitId": "R5-PRICING-MECHANISMS",
+        "roundId": "R5-PRICING-MECHANISMS:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/15/deliveryRounds/0",
+          "studentPromptSHA256": "b466a0f0020392672a767cc4e31ab85d72aef2e5fc06e6cd874619a4730cc0ae",
+          "teacherAnswerSHA256": "018070e9510b1e2d4b1493be601c466d7f8adf0ca679d8229ce6db0a24304170"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-PRICING-MECHANISMS:R1:O:first-degree",
+            "requiredProduct": "交逐单位提取的数量、总付款与利润",
+            "acceptanceCriterion": "q8、总付款64、利润32。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PRICING-MECHANISMS:R1:O:two-part",
+            "requiredProduct": "交两部收费单价、最高入场费、数量与利润",
+            "acceptanceCriterion": "单价4、费32、q8、利润32。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PRICING-MECHANISMS:R1:O:participation",
+            "requiredProduct": "说明参与/识别/转售条件",
+            "acceptanceCriterion": "弱参与无差异购买已给；顾客识别与不可转售；不把上确界无条件当达到。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-PRICING-MECHANISMS:R2",
+        "unitId": "R5-PRICING-MECHANISMS",
+        "roundId": "R5-PRICING-MECHANISMS:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/15/deliveryRounds/1",
+          "studentPromptSHA256": "b5ee20bac5f90f244fe5398ca770d5b5a402a23824ba2141a608b21d5c553499",
+          "teacherAnswerSHA256": "e70a7e811441abc23cbf89a79f137ecf8e2167074ec8cbd8480b317d620647a3"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-PRICING-MECHANISMS:R2:O:optimal-prices-quantities",
+            "requiredProduct": "求两市场价格和量",
+            "acceptanceCriterion": "p1=6、Q1=4；p2=3、Q2=2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PRICING-MECHANISMS:R2:O:profit-domain",
+            "requiredProduct": "给总利润并核正域/无销量段外",
+            "acceptanceCriterion": "总18；凹二次峰可行且优于不销售0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PRICING-MECHANISMS:R2:O:elasticity-markup",
+            "requiredProduct": "给两需求弹性与加价率核对",
+            "acceptanceCriterion": "绝对弹性1.5、3；加价率2/3、1/3；内点/同MC/不转售条件。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 6,
+          "completeWrite": 4,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 12,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-HOMOGENEOUS-PRICE:R1",
+        "unitId": "R5-HOMOGENEOUS-PRICE",
+        "roundId": "R5-HOMOGENEOUS-PRICE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/16/deliveryRounds/0",
+          "studentPromptSHA256": "c5c510814db4f25fd072f0d6b1ac166d0b12cd0b7be7f95738accbe5de59e13a",
+          "teacherAnswerSHA256": "573dc33a990259bc47f96d56cde88aa7f8d9a3d926947c54b6e9f874c8ff054c"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-HOMOGENEOUS-PRICE:R1:O:candidate-nash",
+            "requiredProduct": "验证p1=p2=2无有利单边偏离",
+            "acceptanceCriterion": "降价正销量亏损，升价失去销量收益0，无严格改善。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-HOMOGENEOUS-PRICE:R1:O:exclude-others",
+            "requiredProduct": "逐类排除全部其他纯价格组",
+            "acceptanceCriterion": "最低价<2可止亏；最低价>2且有销量可压价抢；均无销量报6；仅一价2可微升仍独占。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-HOMOGENEOUS-PRICE:R1:O:quantity-profit",
+            "requiredProduct": "给均衡总量与两厂利润",
+            "acceptanceCriterion": "总8、各量4、各利润0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-HOMOGENEOUS-PRICE:R1:O:model-boundary",
+            "requiredProduct": "解释不能直接套空间差异品/产能约束",
+            "acceptanceCriterion": "顾客转移或全部供货条件改变，原偏离逻辑失效需重解。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 6,
+          "completeWrite": 5,
+          "feedbackAndFramework": 3
+        },
+        "totalMinutesUnchanged": 14,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-ABATEMENT-INSTITUTIONS:R1",
+        "unitId": "R5-ABATEMENT-INSTITUTIONS",
+        "roundId": "R5-ABATEMENT-INSTITUTIONS:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/17/deliveryRounds/0",
+          "studentPromptSHA256": "76aded6dbe0b67bff70115a5d8b5083e4fdcdf43aeeeede44586d5f8ff72fe41",
+          "teacherAnswerSHA256": "ce9f0de6ff591a1f4cb236a3520e1272dd0135475d7a4c23eea051068cf62046"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-ABATEMENT-INSTITUTIONS:R1:O:minimum-allocation",
+            "requiredProduct": "求减排成本最小配置",
+            "acceptanceCriterion": "a1=4、a2=2，均在[0,6]且和6。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-ABATEMENT-INSTITUTIONS:R1:O:global-proof",
+            "requiredProduct": "给全可行域最低依据",
+            "acceptanceCriterion": "代入后1.5(a1−4)^2+12，唯一等号4/2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-ABATEMENT-INSTITUTIONS:R1:O:equal-split",
+            "requiredProduct": "比较最优与等分成本",
+            "acceptanceCriterion": "12与13.5。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-ABATEMENT-INSTITUTIONS:R2",
+        "unitId": "R5-ABATEMENT-INSTITUTIONS",
+        "roundId": "R5-ABATEMENT-INSTITUTIONS:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/17/deliveryRounds/1",
+          "studentPromptSHA256": "76f8a4fe94d3196c825563ebd021b337f8a9186f122ed023692fcf15fd6879f6",
+          "teacherAnswerSHA256": "4938eca6f89507636bafd9a3dfaced475dac62c2b24735fa7799ce88f46d67a4"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-ABATEMENT-INSTITUTIONS:R2:O:decentralization",
+            "requiredProduct": "给实现该配置的税/许可证价及企业反应",
+            "acceptanceCriterion": "价4，使减排4/2、余排2/4总6。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-ABATEMENT-INSTITUTIONS:R2:O:initial-allocation",
+            "requiredProduct": "解释初始许可证分配改配置还是支付",
+            "acceptanceCriterion": "准线性且无融资/交易约束时改财富/支付不改边际配置；条件改变须另判。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-ABATEMENT-INSTITUTIONS:R2:O:coase-conditions",
+            "requiredProduct": "给科斯式效率的制度条件",
+            "acceptanceCriterion": "产权明确可执行、低交易成本及协议可达等，不等于分配无关。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 2,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-PUBLIC-CLASSIFICATION:R1",
+        "unitId": "R5-PUBLIC-CLASSIFICATION",
+        "roundId": "R5-PUBLIC-CLASSIFICATION:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/18/deliveryRounds/0",
+          "studentPromptSHA256": "bd1eed47603a9d5e07f777fd8a54224daa4b307d4c4306d876a42e7b4ff3ac15",
+          "teacherAnswerSHA256": "eaf03adc29c7ff548602b77fced0803650023633cab625dfa048c24e95422e4f"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-PUBLIC-CLASSIFICATION:R1:O:broadcast",
+            "requiredProduct": "按两维判断广播",
+            "acceptanceCriterion": "难排他且非竞争，给定不拥挤条件。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PUBLIC-CLASSIFICATION:R1:O:empty-bridge",
+            "requiredProduct": "按两维判断空闲收费桥",
+            "acceptanceCriterion": "可排他、近非竞争。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PUBLIC-CLASSIFICATION:R1:O:congested-bridge",
+            "requiredProduct": "按两维判断拥堵收费桥",
+            "acceptanceCriterion": "可排他且存在竞争/拥挤。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PUBLIC-CLASSIFICATION:R1:O:fish",
+            "requiredProduct": "按两维判断不可排他有限鱼群",
+            "acceptanceCriterion": "不可排他但捕捞有竞争。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PUBLIC-CLASSIFICATION:R1:O:shared-q",
+            "requiredProduct": "说明最直接共享Q对象及政府身份不足",
+            "acceptanceCriterion": "广播最直接对应同量共享；提供者不是排他/竞争的定义。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 6,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-AGGREGATE-INCOME:R1",
+        "unitId": "R5-AGGREGATE-INCOME",
+        "roundId": "R5-AGGREGATE-INCOME:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/19/deliveryRounds/0",
+          "studentPromptSHA256": "f6726fbff323240c09ff520d6eff9b02f606bb1406c5cbdd8304ba95a92c64a0",
+          "teacherAnswerSHA256": "618300d2a82de8b8edd9d2a43a6565800aa8ed9adad45d48ee45dbdd4f3d89ec"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-AGGREGATE-INCOME:R1:O:two-distributions",
+            "requiredProduct": "算两种收入分配的总消费并解释",
+            "acceptanceCriterion": "32与68，相同M而分配影响需求。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-AGGREGATE-INCOME:R1:O:common-slope",
+            "requiredProduct": "推共同c下总消费式",
+            "acceptanceCriterion": "C=a1+a2+cM，固定其他量。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-AGGREGATE-INCOME:R1:O:aggregation-boundary",
+            "requiredProduct": "说明只用M的条件与边界",
+            "acceptanceCriterion": "共同线性边际倾向而非任意效用或任意收入效应的代表消费者定理。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2.5,
+          "feedbackAndFramework": 1.5
+        },
+        "totalMinutesUnchanged": 7.0,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-RISK-RELATIVE:R1",
+        "unitId": "R5-RISK-RELATIVE",
+        "roundId": "R5-RISK-RELATIVE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/20/deliveryRounds/0",
+          "studentPromptSHA256": "623f6758c1a40d32d5f3ffe7d0232aa5b3783f8f228704dd9e533da96f1e5b31",
+          "teacherAnswerSHA256": "09608d76307c559babc99326bfe72e74925a3df0a5723fb5a0a9da6c03863a9c"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-RISK-RELATIVE:R1:O:log-risk",
+            "requiredProduct": "求lnW的A与R",
+            "acceptanceCriterion": "A=1/W、R=1，W>0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-RISK-RELATIVE:R1:O:cara-risk",
+            "requiredProduct": "求−exp(−aW)的A与R",
+            "acceptanceCriterion": "A=a、R=aW，a>0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-RISK-RELATIVE:R1:O:proportional-premium",
+            "requiredProduct": "给小ε下p/W近似及合法条件",
+            "acceptanceCriterion": "p/W≈0.5R(W)ε²EZ²；给定W、ε趋0、合法邻域/光滑及有界零均值Z。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-RISK-RELATIVE:R1:O:amount-versus-share",
+            "requiredProduct": "解释CARA固定金额结论不可直接迁来",
+            "acceptanceCriterion": "不同W同时放大h=WεZ，风险分布不再固定。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 7,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-SEQUENCE-COMMITMENT:R1",
+        "unitId": "R5-SEQUENCE-COMMITMENT",
+        "roundId": "R5-SEQUENCE-COMMITMENT:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/21/deliveryRounds/0",
+          "studentPromptSHA256": "fb582154c86e589d0f9c49e75c36b0aec101f397934e73fd475884560fbf0a46",
+          "teacherAnswerSHA256": "70f8d66b74c14b6af3f2675e92831d585fbcd43dfb943d6622fb70eccfc1c18f"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R1:O:without-device",
+            "requiredProduct": "交无装置的子博弈精炼完整后续行动",
+            "acceptanceCriterion": "每个后续节点接纳2>−1，进入者进入；在位者2。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R1:O:with-device",
+            "requiredProduct": "交有装置的后续行动及理由",
+            "acceptanceCriterion": "打击净2>接纳净1，进入者不进；保路外打击策略。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R1:O:install-choice",
+            "requiredProduct": "给事前装置选择与净收益比较",
+            "acceptanceCriterion": "装置不进时净3，不装均衡2，故装。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 6,
+          "completeWrite": 4,
+          "feedbackAndFramework": 3
+        },
+        "totalMinutesUnchanged": 13,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-SEQUENCE-COMMITMENT:R2",
+        "unitId": "R5-SEQUENCE-COMMITMENT",
+        "roundId": "R5-SEQUENCE-COMMITMENT:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+          "sha256": "86cee7a9062326f0c837a434f9de872221468cd6df0935fb5a3bdedbe126f804",
+          "pointer": "/units/21/deliveryRounds/1",
+          "studentPromptSHA256": "6d799ff7e22c488405765933e9718f1ce0a60bcdb8738b3943f936085bfded9c",
+          "teacherAnswerSHA256": "829fcfa9d94905c2885f75fc629753900d70e30f3776bb62fc73b8533c2122d6"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R2:O:finite-horizon",
+            "requiredProduct": "给有限已知T期结论与逆推",
+            "acceptanceCriterion": "末期严格优势背叛，逐期前推所有期背叛。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R2:O:cooperation-threshold",
+            "requiredProduct": "写合作/偏离现值并求δ门槛",
+            "acceptanceCriterion": "3/(1−δ)≥5+δ/(1−δ)，δ≥1/2；等号无差异。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R2:O:all-future-deviations",
+            "requiredProduct": "说明首次偏离后上界覆盖以后所有策略",
+            "acceptanceCriterion": "对方永远D，己方以后每期最多1，所以不是只核一次偏离。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-SEQUENCE-COMMITMENT:R2:O:credible-punishment",
+            "requiredProduct": "核惩罚阶段可信与采用边界",
+            "acceptanceCriterion": "永久D是阶段纳什；无限期/完美观察/指定收益及惩罚条件必须保留。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 6,
+          "completeWrite": 4,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 12,
+        "originalScopeIds": [],
+        "result": null
+      }
+    ]
+  },
+  "macro": {
+    "sourcePath": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+    "sourceSHA256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+    "units": 11,
+    "rounds": 17,
+    "requiredOutputCountForNavigationOnly": 65,
+    "grossMinutesUnchanged": 144.0,
+    "roundTasks": [
+      {
+        "learningTaskId": "R5-CYCLE-EVIDENCE:R1",
+        "unitId": "R5-CYCLE-EVIDENCE",
+        "roundId": "R5-CYCLE-EVIDENCE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/0/deliveryRounds/0",
+          "studentPromptSHA256": "3f902cbfebc9d28bfba90e4a770da947012ceef457074ccbe9d936513e021c88",
+          "teacherAnswerSHA256": "17ef2321e4979495bbd28fcb67e330f661bc29ed4b7f4993b1c0535e7b416654"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CYCLE-EVIDENCE:R1:O:joint-shock",
+            "requiredProduct": "求两冲击同时的Y/P",
+            "acceptanceCriterion": "180−Y=Y+20，Y80、P100。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CYCLE-EVIDENCE:R1:O:ad-restored",
+            "requiredProduct": "恢复AD后的Y/P及能否恢复初产量",
+            "acceptanceCriterion": "Y90、P110，未到初100，供给损失仍在。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CYCLE-EVIDENCE:R1:O:price-evidence",
+            "requiredProduct": "判断价格未变能否排除冲击并给理由",
+            "acceptanceCriterion": "不能，两冲击价格方向抵消而产量同降。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CYCLE-EVIDENCE:R1:O:leading-indicator",
+            "requiredProduct": "判断领先指标两期下降能否证明衰退",
+            "acceptanceCriterion": "不能，可能噪声/假信号；领先相关不等确定预报或因果。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 4,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 11,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-PLANNED-EXPENDITURE:R1",
+        "unitId": "R5-PLANNED-EXPENDITURE",
+        "roundId": "R5-PLANNED-EXPENDITURE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/1/deliveryRounds/0",
+          "studentPromptSHA256": "9f73a41f5e22292f38b401ac492c24f2964061c83d2b61f28e84a620843e82ec",
+          "teacherAnswerSHA256": "be02717b298079f6725cf141ee369e65bb5f775bfea93058d21b75c3c3324dd2"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-PLANNED-EXPENDITURE:R1:O:case-r5",
+            "requiredProduct": "给(80,5)计划支出、非意愿库存与货币缺口",
+            "acceptanceCriterion": "E80、库存0、L35比m20多15。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PLANNED-EXPENDITURE:R1:O:case-r10",
+            "requiredProduct": "给(80,10)计划支出、非意愿库存与货币缺口",
+            "acceptanceCriterion": "E70、库存+10、L30比m20多10。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-PLANNED-EXPENDITURE:R1:O:accounting-identity",
+            "requiredProduct": "解释库存增加时核算恒等式仍成立",
+            "acceptanceCriterion": "非意愿库存作为实际投资计入，70+10=80；不等计划商品市场均衡。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 9,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-OPEN-LONG-RUN:R1",
+        "unitId": "R5-OPEN-LONG-RUN",
+        "roundId": "R5-OPEN-LONG-RUN:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/2/deliveryRounds/0",
+          "studentPromptSHA256": "00e1fe306fb1587d76f513bcf29f05363f110e675ca84559b964342d2557279c",
+          "teacherAnswerSHA256": "57cffe4c9582a3b7f590c5dd16e7ec56da499d2d8b65b16923438d216e1b5d0b"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R1:O:risk-channel",
+            "requiredProduct": "给仅提高θ时Y变化及清算依据",
+            "acceptanceCriterion": "r=r*+θ，Y=2(m+r)上升。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R1:O:crisis-boundary",
+            "requiredProduct": "说明不能据此认为危机有利",
+            "acceptanceCriterion": "其他持币/信贷/信心/价格变化未纳入，单通路不能代表整体。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R1:O:trilemma",
+            "requiredProduct": "解释固定汇率/自由资本流动/独立货币不能完全同时",
+            "acceptanceCriterion": "外部利率与守价承诺使M适应，不能任意独立定M。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R1:O:regime-benefits",
+            "requiredProduct": "分别给固定/浮动一项有条件收益",
+            "acceptanceCriterion": "固定减锚币报价风险；浮动保货币自主，依负债币种/冲击等条件。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-OPEN-LONG-RUN:R2",
+        "unitId": "R5-OPEN-LONG-RUN",
+        "roundId": "R5-OPEN-LONG-RUN:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/2/deliveryRounds/1",
+          "studentPromptSHA256": "6b53cf6e84d0bece465a97994427af6c2117ac427f6bfad2779f0ea6955c84ed",
+          "teacherAnswerSHA256": "f52dcb255826240c937e9d6b6701646e47c5d71a9fdaeb96e1d65a2523015620"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R2:O:short-run",
+            "requiredProduct": "给价格暂不变时Y/q/e",
+            "acceptanceCriterion": "Y48，q=e34，回货币和商品清算。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R2:O:long-run",
+            "requiredProduct": "给长期P/Y/q/e及闭合",
+            "acceptanceCriterion": "Y44、P1.1、q36、e360/11；自然产出/价格调整机制。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-OPEN-LONG-RUN:R2:O:nominal-real",
+            "requiredProduct": "比较名实汇率与初态",
+            "acceptanceCriterion": "实际q回初36，e低于初36；e定义为外币/本币，不能反读升贬值。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 9,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-AS-INFORMATION:R1",
+        "unitId": "R5-AS-INFORMATION",
+        "roundId": "R5-AS-INFORMATION:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/3/deliveryRounds/0",
+          "studentPromptSHA256": "4335a5f98f9d0b80151fa4492d49c60a4ff9cafdad29f72db5fa9836985761c4",
+          "teacherAnswerSHA256": "e07e93fe303956c98d42a2b8663fa5dc0df1683af311266c1b81698d044a0ee7"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-AS-INFORMATION:R1:O:information-story",
+            "requiredProduct": "说明甲厂可能增产机制",
+            "acceptanceCriterion": "能改价但可能误把本品涨价当相对价格信号。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-AS-INFORMATION:R1:O:sticky-price-story",
+            "requiredProduct": "说明乙厂可能增产机制",
+            "acceptanceCriterion": "旧报价不能即时调整，总体意外涨价令相对价低、销量增。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-AS-INFORMATION:R1:O:anticipated-level",
+            "requiredProduct": "判断正确预期一般涨价是否由该式推出永久增产",
+            "acceptanceCriterion": "P=Pe时Y=Ybar；技术资源不变，不能据名义变化推出永久真实扩张。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 6,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-DAD-IMPULSES:R1",
+        "unitId": "R5-DAD-IMPULSES",
+        "roundId": "R5-DAD-IMPULSES:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/4/deliveryRounds/0",
+          "studentPromptSHA256": "afb561d7a62a2c2fba2f04f035b6c8609adad3e7cc1a406f3d6d08013cb027bf",
+          "teacherAnswerSHA256": "2e5dd1ad683f672895384d7e825b5d43e5e672a201a7199669131943f503bfe7"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-DAD-IMPULSES:R1:O:first-two",
+            "requiredProduct": "交需求冲击首两期π/x",
+            "acceptanceCriterion": "(3,1)、(2.5,−0.5)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R1:O:all-periods",
+            "requiredProduct": "交完整表达式与首期分支",
+            "acceptanceCriterion": "πt=2+2^(1−t)，t≥2有xt=−2^(1−t)，t1单列x1=1。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R1:O:limit",
+            "requiredProduct": "交极限",
+            "acceptanceCriterion": "π→2、x→0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R1:O:persistence",
+            "requiredProduct": "解释H撤回后响应仍在",
+            "acceptanceCriterion": "t2供给式继承实际π1，不能重设初π0。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 10,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-DAD-IMPULSES:R2",
+        "unitId": "R5-DAD-IMPULSES",
+        "roundId": "R5-DAD-IMPULSES:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/4/deliveryRounds/1",
+          "studentPromptSHA256": "6a5f899e5643f2b3f924a01c15ad85b548a1f25316e5a7f5babfa5b8b55ec42f",
+          "teacherAnswerSHA256": "0d74fd0ed4324b5887027077bfa4e28ec7ea38899a4d4832cdcdcb3310fd876a"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-DAD-IMPULSES:R2:O:b1-first-two",
+            "requiredProduct": "B1时交首两期π/x",
+            "acceptanceCriterion": "(3,−1)、(2.5,−0.5)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R2:O:b1-path-limit",
+            "requiredProduct": "交B1完整π/x路径与极限",
+            "acceptanceCriterion": "全t≥1有πt=2+2^(1−t)、xt=−2^(1−t)，极限(2,0)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R2:O:demand-comparison",
+            "requiredProduct": "比较供给与前轮需求冲击的首期",
+            "acceptanceCriterion": "π相同、x方向相反，不能用相同π抄相同机制。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R2:O:b2-tradeoff",
+            "requiredProduct": "B2时交首期并解释政策权衡",
+            "acceptanceCriterion": "π1=8/3、x1=−4/3，通胀涨幅小但产出损失大。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-DAD-IMPULSES:R3",
+        "unitId": "R5-DAD-IMPULSES",
+        "roundId": "R5-DAD-IMPULSES:R3",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/4/deliveryRounds/2",
+          "studentPromptSHA256": "741db75b39c73eccdac73b03fd599861393582d24649f5cc0755f506f325317f",
+          "teacherAnswerSHA256": "ea3199cebeb7ee603aa8ddf090741eb3369e2a621333d472a88cea44ddf5edf1"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-DAD-IMPULSES:R3:O:first-two",
+            "requiredProduct": "交永久改目标0首两期π/x",
+            "acceptanceCriterion": "(1,−1)、(0.5,−0.5)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R3:O:path-limit",
+            "requiredProduct": "交全t路径与极限",
+            "acceptanceCriterion": "πt=2^(1−t)、xt=−2^(1−t)，极限(0,0)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DAD-IMPULSES:R3:O:microfoundation",
+            "requiredProduct": "判断给定关系是否完成DSGE微观推导",
+            "acceptanceCriterion": "没有家庭企业优化与随机结构，不冒已完成。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 6,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-POLICY-LAGS:R1",
+        "unitId": "R5-POLICY-LAGS",
+        "roundId": "R5-POLICY-LAGS:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/5/deliveryRounds/0",
+          "studentPromptSHA256": "592118c2b96a7605ebb459b88f1b43111aa29674695023636a600f833146e554",
+          "teacherAnswerSHA256": "4219b96c5202c9db68635af0cc49422b860f10d3041d7f36b60c4c5455d2e67e"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-POLICY-LAGS:R1:O:lags",
+            "requiredProduct": "给内外时滞并解释迟到扩张风险",
+            "acceptanceCriterion": "内5月、外4月，可能在复苏后起效放大过热。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-POLICY-LAGS:R1:O:rule-classification",
+            "requiredProduct": "判断预定通胀响应规则与不干预",
+            "acceptanceCriterion": "主动状态依存规则，不是不干预；分类维度不同。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-POLICY-LAGS:R1:O:lucas-versus-inconsistency",
+            "requiredProduct": "区分政策后合同改变与事后背诺",
+            "acceptanceCriterion": "前者行为/预期变致旧关系失效的卢卡斯问题，后者时间不一致。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 9,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-DEBT-ACCOUNTING:R1",
+        "unitId": "R5-DEBT-ACCOUNTING",
+        "roundId": "R5-DEBT-ACCOUNTING:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/6/deliveryRounds/0",
+          "studentPromptSHA256": "8cad75aba9238688c9caf865488c53c910f9fc8cfe81582967470514bafa029f",
+          "teacherAnswerSHA256": "d4da209172ae0f8f5d38a59817a27d0fdd0bbebcbeabdf4e4faeaea525217f86"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-DEBT-ACCOUNTING:R1:O:nominal-accounts",
+            "requiredProduct": "交利息、总赤字与期初债比",
+            "acceptanceCriterion": "50、70、0.5；存量与流量/时点不混。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEBT-ACCOUNTING:R1:O:real-approximation",
+            "requiredProduct": "给低率近似实际赤字",
+            "acceptanceCriterion": "70−0.03×1000=40。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEBT-ACCOUNTING:R1:O:real-exact",
+            "requiredProduct": "给有限一年实际债变化并说明与近似不同",
+            "acceptanceCriterion": "1070/1.03−1000=40/1.03，精确缩放不同。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEBT-ACCOUNTING:R1:O:net-assets",
+            "requiredProduct": "比较借50购等值资产与纯消费的初刻净资产",
+            "acceptanceCriterion": "前者资产与债同增、净不变；后者净降50。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEBT-ACCOUNTING:R1:O:cyclical-deficit",
+            "requiredProduct": "判断衰退赤字是否证明主动刺激",
+            "acceptanceCriterion": "自动税收/救济变化也可产生，需分周期与政策。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEBT-ACCOUNTING:R1:O:tax-smoothing",
+            "requiredProduct": "解释税收平滑仍需偿债条件",
+            "acceptanceCriterion": "跨期平滑扭曲不等免费融资，需未来税源/偿债能力。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 7,
+          "completeWrite": 4,
+          "feedbackAndFramework": 3
+        },
+        "totalMinutesUnchanged": 14,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-DEPOSIT-INSURANCE:R1",
+        "unitId": "R5-DEPOSIT-INSURANCE",
+        "roundId": "R5-DEPOSIT-INSURANCE:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/7/deliveryRounds/0",
+          "studentPromptSHA256": "2e5b430aabacdcff8ab9d01c56df424b2fdaa5238971bc5272c2a0ab1f52673d",
+          "teacherAnswerSHA256": "3c261e15a7ffc58ea0d0278336139e34dd27db945da9d172896a4ef21f251282"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-DEPOSIT-INSURANCE:R1:O:withdrawals",
+            "requiredProduct": "解释可信保险对抢先提款的机制",
+            "acceptanceCriterion": "保障降低怕排在他人后面的提款动机。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEPOSIT-INSURANCE:R1:O:risk-incentives",
+            "requiredProduct": "解释保险对银行风险选择的一条机制",
+            "acceptanceCriterion": "储户监督减弱与有限责任可增冒险。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEPOSIT-INSURANCE:R1:O:loss-repair",
+            "requiredProduct": "判断承诺能否自行修复净资产损失",
+            "acceptanceCriterion": "不能逆转已发生资产减值或自动增加权益。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-DEPOSIT-INSURANCE:R1:O:mitigation",
+            "requiredProduct": "给一项缓和安排及限制",
+            "acceptanceCriterion": "风险保费/资本要求/监管之一，核风险可观测/执行成本，不保证零风险。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 2.5,
+          "completeWrite": 1.5,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 5.0,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-CONSUMPTION-CONSTRAINT:R1",
+        "unitId": "R5-CONSUMPTION-CONSTRAINT",
+        "roundId": "R5-CONSUMPTION-CONSTRAINT:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/8/deliveryRounds/0",
+          "studentPromptSHA256": "ddcdbde5ca601148cee8bcf9e5d297ba13425797d53610d45b049a8dae3ea5f8",
+          "teacherAnswerSHA256": "98e2fa8e576d1c58072a9a20efc816cbaca97323a7aff86f6c8e189687edceb5"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R1:O:budget-exhaustion",
+            "requiredProduct": "给预算用尽理由",
+            "acceptanceCriterion": "两消费递增，余钱可改善；m>0、β>0、r>−1。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R1:O:optimal-consumption",
+            "requiredProduct": "求两期消费",
+            "acceptanceCriterion": "c1=m/(1+β)、c2=(1+r)βm/(1+β)。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R1:O:global-uniqueness",
+            "requiredProduct": "给唯一全域最优依据",
+            "acceptanceCriterion": "一元二阶严格负，合法正域两端效用→−∞；或完整等价合法证明。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R1:O:euler",
+            "requiredProduct": "交原跨期边际关系并回验",
+            "acceptanceCriterion": "1/c1=β(1+r)/c2，与资源同成立。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 3,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 10,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-CONSUMPTION-CONSTRAINT:R2",
+        "unitId": "R5-CONSUMPTION-CONSTRAINT",
+        "roundId": "R5-CONSUMPTION-CONSTRAINT:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/8/deliveryRounds/1",
+          "studentPromptSHA256": "5897f983d118acd09e60ff79b0294e501889fe08a50347ed526a37b6184b7039",
+          "teacherAnswerSHA256": "e36916466ea398391afd689acd4607ad5b7c123c37283e269b12a7803ee6d4b1"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R2:O:unconstrained",
+            "requiredProduct": "允许借贷时消费与首期储蓄",
+            "acceptanceCriterion": "20/20，储蓄−10。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R2:O:borrowing-ban",
+            "requiredProduct": "只许储蓄时消费与储蓄及边界证明",
+            "acceptanceCriterion": "c1≤10，区间内导数正，最优10/30、储蓄0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R2:O:resources-constraint",
+            "requiredProduct": "解释两方案差异源",
+            "acceptanceCriterion": "总资源同40，是搬运资源权限/借贷约束不同。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CONSUMPTION-CONSTRAINT:R2:O:behavior-inference",
+            "requiredProduct": "判断储蓄计划减少是否单凭现象判现时偏好",
+            "acceptanceCriterion": "不能，新信息或现金约束也能解释。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 4,
+          "completeWrite": 3,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-CAPITAL-USER-COST:R1",
+        "unitId": "R5-CAPITAL-USER-COST",
+        "roundId": "R5-CAPITAL-USER-COST:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/9/deliveryRounds/0",
+          "studentPromptSHA256": "4cbdaf859edada01a9620428350ae53fa14ed03160ae6ec8ce518e41f977512d",
+          "teacherAnswerSHA256": "1eaf0a849be03ae3fe2ab5b38bd0ef669217ad35d5f10517ac63a38f7f741d2b"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R1:O:user-cost",
+            "requiredProduct": "交名义/实际使用成本及计时单位",
+            "acceptanceCriterion": "16与8，每台每单位时间，连续瞬时率口径。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R1:O:investment-scope",
+            "requiredProduct": "由MPK9判方向及尚不能判的范围",
+            "acceptanceCriterion": "9>8给增资本动机；缺调整/融资条件不能给数量。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R1:O:gross-investment",
+            "requiredProduct": "交折旧量与总投资",
+            "acceptanceCriterion": "折旧0.1×20=2；净3加替换2得总5。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 8,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-CAPITAL-USER-COST:R2",
+        "unitId": "R5-CAPITAL-USER-COST",
+        "roundId": "R5-CAPITAL-USER-COST:R2",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/9/deliveryRounds/1",
+          "studentPromptSHA256": "a0912c0bee77eab6887ba2852a26545b9c522b9d55d1436d6e6e00f3adaec425",
+          "teacherAnswerSHA256": "e306eda191ea8a74d6a442e650d0a5758a0cfa91459407d29c9beae1756d0c54"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R2:O:npv",
+            "requiredProduct": "求给定一年项目NPV",
+            "acceptanceCriterion": "−100+110/1.1=0。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R2:O:effective-rate",
+            "requiredProduct": "给月月复投有效年率并保域",
+            "acceptanceCriterion": "(1+i_m)^12−1，1+i_m>0且每月同利率。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R2:O:timing-boundary",
+            "requiredProduct": "解释离散与连续使用成本不能无条件互换",
+            "acceptanceCriterion": "现金流时点/实际期数与瞬时率不同，仅明确近似可转换。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 2,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 5,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-CAPITAL-USER-COST:R3",
+        "unitId": "R5-CAPITAL-USER-COST",
+        "roundId": "R5-CAPITAL-USER-COST:R3",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/9/deliveryRounds/2",
+          "studentPromptSHA256": "47880b856d403d037a78639b8857724acd0e414bdb64210dbfe43c326c3586b9",
+          "teacherAnswerSHA256": "7c77b6498ec2885f92a4703ea7c714550b1656bb8cf561638fb17e06ae97d1ee"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R3:O:q-no-investment",
+            "requiredProduct": "判断平均q1.5但无投资是否矛盾，说明平均与边际条件",
+            "acceptanceCriterion": "不必矛盾；平均q非任意企业的边际充分判据，需相应技术/同质资本/调整条件。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R3:O:finance",
+            "requiredProduct": "说明融资约束的作用",
+            "acceptanceCriterion": "有价值机会但拿不到资金可阻止投资。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R3:O:depreciation-tax",
+            "requiredProduct": "说明历史折旧计税的可能影响及条件",
+            "acceptanceCriterion": "通胀时历史折旧可能小于重置折旧，使账面税基偏高；须核实际税制。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-CAPITAL-USER-COST:R3:O:tax-credit",
+            "requiredProduct": "说明投资抵免及条件",
+            "acceptanceCriterion": "可降低有效购置成本，依抵免规则，不单靠税率定结论。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 3,
+          "completeWrite": 2,
+          "feedbackAndFramework": 1
+        },
+        "totalMinutesUnchanged": 6,
+        "originalScopeIds": [],
+        "result": null
+      },
+      {
+        "learningTaskId": "R5-MACRO-CLOSURES:R1",
+        "unitId": "R5-MACRO-CLOSURES",
+        "roundId": "R5-MACRO-CLOSURES:R1",
+        "source": {
+          "path": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+          "sha256": "7d5392bcbb398ecf37d45a19876201d7e283b9737e185dfd8f83b60b1b00a8bd",
+          "pointer": "/units/10/deliveryRounds/0",
+          "studentPromptSHA256": "03921d82685f0a19463cc9964daf6be221f471cb21287be5ee516ad7411c357b",
+          "teacherAnswerSHA256": "992859e1d8ab2ab90d3155ed153e713e5f13ea4fe2fef1f0ccc231acd84af448"
+        },
+        "requiredOutputs": [
+          {
+            "outputKey": "R5-MACRO-CLOSURES:R1:O:unknowns-expectations",
+            "requiredProduct": "列一般七个待求量并区分两种预期",
+            "acceptanceCriterion": "Y/Ybar/r/i/q/e/P；πe是通胀率、Pe是价格水平。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MACRO-CLOSURES:R1:O:closed-short",
+            "requiredProduct": "列封闭黏价短期未知与保留/退出关系",
+            "acceptanceCriterion": "P给定替代⑥，NX0、q/e退出，③/⑤不保留；商品/货币/费雪求Y/r/i。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MACRO-CLOSURES:R1:O:small-floating",
+            "requiredProduct": "小国浮动r=r*时说明各量清算先后",
+            "acceptanceCriterion": "③用r=r*替换，费雪给i，货币给Y、商品给NX/q、报价给e，须可解。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MACRO-CLOSURES:R1:O:fixed-exchange",
+            "requiredProduct": "改固定e时说明谁内生与再定M相容性",
+            "acceptanceCriterion": "e/P/P*定q、商品求Y，M=P L适应；额外M须相容，不能任意独立给。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MACRO-CLOSURES:R1:O:long-run",
+            "requiredProduct": "比较长期价格闭合并防旧Pe过约束",
+            "acceptanceCriterion": "⑥替换Y=Ybar，P由剩余清算、Pe随P一致；不能外生冻旧Pe再加P=Pe。",
+            "observedResult": null,
+            "assistance": null
+          },
+          {
+            "outputKey": "R5-MACRO-CLOSURES:R1:O:count-boundary",
+            "requiredProduct": "说明方程数相等是否证明唯一",
+            "acceptanceCriterion": "否，存在/唯一/退化/多根须实核。",
+            "observedResult": null,
+            "assistance": null
+          }
+        ],
+        "budgetUnchanged": {
+          "teachAndGuided": 5,
+          "completeWrite": 5,
+          "feedbackAndFramework": 2
+        },
+        "totalMinutesUnchanged": 12,
+        "originalScopeIds": [],
+        "result": null
+      }
+    ]
+  },
+  "formalStarted": false,
+  "learningFacts": null,
+  "formatUpdateEvidence": "方案/系统维护/20261107-复验整合R5/关键表达实际安装读回.json"
+}

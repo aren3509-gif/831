@@ -1,0 +1,1196 @@
+{
+  "lessonId": "W-M01-L03",
+  "unitId": "W-M01",
+  "title": "CES消费者选择与替代弹性",
+  "learningSections": [
+    {
+      "id": "M3-READ",
+      "title": "1 两个原问分别要交什么",
+      "short": "1 两个原问分别要交什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "2021年微观第一题。消费者的效用函数为"
+        },
+        {
+          "type": "math",
+          "latex": "u(x,y)=(x^\\delta+y^\\delta)^{1/\\delta},\\quad\\delta>0"
+        },
+        {
+          "type": "p",
+          "text": "$x,y$的价格为$p_x,p_y$，消费者收入为$m$。"
+        },
+        {
+          "type": "p",
+          "text": "（1）求解该效用函数的替代弹性。"
+        },
+        {
+          "type": "p",
+          "text": "（2）求解间接效用函数。"
+        },
+        {
+          "type": "note",
+          "text": "来源：2018—2023含答案重排资料第37—38页。原小问编号保留。"
+        },
+        {
+          "type": "p",
+          "text": "第一问比较的是：沿同一条无差异曲线，商品数量比怎样随交换意愿变化。第二问问的是：固定价格和收入，预算内最多能获得多少原效用。"
+        },
+        {
+          "type": "p",
+          "text": "本课采用经济求解域：$p_x,p_y>0$，$m\\ge0$，$x,y\\ge0$，预算$p_xx+p_yy\\le m$。这些域条件是解答所采用的解释，不冒称题面逐字另给。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "参数$\\delta$给定，不是消费者选择的变量。原题只说$\\delta>0$，不能自己缩成$0<\\delta<1$。原第（3）问齐次性留在既定后课。"
+        },
+        {
+          "type": "p",
+          "text": "考点：替代弹性的定义、全局选择和原效用值。难点：同一驻点在不同参数下可能是最大值，也可能是最小值。防错：求导前先记录参数范围，求V时保留外层幂。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M3-POWER",
+      "title": "2 用到实数次幂时怎样求导",
+      "short": "2 用到实数次幂时怎样求导",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "这里的$\\delta$可能是0.4或1.6，不只整数。先对正输入$z$使用实幂；零数量的效用直接代原式，不能把零硬塞进负指数导数。"
+        },
+        {
+          "type": "p",
+          "text": "令$w=z^a>0$，其中$a$固定。由对数规则有$\\ln w=a\\ln z$。两边对$z$求导：左边先求外层对数，再乘里面$w$的变化率。"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{w\\prime}{w}=\\frac{a}{z}\\quad\\Rightarrow\\quad w\\prime=a z^{a-1}"
+        },
+        {
+          "type": "p",
+          "text": "这就把整数幂规则推广到任意固定实数$a$，条件是$z>0$。对数导数$1/z$见M1-LOG，复合变化的乘法见F03-CHAIN；实幂定义域见F08-REALDOMAIN。"
+        },
+        {
+          "type": "p",
+          "text": "本题用两次：$x^\\delta$的导数是$\\delta x^{\\delta-1}$；再求导得到$\\delta(\\delta-1)x^{\\delta-2}$。后一个式子的正负由$\\delta-1$决定，因为$x>0,\\delta>0$。",
+          "role": "action"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数",
+            "正数量处斜率怎样变",
+            "具体核算"
+          ],
+          "rows": [
+            [
+              "$\\delta=1/2$",
+              "越往右，斜率越小",
+              "$x^{1/2}$的导数是$1/(2\\sqrt{x})$"
+            ],
+            [
+              "$\\delta=1$",
+              "斜率不变",
+              "$x$的导数是1"
+            ],
+            [
+              "$\\delta=2$",
+              "越往右，斜率越大",
+              "$x^2$的导数是$2x$"
+            ]
+          ],
+          "widths": [
+            3,
+            5,
+            9
+          ]
+        },
+        {
+          "type": "p",
+          "text": "接手：对$x^{3/2}$求一阶、二阶导数，再判断$x>0$时斜率如何变化。先写后核M3-AG。",
+          "role": "action"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-MRS",
+      "title": "3 边际替代率是愿意怎么换",
+      "short": "3 边际替代率是愿意怎么换",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "无差异曲线把同样好的消费束连在一起。在$x,y>0$处，一点点增加$x$，同时减少$y$，若保持效用，便要让两部分边际效用变化相抵。"
+        },
+        {
+          "type": "math",
+          "latex": "u_x\\,dx+u_y\\,dy=0,\\quad-\\frac{dy}{dx}=\\frac{u_x}{u_y}"
+        },
+        {
+          "type": "p",
+          "text": "本课记$MRS=u_x/u_y>0$：保持效用时，多一单位$x$愿意放弃多少$y$。坐标图的斜率是$-MRS$，不要丢掉这一区别。"
+        },
+        {
+          "type": "p",
+          "text": "令$Q=x^\\delta+y^\\delta$。对$x$求偏导时，$y$先固定；外层$Q^{1/\\delta}$求导后，乘内层对$x$的导数。偏导含义可回F04-PART。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "u_x=\\frac{1}{\\delta}Q^{1/\\delta-1}\\delta x^{\\delta-1}=Q^{1/\\delta-1}x^{\\delta-1}"
+        },
+        {
+          "type": "math",
+          "latex": "u_y=\\frac{1}{\\delta}Q^{1/\\delta-1}\\delta y^{\\delta-1}=Q^{1/\\delta-1}y^{\\delta-1}"
+        },
+        {
+          "type": "p",
+          "text": "现在相除，共同的正因子消掉。无需把每个偏导展开成很长的式子。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "MRS=\\left(\\frac{x}{y}\\right)^{\\delta-1}=\\left(\\frac{y}{x}\\right)^{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "小检查：$\\delta=1/2,x=4,y=1$时，$MRS=1/2$。这是一点附近的交换意愿，还没说明该束是否预算内最优。",
+          "role": "check"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-ELASTIC",
+      "title": "4 替代弹性先把比率方向定好",
+      "short": "4 替代弹性先把比率方向定好",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "令$q=y/x>0$，$r=MRS>0$。替代弹性衡量：保持效用，交换意愿$r$变化1%时，数量比$q$近似变化百分之几。先锁定方向，再求导。"
+        },
+        {
+          "type": "math",
+          "latex": "\\sigma=\\frac{dq/q}{dr/r}=\\frac{dq}{dr}\\frac{r}{q}"
+        },
+        {
+          "type": "p",
+          "text": "由上一节$r=q^{1-\\delta}$。$\\delta\\ne1$时，两边取$1/(1-\\delta)$次幂，把$q$单独写出来；所有底数为正，这一步合法。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "q=r^{1/(1-\\delta)},\\quad\\frac{dq}{dr}=\\frac{1}{1-\\delta}r^{1/(1-\\delta)-1}"
+        },
+        {
+          "type": "math",
+          "latex": "\\sigma=\\frac{1}{1-\\delta}r^{1/(1-\\delta)-1}\\frac{r}{r^{1/(1-\\delta)}}=\\frac{1}{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "当$0<\\delta<1$时，结果为正。比如$\\delta=1/2$给$\\sigma=2$：沿该曲线$r$很小地上升1%，$q$约上升2%。这是局部变化，不是任意大幅变化的精确比例。"
+        },
+        {
+          "type": "p",
+          "text": "当$\\delta>1$时，按这里明示的有符号定义，结果为负。例如$\\delta=2$给$\\sigma=-1$。它描述非凸偏好曲线上的几何关系，不能直接当作最优需求对价格的反应。此时真正最优选择将在端点。",
+          "role": "check"
+        },
+        {
+          "type": "note",
+          "text": "若采用弹性大小的绝对值口径，应另写$1/|1-\\delta|$并明确口径；不能一面使用上面的有符号定义，一面无说明改成正数。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-LINEAR",
+      "title": "5 等于1时不能代入分母",
+      "short": "5 等于1时不能代入分母",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$\\delta=1$时原效用变成$u=x+y$。多1单位$x$恰好补偿少1单位$y$，所以$MRS=1$处处相同。"
+        },
+        {
+          "type": "p",
+          "text": "数量比$q$可以改变，而$r$不动，因此不能从常数$r=1$唯一解出$q$，前节的有限弹性计算失效。不能写“把1代进分母后算出一个实数”。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "通常把完全替代情形记为$\\sigma=+\\infty$，表示交换意愿不变也能改变数量比。这是完全替代的约定；也可由$\\delta$从小于1一侧趋向1得到正无穷。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "从$\\delta>1$一侧看，有符号几何式趋向负无穷；所以不能声称该式在1处有一个双侧正无穷极限。原题作答写清完全替代及退化原因即可。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "接手：若仍取$q=y/x$，在$\\delta=2$时，$q$由1变到2，$r$从多少变到多少？为什么这不等于说消费者最优时总是平分预算？核M3-AG。",
+          "role": "action"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-BUDGET",
+      "title": "6 求V先把预算变成一条线",
+      "short": "6 求V先把预算变成一条线",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$V(p_x,p_y,m)$是给定价格收入下最大的原$u$，不是换过刻度的$Q$。求数量时可最大化$Q=x^\\delta+y^\\delta$，因为外层$Q^{1/\\delta}$在非负值上严格递增；依据见M2-ORDER。"
+        },
+        {
+          "type": "p",
+          "text": "先处理$m=0$：正价格和非负消费强制$x=y=0$，所以$V=0$。以下专讲$m>0$。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "预算一定用尽：如果有剩钱，增加一点$x$仍可支付，且$x^\\delta$严格变大，效用也严格增加。故最优束满足$p_xx+p_yy=m$。"
+        },
+        {
+          "type": "p",
+          "text": "用$s$表示花在$x$上的收入比例。$s=0$表示只买$y$，$s=1$表示只买$x$，中间表示两种都买。"
+        },
+        {
+          "type": "math",
+          "latex": "x=\\frac{m}{p_x}s,\\quad y=\\frac{m}{p_y}(1-s),\\quad0\\le s\\le1"
+        },
+        {
+          "type": "math",
+          "latex": "g(s)=A s^\\delta+B(1-s)^\\delta,\\quad A=(m/p_x)^\\delta,\\ B=(m/p_y)^\\delta"
+        },
+        {
+          "type": "p",
+          "text": "$A,B$都是给定的正数。现在所有花光预算的束都对应且只对应一个$s$。比较$g$就是比较预算线上所有可行选择，而非只猜一个切点。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "下一步按δ小于、等于、大于1分别判断。结果出来后，再取1/δ次幂还原V。",
+          "role": "check"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-INTERIOR",
+      "title": "7 小于1时为什么两种都买",
+      "short": "7 小于1时为什么两种都买",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "设$0<\\delta<1$。$g$在闭区间$[0,1]$连续，因而最大值能达到。下面找这个最大值，而不是把驻点直接当答案。"
+        },
+        {
+          "type": "math",
+          "latex": "g\\prime(s)=\\delta A s^{\\delta-1}-\\delta B(1-s)^{\\delta-1}"
+        },
+        {
+          "type": "p",
+          "text": "第二项带负号，因为$s$增加时$1-s$减少。再求导时该负号又与内层导数$-1$相乘。",
+          "role": "check"
+        },
+        {
+          "type": "math",
+          "latex": "g\\prime\\prime(s)=\\delta(\\delta-1)[A s^{\\delta-2}+B(1-s)^{\\delta-2}]<0"
+        },
+        {
+          "type": "p",
+          "text": "括号内为正，$\\delta-1<0$，所以斜率$g\\prime$严格下降。函数像拱起的山顶，这就是此处“严格凹”的意思。只背术语不够，关键是斜率如何变。"
+        },
+        {
+          "type": "p",
+          "text": "靠近$s=0$的右侧，$s^{\\delta-1}$无限变大，而另一项有限，故$g\\prime$为正；靠近$s=1$的左侧，第二项无限大，故$g\\prime$为负。端点附近都能向内走得更好。"
+        },
+        {
+          "type": "p",
+          "text": "$g\\prime$连续、严格下降，从正变负，因此恰好经过一次零。这个$s^*$左边函数递增，右边递减，是唯一的全局最大点，并且$0<s^*<1$。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "因此本分支两种数量都正，才可以使用下一节的内点相等式。不能把这条理由搬给δ>1。",
+          "role": "check"
+        },
+        {
+          "type": "note",
+          "text": "资料第37页所印长式不能作为本题的拟凹判别式使用。本课直接检查预算线上目标的斜率与全局大小，理由逐步列在正文中。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-DEMAND",
+      "title": "8 由每元边际收益写出数量",
+      "short": "8 由每元边际收益写出数量",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在内点把一小笔支出从$y$移向$x$，$Q$的净变化率为$\\delta x^{\\delta-1}/p_x-\\delta y^{\\delta-1}/p_y$。若不等于零，就仍有增益方向；唯一最优点必须相等。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{x^{\\delta-1}}{p_x}=\\frac{y^{\\delta-1}}{p_y},\\quad\\frac{x}{y}=\\left(\\frac{p_x}{p_y}\\right)^{1/(\\delta-1)}"
+        },
+        {
+          "type": "p",
+          "text": "记$h=1/(\\delta-1)$，只是给同一个指数取短名字。比例式允许写$x=c p_x^h,y=c p_y^h$，共同比例$c$由预算确定。"
+        },
+        {
+          "type": "math",
+          "latex": "c(p_x^{h+1}+p_y^{h+1})=m,\\quad h+1=\\frac{\\delta}{\\delta-1}"
+        },
+        {
+          "type": "p",
+          "text": "令$K=p_x^{\\delta/(\\delta-1)}+p_y^{\\delta/(\\delta-1)}>0$，于是$c=m/K$。"
+        },
+        {
+          "type": "math",
+          "latex": "x^*=\\frac{m p_x^{1/(\\delta-1)}}K,\\quad y^*=\\frac{m p_y^{1/(\\delta-1)}}K"
+        },
+        {
+          "type": "p",
+          "text": "代回预算：$p_xx^*+p_yy^*=mK/K=m$；两数量为正，满足上一节的唯一内点最大。幂的负指数表示倒数，不能把负指数当作负数量。",
+          "role": "check"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-VALUE",
+      "title": "9 最后还原原效用值",
+      "short": "9 最后还原原效用值",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "将上一节两种数量各取$\\delta$次幂。每项都有$m^\\delta/K^\\delta$，提出来后余下两项恰好就是$K$。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "(x^*)^\\delta+(y^*)^\\delta=\\frac{m^\\delta}{K^\\delta}(p_x^{\\delta/(\\delta-1)}+p_y^{\\delta/(\\delta-1)})=m^\\delta K^{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "到这里得到的是最大$Q$。原函数还有外层$1/\\delta$次幂；由于$m>0$，$(m^\\delta)^{1/\\delta}=m$。"
+        },
+        {
+          "type": "math",
+          "latex": "V=mK^{(1-\\delta)/\\delta}\\quad(0<\\delta<1)"
+        },
+        {
+          "type": "p",
+          "text": "自编带做：$\\delta=1/2,p_x=1,p_y=2,m=6$。先算$K=1^{-1}+2^{-1}=3/2$。再算$x^*=6/(3/2)=4$，$y^*=6\\cdot2^{-2}/(3/2)=1$。"
+        },
+        {
+          "type": "math",
+          "latex": "u(4,1)=(\\sqrt4+\\sqrt1)^2=9,\\quad V=6(3/2)=9"
+        },
+        {
+          "type": "p",
+          "text": "三重核对：花费4+2×1=6；直接代原效用得到9；公式也得到9。收入只留一次，不在已含m的需求外再乘一次m。",
+          "role": "check"
+        },
+        {
+          "type": "note",
+          "text": "资料第38页的中间代回式在含$m$的两需求外又乘$m$；最后括号的价格指数也与正确代回不符。本课按预算与原效用重新推导，不沿用这两处误式。上面的数值例可直接复核。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-ENDPOINT",
+      "title": "10 等于或大于1时改查端点",
+      "short": "10 等于或大于1时改查端点",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "当$\\delta=1$，$g(s)=As+B(1-s)$，是一条直线。若$A>B$就随$s$增加而变大，唯一最大在$s=1$；若$A<B$则在$s=0$；若$A=B$则每个$s$都一样。"
+        },
+        {
+          "type": "p",
+          "text": "$A=m/p_x,B=m/p_y$。因此价格较低的商品给同样的钱带来更多数量，买它；同价时任意花光预算的组合都最优。"
+        },
+        {
+          "type": "p",
+          "text": "当$\\delta>1$，对$0\\le s\\le1$有$s^\\delta\\le s$，因为多乘的因子$s^{\\delta-1}\\le1$。同样$(1-s)^\\delta\\le1-s$。"
+        },
+        {
+          "type": "math",
+          "latex": "g(s)\\le As+B(1-s)\\le\\max(A,B)"
+        },
+        {
+          "type": "p",
+          "text": "最后一个量一定能由某个端点达到。若$0<s<1$，前两项不等式都严格，且$A,B>0$，所以所有混合束都严格差于较好的端点。这个上界把全区间一次查完。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "$\\delta>1$时：不同价，只买较便宜的一种；同价，仅两个端点并列最优，中间束全不最优。与$\\delta=1$的同价结果不同。",
+          "role": "result"
+        },
+        {
+          "type": "math",
+          "latex": "V=\\frac{m}{\\min(p_x,p_y)}\\quad(\\delta\\ge1)"
+        },
+        {
+          "type": "p",
+          "text": "两种情况下V公式相同，不代表最优集合相同。预算线两端的原效用分别是$m/p_x,m/p_y$，已恢复原刻度。",
+          "role": "check"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-GRAPH",
+      "title": "11 看图比较混合购买是否更好",
+      "short": "11 看图比较混合购买是否更好",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编辅助例统一使用$p_x=p_y=1,m=4$，所以三图的预算线都是$x+y=4$。只改$\\delta$，比较最优位置如何变。虚线以内可支付，蓝线是达到最优效用的无差异曲线。"
+        },
+        {
+          "type": "figure",
+          "figureId": "M3-CES",
+          "caption": "同一预算下的三种偏好。δ=1/2时蓝线在(2,2)与预算线相切；δ=1时两线重合，整段最优；δ=2时只能在两端达到蓝线，中间混合束效用更低。实心点或加粗线段标出最优集合。图为自编教学辅助，原问没有作图要求。"
+        },
+        {
+          "type": "p",
+          "text": "直接算中点$(2,2)$：三个原效用依次为8、4、$2\\sqrt2$。两端$(4,0),(0,4)$的原效用都为4。注意这些是不同函数各自的刻度；此处只在每个函数内部比较中点和端点。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "右图的预算线与较低的一条无差异曲线也可在中点相切，但那是预算线上最差的混合位置。仅有“相切”二字不能证明最大。",
+          "role": "reason"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-SUMMARY",
+      "title": "12 把全部分支收成可检查的答案",
+      "short": "12 把全部分支收成可检查的答案",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "收入和参数",
+            "最优选择",
+            "原V"
+          ],
+          "rows": [
+            [
+              "$m=0,\\delta>0$",
+              "仅$(0,0)$",
+              "0"
+            ],
+            [
+              "$m>0,0<\\delta<1$",
+              "唯一正内点；M3-DEMAND",
+              "$mK^{(1-\\delta)/\\delta}$"
+            ],
+            [
+              "$m>0,\\delta=1$",
+              "不同价买便宜品；同价整条预算线",
+              "$m/\\min(p_x,p_y)$"
+            ],
+            [
+              "$m>0,\\delta>1$",
+              "不同价买便宜品；同价仅两端",
+              "$m/\\min(p_x,p_y)$"
+            ]
+          ],
+          "widths": [
+            4.1,
+            7.1,
+            5.8
+          ]
+        },
+        {
+          "type": "p",
+          "text": "第一问同时写：正数量点$MRS=(y/x)^{1-\\delta}$；$\\delta\\ne1$时按有符号定义$\\sigma=1/(1-\\delta)$；$\\delta=1$是完全替代，有限导数定义退化，通常记正无穷。"
+        },
+        {
+          "type": "p",
+          "text": "第二问所求是原V。最优束与全局依据用于证明这个最大值真的可以达到。$K$只用于$0<\\delta<1$，不能在$\\delta=1$代入。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "先合上学习册，在训练册完成两道原问。写完后核全部分支、原刻度与理由；次日撤提示重建，不能只默写这个表。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-GUIDED",
+      "title": "13 你接手一组条件变化",
+      "short": "13 你接手一组条件变化",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编接手例：$p_x=p_y=2,m=8$，依次取$\\delta=1/2,1,2$。先写预算线两端，再分别列最优束集合和原V。"
+        },
+        {
+          "type": "p",
+          "text": "只给第一步：预算线是x+y=4。接下来由你决定检查哪一类位置；每个答案须写能排除其他可行束的依据。"
+        },
+        {
+          "type": "p",
+          "text": "再把收入改为0，保持价格为正，上述结果怎样统一？完成后核M3-AG。把$m=0$留到最后强代需求公式，会掩盖为什么只能选零束。",
+          "role": "check"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-BOOK",
+      "title": "14 教材对照 换记号后仍认得原值",
+      "short": "14 教材对照 换记号后仍认得原值",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "尼克尔森第12版第4章习题4.13(a)，选取本小问。现在讨论具有下列标准形式的CES函数："
+        },
+        {
+          "type": "math",
+          "latex": "U(x,y)=(x^\\delta+y^\\delta)^{1/\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "该函数的替代弹性$\\sigma=1/(1-\\delta)$。a.证明该函数的间接效用函数为："
+        },
+        {
+          "type": "math",
+          "latex": "V=I(p_x^r+p_y^r)^{-1/r},\\quad r=\\delta/(\\delta-1)=1-\\sigma"
+        },
+        {
+          "type": "note",
+          "text": "来源：原教材PDF126页、书页114。收入沿教材记I；仅选a，不代表整题4.13。题干未另列参数域，解答须交代所采用的域。"
+        },
+        {
+          "type": "p",
+          "text": "这道题已经给出V，任务是证明它成立；2021原问要求自己求V。只在$0<\\delta<1$和正价格正收入域，两者的原效用、预算与所求V重合。教材题不能覆盖真题跨1的全部分支，也没有证明两题同源。"
+        },
+        {
+          "type": "p",
+          "text": "先把教材$I$对应本课$m$，把教材$r$对应本课$\\delta/(\\delta-1)$。注意它不是M3-DEMAND临时记的$h=1/(\\delta-1)$，两者相差1。",
+          "role": "check"
+        },
+        {
+          "type": "math",
+          "latex": "-1/r=(1-\\delta)/\\delta"
+        },
+        {
+          "type": "p",
+          "text": "因此教材给出的式子与M3-VALUE推导的原V相同。若看见相同的字母r就原样代进需求指数，价格幂会差1。证明还需全局最大依据，不能只做换字母。"
+        },
+        {
+          "type": "p",
+          "text": "先在练习06自行整理域、全局依据和代回；核答放后面。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-EXAM1",
+      "title": "15 原问一的考场表达",
+      "short": "15 原问一的考场表达",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在$x,y>0$的同一无差异曲线上，令$q=y/x$，$r=MRS=u_x/u_y$。由复合求导，分子分母的共同正因子消去，得"
+        },
+        {
+          "type": "math",
+          "latex": "r=\\frac{x^{\\delta-1}}{y^{\\delta-1}}=q^{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "按有符号定义$\\sigma=(dq/dr)(r/q)$。若$\\delta\\ne1$，由$q=r^{1/(1-\\delta)}$有"
+        },
+        {
+          "type": "math",
+          "latex": "\\sigma=\\frac{1}{1-\\delta}r^{1/(1-\\delta)-1}\\frac{r}{r^{1/(1-\\delta)}}=\\frac{1}{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "因此$0<\\delta<1$时为正，$\\delta>1$时为负；后者是曲线的有符号几何弹性，不能视为最优需求的价格响应。若取绝对值口径，大小为$1/|1-\\delta|$。"
+        },
+        {
+          "type": "p",
+          "text": "若$\\delta=1$，$u=x+y$且$r=1$恒定，有限导数定义退化；这是完全替代，通常记$\\sigma=+\\infty$。"
+        },
+        {
+          "type": "note",
+          "text": "这是压缩后的完整表达。理解步骤仍回前面的逐步教学，不要求逐字背诵。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-EXAM2",
+      "title": "16 原问二的考场表达",
+      "short": "16 原问二的考场表达",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "采用$p_x,p_y>0,m\\ge0,x,y\\ge0$与预算$p_xx+p_yy\\le m$。若$m=0$，仅零束可行，故$V=0$。以下$m>0$，效用对数量严格递增，预算必用尽。"
+        },
+        {
+          "type": "p",
+          "text": "外层幂严格递增，求量可最大化$Q=x^\\delta+y^\\delta$。令$x=(m/p_x)s,y=(m/p_y)(1-s)$，$s\\in[0,1]$。记$A=(m/p_x)^\\delta,B=(m/p_y)^\\delta>0$，则$g(s)=As^\\delta+B(1-s)^\\delta$。"
+        },
+        {
+          "type": "p",
+          "text": "①$0<\\delta<1$。$g$连续；在$(0,1)$内，$g\\prime\\prime<0$，且$g\\prime$在两端内侧分别趋于正、负无穷。故存在唯一正内点，使$g\\prime=0$，左增右减，为唯一全局最大。内点式为$x^{\\delta-1}/p_x=y^{\\delta-1}/p_y$，配预算得到"
+        },
+        {
+          "type": "math",
+          "latex": "K=p_x^{\\delta/(\\delta-1)}+p_y^{\\delta/(\\delta-1)},\\quad x^*=\\frac{mp_x^{1/(\\delta-1)}}K,\\quad y^*=\\frac{mp_y^{1/(\\delta-1)}}K"
+        },
+        {
+          "type": "p",
+          "text": "代回$Q$得$m^\\delta K^{1-\\delta}$，再取$1/\\delta$次幂，原$V=mK^{(1-\\delta)/\\delta}$。"
+        },
+        {
+          "type": "p",
+          "text": "②$\\delta=1$。$g=As+B(1-s)$，最大为$\\max(A,B)$。不同价时只买较便宜商品；同价时所有花光预算的非负束并列最优。原$V=m/\\min(p_x,p_y)$。"
+        },
+        {
+          "type": "p",
+          "text": "③$\\delta>1$。$s^\\delta\\le s,(1-s)^\\delta\\le1-s$，故$g(s)\\le As+B(1-s)\\le\\max(A,B)$，端点可达到。所有$0<s<1$使第一处严格，故不同价时仅较便宜商品端点最优，同价时仅两个端点最优。取外层幂仍得$V=m/\\min(p_x,p_y)$。"
+        },
+        {
+          "type": "note",
+          "text": "上面的全局依据和原刻度不能省成“由一阶条件可得”。本题没有要求另画图，辅助图帮助理解即可。"
+        }
+      ],
+      "newPage": true
+    }
+  ],
+  "practiceItems": [
+    {
+      "id": "M3-T1",
+      "title": "练习01",
+      "short": "练习01",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "2021年微观第一题。消费者的效用函数为"
+        },
+        {
+          "type": "math",
+          "latex": "u(x,y)=(x^\\delta+y^\\delta)^{1/\\delta},\\quad\\delta>0"
+        },
+        {
+          "type": "p",
+          "text": "$x,y$的价格为$p_x,p_y$，消费者收入为$m$。"
+        },
+        {
+          "type": "p",
+          "text": "（1）求解该效用函数的替代弹性。"
+        },
+        {
+          "type": "note",
+          "text": "来源：2018—2023含答案重排资料第37—38页。原小问编号保留。"
+        }
+      ],
+      "answerRef": "M3-A1",
+      "newPage": false
+    },
+    {
+      "id": "M3-T2",
+      "title": "练习02",
+      "short": "练习02",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "2021年微观第一题。消费者的效用函数为"
+        },
+        {
+          "type": "math",
+          "latex": "u(x,y)=(x^\\delta+y^\\delta)^{1/\\delta},\\quad\\delta>0"
+        },
+        {
+          "type": "p",
+          "text": "$x,y$的价格为$p_x,p_y$，消费者收入为$m$。"
+        },
+        {
+          "type": "p",
+          "text": "（2）求解间接效用函数。"
+        },
+        {
+          "type": "note",
+          "text": "来源：2018—2023含答案重排资料第37—38页。原小问编号保留。"
+        }
+      ],
+      "answerRef": "M3-A2",
+      "newPage": false
+    },
+    {
+      "id": "M3-T3",
+      "title": "练习03",
+      "short": "练习03",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编题。消费者效用$u(x,y)=(x^\\delta+y^\\delta)^{1/\\delta}$，$x,y\\ge0$，预算为$x+2y\\le6$。分别在$\\delta=1/2,1,2$时求全部最优消费束和最大原效用，并说明结论覆盖全部可行束。"
+        }
+      ],
+      "answerRef": "M3-A3",
+      "newPage": false
+    },
+    {
+      "id": "M3-T4",
+      "title": "练习04",
+      "short": "练习04",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编题。消费者有4元，商品价格均为1元，数量非负。效用分别为：①$u=x+y$；②$u=\\sqrt{x^2+y^2}$。分别列出全部最优束及最大效用。有人说“两种情况下相切的束都是最优束”，请给出判断和理由。"
+        }
+      ],
+      "answerRef": "M3-A4",
+      "newPage": false
+    },
+    {
+      "id": "M3-T5",
+      "title": "练习05",
+      "short": "练习05",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编题。效用$u=(x^\\delta+y^\\delta)^{1/\\delta}$，在正数量点令$q=y/x$、$r=u_x/u_y$，按$\\sigma=(dq/dr)(r/q)$定义弹性。分别取$\\delta=1/2,2,1$，说明结果及第三种情形如何表述。该结果能否直接当作每种参数下最优需求对价格的响应？"
+        }
+      ],
+      "answerRef": "M3-A5",
+      "newPage": false
+    },
+    {
+      "id": "M3-T6",
+      "title": "练习06",
+      "short": "练习06",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "尼克尔森第12版第4章习题4.13(a)，选取本小问。现在讨论具有下列标准形式的CES函数："
+        },
+        {
+          "type": "math",
+          "latex": "U(x,y)=(x^\\delta+y^\\delta)^{1/\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "该函数的替代弹性$\\sigma=1/(1-\\delta)$。a.证明该函数的间接效用函数为："
+        },
+        {
+          "type": "math",
+          "latex": "V=I(p_x^r+p_y^r)^{-1/r},\\quad r=\\delta/(\\delta-1)=1-\\sigma"
+        },
+        {
+          "type": "note",
+          "text": "来源：原教材PDF126页、书页114。收入沿教材记I；仅选a，不代表整题4.13。题干未另列参数域，解答须交代所采用的域。"
+        }
+      ],
+      "answerRef": "M3-A6",
+      "newPage": false
+    }
+  ],
+  "answerSections": [
+    {
+      "id": "M3-AG",
+      "title": "17 接手核答",
+      "short": "17 接手核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "实幂检查：$(x^{3/2})\\prime=(3/2)x^{1/2}$，二阶导数为$(3/4)x^{-1/2}>0$，所以正数量处斜率递增。若卡在复合求导，回M3-POWER。"
+        },
+        {
+          "type": "p",
+          "text": "$\\delta=2$时$r=q^{-1}$，$q$从1到2使$r$从1到1/2。这沿无差异曲线计算，并未求预算约束下最优点；不能因此断言平分预算。"
+        },
+        {
+          "type": "p",
+          "text": "接手预算$x+y=4$。$\\delta=1/2$：$K=2^{-1}+2^{-1}=1$，唯一最优$(2,2)$，$V=8$；驻点是唯一最大依据见M3-INTERIOR。"
+        },
+        {
+          "type": "p",
+          "text": "$\\delta=1$：整段$x+y=4,x,y\\ge0$最优，$V=4$。$\\delta=2$：只$(4,0),(0,4)$最优，$V=4$；中间束严格差，依据见M3-ENDPOINT。"
+        },
+        {
+          "type": "p",
+          "text": "收入改0，三种都只剩$(0,0)$，原效用0。接手后立刻复写仍算订正，隔日再到训练册独立作答。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-A1",
+      "title": "18 练习01核答",
+      "short": "18 练习01核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "逐步讲解见M3-MRS、M3-ELASTIC与M3-LINEAR；完整考场表达见M3-EXAM1。自查是否交代数量比、MRS、正数量域与所有参数分支。"
+        },
+        {
+          "type": "math",
+          "latex": "MRS=(y/x)^{1-\\delta},\\quad\\sigma=1/(1-\\delta)\\ (\\delta\\ne1)"
+        },
+        {
+          "type": "p",
+          "text": "$\\delta=1$时$u=x+y,MRS=1$；逆导数退化，按完全替代约定记正无穷。$\\delta>1$的负号属于此处有符号几何定义，不是最优需求的价格弹性。"
+        },
+        {
+          "type": "p",
+          "text": "若只报公式没有定义或把δ=1漏掉，尚未答全；符号与方向错回M3-R1。其他正确且口径明确的推导也可，不强制照本课措辞。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-A2",
+      "title": "19 练习02核答",
+      "short": "19 练习02核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "原题全部δ>0。按本课采用的正价格、非负收入和数量域，$m=0$仅零束，$V=0$。$m>0$时预算用尽。"
+        },
+        {
+          "type": "math",
+          "latex": "V=m(p_x^{\\delta/(\\delta-1)}+p_y^{\\delta/(\\delta-1)})^{(1-\\delta)/\\delta}\\quad(0<\\delta<1)"
+        },
+        {
+          "type": "math",
+          "latex": "V=m/\\min(p_x,p_y)\\quad(\\delta\\ge1)"
+        },
+        {
+          "type": "p",
+          "text": "逐步长解见M3-BUDGET至M3-VALUE及M3-ENDPOINT，完整考场表达见M3-EXAM2。核对三类全局依据和同价最优集合。原刻度错回M3-R3；漏边界回M3-R2。"
+        },
+        {
+          "type": "p",
+          "text": "需求束是求V的必要推理与核验。正确的其他全局证明可以采用，但仍须覆盖全部参数。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-A3",
+      "title": "20 练习03核答",
+      "short": "20 练习03核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$\\delta=1/2$时$K=1+1/2=3/2$，唯一最优为$(4,1)$，原$V=9$。检查花费$4+2=6$；内点全局理由沿M3-INTERIOR。"
+        },
+        {
+          "type": "p",
+          "text": "$\\delta=1$时$u=x+y$；预算给$u\\le x+2y\\le6$，等号要求$y=0,x=6$。唯一最优$(6,0)$，$V=6$。"
+        },
+        {
+          "type": "p",
+          "text": "$\\delta=2$时设$x=6s,y=3(1-s)$。$x^2+y^2=36s^2+9(1-s)^2\\le36s+9(1-s)\\le36$；只有$s=1$达到36，所以唯一$(6,0)$，原$V=6$。"
+        },
+        {
+          "type": "p",
+          "text": "若写出δ=2的内点驻点后就停，要到M3-R2用端点反查。若把36写成原V，要到M3-R3恢复平方根。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-A4",
+      "title": "21 练习04核答",
+      "short": "21 练习04核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "①$u=x+y\\le4$，预算线上的每个非负束都达到4。②$x^2+y^2=(x+y)^2-2xy\\le16$；要等号，必须预算用尽且$xy=0$，所以仅$(4,0),(0,4)$，$V=4$。"
+        },
+        {
+          "type": "p",
+          "text": "相切不保证最优：②在$(2,2)$处，圆形无差异曲线斜率$-x/y=-1$，与预算线相切；其效用$2\\sqrt2<4$。①整条无差异线与预算线重合才全部最优。"
+        },
+        {
+          "type": "p",
+          "text": "两者的V恰好相同而最优集合不同。若把端点连线全涂作②的最优集，回M3-GRAPH与M3-R2。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-A5",
+      "title": "22 练习05核答",
+      "short": "22 练习05核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$r=q^{1-\\delta}$。前两种按定义分别得到$\\sigma=2,-1$；第三种$r=1$恒定，有限逆导数定义失效，作为完全替代情形通常记$+\\infty$。"
+        },
+        {
+          "type": "p",
+          "text": "不能直接当作最优需求的价格响应：定义沿固定效用曲线改变数量比；最优需求还受预算、价格和全局比较约束。特别是δ>1时正数量切点不选为全局最大，需求位于端点；价格跨过同价时还可能跳变。"
+        },
+        {
+          "type": "p",
+          "text": "若不知道在变谁，重写q与r的定义后回M3-R1。隔日复测需闭卷重做原问，不只重复这组三个数。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-A6",
+      "title": "23 练习06核答",
+      "short": "23 练习06核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "取$p_x,p_y,I>0$、$x,y\\ge0$和预算$p_xx+p_yy\\le I$，并限于$0<\\delta<1$。全局依据沿M3-INTERIOR：预算份额目标的斜率由正到负且严格递减，故内点是唯一最大。"
+        },
+        {
+          "type": "p",
+          "text": "教材$r=\\delta/(\\delta-1)$，所以$r-1=1/(\\delta-1)$。令$K=p_x^r+p_y^r$，由内点条件与预算得到$x^*=Ip_x^{r-1}/K,y^*=Ip_y^{r-1}/K$。"
+        },
+        {
+          "type": "math",
+          "latex": "(x^*)^\\delta+(y^*)^\\delta=I^\\delta K^{1-\\delta},\\quad V=I K^{(1-\\delta)/\\delta}=I K^{-1/r}"
+        },
+        {
+          "type": "p",
+          "text": "这证明了所述域内的给定式。原题未明列完整参数域，不能把它推广到$\\delta=1$（r无定义）或$\\delta>1$。例如$\\delta=2,p_x=p_y=1,I=4$，给定式为$2\\sqrt2$，但端点原效用为4，故该式不是最大值。"
+        },
+        {
+          "type": "p",
+          "text": "此题给出了目标公式，作答通过只说明能证明并辨域；不能替代无提示求V的练习02。若价格指数混淆，回M3-BOOK，再做练习02复测。"
+        }
+      ],
+      "newPage": true
+    }
+  ],
+  "remediation": [
+    {
+      "id": "M3-R1",
+      "title": "24 回补 数量比和弹性方向",
+      "short": "24 回补 数量比和弹性方向",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "具体动作：先在纸上画两栏，写$q=y/x$与$r=u_x/u_y$；由原函数重新求$r$，不要凭记忆同时倒换分子分母。"
+        },
+        {
+          "type": "p",
+          "text": "短复测：给$r=q^3$，按本课定义求弹性；再给$r=1$，说明哪一步失效。先作答。"
+        },
+        {
+          "type": "p",
+          "text": "核对：先解出$q=r^{1/3}$，故$dq/dr=(1/3)r^{-2/3}$，再乘$r/q$得到$\\sigma=1/3$。当$r=1$恒定，无法把变化的$q$写成$r$的单值可微函数，普通有限弹性定义失效。补读M3-ELASTIC，次日无提示重做练习01与05。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-R2",
+      "title": "25 回补 驻点和全局最大",
+      "short": "25 回补 驻点和全局最大",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "具体动作：先把每个候选代入原效用，再比较端点；若发现端点更大，立即撤销“驻点就是最大”的判断。"
+        },
+        {
+          "type": "p",
+          "text": "短复测：预算$x+y\\le2$，$x,y\\ge0$，效用$x^2+y^2$。比较$(1,1),(2,0),(0,2)$并证明全部最优集合。"
+        },
+        {
+          "type": "p",
+          "text": "核对：三者值为2、4、4；全域有$x^2+y^2=(x+y)^2-2xy\\le4$，等号仅在两端。补M3-ENDPOINT，次日再独立做练习02、04的全部分支。"
+        }
+      ],
+      "newPage": true
+    },
+    {
+      "id": "M3-R3",
+      "title": "26 回补 变换后记得还原原V",
+      "short": "26 回补 变换后记得还原原V",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "具体动作：把原u和临时Q写成上下两行。求完最优数量后，先直接代原u，再与公式比较。不要混用“最大Q”和“原V”。"
+        },
+        {
+          "type": "p",
+          "text": "短复测：$u=(\\sqrt x+\\sqrt y)^2$，最优束已知为$(9,1)$。求原V；若解题时最大化的是$Q=\\sqrt x+\\sqrt y$，它的最大值是多少？"
+        },
+        {
+          "type": "p",
+          "text": "核对：$Q=3+1=4$，原$V=4^2=16$。补M3-VALUE，次日重做练习03；必须同时验预算与原式，不能只默写V的指数。"
+        }
+      ],
+      "newPage": true
+    }
+  ],
+  "externalReferences": {
+    "M1-LOG": {
+      "document": "成品/分单元/831消费者选择学习册.docx",
+      "catalogPath": "验收/单元/M01/B01/build.json",
+      "pageIndexPath": "工作区/单元/M01/B01/page-index.json",
+      "book": "consumer-choice",
+      "label": "消费者选择学习册",
+      "sha256": "7df5662406a066ae538aac50528382637c21e4d791d51699d7e510b618a32b50"
+    },
+    "F03-CHAIN": {},
+    "F04-PART": {},
+    "F08-REALDOMAIN": {},
+    "M2-ORDER": {
+      "document": "成品/分单元/831效用变换学习册.docx",
+      "catalogPath": "验收/单元/M01/B02/build.json",
+      "pageIndexPath": "工作区/单元/M01/B02/page-index.json",
+      "book": "utility-transform",
+      "label": "效用变换学习册",
+      "sha256": "36a6642438f0637167d23cfb3c2b5ad20f63b1225a399f40de4968ef24e4d19b"
+    }
+  },
+  "sources": {
+    "资料/证据/handbook-assets/pages/exam-six-37.jpg": "34d4e48011f570a45f510592e13b90bf07653337cc016e11f2d4076cee73d95d",
+    "资料/证据/handbook-assets/pages/exam-six-38.jpg": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+    "工作区/课程映射/WP02课程与方法映射.json": "258345a62a1ff1a0ab5de45619cd147e15d26abcd1fc8a53da2d4ed1f3b67d34",
+    "工作区/原问分析/2021-2023.json": "57884fe66f957e00e4931d2de347a22d26234776058cead194bc5fc4edc8ff4e",
+    "工作区/单元/M01/B03/来源页/nich-126.png": "516bcef3e9c8359d53cfc1800bbf466d7e694fc61def754290d4b55e36688432",
+    "工作区/单元/M01/B03/来源页/nich-127.png": "5101c3df12858e40eb93bf6bc2c3bde8a15b67b440bd2b3a7d45925042fc7d53",
+    "工作区/单元/M01/B03/book-evidence.json": "1f77468be784b9a83a961ea81753ad4ca62d35a2731c3e397dcd19d2fd69c589"
+  },
+  "scopeMap": {
+    "index-2021-micro-1:scope-1": {
+      "outputs": [
+        "o1",
+        "o2"
+      ],
+      "teaching": [
+        "M3-MRS",
+        "M3-ELASTIC",
+        "M3-LINEAR"
+      ],
+      "practice": "M3-T1",
+      "answer": "M3-A1"
+    },
+    "index-2021-micro-1:scope-2": {
+      "outputs": [
+        "o1",
+        "o2"
+      ],
+      "teaching": [
+        "M3-BUDGET",
+        "M3-INTERIOR",
+        "M3-DEMAND",
+        "M3-VALUE",
+        "M3-ENDPOINT",
+        "M3-SUMMARY"
+      ],
+      "practice": "M3-T2",
+      "answer": "M3-A2"
+    }
+  },
+  "introductionBlocks": [
+    {
+      "type": "p",
+      "text": "本课回答两个经济问题：两种商品怎样相互替代；价格收入给定后，混合买还是只买一种。接着前两课学习，不要求先通读其他数学分册。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "时段",
+        "实际任务",
+        "初估分钟"
+      ],
+      "rows": [
+        [
+          "首次①",
+          "第1—5节与两个接手检查",
+          "40—60"
+        ],
+        [
+          "首次②",
+          "第6—14节，亲算选择、原V与教材对照",
+          "65—100"
+        ],
+        [
+          "首次③",
+          "闭卷练习01—03、05—06；核答对照第15—16节",
+          "50—80"
+        ],
+        [
+          "次日",
+          "完整重建原问01、02，再做练习04及核答",
+          "40—60"
+        ]
+      ],
+      "widths": [
+        2.2,
+        11.5,
+        3.3
+      ]
+    },
+    {
+      "type": "note",
+      "text": "合计195—300分钟，未实测；额外工具补学、错因回补另记。全程原初估184—279小时仍超过150小时，不能据此承诺30天学完。"
+    },
+    {
+      "type": "p",
+      "text": "几何弹性从M3-MRS开始；全局选择从M3-BUDGET开始；核答与回补位于后半册。"
+    }
+  ],
+  "trainingIntroBlocks": [
+    {
+      "type": "p",
+      "text": "另纸闭卷作答，先写所求、关键条件与第一步理由，再交齐过程和结论。不要预看核答；提示、耗时、卡点和复测日期另记。"
+    },
+    {
+      "type": "p",
+      "text": "首次做01—03、05—06；次日先完整重做01、02，再做04。看答案后立即复写只算订正。题后的学习册位置供作答完成后核对。"
+    }
+  ],
+  "admissionStatus": "候选；全部内容与WPS独审通过前不得加入成品",
+  "budget": {
+    "minutes": [
+      195,
+      300
+    ],
+    "measured": false,
+    "existingPlanOverlap": "原L03教学与DELAY活动以及后续2021整题FIRST/CHECK需按实际分项去重；此处不直接加到全程总和",
+    "wholeBudgetReconciled": false
+  },
+  "bookSupplementStatus": "本课选4.13(a)核原V与教材记号，限定0<δ<1域，不称同源、整题或四书全覆盖",
+  "sourceRelations": [
+    {
+      "source": "尼克尔森12版4.13(a)",
+      "relation": "限定域同任务；给定V的证明，不是无提示求V",
+      "conditions": "同原U与预算；教学明确0<δ<1和正价格正收入",
+      "notCovered": [
+        "δ=1",
+        "δ>1",
+        "2021弹性原问",
+        "教材4.13(b—h)"
+      ],
+      "sameOriginProven": false,
+      "teaching": "M3-BOOK",
+      "practice": "M3-T6",
+      "answer": "M3-A6"
+    }
+  ]
+}

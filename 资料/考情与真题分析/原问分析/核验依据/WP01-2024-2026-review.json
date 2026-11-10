@@ -1,0 +1,2348 @@
+{
+  "taskId": "WP01-F-independent-scope-review",
+  "date": "2026-11-01",
+  "reviewer": "独立审查子代理 /root/wp01_2023_review",
+  "verdict": "needs-fix",
+  "input": {
+    "candidatePath": "工作区/原问分析/候选/WP01-2024-2026.json",
+    "candidateSha256": "de517a3e21a500d912db8c96e4e42b60ec3b8394c4c5fff61a02bab643e2abb7",
+    "formalPath": "工作区/原问分析/2024-2026.json",
+    "formalSha256": "892c5a0d2a09a9ee71c43dae84c3d8b2ce67c0e904174f1c689904bd1a9a9813",
+    "existingReviewPath": "验收/内容/WP01-existing-review.json",
+    "existingReviewSha256": "7f0dfbf464d7042b296f5d5fdcd7fb4dc9570cfdbc4c77d22446ec4473421495"
+  },
+  "reviewBoundary": "独立逐scope核身份、共享/局部条件、字面要求、动作、全部输出身份、sourceLocator；旧方法字段仅验证保留，不批准方法正确性、完整答案、教学、课程归属、Word文档或学生学习结果。",
+  "counts": {
+    "scopes": 46,
+    "years": {
+      "2024": 17,
+      "2025": 16,
+      "2026": 13
+    },
+    "outputKeys": 109,
+    "uniqueOutputKeys": 109,
+    "passScopeOnly": 39,
+    "needsFix": 7,
+    "findings": 3,
+    "actuallyViewedImages": 26
+  },
+  "mechanicalChecks": {
+    "candidateHashMatches": true,
+    "formalHashMatches": true,
+    "scopeSetEqualsFormalMinusApprovedThree": true,
+    "outputsCorrespondOneToOneWithOutputMap": true,
+    "sourceLocatorAndSourcePageHashesMatch": true,
+    "legacyFieldsUnchangedExceptSourcePagesRepresentation": true,
+    "legacyNumericPagesMatchNewSourcePages": true,
+    "legacyFieldDifferences": [],
+    "sourceHashErrors": []
+  },
+  "excludedPreviouslyApprovedScopes": [
+    "index-2025-micro-1:scope-1",
+    "index-2025-micro-1:scope-2",
+    "index-2026-macro-4:scope-1"
+  ],
+  "actualPageImagesViewedByReviewer": [
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-1.jpg",
+      "sha256": "f53016f56cefaca8ee5132f7e70876243f37f4fdecc51b49a1204e817d097330",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-2.jpg",
+      "sha256": "ff1ebf7fb25731e565eec1a2106cbee173594a2867cea4270c1425b06394ff37",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+      "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+      "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-10.jpg",
+      "sha256": "3b840e46bca95159407ea753f820379498b55fec39f009ff85acabe0c3e2dc33",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-14.jpg",
+      "sha256": "230e493ca25ed6cb7746174def2dc58c043be6d8b37195361a3f98d231c1f262",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-16.jpg",
+      "sha256": "e6d8d6bb4fea6679af631dcd07137686e637d19a35ef045340ec8f2e17b8e0b4",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+      "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+      "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-2.jpg",
+      "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-3.jpg",
+      "sha256": "ff869891b69e7d0005b7a02932c789f427a499c738701f9ab9a20ad6e5daac84",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-4.jpg",
+      "sha256": "8ac4711b99fc6bd2ffa7111a67f673b73c9659288cbb7249b0603bd9cc3a7a91",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+      "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-6.jpg",
+      "sha256": "f8cf2b847432df243d7b654c0771a1daab2fe0c5e1ae217761a4622cae57cee6",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-7.jpg",
+      "sha256": "0ce5f275ca98aa1678622a41958a79d4689075e209e871914af0ff3b13f481d1",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-8.jpg",
+      "sha256": "2ffecf33606ce878aef05d265a99de9057309400b45e6638b0585f2db8ce510b",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+      "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2025-10.jpg",
+      "sha256": "6ecad4f27d5d60660822635e94e5d3d1c4f74aa8a386fe6eda605ec13a0f256a",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-1.jpg",
+      "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-2.jpg",
+      "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-3.jpg",
+      "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+      "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+      "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-6.jpg",
+      "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+      "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    },
+    {
+      "path": "资料/证据/handbook-assets/pages/exam2026-9.jpg",
+      "sha256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+      "method": "tools.view_image，独立实看原题区",
+      "actuallyViewed": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "WP01-F-01",
+      "severity": "must-fix",
+      "scopeIds": [
+        "index-2025-macro-5:scope-1",
+        "index-2025-macro-5:scope-2"
+      ],
+      "locations": [
+        "entries[scopeId=index-2025-macro-5:scope-1].originalConditions",
+        "entries[scopeId=index-2025-macro-5:scope-2].originalConditions",
+        "entries[scopeId=index-2025-macro-5:scope-2].literalRequirement",
+        "entries[scopeId=index-2025-macro-5:scope-2].action",
+        "entries[scopeId=index-2025-macro-5:scope-2].outputMap[outputKey=index-2025-macro-5:scope-2:o2].origin/sourceLocator.section"
+      ],
+      "source": "资料/证据/handbook-assets/pages/exam2025-10.jpg：问题10题头、生产函数下符号定义及动态式后定义",
+      "observation": "题头明确要求在索洛增长模型框架下探讨有限自然资源将最终导致经济增长停滞的观点。候选两条共享条件均未保留题头，也漏K资本存量、L劳动力数量、A技术水平、R土地（自然资源）数量及s储蓄率、δ折旧率定义。scope-2:o2虽保留讨论任务，却把整项记为necessary-interpretation，sourceLocator还注明非额外字面命令，低估了题头明确要求。",
+      "requiredFix": [
+        "两条originalConditions补完整题头观点、适用索洛框架及原题符号定义，保留已有生产函数和动态方程。",
+        "保留两个编号scope；scope-2的literalRequirement明确同时承载共享题头讨论，action补分析或讨论。",
+        "既有scope-2:o2继续承载题头要求，origin改explicit-original并将sourceLocator.section精确指向共享题头；若保留超出字面的口径边界细化，放interpretationConditions，不把整个原文讨论降成解释。",
+        "保持109输出键及旧方法字段；这不是要求重写或批准经济学答案。"
+      ]
+    },
+    {
+      "id": "WP01-F-02",
+      "severity": "must-fix",
+      "scopeIds": [
+        "index-2026-macro-5:scope-1"
+      ],
+      "locations": [
+        "entries[scopeId=index-2026-macro-5:scope-1].originalConditions"
+      ],
+      "source": "资料/证据/handbook-assets/pages/exam2026-9.jpg：PKUSSM.2026.10题框",
+      "observation": "原题明给Y、K、L分别表示总产出水平、总资本水平、总劳动水平，n为劳动人口增长率。候选省去前三者定义，并把劳动人口增长率简化为人口增长率。此处所求人均资本，原总量与劳动口径应作为题给保留，不能靠解释字段中的k=K/L替代。",
+      "requiredFix": [
+        "originalConditions补Y/K/L三项原定义，并恢复n为劳动人口增长率。",
+        "保留等号临界分支、财富/初值常规域及长期增长口径在解释栏的身份，不把这些另升为原题明给条件。"
+      ]
+    },
+    {
+      "id": "WP01-F-03",
+      "severity": "must-fix",
+      "scopeIds": [
+        "index-2024-macro-3:scope-1",
+        "index-2024-macro-3:scope-2",
+        "index-2026-macro-2:scope-1",
+        "index-2026-macro-2:scope-2"
+      ],
+      "locations": [
+        "entries[scopeId=index-2024-macro-3:scope-1].action",
+        "entries[scopeId=index-2024-macro-3:scope-2].action",
+        "entries[scopeId=index-2026-macro-2:scope-1].action",
+        "entries[scopeId=index-2026-macro-2:scope-2].action"
+      ],
+      "source": "资料/证据/handbook-assets/pages/exam2024-16.jpg两问；资料/证据/handbook-assets/pages/exam2026-6.jpg两问",
+      "observation": "四条literalRequirement均为政策对指定变量有何影响，但action仅登记计算或推导。所要求的最终动作是分析政策影响，推导是支持动作。当前动作分类未准确承载分析要求，虽outputs未漏变量。",
+      "requiredFix": [
+        "四条action补入分析；可以保留计算或推导作为支持动作。",
+        "2024两条继续分别保留浮动/固定汇率下Y、e、NX三个输出；2026两条分别保留给定i/给定P的范围，勿合并为同一政策情形。"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "scopeId": "index-2024-micro-1:scope-1",
+      "candidateEntryIndex": 0,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 1,
+        "path": "资料/证据/handbook-assets/pages/exam2024-1.jpg",
+        "sha256": "f53016f56cefaca8ee5132f7e70876243f37f4fdecc51b49a1204e817d097330",
+        "section": "index-2024-micro-1:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "求该消费者最优选择下各商品的消费量。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-1:scope-1:o1",
+          "requirement": "x*最优消费量",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-micro-1:scope-1:o2",
+          "requirement": "y*最优消费量",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-micro-1:scope-1:o3",
+          "requirement": "z*最优消费量",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "各消费量为原求；内点/角点及非负性属于必要解释，未由原解扩造小问。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-2:scope-1",
+      "candidateEntryIndex": 1,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 2,
+        "path": "资料/证据/handbook-assets/pages/exam2024-2.jpg",
+        "sha256": "ff1ebf7fb25731e565eec1a2106cbee173594a2867cea4270c1425b06394ff37",
+        "section": "index-2024-micro-2:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "求此人的最优投保金额。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-2:scope-1:o1",
+          "requirement": "最优投保金额",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-micro-2:scope-1:o2",
+          "requirement": "适用的概率、财富域与投保可行性条件",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "风险财富、损失、概率和公平保险价格均保留；最优投保为字面输出，财富可行域为解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-3:scope-1",
+      "candidateEntryIndex": 2,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 4,
+        "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+        "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+        "section": "index-2024-micro-3:scope-1原题题面"
+      },
+      "originalScopeNumber": "1",
+      "literalRequirementReviewed": "求CS_c/CS_m。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-3:scope-1:o1",
+          "requirement": "CS_c/CS_m",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "两条分别锁定CS_c/CS_m与π_m/CS_c；α<-1及常数AC=MC=c保留。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-3:scope-2",
+      "candidateEntryIndex": 3,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 4,
+        "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+        "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+        "section": "index-2024-micro-3:scope-2原题题面"
+      },
+      "originalScopeNumber": "2",
+      "literalRequirementReviewed": "求π_m/CS_c。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-3:scope-2:o1",
+          "requirement": "π_m/CS_c",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "两条分别锁定CS_c/CS_m与π_m/CS_c；α<-1及常数AC=MC=c保留。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-1",
+      "candidateEntryIndex": 4,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 6,
+        "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+        "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+        "section": "index-2024-micro-4:scope-1原题题面"
+      },
+      "originalScopeNumber": "1",
+      "literalRequirementReviewed": "求社会最优下该商品的产量。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-4:scope-1:o1",
+          "requirement": "社会最优总产量",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "社会最优、私人提供及甲乙分税三条分开；成本12、两人需求完整，效用分税解释不伪装原文已明确公式。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-2",
+      "candidateEntryIndex": 5,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 6,
+        "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+        "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+        "section": "index-2024-micro-4:scope-2原题题面"
+      },
+      "originalScopeNumber": "2",
+      "literalRequirementReviewed": "若由私人市场提供，求产量。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-4:scope-2:o1",
+          "requirement": "私人供给下总产量",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "社会最优、私人提供及甲乙分税三条分开；成本12、两人需求完整，效用分税解释不伪装原文已明确公式。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-3",
+      "candidateEntryIndex": 6,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 6,
+        "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+        "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+        "section": "index-2024-micro-4:scope-3原题题面"
+      },
+      "originalScopeNumber": "3",
+      "literalRequirementReviewed": "假如政府通过税收使该商品的产量达到社会最优水平，并由甲、乙根据其受到的效用来分配税收，则甲和乙分别应承担多少税收？",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-4:scope-3:o1",
+          "requirement": "甲应承担税额",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-micro-4:scope-3:o2",
+          "requirement": "乙应承担税额",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "社会最优、私人提供及甲乙分税三条分开；成本12、两人需求完整，效用分税解释不伪装原文已明确公式。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-5:scope-1",
+      "candidateEntryIndex": 7,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 10,
+        "path": "资料/证据/handbook-assets/pages/exam2024-10.jpg",
+        "sha256": "3b840e46bca95159407ea753f820379498b55fec39f009ff85acabe0c3e2dc33",
+        "section": "index-2024-micro-5:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "试说明政府的这种方案是否有效。",
+      "actionReviewed": [
+        "判断",
+        "说明依据"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o1",
+          "requirement": "政府机制是否有效的判断及理由",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o2",
+          "requirement": "机制均衡的产量/税率条件及推导",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o3",
+          "requirement": "社会有效率条件",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2024-micro-5:scope-1:o4",
+          "requirement": "均衡与效率条件的比较及成立边界",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "已核两阶段次序、两企业完全信息/政府信息限制、ty*x税收、tx*x补偿及双方平方罚；原文字面仅判断方案有效性，机制条件及论证另标必要解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-2:scope-1",
+      "candidateEntryIndex": 8,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 14,
+        "path": "资料/证据/handbook-assets/pages/exam2024-14.jpg",
+        "sha256": "230e493ca25ed6cb7746174def2dc58c043be6d8b37195361a3f98d231c1f262",
+        "section": "index-2024-macro-2:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "T(Y)的增加相比于税收外生给定的情况，IS曲线变得更陡峭还是变得更平缓了？",
+      "actionReviewed": [
+        "判断",
+        "说明依据"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-2:scope-1:o1",
+          "requirement": "IS曲线更陡峭还是更平缓的比较结论",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-2:scope-1:o2",
+          "requirement": "两种税收设定下IS斜率及共同局部比较口径",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "T(Y)及比较外生税的任务保留；斜率判断与所需导数/分母条件分层。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-3:scope-1",
+      "candidateEntryIndex": 9,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 16,
+        "path": "资料/证据/handbook-assets/pages/exam2024-16.jpg",
+        "sha256": "e6d8d6bb4fea6679af631dcd07137686e637d19a35ef045340ec8f2e17b8e0b4",
+        "section": "index-2024-macro-3:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "在浮动汇率下，该政策对总产出Y、汇率e和贸易余额NX有何影响？",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-3:scope-1:o1",
+          "requirement": "总产出Y变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-3:scope-1:o2",
+          "requirement": "汇率e变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-3:scope-1:o3",
+          "requirement": "贸易余额NX变化",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "共享IS*/LM*、贸易保护及两种汇率制度完整，Y/e/NX逐项输出齐；动作分类见F-03。",
+      "issueIds": [
+        "WP01-F-03"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-3:scope-2",
+      "candidateEntryIndex": 10,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 16,
+        "path": "资料/证据/handbook-assets/pages/exam2024-16.jpg",
+        "sha256": "e6d8d6bb4fea6679af631dcd07137686e637d19a35ef045340ec8f2e17b8e0b4",
+        "section": "index-2024-macro-3:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "在固定汇率下，该政策对总产出Y、汇率e和贸易余额NX有何影响？",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-3:scope-2:o1",
+          "requirement": "总产出Y变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-3:scope-2:o2",
+          "requirement": "汇率e变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-3:scope-2:o3",
+          "requirement": "贸易余额NX变化",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "共享IS*/LM*、贸易保护及两种汇率制度完整，Y/e/NX逐项输出齐；动作分类见F-03。",
+      "issueIds": [
+        "WP01-F-03"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-4:scope-1",
+      "candidateEntryIndex": 11,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 18,
+        "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+        "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+        "section": "index-2024-macro-4:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "分析该政策在短期和长期对价格水平及总产出的影响。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-4:scope-1:o1",
+          "requirement": "短期价格水平变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-4:scope-1:o2",
+          "requirement": "短期总产出变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-4:scope-1:o3",
+          "requirement": "长期价格水平变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-4:scope-1:o4",
+          "requirement": "长期总产出变化",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "货币增10%、V不变及短/长期区分保留；价格产出、奥肯失业率及实际利率各自输出，无原图命令。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-4:scope-2",
+      "candidateEntryIndex": 12,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 18,
+        "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+        "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+        "section": "index-2024-macro-4:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "利用奥肯定律，分析该政策在短期和长期对失业率的影响。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-4:scope-2:o1",
+          "requirement": "利用奥肯定律分析短期失业率变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-4:scope-2:o2",
+          "requirement": "利用奥肯定律分析长期失业率变化",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "货币增10%、V不变及短/长期区分保留；价格产出、奥肯失业率及实际利率各自输出，无原图命令。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-4:scope-3",
+      "candidateEntryIndex": 13,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 18,
+        "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+        "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+        "section": "index-2024-macro-4:scope-3原题题面"
+      },
+      "originalScopeNumber": "(3)",
+      "literalRequirementReviewed": "分析该政策在短期和长期对实际利率的影响。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-4:scope-3:o1",
+          "requirement": "短期实际利率变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2024-macro-4:scope-3:o2",
+          "requirement": "长期实际利率变化",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "货币增10%、V不变及短/长期区分保留；价格产出、奥肯失业率及实际利率各自输出，无原图命令。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-5:scope-1",
+      "candidateEntryIndex": 14,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 21,
+        "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+        "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+        "section": "index-2024-macro-5:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "求稳态时人均资本存量k*。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-5:scope-1:o1",
+          "requirement": "稳态人均资本k*",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "Y=K^α[(1-u)L]^(1−α)、K/L/u及n/δ等共享量保留；稳态人均资本、失业率影响、黄金律三问不串。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-5:scope-2",
+      "candidateEntryIndex": 15,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 21,
+        "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+        "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+        "section": "index-2024-macro-5:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "失业率的变动如何影响稳态下的人均资本存量？",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-5:scope-2:o1",
+          "requirement": "失业率变动对稳态人均资本的影响及依据",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "Y=K^α[(1-u)L]^(1−α)、K/L/u及n/δ等共享量保留；稳态人均资本、失业率影响、黄金律三问不串。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-5:scope-3",
+      "candidateEntryIndex": 16,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2024",
+        "page": 21,
+        "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+        "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+        "section": "index-2024-macro-5:scope-3原题题面"
+      },
+      "originalScopeNumber": "(3)",
+      "literalRequirementReviewed": "求黄金律下的人均资本存量。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2024-macro-5:scope-3:o1",
+          "requirement": "黄金律人均资本存量",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "Y=K^α[(1-u)L]^(1−α)、K/L/u及n/δ等共享量保留；稳态人均资本、失业率影响、黄金律三问不串。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-2:scope-1",
+      "candidateEntryIndex": 17,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 2,
+        "path": "资料/证据/handbook-assets/pages/exam2025-2.jpg",
+        "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+        "section": "index-2025-micro-2:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "证明：Σ_(j=1)^n e_ij+e_iI=0。",
+      "actionReviewed": [
+        "证明"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-2:scope-1:o1",
+          "requirement": "证明Σ_(j=1)^n e_ij+e_iI=0",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "弹性及支出份额定义完整，两条恒等式各自作为证明目标；不从参考答案新增小问。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-2:scope-2",
+      "candidateEntryIndex": 18,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 2,
+        "path": "资料/证据/handbook-assets/pages/exam2025-2.jpg",
+        "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+        "section": "index-2025-micro-2:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "证明：Σ_(i=1)^n s_i e_iI=1。",
+      "actionReviewed": [
+        "证明"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-2:scope-2:o1",
+          "requirement": "证明Σ_(i=1)^n s_i e_iI=1",
+          "origin": "explicit-original"
+        }
+      ],
+      "independentFinding": "弹性及支出份额定义完整，两条恒等式各自作为证明目标；不从参考答案新增小问。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-3:scope-1",
+      "candidateEntryIndex": 19,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 3,
+        "path": "资料/证据/handbook-assets/pages/exam2025-3.jpg",
+        "sha256": "ff869891b69e7d0005b7a02932c789f427a499c738701f9ab9a20ad6e5daac84",
+        "section": "index-2025-micro-3:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "假设该消费者拥有初始财富和该风险资产，求其出售该风险资产的最低意向价格。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-3:scope-1:o1",
+          "requirement": "最低出售意向价格",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-3:scope-1:o2",
+          "requirement": "持有和出售后的财富状态及无差异条件",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "W0=9、平方根效用、各半7/27收益保留；持有/未持有资产基准分开，买价财富域是解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-3:scope-2",
+      "candidateEntryIndex": 20,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 3,
+        "path": "资料/证据/handbook-assets/pages/exam2025-3.jpg",
+        "sha256": "ff869891b69e7d0005b7a02932c789f427a499c738701f9ab9a20ad6e5daac84",
+        "section": "index-2025-micro-3:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "假设该消费者仅拥有初始财富，未持有该风险资产，求其购买该风险资产的最高意向价格。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-3:scope-2:o1",
+          "requirement": "最高购买意向价格",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-3:scope-2:o2",
+          "requirement": "购买成本进入两状态后的无差异条件与根的可行性",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "W0=9、平方根效用、各半7/27收益保留；持有/未持有资产基准分开，买价财富域是解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-4:scope-1",
+      "candidateEntryIndex": 21,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 4,
+        "path": "资料/证据/handbook-assets/pages/exam2025-4.jpg",
+        "sha256": "8ac4711b99fc6bd2ffa7111a67f673b73c9659288cbb7249b0603bd9cc3a7a91",
+        "section": "index-2025-micro-4:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "试证明：无论政府向消费者征收还是向生产者征收该从量税，均衡消费量保持不变。",
+      "actionReviewed": [
+        "证明"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-4:scope-1:o1",
+          "requirement": "证明向消费者或生产者征收相同从量税时均衡消费量不变",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-4:scope-1:o2",
+          "requirement": "两种征收方式的消费者支付价和生产者实收价",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2025-micro-4:scope-1:o3",
+          "requirement": "两者相同均衡条件及多重均衡时的集合解释",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "从量税向哪方征收的法定身份完整；原求证明均衡消费量不变，价格楔子与多均衡限制归必要解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-1",
+      "candidateEntryIndex": 22,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 5,
+        "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+        "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+        "section": "index-2025-micro-5:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "请给出在利润最大化时，垄断企业所选择的产出和投资的条件。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-5:scope-1:o1",
+          "requirement": "垄断利润最大化的产量条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-1:o2",
+          "requirement": "垄断利润最大化的投资条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-1:o3",
+          "requirement": "利润目标及内点/边界适用说明",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "分别关于q与I凹未升级联合凹；c(I)q+I为采用解释；利润/社会最优两变量条件与政府选I、企业选q的制度比较三问齐。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-2",
+      "candidateEntryIndex": 23,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 5,
+        "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+        "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+        "section": "index-2025-micro-5:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "请给出在社会最优情况下，产出和投资所需满足的条件。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-5:scope-2:o1",
+          "requirement": "社会最优的产量条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-2:o2",
+          "requirement": "社会最优的投资条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-2:o3",
+          "requirement": "社会总剩余目标",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "分别关于q与I凹未升级联合凹；c(I)q+I为采用解释；利润/社会最优两变量条件与政府选I、企业选q的制度比较三问齐。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-3",
+      "candidateEntryIndex": 24,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 5,
+        "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+        "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+        "section": "index-2025-micro-5:scope-3原题题面"
+      },
+      "originalScopeNumber": "(3)",
+      "literalRequirementReviewed": "若政府决定投资水平，而企业负责产出决策，问在此情况下政府所决定的投资额是否低于社会最优投资水平？",
+      "actionReviewed": [
+        "判断",
+        "说明依据"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-micro-5:scope-3:o1",
+          "requirement": "政府所定投资是否低于社会最优水平的判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-micro-5:scope-3:o2",
+          "requirement": "政府目标、企业产量反应及判断依据",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "分别关于q与I凹未升级联合凹；c(I)q+I为采用解释；利润/社会最优两变量条件与政府选I、企业选q的制度比较三问齐。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-1:scope-1",
+      "candidateEntryIndex": 25,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 6,
+        "path": "资料/证据/handbook-assets/pages/exam2025-6.jpg",
+        "sha256": "f8cf2b847432df243d7b654c0771a1daab2fe0c5e1ae217761a4622cae57cee6",
+        "section": "index-2025-macro-1:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "用弗里德曼的永久收入假说解释消费之谜。",
+      "actionReviewed": [
+        "解释"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-1:scope-1:o1",
+          "requirement": "用永久收入假说解释消费之谜",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-1:scope-1:o2",
+          "requirement": "明确需要解释的短期与长期消费收入现象",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2025-macro-1:scope-1:o3",
+          "requirement": "区分永久收入与暂时收入，并说明消费平滑机制",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "永久收入假说解释消费之谜为原问，辅助机制不伪装成新增原题数据或独立小问。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-2:scope-1",
+      "candidateEntryIndex": 26,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 7,
+        "path": "资料/证据/handbook-assets/pages/exam2025-7.jpg",
+        "sha256": "0ce5f275ca98aa1678622a41958a79d4689075e209e871914af0ff3b13f481d1",
+        "section": "index-2025-macro-2:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "试分析预期通货膨胀率（Eπ）下降时对实际利率的影响。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-2:scope-1:o1",
+          "requirement": "预期通胀下降时实际利率变化的方向与分析",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-2:scope-1:o2",
+          "requirement": "区分名义和实际利率并处理内生调整",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "预期通胀下降、实际利率目标与IS/LM利率定义对应；必要比较静态另列。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-3:scope-1",
+      "candidateEntryIndex": 27,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 8,
+        "path": "资料/证据/handbook-assets/pages/exam2025-8.jpg",
+        "sha256": "2ffecf33606ce878aef05d265a99de9057309400b45e6638b0585f2db8ce510b",
+        "section": "index-2025-macro-3:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "在保持产出（Y）和汇率（e）不变的前提下，政策制定者应当如何组合运用财政政策、货币政策和贸易政策，以实现投资（I）的增加？",
+      "actionReviewed": [
+        "设计政策组合",
+        "检验目标"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o1",
+          "requirement": "财政政策的选择及作用",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o2",
+          "requirement": "货币政策的选择及作用",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o3",
+          "requirement": "贸易政策的选择及作用",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o4",
+          "requirement": "检验政策组合共同实现Y、e不变且I增加",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "大国开放经济三方程保留；Y/e不变且I增加的财政、货币、贸易组合齐，检验不是新增原问。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-4:scope-1",
+      "candidateEntryIndex": 28,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 9,
+        "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+        "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+        "section": "index-2025-macro-4:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "分析该政策对经济体系自然产出水平的影响。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-4:scope-1:o1",
+          "requirement": "自然产出水平的影响",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-1:o2",
+          "requirement": "劳动投入到自然产出的传导",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "自然产出、AD/SRAS/LRAS及短长P/Y全部齐；图仅教学辅助，未称原题要求作图。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-4:scope-2",
+      "candidateEntryIndex": 29,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 9,
+        "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+        "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+        "section": "index-2025-macro-4:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "分析该政策对以下三条曲线的影响：总需求曲线（AD）、短期总供给曲线（SRAS）、长期总供给曲线（LRAS）。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-4:scope-2:o1",
+          "requirement": "AD变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-2:o2",
+          "requirement": "SRAS变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-2:o3",
+          "requirement": "LRAS变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-2:o4",
+          "requirement": "说明SRAS变化依赖采用的短期模型",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "自然产出、AD/SRAS/LRAS及短长P/Y全部齐；图仅教学辅助，未称原题要求作图。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-4:scope-3",
+      "candidateEntryIndex": 30,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 9,
+        "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+        "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+        "section": "index-2025-macro-4:scope-3原题题面"
+      },
+      "originalScopeNumber": "(3)",
+      "literalRequirementReviewed": "分析该政策对价格水平和产出的影响：短期效应：价格水平和产出的变化；长期效应：价格水平和产出的变化。",
+      "actionReviewed": [
+        "分析"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-4:scope-3:o1",
+          "requirement": "短期价格水平变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-3:o2",
+          "requirement": "短期产出变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-3:o3",
+          "requirement": "长期价格水平变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-3:o4",
+          "requirement": "长期产出变化",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-4:scope-3:o5",
+          "requirement": "说明价格变动方向的确定性边界",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "自然产出、AD/SRAS/LRAS及短长P/Y全部齐；图仅教学辅助，未称原题要求作图。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-5:scope-1",
+      "candidateEntryIndex": 31,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 10,
+        "path": "资料/证据/handbook-assets/pages/exam2025-10.jpg",
+        "sha256": "6ecad4f27d5d60660822635e94e5d3d1c4f74aa8a386fe6eda605ec13a0f256a",
+        "section": "index-2025-macro-5:scope-1原题题面"
+      },
+      "originalScopeNumber": "(1)",
+      "literalRequirementReviewed": "判断该经济是否存在唯一且稳定的平衡增长路径。",
+      "actionReviewed": [
+        "判断",
+        "说明依据"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-5:scope-1:o1",
+          "requirement": "平衡增长路径的存在性判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-5:scope-1:o2",
+          "requirement": "平衡增长路径的唯一性判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-5:scope-1:o3",
+          "requirement": "平衡增长路径的稳定性判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-5:scope-1:o4",
+          "requirement": "上述判断适用的参数与正值域条件",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "两个编号小问和存在/唯一/稳定、总产出增长输出齐；共享题头、定义与讨论身份须按F-01修复。",
+      "issueIds": [
+        "WP01-F-01"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-5:scope-2",
+      "candidateEntryIndex": 32,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2025",
+        "page": 10,
+        "path": "资料/证据/handbook-assets/pages/exam2025-10.jpg",
+        "sha256": "6ecad4f27d5d60660822635e94e5d3d1c4f74aa8a386fe6eda605ec13a0f256a",
+        "section": "index-2025-macro-5:scope-2原题题面"
+      },
+      "originalScopeNumber": "(2)",
+      "literalRequirementReviewed": "若存在平衡增长路径，求解总产出的增长率。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2025-macro-5:scope-2:o1",
+          "requirement": "存在时总产出Y的平衡增长率",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2025-macro-5:scope-2:o2",
+          "requirement": "结合资源固定讨论题头长期停滞观点的含义与边界",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "两个编号小问和存在/唯一/稳定、总产出增长输出齐；共享题头、定义与讨论身份须按F-01修复。",
+      "issueIds": [
+        "WP01-F-01"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-1:scope-1",
+      "candidateEntryIndex": 33,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 1,
+        "path": "资料/证据/handbook-assets/pages/exam2026-1.jpg",
+        "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+        "section": "index-2026-micro-1:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "证明：(P¹−P²)·(x^c(P¹,ū)−x^c(P²,ū))≤0。",
+      "actionReviewed": [
+        "证明"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-1:scope-1:o1",
+          "requirement": "证明(P¹−P²)·(x^c(P¹,ū)−x^c(P²,ū))≤0",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-1:scope-1:o2",
+          "requirement": "说明两个支出最小化问题可以交叉使用消费束的理由",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "补偿需求在同一效用水平的弱不等式为证明目标；支出最小化论证不新增原问。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-2:scope-1",
+      "candidateEntryIndex": 34,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 1,
+        "path": "资料/证据/handbook-assets/pages/exam2026-1.jpg",
+        "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+        "section": "index-2026-micro-2:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "求该投资者的最优投资额。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-2:scope-1:o1",
+          "requirement": "最优投资额的参数表达与分支",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-2:scope-1:o2",
+          "requirement": "正财富定义域、最优性及概率端点检查",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "正面W0+x、反面W0−x及概率条件保留；投资/财富可行域、概率端点列解释而非伪造原文明给。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-3:scope-1",
+      "candidateEntryIndex": 35,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 2,
+        "path": "资料/证据/handbook-assets/pages/exam2026-2.jpg",
+        "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+        "section": "index-2026-micro-3:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "在该企业一组SAC的基础上，能否画出一条U型的AC，使得它与每条SAC的切点也是该条SAC的最低点？为什么？",
+      "actionReviewed": [
+        "判断",
+        "解释"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-3:scope-1:o1",
+          "requirement": "能否画出题述U型AC的判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-3:scope-1:o2",
+          "requirement": "为什么：与每条SAC相切且切点为其最低点的可行性理由",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-3:scope-1:o3",
+          "requirement": "用切线斜率说明下降段、最低点、上升段的关系",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "原文能否与为什么分开承载；不要求真的构造不可能图；有限/连续SAC家族歧义保留解释身份。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-4:scope-1",
+      "candidateEntryIndex": 36,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 3,
+        "path": "资料/证据/handbook-assets/pages/exam2026-3.jpg",
+        "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+        "section": "index-2026-micro-4:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "求每个企业的利润函数π*(a)对参数a的边际变化。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-4:scope-1:o1",
+          "requirement": "dπ*(a)/da的表达",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-4:scope-1:o2",
+          "requirement": "结合企业最优、内生价格反应与市场出清展开表达",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2026-micro-4:scope-1:o3",
+          "requirement": "说明边际利润变化符号不能仅由c_a>0确定",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "企业数固定、参数成本与市场需求保留；价格内生反馈未漏，二阶可微/严格正二阶条件不冒称题给。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-1",
+      "candidateEntryIndex": 37,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 4,
+        "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+        "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+        "section": "index-2026-micro-5:scope-1原题题面"
+      },
+      "originalScopeNumber": "1",
+      "literalRequirementReviewed": "推导渔船的均衡数量所满足的条件。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-5:scope-1:o1",
+          "requirement": "推导自由捕鱼下均衡船数所满足的条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-5:scope-1:o2",
+          "requirement": "平均收益与成本及进入机制",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "非整数船、平均分渔获、外生鱼价、f条件齐；均衡数、最优数及每船税三条独立，边界归解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-2",
+      "candidateEntryIndex": 38,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 4,
+        "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+        "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+        "section": "index-2026-micro-5:scope-2原题题面"
+      },
+      "originalScopeNumber": "2",
+      "literalRequirementReviewed": "推导渔船的最优数量所满足的条件。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-5:scope-2:o1",
+          "requirement": "推导社会最优船数所满足的条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-5:scope-2:o2",
+          "requirement": "社会总净收益目标及边际条件",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "非整数船、平均分渔获、外生鱼价、f条件齐；均衡数、最优数及每船税三条独立，边界归解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-3",
+      "candidateEntryIndex": 39,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 4,
+        "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+        "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+        "section": "index-2026-micro-5:scope-3原题题面"
+      },
+      "originalScopeNumber": "3",
+      "literalRequirementReviewed": "现在对每艘船征税t。当t为多少时，渔船的均衡数量能够与最优数量相同？",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-micro-5:scope-3:o1",
+          "requirement": "使均衡船数等于社会最优船数的每船税t",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-micro-5:scope-3:o2",
+          "requirement": "税后进入条件与社会最优船数的衔接",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "非整数船、平均分渔获、外生鱼价、f条件齐；均衡数、最优数及每船税三条独立，边界归解释。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-1:scope-1",
+      "candidateEntryIndex": 40,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 5,
+        "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+        "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+        "section": "index-2026-macro-1:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "什么是通货紧缩的稳定效应？",
+      "actionReviewed": [
+        "解释"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-macro-1:scope-1:o1",
+          "requirement": "通货紧缩稳定效应的含义",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-1:scope-1:o2",
+          "requirement": "价格下降至实际余额/财富、支出和产出的传导",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2026-macro-1:scope-1:o3",
+          "requirement": "与通缩失稳效应的适用边界",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "通缩稳定效应为解释题，机制与成立边界按必要解释呈现。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-2:scope-1",
+      "candidateEntryIndex": 41,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 6,
+        "path": "资料/证据/handbook-assets/pages/exam2026-6.jpg",
+        "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+        "section": "index-2026-macro-2:scope-1原题题面"
+      },
+      "originalScopeNumber": "1",
+      "literalRequirementReviewed": "对于既定的利率i，该政策对Y的影响是什么？",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-macro-2:scope-1:o1",
+          "requirement": "固定i时平衡预算政策对Y的影响",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-2:scope-1:o2",
+          "requirement": "G、T等量增加在关系中的作用",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "给定i与给定P分别承载政策对Y影响，共享模型及局部条件不混；动作分类见F-03。",
+      "issueIds": [
+        "WP01-F-03"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-2:scope-2",
+      "candidateEntryIndex": 42,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 6,
+        "path": "资料/证据/handbook-assets/pages/exam2026-6.jpg",
+        "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+        "section": "index-2026-macro-2:scope-2原题题面"
+      },
+      "originalScopeNumber": "2",
+      "literalRequirementReviewed": "对于既定的价格P，该政策对Y的影响是什么？",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-macro-2:scope-2:o1",
+          "requirement": "固定P时平衡预算政策对Y的影响",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-2:scope-2:o2",
+          "requirement": "利率内生反馈与挤出机制",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "给定i与给定P分别承载政策对Y影响，共享模型及局部条件不混；动作分类见F-03。",
+      "issueIds": [
+        "WP01-F-03"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-3:scope-1",
+      "candidateEntryIndex": 43,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 7,
+        "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+        "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+        "section": "index-2026-macro-3:scope-1原题题面"
+      },
+      "originalScopeNumber": "1",
+      "literalRequirementReviewed": "推导总产出的动态方程。",
+      "actionReviewed": [
+        "计算或推导"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-macro-3:scope-1:o1",
+          "requirement": "总产出的动态方程",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-3:scope-1:o2",
+          "requirement": "保留G_t、NX_t的外生项和滞后系数",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "C0>0、0<c<1、a>1及当期加速项保留；未静默固定Gt/NXt；动态方程与稳定吗/为什么分开。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-3:scope-2",
+      "candidateEntryIndex": 44,
+      "verdict": "pass-scope-only",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 7,
+        "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+        "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+        "section": "index-2026-macro-3:scope-2原题题面"
+      },
+      "originalScopeNumber": "2",
+      "literalRequirementReviewed": "该经济系统稳定吗？为什么？",
+      "actionReviewed": [
+        "判断",
+        "说明依据"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-macro-3:scope-2:o1",
+          "requirement": "系统稳定与否的判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-3:scope-2:o2",
+          "requirement": "为什么：齐次动态系数依据",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-3:scope-2:o3",
+          "requirement": "区分内在稳定性与外生时变路径",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "C0>0、0<c<1、a>1及当期加速项保留；未静默固定Gt/NXt；动态方程与稳定吗/为什么分开。",
+      "issueIds": [],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-5:scope-1",
+      "candidateEntryIndex": 45,
+      "verdict": "needs-fix",
+      "sourceLocator": {
+        "sourceId": "exam2026",
+        "page": 9,
+        "path": "资料/证据/handbook-assets/pages/exam2026-9.jpg",
+        "sha256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+        "section": "index-2026-macro-5:scope-1原题题面"
+      },
+      "originalScopeNumber": "整题",
+      "literalRequirementReviewed": "请问人均资本水平能否实现长期增长？若能实现，参数需要什么条件？",
+      "actionReviewed": [
+        "判断",
+        "说明依据"
+      ],
+      "requiredOutputsReviewed": [
+        {
+          "outputKey": "index-2026-macro-5:scope-1:o1",
+          "requirement": "人均资本能否实现长期增长的判断",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-5:scope-1:o2",
+          "requirement": "能够实现时的参数条件",
+          "origin": "explicit-original"
+        },
+        {
+          "outputKey": "index-2026-macro-5:scope-1:o3",
+          "requirement": "人均资本动态关系",
+          "origin": "necessary-interpretation"
+        },
+        {
+          "outputKey": "index-2026-macro-5:scope-1:o4",
+          "requirement": "区分有界稳态、无界增长与正长期增长率并检查临界等号",
+          "origin": "necessary-interpretation"
+        }
+      ],
+      "independentFinding": "人均长期增长判断与参数条件齐；sA小于/等于/大于n+δ三分支及水平/极限增长率区分归必要解释；原总量定义须按F-02补。",
+      "issueIds": [
+        "WP01-F-02"
+      ],
+      "sourceImageActuallyViewed": true,
+      "answerApproved": false,
+      "teachingApproved": false,
+      "methodOrCourseAssignmentApproved": false
+    }
+  ],
+  "remaining": [
+    "修复F-01、F-02、F-03后提交新候选SHA，独审复核修复及其余内容未漂移。"
+  ],
+  "answerApproved": false,
+  "teachingApproved": false,
+  "documentApproved": false,
+  "wp01CompleteApproved": false,
+  "fixVerification": {
+    "date": "2026-11-01",
+    "input": {
+      "path": "工作区/原问分析/候选/WP01-2024-2026.json",
+      "sha256": "6e40ec222a77cce0457608db89c520ae4d83e891474d9d8fe73589efad7b556f"
+    },
+    "priorInputSha256": "de517a3e21a500d912db8c96e4e42b60ec3b8394c4c5fff61a02bab643e2abb7",
+    "result": "pass-scope-only",
+    "remainingContentIssueIds": [],
+    "resolvedIssueIds": [
+      "WP01-F-01",
+      "WP01-F-02",
+      "WP01-F-03"
+    ],
+    "entries": [
+      {
+        "scopeId": "index-2024-macro-3:scope-1",
+        "issueId": "WP01-F-03",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "action"
+        ],
+        "finding": "2024macro3两条和2026macro2两条均补分析，保留计算或推导作为支持动作；前者浮动/固定汇率Y/e/NX、后者给定i/给定P的输出及条件未变。符合原页影响分析要求。"
+      },
+      {
+        "scopeId": "index-2024-macro-3:scope-2",
+        "issueId": "WP01-F-03",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "action"
+        ],
+        "finding": "2024macro3两条和2026macro2两条均补分析，保留计算或推导作为支持动作；前者浮动/固定汇率Y/e/NX、后者给定i/给定P的输出及条件未变。符合原页影响分析要求。"
+      },
+      {
+        "scopeId": "index-2025-macro-5:scope-1",
+        "issueId": "WP01-F-01",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "originalConditions"
+        ],
+        "finding": "2025两scope共享题头及K/L/A/R/s/δ原定义已补；scope-2字面要求和action承载讨论，既有o2键改explicit-original并精确指向问题10共享题头。口径/正值条件仍在interpretationConditions，未新建scope。对照首轮实看且哈希未变的2025第10页，修复符合原题。"
+      },
+      {
+        "scopeId": "index-2025-macro-5:scope-2",
+        "issueId": "WP01-F-01",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "literalRequirement",
+          "action",
+          "originalConditions",
+          "outputs",
+          "outputMap"
+        ],
+        "finding": "2025两scope共享题头及K/L/A/R/s/δ原定义已补；scope-2字面要求和action承载讨论，既有o2键改explicit-original并精确指向问题10共享题头。口径/正值条件仍在interpretationConditions，未新建scope。对照首轮实看且哈希未变的2025第10页，修复符合原题。"
+      },
+      {
+        "scopeId": "index-2026-macro-2:scope-1",
+        "issueId": "WP01-F-03",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "action"
+        ],
+        "finding": "2024macro3两条和2026macro2两条均补分析，保留计算或推导作为支持动作；前者浮动/固定汇率Y/e/NX、后者给定i/给定P的输出及条件未变。符合原页影响分析要求。"
+      },
+      {
+        "scopeId": "index-2026-macro-2:scope-2",
+        "issueId": "WP01-F-03",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "action"
+        ],
+        "finding": "2024macro3两条和2026macro2两条均补分析，保留计算或推导作为支持动作；前者浮动/固定汇率Y/e/NX、后者给定i/给定P的输出及条件未变。符合原页影响分析要求。"
+      },
+      {
+        "scopeId": "index-2026-macro-5:scope-1",
+        "issueId": "WP01-F-02",
+        "verdict": "pass-scope-only",
+        "changedFields": [
+          "originalConditions"
+        ],
+        "finding": "Y/K/L总产出、总资本、总劳动定义已作为原条件恢复，n已改劳动人口增长率；临界等号、水平与增长率区分仍为必要解释。对照首轮实看且哈希未变的2026第9页，修复符合原题。"
+      }
+    ],
+    "currentScopeVerdicts": [
+      {
+        "scopeId": "index-2024-micro-1:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-2:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-3:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-3:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-4:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-4:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-4:scope-3",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-micro-5:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-2:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-3:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      },
+      {
+        "scopeId": "index-2024-macro-3:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      },
+      {
+        "scopeId": "index-2024-macro-4:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-4:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-4:scope-3",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-5:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-5:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2024-macro-5:scope-3",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-2:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-2:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-3:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-3:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-4:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-5:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-5:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-micro-5:scope-3",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-1:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-2:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-3:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-4:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-4:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-4:scope-3",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2025-macro-5:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      },
+      {
+        "scopeId": "index-2025-macro-5:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      },
+      {
+        "scopeId": "index-2026-micro-1:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-micro-2:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-micro-3:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-micro-4:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-micro-5:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-micro-5:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-micro-5:scope-3",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-macro-1:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-macro-2:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      },
+      {
+        "scopeId": "index-2026-macro-2:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      },
+      {
+        "scopeId": "index-2026-macro-3:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-macro-3:scope-2",
+        "verdict": "pass-scope-only",
+        "basis": "首轮原页独审通过，本轮全量还原哈希证明条目未变"
+      },
+      {
+        "scopeId": "index-2026-macro-5:scope-1",
+        "verdict": "pass-scope-only",
+        "basis": "本轮实质修复复核"
+      }
+    ],
+    "currentCounts": {
+      "scopes": 46,
+      "passScopeOnly": 46,
+      "needsFix": 0,
+      "repairedScopes": 7,
+      "unchangedPreviouslyPassedScopes": 39,
+      "outputKeys": 109,
+      "uniqueOutputKeys": 109
+    },
+    "checks": {
+      "currentCandidateSha256Matches": true,
+      "revisionAfterEqualsActualFields": true,
+      "reversingOnlySevenLoggedChangesReconstructsFrozenInitialCandidate": true,
+      "reconstructedInitialSha256": "de517a3e21a500d912db8c96e4e42b60ec3b8394c4c5fff61a02bab643e2abb7",
+      "reconstructionSerialization": "UTF-8 without BOM; JSON ensure_ascii=false indent=2; LF and one final newline",
+      "other39EntriesUnchanged": true,
+      "otherFieldsOfSevenChangedEntriesUnchanged": true,
+      "all109OutputKeysAndOrderPreserved": true,
+      "outputsAndOutputMapOneToOne": true,
+      "sourceLocatorsHashesMatch": true,
+      "all26PreviouslyViewedImagesUnchanged": true,
+      "formalFileUnchanged": true,
+      "legacyMethodFieldsPreserved": true
+    },
+    "sourceReviewMethod": "复用本独审首轮已实际查看的26张原页；本轮核页图哈希未变，逐项阅读七条实际修复及revisionLog，并全量还原初稿哈希验证无未记漂移。",
+    "answerApproved": false,
+    "methodOrCourseAssignmentApproved": false,
+    "teachingApproved": false,
+    "documentApproved": false,
+    "wp01CompleteApproved": false,
+    "boundary": "只批准这46条的原问范围结构及来源身份；不批准完整答案、旧方法正确性、课程归属、教学、Word文档或学生结果。"
+  },
+  "currentVerdict": "pass-scope-only",
+  "currentConclusion": {
+    "inputSha256": "6e40ec222a77cce0457608db89c520ae4d83e891474d9d8fe73589efad7b556f",
+    "scopes": 46,
+    "passedScopeOnly": 46,
+    "remainingContentIssueIds": [],
+    "initialJudgmentPreserved": "顶层verdict、counts、findings、entries与remaining均为初判；有效当前结论见fixVerification及currentVerdict。",
+    "boundary": "只批准这46条的原问范围结构及来源身份；不批准完整答案、旧方法正确性、课程归属、教学、Word文档或学生结果。"
+  }
+}

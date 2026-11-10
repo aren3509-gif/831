@@ -1,0 +1,235 @@
+{
+  "status": "当前备课维护源；实际采用的精确片段、日序及费用取已审课堂活动登记，准备批准和安装恢复取当前准入。不将整份资源或旧作者状态自动授为全部通过。",
+  "author": {
+    "agent": "/root/max_teaching_content",
+    "model": "gpt-6-astra",
+    "reasoningEffort": "max"
+  },
+  "units": [
+    {
+      "id": "R5-INFORMATION-TIMING",
+      "roundId": "R5-INFORMATION-TIMING:R1",
+      "title": "先选还是先看：信息改变哪一个决策",
+      "sourceCards": [
+        "MIC-07-INFO"
+      ],
+      "sourceType": "教师自编概念辨别小题；非原题改写，不授原问已做",
+      "afterActivities": [
+        "TOOL:T07.base",
+        "TEACH:W-M03-L01"
+      ],
+      "beforeActivities": [],
+      "teacherText": [
+        "现在只辨一件事：消息来到时，还能不能改行动。风险中性表示本例按货币净收益的期望比较。天气晴雨各半；项目A晴得6、雨亏2，项目B不论天气都得1，也可不做得0。若先选项目再知道天气，A的平均收益是$\\frac{6-2}{2}=2$，B是1，所以先选A，最优期望2。不能先挑晴天的A、雨天的B，再假装自己事前只选了一个项目。",
+        "若准确消息在选择项目以前到达，晴天实际选A得6，雨天实际选B得1；最优期望是$\\frac{6+1}{2}=3.5$。因此这份信息使可实现的最优期望增加1.5。若消息费是事前确定金额，风险中性下最多愿付1.5；超过它，付费后的最优期望反低于不买消息的2。这里算的是“先按看到的状态实际选，再平均”，与刚才“每个固定行动先平均，再选”顺序不同。",
+        "免费信息若允许忽略，并且原来每个行动仍能选，就不会降低最优价值：最差还可以照原计划做。若项目已经不可撤销，消息到来后也不能改任何后续行动，那么本例知道天气不会改变原项目的收益分布，决策价值为0。现实中消息可能同时改变可选行动、成本或风险偏好，必须按题面另算；本轮不证明任意效用下的信息价格公式。"
+      ],
+      "studentPrompt": "自编。决策者风险中性，晴、雨概率各为$\\frac12$。项目A晴天净赚8、雨天净亏2；项目B两种天气都净赚2；可不做得0。只能选择一个行动，无其他收益或费用。①若必须在得知天气前选且不可改，选什么、最优期望收益多少？②若在选行动前获得准确天气信息，交晴/雨各自行动、最优期望收益与事前确定信息费的最高愿付额。③免费信息为何在允许忽略且原行动仍可选时不会降低最优价值？④若只把消息到达时点改为不可撤销选项之后，且此后没有其他可变行动，信息的决策价值是多少？",
+      "teacherAnswer": "①固定A的期望$\\frac{8-2}{2}=3$，固定B为2，不做0，故选A、最优3。②晴选A得8，雨选B得2，最优期望$\\frac{8+2}{2}=5$；最高愿付确定信息费$5-3=2$，等于时无差异。③可忽略消息并实行原最佳行动，因此新增信息后的可选策略至少保留原策略，最优值不能更低。④已不可撤销且无后续行动，仍按原选项实现原收益，期望未改善，决策价值0；不是说消息没有心理价值，而是本题未把其他用途计入目标。",
+      "requiredOutputs": [
+        {
+          "outputKey": "R5-INFORMATION-TIMING:R1:O:before",
+          "requiredProduct": "交事前固定行动与最优期望",
+          "acceptanceCriterion": "比较A3/B2/不做0，选A得3",
+          "result": null
+        },
+        {
+          "outputKey": "R5-INFORMATION-TIMING:R1:O:after",
+          "requiredProduct": "交见信息后的晴/雨行动与期望",
+          "acceptanceCriterion": "晴A雨B，期望5",
+          "result": null
+        },
+        {
+          "outputKey": "R5-INFORMATION-TIMING:R1:O:fee",
+          "requiredProduct": "给最高确定信息费",
+          "acceptanceCriterion": "5−3=2，风险中性且费用事前确定",
+          "result": null
+        },
+        {
+          "outputKey": "R5-INFORMATION-TIMING:R1:O:ignore",
+          "requiredProduct": "解释免费信息不减值的具体条件",
+          "acceptanceCriterion": "可忽略且原行动仍可行，原策略仍是备选",
+          "result": null
+        },
+        {
+          "outputKey": "R5-INFORMATION-TIMING:R1:O:committed",
+          "requiredProduct": "给不可撤销后才知情的决策价值及理由",
+          "acceptanceCriterion": "无后续可变行动，期望不变，决策价值0",
+          "result": null
+        }
+      ],
+      "afterFeedbackFramework": [
+        "先标每个决策与信息到达的先后、哪些行动还能改。",
+        "事前固定行动逐个算期望再取最好；事后可变行动按每种已知状态选，再按原概率平均。",
+        "价值用两种可行策略集合下的最优期望之差，付费另扣；能忽略和行动未受限才给免费信息弱不减值。",
+        "最后核消息时点、行动权限和风险中性口径，不把“知道了结果”直接当“能改变收益”。"
+      ],
+      "minutes": {
+        "teachAndGuided": 3.5,
+        "completeWrite": 2,
+        "feedbackAndFramework": 1.5,
+        "pointTotal": 7.0,
+        "measured": false,
+        "actual": null
+      },
+      "release": "先完整讲本小目标，再只发studentPrompt。交稿或明确求助按真实意图处理；规范答卷与框架在相应尝试交流后给，局部帮助只记对应产物。不能把此小轮改成新全科摸底。",
+      "legalAlternativeAcceptance": "按给定条件、具体关系和全输出验收；等价表述或合法不同算法可通过，不要求照抄主路线。",
+      "failureReturn": "若把两种顺序混用，返回“晴/雨到来时是否还能选项目”，只画本题两时点与行动权限；随后让学生回①或②完整重算。若只有费额错，保正确两期望，回差额与确定付费，不重跑全风险课。",
+      "overrun": "仅使用未来真实可用普通余量/补救槽；有不足先登记本轮剩余产物与净分钟、重排未开始任务，不偷用已经花掉或被占的时间。未完不得授全轮通过。",
+      "formalStarted": false,
+      "studentResult": null
+    },
+    {
+      "id": "R5-SIGNAL-VERSUS-SCREEN",
+      "roundId": "R5-SIGNAL-VERSUS-SCREEN:R1",
+      "title": "先由谁行动：信号与筛选",
+      "sourceCards": [
+        "MIC-08-SIGNAL",
+        "MIC-15-FIRMSIGNAL"
+      ],
+      "sourceType": "教师自编概念辨别小题；非原题改写，不授原问已做",
+      "afterActivities": [
+        "TEACH:W-M07-L02"
+      ],
+      "beforeActivities": [],
+      "teacherText": [
+        "隐藏类型不只一种制度。想象卖方看不出顾客愿付高低，于是卖方先公布“少量低总价、大量高总价”两包，顾客知道自己的类型后选择。信息少的一方先设计一组可选合同，试图通过知情者的选择区分类型，这叫筛选；是否实际分离还要核参与和自选条件。当前菜单课的两参与条件和两自选条件就是在核这种制度；名字不是看有没有两种人，而是看行动顺序与谁掌握信息。",
+        "再换成工人知道自己的能力、企业只看可见学历的制度。若工人先选择是否受教育，企业观察后才决定工资，信息多的一方先用可见行动影响别人判断，这是信号。只为分清本模型，明确采用“教育不改变产出，但不同类型取得教育的成本不同”；真实教育也可能提高技能，不能把此假设推广成现实结论。",
+        "成本不同只是让某种信号可能可信，不能单凭这一句就宣布两类选择不同教育、企业据此付工资且各方都不愿单改的分离结果。完整信号题还要逐类型比较模仿是否有利，并核企业看到某种学历后怎样判断工人能力类型及其可能性（这叫信念），再看按这种判断给出的工资是否是企业愿意采取的反应；有未使用的教育选项，还要说明企业看到它时会怎样判断。本轮只辨信息和行动时序，不抢做完整信号均衡。"
+      ],
+      "studentPrompt": "自编，两情境彼此独立。甲：卖方不知道买者是高愿付还是低愿付，买者知道自己的类型。卖方先公布两个数量—总价套餐，买者再从中选一包或退出。乙：工人知道自己的能力类型，企业不知道；工人先选是否受教育，企业只观察教育后再定工资。题定教育不改变产出，取得教育的成本因类型不同而不同。分别交谁先行动、谁知道类型、可见行动是什么，并判断哪一个是筛选、哪一个是信号。说明只看到受教育者工资高能否在乙中证明教育提高生产率；成本因类型不同是否已经足够证明某个分离均衡，若不足还缺哪两类判断？",
+      "teacherAnswer": "甲由信息少的卖方先列菜单，知情买者随后选套餐/退出，是筛选。乙由知道自身类型的工人先选教育，企业观察教育后定工资，是信号。乙已明确教育不改变产出，因此较高工资可能来自对原能力的推断，工资相关本身不能证明生产率因教育提高。不同类型成本不同不足以证明分离；还须核各类型遵从与模仿的收益比较，以及企业看到各教育选项后如何判断能力类型及其可能性、据此给工资是否符合题定反应。未给完整工资、成本、收益与企业判断规则，不能补造完整信号均衡的数值。",
+      "requiredOutputs": [
+        {
+          "outputKey": "R5-SIGNAL-VERSUS-SCREEN:R1:O:screening",
+          "requiredProduct": "给甲的信息/先后/可见选择与类型",
+          "acceptanceCriterion": "未知类型卖方先发菜单，知情买者后选，筛选",
+          "result": null
+        },
+        {
+          "outputKey": "R5-SIGNAL-VERSUS-SCREEN:R1:O:signaling",
+          "requiredProduct": "给乙的信息/先后/可见信号与类型",
+          "acceptanceCriterion": "知情工人先教育，企业后观察定工资，信号",
+          "result": null
+        },
+        {
+          "outputKey": "R5-SIGNAL-VERSUS-SCREEN:R1:O:causality",
+          "requiredProduct": "判断工资差是否证明教育提高生产率",
+          "acceptanceCriterion": "题定不改变产出，可能反映原能力推断，相关不等生产率因果",
+          "result": null
+        },
+        {
+          "outputKey": "R5-SIGNAL-VERSUS-SCREEN:R1:O:not-pbe-yet",
+          "requiredProduct": "说明成本差为何不够及还缺的判断",
+          "acceptanceCriterion": "逐类型偏离激励及接收方信念/最优反应，不凭标签宣称分离",
+          "result": null
+        }
+      ],
+      "afterFeedbackFramework": [
+        "先列谁知道类型，谁不知道。",
+        "按真实时间线写谁先选可见行动、谁随后响应；信息少者先给菜单是本题筛选，知情者先行动影响判断是本题信号。",
+        "再分信号影响信息还是也改变真实生产率，以原给条件为准。",
+        "只有题目要求完整均衡时，才继续逐类型比较是否愿意模仿，并核企业见教育后的能力判断及工资反应；本轮分类正确不代表完整信号均衡已求出。"
+      ],
+      "minutes": {
+        "teachAndGuided": 2.5,
+        "completeWrite": 2,
+        "feedbackAndFramework": 2.0,
+        "pointTotal": 6.5,
+        "measured": false,
+        "actual": null
+      },
+      "release": "先完整讲本小目标，再只发studentPrompt。交稿或明确求助按真实意图处理；规范答卷与框架在相应尝试交流后给，局部帮助只记对应产物。不能把此小轮改成新全科摸底。",
+      "legalAlternativeAcceptance": "按给定条件、具体关系和全输出验收；等价表述或合法不同算法可通过，不要求照抄主路线。",
+      "failureReturn": "若仅凭“有两类人”命名，返回两条时间线并让学生圈出先行动者的已知信息，再回原两情境完整判断。若把工资差当生产率效果，返回乙的题定产出不变条件；不要追加完整教育信号求解。",
+      "overrun": "仅使用未来真实可用普通余量/补救槽；有不足先登记本轮剩余产物与净分钟、重排未开始任务，不偷用已经花掉或被占的时间。未完不得授全轮通过。",
+      "formalStarted": false,
+      "studentResult": null
+    },
+    {
+      "id": "R5-VOTE-VERSUS-SURPLUS",
+      "roundId": "R5-VOTE-VERSUS-SURPLUS:R1",
+      "title": "多数票与总剩余回答不同问题",
+      "sourceCards": [
+        "MIC-19-VOTE"
+      ],
+      "sourceType": "教师自编概念辨别小题；非原题改写，不授原问已做",
+      "afterActivities": [
+        "TEACH:W-M08-L01"
+      ],
+      "beforeActivities": [],
+      "teacherText": [
+        "公共项目怎样被决定，与它是否增加总剩余是两件事。先固定一个不可分项目：建或不建，三个居民的货币价值分别8、2、0，真实资源成本9；价值可相加的准线性口径下，总价值10减成本9，净增1。这里评价总剩余，不是说每个人按任意分税方案都变好。",
+        "若用于投票的规则是建成才每人交3，一人一票，且各人仅按自己的净收益投票，则三人的净收益是5、−1、−3。只有一人赞成，两人反对，多数票会拒绝。总剩余核价值的大小；多数投票每人只计一票，不自动按得失金额加权，所以这一轮拒绝并不能证明项目总价值低于成本。",
+        "反过来，多数人小受益而少数人负担很大时，也可能多数通过却总剩余为负。投票结论要写给定成本分摊与表决规则；效率判断要写采用的福利口径。若题目另问每个人是否改善、能否补偿、三方案循环或中位选民，那是额外问题，不能由这一轮两方案比较直接宣布已证明。"
+      ],
+      "studentPrompt": "自编。一个不可分公共项目只能建或不建，三个居民对建成的货币价值分别4、3、0；各人的效用为私人货币加项目价值，初始货币各为6。项目真实资源成本8。不建不收费，价值为0；建成时用于本轮投票的收费规则是每人付$\\frac83$。三人都参加，一人一票，只按自身净收益赞成或反对，超过半数赞成才建。交三人的净收益与票数、最终投票结果；再按“总价值减资源成本”的总剩余口径判断建成是否有效率。说明为什么这两个判断可以不同，并指出本题是否已经证明三方案多数排序传递或中位选民定理。",
+      "teacherAnswer": "建成相对不建的净收益分别为$4-\\frac83=\\frac43$、$3-\\frac83=\\frac13$、$0-\\frac83=-\\frac83$，两票赞成、一票反对，因此建。总价值$4+3+0=7$低于成本8，总剩余增量−1，按所采用总剩余准则应不建。多数只数人数，未按净收益金额加权；此例多数通过不能推出总剩余正。每人货币6足够付$\\frac83$，未出现预算付不起的额外限制。本题只有建/不建，未核三方案成对循环、单峰性或中位理想点，不能授上述定理。",
+      "requiredOutputs": [
+        {
+          "outputKey": "R5-VOTE-VERSUS-SURPLUS:R1:O:individual-payoffs",
+          "requiredProduct": "交三人的建成净收益",
+          "acceptanceCriterion": "4/3、1/3、−8/3，按同一8/3分摊",
+          "result": null
+        },
+        {
+          "outputKey": "R5-VOTE-VERSUS-SURPLUS:R1:O:votes",
+          "requiredProduct": "交票数与决策",
+          "acceptanceCriterion": "2赞成1反对，按超过半数规则建",
+          "result": null
+        },
+        {
+          "outputKey": "R5-VOTE-VERSUS-SURPLUS:R1:O:surplus",
+          "requiredProduct": "给总剩余判断与依据",
+          "acceptanceCriterion": "总价值7减成本8为−1，按总剩余准则不建",
+          "result": null
+        },
+        {
+          "outputKey": "R5-VOTE-VERSUS-SURPLUS:R1:O:distinction",
+          "requiredProduct": "解释投票与福利结论不同并限定推论",
+          "acceptanceCriterion": "人数计票不等净收益金额加总；未证明多方案传递或中位选民定理",
+          "result": null
+        }
+      ],
+      "afterFeedbackFramework": [
+        "先按题定分摊求每个人建与不建的收益差，再按实际票制决定。",
+        "另把全部价值与真实资源成本放到同一口径，求总剩余，不再把收费当额外资源成本扣第二次。",
+        "比较两结论并说明计票与加总金额的不同；不能把多数赞成当效率证明。",
+        "最后只授本题两方案判断，未给多方案/单峰条件就不外推投票定理。"
+      ],
+      "minutes": {
+        "teachAndGuided": 3,
+        "completeWrite": 2,
+        "feedbackAndFramework": 1.5,
+        "pointTotal": 6.5,
+        "measured": false,
+        "actual": null
+      },
+      "release": "先完整讲本小目标，再只发studentPrompt。交稿或明确求助按真实意图处理；规范答卷与框架在相应尝试交流后给，局部帮助只记对应产物。不能把此小轮改成新全科摸底。",
+      "legalAlternativeAcceptance": "按给定条件、具体关系和全输出验收；等价表述或合法不同算法可通过，不要求照抄主路线。",
+      "failureReturn": "若把多数直接当有效率，保已算票数，返回总价值7与资源成本8这一行再比较。若把收费再当额外社会成本，返回收费只是支付转移、真实资源成本只有8。随后接回本题两种判据，不追加三方案大题。",
+      "overrun": "仅使用未来真实可用普通余量/补救槽；有不足先登记本轮剩余产物与净分钟、重排未开始任务，不偷用已经花掉或被占的时间。未完不得授全轮通过。",
+      "formalStarted": false,
+      "studentResult": null
+    }
+  ],
+  "grossNewMinutes": 20.0,
+  "paymentProposal": "当前已在30日总占用配置和活动逐阶段费用中付费；三个CHECK合计增1.5分钟，来源见本轮16.5分钟费用与六活动移位精确候选。非个人实测用时。",
+  "scopeLimit": "只覆盖信息时序与该风险中性有限选择、信号/筛选制度辨别、多数与总剩余区别。完整教育/企业PBE、一般信息价值、Condorcet/中位选民/税分摊理想G仍保未授资源；不改182原问首做。",
+  "formalStarted": false,
+  "learningFacts": null,
+  "historicalPaymentProposalBeforeCurrentIncrement": {
+    "pool": "当前未分配普通机动34分钟",
+    "newClaim": 18.5,
+    "repair450Touched": false,
+    "actuallyScheduled": false,
+    "condition": "须S以最终实际日表确认可用时段；未因总余量自动认定已排"
+  },
+  "historicalAuthorPhaseStatusBeforeCurrentAdoption": "root明确认定三类概念为本期必要后的实际候选；待A非作者/root亲核与最终日表安装",
+  "currentUseBoundary": {
+    "registry": "方案/课堂执行/已审课堂活动登记R5.json",
+    "admission": "方案/课堂执行/R5当前升级准入.json",
+    "historicalAuthorPhaseFields": "authorStatus、authorValidation及旧status/review保存其作者生成阶段；当前使用须核登记精确sourceRef及对应非作者证据，未采用候选仍不获准。",
+    "studentOutcome": null
+  }
+}

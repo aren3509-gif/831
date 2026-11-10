@@ -1,0 +1,87 @@
+{
+  "identity": "CROSS补桥净替代对称首用具体化精确候选",
+  "reviewer": {
+    "agent": "/root/astra_content_resume",
+    "actualModel": "gpt-6-astra",
+    "actualReasoningEffort": "max",
+    "identity": "本轮恢复额度后实际派生的非作者内容复查；旧Sol/High/xhigh报告不改标",
+    "candidateAuthorshipLimit": "以下精确更正及补桥文字由本人新拟，仍须主控亲核采纳，不由本人自授最终发布批准。"
+  },
+  "source": {
+    "path": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "sha256": "e779265c653a4dd6331f04120d278d72804dfdf409d4b84d01aaabba6b0fcf68",
+    "pointer": "/bridges/7",
+    "objectSHA256": "ed7f6e845755efa39083d070b809a8866e4e6cc91ed6b805f875743b39c4b4ab"
+  },
+  "finding": {
+    "id": "BRIDGE-CROSS-FIRST-USE",
+    "problem": "原等式数学正确，但仅说光滑内点允许使用对称，未在首用处说明本题h及对称依据。",
+    "priorLessonEvidence": "已实读W-M02-L01/L03/L06主段：有h(p,u)、e_p=h及自身Slutsky，无净替代交叉对称首教。"
+  },
+  "patches": [
+    {
+      "pointer": "/bridges/7/teacherRounds/1",
+      "before": "把已教的Slutsky关系用于两个不同商品：\\(s_{p_m}=h_{s,p_m}-m s_I\\)，\\(m_{p_s}=h_{m,p_s}-s m_I\\)。左侧在此为0，所以各补偿交叉反应恰等于对应收入项。光滑内点与本次正域允许使用补偿需求的交叉对称\\(h_{s,p_m}=h_{m,p_s}\\)，从而\\(m s_I=s m_I\\)。再直接核：\\(s_I=\\frac{1}{2p_s}\\)、\\(m_I=\\frac{1}{2p_m}\\)，两项都等于\\(\\frac{I}{4p_m p_s}\\)>0。正的替代反应与收入反应抵消才让普通交叉变化为0。接手要分别给关系证明与实际需求代入，不能拿后者替代原(c)要求。",
+      "after": "先说明补偿需求在本题是什么：固定一个正的满意度目标u>0，价格变了仍要达到ms≥u，再从所有达标买法中找花钱最少的。把这两种最省钱的数量记为h_m、h_s，h的下标表示商品。正价格下最省钱时恰有ms=u；若乘积更大，把两数量同比缩小到刚好达标就能少花钱。令两笔支出a=p_m m、b=p_s s，则ab=p_m p_s u固定；由\\((\\sqrt a-\\sqrt b)^2\\ge0\\)得\\(a+b\\ge2\\sqrt{ab}\\)，等号要求两笔支出相等。因此\\(h_m=\\sqrt{\\frac{u p_s}{p_m}}\\)、\\(h_s=\\sqrt{\\frac{u p_m}{p_s}}\\)。这是上一课“给定效用、花钱最少”在本题的具体结果。\n现在固定同一个u，只改变另一商品的价格，两式分别求导给\\(\\frac{\\partial h_s}{\\partial p_m}=\\frac{\\sqrt u}{2\\sqrt{p_m p_s}}=\\frac{\\partial h_m}{\\partial p_s}\\)。这正是本题要用的净替代交叉对称：先实际算出相等，不只记名称。原钱数I对应的原效用为\\(u_0=\\frac{I^2}{4p_m p_s}>0\\)，下面两边都在同一基准价格、收入及这个u_0处比较，不能各选不同的效用目标。\n把已教Slutsky关系用于不同商品：\\(s_{p_m}=h_{s,p_m}-m s_I\\)，\\(m_{p_s}=h_{m,p_s}-s m_I\\)。其中s_{p_m}是在收入I及另一价格不变时，s对p_m的变化率；h的价格导数固定u_0，s_I和m_I固定两价格。前面(a)(b)给两左侧均0，两个补偿交叉导数又相等，于是\\(m s_I=s m_I\\)，这才交原(c)的关系证明。最后单独完成(d)：普通需求给\\(s_I=\\frac1{2p_s}\\)、\\(m_I=\\frac1{2p_m}\\)，两收入项均为\\(\\frac{I}{4p_m p_s}>0\\)，补偿交叉项代入u_0也等于此数。正的补偿反应与收入反应抵消，所以普通交叉反应为0；不是没有替代反应。"
+    },
+    {
+      "pointer": "/bridges/7/teacherAnswer",
+      "before": "正价正收入连续非负消费：正可行束排除U=0边界，预算用满。支出乘积上界给\\(m=\\frac{I}{2p_m}\\)、\\(s=\\frac{I}{2p_s}\\)，所以普通交叉导数均为0。原(c)须给实际证明：\\(0=h_{s,p_m}-m s_I\\)，\\(0=h_{m,p_s}-s m_I\\)；在同一基准价格、收入及其对应原效用处，光滑内点补偿需求交叉对称\\(h_{s,p_m}=h_{m,p_s}\\)，于是m s_I=s m_I。原(d)直接核\\(s_I=\\frac{1}{2p_s}\\)、\\(m_I=\\frac{1}{2p_m}\\)，两收入项各为\\(\\frac{I}{4p_m p_s}>0\\)；补偿交叉项也等于该数，正替代与收入效应抵消，不是不存在替代效应。",
+      "after": "正价正收入连续非负消费下，正可行束排除U=0边界，最优预算用满。固定两笔支出之和I，乘积上界给\\(m=\\frac{I}{2p_m}\\)、\\(s=\\frac{I}{2p_s}\\)，普通交叉导数均为0。固定u>0的补偿任务是最低支出且ms≥u；正价下等号成立，两笔支出乘积固定为p_m p_s u，和的下界在两笔相等时达到，故\\(h_m=\\sqrt{\\frac{u p_s}{p_m}}\\)、\\(h_s=\\sqrt{\\frac{u p_m}{p_s}}\\)，两交叉导数同为\\(\\frac{\\sqrt u}{2\\sqrt{p_m p_s}}\\)。原(c)在同一基准点u_0=I²/(4p_m p_s)使用Slutsky：\\(0=h_{s,p_m}-m s_I\\)、\\(0=h_{m,p_s}-s m_I\\)；交叉对称推出m s_I=s m_I。原(d)另由普通需求直接得\\(s_I=\\frac1{2p_s}\\)、\\(m_I=\\frac1{2p_m}\\)，两收入项均为\\(\\frac{I}{4p_m p_s}>0\\)，与补偿交叉导数代u_0一致。正补偿反应与收入反应抵消，不能说没有替代效应。"
+    }
+  ],
+  "unchangedStudentQuestion": {
+    "originalTask": "效用U(m,s)=ms。a证明羊奶价pm上升不改馅饼s需求；b证明馅饼价ps上升不改m需求；c用Slutsky及净替代对称性证明a,b涉及的收入效应项相等；d用普通需求直接核c。",
+    "teacherAdoptedConditions": "本轮采用收入I>0、pm>0、ps>0，数量可连续取非负值；比较一个价格时固定I及另一价格。相关导数在光滑内点核验。这些采用条件单列，不改原a—d所求。"
+  },
+  "originalQuestionRequirement": "教材6.1(a)(b)普通交叉反应、(c)Slutsky与净替代对称关系证明、(d)普通需求直接核；全部保留。",
+  "sourcePages": [
+    {
+      "path": "D:/ChatGPT/831手册/handbook-assets/pages/nichnotes-142.jpg",
+      "actuallyViewed": true
+    },
+    {
+      "path": "D:/ChatGPT/831手册/handbook-assets/pages/nichnotes-143.jpg",
+      "actuallyViewed": true,
+      "scope": "页首接6.1(d)"
+    }
+  ],
+  "mathematicalCheck": [
+    "正u/正价保证补偿数量正，达标恰等号；两支出平方非负下界可达。",
+    "两交叉偏导固定同一u，都等于sqrt(u)/(2 sqrt(pm ps))；符号重算差0。",
+    "u0=I²/(4pmps)处共同导数等于I/(4pmps)，与m*s_I及s*m_I一致。",
+    "只在本题具体证明，不称所有非光滑/角点偏好的全对称定理。"
+  ],
+  "budget": {
+    "before": {
+      "teachingMinutes": 10,
+      "learnerExecutionMinutes": 18,
+      "checkMinutes": 10,
+      "plannedMinutes": 38
+    },
+    "after": {
+      "teachingMinutes": 10,
+      "learnerExecutionMinutes": 18,
+      "checkMinutes": 10,
+      "plannedMinutes": 38
+    },
+    "teacher10MinuteActionEstimate": {
+      "ordinaryDemandAndBoundary": 4,
+      "compensatedDemandAndCrossDerivative": 3,
+      "SlutskyReturnAndCvsD": 3
+    },
+    "assessment": "实际已完成对偶/偏导前置时，10分钟可保为点估；本题补偿操作接在此前U=xy最低支出上，没有新增学生必答题。原18写/10核不减，合38；非实测保证。",
+    "notFreeRemediation": "若需完整重教对偶或偏导，不能硬装10；须记真实未完，按合法未来补救/置换付费。",
+    "measured": false
+  },
+  "status": "主控已逐项核原条件/代数/推理后采纳为当前教师准备；最终日期与释放待实际排程，未开课",
+  "formalStarted": false,
+  "studentFactsWritten": 0,
+  "generatedAt": "2026-11-07T13:21:07.301958+08:00",
+  "rootAdoption": {
+    "sourceCandidateSHA256": "6283cc23c64820e2ed5d55d460a536ba661e4033d63837ec0c26534f4d285ea0",
+    "checks": "保a>2q及固定q共同线性项；补偿需求达标最低支出、交叉导数及同基点Slutsky独立重算",
+    "budgetChange": 0,
+    "studentFactsWritten": 0
+  }
+}

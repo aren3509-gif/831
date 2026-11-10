@@ -1,0 +1,93 @@
+{
+  "questionId": "index-2019-micro-5",
+  "year": 2019,
+  "subject": "micro",
+  "parentQuestion": true,
+  "reserved": true,
+  "scopes": [
+    {
+      "scopeId": "index-2019-micro-5:scope-1",
+      "label": "整题",
+      "outputKeys": [
+        "index-2019-micro-5:scope-1:o1",
+        "index-2019-micro-5:scope-1:o2",
+        "index-2019-micro-5:scope-1:o3",
+        "index-2019-micro-5:scope-1:o4"
+      ],
+      "literalRequirement": "计算最优投标策略b_i(v_i)，i=1，2",
+      "outputs": [
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o1",
+          "requirement": "投标人1的均衡投标函数b₁(v₁)"
+        },
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o2",
+          "requirement": "投标人2的均衡投标函数b₂(v₂)"
+        },
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o3",
+          "requirement": "胜率与期望收益下最优偏离检验"
+        },
+        {
+          "outputKey": "index-2019-micro-5:scope-1:o4",
+          "requirement": "题给边界和策略正则性满足情况"
+        }
+      ],
+      "wp01Reference": {
+        "analysisFile": "资料/原问分析/2018-2020.json",
+        "entryIndex": 35
+      },
+      "parentPromptFiles": [
+        "教师专用预留题\\index-2019-micro-5\\完整净题面.png"
+      ],
+      "locationInParentPrompt": "按原题已有小问标号定位；未编号整题按全部原问；本映射不把完整父题可见记成全部已做。"
+    }
+  ],
+  "status": "作者候选，待独立审查",
+  "studentExposureRecorded": false,
+  "originalConditionsPolicy": "原页像素保真，不将答案推得或采用假设混入题面",
+  "cleanPromptFiles": [
+    "教师专用预留题\\index-2019-micro-5\\完整净题面.png"
+  ],
+  "cleanPromptSha256": "ee46b662e78d7833adb90d5360ab84449fe3354d828eb7fe6088825128e9b901",
+  "pixelSize": [
+    1177,
+    470
+  ],
+  "sourceId": "six",
+  "sourceSha256": "cfc343d62962eb2b54cf9d1b26794de0821c5f6acee36d98abcc8a4f9c2eaf04",
+  "clips": [
+    {
+      "sequence": 1,
+      "sourceId": "six",
+      "pdfPage": 20,
+      "rectPoints": [
+        85,
+        257,
+        522,
+        419
+      ],
+      "pixelSize": [
+        1137,
+        422
+      ]
+    }
+  ],
+  "sourceBoundaryReview": "作者已逐段核原页题面/解析边界；89题完成逐张最终PNG原尺寸实看，检查中文、公式上下标分母、首末行与全部原小问；候选待独立审查。",
+  "originalNumber": "五",
+  "upstreamSourceId": "exam-six",
+  "sourceIdentity": "现有含答案重排/整理资料；不是独立官方原卷认证",
+  "authorVisualCheck": {
+    "date": "2026-11-04",
+    "finalIndividualPngOpened": true,
+    "boundSha256": "ee46b662e78d7833adb90d5360ab84449fe3354d828eb7fe6088825128e9b901",
+    "mechanicalCheckIsNotContentApproval": true
+  },
+  "teacherSourceIssuesReference": {
+    "policy": "保持原题像素，不将采用条件/答案纠错写进净题面；数学解释与核答须另包处理。",
+    "wp01Issues": [
+      "不能先假设线性报价再报v/2；题面要求完整最优策略。",
+      "“同质”与对称均衡使用须解释；资料把逆函数f=b−1误排，不能当减法。"
+    ]
+  }
+}

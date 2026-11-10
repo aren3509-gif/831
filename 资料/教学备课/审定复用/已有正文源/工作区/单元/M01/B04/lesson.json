@@ -1,0 +1,946 @@
+{
+  "lessonId": "W-M01-L04",
+  "unitId": "W-M01",
+  "title": "同倍率缩放与边际替代率",
+  "learningSections": [
+    {
+      "id": "M4-READ",
+      "title": "1 先把两问分清",
+      "short": "1 先把两问分清",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "2022年微观第一题（本课承载第（1）（2）问）。某消费者效用函数为"
+        },
+        {
+          "type": "math",
+          "latex": "u(x,y)=a\\frac{x^\\delta}{\\delta}+b\\frac{y^\\delta}{\\delta},\\quad a>0,\\ b>0,\\ \\delta\\ge0"
+        },
+        {
+          "type": "p",
+          "text": "（1）证明：$u(x,y)$是位似函数。"
+        },
+        {
+          "type": "p",
+          "text": "（2）若$y/x$增大，$MRS$如何变化？"
+        },
+        {
+          "type": "note",
+          "text": "来源：2018—2023含答案重排资料第48页。保留原式与δ≥0，不能把题给范围改成0<δ<1。该资料为题面、参考解混排版本，不标官方答案。",
+          "role": "note",
+          "fontSizePt": 10
+        },
+        {
+          "type": "p",
+          "text": "$a,b$是给定正权重，$\\delta$是给定参数；$x,y$是消费束的两种商品数量。题目没有价格、收入或预算，也没有要求求最优购买量。"
+        },
+        {
+          "type": "p",
+          "text": "第（1）问要对任意两束、任意同倍率缩放说明排序是否保持。第（2）问要在参数固定时判断数量比改变带来的MRS方向；不能把它写成随δ改变的方向。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "本课采用非负数量解释原正参数效用；求MRS和调用零参数对数表示时取$x,y>0$。这是为解答明确的域，原题没有逐字另列。原式在δ=0没有定义，本课沿用前课已证明的规范化极限解释。",
+          "role": "check"
+        },
+        {
+          "type": "note",
+          "text": "考点是偏好缩放与比率方向。主要难点：齐次次数不必等于1；δ=0须另作解释；MRS的正比值与无差异曲线的负斜率要分开。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-SCALE",
+      "title": "2 位似就是把两束按同一倍率缩放后仍照原样排序",
+      "short": "2 位似就是把两束按同一倍率缩放后仍照原样排序",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "一束消费记为$A=(x_A,y_A)$。例如$A=(4,1)$，乘2后是$2A=(8,2)$：两种数量一起乘2，配比仍是4比1。倍率也可为1/2，表示一起缩小。"
+        },
+        {
+          "type": "p",
+          "text": "现在拿另一束$B$与A比较。若A原来至少和B一样好，把A和B都乘同一个$t>0$后也应保持这一关系；反过来也成立。这便是本课使用的位似偏好定义。"
+        },
+        {
+          "type": "math",
+          "latex": "A\\succeq B\\quad\\Longleftrightarrow\\quad tA\\succeq tB\\qquad(t>0)"
+        },
+        {
+          "type": "p",
+          "text": "符号$\\succeq$读作“至少一样好”，包括严格更好和平局。用效用表示时，就是比较两束的效用大小；位似要求严格顺序和平局都保持。"
+        },
+        {
+          "type": "p",
+          "text": "先看自编小例$U=\\sqrt{x}+\\sqrt{y}$。A=(4,1)给3，B=(1,1)给2。一起乘4后，A变为(16,4)给6，B变为(4,4)给4，次序没变。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "原因是每束的U都乘了同一个正数2：$U(4x,4y)=2U(x,y)$。正数相乘不会倒转大小，也不会拆散平局。这个例子帮助理解；只验A、B一对还不能证明所有束。"
+        },
+        {
+          "type": "p",
+          "text": "比较的是$tA$与$tB$，不是$tA$与B；两束必须用同一个正倍率。也不要求同一束缩放前后一样好，A变得更好并不妨碍位似。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "接手：仍用此U，将两束都乘$1/4$，所有U值会乘几？原来无差异的两束是否仍无差异？先写一句理由，再核M4-AG。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-HOMO",
+      "title": "3 原问一 从缩放等式走到偏好结论",
+      "short": "3 原问一 从缩放等式走到偏好结论",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先取固定$\\delta>0$。本题两项的幂指数都是δ，最省事的主线是：代入同比缩放后的数量，把共同倍率提出，再比较任意两束。无需先求MRS。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "u(tx,ty)=a\\frac{(tx)^\\delta}{\\delta}+b\\frac{(ty)^\\delta}{\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "在$t>0$、非负数量、δ>0下，$(tx)^\\delta=t^\\delta x^\\delta$，两项都有同一个$t^\\delta$。"
+        },
+        {
+          "type": "math",
+          "latex": "u(tx,ty)=t^\\delta\\left(a\\frac{x^\\delta}{\\delta}+b\\frac{y^\\delta}{\\delta}\\right)=t^\\delta u(x,y)"
+        },
+        {
+          "type": "p",
+          "text": "这叫函数“δ次齐次”：数量统一乘t，函数值统一乘$t^\\delta$。“次数”描述函数数值怎样缩放，不是在说两种商品各增加δ单位。"
+        },
+        {
+          "type": "p",
+          "text": "设A、B是任意两束。将上面的等式分别用于A和B，得到两束的效用差：",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "u(tA)-u(tB)=t^\\delta[u(A)-u(B)]"
+        },
+        {
+          "type": "p",
+          "text": "由于$t^\\delta>0$，差值为正、为零、为负的身份都保持。故$u(A)\\ge u(B)$当且仅当$u(tA)\\ge u(tB)$。这才完成从函数等式到偏好排序的证明。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "所以每个δ>0的原式都表示位似偏好，包含0<δ<1、δ=1和δ>1；这项证明不要求δ<1，也不要求一次齐次。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "齐次说的是某个函数的数值规律；位似说的是偏好的排序规律。一个效用表示不是一次齐次，不等于偏好不位似。只报“齐次”而没有解释正倍率保排序，证明仍少了最后一步。",
+          "role": "check"
+        },
+        {
+          "type": "note",
+          "text": "若采用“位似函数是一次齐次函数的严格递增变换”的表述，也可验证：$w=(a x^\\delta+b y^\\delta)^{1/\\delta}$一次齐次，且$u=w^\\delta/\\delta$对w≥0严格递增（δ>0）。这里只作定义对照，考试主线保留上面的直接排序证明。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-ZERO",
+      "title": "4 零参数另按已经证明的极限偏好处理",
+      "short": "4 零参数另按已经证明的极限偏好处理",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "题给δ≥0包含0，但$1/\\delta$使原式在0无定义。不能在上一节写$t^0u=u$来冒充δ=0的证明。先调用M2-SUBTRACT至M2-EQUIV的已证结果："
+        },
+        {
+          "type": "math",
+          "latex": "h_\\delta=u_\\delta-\\frac{a+b}{\\delta}\\ \\longrightarrow\\ h_0=a\\ln x+b\\ln y\\quad(x,y>0,\\ \\delta\\to0^+)"
+        },
+        {
+          "type": "p",
+          "text": "这里$h_0$是规范化后得到的极限表示，与$v=x^ay^b$表示同一偏好。差商极限与等价性长解保留在前课，本课只证明这个极限偏好是否位似。"
+        },
+        {
+          "type": "p",
+          "text": "将两种正数量一起乘$t>0$，用$\\ln(tx)=\\ln t+\\ln x$展开：",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "h_0(tx,ty)=a\\ln x+b\\ln y+(a+b)\\ln t=h_0(x,y)+(a+b)\\ln t"
+        },
+        {
+          "type": "p",
+          "text": "每一束都加同一个常数$(a+b)\\ln t$。比较任意两束时这个常数消掉，所以严格顺序与平局都保持。故所采用的零参数极限偏好也位似。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "同一结论也可从$v(tx,ty)=t^{a+b}v(x,y)$检查。$h_0$本身却不必齐次：$h_0(1,1)=0$，但$t\\ne1$时$h_0(t,t)=(a+b)\\ln t\\ne0$。这说明位似偏好不要求你手上的每个效用表示都齐次。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "若把零参数极限偏好延伸到非负数量，采用连续乘积表示$v=x^ay^b$，某数量为0时令$v=0$；缩放等式仍成立。不能写$\\ln0$，也不能给原δ=0的分式补出数值。"
+        },
+        {
+          "type": "note",
+          "text": "第（3）问原长解归M2-SUBTRACT至M2-BOUNDARY；本节新增的是位似性证明。δ>0的原效用与规范化效用数值不同，δ→0也不等于原u数值趋于v。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-MRS",
+      "title": "5 原问二 先写清楚MRS在换什么",
+      "short": "5 原问二 先写清楚MRS在换什么",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "本课固定$MRS_{xy}=MU_x/MU_y$：保持效用时，多一点x，愿意放弃多少y。它是正数；无差异曲线的斜率是$-MRS_{xy}$。这与原页所用偏导比方向一致。"
+        },
+        {
+          "type": "p",
+          "text": "先在$x,y>0$、δ>0处求导。求x的边际效用时，a、b、δ及y固定。幂函数导数见M3-POWER，偏导的固定动作见F04-PART。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "MU_x=\\frac{a}{\\delta}\\,\\delta x^{\\delta-1}=a x^{\\delta-1}"
+        },
+        {
+          "type": "math",
+          "latex": "MU_y=\\frac{b}{\\delta}\\,\\delta y^{\\delta-1}=b y^{\\delta-1}"
+        },
+        {
+          "type": "p",
+          "text": "正数量的任何实数次幂都为正，且a,b>0，因此两边际效用都正，分母不为0。于是："
+        },
+        {
+          "type": "math",
+          "latex": "MRS_{xy}=\\frac{a}{b}\\left(\\frac{x}{y}\\right)^{\\delta-1}=\\frac{a}{b}\\left(\\frac{y}{x}\\right)^{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "原问明确说$y/x$增大，所以取短名字$r=y/x>0$；r是商品y与x的数量比，不是价格比。把式子直接改写成这个比率，避免一边看$y/x$，一边误判$x/y$的方向。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "MRS_{xy}(r)=\\frac{a}{b}r^{1-\\delta}"
+        },
+        {
+          "type": "p",
+          "text": "$a/b$只乘一个固定正数，不改变r的增减方向。方向由指数$1-\\delta$决定。这里没有求需求；不能把MRS等于价格比无条件加进题目。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-DIRECTION",
+      "title": "6 指数的正、零、负分别对应三种方向",
+      "short": "6 指数的正、零、负分别对应三种方向",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "固定a、b和δ。若$0<\\delta<1$，指数$1-\\delta>0$，r越大，$r^{1-\\delta}$越大，MRS增加；若δ=1，$r^0=1$，MRS恒等于a/b；若δ>1，令$c=\\delta-1>0$，则$r^{1-\\delta}=1/r^c$，r越大，分母越大，MRS减少。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数身份",
+            "MRS写法",
+            "y/x增大时"
+          ],
+          "rows": [
+            [
+              "$0<\\delta<1$",
+              "$\\frac{a}{b}r^{1-\\delta}$，正指数",
+              "增加"
+            ],
+            [
+              "$\\delta=1$",
+              "$a/b$",
+              "不变"
+            ],
+            [
+              "$\\delta>1$",
+              "$\\frac{a/b}{r^{\\delta-1}}$",
+              "减少"
+            ],
+            [
+              "零参数极限偏好",
+              "$\\frac{a}{b}r$",
+              "增加；原式不能直接代0"
+            ]
+          ],
+          "widths": [
+            4,
+            8,
+            5
+          ]
+        },
+        {
+          "type": "p",
+          "text": "最后一行从$h_0=a\\ln x+b\\ln y$单独计算：$h_{0x}=a/x$、$h_{0y}=b/y$，故$MRS=(a/x)/(b/y)=(a/b)(y/x)$。这给出原δ=0解释下的方向，而非对未定义原式求导。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "自检可取a=b=1、r从1增到4：δ=1/2时MRS从1变2；δ=1时仍为1；δ=2时从1变1/4。三个数值检验的方向与一般结论相符。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "直观上，r增大表示y相对x更多。通常的0<δ<1以及对数极限偏好下，x相对更稀缺，多一点x值得放弃更多y。δ>1时题给函数确有相反的MRS方向，不能为了套“通常偏好”而删掉这一分支。"
+        },
+        {
+          "type": "p",
+          "text": "同倍率缩放时，$ty/(tx)=y/x$，故MRS不变；本问改变的恰是这个比率。沿同一射线放大与改变商品配比，是两种不同动作。",
+          "role": "result"
+        },
+        {
+          "type": "note",
+          "text": "若考查导数符号，也可核$\\frac{dMRS}{dr}=\\frac ab(1-\\delta)r^{-\\delta}$。本课用正幂/倒数判断已足够；不需为了方向额外引入复杂比较静态。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-BOUNDARY",
+      "title": "7 两类结论各自用到什么条件",
+      "short": "7 两类结论各自用到什么条件",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "位似性的缩放证明在δ>0、非负数量下成立，包含某商品为0及原点；MRS的上述推导则明确限制在正数量。函数有值和偏导比能用，不是一回事。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "例如0<δ<1时，$x^{\\delta-1}$在$x\\to0^+$发散，不能把$x=0$写进有限偏导式；δ>1且x=y=0时，两边际效用为0，比值成0/0。原点连y/x也没有定义。本问无需给这些点编一个MRS数值。"
+        },
+        {
+          "type": "p",
+          "text": "只要比较的两束都是正数量且y/x增大，上一节三类方向都适用；不要求x固定，也不要求y固定，更没有要求沿预算线或已知的最优需求移动。"
+        },
+        {
+          "type": "p",
+          "text": "a,b>0保证两商品边际效用为正且a/b为正。本题不含b=0、负权重或δ<0；若条件改变，要重新审查定义域、分母与方向，不把本表照搬。"
+        },
+        {
+          "type": "p",
+          "text": "知道MRS只依赖数量比，有助于核对本题位似结论，但仅在一对点发现相同MRS不能替代“任意两束、任意t”的证明。原问一已经有更直接的完整排序依据。"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-GUIDED",
+      "title": "8 你接手关键一步",
+      "short": "8 你接手关键一步",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "先只给起点，后续由你写。第一步卡住时，先说清是在缩放两束、改变比率，还是改变参数，再看相应提示。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "接手A（自编）：$U=2\\sqrt{x}+\\sqrt{y}$。已写$U(tx,ty)=\\sqrt{t}(2\\sqrt{x}+\\sqrt{y})$。请补任意两束的差值等式，并说明δ次齐次为什么不必改成一次齐次才可证明位似。"
+        },
+        {
+          "type": "p",
+          "text": "接手B（自编）：仍取原题函数，a=3，b=2，δ=2。x与y从(2,2)变为(2,4)。先写两个数量比，再计算两个MRS，并判断方向；不要只背一个“递增”结论。"
+        },
+        {
+          "type": "p",
+          "text": "接手C（自编）：用零参数极限表示$h_0=3\\ln x+2\\ln y$。同乘t后每束效用增加同一个什么量？如何说明原来的平局也保持？"
+        },
+        {
+          "type": "note",
+          "text": "提示按需使用：A先写U(tA)−U(tB)；B先把r=y/x代入MRS，而不把δ当变量；C先展开ln(tx)。使用提示后记“提示后接手”。全部核答在M4-AG。",
+          "role": "note",
+          "fontSizePt": 10
+        },
+        {
+          "type": "p",
+          "text": "完成后遮住本节与正文，做课内检查01、02。能自己说清量词与参数分支，再做03、04的条件对照。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-EXAM",
+      "title": "9 原两问可以这样写在卷面上",
+      "short": "9 原两问可以这样写在卷面上",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "第（1）问：取δ>0，任意非负消费束A、B及任意t>0，有$u(tA)=t^\\delta u(A)$、$u(tB)=t^\\delta u(B)$。因$t^\\delta>0$，$u(A)\\ge u(B)$当且仅当$u(tA)\\ge u(tB)$，故u表示位似偏好。"
+        },
+        {
+          "type": "p",
+          "text": "δ=0时原式未定义。按第（3）问在正数量域的规范化极限解释，采用$h_0=a\\ln x+b\\ln y$，其同比缩放后只加$(a+b)\\ln t$，故亦保持两束排序；因此这一极限偏好位似。"
+        },
+        {
+          "type": "p",
+          "text": "第（2）问：在$x,y>0$、δ>0时，$MU_x=a x^{\\delta-1}$、$MU_y=b y^{\\delta-1}$。取$MRS_{xy}=MU_x/MU_y$、$r=y/x$，得$MRS=(a/b)r^{1-\\delta}$。因a/b>0，r增大时：0<δ<1则增加，δ=1则不变，δ>1则减少。"
+        },
+        {
+          "type": "p",
+          "text": "δ=0按上述极限表示另算，$MRS=(a/x)/(b/y)=(a/b)r$，随r增加；不能直接代入原未定义函数。"
+        },
+        {
+          "type": "note",
+          "text": "逐步证明见M4-HOMO、M4-ZERO与M4-MRS至M4-BOUNDARY；零参数规范化见M2-SUBTRACT至M2-BOUNDARY。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    }
+  ],
+  "practiceItems": [
+    {
+      "id": "M4-T1",
+      "title": "课内检查1",
+      "short": "课内检查1",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "2022年微观第一题第（1）问。某消费者效用函数为"
+        },
+        {
+          "type": "math",
+          "latex": "u(x,y)=a\\frac{x^\\delta}{\\delta}+b\\frac{y^\\delta}{\\delta},\\quad a>0,\\ b>0,\\ \\delta\\ge0"
+        },
+        {
+          "type": "p",
+          "text": "（1）证明：$u(x,y)$是位似函数。"
+        },
+        {
+          "type": "p",
+          "text": "在纸上完整作答，并说明采用的解释范围。作答后再看M4-A1；需要补学时见M4-R1或M4-R3。"
+        }
+      ],
+      "answerRef": "M4-A1",
+      "newPage": false
+    },
+    {
+      "id": "M4-T2",
+      "title": "课内检查2",
+      "short": "课内检查2",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "2022年微观第一题第（2）问。某消费者效用函数为"
+        },
+        {
+          "type": "math",
+          "latex": "u(x,y)=a\\frac{x^\\delta}{\\delta}+b\\frac{y^\\delta}{\\delta},\\quad a>0,\\ b>0,\\ \\delta\\ge0"
+        },
+        {
+          "type": "p",
+          "text": "（2）若$y/x$增大，$MRS$如何变化？"
+        },
+        {
+          "type": "p",
+          "text": "在纸上完整作答。作答后再看M4-A2；需要补学时见M4-R2或M4-R3。"
+        }
+      ],
+      "answerRef": "M4-A2",
+      "newPage": false
+    },
+    {
+      "id": "M4-T3",
+      "title": "课内检查3",
+      "short": "课内检查3",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编条件对照。a=2、b=1，效用$u=a x^\\delta/\\delta+b y^\\delta/\\delta$。消费束从(2,2)变为(1,4)。分别在δ=1/2、δ=1、δ=2时，求起点和终点的$MRS_{xy}=MU_x/MU_y$并比较。随后将起点(2,2)改为(4,4)，三种参数下MRS各怎样变？"
+        },
+        {
+          "type": "p",
+          "text": "在纸上列出计算和理由；核答M4-A3，回补M4-R2。"
+        }
+      ],
+      "answerRef": "M4-A3",
+      "newPage": false
+    },
+    {
+      "id": "M4-T4",
+      "title": "课内检查4",
+      "short": "课内检查4",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编判断对照。只用已给信息，判断并说明理由：①“每个商品都更多，所以偏好一定是位似。”考察$U=x+y^2$及A=(4,1)、B=(1,2)，同时乘2前后怎样比较？②“$h_0=a\\ln x+b\\ln y$不是一次齐次，所以不表示位似偏好。”其中a,b>0、x,y>0。③“原题u在δ=0的值就是$x^ay^b$。”"
+        },
+        {
+          "type": "p",
+          "text": "先写每项判断，再给可核算的依据。核答M4-A4；回补M4-R1、M4-R3。"
+        }
+      ],
+      "answerRef": "M4-A4",
+      "newPage": false
+    }
+  ],
+  "answerSections": [
+    {
+      "id": "M4-AG",
+      "title": "接手核答",
+      "short": "接手核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A：$U(tA)-U(tB)=\\sqrt t[U(A)-U(B)]$，$\\sqrt t>0$，差值的正、零、负保持。齐次次数只决定共同正倍率是什么；排序保持不要求倍率必须等于t。"
+        },
+        {
+          "type": "p",
+          "text": "B：两数量比r为1和2。δ=2时$MRS=(3/2)/r$，分别为3/2和3/4，减少。两束并非同比缩放。"
+        },
+        {
+          "type": "p",
+          "text": "C：$h_0(tx,ty)=h_0(x,y)+5\\ln t$。任意两束都加同一常数，因此原差值保持；差值原来为0，缩放后仍为0。"
+        },
+        {
+          "type": "p",
+          "text": "前置小检查：所有效用乘3，严格顺序和平局保持；$\\partial(a x^\\delta/\\delta)/\\partial x=a x^{\\delta-1}$（固定δ>0、x>0）；原δ=0不能直接代入。M4-SCALE接手的倍率是1/2，原平局保持。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-A1",
+      "title": "课内检查01核答",
+      "short": "课内检查01核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "应交齐：δ>0的任意两束缩放证明；δ=0原式未定义及本课所用规范化极限解释。"
+        },
+        {
+          "type": "p",
+          "text": "核心式为$u(tA)-u(tB)=t^\\delta[u(A)-u(B)]$，t>0保证$t^\\delta>0$，所以排序双向保持。该证明包括所有正δ，不只是0<δ<1。"
+        },
+        {
+          "type": "p",
+          "text": "零参数采用$h_0=a\\ln x+b\\ln y$（x,y>0），其缩放只加$(a+b)\\ln t$，所以极限偏好位似。完整逐步论证见M4-HOMO、M4-ZERO。若用$v=x^ay^b$的正齐次倍率证明极限偏好，也正确；仍须说明原式在0未定义。"
+        },
+        {
+          "type": "p",
+          "text": "只写“一次齐次才位似”、只验一对束，或将δ=0直接塞进u，均缺必要依据。错在缩放回M4-R1；错在零参数身份回M4-R3。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-A2",
+      "title": "课内检查02核答",
+      "short": "课内检查02核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "应交齐：MRS定义、正数量域、偏导比、三类正δ方向，以及δ=0的解释。"
+        },
+        {
+          "type": "p",
+          "text": "δ>0、x,y>0时，$MU_x=a x^{\\delta-1}$、$MU_y=b y^{\\delta-1}$，故$MRS_{xy}=(a/b)(y/x)^{1-\\delta}$。固定参数、y/x增加时，0<δ<1则增加，δ=1则不变，δ>1则减少。"
+        },
+        {
+          "type": "p",
+          "text": "零参数按极限表示h0另算，$MRS=(a/b)(y/x)$，所以增加。完整展开与边界见M4-MRS至M4-BOUNDARY。"
+        },
+        {
+          "type": "p",
+          "text": "若用对数量比求导的符号证明，或明确将$x/y$减少代入等价式，也可。若定义反向MRS必须先改回原页的$MU_x/MU_y$口径；直接把负曲线斜率当本题MRS，会反转方向。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "方向错回M4-R2；只答通常情形，补δ=1与δ>1；零参数直接代原式回M4-R3。"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-A3",
+      "title": "课内检查03核答",
+      "short": "课内检查03核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "起点与终点的r分别为1和4。正权重比a/b=2。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "δ",
+            "MRS起点",
+            "MRS终点",
+            "比较"
+          ],
+          "rows": [
+            [
+              "$1/2$",
+              "$2\\sqrt1=2$",
+              "$2\\sqrt4=4$",
+              "增加"
+            ],
+            [
+              "1",
+              "2",
+              "2",
+              "不变"
+            ],
+            [
+              "2",
+              "$2/1=2$",
+              "$2/4=1/2$",
+              "减少"
+            ]
+          ],
+          "widths": [
+            3,
+            5,
+            5,
+            4
+          ]
+        },
+        {
+          "type": "p",
+          "text": "从(2,2)改为(4,4)，r仍为1。因此三种参数下MRS都保持各自起点值2。这次是同比缩放；前一次是配比变化。不能把两种动作混作同一个“消费增加”。"
+        },
+        {
+          "type": "p",
+          "text": "若第一次把r算成1/4，回M4-MRS先把y/x写在算式上；若第二次也改MRS，回M4-DIRECTION末段核$ty/(tx)=y/x$。"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-A4",
+      "title": "课内检查04核答",
+      "short": "课内检查04核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "①该判断不成立。原来$U(A)=4+1=5$，$U(B)=1+4=5$；同比乘2后，$U(2A)=8+4=12$，$U(2B)=2+16=18$。原平局变成B更好，违反位似定义。两种商品都更多不能证明任意两束的排序保持。"
+        },
+        {
+          "type": "p",
+          "text": "②错误。$h_0(tx,ty)=h_0(x,y)+(a+b)\\ln t$，所有束加同一常数，偏好排序保持。一个表示不是一次齐次，不能推出偏好不位似。"
+        },
+        {
+          "type": "p",
+          "text": "③错误。原式在δ=0无定义。在正域，先减$(a+b)/\\delta$再令δ→0+才得到h0；$h_0=\\ln(x^ay^b)$，取严格递增指数变换得到v。v是极限偏好的等价表示，不是原u在0的直接值。完整极限长解查M2-SUBTRACT至M2-BOUNDARY。"
+        }
+      ],
+      "newPage": false
+    }
+  ],
+  "remediation": [
+    {
+      "id": "M4-R1",
+      "title": "回补 位似证明少了哪一步",
+      "short": "回补 位似证明少了哪一步",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若写不出定义，回M4-SCALE重读“任意两束、同一个t>0”；只会一个数值例时，回M4-HOMO改用A、B写差值。若把齐次与位似混淆，回M4-ZERO看h0加常数的反例。"
+        },
+        {
+          "type": "p",
+          "text": "回补后遮住示范，改做自编$U=3\\sqrt x+2\\sqrt y$：写任意两束的缩放差值与排序结论。核对：差值乘$\\sqrt t>0$，故严格顺序和平局都保持。若只报“1/2次齐次”，还须补这一句保排序理由。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-R2",
+      "title": "回补 比率方向先固定再判断",
+      "short": "回补 比率方向先固定再判断",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "方向错先不要重算整题。回M4-MRS写$r=y/x>0$、$MRS=(a/b)r^{1-\\delta}$，圈定固定参数。若把斜率与MRS混淆，回该节第一段核本课定义。"
+        },
+        {
+          "type": "p",
+          "text": "撤提示复测（自编）：a=b=1，r从2增到8，分别取δ=1/2、1、2。先判断再算。核对依次为$\\sqrt2\\to2\\sqrt2$（增加）、$1\\to1$（不变）、$1/2\\to1/8$（减少）。若漏任一分支，回M4-DIRECTION补齐后隔日再重做原问。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-R3",
+      "title": "回补 零参数与定义域不要混写",
+      "short": "回补 零参数与定义域不要混写",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若把δ=0代原分式，回M2-READ22先算x=y=1时原u；若把“等价”写成数值相等，回M2-EQUIV核h0、ln v、v三者身份；若给ln0赋值，回M2-BOUNDARY。"
+        },
+        {
+          "type": "p",
+          "text": "撤提示复测（自编）：a=2、b=1、x=y=1，分别写δ>0下的原u、规范化hδ、极限h0及v。核对依次为$3/\\delta$、0、0、1；四者不能串成一个数值等号。再写h0同乘t时增加$3\\ln t$，解释为何极限偏好位似。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M4-DELAY",
+      "title": "次日从原两问重建",
+      "short": "次日从原两问重建",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "次日先遮住正文、考场表达及全部核答，在纸上完整重做课内检查01、02；检查四项：任意两束的缩放依据、正数量MRS比、三类正δ方向、零参数原式无定义及其处理。初估10—15分钟，实际用时自行记录。"
+        },
+        {
+          "type": "p",
+          "text": "只沿用一份简短记录：题号、是否看提示、主要卡点、下一步和复测日期。看过提示的本次记提示后；即时订正不算次日通过。"
+        },
+        {
+          "type": "p",
+          "text": "能无提示交齐原两问且没有阻断性定义/分支错误，可继续后课；若只剩计算笔误，订正相应一步并在后续混合练习再查。若缩放定义或零参数身份仍错，按M4-R1/R3回补后另选一天重测。材料核答不替你认定真实掌握。"
+        }
+      ],
+      "newPage": false
+    }
+  ],
+  "introductionBlocks": [
+    {
+      "type": "p",
+      "text": "把两束消费里的每一种商品都乘同一个正数，原来的偏好顺序会不会改变？若两种商品的比例改变，愿意交换的数量又怎样变？本课围绕2022年微观第一题第（1）（2）问回答这两件事。"
+    },
+    {
+      "type": "p",
+      "text": "先读题与缩放示范，再接手证明和比率判断；最后遮住正文完成课内检查并核答。第（3）问的零参数规范化长解已在M2-SUBTRACT至M2-BOUNDARY，本课准确调用其结论。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "先会什么",
+        "先做的小检查",
+        "卡住回哪里"
+      ],
+      "rows": [
+        [
+          "偏好排序与保排序变换",
+          "若所有束的效用同乘3，大小和平局会怎样？",
+          "M2-ORDER"
+        ],
+        [
+          "实幂和正数量偏导",
+          "对固定δ>0的a x^δ/δ求x偏导",
+          "M3-POWER、F04-PART"
+        ],
+        [
+          "零参数的规范化解释",
+          "原式能直接代δ=0吗？",
+          "M2-READ22、M2-SUBTRACT"
+        ]
+      ],
+      "widths": [
+        5,
+        7,
+        5
+      ]
+    },
+    {
+      "type": "p",
+      "text": "首次学习与接手初估40—60分钟，课内检查和核答20—30分钟；次日复测10—15分钟。均未实测，若前置检查失败，另记实际回补时间。估时不证明30天能完成全册，也不证明达到目标分数。",
+      "role": "note"
+    }
+  ],
+  "scopeMap": {
+    "index-2022-micro-1:scope-1": {
+      "outputs": [
+        "o1",
+        "o2"
+      ],
+      "outputKeys": [
+        "index-2022-micro-1:scope-1:o1",
+        "index-2022-micro-1:scope-1:o2"
+      ],
+      "teaching": [
+        "M4-HOMO",
+        "M4-ZERO",
+        "M4-BOUNDARY"
+      ],
+      "practice": "M4-T1",
+      "answer": "M4-A1",
+      "fullSolutionAnchor": "SOL-index-2022-micro-1:scope-1",
+      "fullSolutionSections": [
+        "M4-HOMO",
+        "M4-ZERO"
+      ],
+      "remediation": [
+        "M4-R1",
+        "M4-R3"
+      ],
+      "delayed": "M4-DELAY"
+    },
+    "index-2022-micro-1:scope-2": {
+      "outputs": [
+        "o1",
+        "o2"
+      ],
+      "outputKeys": [
+        "index-2022-micro-1:scope-2:o1",
+        "index-2022-micro-1:scope-2:o2"
+      ],
+      "teaching": [
+        "M4-MRS",
+        "M4-DIRECTION",
+        "M4-BOUNDARY"
+      ],
+      "practice": "M4-T2",
+      "answer": "M4-A2",
+      "fullSolutionAnchor": "SOL-index-2022-micro-1:scope-2",
+      "fullSolutionSections": [
+        "M4-MRS",
+        "M4-DIRECTION",
+        "M4-BOUNDARY"
+      ],
+      "remediation": [
+        "M4-R2",
+        "M4-R3"
+      ],
+      "delayed": "M4-DELAY"
+    }
+  },
+  "trainingIntroBlocks": [],
+  "externalReferences": {
+    "M2-ORDER": {
+      "sourceLesson": "工作区/单元/M01/B02/lesson.json",
+      "anchor": "M2-ORDER",
+      "label": "本学习册前置段落 M2-ORDER",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M2-READ22": {
+      "sourceLesson": "工作区/单元/M01/B02/lesson.json",
+      "anchor": "M2-READ22",
+      "label": "本学习册前置段落 M2-READ22",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M2-SUBTRACT": {
+      "sourceLesson": "工作区/单元/M01/B02/lesson.json",
+      "anchor": "M2-SUBTRACT",
+      "label": "本学习册前置段落 M2-SUBTRACT",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M2-LIMIT": {
+      "sourceLesson": "工作区/单元/M01/B02/lesson.json",
+      "anchor": "M2-LIMIT",
+      "label": "本学习册前置段落 M2-LIMIT",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M2-EQUIV": {
+      "sourceLesson": "工作区/单元/M01/B02/lesson.json",
+      "anchor": "M2-EQUIV",
+      "label": "本学习册前置段落 M2-EQUIV",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M2-BOUNDARY": {
+      "sourceLesson": "工作区/单元/M01/B02/lesson.json",
+      "anchor": "M2-BOUNDARY",
+      "label": "本学习册前置段落 M2-BOUNDARY",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M3-POWER": {
+      "sourceLesson": "工作区/单元/M01/B03/lesson.json",
+      "anchor": "M3-POWER",
+      "label": "本学习册前置段落 M3-POWER",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "F04-PART": {
+      "sourceLesson": "工作区/单元/F00/候选/T04-base.json",
+      "anchor": "F04-PART",
+      "label": "本学习册前置段落 F04-PART",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    }
+  },
+  "admissionStatus": "完整候选正文；待独立内容审查、主控整改与主文件实际文档检查，不是正式通过",
+  "deliveryIntent": "仅主学习册正文；practiceItems为课内检查，不生成训练册或新分册",
+  "budget": {
+    "teachingMinutes": [
+      40,
+      60
+    ],
+    "inClassCheckAndAnswerMinutes": [
+      20,
+      30
+    ],
+    "nextDayMinutes": [
+      10,
+      15
+    ],
+    "totalMinutes": [
+      70,
+      105
+    ],
+    "measured": false,
+    "wholeBudgetReconciled": false,
+    "existingPlanOverlap": "WP02 L04教学30—45与对应原问FIRST/CHECK、DELAY需由主控按实际活动去重，本候选总数不可直接叠加全程"
+  },
+  "bookSupplementStatus": "本课没有新增四书题。复用B03已核book-evidence与B02规范化解释作去重判断：其CES候选目标为预算选择/V/支出性质，不填作本课位似和数量比方向完整同任务；四重点单元义务保留。",
+  "sourceRelations": [
+    {
+      "source": "B03/book-evidence.json: NICH-4.11(a,c), NICH-4.13(a), WU-1.16",
+      "relation": "仅方法联系，不入本课必做",
+      "conditions": "本课正权重加法可分刻度、δ≥0原题；教材候选域/权重/目标及小问身份不同",
+      "notCovered": [
+        "任意两束的位似证明",
+        "2022(2)正权重全δ≥0解释"
+      ],
+      "sameOriginProven": false
+    }
+  ],
+  "sources": {
+    "资料/证据/handbook-assets/pages/exam-six-48.jpg": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+    "资料/真题/北大软微金融科技经济学真题2018——2023【含答案】.pdf": "cfc343d62962eb2b54cf9d1b26794de0821c5f6acee36d98abcc8a4f9c2eaf04",
+    "工作区/原问分析/2021-2023.json": "57884fe66f957e00e4931d2de347a22d26234776058cead194bc5fc4edc8ff4e",
+    "工作区/课程映射/WP02课程与方法映射.json": "258345a62a1ff1a0ab5de45619cd147e15d26abcd1fc8a53da2d4ed1f3b67d34",
+    "工作区/单元/M01/B02/lesson.json": "dc1b382c05cf764807fabf152b9f7a6207ec6ab438210636a5574ae7cb61ed46",
+    "工作区/单元/M01/B02/evidence-map.json": "d5c264427104f1eb4b4dcf898d15aa5d6413bffd26520b2af5e7c8f54da2a42b",
+    "工作区/单元/M01/B03/lesson.json": "dfdde3d4c40f516101d55b8a89c20d343607419935db999149f1cfed0e06a84e",
+    "工作区/单元/M01/B03/book-evidence.json": "1f77468be784b9a83a961ea81753ad4ca62d35a2731c3e397dcd19d2fd69c589",
+    "方案/831Word手册施工执行方案.md": "a4a7a66a18ea4755db0136e765234f2fc5011e81d69868365eab14529fe5f34d",
+    "工作区/单元/F00/候选/T04-base.json": "b1c3f31ce90c40c4ac5d164d2a61169f3ddddabb8923fa16fcffda038165ec36"
+  }
+}

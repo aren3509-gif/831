@@ -1,0 +1,60 @@
+{
+  "key": "D22-CS",
+  "day": 26,
+  "activityId": "ORIGINAL:index-2024-micro-3",
+  "originWriteStageId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE",
+  "originCheckStageId": "CHECK:index-2024-micro-3#CURRENT-COMPLETE",
+  "sourceTeachingStageId": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE",
+  "minutes": 8,
+  "eligibility": "仅CS尾部积分和收敛依据是最早缺口；竞争价、垄断全域价、利润及原两个比值的代数其余行已核。若垄断最优性也未成立，另审实际未完范围，不能8分钟冒两问重讲。",
+  "localOutputKeys": [
+    "CS-LOCAL:有限上限",
+    "CS-LOCAL:收敛与正号"
+  ],
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 0.5,
+      "action": "核α<−1、采用p>0和CS积分端点是否真实已教。",
+      "content": "看旧稿究竟是积分上下限颠倒、漏负号，还是不知道为何无穷端可取极限。先核教师的积分变量与原价格未混用，按实际最早一处处理。"
+    },
+    {
+      "id": "bridge",
+      "minutes": 2.5,
+      "action": "先有限上限算面积，再解释无穷尾部为何收敛。",
+      "content": "原需求为 $q=p^\\alpha$、$\\alpha<-1$，当前价格 $p>0$。算价格p以上的需求面积时，用v作积分变量，先把最高价格停在有限R>p：$\\int_p^R v^\\alpha\\,dv=\\frac{R^{\\alpha+1}-p^{\\alpha+1}}{\\alpha+1}$。因为α+1<0，$R^{\\alpha+1}=\\frac{1}{R^{-(\\alpha+1)}}$ 随R变大趋0。再取极限得到 $CS(p)=-\\frac{p^{\\alpha+1}}{\\alpha+1}>0$。负号不是面积为负：分母本来小于0。采用p>0避免下端在0处的另一种不当积分；若改变原给α条件，必须重新查上端，不能照抄这个有限CS。"
+    },
+    {
+      "id": "rewrite",
+      "minutes": 2.5,
+      "action": "撤提示用一般α写有限积分、极限和正号。",
+      "content": "原给 $q=p^\\alpha$、$\\alpha<-1$，采用 $p>0$。令R>p为有限上限：写从p到R的需求面积，说明R趋无穷时哪一项趋0及原因，写CS(p)并判断符号。不得把“无穷代入幂”当理由。"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.25,
+      "action": "保存本次局部最终稿，原两问完整稿不覆盖。"
+    },
+    {
+      "id": "check",
+      "minutes": 1.25,
+      "action": "核积分变量、两端代入、收敛与正号。",
+      "content": "应为 $\\frac{R^{\\alpha+1}-p^{\\alpha+1}}{\\alpha+1}$；α+1<0使上端项趋0，故 $CS(p)=-\\frac{p^{\\alpha+1}}{\\alpha+1}>0$。核原条件α<−1、采用p>0和有限R在推理中实际使用。不能只因最终比值相同判这条错误积分为正确。"
+    },
+    {
+      "id": "return",
+      "minutes": 1,
+      "action": "回原两个比值，保原已正确价格和利润行。",
+      "content": "在实际旧稿上指出 $p_c=c$、$p_m=kc$、$k=\\frac{\\alpha}{\\alpha+1}>1$ 及已正确利润行。用本次CS函数重接两问：$\\frac{CS_c}{CS_m}=k^{-(\\alpha+1)}$；$\\frac{\\pi_m}{CS_c}=k^\\alpha$。只替换真实错误CS行并核两比值，保原其他规范过程；若这里还卡，保未完输出另审，不能提前记整问通过。"
+    }
+  ],
+  "R6HistoricalFundingMetadata": {
+    "day": 22
+  },
+  "funding": {
+    "budgetSlotId": "R5:DAY:26:REPAIR",
+    "requestedConditionalMinutes": 8,
+    "defaultActivatedMinutes": 0,
+    "source": "当前当日公共有价池；须未花未预约足额，不加总占用；原宿主空槽已撤销"
+  }
+}

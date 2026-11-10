@@ -1,0 +1,1401 @@
+{
+  "lessonId": "W-F00-L03-base",
+  "toolId": "T03",
+  "capabilityIds": [
+    "T03.base"
+  ],
+  "unitId": "W-F00",
+  "title": "求导 看懂变化再动手",
+  "prerequisiteCapabilityIds": [
+    "T02.base"
+  ],
+  "learningSections": [
+    {
+      "id": "F03-START",
+      "title": "从变化率学会求导",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "目标：从一小段变化算出一点的变化率；会对幂、乘积、商和复合函数求一阶、二阶导数，并解释边际量的单位。"
+        },
+        {
+          "type": "p",
+          "text": "先会F02-RULE的非零除法、F02-SQUARE的括号展开与验式。小检查：展开(x+h)²；说出除以h须加什么条件。核答见F03-KBASE。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "顺序：差商与图→求导规则→接手→无提示练习01、02及核答；再做03—06，次日做07。"
+        },
+        {
+          "type": "note",
+          "text": "核心初估90—134分钟，含即时独立检查与核答；后续独练核答44—66分钟，次日26—38分钟。均未实测，可分段学习，补救另按实际记录。"
+        }
+      ]
+    },
+    {
+      "id": "F03-DIFFERENCE",
+      "title": "先算一小段的变化",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：从一段平均变化率到一点导数；难点是先保留h≠0，再看趋近，不能把约分当除以0。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "自编：y=x²，从x=1变到1+h。h是横向增量，可以正也可以负；现在h≠0。对应纵向变化是新值减旧值。",
+          "role": "action",
+          "label": "取一段"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{f(1+h)-f(1)}{h}=\\frac{(1+h)^2-1}{h}"
+        },
+        {
+          "type": "p",
+          "text": "先展开，再约去同一个非零因子h。不能把(1+h)²误写成1+h²。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{1+2h+h^2-1}{h}=\\frac{h(2+h)}{h}=2+h\\qquad(h\\ne0)"
+        },
+        {
+          "type": "p",
+          "text": "这个比值叫差商：输出改变量÷输入改变量，也就是两点之间的平均变化率。它还不是在一点的导数。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "h",
+            "差商2+h"
+          ],
+          "rows": [
+            [
+              "1",
+              "3"
+            ],
+            [
+              "0.5",
+              "2.5"
+            ],
+            [
+              "0.1",
+              "2.1"
+            ],
+            [
+              "−0.1",
+              "1.9"
+            ],
+            [
+              "−0.01",
+              "1.99"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "让非零h越来越接近0，两侧的2+h都越来越接近2。“趋近”是能任意靠近这个数，不要求h真的取0。",
+          "role": "reason",
+          "label": "看靠近谁"
+        },
+        {
+          "type": "p",
+          "text": "原差商在h=0时是0/0，不能直接代。化简后的2+h在h≠0时与原式相同，足够判断靠近0时的趋势。",
+          "role": "warning"
+        },
+        {
+          "type": "p",
+          "text": "若两侧差商趋向同一个有限数，就把它叫作该点导数。本例f在1处的导数是2，记f′(1)=2。",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "id": "F03-GRAPH",
+      "title": "割线靠近切线",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "难点：点的高度与斜率不同；正侧示意帮助读图，不能用它省掉两侧检验。",
+          "role": "check"
+        },
+        {
+          "type": "figure",
+          "figureId": "F03-SECANT",
+          "caption": "图F03-1 同一点的三条割线与切线"
+        },
+        {
+          "type": "p",
+          "text": "先找曲线y=x²和固定点A=(1,1)。B=(1+h,(1+h)²)也在曲线上；AB直线是割线，斜率就是刚才的差商。",
+          "role": "action",
+          "label": "读图"
+        },
+        {
+          "type": "p",
+          "text": "沿h=1、0.5、0.1读三点B：横向距离缩小，割线斜率依次为3、2.5、2.1，靠近2。图只画正h便于看清，定义仍要检查负h一侧。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "切线经过A，斜率取导数2。先写“纵向离开A的量=斜率×横向离开A的量”："
+        },
+        {
+          "type": "math",
+          "latex": "y-1=2(x-1),\\qquad y=2x-1"
+        },
+        {
+          "type": "p",
+          "text": "切线刻画A附近的方向，不要求曲线在别处永远不碰或不穿过它。单靠图看起来相切不能代替差商依据。",
+          "role": "warning"
+        },
+        {
+          "type": "p",
+          "text": "遮住表：说出哪一点固定、哪一点移动、割线的比值是什么，以及为什么h=0不能拿来算两点割线。",
+          "role": "check"
+        }
+      ]
+    },
+    {
+      "id": "F03-FUNCTION",
+      "title": "导数函数和一点的值",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：导数函数与点值；先对变量求导，再代入指定点。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "把刚才起点1换成一般x，同样先取非零h：",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{(x+h)^2-x^2}{h}=\\frac{2xh+h^2}{h}=2x+h"
+        },
+        {
+          "type": "p",
+          "text": "固定x，h从两侧趋0时差商趋2x。所以f′(x)=2x是一条新的函数规则，输入位置x，输出该处斜率。",
+          "role": "result"
+        },
+        {
+          "type": "math",
+          "latex": "f(x)=x^2,\\qquad f\\prime(x)=2x,\\qquad f\\prime(1)=2"
+        },
+        {
+          "type": "p",
+          "text": "先求导数函数，再代入求一点的值。f′(1)是在1处的斜率；f(1)=1只是原函数的高度。若先把f(1)当常数再求导，你已经换了问题。",
+          "role": "warning"
+        },
+        {
+          "type": "p",
+          "text": "撇号′和dy/dx都可表示对x求导；dy/dx是整体记号，这里不把它当两个普通数相除。求导时未随x变化的给定参数当常数。"
+        }
+      ]
+    },
+    {
+      "id": "F03-POWER",
+      "title": "先掌握最常用的幂",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：原系数和指数分别处理；难点是规则的域，不能忽略0和根号端点。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "x³表示三个x相乘。正整数次幂的规则是：原指数放到前面作系数，指数再减1。此处n为正整数，x可取任意实数。"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{d}{dx}x^n=nx^{n-1}"
+        },
+        {
+          "type": "p",
+          "text": "平方已从差商证明。立方也能查：展开(x+h)³−x³=3x²h+3xh²+h³，除非零h后为3x²+3xh+h²，h趋0得到3x²。一般正整数幂展开后同理，余下各项含h而趋0。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "常数的差是0，所以常数导数为0；x自己的差为h，所以x的导数为1。常数倍、加减可逐项保留系数再求导，因为差商也按同样的加减拆开。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{d}{dx}(3x^3-2x+5)=3\\cdot3x^2-2\\cdot1+0=9x^2-2"
+        },
+        {
+          "type": "p",
+          "text": "这里的5不是“变成1”，而是变成0。别把原系数3和求导带下来的指数3漏乘。",
+          "role": "warning"
+        },
+        {
+          "type": "p",
+          "text": "负整数幂另需排除x=0。最常用的x⁻¹=1/x可以直接核差商："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{1/(x+h)-1/x}{h}=-\\frac{1}{x(x+h)}"
+        },
+        {
+          "type": "p",
+          "text": "要求x≠0，并在足够小的非零h下保证x+h≠0；h趋0时得到−1/x²。负整数幂在x≠0处也用指数乘下、指数减1。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{d}{dx}x^{-2}=-2x^{-3}=-\\frac{2}{x^3}\\qquad(x\\ne0)"
+        },
+        {
+          "type": "p",
+          "text": "平方根在x>0处的导数为1/(2√x)。用共轭式把分子里的根号差换掉，可以看出理由："
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\sqrt{x+h}-\\sqrt{x}}{h}=\\frac{1}{\\sqrt{x+h}+\\sqrt{x}}\\qquad(h\\ne0)"
+        },
+        {
+          "type": "p",
+          "text": "这里先把分子分母同乘√(x+h)+√x，利用平方差，再约去h；固定x>0，h趋0得到1/(2√x)。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "√x原函数在0处有值，但右差商1/√h无界，且负h不在实数域，所以0处没有本课所说的有限双侧导数。函数有值不等于处处可导。",
+          "role": "warning"
+        },
+        {
+          "type": "note",
+          "text": "本课只用正/负整数幂与平方根，不把所有实数指数的合法域压成一句；指数、对数和二阶展开另学。"
+        }
+      ]
+    },
+    {
+      "id": "F03-PRODUCT",
+      "title": "相乘时两边都可能变",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：乘积两条变化；难点是没有被求导的另一个因子必须保留。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "若u(x)、v(x)在该点可导，乘积的导数要收齐两条变化，不能只乘两个导数。"
+        },
+        {
+          "type": "math",
+          "latex": "(uv)\\prime=u\\prime v+uv\\prime"
+        },
+        {
+          "type": "p",
+          "text": "理由可用加减同一中间项：先让u变化、v取新值，再让v变化、u取旧值。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{u(x+h)v(x+h)-u(x)v(x)}h"
+        },
+        {
+          "type": "math",
+          "latex": "=\\frac{u(x+h)-u(x)}h\\,v(x+h)+u(x)\\frac{v(x+h)-v(x)}h"
+        },
+        {
+          "type": "p",
+          "text": "为何新值能回到旧值？v(x+h)−v(x)等于h乘对应差商；h趋0、差商趋有限值，这个差就趋0。可导因此保证这里所需的连续。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "可导时函数值也连续，h趋0时v(x+h)回到v(x)，两项分别得到u′v和uv′。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "自编：f=(x²+1)(2x−1)。第一项只求左边的导数，右边保留；第二项反过来。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "f\\prime=2x(2x-1)+(x^2+1)\\cdot2=6x^2-2x+2"
+        },
+        {
+          "type": "p",
+          "text": "可先展开f=2x³−x²+2x−1再逐项求导，得到同一结果。这个例子展开很短，两法均合法；复杂乘积通常保留结构更稳。",
+          "role": "check"
+        }
+      ]
+    },
+    {
+      "id": "F03-QUOTIENT",
+      "title": "相除先查分母",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：商规则与分母；先检查原域，再检查分子第二项前的减号。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "若u、v在该点可导且v≠0，商的导数为："
+        },
+        {
+          "type": "math",
+          "latex": "\\left(\\frac uv\\right)\\prime=\\frac{u\\prime v-uv\\prime}{v^2}"
+        },
+        {
+          "type": "p",
+          "text": "为什么分子是减号？记y=u/v，则yv=u。按乘积法则得到y′v+yv′=u′；移项并除以非零v，再用y=u/v代回，就得到上式。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "自编r=(x²+1)/(x−1)，先写x≠1。分子先“上导下不导”，再减“上不导下导”，分母平方。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "r\\prime(x)=\\frac{2x(x-1)-(x^2+1)\\cdot1}{(x-1)^2}=\\frac{x^2-2x-1}{(x-1)^2}"
+        },
+        {
+          "type": "p",
+          "text": "不要把分子第二项括号丢掉；−(x²+1)的常数项是−1。代x=2，导数为−1。原函数在1处未定义，不能借导数式给它补值。",
+          "role": "warning"
+        }
+      ]
+    },
+    {
+      "id": "F03-CHAIN",
+      "title": "套在里面的输入也在变",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：复合层的先后；难点是外层导数取内层处的值，再乘内层导数。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "自编F(x)=(3x+1)²。它是先算里面u=3x+1，再把u平方。先画在纸上的两层文字：x先变u，再由u变F。",
+          "role": "action",
+          "label": "找内外层"
+        },
+        {
+          "type": "p",
+          "text": "外层每单位u变化带来的速率为2u；内层每单位x变化的速率为3。总速率要把两段速率相乘，而不是只对外层求导。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{d}{dx}g(u(x))=g\\prime(u(x))u\\prime(x)"
+        },
+        {
+          "type": "p",
+          "text": "使用条件：内层在当前x可导，外层在相应u处可导。先在符号层求出外层导数，再把内层完整放回，最后乘内层导数。"
+        },
+        {
+          "type": "math",
+          "latex": "F\\prime(x)=2(3x+1)\\cdot3=6(3x+1)"
+        },
+        {
+          "type": "p",
+          "text": "展开原式得9x²+6x+1，再求导得18x+6，是同一结果。只写2(3x+1)就漏了输入改变的速度3。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "若y=√(x−1)，内层为x−1，外层为平方根；原函数域x≥1，但使用有限导数公式需x>1。"
+        },
+        {
+          "type": "math",
+          "latex": "y\\prime=\\frac1{2\\sqrt{x-1}}\\cdot1\\qquad(x>1)"
+        },
+        {
+          "type": "p",
+          "text": "能识别域再选择规则，才不会把不存在的导数算出来。遇到不能展开或展开太长的复合式，优先保留内外层。",
+          "role": "warning"
+        }
+      ]
+    },
+    {
+      "id": "F03-SECOND",
+      "title": "再求一次导数",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：二阶是再求一次；防错：别先代点，别把一阶平方。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "二阶导数就是一阶导数函数再对同一个x求一次导数，记f″(x)或d²y/dx²。不是把f′平方。"
+        },
+        {
+          "type": "p",
+          "text": "对F=(3x+1)²，先得到F′=6(3x+1)，再求导："
+        },
+        {
+          "type": "math",
+          "latex": "F\\prime\\prime(x)=6\\cdot3=18"
+        },
+        {
+          "type": "p",
+          "text": "若一段区间上f″>0，表示斜率f′在该区间随x增加而增加，不等于原函数一定在增加。",
+          "role": "warning"
+        },
+        {
+          "type": "p",
+          "text": "例如f=(x−3)²，在x=1处f′=−4、f″=2：当地函数下降，但下降的斜率在变大。检查时把高度f、斜率f′和斜率的变化率f″分开。",
+          "role": "check"
+        }
+      ]
+    },
+    {
+      "id": "F03-MARGINAL",
+      "title": "把变化率译成边际量",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "考点：速率单位与有限增量；难点是准确增量须回原式，不能只报边际数。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "自编成本模型：q为可连续分割的产量，单位件；C为总成本，单位元。设q≥0，C(q)=20+3q+q²。下面在q=2这个内点讨论。"
+        },
+        {
+          "type": "p",
+          "text": "公式按q以件、C以元的数值写：20对应元，系数3对应元/件，二次项隐含系数1对应元/件²，三项都表示成本。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "对q求导时20、3等给定系数固定。边际成本是总成本对产量的导数；单位是“输出单位÷输入单位”。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "C\\prime(q)=3+2q,\\qquad C\\prime(2)=7\\text{元/件}"
+        },
+        {
+          "type": "math",
+          "latex": "C\\prime\\prime(q)=2\\frac{\\text{元}}{\\text{件}^2}"
+        },
+        {
+          "type": "p",
+          "text": "7元/件表示在产量2附近，每增加很小的一份产量，成本的局部变化率为7元/件。不是总成本7元，也不是准确多做一件必花7元。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "直接代回原式算一整件：C(2)=30元、C(3)=38元，多做一件准确增加8元。导数7和有限差8回答的问题不同。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "增加0.1件时，局部估计是7×0.1=0.7元；原式准确增量为0.71元。这是导数的局部含义，不在本课引入二阶展开公式。"
+        },
+        {
+          "type": "p",
+          "text": "若现实只许整数产量，先用成本模型给出的连续延伸解释导数；实际增产一件仍应算C(q+1)−C(q)。不能从只给整数点的数据直接宣称唯一导数。",
+          "role": "warning"
+        }
+      ]
+    },
+    {
+      "id": "F03-GUIDED",
+      "title": "分三步把提示撤掉",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编接手G1：f=x²，求x=2处的导数。第一行给你：[(2+h)²−4]/h，h≠0。你展开、约去非零h，再说明靠近谁；写出切线。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "G2：求H=(x+2)(x²−1)的导数。只给结构H′=u′v+uv′；你分别写u、v及导数并放回，核F03-KG。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "G3：求J=(2x−1)³的一阶、二阶导数。这次不给公式。先自己写内外层和域，再完整求导。核F03-KG后合上讲解做01、02。",
+          "role": "action"
+        },
+        {
+          "type": "note",
+          "text": "卡住先回F03-DIFFERENCE看非零h，选规则回F03-PRODUCT、F03-QUOTIENT、F03-CHAIN；只取当前缺的一步。用提示后的接手不记无提示通过。"
+        }
+      ]
+    },
+    {
+      "id": "F03-CHECK",
+      "title": "独立作答时查什么",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "检查",
+            "具体动作"
+          ],
+          "rows": [
+            [
+              "域",
+              "先查原分母、根号，再查公式适用点；端点另判。"
+            ],
+            [
+              "结构",
+              "先辨加减、乘积、商或内外层；内层导数不漏。"
+            ],
+            [
+              "结果",
+              "求点值时先得导数函数；二阶再求导，不平方。"
+            ],
+            [
+              "解释",
+              "边际单位写输出/输入；有限增加量代回原式。"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "先独立做F03-P01、F03-P02，核答并定位差商或幂规则错误；这些是即时最小检查。随后独立做F03-P03—F03-P06，检查规则选择与边际解释。"
+        },
+        {
+          "type": "note",
+          "text": "次日合上全部讲解做F03-P07。看答订正与延迟重建分开记录；核心输出独立正确且能解释条件后可继续，稳定掌握还要看后续混合表现。"
+        }
+      ]
+    }
+  ],
+  "practiceItems": [
+    {
+      "id": "F03-P01",
+      "title": "练习01",
+      "identity": "自编同能力变式；与本课完整示范不同参数；非真题或教材原题，个人接触史仍按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "设f(x)=x²，x为实数。写出从x=3到3+h的差商及h的条件；分别求h=0.5与h=−0.1时差商；解释h趋于0时得到什么，并给出f′(3)及该点切线。"
+        }
+      ],
+      "answerRef": "F03-K01",
+      "remediationRef": [
+        "F03-R-DIFF"
+      ],
+      "delay": "本次即时最小检查"
+    },
+    {
+      "id": "F03-P02",
+      "title": "练习02",
+      "identity": "自编同能力变式；与本课完整示范不同参数；非真题或教材原题，个人接触史仍按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "设g(x)=2x³−3x+4，x为实数。求g′(x)、g″(x)、g′(2)与g″(2)，写出关键步骤；说明把g″写成[g′]²错在哪里。"
+        }
+      ],
+      "answerRef": "F03-K02",
+      "remediationRef": [
+        "F03-R-POWER",
+        "F03-R-SECOND"
+      ],
+      "delay": "本次即时最小检查"
+    },
+    {
+      "id": "F03-P03",
+      "title": "练习03",
+      "identity": "自编同能力变式；与本课完整示范不同参数；非真题或教材原题，个人接触史仍按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "设f(x)=(x²+2)(3x−1)，x为实数。求f′(x)和f′(1)，写出依据，并用另一种等价表示检查结果。"
+        }
+      ],
+      "answerRef": "F03-K03",
+      "remediationRef": [
+        "F03-R-STRUCTURE"
+      ],
+      "delay": "即时核答后独立完成"
+    },
+    {
+      "id": "F03-P04",
+      "title": "练习04",
+      "identity": "自编同能力变式；与本课完整示范不同参数；非真题或教材原题，个人接触史仍按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "设r(x)=(x²+2)/(x+1)。写出原函数定义域，求r′(x)及r′(1)；说明x=−1能否代入原函数或导数公式。"
+        }
+      ],
+      "answerRef": "F03-K04",
+      "remediationRef": [
+        "F03-R-STRUCTURE",
+        "F03-R-DOMAIN"
+      ],
+      "delay": "即时核答后独立完成"
+    },
+    {
+      "id": "F03-P05",
+      "title": "练习05",
+      "identity": "自编基础练习；非真题或教材原题；接触史按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "在实数中设k(x)=(2x+1)³、m(x)=√(x−1)。求k′(x)、k″(x)、k′(0)与k″(0)；另写m的定义域、可使用有限导数公式的范围及m′(x)，判断m在x=1是否有本课所说的有限双侧导数，说明理由。"
+        }
+      ],
+      "answerRef": "F03-K05",
+      "remediationRef": [
+        "F03-R-STRUCTURE",
+        "F03-R-DOMAIN",
+        "F03-R-SECOND"
+      ],
+      "delay": "即时核答后独立完成"
+    },
+    {
+      "id": "F03-P06",
+      "title": "练习06",
+      "identity": "自编同能力变式；与本课完整示范不同参数；非真题或教材原题，个人接触史仍按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "某连续产量成本模型C(q)=12+2q+q²，q≥0，产量单位件、成本单位元。求q=3处边际成本及其单位、二阶导数及其单位；准确算由3增至4件及由3增至3.1件的成本增量，与用导数作的局部估计比较。若只给整数产量成本数据，是否可不加模型就指定唯一导数？说明理由。"
+        }
+      ],
+      "answerRef": "F03-K06",
+      "remediationRef": [
+        "F03-R-MARGINAL"
+      ],
+      "delay": "即时核答后独立完成"
+    },
+    {
+      "id": "F03-P07",
+      "title": "练习07",
+      "identity": "自编次日完整重建；第（1）部分是与接手不同的同能力变式，个人接触史按实际记录",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "闭卷完成："
+        },
+        {
+          "type": "p",
+          "text": "（1）f(x)=2x²，求起点x=1的差商（增量h非零）、该点导数及切线。"
+        },
+        {
+          "type": "p",
+          "text": "（2）H(x)=(x²+1)/(x+1)，写域并求H′(x)及H′(0)。"
+        },
+        {
+          "type": "p",
+          "text": "（3）G(x)=(x²+2)²，求G′(x)、G″(x)及它们在x=1的值。"
+        },
+        {
+          "type": "p",
+          "text": "（4）连续产量成本C(q)=10+2q+q²，q≥0，q单位件、C单位元，求q=1边际成本及单位，另准确计算多做一件的成本增量，说明两者关系。"
+        }
+      ],
+      "answerRef": "F03-K07",
+      "remediationRef": [
+        "F03-R-DIFF",
+        "F03-R-STRUCTURE",
+        "F03-R-SECOND",
+        "F03-R-MARGINAL"
+      ],
+      "delay": "首次独练后的次日完整重建；若看答，另隔一天再测"
+    }
+  ],
+  "answerSections": [
+    {
+      "id": "F03-KBASE",
+      "title": "起步检查核答",
+      "blocks": [
+        {
+          "type": "math",
+          "latex": "(x+h)^2=x^2+2xh+h^2"
+        },
+        {
+          "type": "p",
+          "text": "除以h须先有h≠0。不是把h=0代进去约分；若平方展开仍错，回F02-SQUARE逐项乘开。"
+        }
+      ]
+    },
+    {
+      "id": "F03-KG",
+      "title": "接手核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "G1：先展开(2+h)²=4+4h+h²；减4得4h+h²，除非零h得4+h；h从两侧趋0得到4。切线y−4=4(x−2)，即y=4x−4。",
+          "role": "result"
+        },
+        {
+          "type": "math",
+          "latex": "H\\prime=(x^2-1)+(x+2)2x=3x^2+4x-1"
+        },
+        {
+          "type": "p",
+          "text": "G2中u=x+2、u′=1，v=x²−1、v′=2x，两项各有一个因子保持原样。",
+          "role": "reason"
+        },
+        {
+          "type": "math",
+          "latex": "J\\prime=3(2x-1)^2\\cdot2=6(2x-1)^2"
+        },
+        {
+          "type": "math",
+          "latex": "J\\prime\\prime=6\\cdot2(2x-1)\\cdot2=24(2x-1)"
+        },
+        {
+          "type": "p",
+          "text": "G3的域为全体实数；一阶和二阶都要乘内层导数2。"
+        }
+      ]
+    },
+    {
+      "id": "F03-K01",
+      "title": "练习01核答",
+      "blocks": [
+        {
+          "type": "math",
+          "latex": "\\frac{(3+h)^2-9}{h}=6+h\\qquad(h\\ne0)"
+        },
+        {
+          "type": "p",
+          "text": "h=0.5得6.5，h=−0.1得5.9。h可从两侧趋0，两侧共同趋6，故f′(3)=6。切线经过(3,9)，y−9=6(x−3)，即y=6x−9。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "必须写h≠0、两个差商数值、趋近解释、导数和切线。直接写h=0导致0/0无效，回F03-DIFFERENCE。",
+          "role": "check"
+        }
+      ]
+    },
+    {
+      "id": "F03-K02",
+      "title": "练习02核答",
+      "blocks": [
+        {
+          "type": "math",
+          "latex": "g\\prime(x)=6x^2-3,\\qquad g\\prime\\prime(x)=12x"
+        },
+        {
+          "type": "math",
+          "latex": "g\\prime(2)=6\\times4-3=21,\\qquad g\\prime\\prime(2)=24"
+        },
+        {
+          "type": "p",
+          "text": "常数4的导数0；−3x求导为−3，再求导变0。二阶是对6x²−3再求导，不是把它平方；两种运算的定义不同。",
+          "role": "reason"
+        }
+      ]
+    },
+    {
+      "id": "F03-K03",
+      "title": "练习03核答",
+      "blocks": [
+        {
+          "type": "math",
+          "latex": "f\\prime=2x(3x-1)+3(x^2+2)=9x^2-2x+6"
+        },
+        {
+          "type": "math",
+          "latex": "f\\prime(1)=9-2+6=13"
+        },
+        {
+          "type": "p",
+          "text": "检查：先展开原函数3x³−x²+6x−2，再逐项求导，仍为9x²−2x+6。只写(2x)×3会漏掉两条变化中保留原因子的部分。",
+          "role": "check"
+        }
+      ]
+    },
+    {
+      "id": "F03-K04",
+      "title": "练习04核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "原函数域x≠−1。u=x²+2、u′=2x，v=x+1、v′=1，商规则还要求v不为0。"
+        },
+        {
+          "type": "math",
+          "latex": "r\\prime=\\frac{2x(x+1)-(x^2+2)}{(x+1)^2}=\\frac{x^2+2x-2}{(x+1)^2}"
+        },
+        {
+          "type": "math",
+          "latex": "r\\prime(1)=\\frac{1+2-2}{4}=\\frac14"
+        },
+        {
+          "type": "p",
+          "text": "x=−1使原分母及导数式分母都为0，均不能代。分子写−(x²+2)，不许把常数项误成+2。",
+          "role": "warning"
+        }
+      ]
+    },
+    {
+      "id": "F03-K05",
+      "title": "练习05核答",
+      "blocks": [
+        {
+          "type": "math",
+          "latex": "k\\prime=3(2x+1)^2\\cdot2=6(2x+1)^2"
+        },
+        {
+          "type": "math",
+          "latex": "k\\prime\\prime=6\\cdot2(2x+1)\\cdot2=24(2x+1)"
+        },
+        {
+          "type": "math",
+          "latex": "k\\prime(0)=6,\\qquad k\\prime\\prime(0)=24"
+        },
+        {
+          "type": "p",
+          "text": "k的域为全体实数。m的原函数域x≥1；在x>1处，内层x−1导数1，外层平方根导数1/(2√(x−1))。"
+        },
+        {
+          "type": "math",
+          "latex": "m\\prime(x)=\\frac1{2\\sqrt{x-1}}\\qquad(x>1)"
+        },
+        {
+          "type": "p",
+          "text": "x=1时原函数有值0，但左侧不在实数域；右差商√h/h=1/√h在h趋0正侧时无界，故不存在有限双侧导数。不能把端点0当作导数0。",
+          "role": "warning"
+        }
+      ]
+    },
+    {
+      "id": "F03-K06",
+      "title": "练习06核答",
+      "blocks": [
+        {
+          "type": "math",
+          "latex": "C\\prime(q)=2+2q,\\qquad C\\prime(3)=8\\text{元/件}"
+        },
+        {
+          "type": "math",
+          "latex": "C\\prime\\prime(q)=2\\frac{\\text{元}}{\\text{件}^2}"
+        },
+        {
+          "type": "p",
+          "text": "C(3)=27元，C(4)=36元；准确增量9元。用导数估一件是8×1=8元，它是局部估计，不能冒充精确9元。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "C(3.1)=12+6.2+9.61=27.81元；准确增量0.81元，局部估计8×0.1=0.8元。小变化时两者较接近，但仍不相等。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "只给整数点的成本数据，不足以确定唯一的连续延伸及导数。若采用连续成本模型，须说明模型身份，再将其边际解释与实际整数增量区分。",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "id": "F03-K07",
+      "title": "练习07核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "（1）[2(1+h)²−2]/h=4+2h，h≠0。两侧趋0得到4；切线经过(1,2)，y−2=4(x−1)，即y=4x−2。"
+        },
+        {
+          "type": "p",
+          "text": "（2）H域x≠−1。分子上导下不导再减上不导下导："
+        },
+        {
+          "type": "math",
+          "latex": "H\\prime=\\frac{2x(x+1)-(x^2+1)}{(x+1)^2}=\\frac{x^2+2x-1}{(x+1)^2},\\quad H\\prime(0)=-1"
+        },
+        {
+          "type": "p",
+          "text": "（3）内层x²+2导数2x，外层平方，先用链式，再用乘积："
+        },
+        {
+          "type": "math",
+          "latex": "G\\prime=2(x^2+2)2x=4x(x^2+2)"
+        },
+        {
+          "type": "math",
+          "latex": "G\\prime\\prime=4(x^2+2)+4x\\cdot2x=12x^2+8"
+        },
+        {
+          "type": "math",
+          "latex": "G\\prime(1)=12,\\qquad G\\prime\\prime(1)=20"
+        },
+        {
+          "type": "p",
+          "text": "（4）C′(q)=2+2q，C′(1)=4元/件；C(1)=13元、C(2)=18元，准确增量5元。4元/件是内点局部速率，不等于跨一整件的准确增量。"
+        },
+        {
+          "type": "note",
+          "text": "四部分分别核差商、域与商规则、内外层与再求导、单位与离散差异。漏项按对应回补做后另日重测；本次看过核答，保留提示后身份。"
+        }
+      ]
+    }
+  ],
+  "remediation": [
+    {
+      "id": "F03-R-DIFF",
+      "trigger": "h=0直接代入、平均变化率和导数混淆",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F03-DIFFERENCE重写新值减旧值；在除h前明确h≠0，展开并约分。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "回F03-GRAPH标A与B，用h=0.1和−0.1各算一次，说明为何两侧靠近同一个数。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "遮住做F03-P01；核F03-K01后，次日用F03-P07第（1）部分撤提示复测。",
+          "role": "check"
+        }
+      ],
+      "retestRef": {
+        "immediate": [
+          {
+            "id": "F03-P01",
+            "part": "全部"
+          }
+        ],
+        "nextDay": [
+          {
+            "id": "F03-P07",
+            "part": "（1）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03-R-POWER",
+      "trigger": "幂次数、系数或常数求导错",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F03-POWER分别写x²、3x³、常数5的导数，并用平方/立方差商核指数为何带下来。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "重做F03-P02，先圈原系数，再写新指数；核F03-K02，次日重做F03-P07第（3）部分。",
+          "role": "check"
+        }
+      ],
+      "retestRef": {
+        "immediate": [
+          {
+            "id": "F03-P02",
+            "part": "全部"
+          }
+        ],
+        "nextDay": [
+          {
+            "id": "F03-P07",
+            "part": "（3）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03-R-STRUCTURE",
+      "trigger": "乘积、商或链式选错，内层导数漏",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F03-PRODUCT、F03-QUOTIENT、F03-CHAIN，只在纸上写结构：相乘两项、相除减号与分母平方、外层导数乘内层导数。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "用F03-GUIDED的G2/G3接手；再分别做F03-P03、F03-P04、F03-P05。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "核对应核答后次日用F03-P07第（2）（3）部分独立重建；即时照答不算延迟通过。",
+          "role": "check"
+        }
+      ],
+      "retestRef": {
+        "immediate": [
+          {
+            "id": "F03-P03",
+            "part": "全部"
+          },
+          {
+            "id": "F03-P04",
+            "part": "全部"
+          },
+          {
+            "id": "F03-P05",
+            "part": "全部"
+          }
+        ],
+        "nextDay": [
+          {
+            "id": "F03-P07",
+            "part": "（2）（3）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03-R-DOMAIN",
+      "trigger": "原式有值就认定导数存在，或忘非零分母",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F03-POWER的根号边界及F03-QUOTIENT，分开写原函数域与求导公式适用域。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "重做F03-P04、F03-P05的域和端点判断；核F03-K04、F03-K05。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "另隔一天遮住讲解完整重做F03-P05，不把刚订正的答案记作延迟掌握。",
+          "role": "check"
+        }
+      ],
+      "retestRef": {
+        "immediate": [
+          {
+            "id": "F03-P04",
+            "part": "定义域与不可代点"
+          },
+          {
+            "id": "F03-P05",
+            "part": "m的域及端点判断"
+          }
+        ],
+        "nextDay": [
+          {
+            "id": "F03-P05",
+            "part": "全部"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03-R-SECOND",
+      "trigger": "把二阶当平方或只代数值后再求导",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F03-FUNCTION区分导数函数和点值；回F03-SECOND从F′=6(3x+1)再求一次。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "遮住做F03-P02和F03-P05的一阶/二阶，再在最后代点值；次日F03-P07第（3）部分重测。",
+          "role": "check"
+        }
+      ],
+      "retestRef": {
+        "immediate": [
+          {
+            "id": "F03-P02",
+            "part": "全部"
+          },
+          {
+            "id": "F03-P05",
+            "part": "k的一阶、二阶与点值"
+          }
+        ],
+        "nextDay": [
+          {
+            "id": "F03-P07",
+            "part": "（3）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F03-R-MARGINAL",
+      "trigger": "边际单位错或把导数当多做一件的精确成本",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "回F03-MARGINAL分别写“元÷件”和“元÷件²”，用示范原式核C(3)−C(2)与C′(2)×1的差别；再对F03-P06的新模型分别计算C(4)−C(3)与C′(3)×1。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "重做F03-P06，既算1件又算0.1件，写清准确/估计；核F03-K06，次日F03-P07第（4）部分重测。",
+          "role": "check"
+        }
+      ],
+      "retestRef": {
+        "immediate": [
+          {
+            "id": "F03-P06",
+            "part": "全部"
+          }
+        ],
+        "nextDay": [
+          {
+            "id": "F03-P07",
+            "part": "（4）"
+          }
+        ]
+      }
+    }
+  ],
+  "visualSpecs": [
+    {
+      "id": "F03-SECANT",
+      "figureId": "F03-SECANT",
+      "kind": "secant-tangent-with-slope-table",
+      "purpose": "在同一函数同一点看割线斜率靠近切线斜率，不把高度当斜率；旁表配非零增量。",
+      "function": "y=x^2",
+      "fixedPoint": [
+        1,
+        1
+      ],
+      "hValues": [
+        1,
+        0.5,
+        0.1
+      ],
+      "movingPoints": [
+        [
+          2,
+          4
+        ],
+        [
+          1.5,
+          2.25
+        ],
+        [
+          1.1,
+          1.21
+        ]
+      ],
+      "secantSlopes": [
+        3,
+        2.5,
+        2.1
+      ],
+      "secantLines": [
+        "y=3x-2",
+        "y=2.5x-1.5",
+        "y=2.1x-1.1"
+      ],
+      "tangent": "y=2x-1",
+      "tangentSlope": 2,
+      "axes": {
+        "xRange": [
+          0.4,
+          2.1
+        ],
+        "yRange": [
+          0,
+          4.5
+        ],
+        "xLabel": "x",
+        "yLabel": "y；本图为纯数学示意，无经济单位"
+      },
+      "lineStyles": "曲线深实线；三割线用不同虚线/标签h区分；切线粗实线并标斜率2；不能只靠颜色。",
+      "placement": "F03-GRAPH，学习册教学辅助；不放入无提示训练题面",
+      "readingGuide": "正文明确A不动/B沿曲线靠近A；图仅正h，h必须非零，双侧趋近另在正文与差商表验证。",
+      "redrawTask": "先画同一x²和A，再按三h标B并连AB，最后从A画斜率2切线；旁表保持与割线数值一一对应。",
+      "productionStatus": "规格已写，实际图由主控制作，尚未验图/嵌入。"
+    }
+  ],
+  "estimatedMinutes": {
+    "measured": false,
+    "originalWP02CoreMinutes": [
+      35,
+      55
+    ],
+    "coreActivities": [
+      {
+        "id": "F03-TIME-DIF",
+        "activity": "差商、两侧趋近和非零h",
+        "minutes": [
+          12,
+          18
+        ]
+      },
+      {
+        "id": "F03-TIME-FIG",
+        "activity": "切线图、导数函数与点值",
+        "minutes": [
+          8,
+          12
+        ]
+      },
+      {
+        "id": "F03-TIME-POW",
+        "activity": "幂/常数/平方根的规则与域",
+        "minutes": [
+          12,
+          18
+        ]
+      },
+      {
+        "id": "F03-TIME-RULE",
+        "activity": "乘积商链式及逐步示范",
+        "minutes": [
+          18,
+          26
+        ]
+      },
+      {
+        "id": "F03-TIME-SEC",
+        "activity": "二阶和边际/离散差异",
+        "minutes": [
+          12,
+          18
+        ]
+      },
+      {
+        "id": "F03-TIME-GUIDE",
+        "activity": "G1—G3渐撤接手与核答",
+        "minutes": [
+          8,
+          12
+        ]
+      },
+      {
+        "id": "F03-TIME-NOW",
+        "activity": "P01/P02即时无提示最小检查",
+        "minutes": [
+          14,
+          20
+        ]
+      },
+      {
+        "id": "F03-TIME-CHECK",
+        "activity": "即时核答与定位",
+        "minutes": [
+          6,
+          10
+        ]
+      }
+    ],
+    "coreTotal": [
+      90,
+      134
+    ],
+    "additional": [
+      {
+        "id": "F03-TIME-INDEPENDENT",
+        "activity": "P03—P06规则/域/边际独练",
+        "minutes": [
+          30,
+          46
+        ]
+      },
+      {
+        "id": "F03-TIME-ANSWERS",
+        "activity": "P03—P06核答",
+        "minutes": [
+          14,
+          20
+        ]
+      },
+      {
+        "id": "F03-TIME-DELAY",
+        "activity": "次日P07完整重建",
+        "minutes": [
+          20,
+          28
+        ]
+      },
+      {
+        "id": "F03-TIME-DELAYCHECK",
+        "activity": "次日核答与定位",
+        "minutes": [
+          6,
+          10
+        ]
+      }
+    ],
+    "firstStudyIncludingFurtherPractice": [
+      134,
+      200
+    ],
+    "nextDay": [
+      26,
+      38
+    ],
+    "totalMandatory": [
+      160,
+      238
+    ],
+    "triggeredRepair": "F03各回补路径按真实触发记录，不默认人人全做；同次核答或复测不再双记补救。",
+    "budgetTreatment": "新核心明确含即时无提示P01/P02及核答，与WP02 timeIncludes一致；仍只是候选，须主控核活动去重及边界后采纳。正式WP02账不改，净全册增量未知，不把全160—238叠加旧35—55。",
+    "netFullBudgetDelta": null,
+    "basis": "零基础差商、三规则的理由、平方根端点和边际单位需要实际首教；不为旧35—55上限省推理。无真实计时，可分两至三段。",
+    "revisionBasis": "核心P01/P02仍为相同运算量的即时独立变式，90—134保留；P03/P04改系数与分母、分式点值，P06改模型及评估点，额外独练/核答从40—60调为44—66；次日第（1）项改2x²起点1，运算量相近，26—38保留。全为初估未实测。"
+  },
+  "authorAudit": {
+    "status": "独审needs-fix后已局部整改，待原独审者按新SHA复核",
+    "formalApproved": false,
+    "learnerOutcomeVerified": false,
+    "inputSha256": {
+      "AGENTS.md": "9a9f297040262ffb87d851ef67f7ae8c47e009c41c73d95e6eaa5be2ccf9959b",
+      "方案/831Word手册施工执行方案.md": "a4a7a66a18ea4755db0136e765234f2fc5011e81d69868365eab14529fe5f34d",
+      "方案/用户补充要求_视觉与排版.md": "2f82e39d14b28257e82371af92c64493e1d1e82c9c0e58f37efeb47ab4689b3f",
+      ".agents/skills/backwards-design-unit-planner/SKILL.md": "736e2309a3c58a8062f274c1bb2e4d9fa3d1696d903cb8a2541158b12068701d",
+      ".agents/skills/explicit-instruction-sequence-builder/SKILL.md": "671f58947f76200c1c8f8c64c4b464fd456c6c76d9d1f9cfc1a6e662d97423f2",
+      "工作区/课程映射/WP02课程与方法映射.json": "258345a62a1ff1a0ab5de45619cd147e15d26abcd1fc8a53da2d4ed1f3b67d34",
+      "工作区/课程映射/WP02时间预算与30天路线.json": "8e89bb25da5c3100be940258a61f809272e5f84fcfec8584537a453c4f9691ba",
+      "工作区/单元/F00/候选/T02.json": "d4704304ae562bcea6a8405773756f8bff1250e399ad82440bf28af0add55be3",
+      "工具/revision_layout.py": "d8737a7b35f2d4f625f12e2780192a3053da8298ccc08871f32331aff7981a1f",
+      "工具/word_math.py": "748c240504b93c612d832d7db2f0cbc95bbe8818fd5a151ff77fac3fa9f654c6"
+    },
+    "skillsApplied": [
+      "backwards-design-unit-planner",
+      "explicit-instruction-sequence-builder"
+    ],
+    "design": "以P01—P07的差商/规则/域/二阶/单位完整输出倒推教学；G1给第一行、G2只给结构、G3不给公式，离线渐撤而不虚构课堂成功率。",
+    "sourceIdentity": "所有最小例、示范、接手及训练均自编；本批未核具体教材题，不伪称四书原题或真题来源。",
+    "scopeBoundary": "只T03.base；不教对数指数求导，不给Taylor展开或二阶近似公式；边际的小增量例仅解释导数的局部变化率。",
+    "sourceCompatibility": "保留已审T01/T02及五canonical内容源、现有展示编辑层、正式成品与存储，不改任何其他文件。",
+    "answerChecks": {
+      "P01": "起点3差商6+h；6.5/5.9；导数6；切线6x−9。",
+      "P02": "g′=6x²−3，g″=12x，点值21/24。",
+      "P03": "9x²−2x+6，点值13；展开3x³−x²+6x−2核对。",
+      "P04": "(x²+2x−2)/(x+1)²，点值1/4，x≠−1。",
+      "P05": "6(2x+1)²，24(2x+1)，点值6/24；根号域x≥1，有限公式x>1，端点无有限双侧导数。",
+      "P06": "新C=12+2q+q²，边际8元/件、二阶2元/件²；整件9vs8；0.1件0.81vs0.8。",
+      "P07": "(1)2x²起点1差商4+2h、切线4x−2；其余商导/复合平方/成本部分保持原正确结果。"
+    },
+    "notDone": [
+      "独立内容审查",
+      "主控制作图F03-SECANT及视觉验证",
+      "DOCX集成/WPS/真实学习计时与掌握"
+    ],
+    "checksAreAuthorOnly": true,
+    "deterministicChecks": {
+      "formulaParser": "43条独立math块由现有word_math.latex_to_omml直接解析，0失败；未构建DOCX或启动WPS。",
+      "symbolicChecks": "用SymPy独立核乘积、商、复合立方二阶和复合平方二阶四一般式，全部恒等。",
+      "unitCheck": "二阶单位为元/件²，以分式元/(件²)明确渲染，不把元/件整体平方。",
+      "counts": "12学习节、6当次无提示同能力变式+1次日、9核答节、6错因路径；原ID保留，retestRef区分即时/次日。",
+      "notIndependentApproval": true,
+      "revisionMath": "六个变式一般式经SymPy核算，成本用有理数精算，均正确；全部43个math块经现有解析器通过。"
+    },
+    "revision": {
+      "reviewPath": "验收/单元/F00/B02/T03-independent-review.json",
+      "reviewSha256": "e4439ed633a3ecca93bd947430937a75d22c626136b1c427ea43dab368184a2f",
+      "beforeSha256": "07ec38bdca17f23033a4849bf17ed5b8f56f4eb2003b0daa75900ed05f13609b",
+      "fixed": [
+        "T03-I01：P01/P02/P03/P04/P06改同能力简单变式，P07(1)不再与G1同题；保原ID并同步全文核答。",
+        "T03-I02：六条retestRef统一分immediate/nextDay对象，明确题号和部分，与回补正文一致。",
+        "主控补充：两处残缺复合引用改完整ID，补9处相邻简短考点/难点/防错。"
+      ],
+      "preserved": "原差商、图规格、幂/乘商链规则、二阶与边际示范主线均保留；未改T04或其他源。",
+      "notApprovedByAuthor": true
+    }
+  }
+}

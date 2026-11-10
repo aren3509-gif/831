@@ -1,0 +1,890 @@
+{
+  "lessonId": "W-M01-L05",
+  "unitId": "W-M01",
+  "title": "先配成套 再分预算 最后求原效用",
+  "learningSections": [
+    {
+      "id": "M5-READ",
+      "title": "1 原题问的是能达到多高的效用",
+      "short": "1 原题问的是能达到多高的效用",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "2023年微观第一题。某个消费者的效用函数为："
+        },
+        {
+          "type": "math",
+          "latex": "U(x,y,z)=x^\\alpha\\bigl(\\min\\{y,z\\}\\bigr)^{1-\\alpha},\\quad\\alpha\\in(0,1)"
+        },
+        {
+          "type": "p",
+          "text": "$x,y,z$为三种商品，价格分别为$P_x,P_y,P_z$，该消费者的收入为$m$。求该消费者的间接效用函数。"
+        },
+        {
+          "type": "note",
+          "text": "来源：2018—2023含答案重排资料第60页。",
+          "role": "note",
+          "fontSizePt": 10
+        },
+        {
+          "type": "p",
+          "text": "间接效用$V(P_x,P_y,P_z,m)$的意思是：给定三种价格和收入后，所有买得起的消费束中，原$U$的最大值。它不是某一商品数量，也不是$\\ln U$。"
+        },
+        {
+          "type": "p",
+          "text": "采用本课求解域：$P_x,P_y,P_z>0$，$m\\ge0$，$x,y,z\\ge0$且商品可分，预算为$P_xx+P_yy+P_zz\\le m$。这些是为解答说明的经济域，题面只列价格、收入符号，并未逐字给出这些限制。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "$\\alpha$是给定偏好参数，不是消费者选择的变量。$0<\\alpha<1$使$x$与有效配方数量的指数都正；两部分缺一项时效用为0，有条件时两部分都正才能得到正效用。"
+        },
+        {
+          "type": "p",
+          "text": "解题路线：先把y、z真正用得上的数量找出来，换成一套商品的价格；再在x和套数之间分预算；最后代回原U。最优数量是通往V的中间结果。",
+          "role": "action"
+        },
+        {
+          "type": "note",
+          "text": "考点：固定配方的消费者选择与间接效用。难点：说明配成套为什么不损失可达效用。易错：把整套预算分别花两遍，或最后交成ln U；先写每套用量与价格，最后核三项支出并代回原U。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-PAIR",
+      "title": "2 min取小的那一个 就是能配成多少套",
+      "short": "2 min取小的那一个 就是能配成多少套",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "$\\min\\{y,z\\}$读作“y和z里较小的一个”。可把y和z想成一左一右成对使用：每一套各需1单位，缺哪一边都不能多配一套。这里的生活比喻只解释函数里的1∶1配方。"
+        },
+        {
+          "type": "p",
+          "text": "令$t=\\min\\{y,z\\}$，t表示有效套数。t不是把y、z数量相加，而是完整配方能提供多少单位。",
+          "role": "action"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "买入y",
+            "买入z",
+            "有效套数t",
+            "单独多出的数量"
+          ],
+          "rows": [
+            [
+              "2",
+              "2",
+              "2",
+              "无"
+            ],
+            [
+              "6",
+              "2",
+              "2",
+              "4单位y不增加套数"
+            ],
+            [
+              "2",
+              "5",
+              "2",
+              "3单位z不增加套数"
+            ]
+          ],
+          "widths": [
+            3,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "type": "p",
+          "text": "例如y=6、z=2时，再加1单位y，t仍是2；若把y减少到2，t也仍是2。所以多出的y没有提高本题效用，却在正价格下花了钱。"
+        },
+        {
+          "type": "p",
+          "text": "若保持某个$t\\ge0$，至少需要$y\\ge t,z\\ge t$。正价格下，恰好买$y=z=t$花费最少，费用是："
+        },
+        {
+          "type": "math",
+          "latex": "P_y t+P_z t=(P_y+P_z)t"
+        },
+        {
+          "type": "p",
+          "text": "因此1单位有效套数的价格是$P=P_y+P_z$：为多1套，y与z各加1单位，必须把两份单价相加。P是新记号，原题的三种价格并没有被改掉。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "不是$\\min\\{P_y,P_z\\}$，也不是两价平均数。便宜的一边不能代替缺少的另一边；多买廉价y不会自动变成z。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "接手：若每单位y需2元、每单位z需5元，3套花多少元？买入(5,3)和(3,3)时有效套数一样吗，各花多少？先算再核M5-AG。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-REDUCE",
+      "title": "3 为什么可以把三种商品化成两种",
+      "short": "3 为什么可以把三种商品化成两种",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "任取买得起的原消费束，令$t=\\min\\{y,z\\}$。因为$y\\ge t,z\\ge t$且两价正，有"
+        },
+        {
+          "type": "math",
+          "latex": "P_xx+(P_y+P_z)t\\le P_xx+P_yy+P_zz\\le m"
+        },
+        {
+          "type": "p",
+          "text": "所以每个原消费束都能对应到买得起的$(x,t)$，效用恰好为$x^\\alpha t^{1-\\alpha}$。"
+        },
+        {
+          "type": "p",
+          "text": "反过来，任何满足$P_xx+(P_y+P_z)t\\le m$的非负$(x,t)$，都可以实际购买$x,y=t,z=t$来实现，并且原U恰好等于$x^\\alpha t^{1-\\alpha}$。",
+          "role": "reason"
+        },
+        {
+          "type": "p",
+          "text": "这两步说明：原问题中能达到的每一种效用，合成后的问题都能达到；合成问题的每一种效用，原问题也能达到。因此两者最大效用相同，不是凭外形猜着换模型。"
+        },
+        {
+          "type": "math",
+          "latex": "\\max_{x,t\\ge0}\\ x^\\alpha t^{1-\\alpha}\\quad\\text{满足}\\quad P_xx+Pt\\le m,\\quad P=P_y+P_z"
+        },
+        {
+          "type": "p",
+          "text": "先处理$m=0$：正价格与非负数量使$x=y=z=0$，所以$V=0$。以下取$m>0$。此时能给x和套数各安排一笔正支出，得到正效用；故最优不可能让x=0或t=0。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "正的x、t下，若还剩钱，多买一点x就使U增加，所以最优要花完预算。若y>z或z>y，先删去无效多买部分，再把省下的钱多买一点x，t不变而U增加；所以这种束也不是最优。"
+        },
+        {
+          "type": "p",
+          "text": "由此，$m>0$下最优必须满足$y=z=t>0$、$x>0$并花完预算。$y=z$是正价下配方和最优性的结果，不是原题另给的约束。",
+          "role": "result"
+        },
+        {
+          "type": "note",
+          "text": "原参考解直接写y=z。本课补出正价格、省钱和严格改善的依据，避免把这一结果机械套给其他函数。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-SHARE",
+      "title": "4 沿用预算份额 先分的是钱",
+      "short": "4 沿用预算份额 先分的是钱",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "把花在x和套数上的钱分别记为$s=P_xx$、$q=Pt$。它们都是金额，最优处$s,q>0$且$s+q=m$。",
+          "role": "action"
+        },
+        {
+          "type": "p",
+          "text": "前课M1-LOG、M1-SHARE的方法同样适用：正乘积取对数不改变最优点，指数成为支出的权重。这里有两种用途，指数分别为α和1−α，没有最低购买量需要先扣。"
+        },
+        {
+          "type": "math",
+          "latex": "\\ln U=\\alpha\\ln s+(1-\\alpha)\\ln q-\\alpha\\ln P_x-(1-\\alpha)\\ln P"
+        },
+        {
+          "type": "p",
+          "text": "价格项固定。从q挪很小一笔钱给s，两方向都可行。若$\\alpha/s$与$(1-\\alpha)/q$不等，就能把钱往每元收益更高的一边挪，因而内点最优须满足"
+        },
+        {
+          "type": "math",
+          "latex": "\\frac{\\alpha}{s}=\\frac{1-\\alpha}{q},\\quad s+q=m"
+        },
+        {
+          "type": "p",
+          "text": "交叉相乘，$\\alpha q=(1-\\alpha)s$；用$q=m-s$代入得$\\alpha m-\\alpha s=s-\\alpha s$，因此："
+        },
+        {
+          "type": "math",
+          "latex": "s^*=\\alpha m,\\quad q^*=(1-\\alpha)m"
+        },
+        {
+          "type": "p",
+          "text": "还需核全局最大，不能只停在相等式。调用M1-GLOBAL已证明的$\\ln r\\le r-1$（r>0，仅r=1等号），对任意正的可行支出s,q比较候选：",
+          "role": "check"
+        },
+        {
+          "type": "math",
+          "latex": "\\ln\\frac{U}{U^*}=\\alpha\\ln\\frac{s}{\\alpha m}+(1-\\alpha)\\ln\\frac{q}{(1-\\alpha)m}"
+        },
+        {
+          "type": "p",
+          "text": "分别用$\\ln r\\le r-1$，再把两个正权重乘进去。两项的上界各自化简为：",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "\\alpha\\left(\\frac{s}{\\alpha m}-1\\right)=\\frac{s}{m}-\\alpha"
+        },
+        {
+          "type": "math",
+          "latex": "(1-\\alpha)\\left(\\frac{q}{(1-\\alpha)m}-1\\right)=\\frac{q}{m}-(1-\\alpha)"
+        },
+        {
+          "type": "p",
+          "text": "两项相加，常数部分$-\\alpha-(1-\\alpha)=-1$，再用可行支出$s+q\\le m$，得到："
+        },
+        {
+          "type": "math",
+          "latex": "\\ln\\frac{U}{U^*}\\le\\frac{s+q}{m}-1\\le0"
+        },
+        {
+          "type": "p",
+          "text": "故任意正支出的U都不超过候选，等号只在两支出分别为$\\alpha m,(1-\\alpha)m$时成立。若任一支出为0，原U=0，低于候选正值；不对0取对数。"
+        },
+        {
+          "type": "p",
+          "text": "于是候选确为全局最优。$\\alpha m$是买x的钱；$(1-\\alpha)m$是买完整y-z配方的钱，不能再分别给y、z各这么多。",
+          "role": "result"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-VALUE",
+      "title": "5 钱换回三种数量 再回到原U",
+      "short": "5 钱换回三种数量 再回到原U",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "把支出除以对应单价。有效套数用整套价格P作分母；一套各含1单位y、z，所以两者的购买量都等于t。",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "x^*=\\frac{\\alpha m}{P_x},\\quad t^*=\\frac{(1-\\alpha)m}{P_y+P_z},\\quad y^*=z^*=t^*"
+        },
+        {
+          "type": "p",
+          "text": "先核预算："
+        },
+        {
+          "type": "math",
+          "latex": "P_xx^*+P_yy^*+P_zz^*=\\alpha m+(P_y+P_z)\\frac{(1-\\alpha)m}{P_y+P_z}=m"
+        },
+        {
+          "type": "p",
+          "text": "再把数量代回题给效用，不交对数，也不在这里换成别的乘积刻度：",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "V=\\left(\\frac{\\alpha m}{P_x}\\right)^\\alpha\\left(\\frac{(1-\\alpha)m}{P_y+P_z}\\right)^{1-\\alpha}"
+        },
+        {
+          "type": "p",
+          "text": "因为m的指数相加为$\\alpha+(1-\\alpha)=1$，化简得："
+        },
+        {
+          "type": "math",
+          "latex": "V(P_x,P_y,P_z,m)=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}}{P_x^\\alpha(P_y+P_z)^{1-\\alpha}}\\,m"
+        },
+        {
+          "type": "p",
+          "text": "适用条件为$0<\\alpha<1$、三价均正、$m\\ge0$及非负可分商品；m=0已单独验证，公式也给0。指数系数和全部价格都要保留，V的输入里不应再出现消费者自由选择的x,y,z。",
+          "role": "result"
+        },
+        {
+          "type": "p",
+          "text": "三个检查：预算没有超支；min取到的有效数量等于t；V保留了原U的系数与指数。只写出最优需求，尚未回答题目最终所求。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-EXAMPLE",
+      "title": "6 用一笔预算串起整条路线",
+      "short": "6 用一笔预算串起整条路线",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "自编示范：$\\alpha=1/2$，$P_x=2,P_y=1,P_z=3,m=16$。先看配方：1套需1单位y和1单位z，合成价为$P=1+3=4$。"
+        },
+        {
+          "type": "p",
+          "text": "指数各为1/2，故16元中8元买x，8元买套数。于是：",
+          "role": "action"
+        },
+        {
+          "type": "math",
+          "latex": "x^*=8/2=4,\\quad t^*=8/4=2,\\quad (x^*,y^*,z^*)=(4,2,2)"
+        },
+        {
+          "type": "p",
+          "text": "原预算花费为$2\\times4+1\\times2+3\\times2=16$。原效用为"
+        },
+        {
+          "type": "math",
+          "latex": "U(4,2,2)=4^{1/2}\\bigl(\\min\\{2,2\\}\\bigr)^{1/2}=\\sqrt8=2\\sqrt2"
+        },
+        {
+          "type": "p",
+          "text": "公式核对：$\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}=1/2$，分母为$\\sqrt2\\sqrt4=2\\sqrt2$，所以$V=16(1/2)/(2\\sqrt2)=2\\sqrt2$。",
+          "role": "check"
+        },
+        {
+          "type": "p",
+          "text": "y与z数量相等，并不表示它们支出相等：这里y花2元、z花6元，一起才是8元。若给y和z各8元，就把整套预算重复分了一遍。"
+        },
+        {
+          "type": "p",
+          "text": "若收入只改为8，价格与α不变，则$x^*=2,y^*=z^*=1$，原U为$\\sqrt2$，恰好减半。本题总指数为1，V随收入按比例变；这只是本题可用的检查，不是所有效用的共同性质。",
+          "role": "check"
+        },
+        {
+          "type": "note",
+          "text": "本例考点是把预算份额换成三种商品数量。难点是分清套数与各项支出；易错是把数量相等当成支出相等。先列x与整套两笔金额，再分别按原价格核账。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-GUIDED",
+      "title": "7 现在由你接手 后半段不再提示",
+      "short": "7 现在由你接手 后半段不再提示",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "接手A（自编）：$\\alpha=1/2$，$P_x=1,P_y=2,P_z=6,m=16$。先写合成价，决定两笔支出；你接着求三种数量、代原U，并核预算。"
+        },
+        {
+          "type": "p",
+          "text": "接手B（自编）：保持接手A的全部价格与参数，只将收入改为0。你直接从原预算判断消费束与V，是否需要取对数？"
+        },
+        {
+          "type": "p",
+          "text": "接手C（自编）：某人说“y和z最优数量一样，所以二者价格不同也总应各花收入的$(1-\\alpha)/2$”。用接手A的实际数量和支出判断这句话。"
+        },
+        {
+          "type": "note",
+          "text": "只在需要时用提示：A的整套单价为两价之和；B先看正价格下0元买得起什么；C先分别算Py y与Pz z。使用提示记“提示后接手”。核答在M5-AG。",
+          "role": "note",
+          "fontSizePt": 10
+        },
+        {
+          "type": "p",
+          "text": "完成后遮住示范、接手提示与核答，做课内检查01。其余三题检查数字执行、无效多买与配方条件变化。",
+          "role": "action"
+        },
+        {
+          "type": "note",
+          "text": "接手题考点：执行份额、处理零收入、辨别数量与支出。难点分别是合成价、不能取ln0、不同价格下的金额比较。防错动作：A核三项总花费，B直接核原预算，C分别算两项支出。",
+          "role": "note",
+          "fontSizePt": 10
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-EXAM",
+      "title": "8 考场表达 把合成依据与V一并交齐",
+      "short": "8 考场表达 把合成依据与V一并交齐",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "在$P_x,P_y,P_z>0$、$m\\ge0$及非负可分商品下，令$t=\\min\\{y,z\\}$。达到t至少需要y,z各为t；正价下去掉多余数量不减效用且省钱。因此原问题与最大化$x^\\alpha t^{1-\\alpha}$、约束$P_xx+(P_y+P_z)t\\le m$有相同最大值。"
+        },
+        {
+          "type": "p",
+          "text": "m=0时正价格与非负数量强制全零，V=0。m>0时正指数保证最优x,t都正并花完预算。记$s=P_xx,q=(P_y+P_z)t$；每元对数边际收益相等与$s+q=m$给$s=\\alpha m,q=(1-\\alpha)m$。"
+        },
+        {
+          "type": "p",
+          "text": "任意正可行支出有$\\ln(U/U^*)\\le(s+q)/m-1\\le0$，零支出边界效用为0，故候选为全局最优。于是"
+        },
+        {
+          "type": "math",
+          "latex": "x^*=\\frac{\\alpha m}{P_x},\\quad y^*=z^*=\\frac{(1-\\alpha)m}{P_y+P_z}"
+        },
+        {
+          "type": "p",
+          "text": "代入原U，得到"
+        },
+        {
+          "type": "math",
+          "latex": "V=\\left(\\frac{\\alpha m}{P_x}\\right)^\\alpha\\left(\\frac{(1-\\alpha)m}{P_y+P_z}\\right)^{1-\\alpha}=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}m}{P_x^\\alpha(P_y+P_z)^{1-\\alpha}}"
+        },
+        {
+          "type": "p",
+          "text": "若同一份作答中已经说明对数不等式的依据，可以引用其简短形式；不能把一阶条件当成全局最大性的全部理由。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    }
+  ],
+  "practiceItems": [
+    {
+      "id": "M5-T1",
+      "title": "课内检查1",
+      "short": "课内检查1",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "2023年微观第一题。某个消费者的效用函数为："
+        },
+        {
+          "type": "math",
+          "latex": "U(x,y,z)=x^\\alpha\\bigl(\\min\\{y,z\\}\\bigr)^{1-\\alpha},\\quad\\alpha\\in(0,1)"
+        },
+        {
+          "type": "p",
+          "text": "$x,y,z$为三种商品，价格分别为$P_x,P_y,P_z$，该消费者的收入为$m$。求该消费者的间接效用函数。"
+        },
+        {
+          "type": "p",
+          "text": "请在纸上写完整过程与结果，说明所采用的数量、价格和收入范围。完成后核M5-A1；回补见M5-R1至M5-R3。"
+        }
+      ],
+      "answerRef": "M5-A1",
+      "newPage": false
+    },
+    {
+      "id": "M5-T2",
+      "title": "课内检查2",
+      "short": "课内检查2",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编练习。消费者$U=x^{1/2}(\\min\\{y,z\\})^{1/2}$，三价为$P_x=1,P_y=1,P_z=3$，收入8，非负可分商品。求预算内最高原效用，并用一组实现该值的消费量核对花费。"
+        },
+        {
+          "type": "p",
+          "text": "写明你的起手理由，再求解。核M5-A2；回补M5-R2、M5-R3。"
+        }
+      ],
+      "answerRef": "M5-A2",
+      "newPage": false
+    },
+    {
+      "id": "M5-T3",
+      "title": "课内检查3",
+      "short": "课内检查3",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编练习。效用$U=x^{1/2}(\\min\\{y,z\\})^{1/2}$，价格$P_x=P_y=P_z=1$，收入9。有人选$(x,y,z)=(2,5,2)$，花光全部收入。这个选择是最优的吗？给出可核算的判断依据，并求最高原效用。"
+        },
+        {
+          "type": "p",
+          "text": "先判断后列算式。核M5-A3；回补M5-R1。"
+        }
+      ],
+      "answerRef": "M5-A3",
+      "newPage": false
+    },
+    {
+      "id": "M5-T4",
+      "title": "课内检查4",
+      "short": "课内检查4",
+      "fullQuestion": [
+        {
+          "type": "p",
+          "text": "自编条件变化。效用改为$U=x^{1/2}(\\min\\{2y,z\\})^{1/2}$，三价$P_x=1,P_y=2,P_z=3$，收入8，非负可分商品。求预算内最高原效用，并给出实现它的x,y,z；检查所用配比。"
+        },
+        {
+          "type": "p",
+          "text": "先写与前题相比哪一项决定条件改变，再独立求解。核M5-A4；回补M5-R1。"
+        }
+      ],
+      "answerRef": "M5-A4",
+      "newPage": false
+    }
+  ],
+  "answerSections": [
+    {
+      "id": "M5-AG",
+      "title": "接手核答",
+      "short": "接手核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A：$P=2+6=8$。两用途各分8元，$x^*=8/1=8,t^*=8/8=1$，故y=z=1。原预算$8+2+6=16$，原U为$\\sqrt8=2\\sqrt2$。"
+        },
+        {
+          "type": "p",
+          "text": "B：正价格且收入0，只能买全零，V=0。直接代原U即可，不对0取对数。"
+        },
+        {
+          "type": "p",
+          "text": "C：该说法错误。数量y=z=1，但支出为2元与6元，比例1∶3；相等的是配方里的数量，不是钱。它们共同分得8元。"
+        },
+        {
+          "type": "p",
+          "text": "M5-PAIR接手：3套共花(2+5)×3=21元。(5,3)与(3,3)都提供3套，但分别花25和21元，多出的2单位y白花4元。"
+        },
+        {
+          "type": "p",
+          "text": "前置检查：价格乘数量是支出；两笔支出可用同一货币单位比较。指数1/3、2/3分得预算的1/3与2/3；相等式后还须核全局和边界；V代题给原U。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-A1",
+      "title": "课内检查01核答",
+      "short": "课内检查01核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "应交：保持原效用刻度的V，以及使这一值确为预算内最大值的依据。配方和数量是中间步骤。"
+        },
+        {
+          "type": "p",
+          "text": "正价、非负数量、m>0下，$t=\\min\\{y,z\\}$至少花$(P_y+P_z)t$；取y=z=t实现此成本。合成后两用途最优支出为$\\alpha m,(1-\\alpha)m$，故$x^*=\\alpha m/P_x$、$y^*=z^*=(1-\\alpha)m/(P_y+P_z)$。"
+        },
+        {
+          "type": "p",
+          "text": "最大性由M5-SHARE的两项对数不等式和零效用边界给出。代回原U："
+        },
+        {
+          "type": "math",
+          "latex": "V(P_x,P_y,P_z,m)=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}}{P_x^\\alpha(P_y+P_z)^{1-\\alpha}}m"
+        },
+        {
+          "type": "p",
+          "text": "适用$0<\\alpha<1$、三价正、m≥0和非负可分商品。m=0时全零，V=0。配方等价、正内点与全局比较的展开见M5-REDUCE、M5-SHARE；原刻度代回见M5-VALUE。"
+        },
+        {
+          "type": "p",
+          "text": "若只写y=z而没解释，回M5-R1；把整套预算重复分给y、z，回M5-R2；漏系数或只交lnV，回M5-R3。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-A2",
+      "title": "课内检查02核答",
+      "short": "课内检查02核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "每套价为1+3=4，两用途各分4元。因此x=4、t=1，y=z=1。原预算4+1+3=8，原U=√(4×1)=2，故最高原效用为2。"
+        },
+        {
+          "type": "p",
+          "text": "最大性理由：正指数两项的支出份额各1/2，候选由M5-SHARE的全局比较保证。不能只因代回可行就证明是最大值。"
+        },
+        {
+          "type": "p",
+          "text": "用一般V式核：分子系数1/2，分母√1√4=2，乘收入8得2。"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-A3",
+      "title": "课内检查03核答",
+      "short": "课内检查03核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "不是最优。其有效套数为2，效用2。先去掉3单位多余y，改为(2,2,2)，花6元而效用仍为2；把省下的3元买x，得到(5,2,2)，仍花9元，但效用√10>2，已构成严格反证。"
+        },
+        {
+          "type": "p",
+          "text": "若要求最高值，整套价P=2，两用途各分4.5元，故x*=4.5、t*=2.25，y*=z*=2.25。"
+        },
+        {
+          "type": "math",
+          "latex": "V=\\sqrt{4.5\\times2.25}=\\frac9{2\\sqrt2}"
+        },
+        {
+          "type": "p",
+          "text": "预算4.5+2.25+2.25=9。改进例(5,2,2)足以否定原选择，却还不自动等于全局最优；最终值须再用份额与全局依据核定。",
+          "role": "check"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-A4",
+      "title": "课内检查04核答",
+      "short": "课内检查04核答",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "改变的是min里的配方。令$t=\\min\\{2y,z\\}$，要有1单位有效t，只需y的1/2单位和z的1单位。正价下最省钱的配比是$2y=z=t$，不是y=z。"
+        },
+        {
+          "type": "math",
+          "latex": "P=\\frac{P_y}{2}+P_z=1+3=4"
+        },
+        {
+          "type": "p",
+          "text": "两用途各分4元，故$x^*=4$、$t^*=1$；回到原商品，$y^*=t^*/2=1/2$、$z^*=t^*=1$。"
+        },
+        {
+          "type": "math",
+          "latex": "U=\\sqrt{4\\min\\{2(1/2),1\\}}=2"
+        },
+        {
+          "type": "p",
+          "text": "预算4+2×(1/2)+3×1=8。有效数量为min{1,1}=1；全局最大性仍由两项正指数预算分配得到。若误用y=z，正是没有重读配方条件。"
+        }
+      ],
+      "newPage": false
+    }
+  ],
+  "remediation": [
+    {
+      "id": "M5-R1",
+      "title": "回补 先算有效数量与一套成本",
+      "short": "回补 先算有效数量与一套成本",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若误写y+z、把便宜一边代替另一边，回M5-PAIR用(6,2)表格解释有效套数；若把y=z当题给，回M5-REDUCE从任意可行束写两向实现；若条件变化仍机械用y=z，回课内检查04核答看每套具体用量。"
+        },
+        {
+          "type": "p",
+          "text": "遮住上文重做自编小检验：t=min{y,2z}，$P_y=3,P_z=4$。一单位t需要什么，最低成本多少？核对：y=t，z=t/2，所以单位成本为3+4/2=5；配比为y=2z。不是y=z。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-R2",
+      "title": "回补 分的是两笔钱 不要把套数预算重复花",
+      "short": "回补 分的是两笔钱 不要把套数预算重复花",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若会配方但预算分错，回M5-SHARE写s=Px x、q=(Py+Pz)t，先核s+q=m；若把数量相等误认为支出相等，回M5-EXAMPLE核y花2、z花6。"
+        },
+        {
+          "type": "p",
+          "text": "撤提示小检验（自编）：α=1/3，m=18，Px=2、Py=1、Pz=3。核对：x得6元、整套得12元；x=3、t=3，所以y=z=3；三商品实际支出6、3、9，总计18。写错时回到金额再除对应价格，不先背数量。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-R3",
+      "title": "回补 数量算出后 还要回答原V",
+      "short": "回补 数量算出后 还要回答原V",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "若漏V的系数，回M5-VALUE先保留两个带分数的幂再化简；若把对数当最终值，回M1-DEMAND核“选点工具”与“原效用”分工。m=0时回M5-REDUCE直接看预算，不取ln0。"
+        },
+        {
+          "type": "p",
+          "text": "撤提示小检验（自编）：α=1/2，Px=1、Py=Pz=1、m=4。核对：x*=2、y*=z*=1，原V=√2；$\\ln V$并非√2。若代出了别的数，逐项核min、指数、预算和原函数，不靠只看最终数字订正。",
+          "role": "action"
+        }
+      ],
+      "newPage": false
+    },
+    {
+      "id": "M5-DELAY",
+      "title": "次日只看题面 完整走一次",
+      "short": "次日只看题面 完整走一次",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "次日遮住本课正文与核答，完整重做课内检查01；再口头或书面说明课内检查04为何需要改变配比。初估8—12分钟，记录实际时间。"
+        },
+        {
+          "type": "p",
+          "text": "核答时看四件事：去无效多买依据、整套价格、预算分配与全局理由、代原U的V。只用一份简短记录写题号、是否看提示、主要卡点、下一步和复测日期。"
+        },
+        {
+          "type": "p",
+          "text": "即时订正只记订正；用过提示记提示后。若仍把配比或最终原V混淆，按M5-R1、M5-R3补一个具体步骤，隔日再重做完整原问；若已无提示完成关键依据与结果，可继续后课，后续混合题再检查保持。"
+        }
+      ],
+      "newPage": false
+    }
+  ],
+  "introductionBlocks": [
+    {
+      "type": "p",
+      "text": "本课解决2023年微观第一题。三种商品不一定要分别求导：有两种必须配着用，先看一套需要什么、买一套要多少钱，再用前课的预算分配方法。"
+    },
+    {
+      "type": "p",
+      "text": "完成后应能解释配方、写出有效商品的合成价格，并把最优数量代回原效用得到V。先读示范，接手一组新数值，再遮住正文做课内检查；核答与回补都在本课后面。"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "必要前置",
+        "先检查",
+        "卡住回哪里"
+      ],
+      "rows": [
+        [
+          "预算与支出",
+          "价格乘数量得到什么？两笔钱相加为什么能比较？",
+          "M1-RESOURCE"
+        ],
+        [
+          "正指数乘积与预算份额",
+          "指数1/3和2/3对应各分多少剩余钱？",
+          "M1-SHARE"
+        ],
+        [
+          "最大性与原效用",
+          "一阶条件后还要检查什么？求V最后代哪一个函数？",
+          "M1-GLOBAL、M1-DEMAND"
+        ]
+      ],
+      "widths": [
+        5,
+        7,
+        5
+      ]
+    },
+    {
+      "type": "p",
+      "text": "首次学习与接手初估35—50分钟，课内检查与核答20—30分钟；次日复测8—12分钟。均为未实测估计，实际回补用时另记。",
+      "role": "note"
+    }
+  ],
+  "trainingIntroBlocks": [],
+  "scopeMap": {
+    "index-2023-micro-1:scope-1": {
+      "outputs": [
+        "o1"
+      ],
+      "outputKeys": [
+        "index-2023-micro-1:scope-1:o1"
+      ],
+      "teaching": [
+        "M5-PAIR",
+        "M5-REDUCE",
+        "M5-SHARE",
+        "M5-VALUE"
+      ],
+      "practice": "M5-T1",
+      "answer": "M5-A1",
+      "fullSolutionAnchor": "SOL-index-2023-micro-1:scope-1",
+      "fullSolutionSections": [
+        "M5-PAIR",
+        "M5-REDUCE",
+        "M5-SHARE",
+        "M5-VALUE"
+      ],
+      "remediation": [
+        "M5-R1",
+        "M5-R2",
+        "M5-R3"
+      ],
+      "delayed": "M5-DELAY"
+    }
+  },
+  "externalReferences": {
+    "M1-RESOURCE": {
+      "sourceLesson": "工作区/单元/M01/B01/lesson.json",
+      "anchor": "M1-RESOURCE",
+      "label": "本学习册前置段落 M1-RESOURCE",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M1-LOG": {
+      "sourceLesson": "工作区/单元/M01/B01/lesson.json",
+      "anchor": "M1-LOG",
+      "label": "本学习册前置段落 M1-LOG",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M1-SHARE": {
+      "sourceLesson": "工作区/单元/M01/B01/lesson.json",
+      "anchor": "M1-SHARE",
+      "label": "本学习册前置段落 M1-SHARE",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M1-GLOBAL": {
+      "sourceLesson": "工作区/单元/M01/B01/lesson.json",
+      "anchor": "M1-GLOBAL",
+      "label": "本学习册前置段落 M1-GLOBAL",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    },
+    "M1-DEMAND": {
+      "sourceLesson": "工作区/单元/M01/B01/lesson.json",
+      "anchor": "M1-DEMAND",
+      "label": "本学习册前置段落 M1-DEMAND",
+      "resolveWithinMainLearningDocument": true,
+      "pageNumber": "由最终主文件渲染后填定"
+    }
+  },
+  "admissionStatus": "候选正文；待非作者独审、主控整改与主文件实际文档验收",
+  "deliveryIntent": "仅主学习册正文；practiceItems为课内检查，不生成训练册或分册",
+  "budget": {
+    "teachingMinutes": [
+      35,
+      50
+    ],
+    "inClassCheckAndAnswerMinutes": [
+      20,
+      30
+    ],
+    "nextDayMinutes": [
+      8,
+      12
+    ],
+    "totalMinutes": [
+      63,
+      92
+    ],
+    "measured": false,
+    "wholeBudgetReconciled": false,
+    "existingPlanOverlap": "原WP02 L05教学25—35分钟、2023整题FIRST/CHECK及DELAY需按实际活动去重，不直接累加本课总数"
+  },
+  "bookSupplementStatus": "本课未新引四书题；按现存定位对目标、配方、输出作去重，无完全匹配题获准。原题及自编配方变体承担当前必要教学检查，四重点单元义务保留。",
+  "sourceRelations": [
+    {
+      "source": "四书首轮补强定位 NICHNOTES-4-1(a)",
+      "relation": "仅两用途预算分配联系；无固定配方、不问原V",
+      "sameOriginProven": false,
+      "selected": false
+    },
+    {
+      "source": "四书首轮补强定位 WU-1.30",
+      "relation": "复合商品方法对照；原函数与复合品定义不同，原问只求复合品需求，不作本课同型或母题",
+      "sameOriginProven": false,
+      "selected": false
+    }
+  ],
+  "sources": {
+    "资料/证据/handbook-assets/pages/exam-six-60.jpg": "639a695da5c5df572ed50b13b8e4af766785e67acd516e3af9d0f66b2db24cb4",
+    "资料/真题/北大软微金融科技经济学真题2018——2023【含答案】.pdf": "cfc343d62962eb2b54cf9d1b26794de0821c5f6acee36d98abcc8a4f9c2eaf04",
+    "工作区/原问分析/2021-2023.json": "57884fe66f957e00e4931d2de347a22d26234776058cead194bc5fc4edc8ff4e",
+    "工作区/课程映射/WP02课程与方法映射.json": "258345a62a1ff1a0ab5de45619cd147e15d26abcd1fc8a53da2d4ed1f3b67d34",
+    "工作区/单元/M01/B01/lesson.json": "4c41b6ab9873591d1bee41c34ee3d4695da149452a2de18acfdffc29b6c40775",
+    "工作区/单元/M01/B02/lesson.json": "dc1b382c05cf764807fabf152b9f7a6207ec6ab438210636a5574ae7cb61ed46",
+    "工作区/单元/M01/B04/lesson.json": "f97ab42d161b4be3b47c90b3aea5d5b4f635ba33a52d177fa25a466c7c9d3497",
+    "工作区/单元/M01/四书首轮补强定位.json": "3461b75d64542f5ba8c0915224c25ee966fdf8e00eb319fd12ea80b50c115483"
+  }
+}

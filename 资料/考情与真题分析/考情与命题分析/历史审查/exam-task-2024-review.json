@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "draft-not-adopted",
+  "scope": "2024现有真题原问题面任务分析；9道完整题面与1项原题不可核。并非教学内容/整模块/全册验收。",
+  "method": "逐张实看9张现有原题页图；为确认无题干的条目仅定点渲染查看PDF12、13两页。只提取原题问法、条件和输出，参考解析不自动作为正确性证据。",
+  "planClauses": [
+    "031",
+    "032",
+    "033",
+    "034",
+    "035",
+    "036",
+    "037",
+    "038",
+    "039",
+    "053",
+    "054",
+    "055",
+    "056",
+    "057",
+    "058",
+    "059"
+  ],
+  "sourceFile": "831经济综合相关资料/北大软微金融科技经济学真题2024【含答案】.pdf",
+  "sourceFileSha256": "f5e62ae29d181e390513f9fc89d1856345897c71fb5d5f9cdea78bf4b46b6bf0",
+  "questions": [
+    {
+      "id": "index-2024-micro-1",
+      "year": 2024,
+      "subject": "micro",
+      "number": "一",
+      "source": "exam2024",
+      "sourcePage": 1,
+      "title": "三商品凸效用的全局最优消费量",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 1,
+          "image": "handbook-assets/pages/exam2024-1.jpg",
+          "sha256": "f53016f56cefaca8ee5132f7e70876243f37f4fdecc51b49a1204e817d097330",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "U(x,y,z)=x²+3y²+8z²",
+        "商品x、y、z价格分别为1、2、4",
+        "收入16",
+        "所求是最优选择下三种商品消费量"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "在三商品预算约束下求全局最优消费组合",
+          "outputs": [
+            "x*、y*、z*全部消费量"
+          ],
+          "conditions": [
+            "效用是三种数量平方的正权重和",
+            "x+2y+4z≤16；非负商品数量为经济学模型域，教学时须说明其身份",
+            "不能以驻点一阶条件等同最大值"
+          ],
+          "model": [
+            "预算集上的效用最大化",
+            "凸目标的预算单纯形角点比较"
+          ],
+          "tools": [
+            "预算截距",
+            "可行顶点代回比较",
+            "全局最优性而非仅局部二阶条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "在三商品预算约束下求全局最优消费组合",
+          "globalMethodCheck": "U为严格凸函数；对非负预算单纯形可用凸组合上界证明最大值取顶点，比较三顶点效用256、192、128。此独立检查仅用于任务识别，非正式带做采纳。"
+        }
+      ],
+      "questionType": [
+        "计算",
+        "条件识别",
+        "全局最优化"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "与普通凹效用内点选择共享预算工具，但最终步骤和全局保证不同；作为同一消费选择任务的凸效用条件变体，不因三商品单独开学科模块。",
+        "原卷无分小问，消费量三输出不能拆成三道原小问。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-micro-2",
+      "year": 2024,
+      "subject": "micro",
+      "number": "二",
+      "source": "exam2024",
+      "sourcePage": 2,
+      "title": "严格风险厌恶者的公平保险金额",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 2,
+          "image": "handbook-assets/pages/exam2024-2.jpg",
+          "sha256": "ff1ebf7fb25731e565eec1a2106cbee173594a2867cea4270c1425b06394ff37",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "严格风险厌恶者具有冯诺依曼效用U(W)",
+        "初始财富W0",
+        "事故损失m，发生概率π",
+        "保险公司提供公平保费，单位资产投保费率p",
+        "求最优投保金额"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "在公平保险费率下求严格风险厌恶者最优投保金额",
+          "outputs": [
+            "最优投保金额及其适用条件"
+          ],
+          "conditions": [
+            "发生事故财富W0-m+(1-p)x",
+            "不发生事故财富W0-px",
+            "公平保费p=π由零期望赔付成本解释",
+            "严格风险厌恶须体现严格凹期望效用；概率和财富定义域/允许保险量在解前说明，题干未写的边界不可偷作原给定条件"
+          ],
+          "model": [
+            "两状态期望效用",
+            "公平保险与风险分担"
+          ],
+          "tools": [
+            "两状态财富表",
+            "期望效用最大化或Jensen不等式",
+            "全额保险/边界检查"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "在公平保险费率下求严格风险厌恶者最优投保金额",
+          "independentCheck": "若0<π<1且x=m可行，公平保险保持期望财富不变，严格凹效用唯一偏好两状态财富相同，因此x*=m。退化概率/额外约束需另核而非扩大唯一性。"
+        }
+      ],
+      "questionType": [
+        "计算",
+        "证明依据"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "主归风险选择学习组，不是逆向选择/道德风险：原题未给私人信息、隐藏行动或激励相容约束。",
+        "与风险资产投资均使用期望效用，但最终任务、状态财富和决策变量不同，仅可方法对照，不能直接称同构。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-micro-3",
+      "year": 2024,
+      "subject": "micro",
+      "number": "三",
+      "source": "exam2024",
+      "sourcePage": 4,
+      "title": "竞争与垄断消费者剩余及利润比例",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 4,
+          "image": "handbook-assets/pages/exam2024-4.jpg",
+          "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "需求q=p^α，α<-1",
+        "平均成本与边际成本均为c",
+        "考虑完全竞争市场与垄断市场",
+        "CS_c与CS_m分别为竞争/垄断消费者剩余",
+        "π_m为垄断厂商利润"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "计算竞争与垄断消费者剩余之比",
+          "outputs": [
+            "CS_c/CS_m"
+          ],
+          "conditions": [
+            "α<-1同时保证需求向下且消费者剩余反常积分收敛",
+            "完全竞争p_c=c",
+            "垄断最优需要MR=MC及合法正价格数量",
+            "价格、成本正值等积分/经济域在教学中须注明而非伪作原文"
+          ],
+          "model": [
+            "完全竞争定价",
+            "常弹性需求垄断",
+            "消费者剩余积分"
+          ],
+          "tools": [
+            "反需求与边际收益",
+            "幂函数反常积分",
+            "比例化简"
+          ],
+          "moduleCandidates": [
+            "model-micro-05",
+            "model-micro-02",
+            "model-micro-04"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "计算竞争与垄断消费者剩余之比",
+          "marksFromStem": 8
+        },
+        {
+          "label": "2",
+          "task": "计算垄断利润与竞争消费者剩余之比",
+          "outputs": [
+            "π_m/CS_c"
+          ],
+          "conditions": [
+            "使用同一需求、c与α",
+            "利润按(p_m-c)q_m计算，不能误用垄断CS作分母"
+          ],
+          "model": [
+            "垄断利润",
+            "竞争消费者剩余"
+          ],
+          "tools": [
+            "垄断最优价格数量",
+            "利润计算",
+            "分母口径核对"
+          ],
+          "moduleCandidates": [
+            "model-micro-05",
+            "model-micro-02"
+          ],
+          "dependencies": [
+            "第1问求解过程中的垄断价格数量与竞争CS可复用；第1问的比值结果本身不足以直接交第2问。"
+          ],
+          "teachingTaskCandidate": "计算垄断利润与竞争消费者剩余之比",
+          "marksFromStem": 7
+        }
+      ],
+      "questionType": [
+        "计算",
+        "市场结构对照",
+        "福利比例组合"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "整题主链为竞争/垄断价格数量→两种CS与利润→两个指定比值；仅练消费者剩余无法覆盖整题。",
+        "两个输出比值不能倒置。源参考解旁的“相似度”不是经核母题证据。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-micro-4",
+      "year": 2024,
+      "subject": "micro",
+      "number": "四",
+      "source": "exam2024",
+      "sourcePage": 6,
+      "title": "纯公共品最优供给、私人供给与受益分税",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 6,
+          "image": "handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "甲需求q1=10-P，乙需求q2=20-P",
+        "完全公共品；一旦生产对所有消费者有用",
+        "每单位生产成本12"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "求纯公共品社会最优供给量",
+          "outputs": [
+            "社会最优总产量"
+          ],
+          "conditions": [
+            "同一公共品数量供两人使用",
+            "按正支付意愿垂直加总，需保留分段范围",
+            "单位边际成本12"
+          ],
+          "model": [
+            "Samuelson公共品供给条件"
+          ],
+          "tools": [
+            "反需求",
+            "分段垂直加总",
+            "合法区间检查"
+          ],
+          "moduleCandidates": [
+            "model-micro-09"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "求纯公共品社会最优供给量",
+          "marksFromStem": 5
+        },
+        {
+          "label": "2",
+          "task": "求私人市场提供公共品的产量",
+          "outputs": [
+            "私人供给下总产量"
+          ],
+          "conditions": [
+            "私人提供与公共享用区别",
+            "原题未详写私人提供机制；自愿贡献纳什解释需要明确标注模型解释，而非原文新条件"
+          ],
+          "model": [
+            "公共品自愿贡献与搭便车"
+          ],
+          "tools": [
+            "个人净收益最大化",
+            "反应函数",
+            "非负贡献与边界"
+          ],
+          "moduleCandidates": [
+            "model-micro-09",
+            "model-micro-06"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "求私人市场提供公共品的产量",
+          "marksFromStem": 5
+        },
+        {
+          "label": "3",
+          "task": "为社会最优公共品配置按受益分担的税额",
+          "outputs": [
+            "甲应承担税额",
+            "乙应承担税额"
+          ],
+          "conditions": [
+            "政府税收使数量达到第1问的社会最优值",
+            "税收由甲乙按其受到的效用分配",
+            "应核税额总和覆盖生产成本，需明确按边际受益还是总受益解释"
+          ],
+          "model": [
+            "公共品融资",
+            "Lindahl或受益原则的不同口径"
+          ],
+          "tools": [
+            "受益度量",
+            "税收预算平衡",
+            "比例分配与边际价格辨析"
+          ],
+          "moduleCandidates": [
+            "model-micro-09"
+          ],
+          "dependencies": [
+            "第1问社会最优产量→生产总成本及两人受益→第3问税额。第2问用于效率对照，并非第3问数值必需输入。"
+          ],
+          "teachingTaskCandidate": "为社会最优公共品配置按受益分担的税额",
+          "marksFromStem": 5
+        }
+      ],
+      "questionType": [
+        "计算",
+        "公共品福利与筹资组合"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [
+        "第3问“根据其受到的效用分配税收”可能指边际受益个性化税价或总受益比例；原参考解析本身提到两种理解。正式教学须保留歧义，说明各解释，不能无解释唯一断言。",
+        "第2问私供机制未在题干展开，教学如采用自愿贡献同时纳什，须标明解释并检查结果合法。"
+      ],
+      "classificationNotes": [
+        "公共品总需求纵向加总；不能借私人物品横向加总工具直接替代。",
+        "第3问两人税额共同构成一个不可分输出组，不分裂成两原小问。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-micro-5",
+      "year": 2024,
+      "subject": "micro",
+      "number": "五",
+      "source": "exam2024",
+      "sourcePage": 10,
+      "title": "两阶段报告税机制能否实现外部性效率",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 10,
+          "image": "handbook-assets/pages/exam2024-10.jpg",
+          "sha256": "3b840e46bca95159407ea753f820379498b55fec39f009ff85acabe0c3e2dc33",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "两企业A、B分别生产x与y",
+        "A：x=f(l1)，产品x价格p，成本C1(x)",
+        "B：y=f(l2,x)，l2为生产要素",
+        "B处理A给其外部性所需成本C2(x)",
+        "两企业对外部性影响有完全信息；政府知道外部性却不知道其大小",
+        "第一阶段A、B各报庇古税t_x、t_y",
+        "第二阶段A选择x，对A征收t_y x，向B补偿t_x x",
+        "当t_x≠t_y时分别对两企业处罚(t_x-t_y)²；相等时零罚",
+        "说明方案是否有效"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "判定报告税与罚金机制是否实施有效率外部性产量",
+          "outputs": [
+            "机制均衡的产量/税率条件及推导",
+            "社会有效率条件",
+            "二者比较所得有效性判断及成立边界"
+          ],
+          "conditions": [
+            "A缴纳对方报告税率t_y，B收到t_x补偿，不能交换",
+            "第一阶段报告、第二阶段A选x的实际顺序必须保留",
+            "B的产出函数含x；处理成本C2(x)和生产收益均须交代，不能静默删除",
+            "若用可微内点一阶条件须给存在、可行、最优性及x对税率响应非零等条件",
+            "不得把政府不知道外部性大小改成企业不知道"
+          ],
+          "model": [
+            "外部性与社会规划",
+            "两阶段机制/子博弈分析",
+            "税收补偿与报告激励"
+          ],
+          "tools": [
+            "逆向归纳",
+            "利润/社会目标列式",
+            "对报告变量求导",
+            "均衡条件与社会条件对照"
+          ],
+          "moduleCandidates": [
+            "model-micro-09",
+            "model-micro-06"
+          ],
+          "dependencies": [
+            "第二阶段税率t_y→A产量反应x*(t_y)→第一阶段报告激励→与社会最优比较。不能把报告税直接设为外部边际成本作为结论前提。"
+          ],
+          "teachingTaskCandidate": "判定报告税与罚金机制是否实施有效率外部性产量"
+        }
+      ],
+      "questionType": [
+        "证明",
+        "机制效率评价",
+        "真实组合"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [
+        "原题保留y=f(l2,x)但未给B生产要素成本等细节；参考解析随后假定/论证可忽略B产出收益，PDF12相似题也明确说原题未说明可忽略。不能把改编题的可忽略收益条件回填原题；正式解需独立核完整外部效应或明确不足。",
+        "一般函数未给全局凹性、报告空间与均衡存在条件，不能仅两条FOC声称任意条件下全局实施。"
+      ],
+      "classificationNotes": [
+        "政府不掌握外部性大小带来机制设计需求，但两企业对外部性完全信息；不能归成消费者逆向选择。",
+        "完整长解应由跨博弈与外部性比较的组合责任页承接，工具仅按需调用。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-macro-1",
+      "year": 2024,
+      "subject": "macro",
+      "number": "一",
+      "source": "exam2024",
+      "sourcePage": null,
+      "title": "原问题面当前不可核",
+      "status": "original-stem-unavailable-not-analyzed",
+      "pageEvidence": [],
+      "originalConditions": [],
+      "subquestions": [],
+      "questionType": [
+        "未核"
+      ],
+      "originalMarks": null,
+      "originalGraphRequirement": null,
+      "openIssues": [
+        "现有索引无题干页；已定点实看本卷PDF12与13：PDF12为微观第五题参考解尾及相似题，PDF13为宏观第一题参考解尾及相似练习。没有原题及完整要求。不能从相似练习或残存解析恢复一题当作核定原问。"
+      ],
+      "classificationNotes": [
+        "参考解涉及税收与消费、借贷约束、代际关心，只能登记局部主题线索，不据此填写原问题型、小问、分值或全部输出。"
+      ],
+      "contentTeachingApproved": false,
+      "partialEvidence": [
+        {
+          "page": 12,
+          "image": "tmp/qa/exam-task2024/pdf-page-12.png",
+          "sha256": "60e515c47fe3e2575751e49a473c83a9888a5d3021d4c73d4efe4f29d70abb3c",
+          "viewed": true
+        },
+        {
+          "page": 13,
+          "image": "tmp/qa/exam-task2024/pdf-page-13.png",
+          "sha256": "4df711e25988dc35a506c6f228622d229bd6ab417a9f28f1e2dd40bd86bca4a8",
+          "viewed": true
+        }
+      ]
+    },
+    {
+      "id": "index-2024-macro-2",
+      "year": 2024,
+      "subject": "macro",
+      "number": "二",
+      "source": "exam2024",
+      "sourcePage": 14,
+      "title": "内生所得税条件下IS曲线斜率比较",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 14,
+          "image": "handbook-assets/pages/exam2024-14.jpg",
+          "sha256": "230e493ca25ed6cb7746174def2dc58c043be6d8b37195361a3f98d231c1f262",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "传统IS：Y=C(Y-T)+I(i)+G",
+        "0<C′(Y-T)<1，I′(i)<0，传统税收外生给定",
+        "现改为T=T(Y)，T′(Y)>0",
+        "1-C′(Y-T)(1-T′(Y))>0",
+        "问T(Y)增加相较税收外生给定时IS更陡峭还是更平缓"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "比较内生所得税与外生税收的IS曲线斜率",
+          "outputs": [
+            "两种税收设定下IS斜率或其比较依据",
+            "更陡/更平缓的结论与比较口径"
+          ],
+          "conditions": [
+            "保持政府购买G外生",
+            "使用题给C′、I′及正分母条件",
+            "横轴Y、纵轴i的斜率di/dY；若用逆斜率必须转回图形口径",
+            "须说明在共同局部C′、I′基准比较，不能把不同均衡点任意函数的导数当作相同常数"
+          ],
+          "model": [
+            "含内生税收的IS",
+            "自动稳定器"
+          ],
+          "tools": [
+            "全微分/隐函数求导",
+            "斜率符号与绝对值比较"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "比较内生所得税与外生税收的IS曲线斜率"
+        }
+      ],
+      "questionType": [
+        "证明依据",
+        "比较静态"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "原题不是求财政乘数，也不是直接比较IS位置；所得税函数变化使可支配收入随Y的导数改变。",
+        "无原文要求画图；教学可配坐标图说明但不得计为原问要求。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-macro-3",
+      "year": 2024,
+      "subject": "macro",
+      "number": "三",
+      "source": "exam2024",
+      "sourcePage": 16,
+      "title": "贸易保护在两种汇率制度下的Y、汇率和NX",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 16,
+          "image": "handbook-assets/pages/exam2024-16.jpg",
+          "sha256": "e6d8d6bb4fea6679af631dcd07137686e637d19a35ef045340ec8f2e17b8e0b4",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "小型开放经济IS*：Y=C(Y-T)+I(r*)+NX(e)+G",
+        "r*世界利率",
+        "LM*：M/P=L(r*,Y)",
+        "经济实施贸易保护政策"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "分析浮动汇率下贸易保护效果",
+          "outputs": [
+            "总产出Y变化",
+            "汇率e变化",
+            "贸易余额NX变化"
+          ],
+          "conditions": [
+            "浮动汇率",
+            "小型开放经济与世界利率r*给定",
+            "贸易保护改变净出口函数位置，不把原NX(e)曲线沿线移动与函数移位混淆",
+            "需说明e升值/贬值的标价方向；短期价格、资本流动等MF常用条件若采用须标明模型假设"
+          ],
+          "model": [
+            "Mundell-Fleming浮动汇率"
+          ],
+          "tools": [
+            "IS*—LM*联立/图形",
+            "外生制度与内生变量辨析",
+            "净出口反馈"
+          ],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "分析浮动汇率下贸易保护效果",
+          "marksFromStem": 9
+        },
+        {
+          "label": "(2)",
+          "task": "分析固定汇率下贸易保护效果",
+          "outputs": [
+            "总产出Y变化",
+            "汇率e变化",
+            "贸易余额NX变化"
+          ],
+          "conditions": [
+            "固定汇率承诺",
+            "货币供给为维持汇率而调整",
+            "其余题给IS*、LM*结构一致，不能同时固定M与e而无调整机制"
+          ],
+          "model": [
+            "Mundell-Fleming固定汇率"
+          ],
+          "tools": [
+            "汇率锚定",
+            "货币供给内生调整",
+            "均衡净出口核算"
+          ],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "分析固定汇率下贸易保护效果",
+          "marksFromStem": 6
+        }
+      ],
+      "questionType": [
+        "政策分析",
+        "制度条件变体"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "两个原小问是同一最终任务在制度条件下的变体，共用主模型；不因两种汇率各开主任务。",
+        "每问三项输出必须全部保留；只说产出或只说升值不足以覆盖原问。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-macro-4",
+      "year": 2024,
+      "subject": "macro",
+      "number": "四",
+      "source": "exam2024",
+      "sourcePage": 18,
+      "title": "货币增加的价格产出、失业和实际利率短长期传导",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 18,
+          "image": "handbook-assets/pages/exam2024-18.jpg",
+          "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "中央银行计划增加10%货币供给",
+        "货币流通速度不变"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "分析货币扩张对短长期价格水平与总产出影响",
+          "outputs": [
+            "短期价格水平变化",
+            "短期总产出变化",
+            "长期价格水平变化",
+            "长期总产出变化"
+          ],
+          "conditions": [
+            "货币供给增加10%且V不变",
+            "区分短期价格刚性/上倾SRAS与长期潜在产出给定的模型假设",
+            "原题未给SRAS参数，不编造短期百分比精确值"
+          ],
+          "model": [
+            "AD-AS",
+            "数量方程MV=PY"
+          ],
+          "tools": [
+            "冲击→AD→短长期均衡",
+            "货币中性边界"
+          ],
+          "moduleCandidates": [
+            "model-macro-08",
+            "model-macro-05"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "分析货币扩张对短长期价格水平与总产出影响",
+          "marksFromStem": 5
+        },
+        {
+          "label": "(2)",
+          "task": "用奥肯定律分析货币扩张对短长期失业率影响",
+          "outputs": [
+            "短期失业率变化",
+            "长期失业率变化"
+          ],
+          "conditions": [
+            "明确要求利用奥肯定律",
+            "需把第1问产出缺口/产出变化准确转成失业变化",
+            "未给奥肯系数和初始缺口，不凭空给失业率百分点"
+          ],
+          "model": [
+            "Okun定律",
+            "短期产出就业联动"
+          ],
+          "tools": [
+            "输出交接",
+            "方向/单位辨析"
+          ],
+          "moduleCandidates": [
+            "model-macro-04",
+            "model-macro-08"
+          ],
+          "dependencies": [
+            "第(1)问短长期产出相对潜在产出变化→奥肯关系→失业率变化。"
+          ],
+          "teachingTaskCandidate": "用奥肯定律分析货币扩张对短长期失业率影响",
+          "marksFromStem": 5
+        },
+        {
+          "label": "(3)",
+          "task": "分析货币扩张对短长期实际利率影响",
+          "outputs": [
+            "短期实际利率变化",
+            "长期实际利率变化"
+          ],
+          "conditions": [
+            "原题问实际利率，不是名义利率",
+            "须说明短期价格调整/预期、投资货币需求及长期储蓄投资决定的条件",
+            "一次10%货币存量增加不自动等于永久通胀率提高10个百分点"
+          ],
+          "model": [
+            "IS-LM流动性与价格调整",
+            "长期实际利率与货币中性"
+          ],
+          "tools": [
+            "M/P变化",
+            "名义/实际利率与预期区分",
+            "短长期回收"
+          ],
+          "moduleCandidates": [
+            "model-macro-07",
+            "model-macro-08",
+            "model-macro-05"
+          ],
+          "dependencies": [
+            "第(1)问价格调整决定实际货币余额变化；利率通道须另接模型，不能仅凭奥肯结论推出。"
+          ],
+          "teachingTaskCandidate": "分析货币扩张对短长期实际利率影响",
+          "marksFromStem": 5
+        }
+      ],
+      "questionType": [
+        "综合政策分析",
+        "多模型真实交接"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "整题须交齐价格与产出、失业、实际利率的全部短长期输出及中间传导；不能用一张“货币扩张产出上升”方向表替代。",
+        "原题未要求固定一条SRAS具体形状；参考图中的上倾SRAS不是题干新增条件。"
+      ],
+      "contentTeachingApproved": false
+    },
+    {
+      "id": "index-2024-macro-5",
+      "year": 2024,
+      "subject": "macro",
+      "number": "五",
+      "source": "exam2024",
+      "sourcePage": 21,
+      "title": "含自然失业的索洛稳态与黄金律资本",
+      "status": "stem-reviewed-task-candidate",
+      "pageEvidence": [
+        {
+          "page": 21,
+          "image": "handbook-assets/pages/exam2024-21.jpg",
+          "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+          "viewed": true,
+          "region": "题号起至思路点拨之前的完整原题；原题全部问法均在本页内"
+        }
+      ],
+      "originalConditions": [
+        "Y=K^α[(1-u)L]^(1-α)",
+        "K资本，L劳动，u自然失业率，0<α<1",
+        "劳动力增长率n",
+        "资本折旧率δ",
+        "K点=sY-δK"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求含失业索洛模型稳态人均资本",
+          "outputs": [
+            "稳态人均资本k*"
+          ],
+          "conditions": [
+            "人均以题中L为分母，不能改为每就业工人(1-u)L而不转换",
+            "固定u的稳态条件及可用参数域需说明",
+            "由K动态和L增长导出k动态"
+          ],
+          "model": [
+            "带自然失业参数的Solow"
+          ],
+          "tools": [
+            "人均化",
+            "资本积累差分/微分关系",
+            "稳态非零根及参数边界"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "dependencies": [],
+          "teachingTaskCandidate": "求含失业索洛模型稳态人均资本",
+          "marksFromStem": 5
+        },
+        {
+          "label": "(2)",
+          "task": "分析失业率对稳态人均资本的影响",
+          "outputs": [
+            "稳态k*随u变化的方向和依据"
+          ],
+          "conditions": [
+            "沿用第(1)问同一人均口径",
+            "保持s、n、δ、α等参数不变"
+          ],
+          "model": [
+            "Solow稳态比较静态"
+          ],
+          "tools": [
+            "显函数求导",
+            "符号判断及边界"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "dependencies": [
+            "第(1)问k*(u)→对u求导或直接单调比较。"
+          ],
+          "teachingTaskCandidate": "分析失业率对稳态人均资本的影响",
+          "marksFromStem": 5
+        },
+        {
+          "label": "(3)",
+          "task": "求黄金律人均资本",
+          "outputs": [
+            "黄金律人均资本存量"
+          ],
+          "conditions": [
+            "黄金律最大化稳态人均消费，不是储蓄率给定的普通稳态",
+            "保留就业比例(1-u)对有效人均产出的影响",
+            "人口增长n与折旧δ共同构成维持资本成本"
+          ],
+          "model": [
+            "Solow黄金律"
+          ],
+          "tools": [
+            "稳态消费c=f(k)-(n+δ)k",
+            "边际产出条件",
+            "最大值与参数域"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "dependencies": [
+            "第(1)问人均生产函数与资本维持成本可复用；不直接把给定s稳态当黄金律。"
+          ],
+          "teachingTaskCandidate": "求黄金律人均资本",
+          "marksFromStem": 5
+        }
+      ],
+      "questionType": [
+        "计算",
+        "比较静态",
+        "最优化组合"
+      ],
+      "originalMarks": 15,
+      "originalGraphRequirement": "原题未明确要求作图；解析中配图不能记作原题作图任务",
+      "openIssues": [],
+      "classificationNotes": [
+        "自然失业参数是增长函数的有效劳动条件变体；主归增长，关联失业概念，不能因u关键词将整题转入劳动市场模块。"
+      ],
+      "contentTeachingApproved": false
+    }
+  ],
+  "summary": {
+    "indexedWholeQuestions": 10,
+    "stemReviewedWholeQuestions": 9,
+    "unavailableOriginalStems": 1,
+    "originalPromptGroupsReviewed": 17,
+    "parameterAndQuestionIdentityPreserved": true,
+    "productChanged": false,
+    "textbookPdfFullReadOrExtraction": false
+  },
+  "teachingDecisionCandidates": [
+    {
+      "evidence": [
+        "index-2024-micro-1"
+      ],
+      "action": "消费选择必须教凸效用角点全局比较，和凹效用内点切线区分；同任务设条件变体。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-micro-2"
+      ],
+      "action": "明确风险选择学习组，先教状态财富表和公平保费，再教最优保险；不必先教信息不对称约束。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-micro-3"
+      ],
+      "action": "搭竞争/垄断最优→CS与利润→准确比值的真实组合，CS工具须检查α<-1积分边界。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-micro-4"
+      ],
+      "action": "公共品从垂直加总和分段到私供再到受益分税，区分真实依赖与独立对照，税额歧义保留查证。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-micro-5"
+      ],
+      "action": "外部性机制采用逆向归纳+效率对照；在采纳完整解前独立解决B收益不可静默删除及均衡/内点边界。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-macro-2"
+      ],
+      "action": "IS从题干可支配收入链式求导，比较相同基准斜率，避免套固定税乘数。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-macro-3"
+      ],
+      "action": "开放经济任务用固定/浮动汇率条件变体，三项输出与货币内生机制一起收回。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-macro-4"
+      ],
+      "action": "货币政策综合链连接AD-AS、Okun、IS-LM与长期中性，分短长期收回全部变量，并区分存量变化与增长率。",
+      "status": "candidate-not-approved"
+    },
+    {
+      "evidence": [
+        "index-2024-macro-5"
+      ],
+      "action": "增长任务保留就业比例参数变体，教清人均口径、稳态参数比较和黄金律目标差异。",
+      "status": "candidate-not-approved"
+    }
+  ],
+  "remaining": [
+    "主代理逐项对原题复核后才采纳本分析。",
+    "宏观第一题原问题面及完整要求尚无可核证据，不从解析或相似题编造。",
+    "本文件未检索九书母题、未批准任何母题关系或同构关系。",
+    "本文件未计算九年/六年/三年考频；汇总须先统一问法、模型调用与分值统计口径。",
+    "所有教学行动仍为候选，不代表实际网页已完成。"
+  ]
+}

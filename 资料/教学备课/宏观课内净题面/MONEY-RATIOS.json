@@ -1,0 +1,10 @@
+{
+  "caseId": "MONEY-RATIOS",
+  "identity": "明确教师自编的课内短重建任务；不冒教材原问或新真题",
+  "studentPrompt": "自编，C为公众通货，D为存款，R为准备金，M=C+D>0，B=C+R；采用D>0、α=C/M∈[0,1)、β=R/D≥0且α+β(1−α)>0。求M对B/α/β的关系及在B>0、B与β固定且β<1时α上升的方向。另若只给α=1，能否断定M=B？",
+  "teacherAnswer": "B=[α+β(1−α)]M，M=B/[α+β(1−α)]，C/D=α/(1−α)。B固定、β<1时分母随α升故M降；β1时不变。α1时D0、β无定义，一般B=M+R，额外R0才M=B。",
+  "sourceBasis": "A6-GUIDE/CHANGE/GENERAL当前边界修正覆盖旧未明示处。",
+  "budget": "仅替换当前实施goal已有短接手/撤提示任务，不额外加一轮整题；若另单独执行则需单列活动，不当免费。",
+  "release": "仅发studentPrompt；teacherAnswer与当前goal标题不发。",
+  "independentApproved": false
+}

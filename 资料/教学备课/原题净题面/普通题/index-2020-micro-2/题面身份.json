@@ -1,0 +1,90 @@
+{
+  "questionId": "index-2020-micro-2",
+  "year": 2020,
+  "subject": "micro",
+  "parentQuestion": true,
+  "reserved": false,
+  "scopes": [
+    {
+      "scopeId": "index-2020-micro-2:scope-1",
+      "label": "整题",
+      "outputKeys": [
+        "index-2020-micro-2:scope-1:o1",
+        "index-2020-micro-2:scope-1:o2",
+        "index-2020-micro-2:scope-1:o3"
+      ],
+      "literalRequirement": "求企业的成本函数",
+      "outputs": [
+        {
+          "outputKey": "index-2020-micro-2:scope-1:o1",
+          "requirement": "企业成本函数C(w₁,w₂,w₃,y)"
+        },
+        {
+          "outputKey": "index-2020-micro-2:scope-1:o2",
+          "requirement": "ρ取值下公式成立的域与退化/线性/非凸分支"
+        },
+        {
+          "outputKey": "index-2020-micro-2:scope-1:o3",
+          "requirement": "ρ=0时原式未定义的说明"
+        }
+      ],
+      "wp01Reference": {
+        "analysisFile": "资料/原问分析/2018-2020.json",
+        "entryIndex": 48
+      },
+      "parentPromptFiles": [
+        "普通题\\index-2020-micro-2\\完整净题面.png"
+      ],
+      "locationInParentPrompt": "按原题已有小问标号定位；未编号整题按全部原问；本映射不把完整父题可见记成全部已做。"
+    }
+  ],
+  "status": "作者候选，待独立审查",
+  "studentExposureRecorded": false,
+  "originalConditionsPolicy": "原页像素保真，不将答案推得或采用假设混入题面",
+  "cleanPromptFiles": [
+    "普通题\\index-2020-micro-2\\完整净题面.png"
+  ],
+  "cleanPromptSha256": "3b11946c2a311240b7761ce702f56d8a7ce7ad6c27f00e23743a390a941f2f40",
+  "pixelSize": [
+    1177,
+    229
+  ],
+  "sourceId": "six",
+  "sourceSha256": "cfc343d62962eb2b54cf9d1b26794de0821c5f6acee36d98abcc8a4f9c2eaf04",
+  "clips": [
+    {
+      "sequence": 1,
+      "sourceId": "six",
+      "pdfPage": 27,
+      "rectPoints": [
+        85,
+        553,
+        522,
+        622
+      ],
+      "pixelSize": [
+        1137,
+        181
+      ]
+    }
+  ],
+  "sourceBoundaryReview": "作者已逐段核原页题面/解析边界；89题完成逐张最终PNG原尺寸实看，检查中文、公式上下标分母、首末行与全部原小问；候选待独立审查。",
+  "originalNumber": "二",
+  "upstreamSourceId": "exam-six",
+  "sourceIdentity": "现有含答案重排/整理资料；不是独立官方原卷认证",
+  "authorVisualCheck": {
+    "date": "2026-11-04",
+    "finalIndividualPngOpened": true,
+    "boundSha256": "3b11946c2a311240b7761ce702f56d8a7ce7ad6c27f00e23743a390a941f2f40",
+    "mechanicalCheckIsNotContentApproval": true
+  },
+  "teacherSourceIssuesReference": {
+    "policy": "保持原题像素，不将采用条件/答案纠错写进净题面；数学解释与核答须另包处理。",
+    "wp01Issues": [
+      "参考解把ρ<0并入角点错误风险；原式ρ=0无定义，未经归一化不能擅写为CD。",
+      "答案第28页把ρ<0与ρ>1一并称非拟凹角点，ρ<0时提升为ρ次幂是递减变换，不能按其符号照搬。",
+      "成本目标行将复合价格误排w₁+w₂，应为w₂+w₃；原题无编号，不把答案<1><2><3>新增小问。",
+      "ρ=0原式未定义，未作规范化不能直接赋CD极限；须明确参数适用范围而非伪造题面。"
+    ]
+  }
+}

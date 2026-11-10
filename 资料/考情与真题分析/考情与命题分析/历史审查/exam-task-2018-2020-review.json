@@ -1,0 +1,3283 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "draft-not-adopted",
+  "scope": "2018—2020年现有真题资料题面任务分析；仅候选，不批准教学或模块完成",
+  "source": "exam-six",
+  "sourceFile": "831经济综合相关资料/北大软微金融科技经济学真题2018——2023【含答案】.pdf",
+  "sourceCaveat": "资料为带参考解析的题目重排本，不是独立官方原卷；只把实际标出的问句列为原小问，不把参考答案步骤当问句。",
+  "yearsCompleted": [
+    2018,
+    2019,
+    2020
+  ],
+  "remainingYears": [],
+  "questions": [
+    {
+      "id": "index-2018-micro-1",
+      "year": 2018,
+      "subject": "micro",
+      "number": "一",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 3,
+          "image": "handbook-assets/pages/exam-six-3.jpg",
+          "sha256": "cd220f01fe8d6847dc73c5f4ed733e16684f040ba1336680b9c62e8b72ebc3ef",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 4,
+          "image": "handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "U=(x−a)^β(y−b)^γ(z−c)^η；三商品价格；m>pₓa+pᵧb+p_zc",
+        "原题图未明确指数正值与连续数量域；内点CD推导必须另说明标准适用条件，不写成题面显给"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "解释最低消费参数的经济含义",
+          "outputs": [
+            "a、b、c各自的经济含义"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "平移CD/最低生活量",
+          "tools": [],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释最低消费参数的经济含义",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "说明指数和归一化为何不改变选择",
+          "outputs": [
+            "可作β+γ+η=1假设的理由",
+            "对应严格递增变换及其条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "序数效用表示",
+          "tools": [
+            "单调变换"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "说明指数和归一化为何不改变选择",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "在指数和为1下求三商品需求与间接效用",
+          "outputs": [
+            "x*、y*、z*",
+            "代回原效用的V(pₓ,pᵧ,p_z,m)"
+          ],
+          "moduleCandidates": [
+            "model-micro-01",
+            "model-micro-02"
+          ],
+          "model": "Stone–Geary/平移CD",
+          "tools": [
+            "剩余收入换元",
+            "约束最优化"
+          ],
+          "conditions": [
+            "β+γ+η=1"
+          ],
+          "constraints": [
+            "β+γ+η=1"
+          ],
+          "dependencies": [
+            "（1）参数口径",
+            "（2）归一化"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "在指数和为1下求三商品需求与间接效用",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（4）",
+          "task": "判断间接效用的齐次次数",
+          "outputs": [
+            "零次或一次的判断及全部价格收入共同缩放检验"
+          ],
+          "moduleCandidates": [
+            "model-micro-02"
+          ],
+          "model": "间接效用齐次性",
+          "tools": [
+            "共同缩放"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（3）V"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "判断间接效用的齐次次数",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "计算＋解释＋性质检验组合",
+      "openIssues": [
+        "资料第3页z需求分母误排为pₓ；第4页V系数误排为a^βb^γc^η，应独立验算后修正，不能照抄。",
+        "归一化改变效用数值刻度；（3）要求按其明确假设作答，不能跨刻度替代。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-micro-2",
+      "year": 2018,
+      "subject": "micro",
+      "number": "二",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 4,
+          "image": "handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "两分厂总产出y₁+y₂=y，y_i≥0",
+        "三组成本依次为(y₁²/4,y₂)、(√y₁,4√y₂)、(y₁²,2y₂²)"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "由一凸一次成本求分厂配置和总成本函数",
+          "outputs": [
+            "满足非负条件的最小总成本C(y)，包括切换区间"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "多工厂成本分配",
+          "tools": [
+            "边际成本比较",
+            "一元凸最小化"
+          ],
+          "conditions": [
+            "c₁=y₁²/4，c₂=y₂"
+          ],
+          "constraints": [
+            "c₁=y₁²/4，c₂=y₂"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由一凸一次成本求分厂配置和总成本函数",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "由递减边际成本判断集中生产并求总成本",
+          "outputs": [
+            "最小总成本函数及端点比较依据"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "凹成本的端点最小化",
+          "tools": [
+            "全域端点比较"
+          ],
+          "conditions": [
+            "c₁=√y₁，c₂=4√y₂"
+          ],
+          "constraints": [
+            "c₁=√y₁，c₂=4√y₂"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由递减边际成本判断集中生产并求总成本",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "由两凸成本求最小总成本",
+          "outputs": [
+            "总成本函数及最优分配依据"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "凸成本分配",
+          "tools": [
+            "联立边际成本",
+            "预算式消元"
+          ],
+          "conditions": [
+            "c₁=y₁²，c₂=2y₂²"
+          ],
+          "constraints": [
+            "c₁=y₁²，c₂=2y₂²"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由两凸成本求最小总成本",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "同材料三种成本变体",
+      "openIssues": [
+        "三问彼此并列，不因多问自动设真实组合。",
+        "资料（1）把边际成本递增称递减；（2）不宜只比不同产量下边际成本，需比较总成本或凹函数端点。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-micro-3",
+      "year": 2018,
+      "subject": "micro",
+      "number": "三",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 4,
+          "image": "handbook-assets/pages/exam-six-4.jpg",
+          "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 5,
+          "image": "handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "两人各选[0,100]数字",
+        "和≤100时各得所报数；和>100时两人均得0",
+        "题面未明确整数/实数；默认连续动作须注明"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "用纳什均衡定义确定并解释均衡",
+          "outputs": [
+            "候选均衡及逐人单边偏离检验"
+          ],
+          "moduleCandidates": [
+            "model-micro-06"
+          ],
+          "model": "同时行动完全信息博弈",
+          "tools": [
+            "最佳反应",
+            "分段收益"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "用纳什均衡定义确定并解释均衡",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "检查是否还有其他均衡并解释",
+          "outputs": [
+            "对未列区域与端点逐项检查",
+            "是否存在其他均衡的理由"
+          ],
+          "moduleCandidates": [
+            "model-micro-06"
+          ],
+          "model": "非严格纳什均衡",
+          "tools": [
+            "边界与零收益偏离"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）候选范围"
+          ],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "检查是否还有其他均衡并解释",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "均衡穷尽与解释",
+      "openIssues": [
+        "资料断言没有其他均衡有漏项风险：(100,100)双方现得0，任一单改也不能严格提高，属弱纳什均衡。公平(50,50)已在和100集合内，不是新增均衡种类。",
+        "混合均衡是否纳入原问需说明所审范围，不能把未研究混合分支写全体均衡已穷尽。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-micro-4",
+      "year": 2018,
+      "subject": "micro",
+      "number": "四",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 5,
+          "image": "handbook-assets/pages/exam-six-5.jpg",
+          "sha256": "016a9261e4bac6d009334cd64978b336363a098d002d5b17ff46b2675de1c5cf",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 6,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-6.png",
+          "sha256": "db29761d4d18fa892a881145ef60766fef855cda8b61c506b774ff540840e894",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 7,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-7.png",
+          "sha256": "b87fd61114e9090f9fa573a5eb8e6863085ea9070380bb9aedd543fa83d20747",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 8,
+          "image": "handbook-assets/pages/exam-six-8.jpg",
+          "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "风险厌恶经理u(x)=−e^(−ρx)，风险中性股东v(y)=y",
+        "努力成本c(a)=a²/2，利润π=a+θ，θ~N(0,σ²)",
+        "线性薪酬S(π)=bπ+F；保留效用−e^(−ρx₀)",
+        "题面行末ρσ²<1、F>0等排版紧连，合同可行限制需保留原图查证"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "解释CARA效用参数ρ",
+          "outputs": [
+            "ρ的经济含义及风险厌恶方向"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "绝对风险厌恶",
+          "tools": [
+            "−u″/u′"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释CARA效用参数ρ",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "由经理净财富分布求确定性等值",
+          "outputs": [
+            "从u(CE)=E[u(X)]得到CE_A",
+            "区分工资、努力成本、均值及方差"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "CARA正态确定性等值",
+          "tools": [
+            "期望",
+            "正态指数矩/配方"
+          ],
+          "conditions": [
+            "X=S(π)−c(a)"
+          ],
+          "constraints": [
+            "X=S(π)−c(a)"
+          ],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由经理净财富分布求确定性等值",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "求风险中性股东的确定性等值",
+          "outputs": [
+            "CE_p与期望净收益"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "风险中性确定性等值",
+          "tools": [
+            "线性期望"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求风险中性股东的确定性等值",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（4）",
+          "task": "描述薪酬设计的优化目标和约束",
+          "outputs": [
+            "股东选择变量与最大化目标",
+            "经理参与约束",
+            "经理努力激励相容约束"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "隐藏行动委托代理",
+          "tools": [
+            "参与约束",
+            "嵌套最优化"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（2）CE_A",
+            "（3）CE_p"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "描述薪酬设计的优化目标和约束",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（5）",
+          "task": "求最优线性激励合同",
+          "outputs": [
+            "最优b与F及约束满足/边界检查"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "线性CARA正态代理",
+          "tools": [
+            "经理最佳反应",
+            "参与约束代入",
+            "一元最大化"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（4）设计问题"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求最优线性激励合同",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（6）",
+          "task": "给出最优合同下经理努力",
+          "outputs": [
+            "a*及对合同最优方案的代回"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "最优努力实施",
+          "tools": [
+            "最佳反应代回"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（5）最优b"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "给出最优合同下经理努力",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "风险选择→合约约束→合同与努力的真实组合",
+      "openIssues": [
+        "资料将货币确定性等值与负指数保留效用直接比较，单位和效用刻度错位；IR应在同一刻度处理。",
+        "F>0限制可能影响通常无约束线性合同最优，不能忽略；原文限制须主代理复核。",
+        "第5页正文财富符号x/s混用属资料疑点，不自行悄改题面。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-micro-5",
+      "year": 2018,
+      "subject": "micro",
+      "number": "五",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 8,
+          "image": "handbook-assets/pages/exam-six-8.jpg",
+          "sha256": "baad8f43fe89219efec73f02def7ff197c9092576d0987141e682a34d74abcc4",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "政策语境为住房居住属性、多主体供给、多渠道保障、租购并举",
+        "明确要求用供给与需求原理解释"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "用供求机制解释住房制度政策",
+          "outputs": [
+            "需求侧与供给侧机制",
+            "住房租赁与购买市场的联系",
+            "将机制返回政策目标并说明条件边界"
+          ],
+          "moduleCandidates": [
+            "model-micro-04"
+          ],
+          "model": "市场供求与政策论述",
+          "tools": [
+            "供求移动",
+            "替代市场机制"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "用供求机制解释住房制度政策",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "政策解释单问",
+      "openIssues": [
+        "资料长答编号（1）（2）是答案组织，不应新增为原小问。",
+        "不将资料“不必准备”“只考一年”当考情结论，也不把住房需求大说成价格高于市场均衡的已证事实。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-macro-1",
+      "year": 2018,
+      "subject": "macro",
+      "number": "一",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 9,
+          "image": "handbook-assets/pages/exam-six-9.jpg",
+          "sha256": "d799305dbf4755caade8ee8d5ad97842f11539845f7c129dd85ad126e14a5849",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 10,
+          "image": "handbook-assets/pages/exam-six-10.jpg",
+          "sha256": "a60ba4d38ddc97ccf2d84778d9772e1443fd7b269c2987cb02c94ce8b5dc312d",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "题面给持久收入理论与理性预期成立"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "解释消费变化为何随机游走",
+          "outputs": [
+            "消费变化不可预测的逻辑",
+            "新信息如何修正持久收入与消费"
+          ],
+          "moduleCandidates": [
+            "model-macro-09"
+          ],
+          "model": "持久收入＋理性预期",
+          "tools": [
+            "条件预期",
+            "信息更新"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释消费变化为何随机游走",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "理论说明单问",
+      "openIssues": [
+        "严格随机游走结果还依赖效用/利率等条件；题面简述不能推广到全部理性跨期模型。",
+        "不可把资料后附生命周期对照当原问输出。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-macro-2",
+      "year": 2018,
+      "subject": "macro",
+      "number": "二",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 10,
+          "image": "handbook-assets/pages/exam-six-10.jpg",
+          "sha256": "a60ba4d38ddc97ccf2d84778d9772e1443fd7b269c2987cb02c94ce8b5dc312d",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 11,
+          "image": "handbook-assets/pages/exam-six-11.jpg",
+          "sha256": "63337b48e9b7c47df19a01e8754efe3074bdb9cfa63d4587868cfea7931a4653",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "中国名义利率5%，美国2%",
+        "两国实际利率相同；购买力平价成立"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "用费雪关系说明两国预期通胀",
+          "outputs": [
+            "两国预期通胀之差及可识别范围"
+          ],
+          "moduleCandidates": [
+            "model-macro-05",
+            "model-macro-06"
+          ],
+          "model": "费雪方程",
+          "tools": [
+            "相减消去共同实际利率"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "用费雪关系说明两国预期通胀",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "判断跨币种借低存高能否无风险赚差价",
+          "outputs": [
+            "计划可行性",
+            "汇率变化对本币/外币收益的抵消及假设"
+          ],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "model": "PPP与国际收益换算",
+          "tools": [
+            "汇率口径",
+            "同币种回报比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）通胀差"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "判断跨币种借低存高能否无风险赚差价",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "货币利率→开放收益比较",
+      "openIssues": [
+        "共同实际利率未知时不能确定两国各自通胀绝对值。",
+        "资料第11页将汇率变化写2%且混用名义利率/汇率，不能照抄；近似与精确复利也应区分。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-macro-3",
+      "year": 2018,
+      "subject": "macro",
+      "number": "三",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 11,
+          "image": "handbook-assets/pages/exam-six-11.jpg",
+          "sha256": "63337b48e9b7c47df19a01e8754efe3074bdb9cfa63d4587868cfea7931a4653",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "题干仅要求建立并解释鲍莫尔—托宾模型，没有给数值"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "建立现金管理成本最小化模型并解释",
+          "outputs": [
+            "定义支出、取款次数、固定交易成本和利率",
+            "列总成本并求最优取款/平均货币余额",
+            "解释机会成本与交易成本权衡及边界"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "鲍莫尔—托宾交易货币需求",
+          "tools": [
+            "平均库存",
+            "一元最小化"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "建立现金管理成本最小化模型并解释",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "模型建立与经济解释单问",
+      "openIssues": [
+        "答案中的Y、F、i与均匀支出是模型建构设定，应标建模假设而非伪装题干给定。",
+        "连续最优次数与整数次数/至少一次边界需分开；参考答案仅给连续公式不够全边界。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-macro-4",
+      "year": 2018,
+      "subject": "macro",
+      "number": "四",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 11,
+          "image": "handbook-assets/pages/exam-six-11.jpg",
+          "sha256": "63337b48e9b7c47df19a01e8754efe3074bdb9cfa63d4587868cfea7931a4653",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 12,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-12.png",
+          "sha256": "deada3e5c7b6ba47e8d717772165d85761357e283921126b4d61981d623daa71",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "理论比较题；无数值方程显给"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "比较弗里德曼与凯恩斯货币需求理论",
+          "outputs": [
+            "资产/动机基础",
+            "主要决定量与收益率口径",
+            "货币需求稳定性及利率作用的异同"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "货币需求理论比较",
+          "tools": [
+            "按相同维度对照"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "比较弗里德曼与凯恩斯货币需求理论",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "比较新货币数量论与古典数量论",
+          "outputs": [
+            "继承关系与差异",
+            "货币需求、速度、财富/收入及价格产出关系的条件"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "新/古典货币数量论",
+          "tools": [
+            "理论条件比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "比较新货币数量论与古典数量论",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "两个并列理论比较任务",
+      "openIssues": [
+        "两问均须保留；第13—14页是知识补充，不是新增原小问。",
+        "资料把价格弹性、速度常数等写成绝对二分，正式教学前须按各理论具体假设核教材，不能整段搬运。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2018-macro-5",
+      "year": 2018,
+      "subject": "macro",
+      "number": "五",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 14,
+          "image": "handbook-assets/pages/exam-six-14.jpg",
+          "sha256": "c75b00d42a23a9dbaa8990f741e76018571ef39e6f6120d618bf62009013076d",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        },
+        {
+          "pdfPage": 15,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-15.png",
+          "sha256": "25b44afd16fff3f1e5faba82c9d9b2f4acb8896900c84d126673ed55e6fa5a0a",
+          "checkStatus": "visually-checked",
+          "role": "题面/跨页原问与混排解析；只提取问句"
+        }
+      ],
+      "conditions": [
+        "Solow模型Y=F(K,AL)，K̇=sY−δK；k=K/(AL)，y=Y/(AL)",
+        "g=Ȧ/A，初始K₀,L₀,A₀；储蓄率外生",
+        "题干未明确写CD式/规模报酬不变/人口增长率n等标准条件，答案自行使用时须注明"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "说明生产函数何时可写为集约形式",
+          "outputs": [
+            "f(k)=Y/(AL)成立的规模报酬条件与推导"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "有效劳动Solow",
+          "tools": [
+            "一次齐次缩放"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "说明生产函数何时可写为集约形式",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "由总资本积累推有效劳动人均资本动态",
+          "outputs": [
+            "k̇动态方程",
+            "技术、人口与折旧稀释项来源"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "连续时间Solow",
+          "tools": [
+            "商法则/增长率分解"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）f(k)"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由总资本积累推有效劳动人均资本动态",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "解释稻田条件在模型中的作用",
+          "outputs": [
+            "两端边际产出条件",
+            "与其他假设共同保证的稳态存在/唯一/稳定结论及限制"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "新古典增长条件",
+          "tools": [
+            "极限",
+            "凹性"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释稻田条件在模型中的作用",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（4）",
+          "task": "证明经济收敛于平衡增长路径",
+          "outputs": [
+            "由动态符号给收敛证明",
+            "说明正初值、稳态及原变量增长率"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "稳态全局动态",
+          "tools": [
+            "相图/符号分析"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（2）动态式",
+            "（3）条件"
+          ],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "证明经济收敛于平衡增长路径",
+          "proofEvidence": {
+            "explicitOriginalProofWording": true,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（5）",
+          "task": "比较平衡增长资本与黄金律水平并解释",
+          "outputs": [
+            "大于/等于/小于的条件判断",
+            "稳态消费最优和过度/不足储蓄直觉"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "Solow黄金律",
+          "tools": [
+            "稳态消费最大化",
+            "条件比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（2）稳态条件"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "比较平衡增长资本与黄金律水平并解释",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "动态推导与证明组合",
+      "openIssues": [
+        "固定s未给具体值，不能唯一断言稳态k与黄金律k的大小。",
+        "题面只给一般F；资料“因为CD”是未经题干支持的追加，不能写成原题给定。",
+        "第15页仅一句“满足稻田所以收敛”没有构成完整证明；黄金律公式亦须独立核验。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅登记原页入口，全部小问/题型/分值待逐项核验"
+      },
+      "classificationCorrection": "按本条各原小问全部输出建立任务及模块候选，不用整题题号或参考答案步骤代替归类。"
+    },
+    {
+      "id": "index-2019-micro-1",
+      "year": 2019,
+      "subject": "micro",
+      "number": "一",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 16,
+          "image": "handbook-assets/pages/exam-six-16.jpg",
+          "sha256": "8ef2807a6a151e705c90d412007b301378121585c29c55f37b72f65ce3104180",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 17,
+          "image": "handbook-assets/pages/exam-six-17.jpg",
+          "sha256": "eb48d4efd0c12840557c9756641ad2f5d73e6b7067a8a33d3dfb3b6e2b8981ec",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "三非负投入x₁,x₂,x₃，单位价格w₁,w₂,w₃",
+        "两种嵌套技术：min(x₁,2x₂)+x₃；min(x₁+2x₂,x₃)"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "求先互补再替代的嵌套技术成本函数",
+          "outputs": [
+            "目标产出y下的C(w,y)",
+            "单位产出组合成本比较及相等分支"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "Leontief内层＋线性外层",
+          "tools": [
+            "复合要素成本",
+            "单产出成本比较"
+          ],
+          "conditions": [
+            "y=min(x₁,2x₂)+x₃"
+          ],
+          "constraints": [
+            "y=min(x₁,2x₂)+x₃"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求先互补再替代的嵌套技术成本函数",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "求先替代再互补的嵌套技术成本函数",
+          "outputs": [
+            "目标产出下的C(w,y)",
+            "替代内层的低价/相等分支及配套投入"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "线性内层＋Leontief外层",
+          "tools": [
+            "按单位有效产出比较投入价格"
+          ],
+          "conditions": [
+            "y=min(x₁+2x₂,x₃)"
+          ],
+          "constraints": [
+            "y=min(x₁+2x₂,x₃)"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求先替代再互补的嵌套技术成本函数",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "同任务两种嵌套顺序变体",
+      "openIssues": [
+        "两问不是前问输出作后问输入，应同成本任务下分技术变体。",
+        "原资料（1）相等价格时写Q=2x₂=x₃会把双路线都各产Q而重复产出，正确可行组合须2x₂+x₃=Q；等价路线下不唯一，不必全是角点。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-micro-2",
+      "year": 2019,
+      "subject": "micro",
+      "number": "二",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 17,
+          "image": "handbook-assets/pages/exam-six-17.jpg",
+          "sha256": "eb48d4efd0c12840557c9756641ad2f5d73e6b7067a8a33d3dfb3b6e2b8981ec",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 18,
+          "image": "handbook-assets/pages/exam-six-18.jpg",
+          "sha256": "745985cecfe757cb321a1de032841539b8b274c0dee5c7237fd04047bcaf72e0",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "u(x)可微，x为n维商品向量",
+        "预算px=m，p为价格向量，m为收入",
+        "题干明确忽略角点特殊情形"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "解释并证明货币的影子价格",
+          "outputs": [
+            "影子价格定义/经济意义",
+            "效用最大化的一阶条件",
+            "乘子与最优值对收入的边际导数关系及条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "预算约束最优化与包络",
+          "tools": [
+            "拉格朗日",
+            "包络/全微分"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释并证明货币的影子价格",
+          "proofEvidence": {
+            "explicitOriginalProofWording": true,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "工具解释与证明单问",
+      "openIssues": [
+        "不能只交各商品MU/p相等就替代影子价格证明。",
+        "原答案拉格朗日预算项符号排版有误，须用m−Σp_ix_i整体核对。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-micro-3",
+      "year": 2019,
+      "subject": "micro",
+      "number": "三",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 18,
+          "image": "handbook-assets/pages/exam-six-18.jpg",
+          "sha256": "745985cecfe757cb321a1de032841539b8b274c0dee5c7237fd04047bcaf72e0",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 19,
+          "image": "handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "垄断C(q)=cq，c>0",
+        "价格弹性恒为−ε，ε>1；P=1时Q=1"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "由常弹性与基准点恢复需求",
+          "outputs": [
+            "Q(P)及常数由基准点确定"
+          ],
+          "moduleCandidates": [
+            "model-micro-02",
+            "model-micro-05"
+          ],
+          "model": "常弹性需求",
+          "tools": [
+            "可分离微分关系",
+            "对数积分"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由常弹性与基准点恢复需求",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "求垄断最优价格产量与利润最大化决策",
+          "outputs": [
+            "P*、Q*及利润最大化依据",
+            "利润/决策表达式按原问完整回收"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "model": "常弹性垄断加成",
+          "tools": [
+            "MR=MC",
+            "全域最大核对"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）需求"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求垄断最优价格产量与利润最大化决策",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "计算垄断造成的无谓损失",
+          "outputs": [
+            "效率基准产量",
+            "需求与边际成本间的福利积分及值"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "model": "垄断福利损失",
+          "tools": [
+            "定积分",
+            "社会边际收益比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）需求",
+            "（2）垄断产量"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "计算垄断造成的无谓损失",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "需求恢复→垄断决策→福利真实组合",
+      "openIssues": [
+        "ε>1是收益/利润与积分运算的适用边界，不可遗漏。",
+        "（3）不是一般三角形题，曲线非线性须积分；参考答案最终展开需独立验算。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-micro-4",
+      "year": 2019,
+      "subject": "micro",
+      "number": "四",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 19,
+          "image": "handbook-assets/pages/exam-six-19.jpg",
+          "sha256": "101d7317714269a32c0a745c70673d8005926286823d16d8daeda7f2bb7aa095",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 20,
+          "image": "handbook-assets/pages/exam-six-20.jpg",
+          "sha256": "4edb763e9df1aebbd73d06088cf7f7429692ca096e64ac592ba16afa3d709517",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "反需求p(q,m)=(2−q)m，q为数量，m为质量",
+        "成本c(q,m)=m²"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "联合选择垄断产量与质量",
+          "outputs": [
+            "最优q和m",
+            "两变量利润最大与边界依据"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "model": "垄断质量选择",
+          "tools": [
+            "二元最优化",
+            "非负边界"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "联合选择垄断产量与质量",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "联合选择社会最优产量与质量",
+          "outputs": [
+            "社会总剩余目标",
+            "社会最优q和m及条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "model": "质量内生的社会福利最优",
+          "tools": [
+            "对反需求积分",
+            "二元最大化"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "联合选择社会最优产量与质量",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "相同材料下私人/社会目标对照",
+      "openIssues": [
+        "（2）不必用（1）结果才能解，是目标改变的对照，不能强造输出交接。",
+        "题干未显写q≤2、m≥0；教学须按非负价格/数量/质量等合理域核边界并注明，不能默认为已给。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-micro-5",
+      "year": 2019,
+      "subject": "micro",
+      "number": "五",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 20,
+          "image": "handbook-assets/pages/exam-six-20.jpg",
+          "sha256": "4edb763e9df1aebbd73d06088cf7f7429692ca096e64ac592ba16afa3d709517",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 21,
+          "image": "handbook-assets/pages/exam-six-21.jpg",
+          "sha256": "e45e31ab05c47a64f5253e4cbab561d47520cdd836f06790b2528291206f2207",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "两名同质风险中性投标人，估值独立均匀[0,1]",
+        "同时第一价格密封投标；最高价胜并支付自身报价，落败收益0，同价抽签",
+        "b_i(0)=0，策略单调、连续可微；分布和规则为共同信息"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求第一价格拍卖的均衡投标函数",
+          "outputs": [
+            "b₁(v₁)、b₂(v₂)",
+            "胜率与期望收益",
+            "最优偏离与对称策略/边界条件检验"
+          ],
+          "moduleCandidates": [
+            "model-micro-10",
+            "model-micro-06"
+          ],
+          "model": "独立私人估值第一价格拍卖",
+          "tools": [
+            "概率分布与逆函数",
+            "一阶微分方程",
+            "最佳反应"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求第一价格拍卖的均衡投标函数",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "贝叶斯策略函数推导单问",
+      "openIssues": [
+        "不能先假设线性报价再报v/2；题面要求完整最优策略。",
+        "“同质”与对称均衡使用须解释；资料把逆函数f=b−1误排，不能当减法。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-macro-1",
+      "year": 2019,
+      "subject": "macro",
+      "number": "一",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 21,
+          "image": "handbook-assets/pages/exam-six-21.jpg",
+          "sha256": "e45e31ab05c47a64f5253e4cbab561d47520cdd836f06790b2528291206f2207",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "题面“消费之谜”与生命周期假说；无数值"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "解释库兹涅茨消费之谜及生命周期解释",
+          "outputs": [
+            "短期/截面与长期平均消费倾向的矛盾事实",
+            "生命周期财富/生命周期收入机制如何解释"
+          ],
+          "moduleCandidates": [
+            "model-macro-09"
+          ],
+          "model": "消费函数与生命周期",
+          "tools": [
+            "口径比较",
+            "跨期预算"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释库兹涅茨消费之谜及生命周期解释",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "两个输出的不可分理论说明",
+      "openIssues": [
+        "原问无（1）（2）编号，应保留整题一问两输出。",
+        "资料注明“此处略去”表示解析缺失，不是题干缺失；不可凭2021答案未经核对当同源。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-macro-2",
+      "year": 2019,
+      "subject": "macro",
+      "number": "二",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 21,
+          "image": "handbook-assets/pages/exam-six-21.jpg",
+          "sha256": "e45e31ab05c47a64f5253e4cbab561d47520cdd836f06790b2528291206f2207",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 22,
+          "image": "handbook-assets/pages/exam-six-22.jpg",
+          "sha256": "d9366f82ea515f743040c1d0ce12bcbd6b3e1ab93351c0185277464147aa1699",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "三部门封闭经济，政府购买与税收等量增加"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "证明政府支出与税收乘数之和为1",
+          "outputs": [
+            "支出乘数、税收乘数的口径",
+            "等量增支增税的总乘数证明"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "model": "平衡预算乘数",
+          "tools": [
+            "凯恩斯交叉",
+            "联立差分"
+          ],
+          "conditions": [
+            "需固定投资/利率及消费函数等标准模型条件；题面未明列"
+          ],
+          "constraints": [
+            "需固定投资/利率及消费函数等标准模型条件；题面未明列"
+          ],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "证明政府支出与税收乘数之和为1",
+          "proofEvidence": {
+            "explicitOriginalProofWording": true,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "在古典情形分析等量增支增税",
+          "outputs": [
+            "总需求变化",
+            "产出变化",
+            "价格变化及机制"
+          ],
+          "moduleCandidates": [
+            "model-macro-02",
+            "model-macro-08"
+          ],
+          "model": "古典总供给与财政政策",
+          "tools": [
+            "AD-AS条件比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "在古典情形分析等量增支增税",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "在极端凯恩斯情形分析同一政策",
+          "outputs": [
+            "总需求变化",
+            "产出变化",
+            "价格变化及机制"
+          ],
+          "moduleCandidates": [
+            "model-macro-07",
+            "model-macro-08"
+          ],
+          "model": "固定价格/水平供给极端",
+          "tools": [
+            "AD-AS条件比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "在极端凯恩斯情形分析同一政策",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "同一财政冲击的不同条件变体",
+      "openIssues": [
+        "原问三输出不能只答产出。",
+        "答案后附李嘉图等价不是原问小问；本题是增支增税不是固定G的债务融资减税。",
+        "平衡预算乘数=1有固定利率等模型条件，不能当任意IS-LM结果。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-macro-3",
+      "year": 2019,
+      "subject": "macro",
+      "number": "三",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 22,
+          "image": "handbook-assets/pages/exam-six-22.jpg",
+          "sha256": "d9366f82ea515f743040c1d0ce12bcbd6b3e1ab93351c0185277464147aa1699",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 23,
+          "image": "handbook-assets/pages/exam-six-23.jpg",
+          "sha256": "44fb9e89eb7ef5d4231429fe0e62adc599d91e36718c39ec6a013f5dd0f7d082",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "政府通过调整M使利率i始终等于i*；货币供给随需求内生适应"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "推导利率盯住下LM曲线斜率",
+          "outputs": [
+            "LM斜率与货币供给内生适应解释"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "model": "利率目标规则的货币市场",
+          "tools": [
+            "内生/外生识别"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "推导利率盯住下LM曲线斜率",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "推导同一承诺下AD曲线斜率",
+          "outputs": [
+            "AD斜率",
+            "价格变化通过政策承诺影响产出的机制"
+          ],
+          "moduleCandidates": [
+            "model-macro-08",
+            "model-macro-07"
+          ],
+          "model": "利率盯住下AD",
+          "tools": [
+            "IS-LM到AD推导"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）利率目标机制"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "推导同一承诺下AD曲线斜率",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "制度条件变体与曲线推导",
+      "openIssues": [
+        "i*在本题是政策目标，不可误判世界利率或开放经济题。",
+        "LM水平的来源是利率承诺，不是流动性陷阱；AD需固定其他支出条件才得垂直，不能只背形状。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-macro-4",
+      "year": 2019,
+      "subject": "macro",
+      "number": "四",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 23,
+          "image": "handbook-assets/pages/exam-six-23.jpg",
+          "sha256": "44fb9e89eb7ef5d4231429fe0e62adc599d91e36718c39ec6a013f5dd0f7d082",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 24,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-24.png",
+          "sha256": "170dc1521ab2f1b93b3db1808472a82311316c8773d759b0cfca0af8780f5b3f",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "政府W=−L=−(u+γπ²)",
+        "Phillips：π=πᵉ−β(u−u_n)",
+        "政府先宣布目标，居民形成预期，政府观察预期后选实际通胀"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "计算并比较规则与相机抉择的社会福利",
+          "outputs": [
+            "承诺规则下通胀、失业与福利",
+            "相机抉择下均衡通胀、失业与福利",
+            "比较及时间不一致解释"
+          ],
+          "moduleCandidates": [
+            "model-macro-10",
+            "model-macro-08"
+          ],
+          "model": "通胀偏差与动态不一致",
+          "tools": [
+            "逆向归纳",
+            "预期一致性",
+            "一元损失最小化"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "计算并比较规则与相机抉择的社会福利",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "判断零通胀承诺是否可信并给可信承诺",
+          "outputs": [
+            "零通胀承诺能否实施及理由",
+            "若不可信，可可信承诺的内容"
+          ],
+          "moduleCandidates": [
+            "model-macro-10"
+          ],
+          "model": "时间不一致与可信规则",
+          "tools": [
+            "政府最优偏离检查"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）均衡"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "判断零通胀承诺是否可信并给可信承诺",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "博弈时序下政策均衡与可信性",
+      "openIssues": [
+        "题面Phillips式β的位置很重要：u=u_n+(πᵉ−π)/β；资料答案误换为u_n−β(π−πᵉ)，会把π*算错。",
+        "（2）后半“可信承诺是什么”不可遗漏；资料只重复零通胀不可信的理由，未完整回收。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2019-macro-5",
+      "year": 2019,
+      "subject": "macro",
+      "number": "五",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 25,
+          "image": "handbook-assets/pages/exam-six-25.jpg",
+          "sha256": "150f99a04c1429e29c7852c520fca1e8c09e07fa356d33d0893daeccaee336da",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 26,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-26.png",
+          "sha256": "1e08b6cb0231046f5c41c36b57b77c3db59bb1c36abdf908102c71839235e3fe",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "k̇=sy−nk，k(0)=k₀>0，y=k^α，α∈(0,1)",
+        "s和n外生；未给折旧/技术进步，不可擅加δ/g"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "求稳态人均资本与产出",
+          "outputs": [
+            "k*、y*及稳态存在条件"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "连续时间CD Solow",
+          "tools": [
+            "稳态方程"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求稳态人均资本与产出",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "求黄金律人均资本",
+          "outputs": [
+            "消费最大对应的k_GR及条件"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "黄金律消费最大化",
+          "tools": [
+            "一元最大化"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求黄金律人均资本",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "求给定初值的资本动态显式路径",
+          "outputs": [
+            "k(t)具体表达式",
+            "代初值与动态式核对及适用参数范围"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "Bernoulli型增长动态",
+          "tools": [
+            "z=k^(1−α)换元",
+            "一阶线性方程"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求给定初值的资本动态显式路径",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "稳态/黄金律/动态路径三任务",
+      "openIssues": [
+        "（3）明确要k(t)具体表达式，单交相图或稳定性不算完整。",
+        "n=0或s=0会改变公式；题面未明写正值，标准正s/n推导须注明，不用除n公式覆盖所有边界。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；尚无正式小问任务提取"
+      },
+      "classificationCorrection": "按所列原问最终输出建立候选；分辨并列变体与真实输入输出依赖，不按同工具归并。"
+    },
+    {
+      "id": "index-2020-micro-1",
+      "year": 2020,
+      "subject": "micro",
+      "number": "一",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 27,
+          "image": "handbook-assets/pages/exam-six-27.jpg",
+          "sha256": "e125a7f5b25a22a60b312e70e96cb37163cb2e3fdc91710077bc946b49d37aac",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "题干要求解释吉芬品一定劣等、劣等不一定吉芬",
+        "题面未给函数/数值"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "证明吉芬与劣等品的包含关系并说明逆命题不成立",
+          "outputs": [
+            "吉芬⇒劣等的条件推理",
+            "劣等⇏吉芬的原因与效应强弱条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-02"
+          ],
+          "model": "Slutsky分解与需求性质",
+          "tools": [
+            "补偿自价格效应",
+            "收入效应符号"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "证明吉芬与劣等品的包含关系并说明逆命题不成立",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "两个不可分命题的证明单问",
+      "openIssues": [
+        "资料替代效应应为非正，不应无条件严格负；逆向式将−x·x_I排成+号。",
+        "已有case.related=教材micro-05只是章引用，不是精确课程任务归属。"
+      ],
+      "existingClassification": {
+        "caseId": "e2020-micro-1",
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-micro-2",
+      "year": 2020,
+      "subject": "micro",
+      "number": "二",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 27,
+          "image": "handbook-assets/pages/exam-six-27.jpg",
+          "sha256": "e125a7f5b25a22a60b312e70e96cb37163cb2e3fdc91710077bc946b49d37aac",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 28,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-28.png",
+          "sha256": "26071da5cfefba5a015dfe02982429a77b24edc7e28efb4ec53447cc3be0f88f",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 29,
+          "image": "handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "y=[x₁^ρ+(min{x₂,x₃})^ρ]^(1/ρ)",
+        "三投入价格w₁,w₂,w₃；目标求企业成本函数",
+        "ρ的范围题干未显给，需保留参数分支与定义域问题"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "由互补内层与CES外层求完整成本函数",
+          "outputs": [
+            "复合投入及其有效单价",
+            "C(w₁,w₂,w₃,y)",
+            "ρ适用范围、线性/非凸/零参数极限等分支说明"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "嵌套Leontief-CES成本最小化",
+          "tools": [
+            "复合要素",
+            "CES单位成本",
+            "角点与价格相等分支"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "由互补内层与CES外层求完整成本函数",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "嵌套技术成本单问",
+      "openIssues": [
+        "答案第28页把ρ<0与ρ>1一并称非拟凹角点，ρ<0时提升为ρ次幂是递减变换，不能按其符号照搬。",
+        "成本目标行将复合价格误排w₁+w₂，应为w₂+w₃；原题无编号，不把答案<1><2><3>新增小问。",
+        "ρ=0原式未定义，未作规范化不能直接赋CD极限；须明确参数适用范围而非伪造题面。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-micro-3",
+      "year": 2020,
+      "subject": "micro",
+      "number": "三",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 29,
+          "image": "handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "被罚概率p，罚金f，财富w",
+        "所有人风险厌恶u″(w)<0",
+        "比较被抓概率与罚金同一比例增加的威慑效果"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "比较提高查获概率与提高罚金的风险厌恶威慑效果",
+          "outputs": [
+            "同一比例变化下两个期望效用",
+            "效果排序与凹性依据",
+            "概率可行性与财富定义域"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "期望效用与风险厌恶",
+          "tools": [
+            "凹性不等式/弦线比较",
+            "二状态期望"
+          ],
+          "conditions": [
+            "倍率t>1需tp≤1；w−tf留在效用域"
+          ],
+          "constraints": [
+            "倍率t>1需tp≤1；w−tf留在效用域"
+          ],
+          "dependencies": [],
+          "proofRequired": true,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "比较提高查获概率与提高罚金的风险厌恶威慑效果",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "风险政策效果比较单问",
+      "openIssues": [
+        "资料<1><2>是解法步骤不是原小问。",
+        "资料二阶Taylor省余项不能单独证明任意倍率的全局排序；可用凹性严格比较，不能把近似当精确。",
+        "资料称尼克尔森课后第7章第6题，当前仅看真题资料的出处声称，未独立核教材，不能批准同源母题。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-micro-4",
+      "year": 2020,
+      "subject": "micro",
+      "number": "四",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 29,
+          "image": "handbook-assets/pages/exam-six-29.jpg",
+          "sha256": "b1ad0ff232cbc812ad133cedaf17aa577d58c4f238ae25e751c309eed52d2154",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 30,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-30.png",
+          "sha256": "447415660ab1229d1ea80fe4795faf4087560d7a1b4d32b348c0f6b76ce231d7",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 31,
+          "image": "handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "单位线段城市，消费者均匀分布，商店位于0与1",
+        "同质商品、两店单位成本均c，价格p₁,p₂",
+        "往1店成本bx²、往2店b(1−x)²；|p₁−p₂|<b；消费者对商品的保留价格足够高"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "解释价格差小于运输参数的经济意义",
+          "outputs": [
+            "内部无差异位置/两店均获需求的条件意义"
+          ],
+          "moduleCandidates": [
+            "model-micro-06"
+          ],
+          "model": "Hotelling二次运输成本",
+          "tools": [
+            "端点偏好比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释价格差小于运输参数的经济意义",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "求两店价格给定时的商品需求",
+          "outputs": [
+            "无差异消费者位置",
+            "两店需求函数与覆盖范围"
+          ],
+          "moduleCandidates": [
+            "model-micro-06"
+          ],
+          "model": "空间差异化需求",
+          "tools": [
+            "到岸全价格相等",
+            "均匀分布份额"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求两店价格给定时的商品需求",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "求价格竞争纳什均衡",
+          "outputs": [
+            "两店最优反应",
+            "均衡p₁,p₂及偏离/域检查"
+          ],
+          "moduleCandidates": [
+            "model-micro-06"
+          ],
+          "model": "差异化Bertrand竞争",
+          "tools": [
+            "利润最大化",
+            "反应函数联立"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（2）需求"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求价格竞争纳什均衡",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（4）",
+          "task": "求均衡两店利润",
+          "outputs": [
+            "π₁*、π₂*"
+          ],
+          "moduleCandidates": [
+            "model-micro-06"
+          ],
+          "model": "差异化寡头利润",
+          "tools": [
+            "均衡代回"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（2）需求",
+            "（3）价格"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求均衡两店利润",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "需求→价格策略→利润真实组合",
+      "openIssues": [
+        "（1）是有正需求/内部切分条件，不是禁止所有偏离价格的制度限制；（3）均衡仍须检查域外偏离。",
+        "资料原题在p30才给完整条件与前三问，p31给第4问，不能只看p29/p31主页。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-micro-5",
+      "year": 2020,
+      "subject": "micro",
+      "number": "五",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 31,
+          "image": "handbook-assets/pages/exam-six-31.jpg",
+          "sha256": "6b2f7a6bc2e341f80ca51d53a28e77401494592af8dd41fef87440fdad4a82b1",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 32,
+          "image": "handbook-assets/pages/exam-six-32.jpg",
+          "sha256": "a6cc75b578ee16ccfdad364cf50fe51d12e5c760ffbf88800a05e5c1ea2060c8",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "一高类型、一低类型消费者，反需求分别p=10−q与p=8−q",
+        "垄断者知道类型存在但不能识别个体类型",
+        "总成本c(q)=4q；设计(T₁,q₁),(T₂,q₂)，T是总付费"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求可自我选择的最优两套餐销售菜单",
+          "outputs": [
+            "各类型数量与总收费",
+            "利润目标、参与/激励约束",
+            "绑定约束与剩余约束验证及不排除其他可行菜单的依据"
+          ],
+          "moduleCandidates": [
+            "model-micro-05",
+            "model-micro-10"
+          ],
+          "model": "二级价格歧视/逆向选择筛选",
+          "tools": [
+            "反需求积分为总支付意愿",
+            "IR/IC",
+            "最优化与边界"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求可自我选择的最优两套餐销售菜单",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "信息约束下最优菜单单问",
+      "openIssues": [
+        "不是四个原小问；资料四约束编号是解法结构。",
+        "销售菜单主任务可归垄断价格策略，信息约束工具关联信息模块；不能只因“委托代理”词把整题归隐藏行动。",
+        "高/低能力是需求类型，不自动等同收入；资料措辞需核。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-macro-1",
+      "year": 2020,
+      "subject": "macro",
+      "number": "一",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 32,
+          "image": "handbook-assets/pages/exam-six-32.jpg",
+          "sha256": "a6cc75b578ee16ccfdad364cf50fe51d12e5c760ffbf88800a05e5c1ea2060c8",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "凯恩斯交叉，C=C̄+c(Y−T)，C̄自主消费，c为边际消费倾向",
+        "更节俭表现为C̄下降"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "判断更节俭后均衡储蓄的变化",
+          "outputs": [
+            "均衡储蓄变化及收入调整依据",
+            "区分意愿储蓄与实现储蓄"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "model": "凯恩斯交叉与节俭悖论",
+          "tools": [
+            "国民收入恒等式",
+            "均衡支出"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "判断更节俭后均衡储蓄的变化",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "解释为何称为节俭悖论",
+          "outputs": [
+            "个人增储意愿与均衡结果不一致",
+            "消费、产出、实现储蓄的传导"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "model": "合成谬误与收入调整",
+          "tools": [
+            "机制解释"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）结果"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "解释为何称为节俭悖论",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "在古典模型中判断是否出现悖论并解释",
+          "outputs": [
+            "古典储蓄/投资与利率调整",
+            "与交叉模型的产出约束对照"
+          ],
+          "moduleCandidates": [
+            "model-macro-02",
+            "model-macro-07"
+          ],
+          "model": "古典可贷资金与短期交叉对照",
+          "tools": [
+            "模型条件比较"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "在古典模型中判断是否出现悖论并解释",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "同冲击短长期模型对照",
+      "openIssues": [
+        "封闭/财政固定与投资外生等交叉模型条件须明示，不能仅凭一句“利率不变所以储蓄不变”。",
+        "（3）应解释实际利率和可贷资金，不拿古典二分一句替代。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-macro-2",
+      "year": 2020,
+      "subject": "macro",
+      "number": "二",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 32,
+          "image": "handbook-assets/pages/exam-six-32.jpg",
+          "sha256": "a6cc75b578ee16ccfdad364cf50fe51d12e5c760ffbf88800a05e5c1ea2060c8",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 33,
+          "image": "handbook-assets/pages/exam-six-33.jpg",
+          "sha256": "42f0cb0e040cebc6f7de902612c0ffa352d25fc30e86f607036b5678b250a142",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "Mundell–Fleming：Y=C(Y−T)+I(r*)+G+NX(eP/P*)，M/P=L(r*,Y)",
+        "e名义汇率采用间接标价；冲击为世界利率r*上升"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "说明世界利率何时上升",
+          "outputs": [
+            "可能使世界利率提高的外部条件",
+            "小国面对外生r*的边界"
+          ],
+          "moduleCandidates": [
+            "model-macro-06",
+            "model-macro-02"
+          ],
+          "model": "世界可贷资金/短期国际利率",
+          "tools": [
+            "外生冲击识别"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "说明世界利率何时上升",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "分析浮动汇率下世界利率上升",
+          "outputs": [
+            "总收入Y、名义汇率e、贸易余额NX的变化",
+            "投资与货币需求同时变化的机制"
+          ],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "model": "浮动汇率MF",
+          "tools": [
+            "IS*/LM*联立",
+            "汇率口径"
+          ],
+          "conditions": [
+            "浮动汇率，标准价格固定和资本流动条件需明示"
+          ],
+          "constraints": [
+            "浮动汇率，标准价格固定和资本流动条件需明示"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "分析浮动汇率下世界利率上升",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "分析固定汇率下相同冲击",
+          "outputs": [
+            "Y、e、NX变化",
+            "央行货币供给为守汇率如何调整"
+          ],
+          "moduleCandidates": [
+            "model-macro-06"
+          ],
+          "model": "固定汇率MF",
+          "tools": [
+            "政策承诺",
+            "内生货币调整"
+          ],
+          "conditions": [
+            "固定汇率，其余条件同原模型"
+          ],
+          "constraints": [
+            "固定汇率，其余条件同原模型"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "分析固定汇率下相同冲击",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "同任务制度条件变体",
+      "openIssues": [
+        "第3问不能漏贸易余额；固定汇率且价格固定意味着实际汇率不变，NX的判断需回给定NX函数。",
+        "不能把“货币需求下降”等同实际M增加，只能说等价移动且固定汇率政策再调整。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-macro-3",
+      "year": 2020,
+      "subject": "macro",
+      "number": "三",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 33,
+          "image": "handbook-assets/pages/exam-six-33.jpg",
+          "sha256": "42f0cb0e040cebc6f7de902612c0ffa352d25fc30e86f607036b5678b250a142",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 34,
+          "image": "handbook-assets/pages/exam-six-34.jpg",
+          "sha256": "6f4b6cab7899ce8edf0d7d726f7eb4f821f62a746e5c7385afb429e4b32d200c",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "IS：Y=C(Y−T)+I(r,Y)+G；LM：M/P=L(r,Y)",
+        "0<C′<1，I_r<0，0<I_Y<1，L_Y>0，C′+I_Y<1",
+        "题面图明确L_r>0，而下方解答自改L_r=h<0，存在源内矛盾",
+        "冲击dG>0，求dI>0的边界条件"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求财政扩张使均衡投资增加的条件",
+          "outputs": [
+            "联立均衡比较静态",
+            "dI/dG与为正的边界条件",
+            "依原题符号与常规LM符号两种口径说明歧义及非奇异条件"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "model": "投资同时依赖收入利率的IS-LM",
+          "tools": [
+            "全微分",
+            "二元隐函数",
+            "符号分析"
+          ],
+          "conditions": [
+            "不得悄改L_r符号或默认正乘数分母"
+          ],
+          "constraints": [
+            "不得悄改L_r符号或默认正乘数分母"
+          ],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求财政扩张使均衡投资增加的条件",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "均衡反馈与投资效应证明单问",
+      "openIssues": [
+        "必须保留原图L_r>0与答案<0冲突；分类为条件变体/疑点待核，不可直接发布常规挤出结论。",
+        "资料dY/dG分母漏货币需求斜率反馈，最终不等式也需独立重推；本报告仅提任务不采纳答案。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-macro-4",
+      "year": 2020,
+      "subject": "macro",
+      "number": "四",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 34,
+          "image": "handbook-assets/pages/exam-six-34.jpg",
+          "sha256": "6f4b6cab7899ce8edf0d7d726f7eb4f821f62a746e5c7385afb429e4b32d200c",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 35,
+          "image": "handbook-assets/pages/exam-six-35.jpg",
+          "sha256": "ae60339347c1092b3993c2a722cc48711fdb3b2564df36ad515bbf1b1f768ace",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "给总需求、Fisher方程、货币政策规则、适应性预期与Phillips关系",
+        "政策i_t=π_t+ρ+θ_π(π_t−π_t*)+θ_Y(Y_t−Y_t*)；E_tπ_(t+1)=π_t",
+        "题干先列θ_π>0，第3问改变为θ_π<0，须作为显式反事实变体"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "联立政策与预期推导动态总需求曲线",
+          "outputs": [
+            "消去实际/名义利率及预期后的DAD方程",
+            "斜率与参数条件"
+          ],
+          "moduleCandidates": [
+            "model-macro-08",
+            "model-macro-10"
+          ],
+          "model": "DAD与Taylor型规则",
+          "tools": [
+            "逐式代入",
+            "线性联立"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "联立政策与预期推导动态总需求曲线",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "定义并在给定规则中解释Taylor原理",
+          "outputs": [
+            "名义利率对通胀超过一比一反应的原理",
+            "θ_π口径对应的实际利率反馈与DAD方向"
+          ],
+          "moduleCandidates": [
+            "model-macro-10",
+            "model-macro-08"
+          ],
+          "model": "货币政策反馈稳定机制",
+          "tools": [
+            "参数偏导",
+            "实际/名义区分"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [
+            "（1）DAD"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "定义并在给定规则中解释Taylor原理",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（3）",
+          "task": "分析通胀反应系数为负的后果",
+          "outputs": [
+            "DAD方向与实际利率反馈",
+            "结合供给/预期动态判断稳定性的条件及可能后果"
+          ],
+          "moduleCandidates": [
+            "model-macro-10",
+            "model-macro-08"
+          ],
+          "model": "反Taylor原理与动态稳定",
+          "tools": [
+            "反馈回路",
+            "局部动态条件"
+          ],
+          "conditions": [
+            "θ_π<0替代前述正值假设"
+          ],
+          "constraints": [
+            "θ_π<0替代前述正值假设"
+          ],
+          "dependencies": [
+            "（1）DAD",
+            "（2）原理"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "分析通胀反应系数为负的后果",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": false,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "方程推导→规则原理→反事实稳定性组合",
+      "openIssues": [
+        "θ_π是超过基准π_t的一段附加反应，Taylor原理不是简单“名义利率升一点”。",
+        "资料声称任何θ_π<0必无稳定均衡过强，稳定性需联立DAD/DAS与参数条件；不能把向上斜率当完整动态证明。",
+        "原总需求行实际利率印为γ_t但变量说明为r_t，需保留图并统一解释，不另造新变量。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    },
+    {
+      "id": "index-2020-macro-5",
+      "year": 2020,
+      "subject": "macro",
+      "number": "五",
+      "source": "exam-six",
+      "pageEvidence": [
+        {
+          "pdfPage": 35,
+          "image": "handbook-assets/pages/exam-six-35.jpg",
+          "sha256": "ae60339347c1092b3993c2a722cc48711fdb3b2564df36ad515bbf1b1f768ace",
+          "checkStatus": "visually-checked"
+        },
+        {
+          "pdfPage": 36,
+          "image": "tmp/qa/exam-task-2018-2020/exam-six-36.png",
+          "sha256": "7dc9acbf57529642cb21d84862ee075d4f114f23c57bb1cf60d491c986592696",
+          "checkStatus": "visually-checked"
+        }
+      ],
+      "conditions": [
+        "离散Solow：Y_t=K_t^α(A_tL_t)^(1−α)，α∈[0,1]",
+        "A_(t+1)=(1+g)A_t，L_(t+1)=(1+n)L_t",
+        "K_(t+1)=(1−δ)K_t+sY_t；k=K/(AL)，y=Y/(AL)"
+      ],
+      "subquestions": [
+        {
+          "label": "（1）",
+          "task": "推导有效劳动人均资本的离散迭代式",
+          "outputs": [
+            "k_(t+1)=T(k_t)",
+            "人口与技术共同增长分母(1+n)(1+g)"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "离散Solow",
+          "tools": [
+            "跨期除以A_(t+1)L_(t+1)"
+          ],
+          "conditions": [],
+          "constraints": [],
+          "dependencies": [],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "推导有效劳动人均资本的离散迭代式",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        },
+        {
+          "label": "（2）",
+          "task": "求稳态资本并判断稳定性",
+          "outputs": [
+            "稳态k及参数分支",
+            "局部稳定判据/动态论证",
+            "α=0、1端点和正稳态存在范围"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "离散增长稳态",
+          "tools": [
+            "迭代映射导数",
+            "固定点",
+            "边界分类"
+          ],
+          "conditions": [
+            "题干α含0与1，不能只报0<α<1公式"
+          ],
+          "constraints": [
+            "题干α含0与1，不能只报0<α<1公式"
+          ],
+          "dependencies": [
+            "（1）T(k)"
+          ],
+          "proofRequired": false,
+          "graph": {
+            "explicitOriginalRequirement": false,
+            "teachingSuggestion": null
+          },
+          "teachingTaskCandidate": "求稳态资本并判断稳定性",
+          "proofEvidence": {
+            "explicitOriginalProofWording": false,
+            "reasonedExplanationOrDerivationNeeded": true,
+            "note": "proofRequired表示完成该任务所需推理；是否原题明写证明，以explicitOriginalProofWording为准。"
+          }
+        }
+      ],
+      "questionType": "离散动态与稳态稳定性组合",
+      "openIssues": [
+        "资料第36页稳态指数写1/α，标准内区间应由1−α推导；分母(n+g+ng+δ)与连续版不同。",
+        "资料只写稻田条件成立所以稳定，未核α端点，也未给离散|T′|<1条件，不能当完整证明。"
+      ],
+      "existingClassification": {
+        "caseId": null,
+        "status": "仅主问起始页登记；2020微一另有题干选页但没有全部任务审校"
+      },
+      "classificationCorrection": "保留原问编号和全部输出；按本条候选任务核正式课程归属，候选不代表教学已经完成。"
+    }
+  ],
+  "globalOpenIssues": [
+    "题面与答案混排；答案提示不应作为独立练习直接展示。",
+    "现有exam-index只有主问起始页，没有全部原小问任务和条件；本报告补候选分析，不改变正式数据。",
+    "各小问未见独立分值则不填分值；资料按微观/宏观75分标题不能平摊分数。",
+    "无明确作图指令的题不增加原问图形输出；教学建议图另列。"
+  ],
+  "coverage": {
+    "mainQuestions": 30,
+    "originalSubquestionsOrUnnumberedWholeTasks": 67,
+    "byYear": {
+      "2018": {
+        "mainQuestions": 10,
+        "originalSubquestionsOrUnnumberedWholeTasks": 27
+      },
+      "2019": {
+        "mainQuestions": 10,
+        "originalSubquestionsOrUnnumberedWholeTasks": 20
+      },
+      "2020": {
+        "mainQuestions": 10,
+        "originalSubquestionsOrUnnumberedWholeTasks": 20
+      }
+    },
+    "allQuestionsVisuallyChecked": true,
+    "formalTeachingAdopted": false,
+    "moduleAccepted": false
+  },
+  "crossPageImagesForRootReview": [
+    "tmp/qa/exam-task-2018-2020/exam-six-6.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-7.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-12.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-13.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-15.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-24.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-26.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-28.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-30.png",
+    "tmp/qa/exam-task-2018-2020/exam-six-36.png"
+  ],
+  "reviewState": "2018-2020-source-task-analysis-complete-awaiting-root-review"
+}

@@ -1,0 +1,60 @@
+{
+  "status": "当前条件回补材料；安装及准备身份按当前清单与准入核定，激活须有真实原稿和已付时段；不是学生已失败或个人用时已实测",
+  "activityId": "TEACH:W-M03-L04",
+  "day": 10,
+  "originWriteStageId": "TEACH:W-M03-L04#R5-FULL-WRITE",
+  "originCheckStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
+  "sourceTeachingStageId": "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN",
+  "eligibility": "只用于原问2024微观2两状态保费记账的最早断点；原完整稿其余凹性、等号、可行和概率边界已逐行核正确。否则另审实际未完任务，不套5.5。",
+  "feeMinutes": 5.5,
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 0.5,
+      "action": "核真实旧稿两状态的保费扣除时点，确认最早缺口仅此处。",
+      "content": "先核教师已把“保费在买合同时付，两行都扣”真实说清、净题显示完整。再指出旧稿哪一行漏扣；若严格凹上界、可行性或概率边界也未会，本5.5方案不适用，保真实欠项另审，不强记可完成。"
+    },
+    {
+      "id": "bridge",
+      "minutes": 1.5,
+      "action": "用当前两状态现金流解释共同保费，保留原问题。",
+      "content": "先把钱按发生时点排好。例：投保前100，事故损失40，公平费率 $p=\\pi=\\frac{1}{4}$，赔款保额 $q=20$。买合同时已交保费 $pq=5$，此时剩95；不出事故就停在95，出事故再减40、收20，剩75。因此一般式中两状态都从 $W_0-pq$ 起步，只有事故再减m、加q。不能把“只有事故赔款”误读成“只有事故交保费”。这里的数值只解释原题同一现金流，不增加独立练习或改原参数。"
+    },
+    {
+      "id": "rewrite",
+      "minutes": 2,
+      "action": "撤掉新增示范，写原符号的两状态财富、均值和差，并说明固定均值条件。",
+      "content": "局部回做：仍用原题 $W_0$、事故损失m、概率π、公平单位费率 $p=\\pi$，令q为事故赔款保额。无事故财富记为 $W_g$，事故财富记为 $W_b$。写这两种财富，解释保费在哪个时点付；计算 $\\pi W_b+(1-\\pi)W_g$ 以及 $W_b-W_g$。明确哪个给定条件使均值与q无关。只交这些当前缺口，原稿其他已经正确的证明和边界不重抄。"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.25,
+      "action": "保存这次新局部最终稿，保原完整稿与帮助史。"
+    },
+    {
+      "id": "check",
+      "minutes": 0.75,
+      "action": "逐行核两状态、加权均值、两状态差及公平条件。",
+      "content": "核本次新稿：$W_g=W_0-pq$；$W_b=W_0-m-pq+q$。pq在合同时已付，所以两行都扣；仅事故行有 $-m+q$。加权得 $W_0-\\pi m+(\\pi-p)q$，公平 $p=\\pi$ 才化为 $W_0-\\pi m$；两行相减 $q-m$。三关系及条件须与实际原稿相符；不能因最终 $q=m$ 碰巧正确就略过现金流错误。"
+    },
+    {
+      "id": "return",
+      "minutes": 0.5,
+      "action": "回原稿已经正确的凹性上界、等号和可行性行，接上本次修好的关系。",
+      "content": "让学生在本次返回消息中指出原稿已正确的 $EU\\le U(W_0-\\pi m)$ 及其严格凹/两正概率条件；用刚写的 $W_b-W_g=q-m$ 接出 $q=m$，并指明原稿已检查合同允许、共同财富在U域。教师按原稿与这次返回合看。若不能独立接上这一步，记录未恢复，不用本局部稿冒整问通过。"
+    }
+  ],
+  "formalStateWritten": false,
+  "historicalGenerationStatus": "条件候选，非实际发生/非默认腾出容量；待非作者内容与运行复验",
+  "R6HistoricalFundingMetadata": {
+    "day": 8,
+    "feeSource": "TOOL:T05.base:open-domain#CURRENT-STUDENT-FEEDBACK-RESERVE",
+    "sourceConditions": "同日开域工具完整讲、写、冻、核均有真实证据；两输出已核正确、问答已结束、5.5未开始未花未预约，当前时钟足额，目标前置已成立。只经同锁register审单转配。"
+  },
+  "funding": {
+    "budgetSlotId": "R5:DAY:10:REPAIR",
+    "requestedConditionalMinutes": 5.5,
+    "defaultActivatedMinutes": 0,
+    "source": "当前当日公共有价池；须未花未预约足额，不加总占用；原宿主空槽已撤销"
+  }
+}

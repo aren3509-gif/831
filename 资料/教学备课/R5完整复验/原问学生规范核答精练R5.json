@@ -1,0 +1,590 @@
+{
+  "status": "当前实际核答材料；安装与准备准入以本轮清单及准入文件核定，教师准备专用",
+  "teacherPreparationOnly": true,
+  "formalStarted": false,
+  "studentFactsWritten": false,
+  "releaseRule": "只由教师在本材料要求的真实原稿完整冻结后，发送对应本段答案；不随净题或作答前教学输出。",
+  "entries": [
+    {
+      "id": "ORIGINAL-DELIVERY-01",
+      "materialId": "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M04-L01#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M04-L01",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2022-micro-4:scope-2",
+          "outputKeys": [
+            "index-2022-micro-4:scope-2:o1",
+            "index-2022-micro-4:scope-2:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2022-micro-4:scope-3",
+          "outputKeys": [
+            "index-2022-micro-4:scope-3:o1",
+            "index-2022-micro-4:scope-3:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "对全为负系数或正负混合系数，令 $b_{\\min}=\\min_k b_k<0$。采用 $q_k\\ge0,\\sum q_k=q\\ge0$、无额外产能上限，并保留原 $q<a/\\max_k|b_k|$。总成本为 $aq+\\sum b_kq_k^2$，且\n$$\\sum b_kq_k^2\\ge b_{\\min}\\sum q_k^2\\ge b_{\\min}q^2.$$\n第二步因 $b_{\\min}<0$ 反向。$q>0$ 时，等号要求恰一家正产且该厂系数为 $b_{\\min}$。故全部最优是任取一家最负系数厂承担全部 $q$，其余为0，最小成本 $aq+b_{\\min}q^2$；并列最负厂也不能混合分产。$q=0$ 时只有全零。原产量上界保证各厂平均成本为正，不能据此断边际成本也为正。",
+      "answerSHA256": "07ef894ab93828807030263b4dbb274313602aeb031dd27d015a9c3e07955fe8"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-02",
+      "materialId": "TEACH:W-A03-L03#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A03-L03#R5-FULL-CHECK",
+      "activityId": "TEACH:W-A03-L03",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2020-macro-2:scope-3",
+          "outputKeys": [
+            "index-2020-macro-2:scope-3:o1",
+            "index-2020-macro-2:scope-3:o2",
+            "index-2020-macro-2:scope-3:o3",
+            "index-2020-macro-2:scope-3:o4"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用短期 $P,P^*$ 固定、$0<c<1,I_r<0,L_r<0,L_Y>0,NX_e<0$，$e$ 为单位本币购买的外币量。固定汇率制允许货币量内生调整。世界利率上升 $dr^*>0$ 时，$de=0$ 且 $dNX=0$；商品市场给\n$$dY=\\frac{I_r}{1-c}\\,dr^*<0.$$\n货币市场给 $d(M/P)=L_rdr^*+L_YdY<0$，央行为守汇率收缩供币。故收入下降、汇率不变、净出口不变。净出口不变依赖题给 $NX(eP/P^*)$ 不另含收入的设定；不能移给另加进口收入效应的模型。\n\n![世界利率上升的固定汇率传导图](D:/ChatGPT/831手册/带学系统/资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-固定.png)",
+      "answerSHA256": "6daf8018a84abf0f13584ffb30bb94e110ef1599bb2418cc18f9abf76017efeb"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-03",
+      "materialId": "TEACH:W-M03-L03#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M03-L03#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M03-L03",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2020-micro-3:scope-1",
+          "outputKeys": [
+            "index-2020-micro-3:scope-1:o1",
+            "index-2020-micro-3:scope-1:o2",
+            "index-2020-micro-3:scope-1:o3"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "先采用初始财富w、0≤p≤1、罚金f≥0和共同倍率t>1，并要求tp≤1；w、w−f、w−tf及其间财富均在效用定义域。下面比较同一原停车行为的两种期望效用，效用较低者威慑较强。\n\n两方案分别有$EU_P=tp\\,u(w-f)+(1-tp)u(w)$、$EU_F=p\\,u(w-tf)+(1-p)u(w)$。由$w-f=(1-1/t)w+(1/t)(w-tf)$及凹性，得$u(w-f)\\ge(1-1/t)u(w)+(1/t)u(w-tf)$，所以$EU_P\\ge EU_F$。在$p>0,f>0,t>1$和严格凹性下不等号严格。因此同幅度增加罚金更能降低非法停车的期望效用，威慑更强；零概率、零罚金等退化情形二者相同。",
+      "answerSHA256": "04c8f15404363913210d53890a96843f55e8c9468dbf8206381f122fb17c11fe"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-04",
+      "materialId": "TEACH:W-M03-L04#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M03-L04",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2024-micro-2:scope-1",
+          "outputKeys": [
+            "index-2024-micro-2:scope-1:o1",
+            "index-2024-micro-2:scope-1:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "令 $q$ 为事故赔款、$m\\ge0$ 为损失、$p$ 为每单位保额的保费率、$W_0$ 为原财富、$\\pi$ 为事故概率。采用 $0<\\pi<1$、递增严格凹的 $U$，所有相关财富在其定义域内；公平保费 $p=\\pi$，且合同允许 $q=m$、$W_0-\\pi m$ 可评价。原文未给的保额区间不当作原条件。\n事故与无事故财富分别为 $W_b=W_0-m-pq+q$、$W_g=W_0-pq$。公平保费下平均财富恒为 $\\bar W=W_0-\\pi m$，故\n$$EU(q)=\\pi U(W_b)+(1-\\pi)U(W_g)\\le U(\\bar W).$$\n严格凹性及两概率为正给等号当且仅当 $W_b=W_g$，即 $q=m$。因此唯一最优为全额保险，两状态财富都为 $W_0-\\pi m$。不需假设 $U$ 可微；对数效用另须该财富为正，若评价未保险状态还须 $W_0-m>0$。\n$\\pi=0$ 或1时，实际发生状态的财富不随 $q$ 变，在可评价合同集上通常不唯一；$m=0$ 且两概率正时，$q=0$ 已消除风险。保额上限低于 $m$ 时全额保险不可行，应回实际可行区间比较；$p\\ne\\pi$ 时平均财富变成 $W_0-\\pi m+(\\pi-p)q$，不能沿固定均值的证明。",
+      "answerSHA256": "aab8be2710aa03728fb288e5d285c8e4eaf86922db9aa4d16ffb4b5b00938e9e"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-05",
+      "materialId": "TEACH:W-A05-L07#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L07#R5-FULL-CHECK",
+      "activityId": "TEACH:W-A05-L07",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2025-macro-5:scope-2",
+          "outputKeys": [
+            "index-2025-macro-5:scope-2:o1",
+            "index-2025-macro-5:scope-2:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "沿前问，令 $\\mu=\\beta(g+n)/(1-\\alpha)$，正平衡增长路径存在需 $h=\\delta+\\mu>0$。在该路径上 $z=K/H$ 固定，$K,Y$ 都按 $H$ 增长；亦由 $g_Y=\\alpha g_K+\\beta(g+n)$、$g_Y=g_K$ 得\n$$g_Y=g_K=\\mu,\\qquad g_{Y/L}=\\mu-n=\\frac{\\beta g-(1-\\alpha-\\beta)n}{1-\\alpha}.$$\n总产出正增长需 $g+n>0$；人均正增长需 $\\beta g>(1-\\alpha-\\beta)n$，等号为人均停滞，小于则下降。固定的正资源 $R$ 不等于资源正在耗尽，也不必然使经济停滞；技术进步足够时仍能持续提高人均产出，但须同时满足正路径存在条件。",
+      "answerSHA256": "6b34f96e25abf1e8df88517d286c695b76a95306c5b17b510b6a5b08cb33384f"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-06",
+      "materialId": "TEACH:W-A04-L01#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A04-L01#R5-FULL-CHECK",
+      "activityId": "TEACH:W-A04-L01",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2022-macro-1:scope-1",
+          "outputKeys": [
+            "index-2022-macro-1:scope-1:o1",
+            "index-2022-macro-1:scope-1:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用题指黏价模型的对数线性定价及聚合：灵活企业 $p_f=P+a(Y-\\bar Y)$，$a>0$；黏价比例 $s\\in(0,1)$。预定价一般为 $p_s=EP+aE(Y-\\bar Y)$，采用预期产出为自然产出后才化为 $p_s=EP$。于是\n$$P=sEP+(1-s)[P+a(Y-\\bar Y)],\\quad s(P-EP)=(1-s)a(Y-\\bar Y),$$\n$$Y=\\bar Y+\\frac{s}{(1-s)a}(P-EP).$$\n这里的定价、聚合及预期设定是构建模型时采用的条件。$s=0$ 时回原聚合式得 $Y=\\bar Y$；$s=1$ 时只得 $P=EP$，不能除以 $1-s$，也不能把它当黏工资模型。",
+      "answerSHA256": "ad87b2df96a0488768ea62d3c0a625ddbed3dfa6ba287481d2c545d2ab3ffcbf"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-07",
+      "materialId": "TEACH:W-A05-L08#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L08#R5-FULL-CHECK",
+      "activityId": "TEACH:W-A05-L08",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2022-macro-5:scope-1",
+          "outputKeys": [
+            "index-2022-macro-5:scope-1:o1",
+            "index-2022-macro-5:scope-1:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2022-macro-5:scope-2",
+          "outputKeys": [
+            "index-2022-macro-5:scope-2:o1",
+            "index-2022-macro-5:scope-2:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2022-macro-5:scope-3",
+          "outputKeys": [
+            "index-2022-macro-5:scope-3:o1",
+            "index-2022-macro-5:scope-3:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2022-macro-5:scope-4",
+          "outputKeys": [
+            "index-2022-macro-5:scope-4:o1",
+            "index-2022-macro-5:scope-4:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "先说明采用解释：原首式小写 $k$ 按所问解释为总资本 $K$，$S/s$ 按储蓄率 $s$、净投资 $sY-\\delta K$ 处理。取 $A,L>0,s\\ge0,h=n+\\delta\\ge0$。原 $a,b\\ge0$ 并不保证 $a,b\\le1$；一般实数 $\\theta\\in(0,1)$ 下，$b>1$ 的内层负底数无统一实幂规则。以下先取 $0\\le b\\le1$，在所声明的非负底数经济分支计算。\n令 $B=ab^\\theta\\ge0,D=(1-a)(1-b)^\\theta$，由总量式除 $L$ 得\n$$k=K/L,\\quad y=A(Bk^\\theta+D)^{1/\\theta},\\quad \\dot k=sy-hk.$$\n该分支要求 $Bk^\\theta+D\\ge0$：$B>0,D\\ge0$ 允许 $k\\ge0$；$B>0,D<0$ 要求 $k\\ge k_{\\min}=(-D/B)^{1/\\theta}$；$B=0,D<0$ 无此分支。负底数不一概无实值：例如 $a=2,b=1/2,\\theta=1/2$ 给 $f=A(2k-2\\sqrt k+1/2)$，在 $0<k<1/4$ 仍实但 $f'<0$，故所选经济分支不等于完整实数域。\n正 $k$ 上\n$$g_k=sA(B+Dk^{-\\theta})^{1/\\theta}-h,\\qquad H=sAB^{1/\\theta}.$$\n当 $B,D,s>0$ 时，$g_k$ 随 $k$ 严格下降且趋 $H-h$。$H>h$ 时正路径无界且极限率 $H-h>0$；$H=h$ 时每个有限 $k$ 的向量场仍为正，不能停在有限极限，故无界而极限率0；$H<h$ 时趋唯一有限稳定正稳态。\n当 $B>0,D<0,s>0$ 时，$g_k$ 在分支内部递增。若 $H>h$，阈值\n$$\\bar k=\\left[\\frac{-D}{B-(h/(sA))^\\theta}\\right]^{1/\\theta}$$\n满足 $g_k=0$；只有 $k_0>\\bar k$ 才无界，等于阈值固定，低于则下降并可能离开所选分支。$h=0$ 时阈值为 $k_{\\min}$；$H\\le h$ 无无界增长，离开此分支也不等于离开所有实数分支。\n退化时回原动态：$D=0$ 给 $\\dot k=(H-h)k$，按 $H-h$ 正、零、负分别指数增长、固定、衰减。$B=0,D>0$ 为常量产出：$h>0$ 趋 $sAD^{1/\\theta}/h$，$h=0,s>0$ 线性无界但率趋0。$B=D=0$ 或 $s=0$ 时 $\\dot k=-hk$，在 $h\\ge0$ 下不增。\n上述无界可行路径才有 $k^{-\\theta}\\to0$，从而\n$$\\lim g_k=H-h=sAa^{1/\\theta}b-(n+\\delta).$$\n有限 $k$ 的瞬时率仍是前式；水平无界与正极限率不同，有限稳态路径的率趋0。\n在 $B,D>0$ 的非退化分支，\n$$f'=ABk^{\\theta-1}(Bk^\\theta+D)^{1/\\theta-1},\\quad f''=-AB(1-\\theta)Dk^{\\theta-2}(Bk^\\theta+D)^{1/\\theta-2}<0.$$\n有 $f'(0+)=\\infty,f'(\\infty)=AB^{1/\\theta}>0,f(0)=AD^{1/\\theta}>0$。与满足完整稻田条件的传统 Solow 相比，远端边际及平均产出不降为0，使储蓄可能持续超过稀释；但仍须核 $H$ 与 $h$，不能据“CES”名称认定必有正率增长。$D=0$ 线性、$B=0$ 常量、$D<0$ 受限凸分支不可混称同一凹主支；$A$ 是技术水平系数，不是外生增长率。",
+      "answerSHA256": "861cfb7fd659cb1e27db59f42c6f08d762ac977d5aed4df8f239a745766519f6"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-08",
+      "materialId": "TEACH:W-A04-L03#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A04-L03#R5-FULL-CHECK",
+      "activityId": "TEACH:W-A04-L03",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2022-macro-2:scope-1",
+          "outputKeys": [
+            "index-2022-macro-2:scope-1:o1"
+          ]
+        },
+        {
+          "scopeId": "index-2022-macro-2:scope-3",
+          "outputKeys": [
+            "index-2022-macro-2:scope-3:o1",
+            "index-2022-macro-2:scope-3:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "自然失业率的历史规则为 $u_t^n=(u_{t-1}+u_{t-2})/2$。长期失业造成技能损耗、匹配恶化或在职者主导工资谈判，可使过去失业影响当前自然率；该平均式刻画历史依赖，不能单凭式子确认某个具体机制。退出劳动力还改变分母，其对失业率的方向不自动为上升，暂时周期缺口也不等于自然率。\n常数失业 $u$、常数通胀 $\\pi$ 时，自然率规则给 $u^n=u$，菲利普斯式只成 $\\pi=\\pi$，不能钉出一条固定自然率的唯一垂线。若限定前问稳定初史、首期永久减通胀 $d$ 的政策族，$u_\\infty=u_0+4d/3,\\pi_\\infty=\\pi_0-d$，消去 $d$ 得\n$$\\pi_\\infty-\\pi_0=-\\tfrac34(u_\\infty-u_0).$$\n这只是该政策族初终态关系，不是所有稳态的唯一结构曲线。",
+      "answerSHA256": "a0c49cf2ff43ea1a40b4c0f0835d47fb4f6314f95e7af8faa91f3cb9fa631ce1"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-09",
+      "materialId": "TEACH:W-M02-L01#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M02-L01#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M02-L01",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2025-micro-2:scope-2",
+          "outputKeys": [
+            "index-2025-micro-2:scope-2:o1"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用正价格、$I>0$、邻域可微需求及各 $x_i>0$，并要求预算用尽等式在邻域成立；固定偏好局部非饱和等条件可保证后者，仅一个点花完预算不够。\n固定所有价格，对 $\\sum_i p_ix_i(p,I)=I$ 求收入偏导，得\n$$\\sum_i p_i\\frac{\\partial x_i}{\\partial I}=1.$$\n令支出份额 $s_i=p_ix_i/I$、收入弹性 $e_{i,I}=(\\partial x_i/\\partial I)I/x_i$，则 $s_ie_{i,I}=p_i\\partial x_i/\\partial I$，故\n$$\\sum_i s_ie_{i,I}=1.$$\n它是份额加权和，不是收入弹性直接相加；若某 $x_i=0$，应保留未除式，不把未定义弹性记为0。右端1来自收入自身的导数。",
+      "answerSHA256": "b78c066b0d5a94d20619c4c258a620ad10d98b1fbcca71a010478ee80edfe98a"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-10",
+      "materialId": "TEACH:W-M01-L07#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M01-L07#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M01-L07",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-5:scope-3",
+          "outputKeys": [
+            "index-2021-micro-5:scope-3:o1",
+            "index-2021-micro-5:scope-3:o2",
+            "index-2021-micro-5:scope-3:o3"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用w>0、n≥0、l∈[0,1)、c=n+wl>0、h=1−l>0。G(l)=−1/c−1/h，G′=w/c²−1/h²，G″<0。内点正数开方给c=√w h，故l*=(√w−n)/(w+√w)，仅n<√w时取此正内点；n≥√w时l*=0。n=0零劳动不合法，最优仍在内部。\n\n令z=√w，参与段dl*/dw=[n(2z+1)−z²]/[2z(z²+z)²]。n=0时l*=1/(1+√w)严格降。n>0时w≤n²零劳动；令w̄=(n+√(n²+n))²，n²<w<w̄劳动增，w=w̄到峰，w>w̄劳动减。门槛连续有折点。固定l时边际收益w/c²的工资导数=(n−wl)/c³，代最优l后其符号正是n(2z+1)−z²，说明工资收益增加与边际效用下降的净作用不恒正。",
+      "answerSHA256": "6525d7a28fa8f00aa2407da758eb3fb923c49524a678ad75fe3d3cc98eaf584f"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-11",
+      "materialId": "TEACH:W-M07-L02#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M07-L02#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M07-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2020-micro-5:scope-1",
+          "outputKeys": [
+            "index-2020-micro-5:scope-1:o1",
+            "index-2020-micro-5:scope-1:o2",
+            "index-2020-micro-5:scope-1:o3",
+            "index-2020-micro-5:scope-1:o4",
+            "index-2020-micro-5:scope-1:o5",
+            "index-2020-micro-5:scope-1:o6"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "令计划1给低类型L，计划2给高类型H，数量q≥0、总收费T，外部选择效用0。积分得V_L(q)=8q−q²/2、V_H(q)=10q−q²/2，二者差2q。可行菜单须满足两参与IR与两自选IC；将两IC相加得2(q_H−q_L)≥0，即q_H≥q_L。\n\n由低IR，T_L≤V_L(q_L)；高IC给T_H≤V_H(q_H)−V_H(q_L)+T_L。故总利润T_H+T_L−4(q_H+q_L)≤[6q_H−q_H²/2]+[2q_L−q_L²/2]=20−(q_H−6)²/2−(q_L−2)²/2≤20。该上界对所有可行菜单成立，不预先假设哪些约束紧。\n\n取q_L=2、q_H=6，令T_L=V_L(2)=14、T_H=V_H(6)−2q_L=42−4=38。低类型选低包效用0，选高包V_L(6)−38=30−38=−8；高类型选高包效用4，选低包V_H(2)−14=18−14=4。两IR与两IC均成立。\n\n因此(T₁,q₁)=(14,2)、(T₂,q₂)=(38,6)，总收费52、成本4×8=32、利润20，达到上界而全域最优。这里采用弱参与/弱IC并在无差异时选择指定包。若要求高类型严格选高包，可将T_H减ε>0，利润趋近20但不等20；若同时要求低类型严格参与，可适当微降T_L并让T_H降更多。严格实施下最优值20通常只有上确界，不能把平局当严格选择。",
+      "answerSHA256": "b38f859912210934fbe8e68ec991e993e66ae749acf9aa268d72ca883d6d68e5"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-12",
+      "materialId": "TEACH:W-M03-L02#R5-FULL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M03-L02#R5-FULL-CHECK",
+      "activityId": "TEACH:W-M03-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-2:scope-3",
+          "outputKeys": [
+            "index-2021-micro-2:scope-3:o1",
+            "index-2021-micro-2:scope-3:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "对 $h\\sim U[-3,3]$、$u(x)=\\ln x$，先采用整个支撑上财富为正的 $W>3$。令 $t=W+h$，由 $(t\\ln t-t)'=\\ln t$ 得\n$$J=\\frac16\\int_{-3}^{3}\\ln(W+h)\\,dh=\\frac{(W+3)\\ln(W+3)-(W-3)\\ln(W-3)-6}{6}.$$\n由 $\\ln(W-p)=J$，精确有 $CE=e^J,p=W-e^J$。严格凹性给 $J<\\ln W$，故 $0<p<W$，且代回满足原无差异式。\n又 $E[h]=0,\\operatorname{Var}(h)=3,A(W)=1/W$，二阶式为 $p\\approx3/(2W)$；它还要求 $3/W$ 足够小，不能仅凭 $W>3$ 认定误差小。\n端点 $W=3$：逐点定义口径因 $\\ln0$ 无定义而不纳入；若仅要求几乎处处合法且期望存在，可忽略零概率端点，作反常积分。令 $t=e^{-s}$，由 $e^s\\ge s^2/2$ 得 $|t\\ln t|=se^{-s}\\le2/s\\to0$，所以\n$$J=\\frac16\\lim_{\\eta\\downarrow0}\\int_{\\eta}^{6}\\ln t\\,dt=\\ln6-1,\\quad CE=6/e,\\quad p=3-6/e.$$\n$W<3$ 时非正财富有正概率，不能用实数对数效用评价，也不能删一个点后继续代公式。",
+      "answerSHA256": "32fcf0962d199ff0602a0571be0e886a1ff7174d950813fd0b998fb1ce4ec86b"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-13",
+      "materialId": "TEACH:W-A03-L03#R5-FULL-SCOPE2-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A03-L03#R5-FULL-SCOPE2-CHECK",
+      "activityId": "TEACH:W-A03-L03",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2020-macro-2:scope-2",
+          "outputKeys": [
+            "index-2020-macro-2:scope-2:o1",
+            "index-2020-macro-2:scope-2:o2",
+            "index-2020-macro-2:scope-2:o3",
+            "index-2020-macro-2:scope-2:o4"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用短期 $P,P^*$ 固定、$0<c<1,I_r<0,L_r<0,L_Y>0,NX_e<0$，$e$ 为单位本币购买的外币量。浮动汇率且真实余额固定时，世界利率上升 $dr^*>0$，由货币市场\n$$L_rdr^*+L_YdY=0,\\qquad dY=-\\frac{L_r}{L_Y}dr^*>0.$$\n商品市场给 $(1-c)dY=I_rdr^*+dNX$，故 $dNX=(1-c)dY-I_rdr^*>0$；进而 $de=dNX/NX_e<0$，即本币贬值。收入和净出口增加；投资减少由汇率贬值带来的净出口增加补足。货币需求下降不等于央行增加了 $M$；此结论保留本题汇率报价及净出口函数条件。\n\n![世界利率上升的浮动汇率传导图](D:/ChatGPT/831手册/带学系统/资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-浮动.png)",
+      "answerSHA256": "901758da2dd416d9ada4556102d90d5a2104c4bcccb2851ca41e450a01fb359b"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-14",
+      "materialId": "TEACH:W-A04-L03#R5-FULL-SCOPE2-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A04-L03#R5-FULL-SCOPE2-CHECK",
+      "activityId": "TEACH:W-A04-L03",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2022-macro-2:scope-2",
+          "outputKeys": [
+            "index-2022-macro-2:scope-2:o1",
+            "index-2022-macro-2:scope-2:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "牺牲率是累计产出损失除以永久降低的通胀百分点。原题未给奥肯换算、初态、政策路径及损失基准，故无唯一数值。\n在明确条件例中，初始失业历史均为 $u_0$，首期通胀降 $d>0$ 后固定，令 $v_t=u_t-u_0$。题式给 $v_0=0,v_1=2d$，以后 $v_t=(v_{t-1}+v_{t-2})/2$。令 $w_t=v_t-v_{t-1}$，则 $w_t=-w_{t-1}/2,w_1=2d$；相邻差相加得到\n$$v_t=2d\\sum_{j=0}^{t-1}(-\\tfrac12)^j=\\frac{4d}{3}[1-(-\\tfrac12)^t].$$\n若相对原潜在产出的逐期损失为 $\\kappa v_t$，$\\kappa>0$，则\n$$SR_N=\\frac{\\kappa}{d}\\sum_{t=1}^Nv_t=\\frac{4\\kappa}{3}\\{N+[1-(-\\tfrac12)^N]/3\\}\\to\\infty.$$\n若改用随历史变化的自然率衡量缺口，只有首期 $u-u^n=2d$，以后为0，累计牺牲率为 $2\\kappa$；只有另取 $\\kappa=2$ 才为4。两种基准不可混用，其他政策路径须重算；冲击还须保失业率在合法概率域内。",
+      "answerSHA256": "831d6dfafa1a3ba7f0ba934a73d76c0d3c7213f30b5b47b5da5317fc60bf2b66"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-15",
+      "materialId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK",
+      "activityId": "TEACH:W-M01-L07",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-5:scope-1",
+          "outputKeys": [
+            "index-2021-micro-5:scope-1:o1",
+            "index-2021-micro-5:scope-1:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2021-micro-5:scope-2",
+          "outputKeys": [
+            "index-2021-micro-5:scope-2:o1",
+            "index-2021-micro-5:scope-2:o2",
+            "index-2021-micro-5:scope-2:o3"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用w>0、n≥0、l∈[0,1]，c=n+wl、h=1−l。沿预算F(l)=√(n+wl)+√(1−l)，内部F′=w/(2√c)−1/(2√h)，F″<0。F′=0经正数平方给w²(1−l)=n+wl，故l₀=(w²−n)/(w²+w)。n<w²时0<l₀<1，严格凹给唯一全局最大；n≥w²时F′(0)≤0，最优l*=0。n=0起点导数取右极限+∞，仍属内点分支。因此l*=max{0,(w²−n)/(w²+w)}。内点h=(w+n)/(w²+w)、c=w²h；末端l=1附近F′趋−∞。\n\n固定n≥0。w≤√n时l*=0；w>√n时l*=(w²−n)/(w²+w)，故dl*/dw=[w²+n(2w+1)]/(w²+w)²>0。n>0在门槛连续但一般有折点，整体弱增，参与段严格增；n=0时l*=w/(1+w)始终严格增。经济上，在固定l且c>0处，多劳动的边际消费收益w/(2√c)对工资导数=(2n+wl)/(4c^(3/2))>0（参与处），闲暇损失不变；F′随l下降，故新平衡移向更多劳动。",
+      "answerSHA256": "b4b31de881ce7ba9de72920427297499e878b0cd87f441a6b033c3b0405f2bd7"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-16",
+      "materialId": "TEACH:W-M03-L04#R5-FULL-2021-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M03-L04#R5-FULL-2021-CHECK",
+      "activityId": "TEACH:W-M03-L04",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-4:scope-1",
+          "outputKeys": [
+            "index-2021-micro-4:scope-1:o1",
+            "index-2021-micro-4:scope-1:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2021-micro-4:scope-2",
+          "outputKeys": [
+            "index-2021-micro-4:scope-2:o1",
+            "index-2021-micro-4:scope-2:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2021-micro-4:scope-3",
+          "outputKeys": [
+            "index-2021-micro-4:scope-3:o1",
+            "index-2021-micro-4:scope-3:o2",
+            "index-2021-micro-4:scope-3:o3"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用 $0<\\theta<1,w>0$、两状态正消费，预算 $\\theta\\alpha=(1-\\theta)tw$。由预算，平均消费恒为 $(1-\\theta)w$，对数严格凹给\n$$\\theta\\ln\\alpha+(1-\\theta)\\ln[(1-t)w]\\le\\ln[(1-\\theta)w].$$\n等号当且仅当 $\\alpha=(1-t)w$；与预算联立得唯一 $t^*=\\theta,\\alpha^*=(1-\\theta)w$。候选两消费正、$0<t^*<1$ 且达到全域上界。\n固定 $w$，有 $dt^*/d\\theta=1>0,d\\alpha^*/d\\theta=-w<0$；失业者增加、纳税者减少使可平滑的平均消费下降，税率升不代表每人保障金升。若 $w$ 同变，$d\\alpha^*=-w\\,d\\theta+(1-\\theta)dw$，方向另判。\n改为 $u(x)=x^\\delta,0<\\delta<1$，其严格凹性仍给 $EU\\le[(1-\\theta)w]^\\delta$，等号条件相同，故最优政策及上述比较静态不变。依据是固定均值、严格凹及同一平滑方案可行，不是任意单调变换保持期望效用排序。\n端点另判：$\\theta=0$ 时 $t=0$，不发生的失业状态不确定 $\\alpha$；$\\theta=1$ 时预算令 $\\alpha=0$，对数无有限可评价最优，幂效用可在0取值、实际效用0且可行 $t$ 不唯一。",
+      "answerSHA256": "31376e9ec3f248735c0ba26bfd22d2d6e4a7cd7987095b1cf638ee8136d6ef16"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-17",
+      "materialId": "TEACH:W-M04-L03#R5-FULL-SCOPE1-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M04-L03#R5-FULL-SCOPE1-CHECK",
+      "activityId": "TEACH:W-M04-L03",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-3:scope-1",
+          "outputKeys": [
+            "index-2021-micro-3:scope-1:o1",
+            "index-2021-micro-3:scope-1:o2",
+            "index-2021-micro-3:scope-1:o3",
+            "index-2021-micro-3:scope-1:o4",
+            "index-2021-micro-3:scope-1:o5"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用 $w_1,w_2>0,q\\ge0,x_i\\ge0$。$C=q(w_1+\\sqrt{w_1w_2}+w_2)$ 非负、对产量和价格非减、价格一次齐次。任意方向 $h$ 满足\n$$h^TC_{ww}h=-\\frac{q(w_2h_1-w_1h_2)^2}{4(w_1w_2)^{3/2}}\\le0,$$\n故价格联合凹。进一步构造技术验证它确为成本函数，不能只凭必要性质。\n价格导数提示 $x_1=q[1+\\tfrac12\\sqrt{w_2/w_1}],x_2=q[1+\\tfrac12\\sqrt{w_1/w_2}]$。消去价格得 $4(x_1-q)(x_2-q)=q^2$ 且 $x_i\\ge q$；取满足余量非负的小根，构造\n$$0\\le q\\le f(x_1,x_2),\\quad f=\\tfrac23[x_1+x_2-\\sqrt{x_1^2-x_1x_2+x_2^2}].$$\n大根（全零除外）大于 $\\min(x_1,x_2)$，不合余量条件。此技术能产 $q$ 等价于 $x_i\\ge q,4(x_1-q)(x_2-q)\\ge q^2$。令 $s_i=x_i-q$，任意可行成本\n$$q(w_1+w_2)+w_1s_1+w_2s_2\\ge q(w_1+w_2)+2\\sqrt{w_1w_2s_1s_2}\\ge C.$$\n候选投入恰有 $s_1s_2=q^2/4,w_1s_1=w_2s_2$，达到下界，故该技术的最小费用正是原 $C$。$q=0$ 可取零投入；任一投入0时 $f=0$，两投入均 $t$ 时 $f=2t/3$。零价格边界不直接沿用正价最小值论证。",
+      "answerSHA256": "ed5057316fe81d8f09a6e40492f436828b90924d0fdf84986df4e6d6ccffdcf2"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-18",
+      "materialId": "TEACH:W-A05-L02#R5-FULL-2018S3-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L02#R5-FULL-2018S3-CHECK",
+      "activityId": "TEACH:W-A05-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2018-macro-5:scope-3",
+          "outputKeys": [
+            "index-2018-macro-5:scope-3:o1",
+            "index-2018-macro-5:scope-3:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "按所问将原 $\\sigma$ 解释为折旧率 $\\delta$；另采用 $F$ 对 $K,AL$ 一次齐次、人口连续率 $n$，而非称这些都为题给。令 $h=\\delta+n+g>0,s>0$；$f$ 在0连续，$f(0)=0$，正域 $C^2,f'>0,f''<0$，稻田条件 $f'(0+)=\\infty,f'(\\infty)=0$。\n严格凹性给 $f(k)-kf'(k)>0$，故 $(f/k)'=(kf'-f)/k^2<0$。又 $f(k)/k\\ge f'(k)\\to\\infty$（$k\\downarrow0$）。任给 $\\varepsilon>0$，取 $R$ 使 $v\\ge R$ 时 $f'(v)<\\varepsilon$，则\n$$0\\le f(k)/k\\le f(R)/k+\\varepsilon(k-R)/k\\to\\varepsilon,$$\n故远端极限0。因此 $sf(k)/k$ 连续严格递减，由无穷降至0，与 $h$ 恰有一个正交点 $k^*$，即唯一正稳态。$s=0,h\\le0$ 或缺严格凹等条件时不由这一定理保证；稻田两个端点本身也不足。",
+      "answerSHA256": "27408ae39def05c41019c5bcff143024da560da5ffd5cc8134bd494d7dcba42f"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-19",
+      "materialId": "TEACH:W-A05-L02#R5-FULL-2018S4-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L02#R5-FULL-2018S4-CHECK",
+      "activityId": "TEACH:W-A05-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2018-macro-5:scope-4",
+          "outputKeys": [
+            "index-2018-macro-5:scope-4:o1",
+            "index-2018-macro-5:scope-4:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "沿上一问明确采用的符号与条件：$\\sigma$ 按 $\\delta$ 解释，$F$ 对 $K,AL$ 一次齐次、$\\dot L/L=n$，$s>0,h=\\delta+n+g>0$；$f$ 严格增凹、$f(0)=0$ 且满足稻田条件，初值 $k_0>0$。已证 $sf(k)/k$ 严格递减，两端为无穷和0，故唯一正 $k^*$ 满足 $sf(k^*)=hk^*$。\n$$\\dot k=k[sf(k)/k-h]$$\n说明 $k<k^*$ 时增、$k>k^*$ 时减。正域向量场 $C^1$、解唯一，不能穿越常数解 $k^*$，故路径单调有界。若极限不为 $k^*$，连续向量场在该极限附近绝对值有正下界，与收敛矛盾；因此 $k\\to k^*,y\\to f(k^*)$。\n平衡路径上 $K=ALk^*,Y=ALf(k^*)$ 按 $n+g$ 增长，$K/L,Y/L$ 按 $g$ 增长。零初值不属于正域收敛证明，不能把停零解当作趋正稳态。",
+      "answerSHA256": "f57763e2527aca9bc782588612de27eaa3e316ef91ba01939be1f8aa239073d9"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-20",
+      "materialId": "TEACH:W-A05-L02#R5-FULL-2024-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L02#R5-FULL-2024-CHECK",
+      "activityId": "TEACH:W-A05-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2024-macro-5:scope-1",
+          "outputKeys": [
+            "index-2024-macro-5:scope-1:o1"
+          ]
+        },
+        {
+          "scopeId": "index-2024-macro-5:scope-2",
+          "outputKeys": [
+            "index-2024-macro-5:scope-2:o1"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [
+        "R5-SAFE-STEADY-OUTPUT"
+      ],
+      "answerMarkdown": "采用常数失业率 $0\\le u\\le1$，按全劳动力定义 $k=K/L$，$s\\ge0,h=n+\\delta$，$0<\\alpha<1$。由生产式\n$$y=(1-u)^{1-\\alpha}k^\\alpha,\\qquad\\dot k=s(1-u)^{1-\\alpha}k^\\alpha-hk.$$\n令 $a_0=s(1-u)^{1-\\alpha}\\ge0$。$a_0,h>0$ 时除以正 $k^\\alpha$ 得唯一正稳态\n$$k^*=(1-u)(s/h)^{1/(1-\\alpha)};\\qquad y^*=(1-u)^{1-\\alpha}(k^*)^\\alpha.$$\n$k=0$ 始终为稳态、产出0；$a_0>0,h\\le0$ 无有限正稳态；$a_0=0,h\\ne0$ 仅零稳态；$a_0=h=0$ 时所有非负 $k$ 均固定，各自 $y^*$ 仍代原生产式。不能除掉零参数。\n正稳态域 $u<1,s>0,h>0$ 内，固定其余量，$dk^*/du=-(s/h)^{1/(1-\\alpha)}<0$。若改按就业人数计，$k^*/(1-u)=(s/h)^{1/(1-\\alpha)}$ 不变；两种人均尺度不可混同。",
+      "answerSHA256": "aab30e14ea925e5bf42eabdd1c6db6880dd44153bfbd7c3598fe1f0ec361a0c9"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-21",
+      "materialId": "TEACH:W-A05-L07#R5-FULL-SCOPE1-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L07#R5-FULL-SCOPE1-CHECK",
+      "activityId": "TEACH:W-A05-L07",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2025-macro-5:scope-1",
+          "outputKeys": [
+            "index-2025-macro-5:scope-1:o1",
+            "index-2025-macro-5:scope-1:o2",
+            "index-2025-macro-5:scope-1:o3",
+            "index-2025-macro-5:scope-1:o4"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "设A₀,L₀,R,K₀>0、s>0、δ≥0、g,n为常数。原α,β>0且α+β<1，故0<α<1。定义H=[A^βL^βR^(1−α−β)]^[1/(1−α)]，μ=Ḣ/H=β(g+n)/(1−α)。令z=K/H，则Y=H z^α。\n\n求导ż=K̇/H−zḢ/H=s z^α−(δ+μ)z。记h=δ+μ；正平衡增长路径对应正定点s z^(α−1)=h。若h>0，唯一z*=(s/h)^[1/(1−α)]，由给定外生A₀,L₀,R决定唯一尺度路径K*=z*H、Y*=H(z*)^α。\n\n若0<z<z*，因α−1<0有s z^(α−1)>h，故ż>0；z>z*时ż<0。正初值处向量场光滑，不会越过定点；单调有界极限必满足ż=0，所以所有z₀>0趋z*。h≤0时正z的ż>0，不存在有限正定点，不能无条件称正BGP存在。\n\n若s=0，ż=−hz；h=0时任意正z固定，非唯一；h≠0没有正固定z，不能沿用s/h幂公式。z₀=0虽形式上ż=0，但s>0且0<α<1时向量场在零不局部Lipschitz，零初值可以有停留后启动的解，不能将正初值唯一收敛定理直接用于零。零投入亦不属本正路径结论。",
+      "answerSHA256": "620417a29a2758b2cf8847744870b96c06ca9d234fb0620bf7cd386ae62f9002"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-22",
+      "materialId": "TEACH:W-A05-L08#R5-FULL-2026-CHECK::all-output-answer",
+      "stageId": "TEACH:W-A05-L08#R5-FULL-2026-CHECK",
+      "activityId": "TEACH:W-A05-L08",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2026-macro-5:scope-1",
+          "outputKeys": [
+            "index-2026-macro-5:scope-1:o1",
+            "index-2026-macro-5:scope-1:o2",
+            "index-2026-macro-5:scope-1:o3",
+            "index-2026-macro-5:scope-1:o4"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用 $A>0,0<\\alpha<1,s\\ge0,k_0>0$；通常 $d=n+\\delta\\ge0$。除 $L$ 得 $y=Ak+k^\\alpha$，令 $v=sA-d$，则\n$$\\dot k=vk+sk^\\alpha,\\quad g_k=v+sk^{\\alpha-1}.$$\n令 $z=k^{1-\\alpha}$，有 $\\dot z=(1-\\alpha)(vz+s)$。$v\\ne0$ 时\n$$z(t)=z_0e^{(1-\\alpha)vt}+\\frac{s}{v}[e^{(1-\\alpha)vt}-1].$$\n$s>0$ 时：$v<0$ 的正路径趋 $k^*=(s/(-v))^{1/(1-\\alpha)}$，有界、增长率趋0；$v=0$ 时 $k(t)=[k_0^{1-\\alpha}+(1-\\alpha)st]^{1/(1-\\alpha)}$，无界而率趋0；$v>0$ 时无界且极限率为 $v>0$。临界式代 $t=0$ 回初值，求导回 $\\dot k=sk^\\alpha$。\n因此水平持续无界需 $sA\\ge d$ 且 $s>0$，正的长期极限增长率需 $sA>d$。$v<0$ 时的暂时上升不等于无界。$s=0$ 时 $k=k_0e^{-dt}$，在 $d\\ge0$ 下不增；若另许 $d<0$，人均可能因尺度缩小而升，不能称生产驱动的内生增长。",
+      "answerSHA256": "652fcbf37aafe40869db14589438fb404815957cb4b6d25a90ee2c011b2542c1"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-23",
+      "materialId": "TEACH:W-M02-L01#R5-FULL-ELASTIC-HOMOGENEITY-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M02-L01#R5-FULL-ELASTIC-HOMOGENEITY-CHECK",
+      "activityId": "TEACH:W-M02-L01",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2025-micro-2:scope-1",
+          "outputKeys": [
+            "index-2025-micro-2:scope-1:o1"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用固定偏好、正价格及 $I>0$；需求在所论邻域可微，最优解唯一或对相同预算集使用同一选择规则。任意 $t>0$ 有\n$$\\sum_jtp_jz_j\\le tI\\iff\\sum_jp_jz_j\\le I,$$\n故预算集与所选需求不变：$x_i(tp,tI)=x_i(p,I)$。固定原价格收入，仅对共同倍数 $t$ 求导，再取 $t=1$，得\n$$\\sum_jp_j\\frac{\\partial x_i}{\\partial p_j}+I\\frac{\\partial x_i}{\\partial I}=0.$$\n当所考察 $x_i>0$ 时除以 $x_i$，按弹性定义得到\n$$\\sum_je_{i,j}+e_{i,I}=0.$$\n所有价格弹性包括自身项，且均在同一点取值；它表示价格和收入同百分比变化的各路影响抵消。$x_i=0$ 时停在未除式，不能把未定义弹性当0。只涨价格不涨收入不属于同倍缩放；多解时不能任意在同一预算集挑两个不同解后声称需求相等。",
+      "answerSHA256": "27025b309aa8638ee634f47367a1cde9e46b89fe3795894880eb2d3cac228325"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-24",
+      "materialId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK",
+      "activityId": "TEACH:W-M04-L01",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2018-micro-2:scope-1",
+          "outputKeys": [
+            "index-2018-micro-2:scope-1:o1",
+            "index-2018-micro-2:scope-1:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2018-micro-2:scope-2",
+          "outputKeys": [
+            "index-2018-micro-2:scope-2:o1",
+            "index-2018-micro-2:scope-2:o2"
+          ]
+        },
+        {
+          "scopeId": "index-2018-micro-2:scope-3",
+          "outputKeys": [
+            "index-2018-micro-2:scope-3:o1",
+            "index-2018-micro-2:scope-3:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用y≥0、y₁,y₂≥0，y₁+y₂=y。消去y₂后最小化g(t)=t²/4+y−t，0≤t≤y。g′=t/2−1，g″=1/2>0，所以t*=min(y,2)。因此0≤y≤2时C=y²/4、配置(y,0)；y≥2时C=y−1、配置(2,y−2)。y=2两式均为1且边际成本同为1。\n\n采用非负产量且y₁+y₂=y。对任意配置，√y₁+4√y₂≥√y₁+√y₂≥√(y₁+y₂)=√y。取(y₁,y₂)=(y,0)达到下界，所以C(y)=√y。y>0时第一等号要求y₂=0，故唯一；y=0时仅全零。也可由目标在[0,y]凹而比较两端√y与4√y。\n\n采用非负产量并令y₂=y−y₁。成本=y₁²+2(y−y₁)²=3(y₁−2y/3)²+2y²/3≥2y²/3。等号在y₁=2y/3、y₂=y/3，可行且唯一，故C(y)=2y²/3，包括y=0。",
+      "answerSHA256": "1dd05edb15ed13a2ef4e72431271f2f920b90dc2b7e9c51fa596d1100ea9b2f9"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-25",
+      "materialId": "TEACH:W-M04-L01#R5-FULL-2022-POS-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M04-L01#R5-FULL-2022-POS-CHECK",
+      "activityId": "TEACH:W-M04-L01",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2022-micro-4:scope-1",
+          "outputKeys": [
+            "index-2022-micro-4:scope-1:o1",
+            "index-2022-micro-4:scope-1:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "采用 $q\\ge0,q_k\\ge0,\\sum_kq_k=q$、所有 $b_k>0$，无额外单厂产能上限，并保留原 $q<a/\\max_k|b_k|$。\n平均成本要乘产量：$TC_k=q_kAC_k=aq_k+b_kq_k^2$，故总成本 $C=aq+\\sum_kb_kq_k^2$。总量固定使 $aq$ 不变。令正数 $H=\\sum_j1/b_j$，沿已教平方非负法有\n$$\\sum_k b_k\\left(q_k-\\frac{q}{b_kH}\\right)^2=\\sum_kb_kq_k^2-\\frac{q^2}{H}\\ge0.$$\n因此 $C\\ge aq+q^2/H$，等号当且仅当每个平方为0，即\n$$q_k^*=\\frac{q}{b_kH},\\qquad C_{\\min}=aq+\\frac{q^2}{H}.$$\n该分配非负且合计为 $q$，所以达到全域下界且唯一；$q=0$ 时全部为0。原条件给 $a>0$，本正系数分支 $MC_k=a+2b_kq_k>0$；不能将 $AC$ 当作 $MC$。原产量上界在负或混合系数分支只保证 $AC$ 为正，不保证那些分支的 $MC$ 也为正。",
+      "answerSHA256": "b704d3c861bae05f1aff6d586c48369aeb634abcc9c8293f579a4ad06e1e0c5e"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-26",
+      "materialId": "TEACH:W-M03-L02#R5-FULL-CARA-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M03-L02#R5-FULL-CARA-CHECK",
+      "activityId": "TEACH:W-M03-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-2:scope-2",
+          "outputKeys": [
+            "index-2021-micro-2:scope-2:o1",
+            "index-2021-micro-2:scope-2:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [],
+      "answerMarkdown": "不一定随财富变化。取 $u(x)=-e^{-ax},a>0$，固定同一风险 $h$，且 $E[e^{-ah}]<\\infty$。$u'=ae^{-ax}>0,u''=-a^2e^{-ax}<0$，故 $A=a$。由精确定义\n$$-e^{-a(W-p)}=-e^{-aW}E[e^{-ah}]$$\n约去共同非零因子，得正数等式 $e^{ap}=E[e^{-ah}]$，于是\n$$p=\\frac1a\\ln E[e^{-ah}].$$\n它不含 $W$，是不需小风险的精确反例；同时改风险分布不属固定风险的财富比较。也可核一般二阶式不是恒等式：$a=1,h=\\pm1$ 各半时，精确 $p=\\ln[(e+e^{-1})/2]\\approx0.4338$，而 $A\\operatorname{Var}(h)/2=0.5$。",
+      "answerSHA256": "f3834c7e6190a6a123b5602c3f016ce55727b421e2922ca44de7ac4d29935cf7"
+    },
+    {
+      "id": "ORIGINAL-DELIVERY-27",
+      "materialId": "TEACH:W-M03-L02#R5-FULL-GENERAL-CHECK::all-output-answer",
+      "stageId": "TEACH:W-M03-L02#R5-FULL-GENERAL-CHECK",
+      "activityId": "TEACH:W-M03-L02",
+      "originalScopeOutputs": [
+        {
+          "scopeId": "index-2021-micro-2:scope-1",
+          "outputKeys": [
+            "index-2021-micro-2:scope-1:o1",
+            "index-2021-micro-2:scope-1:o2"
+          ]
+        }
+      ],
+      "additionalLearningTaskIds": [
+        "R5-RISK-GENERAL-C3"
+      ],
+      "answerMarkdown": "精确定义是 $u(W-p)=E[u(W+h)]$。原题等号一般只能作小风险二阶近似：固定 $W$，取 $h=\\varepsilon Z,EZ=0$、$Z$ 有界，$u$ 在同一邻域内 $C^2,u'>0$，全部状态财富留在该域。二阶展开及一致余项界给\n$$E[u(W+\\varepsilon Z)]=u(W)+\\tfrac12u''(W)\\varepsilon^2EZ^2+o(\\varepsilon^2).$$\n有界风险与递增连续效用保证附近确定性等值存在且 $p\\to0$。中值定理给 $u(W-p)-u(W)=-u'(\\xi)p$；附近 $u'$ 有正下界，所以先得 $p=O(\\varepsilon^2)$。再展开左侧为 $u(W)-u'(W)p+O(p^2)$，其中 $p^2=O(\\varepsilon^4)$，故\n$$p=\\tfrac12A(W)\\operatorname{Var}(h)+o(\\varepsilon^2),\\quad A(W)=-u''(W)/u'(W).$$\n因此 $p\\approx\\tfrac12A(W)\\operatorname{Var}(h)$，不是任意公平风险的精确等式。凹效用使二阶主项非负，零风险直接给 $p=0$；域边界或余项不可控时须回精确定义。\n附加的 C3 任务：若 $u$ 在该邻域 $C^3$，三阶导在共同紧邻域有界，Taylor 三阶余项取期望为 $O(\\varepsilon^3)$；已知 $p^2=O(\\varepsilon^4)$，故\n$$p=\\tfrac12A(W)\\varepsilon^2EZ^2+O(\\varepsilon^3).$$\n仅 $C^2$ 时不能直接把小 $o$ 换成这个三阶界。",
+      "answerSHA256": "43f67bab3aadfd645a2703e4eceb406320deb3527a45ad6c99518b5507efd2e8"
+    }
+  ]
+}

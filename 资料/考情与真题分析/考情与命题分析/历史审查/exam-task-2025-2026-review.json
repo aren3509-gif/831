@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": 1,
+  "status": "root-stem-reviewed-teaching-not-approved",
+  "date": "2026-10-28",
+  "scope": "2025—2026全部20道主问题面和原编号输出；分析不等于参考解析或教学验收",
+  "questions": [
+    {
+      "id": "index-2025-micro-1",
+      "year": 2025,
+      "subject": "micro",
+      "number": "1",
+      "title": "用两期消费记录判断显示偏好",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-1.jpg",
+          "page": 1,
+          "sha256": "4aee8d14c7c7a47aa03ffd168ab1cf744414ae2cd0d3727ad194a351d683f33f",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "两商品；第一期p=(50,50)，X=(60,60)",
+        "第二期p′=(50,40)，X′=(80,y)，y未知"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "判定显示偏好违背的消费量条件",
+          "outputs": [
+            "第二期y的取值条件",
+            "用两套价格下交叉支出说明违背理由，处理等号"
+          ],
+          "conditions": [],
+          "models": [
+            "显示偏好弱公理",
+            "可负担性比较"
+          ],
+          "tools": [
+            "四个支出内积",
+            "联立不等式"
+          ],
+          "moduleCandidates": [
+            "model-micro-02"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "原题表述“显示偏好理论”需要在教学中先明确采用的公理及严格关系；参考解等号不能直接当已审结论"
+          ],
+          "points": null
+        },
+        {
+          "label": "(2)",
+          "task": "判定第二期消费束被第一期直接显示偏好",
+          "outputs": [
+            "第二期y的取值条件",
+            "区分直接显示关系和(1)的违背条件"
+          ],
+          "conditions": [],
+          "models": [
+            "直接显示偏好"
+          ],
+          "tools": [
+            "交叉支出比较"
+          ],
+          "moduleCandidates": [
+            "model-micro-02"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "原问要求直接显示偏好关系；参考解额外施加全局一致性是否必要须单独核，不可改写题干"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "条件判定",
+        "不等式"
+      ],
+      "dependencyStructure": "两问共用四个支出比较；第二问不是第一问答案取补集",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-micro-2",
+      "year": 2025,
+      "subject": "micro",
+      "number": "2",
+      "title": "证明需求弹性两条恒等式",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-2.jpg",
+          "page": 2,
+          "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "n种商品的马歇尔需求x_i(p_1,…,p_n,I)",
+        "e_iI=(∂x_i/∂I)I/x_i；e_ij=(∂x_i/∂p_j)p_j/x_i；s_i=p_ix_i/I"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "证明单项需求价格与收入弹性的齐次加总",
+          "outputs": [
+            "证明Σ_j e_ij+e_iI=0"
+          ],
+          "conditions": [
+            "在弹性有定义处讨论"
+          ],
+          "models": [
+            "马歇尔需求零次齐次"
+          ],
+          "tools": [
+            "欧拉定理或共同缩放求导"
+          ],
+          "moduleCandidates": [
+            "model-micro-02",
+            "model-micro-01"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能漏零需求、可微与价格收入定义域；Σ_j包括自身价格项"
+          ],
+          "points": null
+        },
+        {
+          "label": "(2)",
+          "task": "证明支出份额加权收入弹性加总",
+          "outputs": [
+            "证明Σ_i s_i e_iI=1"
+          ],
+          "conditions": [
+            "预算用尽关系的适用条件"
+          ],
+          "models": [
+            "恩格尔加总",
+            "预算恒等式"
+          ],
+          "tools": [
+            "固定价格对收入求导"
+          ],
+          "moduleCandidates": [
+            "model-micro-02"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "与第一问分别由不同关系出发，不因同有求和而合成一个证明"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "证明"
+      ],
+      "dependencyStructure": "两个证明并列，共用弹性定义；不是必须串行的两模块组合",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-micro-3",
+      "year": 2025,
+      "subject": "micro",
+      "number": "3",
+      "title": "求风险资产的最低卖价和最高买价",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-3.jpg",
+          "page": 3,
+          "sha256": "ff869891b69e7d0005b7a02932c789f427a499c738701f9ab9a20ad6e5daac84",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "u(W)=√W；初始财富W0=9元",
+        "风险资产以各1/2概率支付7元、27元"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求已持有风险资产的最低出售意向价",
+          "outputs": [
+            "最低出售价格",
+            "持有与出售后的财富状态及无差异条件"
+          ],
+          "conditions": [
+            "初始拥有风险资产"
+          ],
+          "models": [
+            "期望效用",
+            "接受补偿"
+          ],
+          "tools": [
+            "概率加权",
+            "无差异方程"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能把确定性等价财富直接当资产价格，需扣除初始财富"
+          ],
+          "points": null
+        },
+        {
+          "label": "(2)",
+          "task": "求未持有风险资产的最高购买意向价",
+          "outputs": [
+            "最高购买价格",
+            "购买成本进入两个状态后的无差异条件与根的可行性"
+          ],
+          "conditions": [
+            "只有9元初始财富，未持有该资产"
+          ],
+          "models": [
+            "期望效用",
+            "支付意愿"
+          ],
+          "tools": [
+            "根式方程",
+            "财富非负检查"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "两问财富基准不同，不能机械令买价等于卖价；交易融资限制题干未明示，不额外静默添加"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "计算",
+        "条件比较"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-micro-4",
+      "year": 2025,
+      "subject": "micro",
+      "number": "4",
+      "title": "证明从量税法定征收对象不改变均衡消费量",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-4.jpg",
+          "page": 4,
+          "sha256": "8ac4711b99fc6bd2ffa7111a67f673b73c9659288cbb7249b0603bd9cc3a7a91",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "完全竞争；需求x(p)、供给y(p)",
+        "对每单位商品征从量税t；比较向消费者与向生产者征收"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "证明同一税楔下均衡数量不随法定纳税人改变",
+          "outputs": [
+            "分别写两种征收方式的消费者支付价和生产者实收价",
+            "证明两者均衡条件相同及均衡消费量一致"
+          ],
+          "conditions": [
+            "相同需求供给和税额；对多重均衡须按集合或对应均衡说明"
+          ],
+          "models": [
+            "竞争均衡",
+            "税楔与税收归宿"
+          ],
+          "tools": [
+            "变量替换",
+            "市场出清"
+          ],
+          "moduleCandidates": [
+            "model-micro-04"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不等于税前税后数量不变；不等于生产者消费者实际税负相同；题干没有赋予任意函数均衡唯一性"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "证明"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-micro-5",
+      "year": 2025,
+      "subject": "micro",
+      "number": "5",
+      "title": "比较垄断、社会最优及政府投资的产量投资决策",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-5.jpg",
+          "page": 5,
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "反需求p(q)；单位成本c(I)，c′(I)<0，c″(I)>0",
+        "企业选择投资I与销量q；成本为c(I)q+I",
+        "题干假设企业目标关于q、I均为凹函数"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求垄断企业产量和投资的最优条件",
+          "outputs": [
+            "利润目标",
+            "产量条件",
+            "投资条件及适用的内点/边界说明"
+          ],
+          "conditions": [],
+          "models": [
+            "垄断利润最大化",
+            "成本降低投资"
+          ],
+          "tools": [
+            "偏导",
+            "最优条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "分别凹不自动保证联合严格凹或唯一最优，不可扩大条件"
+          ],
+          "points": null
+        },
+        {
+          "label": "(2)",
+          "task": "求社会最优产量和投资条件",
+          "outputs": [
+            "总剩余目标",
+            "产量条件",
+            "投资条件"
+          ],
+          "conditions": [],
+          "models": [
+            "社会福利最大化"
+          ],
+          "tools": [
+            "反需求积分",
+            "偏导"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "利润目标与总剩余目标不可混用"
+          ],
+          "points": null
+        },
+        {
+          "label": "(3)",
+          "task": "判断政府先定投资、企业定产量时的投资与社会最优比较",
+          "outputs": [
+            "明确政府目标与企业反应",
+            "判断是否投资不足并给依据"
+          ],
+          "conditions": [
+            "政府决定I，企业负责q"
+          ],
+          "models": [
+            "顺序决策",
+            "福利沿企业反应变化"
+          ],
+          "tools": [
+            "反向归纳",
+            "全导数"
+          ],
+          "moduleCandidates": [
+            "model-micro-05",
+            "model-micro-06"
+          ],
+          "dependencies": [
+            "企业给定I的最优产量反应来自(1)",
+            "社会最优比较基准来自(2)"
+          ],
+          "reviewRisks": [
+            "参考解将政府目标的全导数遗漏产量反应项的风险；必须独立核其社会福利目标和所需条件，不能将参考结论当已证"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "最优条件推导",
+        "比较判断",
+        "组合"
+      ],
+      "dependencyStructure": "前两问建立企业反应和社会基准；第三问使用两者形成顺序决策比较",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-macro-1",
+      "year": 2025,
+      "subject": "macro",
+      "number": "6",
+      "title": "用永久收入假说解释消费之谜",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-6.jpg",
+          "page": 6,
+          "sha256": "f8cf2b847432df243d7b654c0771a1daab2fe0c5e1ae217761a4622cae57cee6",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "原问指定弗里德曼永久收入假说"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "解释消费之谜及永久收入机制",
+          "outputs": [
+            "说明需解释的消费现象",
+            "永久与暂时收入区分",
+            "用永久收入决定消费解释短期与长期消费收入关系"
+          ],
+          "conditions": [],
+          "models": [
+            "永久收入假说"
+          ],
+          "tools": [
+            "经济机制成文",
+            "消费收入分解"
+          ],
+          "moduleCandidates": [
+            "model-macro-09"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能仅列C=αYp；需回到原问解释之谜，参考解的经验措辞与模型条件应分开"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "简答",
+        "机制解释"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-macro-2",
+      "year": 2025,
+      "subject": "macro",
+      "number": "7",
+      "title": "分析预期通胀下降对实际利率的影响",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-7.jpg",
+          "page": 7,
+          "sha256": "0ce5f275ca98aa1678622a41958a79d4689075e209e871914af0ff3b13f481d1",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "Y=C(Y−T)+I(i−Eπ)+G；M/P=L(i,Y)",
+        "r=i−Eπ；0<C′<1、I_r′<0、L_i′<0、L_Y′>0"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "在IS LM中判断预期通胀下降的实际利率变化",
+          "outputs": [
+            "实际利率r变化方向与推导依据",
+            "区分名义与实际利率及内生调整"
+          ],
+          "conditions": [
+            "考察Eπ变化；作局部比较静态须固定其余给定政策与价格"
+          ],
+          "models": [
+            "IS LM",
+            "费雪关系"
+          ],
+          "tools": [
+            "联立全微分",
+            "符号判定"
+          ],
+          "moduleCandidates": [
+            "model-macro-07",
+            "model-macro-08"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "r定义式不能在名义利率也内生时单独作为完整证明；不用预期通胀下降直接套LM移动"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "比较静态",
+        "解释"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-macro-3",
+      "year": 2025,
+      "subject": "macro",
+      "number": "8",
+      "title": "在产出与汇率不变下提高投资的政策组合",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-8.jpg",
+          "page": 8,
+          "sha256": "2ffecf33606ce878aef05d265a99de9057309400b45e6638b0585f2db8ce510b",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "大型开放经济：Y=C(Y−T)+I(i)+G+NX(e)；M/P=L(i,Y)；NX(e)=CF(i)",
+        "同时保持Y、e不变并提高I"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "设计财政、货币、贸易政策共同满足三个目标",
+          "outputs": [
+            "财政政策方向与作用",
+            "货币政策方向与作用",
+            "贸易政策方向与作用",
+            "检验Y、e固定且I增加的共同约束"
+          ],
+          "conditions": [
+            "必须允许贸易政策平移NX关系；同一e不表示政策变动时NX固定"
+          ],
+          "models": [
+            "大型开放经济",
+            "三市场联立",
+            "政策组合"
+          ],
+          "tools": [
+            "目标约束倒推",
+            "联立比较静态"
+          ],
+          "moduleCandidates": [
+            "model-macro-06",
+            "model-macro-07"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能套小国固定世界利率模型；只有财政或货币单一方向不能完成全部目标"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "政策设计",
+        "组合"
+      ],
+      "dependencyStructure": "由投资目标倒推出利率变化，再以货币和商品/外汇条件共同实现固定Y、e",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-macro-4",
+      "year": 2025,
+      "subject": "macro",
+      "number": "9",
+      "title": "分析减税兼有劳动供给效应时的短长期结果",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-9.jpg",
+          "page": 9,
+          "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "减税能激励劳动者增加工作时间"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "判断减税对自然产出的影响",
+          "outputs": [
+            "自然产出变化及劳动投入机制"
+          ],
+          "conditions": [],
+          "models": [
+            "自然产出",
+            "劳动供给"
+          ],
+          "tools": [
+            "生产函数机制"
+          ],
+          "moduleCandidates": [
+            "model-macro-04",
+            "model-macro-08"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": null
+        },
+        {
+          "label": "(2)",
+          "task": "判断减税对AD、SRAS和LRAS的影响",
+          "outputs": [
+            "AD变化",
+            "SRAS变化及取决的短期模型条件",
+            "LRAS变化"
+          ],
+          "conditions": [],
+          "models": [
+            "AD AS",
+            "短期供给模型"
+          ],
+          "tools": [
+            "曲线移动与假设比较"
+          ],
+          "moduleCandidates": [
+            "model-macro-08"
+          ],
+          "dependencies": [
+            "自然产出的变动来自(1)"
+          ],
+          "reviewRisks": [
+            "原题未唯一指定粘性价格或不完全信息模型，不能无条件给唯一SRAS移动"
+          ],
+          "points": null
+        },
+        {
+          "label": "(3)",
+          "task": "说明短期和长期价格产出变化",
+          "outputs": [
+            "短期P变化",
+            "短期Y变化",
+            "长期P变化及确定性边界",
+            "长期Y变化"
+          ],
+          "conditions": [],
+          "models": [
+            "AD AS动态调整"
+          ],
+          "tools": [
+            "均衡比较",
+            "相对移动幅度"
+          ],
+          "moduleCandidates": [
+            "model-macro-08"
+          ],
+          "dependencies": [
+            "(1)自然产出变化",
+            "(2)三条曲线变化"
+          ],
+          "reviewRisks": [
+            "需求与供给同时移动时价格方向未必确定；不能漏长期与短期的区别"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "机制解释",
+        "多输出",
+        "组合"
+      ],
+      "dependencyStructure": "劳动供给→自然产出→三条曲线→短长期均衡；图形可辅助，不把参考解图自动登记为原题强制绘图",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2025-macro-5",
+      "year": 2025,
+      "subject": "macro",
+      "number": "10",
+      "title": "判断固定自然资源下的平衡增长路径和增长率",
+      "source": "exam2025",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2025-10.jpg",
+          "page": 10,
+          "sha256": "6ecad4f27d5d60660822635e94e5d3d1c4f74aa8a386fe6eda605ec13a0f256a",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "Y=K^α(AL)^β R^(1−α−β)；α>0、β>0、α+β<1",
+        "K̇=sY−δK；Ȧ=gA；L̇=nL；Ṙ=0"
+      ],
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "判断唯一稳定平衡增长路径是否存在",
+          "outputs": [
+            "存在性",
+            "唯一性",
+            "稳定性及相应参数条件"
+          ],
+          "conditions": [
+            "s、δ及初始资源和资本的常规正值条件需明确，不静默扩大题给"
+          ],
+          "models": [
+            "含固定资源的索洛模型"
+          ],
+          "tools": [
+            "恰当尺度化",
+            "一阶动态稳定性"
+          ],
+          "moduleCandidates": [
+            "model-macro-03",
+            "model-macro-10"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "因R固定不能直接断言Y/(AL)仅为K/(AL)的时间不变函数"
+          ],
+          "points": null
+        },
+        {
+          "label": "(2)",
+          "task": "求存在平衡增长路径时的总产出增长率",
+          "outputs": [
+            "总产出Y的平衡增长率",
+            "说明资源约束与长期停滞判断的关系"
+          ],
+          "conditions": [],
+          "models": [
+            "增长核算",
+            "平衡增长"
+          ],
+          "tools": [
+            "对数微分",
+            "稳态关系"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "dependencies": [
+            "(1)存在的平衡增长路径"
+          ],
+          "reviewRisks": [
+            "所求是总产出增长率，不能用人均或有效劳动人均增长率替代"
+          ],
+          "points": null
+        }
+      ],
+      "questionType": [
+        "动态推导",
+        "存在唯一稳定性判断",
+        "计算"
+      ],
+      "dependencyStructure": "第一问确认路径条件，第二问在该路径求总量增长率",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-micro-1",
+      "year": 2026,
+      "subject": "micro",
+      "number": "1",
+      "title": "证明补偿需求的价格比较不等式",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-1.jpg",
+          "page": 1,
+          "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "反映理性偏好的连续可微效用u(x)，x是商品向量",
+        "固定效用水平ū，补偿需求x^c(P,ū)由支出最小化定义",
+        "两个价格向量P¹、P²"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "证明固定效用下补偿需求的向量价格不等式",
+          "outputs": [
+            "证明(P¹−P²)·(x^c(P¹,ū)−x^c(P²,ū))≤0",
+            "说明两次支出最小化比较为什么能交叉使用消费束"
+          ],
+          "conditions": [
+            "保持同一效用目标；最优解存在，交叉消费束可行"
+          ],
+          "models": [
+            "支出最小化",
+            "补偿需求性质"
+          ],
+          "tools": [
+            "两个最优性不等式相加",
+            "向量内积"
+          ],
+          "moduleCandidates": [
+            "model-micro-02"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不需要先强套拉格朗日；有限价格变化不等式不同于单个点上的导数符号"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "证明"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-micro-2",
+      "year": 2026,
+      "subject": "micro",
+      "number": "2",
+      "title": "求对数效用下的最优风险投资额",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-1.jpg",
+          "page": 1,
+          "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-2.jpg",
+          "page": 2,
+          "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "u(w)=ln w；初始财富W0；投资额x",
+        "正面概率π，财富W0+x；反面概率1−π，财富W0−x"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求两状态风险投资的最优金额",
+          "outputs": [
+            "投资最优额的参数表达与分支",
+            "财富正值域与最优性检查"
+          ],
+          "conditions": [
+            "投资额通常非负属需明示的经济解释；题面未另外允许反向下注",
+            "0<π<1与π=0、1退化情形应区分"
+          ],
+          "models": [
+            "期望效用最大化"
+          ],
+          "tools": [
+            "一元求导",
+            "凹性",
+            "端点检查"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能无条件发布x=(2π−1)W0；对π≤1/2须查非负约束；π=1时是否可达W0依采用的可行域解释"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "计算",
+        "边界判断"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-micro-3",
+      "year": 2026,
+      "subject": "micro",
+      "number": "3",
+      "title": "判断U型长期平均成本是否处处切于短期最低点",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-2.jpg",
+          "page": 2,
+          "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-3.jpg",
+          "page": 3,
+          "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "连续可微SAC与AC；给定一组SAC",
+        "要求AC为U型且与每条SAC切点均是该SAC最低点"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "判断短长期成本包络切点与短期最低点能否处处重合",
+          "outputs": [
+            "能否画出题述AC的判断",
+            "为什么：切线斜率与最低点条件",
+            "对应的下降段、最低点、上升段关系"
+          ],
+          "conditions": [],
+          "models": [
+            "短长期成本包络"
+          ],
+          "tools": [
+            "切线斜率",
+            "导数为零的必要条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不是只问“解释包络”；题面具体要求的处处最低点主张必须回答；图为解释辅助，不能只贴原图"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "判断",
+        "论证",
+        "图形关系"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-micro-4",
+      "year": 2026,
+      "subject": "micro",
+      "number": "4",
+      "title": "求竞争均衡企业利润对成本参数的边际变化",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-3.jpg",
+          "page": 3,
+          "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-4.jpg",
+          "page": 4,
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "企业数m固定；企业相同严格凸可微成本c(q,a)，c_a>0",
+        "总需求x(p(a))，x′(p)<0；企业均衡产量q*(a)"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "求成本参数变化时企业最优利润的总边际变化",
+          "outputs": [
+            "dπ*(a)/da",
+            "企业最优、价格反应和市场出清共同给出完整表达",
+            "说明符号不能只由c_a>0决定"
+          ],
+          "conditions": [
+            "内点与可微比较静态、所需二阶/交叉导数有定义条件应说明"
+          ],
+          "models": [
+            "竞争企业最优",
+            "固定企业数市场出清",
+            "包络"
+          ],
+          "tools": [
+            "全导数",
+            "联立隐函数"
+          ],
+          "moduleCandidates": [
+            "model-micro-04",
+            "model-micro-03"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "市场价格p(a)内生，不能把包络公式简化为−c_a；c_a>0不推出c_qa>0；严格凸不自动在每点保证c_qq>0"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "比较静态推导",
+        "组合"
+      ],
+      "dependencyStructure": "企业一阶条件+市场出清→价格反应→最优利润总导数",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-micro-5",
+      "year": 2026,
+      "subject": "micro",
+      "number": "5",
+      "title": "从公共渔场自由进入到最优船数与纠正税",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-4.jpg",
+          "page": 4,
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-5.jpg",
+          "page": 5,
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "每船成本c；船数n可为非整数；总渔获f(n)，每船相同",
+        "f(0)=0，f′>0，f″<0；鱼价P固定"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "求自由进入下均衡船数的条件",
+          "outputs": [
+            "均衡船数所满足条件",
+            "平均收入与成本、进入机制"
+          ],
+          "conditions": [
+            "内点条件与无进入边界须区分"
+          ],
+          "models": [
+            "公共资源",
+            "自由进入零利润"
+          ],
+          "tools": [
+            "平均收益"
+          ],
+          "moduleCandidates": [
+            "model-micro-09"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": 5
+        },
+        {
+          "label": "2",
+          "task": "求社会最优船数的条件",
+          "outputs": [
+            "最优船数所满足条件",
+            "社会总净收益目标与边际条件"
+          ],
+          "conditions": [],
+          "models": [
+            "社会福利最优化"
+          ],
+          "tools": [
+            "边际收益成本",
+            "凹性"
+          ],
+          "moduleCandidates": [
+            "model-micro-09"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": 5
+        },
+        {
+          "label": "3",
+          "task": "求使自由进入船数等于社会最优船数的每船税",
+          "outputs": [
+            "每船税t的表达",
+            "税后进入条件与最优船数的衔接"
+          ],
+          "conditions": [
+            "按船征税，不能改为按鱼量征税"
+          ],
+          "models": [
+            "纠正外部性",
+            "实施社会最优"
+          ],
+          "tools": [
+            "将最优条件代入进入条件"
+          ],
+          "moduleCandidates": [
+            "model-micro-09"
+          ],
+          "dependencies": [
+            "第1问均衡进入条件",
+            "第2问社会最优船数"
+          ],
+          "reviewRisks": [],
+          "points": 5
+        }
+      ],
+      "questionType": [
+        "条件推导",
+        "政策工具设计",
+        "组合"
+      ],
+      "dependencyStructure": "自由进入条件与社会最优分别建立，第三问同时调用两者设计税",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-macro-1",
+      "year": 2026,
+      "subject": "macro",
+      "number": "6",
+      "title": "解释通货紧缩的稳定效应",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-5.jpg",
+          "page": 5,
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-6.jpg",
+          "page": 6,
+          "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "原问为“什么是通货紧缩的稳定效应”"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "解释通缩稳定效应的机制与条件",
+          "outputs": [
+            "稳定效应的含义",
+            "价格下降到实际余额/财富、支出和产出的传导",
+            "说明与通缩失稳效应的边界，避免无条件化"
+          ],
+          "conditions": [],
+          "models": [
+            "实际货币余额",
+            "庇古效应与利率渠道"
+          ],
+          "tools": [
+            "因果链解释"
+          ],
+          "moduleCandidates": [
+            "model-macro-08",
+            "model-macro-05"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能将通缩在所有环境都称有利；题面简答仍需机制，不只名词"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "简答",
+        "机制解释"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-macro-2",
+      "year": 2026,
+      "subject": "macro",
+      "number": "7",
+      "title": "比较固定利率和固定价格下的平衡预算乘数",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-6.jpg",
+          "page": 6,
+          "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-7.jpg",
+          "page": 7,
+          "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "Y=C(Y−T)+I(i)+G；0<C′<1、I′<0",
+        "M/P=L(i,Y)，L_i<0、L_Y>0；dG=dT>0"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "求固定利率下平衡预算政策对产出的影响",
+          "outputs": [
+            "固定i时dY/dG或等价变化表达",
+            "说明G、T等量增加如何进入关系"
+          ],
+          "conditions": [
+            "固定i；货币市场的配合不可默认为固定M/P"
+          ],
+          "models": [
+            "简单收入决定"
+          ],
+          "tools": [
+            "IS全微分",
+            "dT=dG"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "dependencies": [],
+          "reviewRisks": [],
+          "points": 5
+        },
+        {
+          "label": "2",
+          "task": "求固定价格下平衡预算政策对产出的影响",
+          "outputs": [
+            "固定P时dY/dG或等价变化表达",
+            "说明利率内生反馈与挤出"
+          ],
+          "conditions": [
+            "固定P；若货币供给固定须明示该局部比较前提"
+          ],
+          "models": [
+            "IS LM"
+          ],
+          "tools": [
+            "两方程全微分",
+            "消元",
+            "符号检查"
+          ],
+          "moduleCandidates": [
+            "model-macro-07"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "固定P不等于固定i；题干未新增改变M时不可额外做货币扩张"
+          ],
+          "points": 10
+        }
+      ],
+      "questionType": [
+        "计算",
+        "比较静态"
+      ],
+      "dependencyStructure": "同一最终任务的两个政策闭合条件变体，非因两问而自动新设两个主任务",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-macro-3",
+      "year": 2026,
+      "subject": "macro",
+      "number": "8",
+      "title": "推导当期乘数加速数模型动态方程并判断稳定性",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-7.jpg",
+          "page": 7,
+          "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-8.jpg",
+          "page": 8,
+          "sha256": "7adac8dd1172e1a3238cdab9f8b36dcb7ee6a4b18a2a872789fa8138b4595c93",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "Y_t=C_t+I_t+G_t+NX_t；C_t=C0+cY_t，C0>0、0<c<1",
+        "I_t=a(Y_t−Y_(t−1))，a>1"
+      ],
+      "subquestions": [
+        {
+          "label": "1",
+          "task": "推导总产出的动态方程",
+          "outputs": [
+            "保留G_t、NX_t的总产出动态关系",
+            "滞后系数与外生项表达"
+          ],
+          "conditions": [
+            "题干没有明示G_t、NX_t为常数"
+          ],
+          "models": [
+            "乘数加速数模型"
+          ],
+          "tools": [
+            "代入恒等式",
+            "解一阶差分"
+          ],
+          "moduleCandidates": [
+            "model-macro-07",
+            "model-macro-10"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能把当期消费与当期投资改为教科书其他滞后版本"
+          ],
+          "points": 10
+        },
+        {
+          "label": "2",
+          "task": "判断该系统稳定性并解释",
+          "outputs": [
+            "利用第1问齐次动态系数判断稳定性",
+            "给出为什么；区分内在稳定与外生时变路径"
+          ],
+          "conditions": [],
+          "models": [
+            "一阶差分稳定性"
+          ],
+          "tools": [
+            "系数绝对值与1比较"
+          ],
+          "moduleCandidates": [
+            "model-macro-10"
+          ],
+          "dependencies": [
+            "第1问动态方程"
+          ],
+          "reviewRisks": [
+            "G_t+NX_t若时变不可直接冒称固定稳态；但不影响齐次偏离系数检验"
+          ],
+          "points": 5
+        }
+      ],
+      "questionType": [
+        "动态推导",
+        "稳定性判断",
+        "组合"
+      ],
+      "dependencyStructure": "静态恒等式代入→动态方程→齐次偏离稳定性",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-macro-4",
+      "year": 2026,
+      "subject": "macro",
+      "number": "9",
+      "title": "分析承诺目标汇率后的财政扩张",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-8.jpg",
+          "page": 8,
+          "sha256": "7adac8dd1172e1a3238cdab9f8b36dcb7ee6a4b18a2a872789fa8138b4595c93",
+          "rootViewed": true
+        },
+        {
+          "path": "handbook-assets/pages/exam2026-9.jpg",
+          "page": 9,
+          "sha256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "题面名义为浮动汇率；已宣布当前均衡汇率为目标并承诺用M维持",
+        "Y=C(Y−T)+I(r)+G+NX(e)，M/P=L(r,Y)，NX(e)=CF(r)",
+        "e定义为单位本币可购买的外币量"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "分析目标汇率约束下财政扩张的Y、r和NX",
+          "outputs": [
+            "收入Y变化",
+            "利率r变化",
+            "贸易余额NX变化",
+            "说明承诺如何约束e、货币供给怎样内生配合"
+          ],
+          "conditions": [
+            "使用实际政策承诺；CF可逆/局部导数非零等所需条件须说明"
+          ],
+          "models": [
+            "开放经济政策闭合",
+            "目标汇率"
+          ],
+          "tools": [
+            "外汇平衡→利率→商品市场→货币配合"
+          ],
+          "moduleCandidates": [
+            "model-macro-06",
+            "model-macro-07"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "不能仅见“浮动汇率”就套通常财政政策无效结论；不可漏贸易余额"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "政策比较静态",
+        "多输出",
+        "机制解释"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    },
+    {
+      "id": "index-2026-macro-5",
+      "year": 2026,
+      "subject": "macro",
+      "number": "10",
+      "title": "判断含AK项模型的人均资本长期增长条件",
+      "source": "exam2026",
+      "pageEvidence": [
+        {
+          "path": "handbook-assets/pages/exam2026-9.jpg",
+          "page": 9,
+          "sha256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+          "rootViewed": true
+        }
+      ],
+      "conditions": [
+        "Y=AK+K^α L^(1−α)，A>0、0<α<1",
+        "储蓄率s，人口增长率n，折旧率δ；K̇=sY−δK"
+      ],
+      "subquestions": [
+        {
+          "label": "整题",
+          "task": "判断人均资本能否长期增长并给参数条件",
+          "outputs": [
+            "推导人均资本动态关系",
+            "区分有界稳态、无界增长及正长期增长率",
+            "给出对应参数条件，特别检查sA=n+δ等号"
+          ],
+          "conditions": [
+            "人均资本k=K/L，不能以总资本增长替代"
+          ],
+          "models": [
+            "索洛与AK混合模型"
+          ],
+          "tools": [
+            "人均化",
+            "增长率极限",
+            "临界值分类"
+          ],
+          "moduleCandidates": [
+            "model-macro-03",
+            "model-macro-10"
+          ],
+          "dependencies": [],
+          "reviewRisks": [
+            "参考解只给sA>n+δ；等号时k可无界但增长率趋零，须按“长期增长”的定义完整说明，不能悄悄删边界"
+          ],
+          "points": 15
+        }
+      ],
+      "questionType": [
+        "动态推导",
+        "参数条件判断"
+      ],
+      "dependencyStructure": "独立单问或共享材料下的并列问",
+      "openIssues": [],
+      "stemReviewStatus": "root-checked-complete",
+      "answerReviewStatus": "not-approved-by-task-analysis",
+      "teachingStatus": "candidate-only"
+    }
+  ],
+  "method": "主代理逐张实看2025原页1—10、2026原页1—9；任务分析不照抄参考答案；不统计无来源分值",
+  "remaining": [
+    "2018—2024并行提取须由主代理对原页复核后统一汇总",
+    "九书母题反查及任务→教学方案须在全区间分析之后进行",
+    "本文件的疑点需在各模块教学时定点核教材原理并独立证明；不提前批准答案"
+  ]
+}

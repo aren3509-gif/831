@@ -1,0 +1,1067 @@
+{
+  "id": "R10-GROUPED-RECOVERY-CURRENT-MATERIAL-SOURCE",
+  "status": "内容候选；批准状态只取外部真实独审批绑和当前准入",
+  "executionVersion": "831-R10-20261110",
+  "sourceRole": "当前R10条件补救材料的轻量维护源，不是正常固定课、预算或学习事实",
+  "historicalInputs": {
+    "meaning": "以下均为构建输入的历史指纹，不替当前准入或正式前置",
+    "packageId": "R10-GROUP-EARLIEST-CAUSE-RECOVERY",
+    "packageFileSHA256": "3b299bb6193a6bb81ee96012e19f01b5f3ff0c7547cea158ddd9d4e6f1b2b817",
+    "registryObjectSHA256": "438f54fdbff83baceb7573820f8759dadb4163aa1b99e63a35063624b1659c77",
+    "registryFileSHA256": "d0b871f79580e97079a6ea342423738742b455cc7207380120966fe0d2510927",
+    "inputSourceConfigSHA256": "859bbb84910cc9dc8237e98151597a8cdd342499e19349d0e880eac02f6dc98f",
+    "originalSourceHashes": {
+      "方案/课堂执行/已审课堂活动登记R5.json": "23610ba51d4ef24ef3827f4054ec0e265072421ff9536ced0f904c873ed50124",
+      "资料/教学备课/R5完整复验/非保护完整基线.json": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6"
+    }
+  },
+  "rules": [
+    "从原实际冻结稿和消息判最终稿/求助/表达批评，未答不记错；先查教师表达、对象和图式，不能凭合成例给用户贴能力标签。",
+    "一个task只收一次带原因核实的定位费、一次已完成整组修订冻结、一次全输出核答/返回；不是每错行重新开始事务。",
+    "共因要由实际稿推理或一句具体澄清确认；若学生不是把严格/弱号混用，G03统一符号表分支不成立，保存真实原因另审有价动作，不冒修复。",
+    "局部修订只改对应行及必要下游；原正确行保留，以原稿+修订补丁形成完整不可变snapshot。完整snapshot不是全稿重抄，更不是新无提示独立稿。",
+    "G02/G03、H02/H03各task有自己的continuationId、attempt/原稿/patch/冻结/核答；前一task真实核清关闭后才进入后一task。",
+    "完整原问独立WRITE、原冻结、原CHECK及跨日KEEP原样保留；局部受助不能授独立/保持/迁移，不能回填旧稿为对。",
+    "计划动作不是学生速度上限；读桥、修改和等待超时保真实进展与原稿，补救扣真实占用。不可为装进7分钟提前收稿、减少两行或提前判通过。",
+    "只用本日真实未花未预约公共池，普通核答已在固定活动，不第二次支用；跨task只算总额，不跨task合并attempt或核答。"
+  ],
+  "segments": [
+    {
+      "segmentId": "G02",
+      "packageId": "GIFFEN",
+      "taskInvariant": {
+        "taskId": "GUIDED:R5-W-M02-L03-TEACH-02",
+        "activityId": "TEACH:W-M02-L03",
+        "originStageId": "R5-W-M02-L03-TEACH-02",
+        "writeStageId": "R5-W-M02-L03-TEACH-02#GUIDED-WRITE",
+        "freezeMilestoneId": "R5-W-M02-L03-TEACH-02#GUIDED-WRITE#END-FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-02:batch"
+        ]
+      },
+      "plannedMinutes": 3.25,
+      "budgetPointOnlyNotMeasured": true,
+      "budgetSlotId": "R5:DAY:18:REPAIR",
+      "beforeEventId": "R5-W-M02-L03-TEACH-03#EXPLAIN",
+      "historicalOriginalSourceRefs": {
+        "originalTaskRef": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "jsonPointer": "/learningTasks/149",
+          "sha256": "23610ba51d4ef24ef3827f4054ec0e265072421ff9536ced0f904c873ed50124",
+          "valueSHA256": "aa1cde199f8c10c3ef546518492b2955359289f683f6400b1648a8b81bd8b50b"
+        },
+        "originalQuestionRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/3/teachingRounds/1/actualGuidedTask",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "addfd805d8733cfaafff1f10b7a007a2293ab9c02c2221c191e21ccb2a927e22"
+        },
+        "originalTeacherKeyRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/3/teachingRounds/1/teacherKey",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "82bb05d6309b243937087d2b34ded132c9774b3c0e74ce2737d474c87248e183"
+        }
+      },
+      "context": "自编，同一考察点价格为正、消费x>0，普通需求x(p_x,p_y,m)局部可微且满足Slutsky分解，其他价格固定。h(p_x,p_y,ū)为达到给定效用的补偿需求，ū取原点V(p_x,p_y,m)。x_p为普通需求对自身价格的偏导、x_m为对收入的偏导、h_p为补偿需求对自身价格的偏导；本轮核各自固定量、分解与符号及购买力负号。原稿行与当前修订均保。",
+      "studentPatchScope": [
+        "G02-L01固定量/原点V",
+        "G02-L03若漏一阶边界仅补该句；保其他正确行"
+      ],
+      "allOutputReviewChecklist": [
+        "x_p固定收入、x_m固定价格、h_p固定原效用且取原点V",
+        "同点Slutsky分解、h_p≤0和劣等收入项正",
+        "购买力负号具体解释",
+        "不同点不能直接加，一阶不是任意大变化精确补偿"
+      ],
+      "actions": [
+        {
+          "actionId": "G02:A1",
+          "materialId": "R10:GROUP:G02:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "读本task原冻结行和原消息，核是否教师“固定”措辞含混；只确认h_p固定量/同点解释这一个最早断点，不另检测整工具。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "G02:A2",
+          "materialId": "R10:GROUP:G02:bridge",
+          "remainingMinutes": 0.75,
+          "concreteWork": "给一次固定收入/固定效用具体对照，接到同点、一阶购买力解释；本动作含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "G02:A3",
+          "materialId": "R10:GROUP:G02:write",
+          "remainingMinutes": 0.75,
+          "concreteWork": "学生只修G02-L01的h_p固定量、原点V，并在需要时补G02-L03的一阶边界；G02-L02正确分解不抄。",
+          "kind": "write"
+        },
+        {
+          "actionId": "G02:A4",
+          "materialId": "R10:GROUP:G02:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "保存本task自己的patch、完整组装snapshot及新CID冻结，保原始稿和帮助。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "G02:A5",
+          "materialId": "R10:GROUP:G02:check-return",
+          "remainingMinutes": 1.0,
+          "concreteWork": "逐核固定量、分解/负号/收入项号、同点及一阶边界全部原输出，并读回修订行如何接原稿；本动作含可能核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "trustedSemanticReviewRequirement": {
+        "version": 1,
+        "packageId": "GIFFEN",
+        "segmentId": "G02",
+        "taskId": "GUIDED:R5-W-M02-L03-TEACH-02",
+        "originStageId": "R5-W-M02-L03-TEACH-02",
+        "originalWriteStageId": "R5-W-M02-L03-TEACH-02#GUIDED-WRITE",
+        "originalFreezeMilestoneId": "R5-W-M02-L03-TEACH-02#GUIDED-WRITE#END-FROZEN",
+        "originalCheckStageId": "R5-W-M02-L03-TEACH-02",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-02:batch"
+        ],
+        "sourceInputPackageSHA256": "3b299bb6193a6bb81ee96012e19f01b5f3ff0c7547cea158ddd9d4e6f1b2b817",
+        "registrationChecksIdentityAndReservationOnly": true,
+        "semanticReviewRequiredBeforeFirstBridge": true,
+        "paidInspectCanBeginAndFinishWithoutSemanticReview": true,
+        "laterBeginAndFinishRevalidateSemanticBinding": true,
+        "mathJudgedByCode": false,
+        "requiredTrustedSemanticBinding": [
+          "continuationId",
+          "failureId + 当前failure对象指纹",
+          "sourceConfigSHA256",
+          "原task/attempt/冻结key/version/contentSHA/messageID",
+          "当前原文精确行/substring或附件sourceRef+SHA+页/区域/转录与实际检视理由",
+          "各选中桥/材料sourceRef与valueSHA、materialId集合",
+          "proposalSHA256与审单的runtimeRecoveryRevision",
+          "可信审查身份、当前实际原因、合并适用性/拒合并分支",
+          "costBinding:本CID已付inspect的chunkId/inspectionTimingSHA256/inspectionCompletionSHA256，或已付prior-check的原assessment和stageTiming指纹"
+        ],
+        "causeRequirement": {
+          "candidateObservedPattern": [
+            "G02-L01把h_p固定量写收入",
+            "G02-L02分解和收入项号正确",
+            "G02-L03已有同点意识"
+          ],
+          "confirmFromRealDraft": "先读实际稿。若只是文字误写但能解释两实验，按真实表达订正；若此前教师没解释补偿目标，归教师漏桥。不可据合成例判学生不会链式/代数。",
+          "differentRootBranch": "若分解式、符号或原点定义本身未明，停止本包已有点估，记录具体缺口，另审补救，不把它硬塞成同一种固定量问题。"
+        },
+        "materialIds": [
+          "R10:GROUP:G02:bridge",
+          "R10:GROUP:G02:check-return",
+          "R10:GROUP:G02:freeze",
+          "R10:GROUP:G02:inspect",
+          "R10:GROUP:G02:write"
+        ],
+        "requiredCauseLineIds": [
+          "L01"
+        ],
+        "causeId": "compensated-versus-income-fixed",
+        "preservedOutputRequirements": [
+          {
+            "requirementId": "preserved-decomposition-sign",
+            "required": "原L02分解式、h_p≤0与劣等收入项正"
+          },
+          {
+            "requirementId": "preserved-same-point",
+            "required": "原L03同点而非跨点相加意识"
+          }
+        ],
+        "groupingType": "same-task-sequential-causal-chain",
+        "semanticReviewStorage": "runtime.continuationReviews[CID].semanticReview",
+        "sourceDraftFingerprintMeaning": "object_sha整份当前原冻结record，另保contentSHA/attempt/message等精确字段",
+        "normalMathJudgement": "程序只验当前字节/引用/审单绑定，不判数学或从bool猜共同原因",
+        "semanticReviewPaidTiming": {
+          "register": "只验当前failure/稿/attempt/材料与proposal身份并预约，不要求先免费审因",
+          "inspect": "A1可无语义审单开始/结束，按真实占用保存付费检查",
+          "beforeBridge": "必须已有可信semanticReview及costBinding；本CID付费A1或原已付CHECK可为成本来源",
+          "afterInspect": "后续begin/finish均复验原失败/稿/材料/审单防漂移",
+          "costBindingAlternatives": [
+            {
+              "kind": "inspect",
+              "required": [
+                "continuationId",
+                "chunkId",
+                "inspectionTimingSHA256",
+                "inspectionCompletionSHA256"
+              ]
+            },
+            {
+              "kind": "prior-check",
+              "required": [
+                "原assessment准确标识/对象hash",
+                "原stageTiming准确标识/对象hash",
+                "当前原稿/attempt/failure绑定一致"
+              ]
+            }
+          ]
+        }
+      },
+      "localSubmissionBinding": {
+        "originWriteStageId": "R5-W-M02-L03-TEACH-02",
+        "freezeMilestoneId": "R10:LOCAL:G02:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-02:batch"
+        ]
+      },
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M02-L03-TEACH-02",
+        "studentMaterialId": "R10:GROUP:G02:write",
+        "freezeMilestoneId": "R10:LOCAL:G02:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-02:batch"
+        ]
+      },
+      "materialPayloads": [
+        {
+          "materialId": "R10:GROUP:G02:inspect",
+          "role": "recovery-inspect",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": {
+            "candidateObservedPattern": [
+              "G02-L01把h_p固定量写收入",
+              "G02-L02分解和收入项号正确",
+              "G02-L03已有同点意识"
+            ],
+            "confirmFromRealDraft": "先读实际稿。若只是文字误写但能解释两实验，按真实表达订正；若此前教师没解释补偿目标，归教师漏桥。不可据合成例判学生不会链式/代数。",
+            "differentRootBranch": "若分解式、符号或原点定义本身未明，停止本包已有点估，记录具体缺口，另审补救，不把它硬塞成同一种固定量问题。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:G02:bridge",
+          "role": "recovery-bridge",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": "只看第三个实验：固定收入是不补钱；补偿需求则在价格变后补到仍能达到原来的效用，所以h_p固定原点效用。x_p固定收入，x_m固定价格。保你原稿已对的分解式和收入项号；负号表示涨价降低购买力，一阶数量反应是−x乘x_m。同点与小变动边界继续保留。"
+        },
+        {
+          "materialId": "R10:GROUP:G02:write",
+          "role": "recovery-local-task",
+          "audience": "student",
+          "contentType": "netQuestion",
+          "payload": {
+            "originalPrompt": "写同点分解，并逐项标出固定量、作用与符号；用“涨价后的购买力变化”解释负号。说明为什么不能拿两个不同点的导数直接相加。",
+            "patchScope": [
+              "G02-L01固定量/原点V",
+              "G02-L03若漏一阶边界仅补该句；保其他正确行"
+            ],
+            "scopeRule": "只补本task原稿对应行，未改行原样入完整快照；各原输出仍全部核答。",
+            "context": "自编，同一考察点价格为正、消费x>0，普通需求x(p_x,p_y,m)局部可微且满足Slutsky分解，其他价格固定。h(p_x,p_y,ū)为达到给定效用的补偿需求，ū取原点V(p_x,p_y,m)。x_p为普通需求对自身价格的偏导、x_m为对收入的偏导、h_p为补偿需求对自身价格的偏导；本轮核各自固定量、分解与符号及购买力负号。原稿行与当前修订均保。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:G02:freeze",
+          "role": "recovery-freeze",
+          "audience": "teacher",
+          "contentType": "checkpoint",
+          "payload": "核原task/attempt、原稿hash、patch及组装完整快照；新的CID局部冻结版本不可与其他task共用，保消息、时间与帮助。"
+        },
+        {
+          "materialId": "R10:GROUP:G02:check-return",
+          "role": "recovery-local-answer-return",
+          "audience": "teacher",
+          "contentType": "answer",
+          "payload": {
+            "teacherKey": "$x_p=h_p-x x_m$；$h_p\\le0$ 固定原效用，$x_p$ 固定收入，$x_m$ 固定价格；效用取原点V使两类需求对应。劣等时收入项正，但总号未定；有限大涨价不能直接套初始x的精确补偿。",
+            "allOutputReviewChecklist": [
+              "x_p固定收入、x_m固定价格、h_p固定原效用且取原点V",
+              "同点Slutsky分解、h_p≤0和劣等收入项正",
+              "购买力负号具体解释",
+              "不同点不能直接加，一阶不是任意大变化精确补偿"
+            ],
+            "return": "全部原输出逐条核；核助后当前task是否能接回既定下一轮，未完保持阻断，不授原问独立或KEEP。"
+          }
+        }
+      ]
+    },
+    {
+      "segmentId": "G03",
+      "packageId": "GIFFEN",
+      "taskInvariant": {
+        "taskId": "GUIDED:R5-W-M02-L03-TEACH-03",
+        "activityId": "TEACH:W-M02-L03",
+        "originStageId": "R5-W-M02-L03-TEACH-03",
+        "writeStageId": "R5-W-M02-L03-TEACH-03#GUIDED-WRITE",
+        "freezeMilestoneId": "R5-W-M02-L03-TEACH-03#GUIDED-WRITE#END-FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-03:batch"
+        ]
+      },
+      "plannedMinutes": 3.5,
+      "budgetPointOnlyNotMeasured": true,
+      "budgetSlotId": "R5:DAY:18:REPAIR",
+      "beforeEventId": "R5-W-M02-L03-TEACH-04#EXPLAIN",
+      "historicalOriginalSourceRefs": {
+        "originalTaskRef": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "jsonPointer": "/learningTasks/150",
+          "sha256": "23610ba51d4ef24ef3827f4054ec0e265072421ff9536ced0f904c873ed50124",
+          "valueSHA256": "bf1b0c0468ad5dd4189b53981529db033e53d4ca9811e0a058e52e839058926b"
+        },
+        "originalQuestionRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/3/teachingRounds/2/actualGuidedTask",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "5842ac3442d3a72c0b27784b73fa45f7482a364a27f466bdda7069a35704bf51"
+        },
+        "originalTeacherKeyRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/3/teachingRounds/2/teacherKey",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "492a990ab06a1d8b1046f6976b9af83b3226fe1808340075688413d9440e9bbc"
+        }
+      },
+      "context": "自编，同一考察点价格为正、该商品消费x>0，需求局部可微且满足Slutsky分解，其他价格固定。第(1)问：若x_m<0，何时自身价格导数x_p为正、零、负？第(2)问：若x_m>0能否吉芬；若x_m=0，价格反应是否一定严格负？并给吉芬必劣等的正向证明。沿本task原稿所用符号A=−h_p、B=−x x_m核三种比较；这只是还原本稿既有符号，不替新独立稿发方法提示。",
+      "studentPatchScope": [
+        "G03-L02全三分支及号",
+        "G03-L03仅错误第二句及必要等号依据；保L01证明与正确x_m>0分支"
+      ],
+      "allOutputReviewChecklist": [
+        "原题给定x>0及x_p−h_p>0推出x_m<0的正向证明完整",
+        "B>A严格正、B=A零、B<A负，劣等仅B正不能保证吉芬",
+        "x_m>0推出x_p<0；x_m=0仅≤0可等号",
+        "h_p=0且x_m<0时可吉芬，不与一般非充分矛盾；原边界不漏"
+      ],
+      "actions": [
+        {
+          "actionId": "G03:A1",
+          "materialId": "R10:GROUP:G03:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "一次读G03自己的原冻结稿及两行推理。核是否确为同一严格/弱号规则误用；必要时让学生用原稿解释“等于0算不算严格增加”，不另加测题。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "G03:A2",
+          "materialId": "R10:GROUP:G03:bridge",
+          "remainingMinutes": 0.75,
+          "concreteWork": "在同一张符号表连讲G03-L02与L03两个应用，保x_p=B−A和x_m=0消去项；含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "G03:A3",
+          "materialId": "R10:GROUP:G03:write",
+          "remainingMinutes": 1.0,
+          "concreteWork": "学生实际修改两行：L02完整写B>A/B=A/B<A与价格导数号；L03保x_m>0分支，修x_m=0为≤0并写可等号。正向证明L01不抄。",
+          "kind": "write"
+        },
+        {
+          "actionId": "G03:A4",
+          "materialId": "R10:GROUP:G03:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "两行修完一次性冻本task完整snapshot，保G03自己的attempt/CID/原稿/patch；绝不复用G02冻结。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "G03:A5",
+          "materialId": "R10:GROUP:G03:check-return",
+          "remainingMinutes": 1.0,
+          "concreteWork": "核两行且连同保留的L01逐项核本轮全部原输出，确认正消费/正向证明、三分支与正常/零收入效应边界；保本次帮助，接回既定完整原问，含核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "trustedSemanticReviewRequirement": {
+        "version": 1,
+        "packageId": "GIFFEN",
+        "segmentId": "G03",
+        "taskId": "GUIDED:R5-W-M02-L03-TEACH-03",
+        "originStageId": "R5-W-M02-L03-TEACH-03",
+        "originalWriteStageId": "R5-W-M02-L03-TEACH-03#GUIDED-WRITE",
+        "originalFreezeMilestoneId": "R5-W-M02-L03-TEACH-03#GUIDED-WRITE#END-FROZEN",
+        "originalCheckStageId": "R5-W-M02-L03-TEACH-03",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-03:batch"
+        ],
+        "sourceInputPackageSHA256": "3b299bb6193a6bb81ee96012e19f01b5f3ff0c7547cea158ddd9d4e6f1b2b817",
+        "registrationChecksIdentityAndReservationOnly": true,
+        "semanticReviewRequiredBeforeFirstBridge": true,
+        "paidInspectCanBeginAndFinishWithoutSemanticReview": true,
+        "laterBeginAndFinishRevalidateSemanticBinding": true,
+        "mathJudgedByCode": false,
+        "requiredTrustedSemanticBinding": [
+          "continuationId",
+          "failureId + 当前failure对象指纹",
+          "sourceConfigSHA256",
+          "原task/attempt/冻结key/version/contentSHA/messageID",
+          "当前原文精确行/substring或附件sourceRef+SHA+页/区域/转录与实际检视理由",
+          "各选中桥/材料sourceRef与valueSHA、materialId集合",
+          "proposalSHA256与审单的runtimeRecoveryRevision",
+          "可信审查身份、当前实际原因、合并适用性/拒合并分支",
+          "costBinding:本CID已付inspect的chunkId/inspectionTimingSHA256/inspectionCompletionSHA256，或已付prior-check的原assessment和stageTiming指纹"
+        ],
+        "causeRequirement": {
+          "candidateObservedPattern": [
+            "L01正向证明已正确",
+            "L02把B=A并入严格吉芬",
+            "L03把x_m=0与h_p≤0说成严格负"
+          ],
+          "confirmFromRealDraft": "共因只是候选。检查实际两行理由；若学生将等号仍称严格增/减，才可用统一表。若L02其实漏定义B−A，或L03不懂收入项如何消失，则是额外逻辑断点，不能合并宣布同因已修。",
+          "branchDecisionRecorded": "记录每行真实理由、是否教师术语误导及是否共因，不写推测学生标签。",
+          "differentRootBranch": "不满足共因条件则保本task原稿，先修最早原因，另审正分钟和本日剩余池；3.5不再视为已足，不提前放行。"
+        },
+        "materialIds": [
+          "R10:GROUP:G03:bridge",
+          "R10:GROUP:G03:check-return",
+          "R10:GROUP:G03:freeze",
+          "R10:GROUP:G03:inspect",
+          "R10:GROUP:G03:write"
+        ],
+        "requiredCauseLineIds": [
+          "L02",
+          "L03"
+        ],
+        "causeId": "strict-versus-weak",
+        "preservedOutputRequirements": [
+          {
+            "requirementId": "preserved-positive-proof",
+            "required": "原L01用x>0及x_p−h_p>0推出x_m<0"
+          },
+          {
+            "requirementId": "preserved-normal-case",
+            "required": "原L03在x_m>0分支得到x_p<0"
+          }
+        ],
+        "groupingType": "same-confirmed-cause",
+        "semanticReviewStorage": "runtime.continuationReviews[CID].semanticReview",
+        "sourceDraftFingerprintMeaning": "object_sha整份当前原冻结record，另保contentSHA/attempt/message等精确字段",
+        "normalMathJudgement": "程序只验当前字节/引用/审单绑定，不判数学或从bool猜共同原因",
+        "semanticReviewPaidTiming": {
+          "register": "只验当前failure/稿/attempt/材料与proposal身份并预约，不要求先免费审因",
+          "inspect": "A1可无语义审单开始/结束，按真实占用保存付费检查",
+          "beforeBridge": "必须已有可信semanticReview及costBinding；本CID付费A1或原已付CHECK可为成本来源",
+          "afterInspect": "后续begin/finish均复验原失败/稿/材料/审单防漂移",
+          "costBindingAlternatives": [
+            {
+              "kind": "inspect",
+              "required": [
+                "continuationId",
+                "chunkId",
+                "inspectionTimingSHA256",
+                "inspectionCompletionSHA256"
+              ]
+            },
+            {
+              "kind": "prior-check",
+              "required": [
+                "原assessment准确标识/对象hash",
+                "原stageTiming准确标识/对象hash",
+                "当前原稿/attempt/failure绑定一致"
+              ]
+            }
+          ]
+        }
+      },
+      "localSubmissionBinding": {
+        "originWriteStageId": "R5-W-M02-L03-TEACH-03",
+        "freezeMilestoneId": "R10:LOCAL:G03:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-03:batch"
+        ]
+      },
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M02-L03-TEACH-03",
+        "studentMaterialId": "R10:GROUP:G03:write",
+        "freezeMilestoneId": "R10:LOCAL:G03:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M02-L03-TEACH-03:batch"
+        ]
+      },
+      "materialPayloads": [
+        {
+          "materialId": "R10:GROUP:G03:inspect",
+          "role": "recovery-inspect",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": {
+            "candidateObservedPattern": [
+              "L01正向证明已正确",
+              "L02把B=A并入严格吉芬",
+              "L03把x_m=0与h_p≤0说成严格负"
+            ],
+            "confirmFromRealDraft": "共因只是候选。检查实际两行理由；若学生将等号仍称严格增/减，才可用统一表。若L02其实漏定义B−A，或L03不懂收入项如何消失，则是额外逻辑断点，不能合并宣布同因已修。",
+            "branchDecisionRecorded": "记录每行真实理由、是否教师术语误导及是否共因，不写推测学生标签。",
+            "differentRootBranch": "不满足共因条件则保本task原稿，先修最早原因，另审正分钟和本日剩余池；3.5不再视为已足，不提前放行。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:G03:bridge",
+          "role": "recovery-bridge",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": "用你已经写出的x_p=B−A作一张符号表：B>A时总号正；B=A时总号0；B<A时总号负。严格吉芬只收正，不收0。另一行x_m=0时收入项消失，x_p只剩h_p；题面允许h_p≤0，所以这行也允许等于0。先前正向证明保留。这是一条“严格号不能从弱号多推出”的规则在两行应用。"
+        },
+        {
+          "materialId": "R10:GROUP:G03:write",
+          "role": "recovery-local-task",
+          "audience": "student",
+          "contentType": "netQuestion",
+          "payload": {
+            "originalPrompt": "一份稿回答开头自编两问，并给“吉芬必劣等”的正向证明。写清 $B>A$、$B=A$、$B<A$ 三种结论和 $x_m=0$ 的非严格边界。",
+            "patchScope": [
+              "G03-L02全三分支及号",
+              "G03-L03仅错误第二句及必要等号依据；保L01证明与正确x_m>0分支"
+            ],
+            "scopeRule": "只补本task原稿对应行，未改行原样入完整快照；各原输出仍全部核答。",
+            "context": "自编，同一考察点价格为正、该商品消费x>0，需求局部可微且满足Slutsky分解，其他价格固定。第(1)问：若x_m<0，何时自身价格导数x_p为正、零、负？第(2)问：若x_m>0能否吉芬；若x_m=0，价格反应是否一定严格负？并给吉芬必劣等的正向证明。沿本task原稿所用符号A=−h_p、B=−x x_m核三种比较；这只是还原本稿既有符号，不替新独立稿发方法提示。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:G03:freeze",
+          "role": "recovery-freeze",
+          "audience": "teacher",
+          "contentType": "checkpoint",
+          "payload": "核原task/attempt、原稿hash、patch及组装完整快照；新的CID局部冻结版本不可与其他task共用，保消息、时间与帮助。"
+        },
+        {
+          "materialId": "R10:GROUP:G03:check-return",
+          "role": "recovery-local-answer-return",
+          "audience": "teacher",
+          "contentType": "answer",
+          "payload": {
+            "teacherKey": "正向须有 $x_p-h_p>0$ 和 $x>0$。逆向三种号由 $B-A$ 给出。$x_m>0$ 必 $x_p<0$；$x_m=0$ 仅得 $x_p\\le0$。若另加 $h_p=0$ 且 $x_m<0$ 则确有吉芬，这是加了条件，不与一般非充分矛盾。",
+            "allOutputReviewChecklist": [
+              "原题给定x>0及x_p−h_p>0推出x_m<0的正向证明完整",
+              "B>A严格正、B=A零、B<A负，劣等仅B正不能保证吉芬",
+              "x_m>0推出x_p<0；x_m=0仅≤0可等号",
+              "h_p=0且x_m<0时可吉芬，不与一般非充分矛盾；原边界不漏"
+            ],
+            "return": "全部原输出逐条核；核助后当前task是否能接回既定下一轮，未完保持阻断，不授原问独立或KEEP。"
+          }
+        }
+      ]
+    },
+    {
+      "segmentId": "H02",
+      "packageId": "HOUSING",
+      "taskInvariant": {
+        "taskId": "GUIDED:R5-W-M05-L06-TEACH-02",
+        "activityId": "TEACH:W-M05-L06",
+        "originStageId": "R5-W-M05-L06-TEACH-02",
+        "writeStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
+        "freezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "plannedMinutes": 4.0,
+      "budgetPointOnlyNotMeasured": true,
+      "budgetSlotId": "R5:DAY:03:REPAIR",
+      "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+      "historicalOriginalSourceRefs": {
+        "originalTaskRef": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "jsonPointer": "/learningTasks/146",
+          "sha256": "23610ba51d4ef24ef3827f4054ec0e265072421ff9536ced0f904c873ed50124",
+          "valueSHA256": "2808d3b57a60bbf8d1abf443ac6caef6bbbc97d2d9da531150278beab955811b"
+        },
+        "originalQuestionRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/2/teachingRounds/1/actualGuidedTask",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "33060807a80e31924dc2950e8fe049aa0c413b4e961ea0eeb45ce8a16508da2d"
+        },
+        "originalTeacherKeyRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/2/teachingRounds/1/teacherKey",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "946b5132133fe7f49aa0a8e684b65ab46262d18f99b94c7e96318ed0e3b9345f"
+        }
+      },
+      "context": "教学自编住房材料：购房需求包括自住与短期转售投机；家庭可租或买获得居住服务。短期供给向右上、需求向右下，租买可替代但非完全替代。政府扩大多主体建设和保障租赁、增加租房选择并抑制转售需求；未给实施强度、精确弹性或实测效果。本轮用两张既有自编隔离示意图：一张只改供给、固定需求；另一张只改需求、固定供给。各标旧/新交点、固定曲线和同图市场对象，解释单面作用与同一买卖市场两项合并后价格/数量可判断范围。图须实际显示并保用户原标注，不拿教师新标注顶替学生稿。",
+      "studentPatchScope": [
+        "H02-L01纵轴",
+        "H02-L04合并数量与依据",
+        "两图原标注仅补真实遗漏，不重画正确图"
+      ],
+      "allOutputReviewChecklist": [
+        "同图市场对象/横Q纵P及价格/租金不混",
+        "需求固定供给右移旧(5,5)新(6,4)，P降Q增",
+        "供给固定需求左移旧(5,5)新(4,4)，P降Q减",
+        "同一买卖市场合并P降、Q不定且幅度未给",
+        "两图自编隔离示意身份、原图实际标注齐全，不拿示意数字当原题实测"
+      ],
+      "actions": [
+        {
+          "actionId": "H02:A1",
+          "materialId": "R10:GROUP:H02:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "一次读本task原稿及两图标注，先核教师是否未注明价格对象；记录轴混用与数量合并是否两个相接问题，不强认一个抽象共同错因。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "H02:A2",
+          "materialId": "R10:GROUP:H02:bridge",
+          "remainingMinutes": 1.0,
+          "concreteWork": "在同一原图对象板连续讲：先归正纵轴→沿原两条正确单面结果判断合并；含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "H02:A3",
+          "materialId": "R10:GROUP:H02:write",
+          "remainingMinutes": 1.0,
+          "concreteWork": "学生只修H02-L01购房价格、H02-L04数量不定及幅度未给；原两图上标注的旧新点和固定曲线保真补齐，已有正确图不重画。",
+          "kind": "write"
+        },
+        {
+          "actionId": "H02:A4",
+          "materialId": "R10:GROUP:H02:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "本task两处和必要图标注齐后，一次冻结完整snapshot，保图文件/页码/标注身份、原稿及patch。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "H02:A5",
+          "materialId": "R10:GROUP:H02:check-return",
+          "remainingMinutes": 1.25,
+          "concreteWork": "核全两图旧新交点/固定曲线/自编身份、单面方向与同市场合并P/Q结论；连回本轮原完整所求，含核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "trustedSemanticReviewRequirement": {
+        "version": 1,
+        "packageId": "HOUSING",
+        "segmentId": "H02",
+        "taskId": "GUIDED:R5-W-M05-L06-TEACH-02",
+        "originStageId": "R5-W-M05-L06-TEACH-02",
+        "originalWriteStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
+        "originalFreezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
+        "originalCheckStageId": "R5-W-M05-L06-TEACH-02",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ],
+        "sourceInputPackageSHA256": "3b299bb6193a6bb81ee96012e19f01b5f3ff0c7547cea158ddd9d4e6f1b2b817",
+        "registrationChecksIdentityAndReservationOnly": true,
+        "semanticReviewRequiredBeforeFirstBridge": true,
+        "paidInspectCanBeginAndFinishWithoutSemanticReview": true,
+        "laterBeginAndFinishRevalidateSemanticBinding": true,
+        "mathJudgedByCode": false,
+        "requiredTrustedSemanticBinding": [
+          "continuationId",
+          "failureId + 当前failure对象指纹",
+          "sourceConfigSHA256",
+          "原task/attempt/冻结key/version/contentSHA/messageID",
+          "当前原文精确行/substring或附件sourceRef+SHA+页/区域/转录与实际检视理由",
+          "各选中桥/材料sourceRef与valueSHA、materialId集合",
+          "proposalSHA256与审单的runtimeRecoveryRevision",
+          "可信审查身份、当前实际原因、合并适用性/拒合并分支",
+          "costBinding:本CID已付inspect的chunkId/inspectionTimingSHA256/inspectionCompletionSHA256，或已付prior-check的原assessment和stageTiming指纹"
+        ],
+        "causeRequirement": {
+          "candidateObservedPattern": [
+            "H02-L01买卖市场却称纵轴租金",
+            "单面供需方向和点位正确",
+            "H02-L04将数量断为增"
+          ],
+          "confirmFromRealDraft": "先查实际图与教师措辞；两处不必同心理原因，但属同一个原task一条对象→隔离→合并因果链，可一次带完、两处都核。",
+          "differentRootBranch": "若两张单面图也没画/未懂，或把移曲线与沿曲线混淆，保明确未完，不将1分钟patch压成补完全部作图。"
+        },
+        "materialIds": [
+          "R10:GROUP:H02:bridge",
+          "R10:GROUP:H02:check-return",
+          "R10:GROUP:H02:freeze",
+          "R10:GROUP:H02:inspect",
+          "R10:GROUP:H02:write"
+        ],
+        "requiredCauseLineIds": [
+          "L01",
+          "L04"
+        ],
+        "causeId": "market-object-then-effects",
+        "preservedOutputRequirements": [
+          {
+            "requirementId": "preserved-supply-only",
+            "required": "原L02需求固定供给右移、旧新点与P降Q增"
+          },
+          {
+            "requirementId": "preserved-demand-only",
+            "required": "原L03供给固定需求左移、旧新点与P降Q减"
+          },
+          {
+            "requirementId": "preserved-demo-identity",
+            "required": "两图自编隔离示意身份已有明确标注"
+          }
+        ],
+        "groupingType": "same-task-sequential-causal-chain",
+        "semanticReviewStorage": "runtime.continuationReviews[CID].semanticReview",
+        "sourceDraftFingerprintMeaning": "object_sha整份当前原冻结record，另保contentSHA/attempt/message等精确字段",
+        "normalMathJudgement": "程序只验当前字节/引用/审单绑定，不判数学或从bool猜共同原因",
+        "semanticReviewPaidTiming": {
+          "register": "只验当前failure/稿/attempt/材料与proposal身份并预约，不要求先免费审因",
+          "inspect": "A1可无语义审单开始/结束，按真实占用保存付费检查",
+          "beforeBridge": "必须已有可信semanticReview及costBinding；本CID付费A1或原已付CHECK可为成本来源",
+          "afterInspect": "后续begin/finish均复验原失败/稿/材料/审单防漂移",
+          "costBindingAlternatives": [
+            {
+              "kind": "inspect",
+              "required": [
+                "continuationId",
+                "chunkId",
+                "inspectionTimingSHA256",
+                "inspectionCompletionSHA256"
+              ]
+            },
+            {
+              "kind": "prior-check",
+              "required": [
+                "原assessment准确标识/对象hash",
+                "原stageTiming准确标识/对象hash",
+                "当前原稿/attempt/failure绑定一致"
+              ]
+            }
+          ]
+        }
+      },
+      "localSubmissionBinding": {
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "freezeMilestoneId": "R10:LOCAL:H02:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R10:GROUP:H02:write",
+        "freezeMilestoneId": "R10:LOCAL:H02:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "materialPayloads": [
+        {
+          "materialId": "R10:GROUP:H02:inspect",
+          "role": "recovery-inspect",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": {
+            "candidateObservedPattern": [
+              "H02-L01买卖市场却称纵轴租金",
+              "单面供需方向和点位正确",
+              "H02-L04将数量断为增"
+            ],
+            "confirmFromRealDraft": "先查实际图与教师措辞；两处不必同心理原因，但属同一个原task一条对象→隔离→合并因果链，可一次带完、两处都核。",
+            "differentRootBranch": "若两张单面图也没画/未懂，或把移曲线与沿曲线混淆，保明确未完，不将1分钟patch压成补完全部作图。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:H02:bridge",
+          "role": "recovery-bridge",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": "先只给这张图定对象：买卖市场横轴购房量，纵轴购房价格；租金属于另一张租赁图。对象定好后直接读你两条已对的结果：供给右移使数量增，需求左移使数量减；它们同时发生时，价格两力都向下，数量两力相反，没有幅度就不定。把对象和两股作用连在原图上，不重新开一套定位。"
+        },
+        {
+          "materialId": "R10:GROUP:H02:write",
+          "role": "recovery-local-task",
+          "audience": "student",
+          "contentType": "netQuestion",
+          "payload": {
+            "originalPrompt": "在两张示意图各标旧/新交点及固定不变的曲线；用自己的话说明单独作用，再说明两项同时作用于买卖市场时价格与数量各能判断到哪一步。不要求把示意数字当原题答案。",
+            "patchScope": [
+              "H02-L01纵轴",
+              "H02-L04合并数量与依据",
+              "两图原标注仅补真实遗漏，不重画正确图"
+            ],
+            "scopeRule": "只补本task原稿对应行，未改行原样入完整快照；各原输出仍全部核答。",
+            "context": "教学自编住房材料：购房需求包括自住与短期转售投机；家庭可租或买获得居住服务。短期供给向右上、需求向右下，租买可替代但非完全替代。政府扩大多主体建设和保障租赁、增加租房选择并抑制转售需求；未给实施强度、精确弹性或实测效果。本轮用两张既有自编隔离示意图：一张只改供给、固定需求；另一张只改需求、固定供给。各标旧/新交点、固定曲线和同图市场对象，解释单面作用与同一买卖市场两项合并后价格/数量可判断范围。图须实际显示并保用户原标注，不拿教师新标注顶替学生稿。",
+            "figureSources": [
+              {
+                "file": "资料/教学备课/图解库/必要补图/微观供给单面.png",
+                "sha256": "e65dc5f45ec5d8482c2129b4989f45807997fb9457b35db13160685ab8a1a18d"
+              },
+              {
+                "file": "资料/教学备课/图解库/必要补图/微观需求单面.png",
+                "sha256": "08338cd0853e797980c184212edd6803dce375e2438f90a112c5b6123ff4cdd9"
+              }
+            ]
+          }
+        },
+        {
+          "materialId": "R10:GROUP:H02:freeze",
+          "role": "recovery-freeze",
+          "audience": "teacher",
+          "contentType": "checkpoint",
+          "payload": "核原task/attempt、原稿hash、patch及组装完整快照；新的CID局部冻结版本不可与其他task共用，保消息、时间与帮助。"
+        },
+        {
+          "materialId": "R10:GROUP:H02:check-return",
+          "role": "recovery-local-answer-return",
+          "audience": "teacher",
+          "contentType": "answer",
+          "payload": {
+            "teacherKey": "供给单动：需求固定，右移供给，P降Q增；需求单动：供给固定，左移需求，P降Q减；同一市场二者合并时价格两力同向下降、数量作用相反而不定。必须标明两图均为自编隔离示意及本次市场对象。",
+            "allOutputReviewChecklist": [
+              "同图市场对象/横Q纵P及价格/租金不混",
+              "需求固定供给右移旧(5,5)新(6,4)，P降Q增",
+              "供给固定需求左移旧(5,5)新(4,4)，P降Q减",
+              "同一买卖市场合并P降、Q不定且幅度未给",
+              "两图自编隔离示意身份、原图实际标注齐全，不拿示意数字当原题实测"
+            ],
+            "return": "全部原输出逐条核；核助后当前task是否能接回既定下一轮，未完保持阻断，不授原问独立或KEEP。"
+          }
+        }
+      ]
+    },
+    {
+      "segmentId": "H03",
+      "packageId": "HOUSING",
+      "taskInvariant": {
+        "taskId": "GUIDED:R5-W-M05-L06-TEACH-03",
+        "activityId": "TEACH:W-M05-L06",
+        "originStageId": "R5-W-M05-L06-TEACH-03",
+        "writeStageId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE",
+        "freezeMilestoneId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE#END-FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-03:batch"
+        ]
+      },
+      "plannedMinutes": 4.5,
+      "budgetPointOnlyNotMeasured": true,
+      "budgetSlotId": "R5:DAY:03:REPAIR",
+      "beforeEventId": "R5-W-M05-L06-TEACH-04#EXPLAIN",
+      "historicalOriginalSourceRefs": {
+        "originalTaskRef": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "jsonPointer": "/learningTasks/147",
+          "sha256": "23610ba51d4ef24ef3827f4054ec0e265072421ff9536ced0f904c873ed50124",
+          "valueSHA256": "5f8ac0ad235f79a20d0d244eb110eb02115ba22a976244722678b7d3e62a1c86"
+        },
+        "originalQuestionRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/2/teachingRounds/2/actualGuidedTask",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "e8e546dcd154f43d3fbf3438299f5294a7f885aa07dc4615bd6ac5df00e2f640"
+        },
+        "originalTeacherKeyRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/2/teachingRounds/2/teacherKey",
+          "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6",
+          "valueSHA256": "dea99d9ba199b163d42a061b9bf2acdbc529d24ba67d47f5fb4c52cda639278d"
+        }
+      },
+      "context": "沿同一自编材料：自住购房和短期转售购房分开，租买可替代但非完全替代；常规短期供给上斜、需求下斜。租赁条件改善会影响家庭租买选择，保障及出租房源增加影响租供；未给两种移动的相对幅度。按租赁改善→家庭选择→购房需求→租赁需求/供给→租金与保障可负担性写连续机制，区分方向条件、未定项与符合资格家庭范围。居住服务需要与购买资产不是同一对象。",
+      "studentPatchScope": [
+        "H03-L01需要仍在",
+        "H03-L03租金/租量与两力依据",
+        "H03-L04对象限定；保L02正确链"
+      ],
+      "allOutputReviewChecklist": [
+        "租改善→部分购转租；居住服务需要保留",
+        "购房需求左移、租房需求右移与出租房源使租供右移",
+        "通常租量增加、租金取决相对幅度不定",
+        "保障资格、可得性/可负担性与全市场租金结论分开"
+      ],
+      "actions": [
+        {
+          "actionId": "H03:A1",
+          "materialId": "R10:GROUP:H03:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "一次读H03本task四行及教师材料，核“需要消失”是否教师措辞造成；确认保留行已含购转租与租供/需。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "H03:A2",
+          "materialId": "R10:GROUP:H03:bridge",
+          "remainingMinutes": 1.25,
+          "concreteWork": "同一家庭→两市场→租金两股力→保障范围，分先后完整讲；不声称两处一定一个能力错误，含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "H03:A3",
+          "materialId": "R10:GROUP:H03:write",
+          "remainingMinutes": 1.25,
+          "concreteWork": "学生实际修H03-L01“需要仍在”、L03租金不定/通常租量增，并在L04补保障对象不等同全市场。保L02正确机制，三处必要理由均要写。",
+          "kind": "write"
+        },
+        {
+          "actionId": "H03:A4",
+          "materialId": "R10:GROUP:H03:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "三处齐后一次冻结H03自己完整snapshot，保原稿/patch/帮助；不得借H02图或冻结冒本task作答。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "H03:A5",
+          "materialId": "R10:GROUP:H03:check-return",
+          "remainingMinutes": 1.25,
+          "concreteWork": "核家庭选择、购/租需求和租供方向、租金不定、通常租量、资格/保障范围与居住需要全输出，返回本task原所求；含核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "trustedSemanticReviewRequirement": {
+        "version": 1,
+        "packageId": "HOUSING",
+        "segmentId": "H03",
+        "taskId": "GUIDED:R5-W-M05-L06-TEACH-03",
+        "originStageId": "R5-W-M05-L06-TEACH-03",
+        "originalWriteStageId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE",
+        "originalFreezeMilestoneId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE#END-FROZEN",
+        "originalCheckStageId": "R5-W-M05-L06-TEACH-03",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-03:batch"
+        ],
+        "sourceInputPackageSHA256": "3b299bb6193a6bb81ee96012e19f01b5f3ff0c7547cea158ddd9d4e6f1b2b817",
+        "registrationChecksIdentityAndReservationOnly": true,
+        "semanticReviewRequiredBeforeFirstBridge": true,
+        "paidInspectCanBeginAndFinishWithoutSemanticReview": true,
+        "laterBeginAndFinishRevalidateSemanticBinding": true,
+        "mathJudgedByCode": false,
+        "requiredTrustedSemanticBinding": [
+          "continuationId",
+          "failureId + 当前failure对象指纹",
+          "sourceConfigSHA256",
+          "原task/attempt/冻结key/version/contentSHA/messageID",
+          "当前原文精确行/substring或附件sourceRef+SHA+页/区域/转录与实际检视理由",
+          "各选中桥/材料sourceRef与valueSHA、materialId集合",
+          "proposalSHA256与审单的runtimeRecoveryRevision",
+          "可信审查身份、当前实际原因、合并适用性/拒合并分支",
+          "costBinding:本CID已付inspect的chunkId/inspectionTimingSHA256/inspectionCompletionSHA256，或已付prior-check的原assessment和stageTiming指纹"
+        ],
+        "causeRequirement": {
+          "candidateObservedPattern": [
+            "需要消失与购转租同稿矛盾",
+            "租供需方向本来正确，但总租金说必降",
+            "保障资格结论大体正确"
+          ],
+          "confirmFromRealDraft": "只据实际稿确认。家庭对象链与租金合并有先后联系，但可能是两个不同断点；本包保两次具体解释，不靠一句“都是概念不清”跳过。",
+          "differentRootBranch": "若家庭租买替代本身没教、租需/租供单面作用也未建立，记录额外缺口；4.5不承诺覆盖新缺口，停依赖另审。"
+        },
+        "materialIds": [
+          "R10:GROUP:H03:bridge",
+          "R10:GROUP:H03:check-return",
+          "R10:GROUP:H03:freeze",
+          "R10:GROUP:H03:inspect",
+          "R10:GROUP:H03:write"
+        ],
+        "requiredCauseLineIds": [
+          "L01",
+          "L03"
+        ],
+        "causeId": "household-choice-then-rental-effects",
+        "preservedOutputRequirements": [
+          {
+            "requirementId": "preserved-cross-market-directions",
+            "required": "原L02购需左移/租需右移/租供右移"
+          },
+          {
+            "requirementId": "preserved-qualified-affordability",
+            "required": "原L04限定符合资格家庭的可负担性改善"
+          }
+        ],
+        "groupingType": "same-task-sequential-causal-chain",
+        "semanticReviewStorage": "runtime.continuationReviews[CID].semanticReview",
+        "sourceDraftFingerprintMeaning": "object_sha整份当前原冻结record，另保contentSHA/attempt/message等精确字段",
+        "normalMathJudgement": "程序只验当前字节/引用/审单绑定，不判数学或从bool猜共同原因",
+        "semanticReviewPaidTiming": {
+          "register": "只验当前failure/稿/attempt/材料与proposal身份并预约，不要求先免费审因",
+          "inspect": "A1可无语义审单开始/结束，按真实占用保存付费检查",
+          "beforeBridge": "必须已有可信semanticReview及costBinding；本CID付费A1或原已付CHECK可为成本来源",
+          "afterInspect": "后续begin/finish均复验原失败/稿/材料/审单防漂移",
+          "costBindingAlternatives": [
+            {
+              "kind": "inspect",
+              "required": [
+                "continuationId",
+                "chunkId",
+                "inspectionTimingSHA256",
+                "inspectionCompletionSHA256"
+              ]
+            },
+            {
+              "kind": "prior-check",
+              "required": [
+                "原assessment准确标识/对象hash",
+                "原stageTiming准确标识/对象hash",
+                "当前原稿/attempt/failure绑定一致"
+              ]
+            }
+          ]
+        }
+      },
+      "localSubmissionBinding": {
+        "originWriteStageId": "R5-W-M05-L06-TEACH-03",
+        "freezeMilestoneId": "R10:LOCAL:H03:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-03:batch"
+        ]
+      },
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-03",
+        "studentMaterialId": "R10:GROUP:H03:write",
+        "freezeMilestoneId": "R10:LOCAL:H03:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-03:batch"
+        ]
+      },
+      "materialPayloads": [
+        {
+          "materialId": "R10:GROUP:H03:inspect",
+          "role": "recovery-inspect",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": {
+            "candidateObservedPattern": [
+              "需要消失与购转租同稿矛盾",
+              "租供需方向本来正确，但总租金说必降",
+              "保障资格结论大体正确"
+            ],
+            "confirmFromRealDraft": "只据实际稿确认。家庭对象链与租金合并有先后联系，但可能是两个不同断点；本包保两次具体解释，不靠一句“都是概念不清”跳过。",
+            "differentRootBranch": "若家庭租买替代本身没教、租需/租供单面作用也未建立，记录额外缺口；4.5不承诺覆盖新缺口，停依赖另审。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:H03:bridge",
+          "role": "recovery-bridge",
+          "audience": "teacher",
+          "contentType": "teaching",
+          "payload": "跟同一户家庭走：原来想买房住，现在改成租房住，他仍要住处，变化是实现方式。于是部分购房需求减少、租房需求增加；出租房源又让租赁供给增加。接着只在租赁市场合并：供给增加压低租金，需求增加推高租金，幅度没给所以租金不定；通常租量两力同增。符合资格家庭的保障改善还要单独核资格与条件，不能据此保证全城市场租金下降。"
+        },
+        {
+          "materialId": "R10:GROUP:H03:write",
+          "role": "recovery-local-task",
+          "audience": "student",
+          "contentType": "netQuestion",
+          "payload": {
+            "originalPrompt": "把“租赁改善—家庭选择—购房需求—租房需求和供给—租金与可负担性”写成连续机制说明，标出哪些方向有条件、哪些仍不定；保留居住需求仍存在这一点。",
+            "patchScope": [
+              "H03-L01需要仍在",
+              "H03-L03租金/租量与两力依据",
+              "H03-L04对象限定；保L02正确链"
+            ],
+            "scopeRule": "只补本task原稿对应行，未改行原样入完整快照；各原输出仍全部核答。",
+            "context": "沿同一自编材料：自住购房和短期转售购房分开，租买可替代但非完全替代；常规短期供给上斜、需求下斜。租赁条件改善会影响家庭租买选择，保障及出租房源增加影响租供；未给两种移动的相对幅度。按租赁改善→家庭选择→购房需求→租赁需求/供给→租金与保障可负担性写连续机制，区分方向条件、未定项与符合资格家庭范围。居住服务需要与购买资产不是同一对象。"
+          }
+        },
+        {
+          "materialId": "R10:GROUP:H03:freeze",
+          "role": "recovery-freeze",
+          "audience": "teacher",
+          "contentType": "checkpoint",
+          "payload": "核原task/attempt、原稿hash、patch及组装完整快照；新的CID局部冻结版本不可与其他task共用，保消息、时间与帮助。"
+        },
+        {
+          "materialId": "R10:GROUP:H03:check-return",
+          "role": "recovery-local-answer-return",
+          "audience": "teacher",
+          "contentType": "answer",
+          "payload": {
+            "teacherKey": "购转租可使购房需求左移、租房需求右移；出租房源增加使租供右移。租供租需同时增时租金不定，通常租量增。保障对象的可得性改善与全市场租金方向是两件事，不能互相替代。",
+            "allOutputReviewChecklist": [
+              "租改善→部分购转租；居住服务需要保留",
+              "购房需求左移、租房需求右移与出租房源使租供右移",
+              "通常租量增加、租金取决相对幅度不定",
+              "保障资格、可得性/可负担性与全市场租金结论分开"
+            ],
+            "return": "全部原输出逐条核；核助后当前task是否能接回既定下一轮，未完保持阻断，不授原问独立或KEEP。"
+          }
+        }
+      ]
+    }
+  ]
+}

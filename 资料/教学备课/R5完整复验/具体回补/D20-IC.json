@@ -1,0 +1,60 @@
+{
+  "key": "D20-IC",
+  "day": 22,
+  "activityId": "TEACH:W-M07-L03",
+  "originWriteStageId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#GUIDED-WRITE",
+  "originCheckStageId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#CHECK",
+  "sourceTeachingStageId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#EXPLAIN",
+  "minutes": 6,
+  "eligibility": "仅给定合同下仍把负驻点当a≥0的可行努力；当前CE、风险项对a固定、正b比较方向等其余行已核。若CARA/正态CE本身仍未理解，另回该真正断点，不用6分钟冒整课重教。",
+  "localOutputKeys": [
+    "IC-LOCAL:固定量",
+    "IC-LOCAL:非负域最优反应"
+  ],
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 0.5,
+      "action": "先查教师是否讲明a≥0，再定位旧稿负努力的第一行。",
+      "content": "实际稿若写a=bk<0，先核这是不是净题/教师漏了采用域；教师问题先修表达，不给学生记能力失败。其余正确CE和风险项保留。"
+    },
+    {
+      "id": "bridge",
+      "minutes": 1.75,
+      "action": "固定合同，只比较可行努力与平方距离。",
+      "content": "本轮老板已经给定s、b，经理只选努力a。$k>0$，采用 $a\\ge0$。原稿已经正确的CE可整理为与a无关的常数减去 $\\frac{(a-bk)^2}{2}$。因此要选允许范围内离bk最近的a。bk若为正，取a=bk距离为0；bk若为0或负，往正方向走只会离它更远，最近的允许点是a=0。这里没有把合同b也拿来求导，风险项中的b是当前固定量。"
+    },
+    {
+      "id": "rewrite",
+      "minutes": 2,
+      "action": "撤提示写完整非负努力反应并说明固定量与最优性。",
+      "content": "给定合同s、b，$k>0$、$a\\ge0$；经理 $CE=s+bka-\\frac{a^2}{2}-\\frac{rb^2\\sigma^2}{2}$。固定哪些量、谁在选择a？求全部最优努力，写b正、零、负三种情形，并给全域最优的理由。原稿已正确的正b偏导不重抄，最后指出其成立分支。"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.25,
+      "action": "保存本次局部最终稿与实际消息。"
+    },
+    {
+      "id": "check",
+      "minutes": 1,
+      "action": "核固定量、域与所有b分支。",
+      "content": "对a而言s、b、k、r、σ²均固定。$CE_a=bk-a$、二阶−1，或用平方距离说明全域。$a^*=bk$在b>0时成立；b=0、b<0均取a=0。正b分支才可直接用 $\\frac{\\partial a^*}{\\partial b}=k$、$\\frac{\\partial a^*}{\\partial k}=b$；跨零需回分段。"
+    },
+    {
+      "id": "return",
+      "minutes": 0.5,
+      "action": "回原G2已正确CE与比较方向，接后续老板选合同。",
+      "content": "学生用本次真实返回消息把实际反应代回自己旧CE行，并指出正b比较方向所在分支。教师核其与旧稿正确行一致后只记本断点恢复；没有这次返回，不因做满6分钟推进老板优化。"
+    }
+  ],
+  "R6HistoricalFundingMetadata": {
+    "day": 20
+  },
+  "funding": {
+    "budgetSlotId": "R5:DAY:22:REPAIR",
+    "requestedConditionalMinutes": 6,
+    "defaultActivatedMinutes": 0,
+    "source": "当前当日公共有价池；须未花未预约足额，不加总占用；原宿主空槽已撤销"
+  }
+}

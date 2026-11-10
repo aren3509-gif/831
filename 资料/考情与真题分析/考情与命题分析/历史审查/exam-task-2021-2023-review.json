@@ -1,0 +1,1776 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "draft-not-adopted",
+  "scope": "2021—2023真题任务分析，原题图逐页核对；不改教学",
+  "questions": [
+    {
+      "id": "index-2021-micro-1",
+      "year": 2021,
+      "subject": "micro",
+      "paperOrder": 1,
+      "number": "一",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        37,
+        38
+      ],
+      "stemSummary": "u(x,y)=(x^δ+y^δ)^(1/δ)，δ>0；价格p_x,p_y、收入m。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求CES效用的替代弹性",
+          "outputs": [
+            "替代弹性表达式及δ=1的特殊情形"
+          ],
+          "conditions": [
+            "δ>0",
+            "非退化切点处识别MRS与数量比"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "CES/MRS",
+          "tools": "偏导；对数微分",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "必须说明替代弹性的定义与适用域；δ>1时切线几何弹性与最优需求响应不能混同。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "求CES间接效用函数",
+          "outputs": [
+            "按δ范围给出V(p_x,p_y,m)",
+            "价格相等与不等时的角点或内点分支"
+          ],
+          "conditions": [
+            "原效用刻度不变",
+            "δ>0",
+            "预算p_x x+p_y y≤m"
+          ],
+          "moduleCandidates": [
+            "model-micro-02",
+            "model-micro-01"
+          ],
+          "model": "效用最大化/间接效用",
+          "tools": "内点一阶条件；边界比较",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不得只求0<δ<1；δ=1与δ>1必须比较边界。价格正、收入非负等是求解所需经济域，教学须明确标为采用的域而非伪称题面逐字给定。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "检验间接效用对价格收入的零次齐次性",
+          "outputs": [
+            "零次齐次结论",
+            "为什么同比例缩放p_x,p_y,m不改变结果的依据"
+          ],
+          "conditions": [
+            "同时缩放两价格及收入",
+            "使用第(2)问全分支"
+          ],
+          "moduleCandidates": [
+            "model-micro-01",
+            "model-micro-02"
+          ],
+          "model": "预算集不变/价值函数",
+          "tools": "直接代入或预算集等价",
+          "dependencies": [
+            "(2)的完整间接效用函数"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "串接：(2)→(3)；(1)为独立计算，可作选法背景而非自动将整题归MRS页。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [
+        "主长解需承接间接效用及齐次性；替代弹性页只能关联(1)，不能代表整题。"
+      ],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-micro-2",
+      "year": 2021,
+      "subject": "micro",
+      "paperOrder": 2,
+      "number": "二",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        38,
+        39,
+        40
+      ],
+      "stemSummary": "公平赌局h，E(h)=0；参与赌局与支付p不参与无差异；初始财富W，VNM效用u，绝对风险厌恶A。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "从无差异条件推导风险溢价与方差、风险厌恶的关系",
+          "outputs": [
+            "题面所写p=0.5 Var(h) A(W)的推导",
+            "说明二阶近似的合法范围"
+          ],
+          "conditions": [
+            "E(h)=0",
+            "u(W-p)=E[u(W+h)]"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "期望效用/风险溢价",
+          "tools": "泰勒展开；期望与方差",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "题面写等式，但一般只为小风险二阶近似；不得把近似发布为任意风险精确恒等式。原式保留并明示疑点处理。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "判断风险溢价是否一定随初始财富变化并解释",
+          "outputs": [
+            "是否一定相关的判断",
+            "反例或条件及理由"
+          ],
+          "conditions": [
+            "同一赌局h",
+            "初始财富W变化"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "绝对风险厌恶/CARA",
+          "tools": "比较静态；反例",
+          "dependencies": [
+            "(1)近似关系可辅助；CARA可从无差异定义直接证明独立于W"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(3)",
+          "task": "对均匀公平赌局和对数效用求风险溢价",
+          "outputs": [
+            "h均匀于[-3,3]的风险溢价p",
+            "采用近似还是精确无差异解的口径"
+          ],
+          "conditions": [
+            "h~U[-3,3]",
+            "u(x)=ln x"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "对数期望效用",
+          "tools": "均匀分布方差；积分或近似",
+          "dependencies": [
+            "(1)的二阶近似（若采用）"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "对数域要求W>3才能完整支持此赌局；参考解3/(2W)是近似，不能称精确p。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "串接：(1)→(2)/(3)，但(2)可独立从CARA定义论证；保留3问整体。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-micro-3",
+      "year": 2021,
+      "subject": "micro",
+      "paperOrder": 3,
+      "number": "三",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        40
+      ],
+      "stemSummary": "C(w1,w2,q)=q(w1+√(w1w2)+w2)，判断是否成本函数；若是说明理由并求生产函数，否则说明理由。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（未编号）",
+          "task": "检验给定成本函数并反推生产技术",
+          "outputs": [
+            "成本函数有效性判断及理由",
+            "若有效，完整对应生产函数及正确分支；否则反例理由"
+          ],
+          "conditions": [
+            "C=q(w1+√(w1w2)+w2)",
+            "分别考察要素价格与产出"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "成本对偶/生产函数",
+          "tools": "齐次性；单调性；Hessian凹性；Shephard引理；分支可行性",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "参考解只查两个对角二阶导不足证明联合凹性；反解根分支应由条件投入与可行技术核验，不把边际产出递减当所有生产技术的定义。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（未编号）"
+      ],
+      "relationship": "整题单一最终目标含判定→条件投入→生产函数的真实步骤交接；不是单纯求成本导数。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-micro-4",
+      "year": 2021,
+      "subject": "micro",
+      "paperOrder": 4,
+      "number": "四",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        41,
+        42
+      ],
+      "stemSummary": "失业概率θ，失业保障α，就业税后工资(1-t)w；政府平衡预算θα=(1-θ)tw，u(x)=ln x。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "设计使期望效用最大的失业保险税率和保障",
+          "outputs": [
+            "最优税率t",
+            "最优保障α"
+          ],
+          "conditions": [
+            "失业概率θ",
+            "两财富状态α与(1-t)w",
+            "平衡预算θα=(1-θ)tw",
+            "u=ln x"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "状态依赖财富/完全保险",
+          "tools": "代约束一维最优化；凹性检验",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(2)",
+          "task": "分析失业概率上升对最优保险方案的影响",
+          "outputs": [
+            "t的变化方向",
+            "α的变化方向"
+          ],
+          "conditions": [
+            "θ变化，w给定",
+            "沿用(1)的最优方案"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "保险比较静态",
+          "tools": "对参数求导",
+          "dependencies": [
+            "(1)的t(θ),α(θ)"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "参考解∂α/∂θ=-w却文字写α上升，教学必须独立改为下降。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "改为幂效用后重验前两问结论并说明原因",
+          "outputs": [
+            "幂效用下最优t、α是否改变",
+            "θ比较静态是否改变",
+            "解释原因"
+          ],
+          "conditions": [
+            "u(x)=x^δ",
+            "δ∈(0,1)",
+            "其他条件同(1)(2)"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "期望效用/凹效用风险共担",
+          "tools": "状态财富相等；一阶条件与凹性",
+          "dependencies": [
+            "(1)(2)作为比较对象"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不能以ln x和x^δ是单调变换就断言期望效用偏好相同；应由同一预算下最优完全保险和严格凹性证明。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "强串接：(1)→(2)；(3)更换偏好重验(1)(2)，保留所有目标。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-micro-5",
+      "year": 2021,
+      "subject": "micro",
+      "paperOrder": 5,
+      "number": "五",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        42,
+        43
+      ],
+      "stemSummary": "u(c,h)=√c+√h，非劳动收入n，工资w，l+h=1；另问u=-1/c-1/h时的工资效应。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求消费闲暇选择中的最优劳动时间",
+          "outputs": [
+            "l*(w,n)的分段式",
+            "零劳动边界"
+          ],
+          "conditions": [
+            "u=√c+√h",
+            "c=n+wl",
+            "l+h=1"
+          ],
+          "moduleCandidates": [
+            "model-micro-07",
+            "model-micro-01"
+          ],
+          "model": "劳动供给/消费闲暇",
+          "tools": "预算代入；一阶条件；时间边界",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(2)",
+          "task": "解释工资上升对劳动时间的作用",
+          "outputs": [
+            "l*随w变化的方向",
+            "成立的区间与理由"
+          ],
+          "conditions": [
+            "效用及条件同(1)",
+            "n固定"
+          ],
+          "moduleCandidates": [
+            "model-micro-07"
+          ],
+          "model": "劳动供给比较静态",
+          "tools": "分段求导；参与门槛",
+          "dependencies": [
+            "(1)l*分段结果"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "来源给出的l*分母存在算式问题；教学需从l=1-h复核，不照抄参考解。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "换效用后分析工资上升对劳动供给的作用",
+          "outputs": [
+            "u=-1/c-1/h时l*的工资效应",
+            "非参与与参与区间",
+            "方向不能确定时给条件及理由"
+          ],
+          "conditions": [
+            "u=-1/c-1/h",
+            "同一收入时间约束"
+          ],
+          "moduleCandidates": [
+            "model-micro-07",
+            "model-micro-01"
+          ],
+          "model": "劳动供给/条件变体",
+          "tools": "最优闲暇；分段求导与符号分析",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "参考解从n<√w直接断言导数为正不成立；例如n=0时内点l=1/(√w+1)随w下降，须实际核符号。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "串接(1)→(2)，(3)为同一劳动供给任务的偏好变体，不因CES与负倒数不同另起课程。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-macro-1",
+      "year": 2021,
+      "subject": "macro",
+      "paperOrder": 6,
+      "number": "一",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        43,
+        44
+      ],
+      "stemSummary": "M/P=kY；货币每年增10%，Y每年增4%，k常数，另问金融创新使V以θ增长。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "由货币需求数量关系求通胀",
+          "outputs": [
+            "年通货膨胀率",
+            "增长率口径"
+          ],
+          "conditions": [
+            "M增10%",
+            "Y增4%",
+            "k常数"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "货币数量论",
+          "tools": "对数增长率或离散比例",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "若采用连续/近似增长率得6%；若题意严格年离散增长率则1.10/1.04-1，教学说明口径。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "联系货币持有比例和流通速度",
+          "outputs": [
+            "k与V的关系及定义"
+          ],
+          "conditions": [
+            "M/P=kY",
+            "MV=PY"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "货币数量方程",
+          "tools": "恒等式比较",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(3)",
+          "task": "纳入流通速度增长后求通胀",
+          "outputs": [
+            "V以θ增长下新的通胀率",
+            "与(1)变化的解释"
+          ],
+          "conditions": [
+            "V增长率θ",
+            "M,Y增长条件同前"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "货币数量论/金融创新",
+          "tools": "增长率恒等式",
+          "dependencies": [
+            "(2)k与V的对应关系"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "同材料：(1)与(2)可分别求；(3)把新增V增长接入增长率关系。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-macro-2",
+      "year": 2021,
+      "subject": "macro",
+      "paperOrder": 7,
+      "number": "二",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        44
+      ],
+      "stemSummary": "在流动性陷阱时：(1)求AD斜率及原因；(2)价格完全弹性时总需求与总产出是否有关。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "在流动性陷阱下判定总需求曲线斜率并解释",
+          "outputs": [
+            "AD斜率/形状",
+            "价格变化无法经利率影响投资产出的机制"
+          ],
+          "conditions": [
+            "流动性陷阱"
+          ],
+          "moduleCandidates": [
+            "model-macro-08",
+            "model-macro-07"
+          ],
+          "model": "IS-LM到AD",
+          "tools": "固定利率下商品市场均衡；坐标约定",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(2)",
+          "task": "在价格完全弹性时判断需求是否影响总产出",
+          "outputs": [
+            "总需求与总产出的关系",
+            "供给决定的条件及原因"
+          ],
+          "conditions": [
+            "价格完全弹性",
+            "题面大标题为流动性陷阱"
+          ],
+          "moduleCandidates": [
+            "model-macro-08"
+          ],
+          "model": "AD-AS/长期供给",
+          "tools": "区分价格弹性与供给约束",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "原资料本身注明该问回忆可能有误；不得静默强行沿用(1)两垂线并称取较小值。保留原问歧义，并分开在可成立条件下解释。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)"
+      ],
+      "relationship": "同材料概念辨析两问，是否继承(1)存在来源明确疑点；不伪造强依赖。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-macro-3",
+      "year": 2021,
+      "subject": "macro",
+      "paperOrder": 8,
+      "number": "三",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        44
+      ],
+      "stemSummary": "L=E_t+U_t，u_t=U_t/L，离职率s、入职率f；证明失业率趋稳且u*=s/(s+f)。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（未编号）",
+          "task": "由劳动力流量证明失业稳态及收敛",
+          "outputs": [
+            "失业率递推关系",
+            "稳态u*=s/(s+f)",
+            "到稳态的调整及成立条件"
+          ],
+          "conditions": [
+            "劳动人数L固定（据给定式使用）",
+            "离职流量sE_t",
+            "入职流量fU_t"
+          ],
+          "moduleCandidates": [
+            "model-macro-04"
+          ],
+          "model": "失业流量/稳态",
+          "tools": "流入流出平衡；一阶差分及稳定性",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不能只解流量相等就称证明收敛。离散模型须核|1-s-f|<1；极端s=f=1会振荡，s=f=0无唯一给定稳态。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（未编号）"
+      ],
+      "relationship": "单一证明任务：先流量递推→稳态→收敛，不拆为不同板块。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-macro-4",
+      "year": 2021,
+      "subject": "macro",
+      "paperOrder": 9,
+      "number": "四",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        45
+      ],
+      "stemSummary": "给定AS：Y=Ȳ+a(P-EP)，P是价格对数；利用AS推导菲利普斯曲线。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（未编号）",
+          "task": "从总供给关系推导预期扩展菲利普斯曲线",
+          "outputs": [
+            "通胀-预期通胀-失业缺口的关系",
+            "引入的奥肯关系与适用假设",
+            "系数和符号的经济含义"
+          ],
+          "conditions": [
+            "Y=Ȳ+a(P-EP)",
+            "P为价格水平对数",
+            "EP为预期价格水平"
+          ],
+          "moduleCandidates": [
+            "model-macro-08"
+          ],
+          "model": "AS/奥肯定律/菲利普斯曲线",
+          "tools": "对数差分；代入失业缺口",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "原题只给AS；奥肯系数/供给冲击属于推导补充假设须标明，不伪称题面已给。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（未编号）"
+      ],
+      "relationship": "真实模型交接：AS价格意外→通胀意外→奥肯产出缺口到失业缺口。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2021-macro-5",
+      "year": 2021,
+      "subject": "macro",
+      "paperOrder": 10,
+      "number": "五",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        45
+      ],
+      "stemSummary": "用生命周期假说解释消费函数之谜。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（未编号）",
+          "task": "用生命周期资源配置解释消费函数之谜",
+          "outputs": [
+            "短期截面与长期消费关系之谜",
+            "生命周期消费关系",
+            "财富收入结构怎样解释两种观测"
+          ],
+          "conditions": [
+            "指定生命周期假说"
+          ],
+          "moduleCandidates": [
+            "model-macro-09"
+          ],
+          "model": "生命周期消费",
+          "tools": "终生资源预算；平均消费倾向比较",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "最终输出为机制解释；不能仅列消费函数或把参考答案枚举段落算原小问。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（未编号）"
+      ],
+      "relationship": "未编号解释整题；生命周期预算与消费观察形成一条论证，不造子问。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-micro-1",
+      "year": 2022,
+      "subject": "micro",
+      "paperOrder": 1,
+      "number": "一",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        48
+      ],
+      "stemSummary": "u(x,y)=a x^δ/δ+b y^δ/δ；a>0,b>0,δ≥0。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "证明CES族偏好位似",
+          "outputs": [
+            "位似性证明",
+            "对δ=0原式未定义的处理范围"
+          ],
+          "conditions": [
+            "a,b>0",
+            "题面δ≥0"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "位似偏好/齐次变换",
+          "tools": "比例缩放或MRS比率",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "δ=0不是原式直接代入值，须保题面并按(3)归一化极限解释。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "判定数量比变化对MRS的作用",
+          "outputs": [
+            "y/x增大时MRS方向",
+            "δ<1、=1、>1全部分支"
+          ],
+          "conditions": [
+            "y/x增加",
+            "a,b>0",
+            "δ范围同题"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "MRS/参数条件",
+          "tools": "偏导与幂函数单调性",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(3)",
+          "task": "证明δ=0极限偏好与Cobb-Douglas等价",
+          "outputs": [
+            "归一化后极限a ln x+b ln y",
+            "与v=x^a y^b代表相同偏好的论证"
+          ],
+          "conditions": [
+            "题面称δ=0",
+            "v(x,y)=x^a y^b"
+          ],
+          "moduleCandidates": [
+            "model-micro-01"
+          ],
+          "model": "效用单调变换/极限",
+          "tools": "减常数归一化；洛必达或指数展开；指数变换",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "必须保原效用刻度与有限δ值；归一化极限是为偏好等价，不能声称未归一化效用本身有限趋于v。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "同材料三个性质任务；(2)可用(1)的MRS但不依赖位似结论；(3)是极限边界。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-micro-2",
+      "year": 2022,
+      "subject": "micro",
+      "paperOrder": 2,
+      "number": "二",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "stemSummary": "工资w~N(μ,σ²)，u(w)=a+bw+cw²，a,b>0,c<0；另改u=-e^(-ρw)。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求二次效用绝对风险厌恶并判财富效应",
+          "outputs": [
+            "A(w)=-u″/u′",
+            "A随w变化的方向与有效财富域"
+          ],
+          "conditions": [
+            "二次效用参数a,b>0,c<0"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "Arrow-Pratt风险厌恶",
+          "tools": "一二阶导；单调性",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "参考解称随w上升风险厌恶下降错误；在u′>0域A′=4c²/(b+2cw)²>0。正态支持覆盖全实数与二次效用全球单调不相容，教学需明确局部使用边界。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "计算正态工资的期望效用",
+          "outputs": [
+            "E[u(w)]包含常数a及均值方差项"
+          ],
+          "conditions": [
+            "w~N(μ,σ²)",
+            "原二次效用不改"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "期望效用/矩",
+          "tools": "线性期望；Ew²=μ²+σ²",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "参考答案漏常数a，不能因不影响选优就删除原问所求的期望效用刻度。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "改CARA效用后重做风险厌恶和期望效用",
+          "outputs": [
+            "新A(w)及财富变化",
+            "新E[u(w)]"
+          ],
+          "conditions": [
+            "u=-exp(-ρw)",
+            "工资分布不变"
+          ],
+          "moduleCandidates": [
+            "model-micro-10"
+          ],
+          "model": "CARA/正态期望效用",
+          "tools": "导数；配方积分或正态矩母函数",
+          "dependencies": [
+            "(1)(2)的目标列表（非数值）"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "ρ的正号若需风险厌恶应明确作为采用条件，原题本行未另外列出。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "同一风险测量任务的二次/CARA条件变体；(3)包含前两项输出，不仅另算一个A。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-micro-3",
+      "year": 2022,
+      "subject": "micro",
+      "paperOrder": 3,
+      "number": "三",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        49,
+        50
+      ],
+      "stemSummary": "两期垄断，p=a-bq；第一期单位成本c，第二期c2=c-λq1，b>λ>0。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "求有学习效应的两期垄断产量",
+          "outputs": [
+            "q1",
+            "q2",
+            "第二期成本对第一期产量依赖的处理"
+          ],
+          "conditions": [
+            "同一垄断者跨两期",
+            "需求两期同p=a-bq",
+            "c2=c-λq1",
+            "b>λ>0"
+          ],
+          "moduleCandidates": [
+            "model-micro-05",
+            "model-micro-06"
+          ],
+          "model": "跨期垄断/学习成本",
+          "tools": "逆向归纳或联合利润最优化；Hessian/非负边界",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "同一决策者可联合求最优，不应改称两个玩家同时古诺；题面未给贴现不凭空补贴现系数。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "求含学习效应的社会最优两期产量",
+          "outputs": [
+            "社会最优q1",
+            "社会最优q2",
+            "社会福利中的学习收益"
+          ],
+          "conditions": [
+            "同一学习成本c2=c-λq1",
+            "帕累托最优目标"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "model": "跨期福利最优",
+          "tools": "需求积分；跨期边际社会收益",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不能各期直接p=c并丢掉−λq1q2的跨期成本；参考解(q1,q2)=(a-c)/b忽略学习效应。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "比较社会最优与垄断以判断第一期增产政策",
+          "outputs": [
+            "是否要求第一期增加产量",
+            "用两种配置比较说明理由"
+          ],
+          "conditions": [
+            "政府追求帕累托最优",
+            "沿用完整两期模型"
+          ],
+          "moduleCandidates": [
+            "model-micro-05"
+          ],
+          "model": "垄断与福利政策",
+          "tools": "比较(1)(2)；边界核验",
+          "dependencies": [
+            "(1)垄断q1",
+            "(2)社会最优q1"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "强串接：(1),(2)两种配置→(3)政策比较；不能用孤立静态垄断题覆盖全题。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-micro-4",
+      "year": 2022,
+      "subject": "micro",
+      "paperOrder": 4,
+      "number": "四",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        50,
+        51
+      ],
+      "stemSummary": "K个工厂AC_k(q_k)=a+b_k q_k；Σq_k=q，q<a/max|b_k|。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "全b_k>0时分配给定总产量以使成本最小",
+          "outputs": [
+            "各厂q_k的分配规则/表达式",
+            "最小化依据"
+          ],
+          "conditions": [
+            "全部b_k>0",
+            "固定总产量q",
+            "AC而非MC给定"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "多工厂成本配置/凸优化",
+          "tools": "AC转TC；边际成本相等；非负约束",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(2)",
+          "task": "全b_k<0时选择成本最小的工厂组合",
+          "outputs": [
+            "最优集中生产工厂及并列条件",
+            "理由与原给定约束回收"
+          ],
+          "conditions": [
+            "全部b_k<0",
+            "q<a/max|b_k|"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "多工厂凹成本/角点",
+          "tools": "全局边界比较",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "原解把负b选成max|b|可对应最负b，但不得把原约束解释成MC必正：MC=a+2bq，给定q<a/max|b|仅保相应平均成本正，MC正需更严范围。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "正负b_k混合时求成本最低的生产安排",
+          "outputs": [
+            "最优分配方案",
+            "与前两种情况的依据比较"
+          ],
+          "conditions": [
+            "至少一个b_k>0且至少一个b_k<0",
+            "总量与上界同前"
+          ],
+          "moduleCandidates": [
+            "model-micro-03"
+          ],
+          "model": "非凸多工厂分配",
+          "tools": "全局TC比较；负b优势",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "须由TC=a q+Σb_k q_k²证明由最负b工厂集中生产，不任意选一个递减MC厂；不能只报任一负b厂。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "同一最终任务在全部凸/全部凹/混合三种成本条件下的变体，不新增三门主任务。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-micro-5",
+      "year": 2022,
+      "subject": "micro",
+      "paperOrder": 5,
+      "number": "五",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        51
+      ],
+      "stemSummary": "两厂同时产量博弈p_i=a-q_i+0.5q_j；厂1成本c_H/c_L私有，概率1-θ/θ，厂2成本c公开，a>c_H>c>c_L>0。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（未编号）",
+          "task": "求不完全信息产量博弈的贝叶斯均衡",
+          "outputs": [
+            "厂商1高成本类型q1H",
+            "厂商1低成本类型q1L",
+            "厂商2均衡q2",
+            "策略与类型概率的一致性"
+          ],
+          "conditions": [
+            "同时行动",
+            "需求是差异品且交叉项为+0.5q_j",
+            "厂1私有成本",
+            "类型概率θ与1-θ",
+            "a>c_H>c>c_L>0"
+          ],
+          "moduleCandidates": [
+            "model-micro-06",
+            "model-micro-10"
+          ],
+          "model": "贝叶斯古诺/类型策略",
+          "tools": "条件利润最大化；期望反应函数；联立方程；非负检查",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不能把原题替换成同质p=a-bq；参考解开头利润含−0.5q1与后续导数不一致，必须按原需求独立列式。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（未编号）"
+      ],
+      "relationship": "一个均衡系统含三策略输出；类型数不算原小问数。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-macro-1",
+      "year": 2022,
+      "subject": "macro",
+      "paperOrder": 6,
+      "number": "一",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        52
+      ],
+      "stemSummary": "用黏性价格模型推导总供给曲线。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（未编号）",
+          "task": "由黏性价格企业定价机制推导短期AS",
+          "outputs": [
+            "模型假设",
+            "个别合意价格与预定价格",
+            "价格聚合",
+            "Y与意外价格差的AS表达式及系数含义"
+          ],
+          "conditions": [
+            "指定黏性价格模型"
+          ],
+          "moduleCandidates": [
+            "model-macro-08"
+          ],
+          "model": "黏性价格AS",
+          "tools": "预期价格；比例聚合；代数推导",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不能拿黏性工资/货币幻觉的其他模型替代指定模型，必要参数作为推导设定注明。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（未编号）"
+      ],
+      "relationship": "单个模型推导：企业定价→价格聚合→AS；不是仅默写曲线。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-macro-2",
+      "year": 2022,
+      "subject": "macro",
+      "paperOrder": 7,
+      "number": "二",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        53,
+        54,
+        55
+      ],
+      "stemSummary": "π_t=π_{t-1}-0.5(u_t-u_t^n)，u_t^n=0.5(u_{t-1}+u_{t-2})。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "解释过去失业为何影响自然失业率",
+          "outputs": [
+            "滞后作用等机制解释",
+            "与原模型历史依赖相对应的理由"
+          ],
+          "conditions": [
+            "自然失业率为前两期实际失业率均值"
+          ],
+          "moduleCandidates": [
+            "model-macro-04",
+            "model-macro-08"
+          ],
+          "model": "自然率/滞后作用",
+          "tools": "机制论证",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(2)",
+          "task": "求内生自然失业率下的牺牲率",
+          "outputs": [
+            "通胀下降路径对应的失业/产出损失",
+            "牺牲率及时间累计口径",
+            "需要额外假设时标明"
+          ],
+          "conditions": [
+            "给定两期滞后Phillips系统"
+          ],
+          "moduleCandidates": [
+            "model-macro-08",
+            "model-macro-04"
+          ],
+          "model": "通胀治理/失业滞后",
+          "tools": "差分递推；累计损失；奥肯关系",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "题面未给奥肯系数、初始路径和明确减通胀方案，不能把参考解首年4与长期无穷当无条件唯一数值。须标其补充假设，不伪造题给。"
+          ]
+        },
+        {
+          "label": "(3)",
+          "task": "判断长期菲利普斯曲线的形状",
+          "outputs": [
+            "长期通胀与失业的关系/形状",
+            "历史依赖影响及成立前提"
+          ],
+          "conditions": [
+            "自然率内生于前两期实际失业",
+            "沿用给定Phillips关系"
+          ],
+          "moduleCandidates": [
+            "model-macro-08"
+          ],
+          "model": "长期Phillips/滞后作用",
+          "tools": "稳态与路径比较",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "不能把一次永久减通胀冲击的端点比值直接当普遍长期PC斜率；题目需按持久政策路径界定。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "同系统：(1)解释机制，(2)路径牺牲，(3)长期关系；(2)(3)需明确闭合假设。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-macro-3",
+      "year": 2022,
+      "subject": "macro",
+      "paperOrder": 8,
+      "number": "三",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        55
+      ],
+      "stemSummary": "M/P=L(i,Y-T)，Y=C(Y-T)+I(i)+G+NX(e)；分析小型开放经济固定与浮动汇率下减税对Y的作用。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "整题（两种制度，未编号）",
+          "task": "比较固定与浮动汇率下减税的产出效应",
+          "outputs": [
+            "固定汇率下Y的作用",
+            "浮动汇率下Y的作用",
+            "货币需求随可支配收入变动的传导"
+          ],
+          "conditions": [
+            "小型开放经济",
+            "L依赖Y-T而非Y",
+            "给定商品市场式",
+            "固定/浮动汇率两种制度"
+          ],
+          "moduleCandidates": [
+            "model-macro-06",
+            "model-macro-07"
+          ],
+          "model": "蒙代尔-弗莱明条件变体",
+          "tools": "两市场联立；央行干预；汇率机制",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "两种制度是原整题并列情形，不造两原小问。参考注说需图但原题本行未明示作图，作为教学辅助不能统计为原题作图要求。"
+          ]
+        }
+      ],
+      "originalSubquestionLabels": [
+        "整题（两种制度，未编号）"
+      ],
+      "relationship": "并列制度变体，固定与浮动各自闭环；最终任务相同，条件不同。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-macro-4",
+      "year": 2022,
+      "subject": "macro",
+      "paperOrder": 9,
+      "number": "四",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        56
+      ],
+      "stemSummary": "M^d/P=√Y/(iλ)，λ>0为常数。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "由货币需求求实际余额增长率",
+          "outputs": [
+            "实际货币需求增长率",
+            "名义利率不变或变动的条件"
+          ],
+          "conditions": [
+            "Y增长10%",
+            "λ常数",
+            "需求M^d/P=√Y/(iλ)"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "货币需求/增长率",
+          "tools": "对数微分",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "题面没有给i增长率；5%需i不变这一额外设定，完整式应含−g_i。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "推导货币流通速度",
+          "outputs": [
+            "V关于Y、i、λ的式子"
+          ],
+          "conditions": [
+            "MV=PY",
+            "给定真实货币需求式"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "数量方程与货币需求",
+          "tools": "恒等代入",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(3)",
+          "task": "分析λ增加对货币流通速度的影响",
+          "outputs": [
+            "V变化方向及保持不变的变量"
+          ],
+          "conditions": [
+            "λ增加",
+            "其他参数条件明确"
+          ],
+          "moduleCandidates": [
+            "model-macro-05"
+          ],
+          "model": "货币需求比较静态",
+          "tools": "对λ求导",
+          "dependencies": [
+            "(2)V(λ,i,Y)"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)"
+      ],
+      "relationship": "同材料：(2)→(3)；(1)增长率独立，不能只记货币乘数。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    },
+    {
+      "id": "index-2022-macro-5",
+      "year": 2022,
+      "subject": "macro",
+      "paperOrder": 10,
+      "number": "五",
+      "caseId": null,
+      "score": null,
+      "source": "exam-six",
+      "sourcePages": [
+        56
+      ],
+      "stemSummary": "CES增长Y=A{a(bK)^θ+(1-a)[(1-b)L]^θ}^{1/θ}（题面第一项大小写有混用），θ∈(0,1)，Kdot=sY-δK，L增n。",
+      "stemFaithfulness": "summary-not-replacement-original-image-retained",
+      "subquestions": [
+        {
+          "label": "(1)",
+          "task": "化为人均生产函数",
+          "outputs": [
+            "y(k)=Y/L的函数式"
+          ],
+          "conditions": [
+            "k=K/L",
+            "y=Y/L",
+            "CES生产",
+            "题面a≥0,b≥0,θ∈(0,1)"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "人均CES增长",
+          "tools": "一次齐次；总量转人均",
+          "dependencies": [],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": [
+            "题面首行把总资本写小k而后又定义k=K/L，须保真并标记符号疑点；a,b经济区间、根式定义域需另行说明不能静默替题改条件。"
+          ]
+        },
+        {
+          "label": "(2)",
+          "task": "判断人均资本能持续增长的参数条件",
+          "outputs": [
+            "储蓄、技术、折旧和人口增长的持续增长条件",
+            "等号与退化参数边界"
+          ],
+          "conditions": [
+            "Kdot=sY-δK",
+            "L增长率n",
+            "使用(1)y(k)"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "CES/渐近AK增长",
+          "tools": "kdot=s f(k)-(δ+n)k；渐近平均产出",
+          "dependencies": [
+            "(1)y(k)"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(3)",
+          "task": "在持续增长条件下求人均资本增长率",
+          "outputs": [
+            "kdot/k随k的表达式",
+            "若问长期增长率，明确极限及条件"
+          ],
+          "conditions": [
+            "采用(2)持续增长条件"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "CES内生增长边界",
+          "tools": "动态方程/极限",
+          "dependencies": [
+            "(1)y(k)",
+            "(2)参数条件"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        },
+        {
+          "label": "(4)",
+          "task": "比较该生产函数与传统Solow假设",
+          "outputs": [
+            "与Solow的差异",
+            "边际产出/稻田条件/持续增长的机制"
+          ],
+          "conditions": [
+            "传统Solow作为比较基准",
+            "相同储蓄折旧人口设定"
+          ],
+          "moduleCandidates": [
+            "model-macro-03"
+          ],
+          "model": "Solow与CES/AK比较",
+          "tools": "边际与平均产出极限",
+          "dependencies": [
+            "(1)—(3)结论作比较依据"
+          ],
+          "originalExplicitGraphRequired": false,
+          "score": null,
+          "issuesAndTeachingActions": []
+        }
+      ],
+      "originalSubquestionLabels": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)"
+      ],
+      "relationship": "强串接：人均化→动态增长条件→增长率→与Solow比较，不能只给稳态公式。",
+      "conditionsNotToInvent": [
+        "未印出的分问分值",
+        "题面未明示的作图指令"
+      ],
+      "currentClassification": {
+        "indexStatus": "全部小问、题型和分值待逐项核验",
+        "caseRelated": [],
+        "finding": "现有索引只到整题，须补精确原问和全部输出；本文件是候选分析，不自动改变正式归属。"
+      },
+      "issuesAndTeachingActions": [],
+      "reviewStatus": "source-stem-viewed-by-subagent-root-review-pending"
+    }
+  ],
+  "remaining": [
+    "2023十题记录正在写入",
+    "主代理原图/实质复核及正式采纳尚未执行"
+  ]
+}

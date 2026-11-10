@@ -1,0 +1,449 @@
+{
+  "identity": "中期限时混合检查：教师执行候选",
+  "status": "作者候选待独审；不记学生已做",
+  "studentFile": "混合检查_学生净题候选.json",
+  "purpose": "两次已教、已核过整问的混合提取与限时选法诊断；不是纯未见迁移、全面掌握、官方计分或整卷替代。保留旧ORIGINAL/CHECK/KEEP与全部教学，不以本活动替代。",
+  "totalAdditionalMandatoryMinutes": 150,
+  "budgetMeasured": false,
+  "timingProtocol": {
+    "beforeStart": "确认真实TEACH与整问CHECK完成且相隔至少2天；先核学生净题完整与显示，不发教师材料。固定整套两题后才起计时；题序自主，教师不能按题给方法标签。",
+    "duringWrite": "累计真实专心阅读、思考、书写分钟；模型等待、休息、文件维护与生成不计。正常独立作答不暂停以寻提示。显示故障/真实休息可暂停，保留暂停点与原因；看到方法或答案则先冻结独立稿，之后的续做记提示后。",
+    "timeout": "有效作答30/35分钟到立即停笔，以照片/文字保留冻结版本，逐题标未起笔/已起笔/未完/完成；不静默续时或补字。未计时记未知，不按消息间隔补造。",
+    "continuation": "到时先冻结独立稿。C1另有最多10分钟、C2最多25分钟无提示续做预留，单独起计时并保留续做版；续做前仍不看核答。未用预留按实际如实回收，未执行保留未知，不预填0。用尽仍未交齐则保留未完并重排，不能宣布整问完整或限时通过。看过方法/答案后续写另外记提示后订正，不能合为无提示续做。必要实质补救另用明确15分钟+实际机动，不挪给续做。",
+    "check": "冻结限时稿、完成或冻结无提示续做稿后，才整套统一核答。C1 20分钟、C2 30分钟是学生逐项对照、解释关键过程、标错与必要反馈的净时间，不是教师整理时间。先核教师漏条件/显示，再查最早真实断点；不得提前给第二题答案。核答不完保留未核，不能称检查完成。",
+    "repair": "新增150分钟分限时独立、无提示续做预留、逐项核答/简短反馈三类；超过核答窗口的实质回补、重写与再测仍用明确15分钟补救+实际机动另计。先最早一处，执行本题repairActions，明确回原行接手；看答后的当天重写记订正，至少隔日完整无提示复测另排。不能占用15分钟当预设续做。",
+    "records": "正式开课/真实事件前不写学习事实。仅在用户明确日结后按现行规则保存实际稿、计时、暂停、提示/曝光、每输出状态、未完/下步；原问完成、即时订正、延迟保持、限时诊断和迁移分别记录。"
+  },
+  "sets": [
+    {
+      "setId": "C1",
+      "activityIds": [
+        "MIX:C1:WRITE",
+        "MIX:C1:CONTINUE",
+        "MIX:C1:CHECK"
+      ],
+      "suggestedDay": 13,
+      "writeMinutes": 30,
+      "checkMinutes": 20,
+      "totalMinutes": 60,
+      "questionIds": [
+        "index-2024-macro-2",
+        "index-2026-micro-2"
+      ],
+      "prerequisites": [
+        {
+          "id": "TEACH:W-A02-L03",
+          "requirement": "IS均衡、税收反馈与比较基准已实教"
+        },
+        {
+          "id": "TEACH:W-M03-L06",
+          "requirement": "期望效用、采用投资域与概率端点已实教"
+        },
+        {
+          "id": "CHECK:index-2024-macro-2",
+          "gapDays": 2,
+          "requirement": "整问与全部输出已真实核答，未闭关键错误先补，不把仅排表当完成"
+        },
+        {
+          "id": "CHECK:index-2026-micro-2",
+          "gapDays": 2,
+          "requirement": "整问含分支与端点真实核答"
+        }
+      ],
+      "teacherOnlyTimeSuggestion": "原首次作答12+20=32分钟，限时窗口30分钟之后另给最多10分钟无提示续做；不假设必然重做提速。核答原7+10=17分钟，现留20分钟。题序/限时分配学生自主。",
+      "checkFlow": "20分钟初排：IS约7分钟逐项核两输出、链式与共同局部比较口径；投资约13分钟核两输出含采用域、全概率分支、最优性与端点。学生实际核答时间记录，必要简短反馈含内；不足另计机动，不凑完。",
+      "continueReserveMinutes": 10,
+      "activities": [
+        {
+          "id": "MIX:C1:WRITE",
+          "minutes": 30,
+          "kind": "mixed-timed-write",
+          "execution": "固定整套题面后独立计时，到时停笔冻结原稿，未完保留。"
+        },
+        {
+          "id": "MIX:C1:CONTINUE",
+          "minutes": 10,
+          "kind": "mixed-unprompted-continuation-reserve",
+          "execution": "核答前无提示续做，独立计时并另存版本，预留不是必用时长；未用据实回收。"
+        },
+        {
+          "id": "MIX:C1:CHECK",
+          "minutes": 20,
+          "kind": "mixed-check",
+          "execution": "随后按全部输出逐项核答、核必要过程及反馈；实质回补另列15+实际机动。"
+        }
+      ]
+    },
+    {
+      "setId": "C2",
+      "activityIds": [
+        "MIX:C2:WRITE",
+        "MIX:C2:CONTINUE",
+        "MIX:C2:CHECK"
+      ],
+      "suggestedDay": 21,
+      "writeMinutes": 35,
+      "checkMinutes": 30,
+      "totalMinutes": 90,
+      "questionIds": [
+        "index-2024-micro-3",
+        "index-2020-micro-4"
+      ],
+      "prerequisites": [
+        {
+          "id": "TEACH:W-M05-L01",
+          "requirement": "竞争/垄断均衡、消费者剩余已实教"
+        },
+        {
+          "id": "TEACH:W-M06-L02",
+          "requirement": "位置需求、价格反应与域外偏离已实教"
+        },
+        {
+          "id": "CHECK:index-2024-micro-3",
+          "gapDays": 2,
+          "requirement": "两个小问均真实核答；排第21天则CHECK应≤19"
+        },
+        {
+          "id": "CHECK:index-2020-micro-4",
+          "gapDays": 2,
+          "requirement": "四个小问均真实核答；排第21天则CHECK应≤19"
+        }
+      ],
+      "teacherOnlyTimeSuggestion": "原首次作答25+35=60分钟；35分钟到时冻结限时稿，核答前另留25分钟无提示续做，总作答容量60分钟，不预设提速。核答原12+15=27分钟，现留30分钟。六个小问全保留，题序与限时分配学生自主。",
+      "checkFlow": "30分钟初排：比值两问约12分钟核两输出、垄断最优和CS收敛；位置竞争四问约18分钟核十输出及全域偏离。仍核不完保留未核另计机动，不只对最终结果。",
+      "continueReserveMinutes": 25,
+      "activities": [
+        {
+          "id": "MIX:C2:WRITE",
+          "minutes": 35,
+          "kind": "mixed-timed-write",
+          "execution": "固定整套题面后独立计时，到时停笔冻结原稿，未完保留。"
+        },
+        {
+          "id": "MIX:C2:CONTINUE",
+          "minutes": 25,
+          "kind": "mixed-unprompted-continuation-reserve",
+          "execution": "核答前无提示续做，独立计时并另存版本，预留不是必用时长；未用据实回收。"
+        },
+        {
+          "id": "MIX:C2:CHECK",
+          "minutes": 30,
+          "kind": "mixed-check",
+          "execution": "随后按全部输出逐项核答、核必要过程及反馈；实质回补另列15+实际机动。"
+        }
+      ]
+    }
+  ],
+  "teacherQuestions": [
+    {
+      "questionId": "index-2024-macro-2",
+      "teacherSources": [
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\原题与方法核证\\宏观.json",
+          "sha256": "d7cd96078bed6833a40c032299ed1de6da50beaaaa6a979d302ce37c4c03bd69",
+          "anchor": "/scopeCards/48"
+        },
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\原题与方法核证\\宏观独立复核.json",
+          "sha256": "c61078e3f4242ad3239af2fbc713d1c506b0d65c9b8a94a59d1896ce4841229d",
+          "anchor": "/scopeReviews 对应scopeId"
+        }
+      ],
+      "originalAmbiguity": "保留原句“T(Y)的增加相比于税收外生给定的情况下”。按税收由外生改为随收入增加的局部反馈比较；不能理解成任意增加税收水平就必然改变全局斜率。",
+      "adoptedConditions": "采用常规横Y纵i；固定G，在共同局部c=C′(Y−T)∈(0,1)、b=I′(i)<0下比较。不同均衡点c、b若变化，原条件不足以保证任意两点的陡峭程度排序。",
+      "fullExamAnswer": [
+        "令c=C′(Y−T)，b=I′(i)。税收外生时dT=0，对Y=C(Y−T)+I(i)+G全微分得(1−c)dY=b di，故di/dY=(1−c)/b<0。",
+        "税收T=T(Y)时，dT=T′dY，dC=c(1−T′)dY，因而[1−c(1−T′)]dY=b di，故di/dY=[1−c+cT′]/b<0；原给分子为正保证向下倾斜。",
+        "在共同c、b口径下，两式绝对斜率分别为(1−c)/(−b)与(1−c+cT′)/(−b)。后者多cT′/(−b)>0，所以横Y纵i下更陡。若换轴，用倒数说明同一图形，不能只说斜率数值更大。"
+      ],
+      "outputChecks": [
+        {
+          "outputKey": "index-2024-macro-2:scope-1:o1",
+          "referenceAnswer": "共同局部口径下IS更陡",
+          "requiredEvidence": "结论对应横Y纵i，写明比较条件。"
+        },
+        {
+          "outputKey": "index-2024-macro-2:scope-1:o2",
+          "referenceAnswer": "外生(1−c)/b；内生(1−c+cT′)/b",
+          "requiredEvidence": "保留全微分链条、分母负、两个分子正及绝对值比较，不以图或结论代推导。"
+        }
+      ],
+      "repairActions": [
+        {
+          "trigger": "链式遗漏税收反馈",
+          "minimalRepair": "只重写d(Y−T(Y))=(1−T′)dY并解释收入变动的可支配收入变化。",
+          "returnLine": "原答卷内生税全微分那一行，自己重建两斜率并比较绝对值。"
+        },
+        {
+          "trigger": "把负斜率更小当更平缓/全局比较",
+          "minimalRepair": "固定共同c,b，写绝对斜率差cT′/(−b)>0，核轴；指出任意两点导数会变。",
+          "returnLine": "原答卷最后比较结论行，撤去该式后重写比较依据与限定。"
+        }
+      ],
+      "allScopes": [
+        "index-2024-macro-2:scope-1"
+      ],
+      "originalPromptEvidence": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\原题净题面\\普通题\\index-2024-macro-2\\完整净题面.png",
+        "sha256": "583ef254df931b5676c02e19c0a62aff3b85e42d4d951351ec5340b6b529bfcf",
+        "inspectedThisTurn": true,
+        "figurePolicy": "已实看完整净题像素，四题均只有文字/公式，无原题插图；学生释放用完整忠实转写，去掉额外课程标题，保留来源明确分值，原净图供教师回查，不额外带方法图。"
+      },
+      "sourceMarkedPoints": {
+        "question": 15
+      }
+    },
+    {
+      "questionId": "index-2026-micro-2",
+      "teacherSources": [
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\已有正文源\\工作区\\单元\\M03\\B06\\lesson.json",
+          "sha256": "b6d4e4105b8ed12b66340ddff290c390b78349297d510039fdef4db82554384c",
+          "anchor": "scopeMap/index-2026-micro-2:scope-1；learningSections INV6-STATE/DERIVE/SPLIT/END/DOMAIN/WRITE；answerSections INV6-A1；remediation INV6-R1"
+        }
+      ],
+      "originalAmbiguity": "原题没有完整写投资交易集合、W₀正性或概率端点可行域。学生净题不得偷偷补成原给；核答须先明确采用解释。原句“正面朝下”是另一状态。",
+      "adoptedConditions": "主解采用W₀>0、π∈[0,1]和不反向下注、两状态正财富的0≤x<W₀；这是解释条件。对其他自洽口径按下列替代答案核，不直接判错。",
+      "fullExamAnswer": [
+        "采用主域0≤x<W₀，两个财富W₀+x、W₀−x均正。0<π<1时F(x)=π ln(W₀+x)+(1−π)ln(W₀−x)。",
+        "F′(x)=π/(W₀+x)−(1−π)/(W₀−x)=[(2π−1)W₀−x]/(W₀²−x²)。域内分母正。0<π≤1/2时对x>0分子负，唯一最优x=0；1/2<π<1时分子在x*=(2π−1)W₀前正后负，故唯一全局最优。候选两财富2πW₀、2(1−π)W₀均正。",
+        "π=0时直接用F=ln(W₀−x)，唯一最优0。π=1时直接用F=ln(W₀+x)，主开域内严格增加而无最大，效用上确界ln(2W₀)不可达。不能写普通0·ln0，也不能把x=W₀报成主域可行解。",
+        "等价最优性证明可用严格凹性再逐分支核约束与端点，不强制唯一解法。若学生明确另采用只考正概率财富且闭交易集0≤x≤W₀，则π=1唯一最优W₀；其他概率仍查正财富。若明确允许−W₀<x<W₀，则0<π<1时x*=(2π−1)W₀，π=0/1分别向−W₀/W₀趋近而无最大、上确界ln(2W₀)。这些与主解分开，不能默许负投资或自动放宽集合；若原题欠定且学生明确指出并给自洽分支，按解释成立核答。"
+      ],
+      "outputChecks": [
+        {
+          "outputKey": "index-2026-micro-2:scope-1:o1",
+          "referenceAnswer": "主域：0≤π≤1/2时0；1/2<π<1时(2π−1)W₀；π=1无最大",
+          "requiredEvidence": "声明采用域，所有概率分支交齐。"
+        },
+        {
+          "outputKey": "index-2026-micro-2:scope-1:o2",
+          "referenceAnswer": "域、增减/凹性、财富代回、端点可达性",
+          "requiredEvidence": "概率0/1用必然状态直接算；替代口径必须明确，不能把额外解释伪称原给。"
+        }
+      ],
+      "repairActions": [
+        {
+          "trigger": "先平均财富再取对数",
+          "minimalRepair": "回INV6-STATE，分别填两个概率和财富，恢复逐状态效用加权；不重教已会加减。",
+          "returnLine": "原答卷期望效用第一行，撤表后自行列完整F再接原推导。"
+        },
+        {
+          "trigger": "亏损状态漏负号/通分错",
+          "minimalRepair": "回INV6-DERIVE，只写两内层斜率1、−1，通分保留第二整括号。",
+          "returnLine": "原答卷F′行，由此自己续写全部分支。"
+        },
+        {
+          "trigger": "负驻点或π=1越域",
+          "minimalRepair": "回INV6-SPLIT/END，先圈本答采用集合，对任一x<W₀找更大可行点；区别上确界和最大值。",
+          "returnLine": "原答卷最优额分支行，撤提示重写全概率分支及各自域。"
+        }
+      ],
+      "allScopes": [
+        "index-2026-micro-2:scope-1"
+      ],
+      "originalPromptEvidence": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\原题净题面\\普通题\\index-2026-micro-2\\完整净题面.png",
+        "sha256": "bf427d95fc4ca5c423d3a8389a2ca13f707a9accfde7c7cb00041af9a3561d4a",
+        "inspectedThisTurn": true,
+        "figurePolicy": "已实看完整净题像素，四题均只有文字/公式，无原题插图；学生释放用完整忠实转写，去掉额外课程标题，保留来源明确分值，原净图供教师回查，不额外带方法图。"
+      },
+      "sourceMarkedPoints": {
+        "question": 15
+      }
+    },
+    {
+      "questionId": "index-2024-micro-3",
+      "teacherSources": [
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\原题与方法核证\\微观后半.json",
+          "sha256": "1a967839430d6c3ab3f5a460c06031bfd2092688251ae95de96194870ba421d7",
+          "anchor": "/entries/14 与 /entries/15"
+        },
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\原题与方法核证\\微观后半独立复核.json",
+          "sha256": "9d0833393337bc4f2cd3e3488ed241c1bec61ccc4bdbae533f6ec7459020d338",
+          "anchor": "/scopeReviews 对应两个scopeId"
+        }
+      ],
+      "adoptedConditions": "原给α<−1、AC=MC=c。采用经济域c>0、p>0，原题未逐字给出的正性须注明。无额外固定成本，因为AC恒为c即总成本cq。",
+      "fullExamAnswer": [
+        "令k=α/(α+1)>1。完全竞争p_c=c，q_c=c^α。垄断利润π(p)=(p−c)p^α；π′=p^(α−1)[(α+1)p−αc]，唯一驻点p_m=kc>c。括号随p递减，故驻点前增后减；p→0+利润趋负无穷，p→∞利润趋0，驻点给全局最大。",
+        "消费者剩余CS(p)=∫_p^∞v^αdv=−p^(α+1)/(α+1)，α<−1保证尾积分收敛。故CS_c=−c^(α+1)/(α+1)，CS_m=−(kc)^(α+1)/(α+1)。",
+        "（1）CS_c/CS_m=k^(−α−1)=[(α+1)/α]^(α+1)>1。",
+        "（2）π_m=(kc−c)(kc)^α=−k^α c^(α+1)/(α+1)，所以π_m/CS_c=k^α∈(0,1)。核α=−2时两比值为2和1/4；该代数检查不是必加原问。"
+      ],
+      "outputChecks": [
+        {
+          "outputKey": "index-2024-micro-3:scope-1:o1",
+          "referenceAnswer": "k^(−α−1)",
+          "requiredEvidence": "分子确为竞争CS；写竞争价、垄断价、垄断最优性、CS积分及收敛条件。"
+        },
+        {
+          "outputKey": "index-2024-micro-3:scope-2:o1",
+          "referenceAnswer": "k^α",
+          "requiredEvidence": "交垄断利润，除以竞争CS；不得换成π_m/CS_m，不另加固定成本。"
+        }
+      ],
+      "repairActions": [
+        {
+          "trigger": "垄断价照搬p=c",
+          "minimalRepair": "回原教师源entries[14].derivation第一行，区分竞争与单厂商选价格，重写(p−c)p^α及导数括号。",
+          "returnLine": "原答卷垄断利润行，遮住来源后自行求价并检查最大。"
+        },
+        {
+          "trigger": "CS用无穷大三角形/尾积分漏负号",
+          "minimalRepair": "回entries[14].derivation第二行，按价格变量写∫_p^∞v^αdv，用α<−1核上限项趋0。",
+          "returnLine": "原答卷CS定义行，自己重算两CS再做两个原比值。"
+        },
+        {
+          "trigger": "比值倒置/分母错",
+          "minimalRepair": "只在原题两所求下圈分子和分母身份，用刚算的CS_c、CS_m、π_m逐个代入。",
+          "returnLine": "原答卷两比值行，撤去圈注后完整重写两结果与必要依据。"
+        }
+      ],
+      "allScopes": [
+        "index-2024-micro-3:scope-1",
+        "index-2024-micro-3:scope-2"
+      ],
+      "originalPromptEvidence": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\原题净题面\\普通题\\index-2024-micro-3\\完整净题面.png",
+        "sha256": "be8cc695069b58f176acfdfbad7bb9978dcdcc31c25307f0ebe571df778e850b",
+        "inspectedThisTurn": true,
+        "figurePolicy": "已实看完整净题像素，四题均只有文字/公式，无原题插图；学生释放用完整忠实转写，去掉额外课程标题，保留来源明确分值，原净图供教师回查，不额外带方法图。"
+      },
+      "sourceMarkedPoints": {
+        "question": 15,
+        "part1": 8,
+        "part2": 7
+      }
+    },
+    {
+      "questionId": "index-2020-micro-4",
+      "teacherSources": [
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\原题与方法核证\\微观后半.json",
+          "sha256": "1a967839430d6c3ab3f5a460c06031bfd2092688251ae95de96194870ba421d7",
+          "anchor": "/entries/27—30"
+        },
+        {
+          "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\审定复用\\原题与方法核证\\微观后半独立复核.json",
+          "sha256": "9d0833393337bc4f2cd3e3488ed241c1bec61ccc4bdbae533f6ec7459020d338",
+          "anchor": "/scopeReviews 对应四个scopeId"
+        }
+      ],
+      "sourceIssue": "源参考解一处把第二店运输成本漏了平方；以原题b(1−x)²为准。消费者总质量1、每人单位购买为标准采用解释，不能说原题逐字明给。原|p₁−p₂|<b说明两店正需求，不是限制偏离价格的制度规则。 原第（2）问确写“求消费者对两家商品的商品需求”，本轮又定点核six原PDF第30页文字，净题保此原句；按上下文所求为两家商店需求，不静默修原问为“商店”。",
+      "adoptedConditions": "b>0、总消费者质量1、每人单位购买、保留价足够高给全覆盖；成本c为单位成本。若把总质量另记N，应明示并使需求和利润均乘N，价格不变。",
+      "fullExamAnswer": [
+        "两店到手总成本为p₁+bx²与p₂+b(1−x)²。相等得x̂=1/2+(p₂−p₁)/(2b)。差额随x递增，所以左侧去店1、右侧去店2。",
+        "（1）|p₁−p₂|<b恰使0<x̂<1，两店各有一段消费者和正需求；不是商品本身质量不同，也不是禁止所有价差域外偏离。",
+        "（2）原给内点价格域内D₁=x̂=1/2+(p₂−p₁)/(2b)，D₂=1−x̂=1/2+(p₁−p₂)/(2b)。全价格偏离时D₁=min(1,max(0,x̂))，D₂=1−D₁；价差≥b时对应高价店需求0。核D₁+D₂=1及本店提价使本店需求下降。",
+        "（3）内点利润Π₁=(p₁−c)[1/2+(p₂−p₁)/(2b)]，Π₂对称。FOC给p₁=(p₂+c+b)/2、p₂=(p₁+c+b)/2，二阶导均−1/b<0。联立得p₁*=p₂*=c+b，需求各1/2，价差0满足原域。",
+        "还需全域偏离检查：对手p*=c+b固定。自己p≤c时利润≤0；c≤p≤c+2b时利润=(p−c)(c+2b−p)/(2b)，以p=c+b为全局峰b/2；p≥c+2b时需求0、利润0。故域外抢全市或丢光市场均不改善，双方确为纳什均衡。不可只写FOC。",
+        "（4）Π₁*=Π₂*=(c+b−c)·(1/2)=b/2。若明确采用消费者总质量N，则D各N/2、利润各Nb/2；不是偷改归一化后的结果。"
+      ],
+      "outputChecks": [
+        {
+          "outputKey": "index-2020-micro-4:scope-1:o1",
+          "referenceAnswer": "价差小于运输差尺度，使两店均有正需求",
+          "requiredEvidence": "解释价格差而非固定走路成本。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-1:o2",
+          "referenceAnswer": "0<x̂<1与两店正需求",
+          "requiredEvidence": "由x̂式连接，端点质量零不算正需求。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-2:o1",
+          "referenceAnswer": "D₁=1/2+(p₂−p₁)/(2b)",
+          "requiredEvidence": "原域、需求方向和总量口径清楚。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-2:o2",
+          "referenceAnswer": "D₂=1/2+(p₁−p₂)/(2b)",
+          "requiredEvidence": "两需求之和为1。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-2:o3",
+          "referenceAnswer": "x̂及截断范围",
+          "requiredEvidence": "域外供后续偏离核验，不把负需求当量。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-3:o1",
+          "referenceAnswer": "p₁*=c+b",
+          "requiredEvidence": "有利润目标与内点反应。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-3:o2",
+          "referenceAnswer": "p₂*=c+b",
+          "requiredEvidence": "联立而非凭对称直接猜。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-3:o3",
+          "referenceAnswer": "给对手均衡价时全域偏离不改善",
+          "requiredEvidence": "分段核p≤c、中间段、p≥c+2b；不能仅二阶导。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-4:o1",
+          "referenceAnswer": "Π₁*=b/2",
+          "requiredEvidence": "用净单价差乘需求，不把总收入当利润。"
+        },
+        {
+          "outputKey": "index-2020-micro-4:scope-4:o2",
+          "referenceAnswer": "Π₂*=b/2",
+          "requiredEvidence": "两家均交，质量归一口径一致。"
+        }
+      ],
+      "repairActions": [
+        {
+          "trigger": "第二店运输成本漏平方/无差异式错",
+          "minimalRepair": "先查教师或题面显示，回原题b(1−x)²；写两家实际到手成本再等号，消去相同bx²。",
+          "returnLine": "原答卷无差异条件行，由此自己续写两需求及后两问。"
+        },
+        {
+          "trigger": "需求符号、越界或总量错",
+          "minimalRepair": "回entries[28]，只查本店涨价时需求应怎样及0≤D≤1，恢复截断边界。",
+          "returnLine": "原答卷D₁/D₂行，自己重建并检验和为1。"
+        },
+        {
+          "trigger": "只联立FOC未核偏离",
+          "minimalRepair": "回entries[29].outputs[2]，固定对手c+b，分别研究抢全市、内点需求、零需求；不要把原价差条件当政策禁令。",
+          "returnLine": "原答卷均衡价格之后，自己补完整偏离比较，再交两利润。"
+        },
+        {
+          "trigger": "收入当利润/漏第二家",
+          "minimalRepair": "回entries[30]，只写(p_i−c)D_i并代均衡价量，逐一对应原（4）问。",
+          "returnLine": "原答卷两家利润行，撤提示重写并说明总量口径。"
+        }
+      ],
+      "allScopes": [
+        "index-2020-micro-4:scope-1",
+        "index-2020-micro-4:scope-2",
+        "index-2020-micro-4:scope-3",
+        "index-2020-micro-4:scope-4"
+      ],
+      "originalPromptEvidence": {
+        "path": "D:\\ChatGPT\\831手册\\带学系统\\资料\\教学备课\\原题净题面\\普通题\\index-2020-micro-4\\完整净题面.png",
+        "sha256": "2c36d7561ebe78bcf16d1a547f540748a09b1fb68488d743d75f1cbb80a1ee7d",
+        "inspectedThisTurn": true,
+        "figurePolicy": "已实看完整净题像素，四题均只有文字/公式，无原题插图；学生释放用完整忠实转写，去掉额外课程标题，保留来源明确分值，原净图供教师回查，不额外带方法图。"
+      },
+      "sourceMarkedPoints": {
+        "question": null,
+        "reason": "完整净图未给题分"
+      }
+    }
+  ],
+  "authorChecks": {
+    "fourNetPromptImagesViewed": true,
+    "fullOutputCount": 16,
+    "sourceClaims": "净题身份沿用项目内重排/整理资料，不升级为官方原卷；旧作者pending由现行主控采纳及签名链解释，不擅改旧源。",
+    "reserved2019And2023Read": false,
+    "allOriginalScopesRetained": true,
+    "studentFactsCreated": false,
+    "formalFilesModified": false,
+    "additionalTargetedSourceRead": "仅six原PDF第30页，核第（2）问原措辞与“同品质”并复核源解漏平方；未读2019/2023页。"
+  },
+  "budgetAuthorization": "主控2026-11-05更新：不假设已见题必然提速；C1 30+10+20=60，C2 35+25+30=90。续做是最大预留，实际未用如实回收，未执行不填0；必要补救15+机动另留。",
+  "sourceScorePolicy": "保留整理资料明确标示的题分：IS15、投资15、消费者剩余总15（第1问8、第2问7）。这些是题源整理稿标示，不认证官方逐步评分细则。本检查无另造总分，按完整性、必要过程与计时诊断；Hotelling净题无题分，保持未知，不由卷总分或题数倒推。"
+}

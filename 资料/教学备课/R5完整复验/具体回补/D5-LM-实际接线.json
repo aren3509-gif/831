@@ -1,0 +1,67 @@
+{
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "key": "D5-LM",
+  "day": 5,
+  "originStageId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
+  "beforeEventId": "R5-W-A02-L02-TEACH-02",
+  "localDraftMilestoneId": "RECOVERY:D5-LM#LOCAL-DRAFT",
+  "localStudentMaterialId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE::conditional-D5-LM-local",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "R5-W-A02-L02-TEACH-02#EXPLAIN::conditional-D5-LM-locate",
+      "remainingMinutes": 0.5,
+      "concreteWork": "先核教师已讲两自变量变化，再定位旧稿遗漏的第一项。"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "R5-W-A02-L02-TEACH-02#EXPLAIN::conditional-D5-LM-bridge",
+      "remainingMinutes": 2,
+      "concreteWork": "先分清固定余额与会调整的两变量，再把两条需求变化相加。"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE::conditional-D5-LM-local",
+      "remainingMinutes": 2.25,
+      "concreteWork": "撤提示重写固定余额关系、利率响应及合法条件。"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE::conditional-D5-LM-local",
+      "remainingMinutes": 0.25,
+      "concreteWork": "保存本次局部最终稿及实际提交消息，不覆盖旧原稿。"
+    },
+    {
+      "actionId": "check",
+      "materialId": "R5-W-A02-L02-TEACH-02::conditional-D5-LM-check",
+      "remainingMinutes": 1.5,
+      "concreteWork": "核两项、零的依据、移项符号和除法条件。"
+    },
+    {
+      "actionId": "return",
+      "materialId": "R5-W-A02-L02-TEACH-02#EXPLAIN::conditional-D5-LM-return",
+      "remainingMinutes": 1,
+      "concreteWork": "回原已正确IS式，仅替换真实错误的LM及其分母。"
+    }
+  ],
+  "budgetSlotId": "R5:DAY:05:REPAIR",
+  "minutes": 7.5,
+  "eligibility": "仅本轮实际稿把固定真实余额误写成r、Y分别不变，或漏掉货币需求的收入变化项；原IS式 a dY=I_r dr+dG、a=1−c−I_Y、偏导与全微分的含义、L_r≠0及分母正负零的条件判断方法已实际核对。若偏导/全微分本身、IS条件或分母为零的含义也未理解，先回更早真实断点，不能用此7.5分钟冒整个联立系统重教。",
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "returnTeacherCheck": {
+    "file": "资料/教学备课/R5完整复验/具体回补/D5-LM.json",
+    "jsonPointer": "/actions/5/teacherOnlyReturnCheck",
+    "release": "收到本次真实返回消息之后教师只读，不与返回净题一起发送",
+    "chargedInReturnMinutes": 1
+  },
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。",
+  "formalStateWritten": false,
+  "R6HistoricalFunding": {
+    "day": 5,
+    "budgetSlotId": "TOOL:T07.conditional#CURRENT-STUDENT-FEEDBACK-RESERVE",
+    "sourceActivityId": "TOOL:T07.conditional",
+    "activation": "按实际原稿检查教师准备→保存真实failure与当前checkpoint→完整核来源T07所有讲写冻核/正确输出与未用7.5→同锁register释放来源并预约本CID→逐动作begin/clock-observe/finish→可信新局部稿freeze→本CID核答→真实返回IS分母及条件分支后close；不调用整目标recordAssessment。",
+    "status": "已核条件材料真实登记；来源必须课堂满足未用转配，默认0"
+  },
+  "defaultActivatedMinutes": 0
+}

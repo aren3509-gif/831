@@ -1,0 +1,19 @@
+{
+  "caseId": "DUAL-SLUTSKY",
+  "identity": "教师自编或指定已审资料的课内短重建；不冒未见真题",
+  "studentPrompt": "设正价格、目标效用及可微内点下，普通需求x(p,m)、补偿需求h(p,u)和支出e(p,u)存在唯一兼容可微选择，效用目标绑定且约束正则。固定其他价格，证明普通需求对p_j的偏导如何由补偿需求价格偏导和收入效应表示，并标出求值对应点。",
+  "teacherAnswer": "h_i(p,u)=x_i(p,e(p,u))；对p_j链式求导：h_i,pj=x_i,pj+x_i,m e_pj。支出e=Σp_k h_k，故e_pj=h_j+Σp_k h_k,pj；内点支出最小FOC给p_k=μ u_k(h)，目标绑定u(h)=u，对价格求导得Σu_k(h)h_k,pj=0，因而Σp_k h_k,pj=0、e_pj=h_j。同一对应点h_j=x_j，得x_i,pj=h_i,pj−x_j x_i,m；x在(p,m)，h在(p,V(p,m))。此证明采用可微兼容内点、目标绑定及约束正则，非无条件使用。",
+  "teacherOnly": "只发布studentPrompt，答案和当前目标标题保留教师侧；有来源书题按对应身份和范围使用。",
+  "budget": "替换该目标现有接手/短重建，不额外自动加整题。",
+  "status": "作者候选待主控独立审查，未改变学习事实",
+  "fullTeacherAnswerRef": {
+    "path": "D:\\ChatGPT\\831手册\\831手册word版\\工作区\\单元\\M02\\B06\\lesson.json",
+    "sha256": "9310b25121ae3e245b5c8f6c7dbeabce010c57e66a0957a1b81e1086b8ec4947",
+    "sectionIds": [
+      "D6-MATH",
+      "D6-SHEPHARD",
+      "D6-SLUTSKY"
+    ],
+    "purpose": "一般证明，包含支出最优条件与绑定目标推导e_pj=h_j"
+  }
+}

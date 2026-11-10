@@ -1,0 +1,5064 @@
+{
+  "taskId": "WP01-C",
+  "date": "2026-11-01",
+  "reviewer": "/root/wp01_existing_review",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "status": "review-complete-needs-fix",
+  "scope": "已有95条原问身份、题面条件、动作与全部输出审查；不是全解/教学/Word排版批准",
+  "inputs": [
+    {
+      "path": "工作区/原问分析/2021-2023.json",
+      "sha256": "a1693926efda44c964dfd91a62cf31c3378714a7b88b598734534054fe854aa7"
+    },
+    {
+      "path": "工作区/原问分析/2024-2026.json",
+      "sha256": "740f062ec47bf79eb330ff31b9e17f2a74fac13d79d2f02f15e472fef27ee56b"
+    }
+  ],
+  "baseline": {
+    "path": "资料/证据/tools/exam-task-analysis.json",
+    "sha256": "0ba3c58fe5841caffecfd8290c1c9d51450fdd268f1871863899a3b6e15dc03c"
+  },
+  "readMethod": "逐条读草稿动作、条件、outputs、methodSteps；49整题相关原页实看。95条均有逐条记录。未读无关教材整本或完整答案，未作全部推导批准。",
+  "actualPageImagesViewed": {
+    "exam-six": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ],
+    "exam2024": [
+      1,
+      2,
+      4,
+      6,
+      10,
+      14,
+      16,
+      18,
+      21
+    ],
+    "exam2025": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "exam2026": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "findings": [
+    {
+      "id": "WP01-C-S01",
+      "severity": "required-structure",
+      "scope": "全部95条",
+      "location": "outputs/outputKey/sourceId/sourceEvidence/originalWording",
+      "finding": "既有结构尚不具备W028-W030逐输出键、原问字面与解释性输出身份、可独立定位的来源对象。46条outputs为字符串；49条连outputs、originalConditions、scopeConditions也缺失。",
+      "fix": "保留旧字段，新增结构化outputChecklist，逐项稳定outputKey与origin=original-explicit/necessary-answer-component/teaching-aid；新增sourceId及Word相对页图、page、sha256；完整保存原编号和原问文字，附加域另列adoptedConditions。不能把底表outputs未经区分批量当成原题逐字命令。",
+      "status": "open"
+    },
+    {
+      "id": "WP01-C-S02",
+      "severity": "required-structure",
+      "scope": "2024—2026的49条",
+      "location": "originalConditions/scopeConditions",
+      "finding": "49条没有完整原条件维护字段。方法中出现的零散公式不能代替完整题面；例如2024 micro-1甚至未直接写原U=x²+3y²+8z²，2024 micro-5的报告时序、政府信息与各方税补机制须完整保存。",
+      "fix": "逐题依据本报告实际已读原页补完整共享条件和当前小问变更条件；原符号、方程全部自变量、给定不等式、主体与时序不漏。可复用底表经核部分但须补原问文字。",
+      "status": "open"
+    },
+    {
+      "id": "WP01-C-01",
+      "severity": "content-omitted-branch",
+      "scope": "index-2026-macro-4:scope-1",
+      "location": "methodSteps[2]（第三步）",
+      "finding": "仅写(1−C′)dY=dG，将原题一般财政扩张缩为增支，未覆盖减税。原页8同时保留T与G。",
+      "fix": "写(1−C′)dY=dG−C′dT；分别交dG>0,dT=0和dG=0,dT<0时Y上升、r与NX不变及货币配合。在sourceIssues注明标准局部域0<C′<1、CF′≠0等身份。",
+      "evidence": "资料/证据/handbook-assets/pages/exam2026-8.jpg",
+      "status": "open"
+    },
+    {
+      "id": "WP01-C-02",
+      "severity": "source-description-error",
+      "scope": "index-2025-micro-1:scope-1",
+      "location": "methodSteps[3]（第四步）",
+      "finding": "草稿称参考解为“开区间”，实际原页1印为35≤y≤50；错误是上界50，不是开区间。草稿自身35≤y≤40可保留。",
+      "fix": "准确记为参考解写35≤y≤50，但6000≥4000+50y给y≤40；经端点交叉支出核验，采用弱/严格交叉判据时违背区间35≤y≤40。去掉对原解开区间的失实描述。",
+      "evidence": "资料/证据/handbook-assets/pages/exam2025-1.jpg",
+      "status": "open"
+    },
+    {
+      "id": "WP01-C-S03",
+      "severity": "required-provenance",
+      "scope": "全部95条",
+      "location": "task/outputs/scopeConditions/methodSteps",
+      "finding": "当前任务、输出清单把字面要求、必要论证和教学补充放在同一层；未声明所有这些都是原问逐字要求，但迁入Word前必须拆身份。",
+      "fix": "例如2025 macro-4(2)(3)图为辅助，2026 micro-3字面是“能否画出…为什么”的判断而非强制作出不存在图；2021 macro-4原命令为推导PC，奥肯式是补充桥梁；2022 macro-1标准黏性比例是模型设定。保留这些教学内容，只补身份标签。",
+      "status": "open"
+    }
+  ],
+  "entries": [
+    {
+      "scopeId": "index-2021-micro-1:scope-1",
+      "questionId": "index-2021-micro-1",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "ffb1e86022a5c794fa8e206f962eddaf201c72d4c6063609d1f1402b87d09991",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求CES效用的替代弹性",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 37,
+          "path": "资料/证据/handbook-assets/pages/exam-six-37.jpg",
+          "sha256": "34d4e48011f570a45f510592e13b90bf07653337cc016e11f2d4076cee73d95d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 38,
+          "path": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+          "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(x,y)=(x^δ+y^δ)^(1/δ)，δ>0；价格p_x,p_y、收入m。"
+      ],
+      "expectedOutputComponents": [
+        "替代弹性表达式及δ=1的特殊情形"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核δ>0、三小问、原效用刻度；δ<1/等于1/大于1及同价分支为完整求V所需，不是额外编号原问。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-1:scope-2",
+      "questionId": "index-2021-micro-1",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "690273f796935f08f6b9bc4782a79f10defb153b183da2fa7cf4f42e6a5d2d98",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求CES间接效用函数",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 37,
+          "path": "资料/证据/handbook-assets/pages/exam-six-37.jpg",
+          "sha256": "34d4e48011f570a45f510592e13b90bf07653337cc016e11f2d4076cee73d95d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 38,
+          "path": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+          "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(x,y)=(x^δ+y^δ)^(1/δ)，δ>0；价格p_x,p_y、收入m。"
+      ],
+      "expectedOutputComponents": [
+        "按δ范围给出V(p_x,p_y,m)",
+        "价格相等与不等时的角点或内点分支"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核δ>0、三小问、原效用刻度；δ<1/等于1/大于1及同价分支为完整求V所需，不是额外编号原问。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-1:scope-3",
+      "questionId": "index-2021-micro-1",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "452eba2b38c7406838908ec8e3287a4208f2378371c5ab86b93832fa4ea81b02",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "检验间接效用对价格收入的零次齐次性",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 37,
+          "path": "资料/证据/handbook-assets/pages/exam-six-37.jpg",
+          "sha256": "34d4e48011f570a45f510592e13b90bf07653337cc016e11f2d4076cee73d95d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 38,
+          "path": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+          "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(x,y)=(x^δ+y^δ)^(1/δ)，δ>0；价格p_x,p_y、收入m。"
+      ],
+      "expectedOutputComponents": [
+        "零次齐次结论",
+        "为什么同比例缩放p_x,p_y,m不改变结果的依据"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核δ>0、三小问、原效用刻度；δ<1/等于1/大于1及同价分支为完整求V所需，不是额外编号原问。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-2:scope-1",
+      "questionId": "index-2021-micro-2",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "b1df017e3e89872926d7bb37b391e23422e83fe9da02bc6a8c8eec396f690ba8",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "从无差异条件推导风险溢价与方差、风险厌恶的关系",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 38,
+          "path": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+          "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 39,
+          "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-39.png",
+          "sha256": "f3b8670a509b3c37ab20143d93bf16265a9de8820933182f2fdd868ebb4983b2",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 40,
+          "path": "资料/证据/handbook-assets/pages/exam-six-40.jpg",
+          "sha256": "3b92b57e5aaf8a742e2d56a9e77b813fa9e46335fbb74d7362ec4fb811f9c844",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "公平赌局h，E(h)=0；参与赌局与支付p不参与无差异；初始财富W，VNM效用u，绝对风险厌恶A。"
+      ],
+      "expectedOutputComponents": [
+        "题面所写p=0.5 Var(h) A(W)的推导",
+        "说明二阶近似的合法范围"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核公平赌局、无差异、证明式和均匀[-3,3]对数题；原等号与小风险近似须分开，精确积分为核答补充。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-2:scope-2",
+      "questionId": "index-2021-micro-2",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "b5c0ca69f2b0da47f65209e00287e54e8b4f5683c01d1dbd110b490ad8424b09",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断风险溢价是否一定随初始财富变化并解释",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 38,
+          "path": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+          "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 39,
+          "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-39.png",
+          "sha256": "f3b8670a509b3c37ab20143d93bf16265a9de8820933182f2fdd868ebb4983b2",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 40,
+          "path": "资料/证据/handbook-assets/pages/exam-six-40.jpg",
+          "sha256": "3b92b57e5aaf8a742e2d56a9e77b813fa9e46335fbb74d7362ec4fb811f9c844",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "公平赌局h，E(h)=0；参与赌局与支付p不参与无差异；初始财富W，VNM效用u，绝对风险厌恶A。"
+      ],
+      "expectedOutputComponents": [
+        "是否一定相关的判断",
+        "反例或条件及理由"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核公平赌局、无差异、证明式和均匀[-3,3]对数题；原等号与小风险近似须分开，精确积分为核答补充。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-2:scope-3",
+      "questionId": "index-2021-micro-2",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "b36903122ea726972a50d8f5f5f08f9d725e47988ba170f7f124c5e4c12e8e79",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "对均匀公平赌局和对数效用求风险溢价",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 38,
+          "path": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+          "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 39,
+          "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-39.png",
+          "sha256": "f3b8670a509b3c37ab20143d93bf16265a9de8820933182f2fdd868ebb4983b2",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 40,
+          "path": "资料/证据/handbook-assets/pages/exam-six-40.jpg",
+          "sha256": "3b92b57e5aaf8a742e2d56a9e77b813fa9e46335fbb74d7362ec4fb811f9c844",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "公平赌局h，E(h)=0；参与赌局与支付p不参与无差异；初始财富W，VNM效用u，绝对风险厌恶A。"
+      ],
+      "expectedOutputComponents": [
+        "h均匀于[-3,3]的风险溢价p",
+        "采用近似还是精确无差异解的口径"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核公平赌局、无差异、证明式和均匀[-3,3]对数题；原等号与小风险近似须分开，精确积分为核答补充。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-3:scope-1",
+      "questionId": "index-2021-micro-3",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "e0609e066d2e4475eb59ddb9dedbc8698570b8b416d5ffaf76f1ca6ba0a2a03b",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "检验给定成本函数并反推生产技术",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 40,
+          "path": "资料/证据/handbook-assets/pages/exam-six-40.jpg",
+          "sha256": "3b92b57e5aaf8a742e2d56a9e77b813fa9e46335fbb74d7362ec4fb811f9c844",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "C(w1,w2,q)=q(w1+√(w1w2)+w2)，判断是否成本函数；若是说明理由并求生产函数，否则说明理由。"
+      ],
+      "expectedOutputComponents": [
+        "成本函数有效性判断及理由",
+        "若有效，完整对应生产函数及正确分支；否则反例理由"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原问含是否合法、是则理由与生产函数、否则理由；现草稿范围覆盖，经济域及自由处置是采用假设。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-4:scope-1",
+      "questionId": "index-2021-micro-4",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "3498114301d0f9caa6a449576a55229d95333e5d253c55d420ff287b8544bee1",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "设计使期望效用最大的失业保险税率和保障",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 41,
+          "path": "资料/证据/handbook-assets/pages/exam-six-41.jpg",
+          "sha256": "03ef4e079918721d091afdf44d4f6ce241afca0a76b893d0194c6b122c88308c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 42,
+          "path": "资料/证据/handbook-assets/pages/exam-six-42.jpg",
+          "sha256": "173fbd2b0b44b31a46732dfba6b56ca6fa93b26ed71ca2756d02e5540433fd27",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "失业概率θ，失业保障α，就业税后工资(1-t)w；政府平衡预算θα=(1-θ)tw，u(x)=ln x。"
+      ],
+      "expectedOutputComponents": [
+        "最优税率t",
+        "最优保障α"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "三问均含t和α；第三问须重验前两问并解释，当前草稿已覆盖。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-4:scope-2",
+      "questionId": "index-2021-micro-4",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "5d501e059a0e6667cdff5cbc2d38333040356b71e4d31106ee3dd35668dc6c05",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析失业概率上升对最优保险方案的影响",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 41,
+          "path": "资料/证据/handbook-assets/pages/exam-six-41.jpg",
+          "sha256": "03ef4e079918721d091afdf44d4f6ce241afca0a76b893d0194c6b122c88308c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 42,
+          "path": "资料/证据/handbook-assets/pages/exam-six-42.jpg",
+          "sha256": "173fbd2b0b44b31a46732dfba6b56ca6fa93b26ed71ca2756d02e5540433fd27",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "失业概率θ，失业保障α，就业税后工资(1-t)w；政府平衡预算θα=(1-θ)tw，u(x)=ln x。"
+      ],
+      "expectedOutputComponents": [
+        "t的变化方向",
+        "α的变化方向"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "三问均含t和α；第三问须重验前两问并解释，当前草稿已覆盖。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-4:scope-3",
+      "questionId": "index-2021-micro-4",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "bcfb62629bb9d86d807a6c4c81c084adc9a71ddcea655fd508659905a0558926",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "改为幂效用后重验前两问结论并说明原因",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 41,
+          "path": "资料/证据/handbook-assets/pages/exam-six-41.jpg",
+          "sha256": "03ef4e079918721d091afdf44d4f6ce241afca0a76b893d0194c6b122c88308c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 42,
+          "path": "资料/证据/handbook-assets/pages/exam-six-42.jpg",
+          "sha256": "173fbd2b0b44b31a46732dfba6b56ca6fa93b26ed71ca2756d02e5540433fd27",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "失业概率θ，失业保障α，就业税后工资(1-t)w；政府平衡预算θα=(1-θ)tw，u(x)=ln x。"
+      ],
+      "expectedOutputComponents": [
+        "幂效用下最优t、α是否改变",
+        "θ比较静态是否改变",
+        "解释原因"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "三问均含t和α；第三问须重验前两问并解释，当前草稿已覆盖。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-5:scope-1",
+      "questionId": "index-2021-micro-5",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "e101291d96d04b462020012db59ec1feb4fb279a94e1f60ce6c8fdb37cdf6777",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求消费闲暇选择中的最优劳动时间",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 42,
+          "path": "资料/证据/handbook-assets/pages/exam-six-42.jpg",
+          "sha256": "173fbd2b0b44b31a46732dfba6b56ca6fa93b26ed71ca2756d02e5540433fd27",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 43,
+          "path": "资料/证据/handbook-assets/pages/exam-six-43.jpg",
+          "sha256": "20a75f1a24aa6514d1e4fc1e94201b2029a5f6ed2f55b22be74f19552bdddbc8",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(c,h)=√c+√h，非劳动收入n，工资w，l+h=1；另问u=-1/c-1/h时的工资效应。"
+      ],
+      "expectedOutputComponents": [
+        "l*(w,n)的分段式",
+        "零劳动边界"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原劳动/闲暇、两效用及工资方向核对；原页分母与导数文字错误不能回填，现草稿保留正确分支。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-5:scope-2",
+      "questionId": "index-2021-micro-5",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "7dc72c8790b28f7fc42260394e314f4f0a4e2d0e0badc805718e88bc6b07abfd",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "解释工资上升对劳动时间的作用",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 42,
+          "path": "资料/证据/handbook-assets/pages/exam-six-42.jpg",
+          "sha256": "173fbd2b0b44b31a46732dfba6b56ca6fa93b26ed71ca2756d02e5540433fd27",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 43,
+          "path": "资料/证据/handbook-assets/pages/exam-six-43.jpg",
+          "sha256": "20a75f1a24aa6514d1e4fc1e94201b2029a5f6ed2f55b22be74f19552bdddbc8",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(c,h)=√c+√h，非劳动收入n，工资w，l+h=1；另问u=-1/c-1/h时的工资效应。"
+      ],
+      "expectedOutputComponents": [
+        "l*随w变化的方向",
+        "成立的区间与理由"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原劳动/闲暇、两效用及工资方向核对；原页分母与导数文字错误不能回填，现草稿保留正确分支。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-micro-5:scope-3",
+      "questionId": "index-2021-micro-5",
+      "year": 2021,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "3807a7a280be3ddde9852e533a21d3a6a9c54a8ad60729da0c01fd0282997ef9",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "换效用后分析工资上升对劳动供给的作用",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 42,
+          "path": "资料/证据/handbook-assets/pages/exam-six-42.jpg",
+          "sha256": "173fbd2b0b44b31a46732dfba6b56ca6fa93b26ed71ca2756d02e5540433fd27",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 43,
+          "path": "资料/证据/handbook-assets/pages/exam-six-43.jpg",
+          "sha256": "20a75f1a24aa6514d1e4fc1e94201b2029a5f6ed2f55b22be74f19552bdddbc8",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(c,h)=√c+√h，非劳动收入n，工资w，l+h=1；另问u=-1/c-1/h时的工资效应。"
+      ],
+      "expectedOutputComponents": [
+        "u=-1/c-1/h时l*的工资效应",
+        "非参与与参与区间",
+        "方向不能确定时给条件及理由"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原劳动/闲暇、两效用及工资方向核对；原页分母与导数文字错误不能回填，现草稿保留正确分支。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-1:scope-1",
+      "questionId": "index-2021-macro-1",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "b19d83c0435ca373920225952734c6f9d6569b5f58861a6af97917f09de9d4c5",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "由货币需求数量关系求通胀",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 43,
+          "path": "资料/证据/handbook-assets/pages/exam-six-43.jpg",
+          "sha256": "20a75f1a24aa6514d1e4fc1e94201b2029a5f6ed2f55b22be74f19552bdddbc8",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 44,
+          "path": "资料/证据/handbook-assets/pages/exam-six-44.jpg",
+          "sha256": "91b495c7816cb546f736fbab4ef7d7c4a881c7b2752995263ffa58d3b4b9c543",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M/P=kY；货币每年增10%，Y每年增4%，k常数，另问金融创新使V以θ增长。"
+      ],
+      "expectedOutputComponents": [
+        "年通货膨胀率",
+        "增长率口径"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-1:scope-2",
+      "questionId": "index-2021-macro-1",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "9202257be7f5c120e73129e15a9dba583b8f79d48211b0bdfd585ef6dc43ece3",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "联系货币持有比例和流通速度",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 43,
+          "path": "资料/证据/handbook-assets/pages/exam-six-43.jpg",
+          "sha256": "20a75f1a24aa6514d1e4fc1e94201b2029a5f6ed2f55b22be74f19552bdddbc8",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 44,
+          "path": "资料/证据/handbook-assets/pages/exam-six-44.jpg",
+          "sha256": "91b495c7816cb546f736fbab4ef7d7c4a881c7b2752995263ffa58d3b4b9c543",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M/P=kY；货币每年增10%，Y每年增4%，k常数，另问金融创新使V以θ增长。"
+      ],
+      "expectedOutputComponents": [
+        "k与V的关系及定义"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-1:scope-3",
+      "questionId": "index-2021-macro-1",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "322db01aef06646a043783485b095497c3c8776300197114941001b02764bb16",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "纳入流通速度增长后求通胀",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 43,
+          "path": "资料/证据/handbook-assets/pages/exam-six-43.jpg",
+          "sha256": "20a75f1a24aa6514d1e4fc1e94201b2029a5f6ed2f55b22be74f19552bdddbc8",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 44,
+          "path": "资料/证据/handbook-assets/pages/exam-six-44.jpg",
+          "sha256": "91b495c7816cb546f736fbab4ef7d7c4a881c7b2752995263ffa58d3b4b9c543",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M/P=kY；货币每年增10%，Y每年增4%，k常数，另问金融创新使V以θ增长。"
+      ],
+      "expectedOutputComponents": [
+        "V以θ增长下新的通胀率",
+        "与(1)变化的解释"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-2:scope-1",
+      "questionId": "index-2021-macro-2",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "f60fa3659cd53adf078959a8a54bbd7cafd73766ae2682854321776745b72021",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "在流动性陷阱下判定总需求曲线斜率并解释",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 44,
+          "path": "资料/证据/handbook-assets/pages/exam-six-44.jpg",
+          "sha256": "91b495c7816cb546f736fbab4ef7d7c4a881c7b2752995263ffa58d3b4b9c543",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "在流动性陷阱时：(1)求AD斜率及原因；(2)价格完全弹性时总需求与总产出是否有关。"
+      ],
+      "expectedOutputComponents": [
+        "AD斜率/形状",
+        "价格变化无法经利率影响投资产出的机制"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原页明确含回忆可能误差；灵活价格与陷阱并存的闭合疑点必须保持。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-2:scope-2",
+      "questionId": "index-2021-macro-2",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "93991a3e880ff7b1b95992b449a0965ab94477a1fb55c59b94bfff963954880d",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "在价格完全弹性时判断需求是否影响总产出",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 44,
+          "path": "资料/证据/handbook-assets/pages/exam-six-44.jpg",
+          "sha256": "91b495c7816cb546f736fbab4ef7d7c4a881c7b2752995263ffa58d3b4b9c543",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "在流动性陷阱时：(1)求AD斜率及原因；(2)价格完全弹性时总需求与总产出是否有关。"
+      ],
+      "expectedOutputComponents": [
+        "总需求与总产出的关系",
+        "供给决定的条件及原因"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原页明确含回忆可能误差；灵活价格与陷阱并存的闭合疑点必须保持。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-3:scope-1",
+      "questionId": "index-2021-macro-3",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "fb9e2b0fbccbdab819d4265e1feecfe983eb68f002dffd77b1eec8bc52ec3ad7",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "由劳动力流量证明失业稳态及收敛",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 44,
+          "path": "资料/证据/handbook-assets/pages/exam-six-44.jpg",
+          "sha256": "91b495c7816cb546f736fbab4ef7d7c4a881c7b2752995263ffa58d3b4b9c543",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "L=E_t+U_t，u_t=U_t/L，离职率s、入职率f；证明失业率趋稳且u*=s/(s+f)。"
+      ],
+      "expectedOutputComponents": [
+        "失业率递推关系",
+        "稳态u*=s/(s+f)",
+        "到稳态的调整及成立条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原求证稳定及s/(s+f)；递推与端点是证明必要条件，不能伪称原题给s+f范围。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-4:scope-1",
+      "questionId": "index-2021-macro-4",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "b2f44b39ac838138a2ec74cacea81d04455c8a169bfc7cc57e14fd88109e8cb6",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "从总供给关系推导预期扩展菲利普斯曲线",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 45,
+          "path": "资料/证据/handbook-assets/pages/exam-six-45.jpg",
+          "sha256": "47c4d371356bfab259e68969b5ddeb642377cb6ab40287d8f78c4ca9ccc229a0",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "给定AS：Y=Ȳ+a(P-EP)，P是价格对数；利用AS推导菲利普斯曲线。"
+      ],
+      "expectedOutputComponents": [
+        "通胀-预期通胀-失业缺口的关系",
+        "引入的奥肯关系与适用假设",
+        "系数和符号的经济含义"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原给AS和价格对数；奥肯桥梁及a>0明确为补充，原命令未强制作图。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2021-macro-5:scope-1",
+      "questionId": "index-2021-macro-5",
+      "year": 2021,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "4dc4c9644e8476c739c014590c7a78b09a8029c24aa06084641ea67e6c86071b",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "用生命周期资源配置解释消费函数之谜",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 45,
+          "path": "资料/证据/handbook-assets/pages/exam-six-45.jpg",
+          "sha256": "47c4d371356bfab259e68969b5ddeb642377cb6ab40287d8f78c4ca9ccc229a0",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "用生命周期假说解释消费函数之谜。"
+      ],
+      "expectedOutputComponents": [
+        "短期截面与长期消费关系之谜",
+        "生命周期消费关系",
+        "财富收入结构怎样解释两种观测"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-1:scope-1",
+      "questionId": "index-2022-micro-1",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "cdbc84febf7fb36261666181b3b9fbc8602e92fa791690768345dfdbe5195284",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "证明CES族偏好位似",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 48,
+          "path": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+          "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(x,y)=a x^δ/δ+b y^δ/δ；a>0,b>0,δ≥0。"
+      ],
+      "expectedOutputComponents": [
+        "位似性证明",
+        "对δ=0原式未定义的处理范围"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原δ≥0与δ=0未定义需并存，归一化极限不能改原效用刻度；MRS三分支已保留。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-1:scope-2",
+      "questionId": "index-2022-micro-1",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "d4396e7d56f40fd8eec445771d9f334ee6b1eaf865267da962c1fbb4c6ff3304",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判定数量比变化对MRS的作用",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 48,
+          "path": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+          "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(x,y)=a x^δ/δ+b y^δ/δ；a>0,b>0,δ≥0。"
+      ],
+      "expectedOutputComponents": [
+        "y/x增大时MRS方向",
+        "δ<1、=1、>1全部分支"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原δ≥0与δ=0未定义需并存，归一化极限不能改原效用刻度；MRS三分支已保留。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-1:scope-3",
+      "questionId": "index-2022-micro-1",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "aaefa0c41027554bb7e2c40b0f904ea5a161a6776d33686c5361ea856c5127ef",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "证明δ=0极限偏好与Cobb-Douglas等价",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 48,
+          "path": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+          "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(x,y)=a x^δ/δ+b y^δ/δ；a>0,b>0,δ≥0。"
+      ],
+      "expectedOutputComponents": [
+        "归一化后极限a ln x+b ln y",
+        "与v=x^a y^b代表相同偏好的论证"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原δ≥0与δ=0未定义需并存，归一化极限不能改原效用刻度；MRS三分支已保留。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-2:scope-1",
+      "questionId": "index-2022-micro-2",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "bd4eb91091e5ec2c943621f92427b253afef57933fc73127bf8ebc10bf649ea2",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求二次效用绝对风险厌恶并判财富效应",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 48,
+          "path": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+          "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "工资w~N(μ,σ²)，u(w)=a+bw+cw²，a,b>0,c<0；另改u=-e^(-ρw)。"
+      ],
+      "expectedOutputComponents": [
+        "A(w)=-u″/u′",
+        "A随w变化的方向与有效财富域"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "二次效用常数a不能漏；第三问重答前两问含A、财富变化与EU；ρ>0为采用条件。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-2:scope-2",
+      "questionId": "index-2022-micro-2",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "2fc630e0a2e17ff87f12a1c3cedf2824c8b11636e0b2e6038f68399f144a53cc",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "计算正态工资的期望效用",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 48,
+          "path": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+          "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "工资w~N(μ,σ²)，u(w)=a+bw+cw²，a,b>0,c<0；另改u=-e^(-ρw)。"
+      ],
+      "expectedOutputComponents": [
+        "E[u(w)]包含常数a及均值方差项"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "二次效用常数a不能漏；第三问重答前两问含A、财富变化与EU；ρ>0为采用条件。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-2:scope-3",
+      "questionId": "index-2022-micro-2",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "64aa9fd8179deb66964a51b39f1b88276fb47ec1c15e917a52ba0d14895cd3db",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "改CARA效用后重做风险厌恶和期望效用",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 48,
+          "path": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+          "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "工资w~N(μ,σ²)，u(w)=a+bw+cw²，a,b>0,c<0；另改u=-e^(-ρw)。"
+      ],
+      "expectedOutputComponents": [
+        "新A(w)及财富变化",
+        "新E[u(w)]"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "二次效用常数a不能漏；第三问重答前两问含A、财富变化与EU；ρ>0为采用条件。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-3:scope-1",
+      "questionId": "index-2022-micro-3",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "d2ccef03777f8e3c224e3419e3c8d58aad6bf4b0a935815bd0124ae2f5298511",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求有学习效应的两期垄断产量",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两期垄断，p=a-bq；第一期单位成本c，第二期c2=c-λq1，b>λ>0。"
+      ],
+      "expectedOutputComponents": [
+        "q1",
+        "q2",
+        "第二期成本对第一期产量依赖的处理"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "共享学习成本、b>λ>0与两期输出完整；社会目标不能照原参考解漏学习收益。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-3:scope-2",
+      "questionId": "index-2022-micro-3",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "c7f7f0472449bb9630fac0fdca7cbb8d39696075c26ae483e112f849f59a3ba4",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求含学习效应的社会最优两期产量",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两期垄断，p=a-bq；第一期单位成本c，第二期c2=c-λq1，b>λ>0。"
+      ],
+      "expectedOutputComponents": [
+        "社会最优q1",
+        "社会最优q2",
+        "社会福利中的学习收益"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "共享学习成本、b>λ>0与两期输出完整；社会目标不能照原参考解漏学习收益。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-3:scope-3",
+      "questionId": "index-2022-micro-3",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "98038a3efd0757796de7964f06444251a85fdb4c923a61d04b96cef93324ef9b",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "比较社会最优与垄断以判断第一期增产政策",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 49,
+          "path": "资料/证据/handbook-assets/pages/exam-six-49.jpg",
+          "sha256": "15a59c8465033e493671b9ed8e94e538e63046f7ff1aa36d26ce1dfdc9bf75fc",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两期垄断，p=a-bq；第一期单位成本c，第二期c2=c-λq1，b>λ>0。"
+      ],
+      "expectedOutputComponents": [
+        "是否要求第一期增加产量",
+        "用两种配置比较说明理由"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "共享学习成本、b>λ>0与两期输出完整；社会目标不能照原参考解漏学习收益。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-4:scope-1",
+      "questionId": "index-2022-micro-4",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "bbe4c5535c03b15782ca1e50fd516171cbc7dc1697a389bf5bf5db84d3919e6b",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "全b_k>0时分配给定总产量以使成本最小",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "K个工厂AC_k(q_k)=a+b_k q_k；Σq_k=q，q<a/max|b_k|。"
+      ],
+      "expectedOutputComponents": [
+        "各厂q_k的分配规则/表达式",
+        "最小化依据"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原给AC而非MC；正、负、混合三种原分支；上界保证AC正，不保证MC正。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-4:scope-2",
+      "questionId": "index-2022-micro-4",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "b477f32b2ff447bc2193a1730980b92483b9084b501324f8c6731f7c0ecdac8a",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "全b_k<0时选择成本最小的工厂组合",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "K个工厂AC_k(q_k)=a+b_k q_k；Σq_k=q，q<a/max|b_k|。"
+      ],
+      "expectedOutputComponents": [
+        "最优集中生产工厂及并列条件",
+        "理由与原给定约束回收"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原给AC而非MC；正、负、混合三种原分支；上界保证AC正，不保证MC正。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-4:scope-3",
+      "questionId": "index-2022-micro-4",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "758f225589284432210bc6c299adb5470fc6bc0698ead0d8605536fdad4cd37b",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "正负b_k混合时求成本最低的生产安排",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 50,
+          "path": "资料/证据/handbook-assets/pages/exam-six-50.jpg",
+          "sha256": "9013546610947f3a994c08b0a6123c05f459bd92f7e7fc543cc31faf512e341b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "K个工厂AC_k(q_k)=a+b_k q_k；Σq_k=q，q<a/max|b_k|。"
+      ],
+      "expectedOutputComponents": [
+        "最优分配方案",
+        "与前两种情况的依据比较"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原给AC而非MC；正、负、混合三种原分支；上界保证AC正，不保证MC正。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-micro-5:scope-1",
+      "questionId": "index-2022-micro-5",
+      "year": 2022,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "1d78e1e4be40de48d31ed53f83e0464d91ce601e99e5098395cbfdf4cea5efe0",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求不完全信息产量博弈的贝叶斯均衡",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 51,
+          "path": "资料/证据/handbook-assets/pages/exam-six-51.jpg",
+          "sha256": "5471cca48fe4026bb45cb38a586c0cdf0c8a22ffc33347efdab396619834d55a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两厂同时产量博弈p_i=a-q_i+0.5q_j；厂1成本c_H/c_L私有，概率1-θ/θ，厂2成本c公开，a>c_H>c>c_L>0。"
+      ],
+      "expectedOutputComponents": [
+        "厂商1高成本类型q1H",
+        "厂商1低成本类型q1L",
+        "厂商2均衡q2",
+        "策略与类型概率的一致性"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核+0.5q_j、H/L概率(1−θ)/θ、三种产量与私有信息；不需扩造编号。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-1:scope-1",
+      "questionId": "index-2022-macro-1",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "cc929283f5e3716ef34f1e7b29c5e7d4865cdd8c5a922a8887b894cac209454a",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "由黏性价格企业定价机制推导短期AS",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 52,
+          "path": "资料/证据/handbook-assets/pages/exam-six-52.jpg",
+          "sha256": "994a225404134c8d599d1ad9d1bdb94e2def05b40d94c16bc77e8e6183452787",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "用黏性价格模型推导总供给曲线。"
+      ],
+      "expectedOutputComponents": [
+        "模型假设",
+        "个别合意价格与预定价格",
+        "价格聚合",
+        "Y与意外价格差的AS表达式及系数含义"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-2:scope-1",
+      "questionId": "index-2022-macro-2",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "99819c0a3673b927309dc61fcd90a3a3a544ba0b62f79e10f1fa96b4c3da88ff",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "解释过去失业为何影响自然失业率",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 53,
+          "path": "资料/证据/handbook-assets/pages/exam-six-53.jpg",
+          "sha256": "9bf374de0efe87532f4f70e694d52e88de8fd3bb1ea815652fc38fa8482c1386",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 54,
+          "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-54.png",
+          "sha256": "d5a30fcc9bea2f331cc3149be927b30bc6bc49618a7d8dfabff28938e746877b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 55,
+          "path": "资料/证据/handbook-assets/pages/exam-six-55.jpg",
+          "sha256": "b65c870b03a5130a40ac5b0bda02f973af5433c1c598ddedcdc58f9fa35e9d6c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "π_t=π_{t-1}-0.5(u_t-u_t^n)，u_t^n=0.5(u_{t-1}+u_{t-2})。"
+      ],
+      "expectedOutputComponents": [
+        "滞后作用等机制解释",
+        "与原模型历史依赖相对应的理由"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核三问：历史依赖解释、牺牲率、长期PC形状；数值牺牲率所需奥肯系数/路径不是原给。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-2:scope-2",
+      "questionId": "index-2022-macro-2",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "722e6583a51528dea41a3eb4ba16fa81443d96c22bc8537436c7cb7e06fbfabf",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求内生自然失业率下的牺牲率",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 53,
+          "path": "资料/证据/handbook-assets/pages/exam-six-53.jpg",
+          "sha256": "9bf374de0efe87532f4f70e694d52e88de8fd3bb1ea815652fc38fa8482c1386",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 54,
+          "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-54.png",
+          "sha256": "d5a30fcc9bea2f331cc3149be927b30bc6bc49618a7d8dfabff28938e746877b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 55,
+          "path": "资料/证据/handbook-assets/pages/exam-six-55.jpg",
+          "sha256": "b65c870b03a5130a40ac5b0bda02f973af5433c1c598ddedcdc58f9fa35e9d6c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "π_t=π_{t-1}-0.5(u_t-u_t^n)，u_t^n=0.5(u_{t-1}+u_{t-2})。"
+      ],
+      "expectedOutputComponents": [
+        "通胀下降路径对应的失业/产出损失",
+        "牺牲率及时间累计口径",
+        "需要额外假设时标明"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核三问：历史依赖解释、牺牲率、长期PC形状；数值牺牲率所需奥肯系数/路径不是原给。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-2:scope-3",
+      "questionId": "index-2022-macro-2",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "6d864fe299f3399bab52e4df6e23929bfb2b5e1f1862dc186d69009a0cc94bd0",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断长期菲利普斯曲线的形状",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 53,
+          "path": "资料/证据/handbook-assets/pages/exam-six-53.jpg",
+          "sha256": "9bf374de0efe87532f4f70e694d52e88de8fd3bb1ea815652fc38fa8482c1386",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 54,
+          "path": "资料/证据/tmp/qa/exam-task-2021-2023/exam-six-54.png",
+          "sha256": "d5a30fcc9bea2f331cc3149be927b30bc6bc49618a7d8dfabff28938e746877b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 55,
+          "path": "资料/证据/handbook-assets/pages/exam-six-55.jpg",
+          "sha256": "b65c870b03a5130a40ac5b0bda02f973af5433c1c598ddedcdc58f9fa35e9d6c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "π_t=π_{t-1}-0.5(u_t-u_t^n)，u_t^n=0.5(u_{t-1}+u_{t-2})。"
+      ],
+      "expectedOutputComponents": [
+        "长期通胀与失业的关系/形状",
+        "历史依赖影响及成立前提"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核三问：历史依赖解释、牺牲率、长期PC形状；数值牺牲率所需奥肯系数/路径不是原给。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-3:scope-1",
+      "questionId": "index-2022-macro-3",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "32cd43cad80730b9e335aa1537d513f601fb69a19c6ba1f2a35c0a7cd8346f38",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "比较固定与浮动汇率下减税的产出效应",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 55,
+          "path": "资料/证据/handbook-assets/pages/exam-six-55.jpg",
+          "sha256": "b65c870b03a5130a40ac5b0bda02f973af5433c1c598ddedcdc58f9fa35e9d6c",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M/P=L(i,Y-T)，Y=C(Y-T)+I(i)+G+NX(e)；分析小型开放经济固定与浮动汇率下减税对Y的作用。"
+      ],
+      "expectedOutputComponents": [
+        "固定汇率下Y的作用",
+        "浮动汇率下Y的作用",
+        "货币需求随可支配收入变动的传导"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "L(i,Y−T)必须保留；固定与浮动在同一未编号范围；原页“需要画图”为解析注，不是题干命令。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-4:scope-1",
+      "questionId": "index-2022-macro-4",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "06a8f1b8f31863565c0bb5543d5d2bd09dcbd50789b7183b062c618677a06a01",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "由货币需求求实际余额增长率",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M^d/P=√Y/(iλ)，λ>0为常数。"
+      ],
+      "expectedOutputComponents": [
+        "实际货币需求增长率",
+        "名义利率不变或变动的条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "利率不变并非原题给定；数量方程口径与附加条件应另列。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-4:scope-2",
+      "questionId": "index-2022-macro-4",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "946d02f427533bb73ab4f8b4d009da5a3f24421f744b3810b0f3428fc9d4dbc2",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "推导货币流通速度",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M^d/P=√Y/(iλ)，λ>0为常数。"
+      ],
+      "expectedOutputComponents": [
+        "V关于Y、i、λ的式子"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "利率不变并非原题给定；数量方程口径与附加条件应另列。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-4:scope-3",
+      "questionId": "index-2022-macro-4",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "e05e84edc0e06af06895044f560fa8a30cf88ae3e325a77238af6d3cd93de9db",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析λ增加对货币流通速度的影响",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "M^d/P=√Y/(iλ)，λ>0为常数。"
+      ],
+      "expectedOutputComponents": [
+        "V变化方向及保持不变的变量"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "利率不变并非原题给定；数量方程口径与附加条件应另列。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-5:scope-1",
+      "questionId": "index-2022-macro-5",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "5403dda120486416af420c34d47e49f24c31d67b860eec3c0c433cc650aebf67",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "化为人均生产函数",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "CES增长Y=A{a(bK)^θ+(1-a)[(1-b)L]^θ}^{1/θ}（题面第一项大小写有混用），θ∈(0,1)，Kdot=sY-δK，L增n。"
+      ],
+      "expectedOutputComponents": [
+        "y(k)=Y/L的函数式"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核a,b仅非负、资本大小写混用、四问；0≤a,b≤1为采用域；持续增长需区别无界与正渐近率。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-5:scope-2",
+      "questionId": "index-2022-macro-5",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "53412b38d881207ba5d73e31652ca3ada41a3a68bd355b746c9074fe62eeb1d7",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断人均资本能持续增长的参数条件",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "CES增长Y=A{a(bK)^θ+(1-a)[(1-b)L]^θ}^{1/θ}（题面第一项大小写有混用），θ∈(0,1)，Kdot=sY-δK，L增n。"
+      ],
+      "expectedOutputComponents": [
+        "储蓄、技术、折旧和人口增长的持续增长条件",
+        "等号与退化参数边界"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核a,b仅非负、资本大小写混用、四问；0≤a,b≤1为采用域；持续增长需区别无界与正渐近率。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-5:scope-3",
+      "questionId": "index-2022-macro-5",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "862210673a0df588b1916eb23269fed42d487b52621c566606b851ccf13a8820",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "在持续增长条件下求人均资本增长率",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "CES增长Y=A{a(bK)^θ+(1-a)[(1-b)L]^θ}^{1/θ}（题面第一项大小写有混用），θ∈(0,1)，Kdot=sY-δK，L增n。"
+      ],
+      "expectedOutputComponents": [
+        "kdot/k随k的表达式",
+        "若问长期增长率，明确极限及条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核a,b仅非负、资本大小写混用、四问；0≤a,b≤1为采用域；持续增长需区别无界与正渐近率。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2022-macro-5:scope-4",
+      "questionId": "index-2022-macro-5",
+      "year": 2022,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2021-2023.json",
+      "inputEntrySha256": "82d89711f6d675858314fe0ea0010bb15b05296825c119cfcae31142ad41b25c",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "比较该生产函数与传统Solow假设",
+      "sourceIdToAdd": "exam-six",
+      "actualEvidenceRead": [
+        {
+          "page": 56,
+          "path": "资料/证据/handbook-assets/pages/exam-six-56.jpg",
+          "sha256": "5bb076d27e038699bb4c138240f677a37457edd2b3e89c78cba23f69aaf0f5a7",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": "46条已有审查的限定内容复用；本次另读题面核范围，不沿用全解批准",
+      "missingFields": [
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "CES增长Y=A{a(bK)^θ+(1-a)[(1-b)L]^θ}^{1/θ}（题面第一项大小写有混用），θ∈(0,1)，Kdot=sY-δK，L增n。"
+      ],
+      "expectedOutputComponents": [
+        "与Solow的差异",
+        "边际产出/稻田条件/持续增长的机制"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已核a,b仅非负、资本大小写混用、四问；0≤a,b≤1为采用域；持续增长需区别无界与正渐近率。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-1:scope-1",
+      "questionId": "index-2024-micro-1",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "740e2c6a52331be6eabbbf8d2215bcb6b189b755d32bc5ba889c19dda6452181",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "在三商品预算约束下求全局最优消费组合",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2024-1.jpg",
+          "sha256": "f53016f56cefaca8ee5132f7e70876243f37f4fdecc51b49a1204e817d097330",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "U(x,y,z)=x²+3y²+8z²",
+        "商品x、y、z价格分别为1、2、4",
+        "收入16",
+        "所求是最优选择下三种商品消费量"
+      ],
+      "expectedOutputComponents": [
+        "x*、y*、z*全部消费量"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "字面只求三种消费量；原效用值用于比较/检查，不能另列为原题明确所求。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-2:scope-1",
+      "questionId": "index-2024-micro-2",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "258970ad76b34af413b3aab11dc714db14c73af0ccf921152673094551bc358a",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "在公平保险费率下求严格风险厌恶者最优投保金额",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 2,
+          "path": "资料/证据/handbook-assets/pages/exam2024-2.jpg",
+          "sha256": "ff1ebf7fb25731e565eec1a2106cbee173594a2867cea4270c1425b06394ff37",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "严格风险厌恶者具有冯诺依曼效用U(W)",
+        "初始财富W0",
+        "事故损失m，发生概率π",
+        "保险公司提供公平保费，单位资产投保费率p",
+        "求最优投保金额"
+      ],
+      "expectedOutputComponents": [
+        "最优投保金额及其适用条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-3:scope-1",
+      "questionId": "index-2024-micro-3",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "2ec39fbbe4f49575299849c968dca33dd8cafb6dae838fc255cbc67f0abc0831",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "计算竞争与垄断消费者剩余之比",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+          "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "需求q=p^α，α<-1",
+        "平均成本与边际成本均为c",
+        "考虑完全竞争市场与垄断市场",
+        "CS_c与CS_m分别为竞争/垄断消费者剩余",
+        "π_m为垄断厂商利润"
+      ],
+      "expectedOutputComponents": [
+        "CS_c/CS_m"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-3:scope-2",
+      "questionId": "index-2024-micro-3",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "f3cabbc720d57d6544397cdd054595bcb08d053f28593a8931ee6cde7b426685",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "计算垄断利润与竞争消费者剩余之比",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2024-4.jpg",
+          "sha256": "1daff9c5b0386f47a75c3890de72640bdead5e8dc8ef967fda279fcaad544d8d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "需求q=p^α，α<-1",
+        "平均成本与边际成本均为c",
+        "考虑完全竞争市场与垄断市场",
+        "CS_c与CS_m分别为竞争/垄断消费者剩余",
+        "π_m为垄断厂商利润"
+      ],
+      "expectedOutputComponents": [
+        "π_m/CS_c"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-1",
+      "questionId": "index-2024-micro-4",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "8436b55bdc4406ebbfbc1bfe4bf138f58943bd52d6a2c851aaa23a19bcaa181c",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求纯公共品社会最优供给量",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "甲需求q1=10-P，乙需求q2=20-P",
+        "完全公共品；一旦生产对所有消费者有用",
+        "每单位生产成本12"
+      ],
+      "expectedOutputComponents": [
+        "社会最优总产量"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "三输出分别是社会量、私人量、甲乙税额；私人机制及总/边际受益两解释应保持，不能列唯一无条件答案。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-2",
+      "questionId": "index-2024-micro-4",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "f7ef5ebc06cbc69df1a48b394f296b494aa2855e1dba6c3608de4618dd26569f",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求私人市场提供公共品的产量",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "甲需求q1=10-P，乙需求q2=20-P",
+        "完全公共品；一旦生产对所有消费者有用",
+        "每单位生产成本12"
+      ],
+      "expectedOutputComponents": [
+        "私人供给下总产量"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "三输出分别是社会量、私人量、甲乙税额；私人机制及总/边际受益两解释应保持，不能列唯一无条件答案。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-4:scope-3",
+      "questionId": "index-2024-micro-4",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "ea333b1ac8a28dc6f7807fcf076f4135f01b84a6f502eced42012dc67d210fa5",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "为社会最优公共品配置按受益分担的税额",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2024-6.jpg",
+          "sha256": "fcde33fba084143db6b9cbc8175e20aa1926d1fbe7eb6ad72b081e2cedf93982",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "甲需求q1=10-P，乙需求q2=20-P",
+        "完全公共品；一旦生产对所有消费者有用",
+        "每单位生产成本12"
+      ],
+      "expectedOutputComponents": [
+        "甲应承担税额",
+        "乙应承担税额"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "三输出分别是社会量、私人量、甲乙税额；私人机制及总/边际受益两解释应保持，不能列唯一无条件答案。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-micro-5:scope-1",
+      "questionId": "index-2024-micro-5",
+      "year": 2024,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "7bccce47cbbdf4637fd8915f163988525a8fa9af647d07d85d3db1581ea99b79",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判定报告税与罚金机制是否实施有效率外部性产量",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 10,
+          "path": "资料/证据/handbook-assets/pages/exam2024-10.jpg",
+          "sha256": "3b840e46bca95159407ea753f820379498b55fec39f009ff85acabe0c3e2dc33",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两企业A、B分别生产x与y",
+        "A：x=f(l1)，产品x价格p，成本C1(x)",
+        "B：y=f(l2,x)，l2为生产要素",
+        "B处理A给其外部性所需成本C2(x)",
+        "两企业对外部性影响有完全信息；政府知道外部性却不知道其大小",
+        "第一阶段A、B各报庇古税t_x、t_y",
+        "第二阶段A选择x，对A征收t_y x，向B补偿t_x x",
+        "当t_x≠t_y时分别对两企业处罚(t_x-t_y)²；相等时零罚",
+        "说明方案是否有效"
+      ],
+      "expectedOutputComponents": [
+        "机制均衡的产量/税率条件及推导",
+        "社会有效率条件",
+        "二者比较所得有效性判断及成立边界"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原B生产收益、政府信息、报告与产量时序、税补和双边罚金均不可遗漏；效率比较是论证组成。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-2:scope-1",
+      "questionId": "index-2024-macro-2",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "351d62ad4dcb7c8da7e2b09afd31773ef7b82fa488d7e8119b7329e2daaed73b",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "比较内生所得税与外生税收的IS曲线斜率",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 14,
+          "path": "资料/证据/handbook-assets/pages/exam2024-14.jpg",
+          "sha256": "230e493ca25ed6cb7746174def2dc58c043be6d8b37195361a3f98d231c1f262",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "传统IS：Y=C(Y-T)+I(i)+G",
+        "0<C′(Y-T)<1，I′(i)<0，传统税收外生给定",
+        "现改为T=T(Y)，T′(Y)>0",
+        "1-C′(Y-T)(1-T′(Y))>0",
+        "问T(Y)增加相较税收外生给定时IS更陡峭还是更平缓"
+      ],
+      "expectedOutputComponents": [
+        "两种税收设定下IS斜率或其比较依据",
+        "更陡/更平缓的结论与比较口径"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-3:scope-1",
+      "questionId": "index-2024-macro-3",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "88674c195586d8299b9900acae40e8c8db68a8939c56b87bf03275936dc10c9e",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析浮动汇率下贸易保护效果",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 16,
+          "path": "资料/证据/handbook-assets/pages/exam2024-16.jpg",
+          "sha256": "e6d8d6bb4fea6679af631dcd07137686e637d19a35ef045340ec8f2e17b8e0b4",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "小型开放经济IS*：Y=C(Y-T)+I(r*)+NX(e)+G",
+        "r*世界利率",
+        "LM*：M/P=L(r*,Y)",
+        "经济实施贸易保护政策"
+      ],
+      "expectedOutputComponents": [
+        "总产出Y变化",
+        "汇率e变化",
+        "贸易余额NX变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-3:scope-2",
+      "questionId": "index-2024-macro-3",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "fc736d5141ede816dca81c87d06b5d76eea7c86ed8866ae41e737c4784537f1e",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析固定汇率下贸易保护效果",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 16,
+          "path": "资料/证据/handbook-assets/pages/exam2024-16.jpg",
+          "sha256": "e6d8d6bb4fea6679af631dcd07137686e637d19a35ef045340ec8f2e17b8e0b4",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "小型开放经济IS*：Y=C(Y-T)+I(r*)+NX(e)+G",
+        "r*世界利率",
+        "LM*：M/P=L(r*,Y)",
+        "经济实施贸易保护政策"
+      ],
+      "expectedOutputComponents": [
+        "总产出Y变化",
+        "汇率e变化",
+        "贸易余额NX变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-4:scope-1",
+      "questionId": "index-2024-macro-4",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "bf09d7e01d131e2c649c7480daa6405f463abbfcef51c6544c4178987d995124",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析货币扩张对短长期价格水平与总产出影响",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 18,
+          "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+          "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "中央银行计划增加10%货币供给",
+        "货币流通速度不变"
+      ],
+      "expectedOutputComponents": [
+        "短期价格水平变化",
+        "短期总产出变化",
+        "长期价格水平变化",
+        "长期总产出变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "各小问的短/长期对象逐项分键；短期供给、预期等是求解闭合而非原给。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-4:scope-2",
+      "questionId": "index-2024-macro-4",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "1e172fd0c5928ff02d33bd3c34de4955f007aabb0ef98be3776bd44e6bd513a9",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "用奥肯定律分析货币扩张对短长期失业率影响",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 18,
+          "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+          "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "中央银行计划增加10%货币供给",
+        "货币流通速度不变"
+      ],
+      "expectedOutputComponents": [
+        "短期失业率变化",
+        "长期失业率变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "各小问的短/长期对象逐项分键；短期供给、预期等是求解闭合而非原给。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-4:scope-3",
+      "questionId": "index-2024-macro-4",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "7feb2a358b1c16a826c0e99e7c7dd4604526e4b97a4ddaa04cce0b69e03d2813",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析货币扩张对短长期实际利率影响",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 18,
+          "path": "资料/证据/handbook-assets/pages/exam2024-18.jpg",
+          "sha256": "ac6f868dfc0d9bbd16fb0d5072b3b3ff0a4340290233694697af5bf0a3be0811",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "中央银行计划增加10%货币供给",
+        "货币流通速度不变"
+      ],
+      "expectedOutputComponents": [
+        "短期实际利率变化",
+        "长期实际利率变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "各小问的短/长期对象逐项分键；短期供给、预期等是求解闭合而非原给。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-5:scope-1",
+      "questionId": "index-2024-macro-5",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "9dacee695d233deb1725d136e6092b0abb6a06743d48873037373193b3eceea4",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求含失业索洛模型稳态人均资本",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 21,
+          "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+          "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=K^α[(1-u)L]^(1-α)",
+        "K资本，L劳动，u自然失业率，0<α<1",
+        "劳动力增长率n",
+        "资本折旧率δ",
+        "K点=sY-δK"
+      ],
+      "expectedOutputComponents": [
+        "稳态人均资本k*"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-5:scope-2",
+      "questionId": "index-2024-macro-5",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "57cf879bb8946e5f17ac552a9177331b7aa1db80926784eb252771bd8f03e295",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析失业率对稳态人均资本的影响",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 21,
+          "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+          "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=K^α[(1-u)L]^(1-α)",
+        "K资本，L劳动，u自然失业率，0<α<1",
+        "劳动力增长率n",
+        "资本折旧率δ",
+        "K点=sY-δK"
+      ],
+      "expectedOutputComponents": [
+        "稳态k*随u变化的方向和依据"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2024-macro-5:scope-3",
+      "questionId": "index-2024-macro-5",
+      "year": 2024,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "6d5188494d07f88ae05b9a971a246b2c52e92ee4828f5a84e19094099078b53a",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求黄金律人均资本",
+      "sourceIdToAdd": "exam2024",
+      "actualEvidenceRead": [
+        {
+          "page": 21,
+          "path": "资料/证据/handbook-assets/pages/exam2024-21.jpg",
+          "sha256": "a00c39c4a2d1c837ef2c49ae8e1af033e62f316d061bb09feeb209c2b8698931",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=K^α[(1-u)L]^(1-α)",
+        "K资本，L劳动，u自然失业率，0<α<1",
+        "劳动力增长率n",
+        "资本折旧率δ",
+        "K点=sY-δK"
+      ],
+      "expectedOutputComponents": [
+        "黄金律人均资本存量"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-1:scope-1",
+      "questionId": "index-2025-micro-1",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "7ecc71b07768b174d814a145a05c13fbd5dc31d03fe72d8fc4f508e948a04903",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判定显示偏好违背的消费量条件",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2025-1.jpg",
+          "sha256": "4aee8d14c7c7a47aa03ffd168ab1cf744414ae2cd0d3727ad194a351d683f33f",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两商品；第一期p=(50,50)，X=(60,60)",
+        "第二期p′=(50,40)，X′=(80,y)，y未知"
+      ],
+      "expectedOutputComponents": [
+        "第二期y的取值条件",
+        "用两套价格下交叉支出说明违背理由，处理等号"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原(2)只问直接显示关系，不能暗加(1)的一致性前提；已核原解有35≤y≤50的算术错。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02",
+        "WP01-C-02"
+      ],
+      "specificRepair": "先修本条指定内容问题，再补共同字段；不得以仅新增字段关闭实质问题。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-1:scope-2",
+      "questionId": "index-2025-micro-1",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "53d52f33123c5cfb4253901ad0bdfb0f24b7abaa4b94c121e9ec8da331c0dba5",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判定第二期消费束被第一期直接显示偏好",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2025-1.jpg",
+          "sha256": "4aee8d14c7c7a47aa03ffd168ab1cf744414ae2cd0d3727ad194a351d683f33f",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "两商品；第一期p=(50,50)，X=(60,60)",
+        "第二期p′=(50,40)，X′=(80,y)，y未知"
+      ],
+      "expectedOutputComponents": [
+        "第二期y的取值条件",
+        "区分直接显示关系和(1)的违背条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原(2)只问直接显示关系，不能暗加(1)的一致性前提；已核原解有35≤y≤50的算术错。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-2:scope-1",
+      "questionId": "index-2025-micro-2",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "5640415f7761f59a7dcc40073f639107c7e89d70219823266c4b9361a929e8af",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "证明单项需求价格与收入弹性的齐次加总",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 2,
+          "path": "资料/证据/handbook-assets/pages/exam2025-2.jpg",
+          "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "n种商品的马歇尔需求x_i(p_1,…,p_n,I)",
+        "e_iI=(∂x_i/∂I)I/x_i；e_ij=(∂x_i/∂p_j)p_j/x_i；s_i=p_ix_i/I"
+      ],
+      "expectedOutputComponents": [
+        "证明Σ_j e_ij+e_iI=0"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原定义与两证明公式须完整写入；齐次性与预算用尽分别作为证明依据，不新增原问。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-2:scope-2",
+      "questionId": "index-2025-micro-2",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "e71f413f167af8c67bcc8e4052cfa4bc9c06cd676f50f2abe68854afba7658ae",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "证明支出份额加权收入弹性加总",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 2,
+          "path": "资料/证据/handbook-assets/pages/exam2025-2.jpg",
+          "sha256": "b0a89b59e4de01266a75222ed2e32f55651ebefad915af0d2e96ac51025ea2ba",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "n种商品的马歇尔需求x_i(p_1,…,p_n,I)",
+        "e_iI=(∂x_i/∂I)I/x_i；e_ij=(∂x_i/∂p_j)p_j/x_i；s_i=p_ix_i/I"
+      ],
+      "expectedOutputComponents": [
+        "证明Σ_i s_i e_iI=1"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原定义与两证明公式须完整写入；齐次性与预算用尽分别作为证明依据，不新增原问。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-3:scope-1",
+      "questionId": "index-2025-micro-3",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "f0aaa87ba1a28e60a99229ed515f5748110b2a6487b8a014178f55fcf196d521",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求已持有风险资产的最低出售意向价",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 3,
+          "path": "资料/证据/handbook-assets/pages/exam2025-3.jpg",
+          "sha256": "ff869891b69e7d0005b7a02932c789f427a499c738701f9ab9a20ad6e5daac84",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(W)=√W；初始财富W0=9元",
+        "风险资产以各1/2概率支付7元、27元"
+      ],
+      "expectedOutputComponents": [
+        "最低出售价格",
+        "持有与出售后的财富状态及无差异条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "买/卖拥有资产基准不同，题面无现金不得融资约束；两价格不能混总财富CE。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-3:scope-2",
+      "questionId": "index-2025-micro-3",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "5251a10bc24c56ec4038a91d1077c37c307c9a9f396c093b604e0217ab3da692",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求未持有风险资产的最高购买意向价",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 3,
+          "path": "资料/证据/handbook-assets/pages/exam2025-3.jpg",
+          "sha256": "ff869891b69e7d0005b7a02932c789f427a499c738701f9ab9a20ad6e5daac84",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(W)=√W；初始财富W0=9元",
+        "风险资产以各1/2概率支付7元、27元"
+      ],
+      "expectedOutputComponents": [
+        "最高购买价格",
+        "购买成本进入两个状态后的无差异条件与根的可行性"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "买/卖拥有资产基准不同，题面无现金不得融资约束；两价格不能混总财富CE。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-4:scope-1",
+      "questionId": "index-2025-micro-4",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "4d45ef2aa391d35dc4af09886c9d8df094e5ac04410eee005e888bec8086c1d5",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "证明同一税楔下均衡数量不随法定纳税人改变",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2025-4.jpg",
+          "sha256": "8ac4711b99fc6bd2ffa7111a67f673b73c9659288cbb7249b0603bd9cc3a7a91",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "完全竞争；需求x(p)、供给y(p)",
+        "对每单位商品征从量税t；比较向消费者与向生产者征收"
+      ],
+      "expectedOutputComponents": [
+        "分别写两种征收方式的消费者支付价和生产者实收价",
+        "证明两者均衡条件相同及均衡消费量一致"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-1",
+      "questionId": "index-2025-micro-5",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "aa676f8dccdd8319cf8713d21a6027a9add00c90280ad70cdc945d0aa7c7262d",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求垄断企业产量和投资的最优条件",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "反需求p(q)；单位成本c(I)，c′(I)<0，c″(I)>0",
+        "企业选择投资I与销量q；成本为c(I)q+I",
+        "题干假设企业目标关于q、I均为凹函数"
+      ],
+      "expectedOutputComponents": [
+        "利润目标",
+        "产量条件",
+        "投资条件及适用的内点/边界说明"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原目标分别关于q,I凹，不能改成联合凹；政府全导数需保产量反应，最终比较仍条件化。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-2",
+      "questionId": "index-2025-micro-5",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "6cbfadb18ee7faff39b7d687a9b9dea2961c773d6cc1e9f74d85ae47668a2ba0",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求社会最优产量和投资条件",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "反需求p(q)；单位成本c(I)，c′(I)<0，c″(I)>0",
+        "企业选择投资I与销量q；成本为c(I)q+I",
+        "题干假设企业目标关于q、I均为凹函数"
+      ],
+      "expectedOutputComponents": [
+        "总剩余目标",
+        "产量条件",
+        "投资条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原目标分别关于q,I凹，不能改成联合凹；政府全导数需保产量反应，最终比较仍条件化。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-micro-5:scope-3",
+      "questionId": "index-2025-micro-5",
+      "year": 2025,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "58cb33b415f8a7f0caf25fe1c00632a353d3a61a321edcca60c4920f92310176",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断政府先定投资、企业定产量时的投资与社会最优比较",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2025-5.jpg",
+          "sha256": "6eb4dc08f006f92b15e9f4e97038a458b53b4e5e83158291e77bf29be084d546",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "反需求p(q)；单位成本c(I)，c′(I)<0，c″(I)>0",
+        "企业选择投资I与销量q；成本为c(I)q+I",
+        "题干假设企业目标关于q、I均为凹函数"
+      ],
+      "expectedOutputComponents": [
+        "明确政府目标与企业反应",
+        "判断是否投资不足并给依据"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原目标分别关于q,I凹，不能改成联合凹；政府全导数需保产量反应，最终比较仍条件化。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-1:scope-1",
+      "questionId": "index-2025-macro-1",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "2a6fbb951a94a866b4ef2ffccd0f9130da5229e00ad5753d5d65ab6dca48a8b5",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "解释消费之谜及永久收入机制",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2025-6.jpg",
+          "sha256": "f8cf2b847432df243d7b654c0771a1daab2fe0c5e1ae217761a4622cae57cee6",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "原问指定弗里德曼永久收入假说"
+      ],
+      "expectedOutputComponents": [
+        "说明需解释的消费现象",
+        "永久与暂时收入区分",
+        "用永久收入决定消费解释短期与长期消费收入关系"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-2:scope-1",
+      "questionId": "index-2025-macro-2",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "036a604c8db4d7b381988f3b56ef1825f12144f9820eb5219646834efb7f6927",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "在IS LM中判断预期通胀下降的实际利率变化",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 7,
+          "path": "资料/证据/handbook-assets/pages/exam2025-7.jpg",
+          "sha256": "0ce5f275ca98aa1678622a41958a79d4689075e209e871914af0ff3b13f481d1",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=C(Y−T)+I(i−Eπ)+G；M/P=L(i,Y)",
+        "r=i−Eπ；0<C′<1、I_r′<0、L_i′<0、L_Y′>0"
+      ],
+      "expectedOutputComponents": [
+        "实际利率r变化方向与推导依据",
+        "区分名义与实际利率及内生调整"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-3:scope-1",
+      "questionId": "index-2025-macro-3",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "392cc408a8a3c8111f0d5e7e72983bad2665676214673481ca926dc46d561ce1",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "设计财政、货币、贸易政策共同满足三个目标",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam2025-8.jpg",
+          "sha256": "2ffecf33606ce878aef05d265a99de9057309400b45e6638b0585f2db8ce510b",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "大型开放经济：Y=C(Y−T)+I(i)+G+NX(e)；M/P=L(i,Y)；NX(e)=CF(i)",
+        "同时保持Y、e不变并提高I"
+      ],
+      "expectedOutputComponents": [
+        "财政政策方向与作用",
+        "货币政策方向与作用",
+        "贸易政策方向与作用",
+        "检验Y、e固定且I增加的共同约束"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-4:scope-1",
+      "questionId": "index-2025-macro-4",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "261213baf460606dcd482877e4f773996e3f58ee8da65e64350b87e01210007c",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断减税对自然产出的影响",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 9,
+          "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+          "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "减税能激励劳动者增加工作时间"
+      ],
+      "expectedOutputComponents": [
+        "自然产出变化及劳动投入机制"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原三问无明确作图命令；图形为教学辅助，三曲线与四个短长期结果须分键。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-4:scope-2",
+      "questionId": "index-2025-macro-4",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "1647a905b8d4ccd59d34876375e69300cfdae6739208a68ff5f8647d50665137",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断减税对AD、SRAS和LRAS的影响",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 9,
+          "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+          "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "减税能激励劳动者增加工作时间"
+      ],
+      "expectedOutputComponents": [
+        "AD变化",
+        "SRAS变化及取决的短期模型条件",
+        "LRAS变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原三问无明确作图命令；图形为教学辅助，三曲线与四个短长期结果须分键。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-4:scope-3",
+      "questionId": "index-2025-macro-4",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "37aa2c4431c542accf3121266e7bcbae2707168d581af4f365802d42d69d1638",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "说明短期和长期价格产出变化",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 9,
+          "path": "资料/证据/handbook-assets/pages/exam2025-9.jpg",
+          "sha256": "36391334b092c7f50af568d0bd158e424187b4c973a9e2f82fc89c04fa729535",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "减税能激励劳动者增加工作时间"
+      ],
+      "expectedOutputComponents": [
+        "短期P变化",
+        "短期Y变化",
+        "长期P变化及确定性边界",
+        "长期Y变化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原三问无明确作图命令；图形为教学辅助，三曲线与四个短长期结果须分键。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-5:scope-1",
+      "questionId": "index-2025-macro-5",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "f5ed1386823d25fc54bbc1c1543ecd8eab1b624768cc5ea855825c840d317988",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断唯一稳定平衡增长路径是否存在",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 10,
+          "path": "资料/证据/handbook-assets/pages/exam2025-10.jpg",
+          "sha256": "6ecad4f27d5d60660822635e94e5d3d1c4f74aa8a386fe6eda605ec13a0f256a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=K^α(AL)^β R^(1−α−β)；α>0、β>0、α+β<1",
+        "K̇=sY−δK；Ȧ=gA；L̇=nL；Ṙ=0"
+      ],
+      "expectedOutputComponents": [
+        "存在性",
+        "唯一性",
+        "稳定性及相应参数条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原R固定及α>0、β>0、α+β<1须完整；(1)存在/唯一/稳定分别承载，(2)总产出增长并回扣资源停滞议题。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2025-macro-5:scope-2",
+      "questionId": "index-2025-macro-5",
+      "year": 2025,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "8c2f1de846c7134955ac2d9e4342e34da63c98d6d4b0f3d6556f1b1e793610b8",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求存在平衡增长路径时的总产出增长率",
+      "sourceIdToAdd": "exam2025",
+      "actualEvidenceRead": [
+        {
+          "page": 10,
+          "path": "资料/证据/handbook-assets/pages/exam2025-10.jpg",
+          "sha256": "6ecad4f27d5d60660822635e94e5d3d1c4f74aa8a386fe6eda605ec13a0f256a",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=K^α(AL)^β R^(1−α−β)；α>0、β>0、α+β<1",
+        "K̇=sY−δK；Ȧ=gA；L̇=nL；Ṙ=0"
+      ],
+      "expectedOutputComponents": [
+        "总产出Y的平衡增长率",
+        "说明资源约束与长期停滞判断的关系"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原R固定及α>0、β>0、α+β<1须完整；(1)存在/唯一/稳定分别承载，(2)总产出增长并回扣资源停滞议题。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-1:scope-1",
+      "questionId": "index-2026-micro-1",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "6372ee716e6dccefe37e786666ffec73a84b9e36f913393b7caa8f97feeaef78",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "证明固定效用下补偿需求的向量价格不等式",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2026-1.jpg",
+          "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "反映理性偏好的连续可微效用u(x)，x是商品向量",
+        "固定效用水平ū，补偿需求x^c(P,ū)由支出最小化定义",
+        "两个价格向量P¹、P²"
+      ],
+      "expectedOutputComponents": [
+        "证明(P¹−P²)·(x^c(P¹,ū)−x^c(P²,ū))≤0",
+        "说明两次支出最小化比较为什么能交叉使用消费束"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-2:scope-1",
+      "questionId": "index-2026-micro-2",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "73dab4fd8cb65f98adc0b5497a984b528d6a05b93041a9fd12fd0d39bfdae852",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求两状态风险投资的最优金额",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2026-1.jpg",
+          "sha256": "d8809acd6d165d59ab3e5f2c1939fe5a3e35c0f8c9f5eea25adff5ae4b90fc39",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 2,
+          "path": "资料/证据/handbook-assets/pages/exam2026-2.jpg",
+          "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "u(w)=ln w；初始财富W0；投资额x",
+        "正面概率π，财富W0+x；反面概率1−π，财富W0−x"
+      ],
+      "expectedOutputComponents": [
+        "投资最优额的参数表达与分支",
+        "财富正值域与最优性检查"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原页朝上/朝下辨读后未发现重复；非负投资与正财富域须明确采用口径；概率端点保留。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-3:scope-1",
+      "questionId": "index-2026-micro-3",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "6a55c15145e6991ad1f79aa678e997b03d92e5115dddaf7cf812d6be766220a2",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断短长期成本包络切点与短期最低点能否处处重合",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 2,
+          "path": "资料/证据/handbook-assets/pages/exam2026-2.jpg",
+          "sha256": "9f5d70872ca1850d371ac85f1deb3e5687a696809e1da4e360e04e5c7486e802",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 3,
+          "path": "资料/证据/handbook-assets/pages/exam2026-3.jpg",
+          "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "连续可微SAC与AC；给定一组SAC",
+        "要求AC为U型且与每条SAC切点均是该SAC最低点"
+      ],
+      "expectedOutputComponents": [
+        "能否画出题述AC的判断",
+        "为什么：切线斜率与最低点条件",
+        "对应的下降段、最低点、上升段关系"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原问能否画出所述AC及为什么；不存在性判断为所求，正确包络解释图是辅助。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-4:scope-1",
+      "questionId": "index-2026-micro-4",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "f63c564e8a67567a1a49927330c4a71a92213f5193a7ab2b205e6bfed5fec0b9",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求成本参数变化时企业最优利润的总边际变化",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 3,
+          "path": "资料/证据/handbook-assets/pages/exam2026-3.jpg",
+          "sha256": "dc87591c5e7ea0cd4abeb0574196c1a24ec0a6924127a1f09b2a4d990baae485",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "企业数m固定；企业相同严格凸可微成本c(q,a)，c_a>0",
+        "总需求x(p(a))，x′(p)<0；企业均衡产量q*(a)"
+      ],
+      "expectedOutputComponents": [
+        "dπ*(a)/da",
+        "企业最优、价格反应和市场出清共同给出完整表达",
+        "说明符号不能只由c_a>0决定"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原题企业数固定、价格内生；q*p′−c_a不能删价格反应；二阶光滑为补充域。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-1",
+      "questionId": "index-2026-micro-5",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "eeb3905929fa76f66f6d77de4ffc95e03001bf1f9139cc20b5bad9f8d632f661",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求自由进入下均衡船数的条件",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "每船成本c；船数n可为非整数；总渔获f(n)，每船相同",
+        "f(0)=0，f′>0，f″<0；鱼价P固定"
+      ],
+      "expectedOutputComponents": [
+        "均衡船数所满足条件",
+        "平均收入与成本、进入机制"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原每船税与非整数船数必须保留；三个条件输出分开；零进入不可除n。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-2",
+      "questionId": "index-2026-micro-5",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "695ea3904898949f58a79a7b617cc02eea7b0c0e8dba7a2aa9152f5d6833e754",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求社会最优船数的条件",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "每船成本c；船数n可为非整数；总渔获f(n)，每船相同",
+        "f(0)=0，f′>0，f″<0；鱼价P固定"
+      ],
+      "expectedOutputComponents": [
+        "最优船数所满足条件",
+        "社会总净收益目标与边际条件"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原每船税与非整数船数必须保留；三个条件输出分开；零进入不可除n。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-micro-5:scope-3",
+      "questionId": "index-2026-micro-5",
+      "year": 2026,
+      "subject": "micro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "60d0ad09c912b2cb6aa379b95136c5c7f64bd129f53466a68f0f9b4b12d3e20a",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求使自由进入船数等于社会最优船数的每船税",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 4,
+          "path": "资料/证据/handbook-assets/pages/exam2026-4.jpg",
+          "sha256": "15040a7b76a8e0bb754def3a29846fa65445eacdb3a4a9ecc55d28e395ce81d9",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "每船成本c；船数n可为非整数；总渔获f(n)，每船相同",
+        "f(0)=0，f′>0，f″<0；鱼价P固定"
+      ],
+      "expectedOutputComponents": [
+        "每船税t的表达",
+        "税后进入条件与最优船数的衔接"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "原每船税与非整数船数必须保留；三个条件输出分开；零进入不可除n。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-1:scope-1",
+      "questionId": "index-2026-macro-1",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "241dd994561d8e8ab2125fe571c34e6146c51ce59ab99d8800d12181d21f0d34",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "解释通缩稳定效应的机制与条件",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 5,
+          "path": "资料/证据/handbook-assets/pages/exam2026-5.jpg",
+          "sha256": "b525c6fb99b2d2ca5ac5c88b609babe6022ca3c47744168ec1bf4ffc598bcf6f",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2026-6.jpg",
+          "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "原问为“什么是通货紧缩的稳定效应”"
+      ],
+      "expectedOutputComponents": [
+        "稳定效应的含义",
+        "价格下降到实际余额/财富、支出和产出的传导",
+        "说明与通缩失稳效应的边界，避免无条件化"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-2:scope-1",
+      "questionId": "index-2026-macro-2",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "f3e92dddeb08838a2096cfef84855fe54fb3ac30934abbe00ff6280391c52c60",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求固定利率下平衡预算政策对产出的影响",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2026-6.jpg",
+          "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 7,
+          "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+          "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=C(Y−T)+I(i)+G；0<C′<1、I′<0",
+        "M/P=L(i,Y)，L_i<0、L_Y>0；dG=dT>0"
+      ],
+      "expectedOutputComponents": [
+        "固定i时dY/dG或等价变化表达",
+        "说明G、T等量增加如何进入关系"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-2:scope-2",
+      "questionId": "index-2026-macro-2",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "d1c039baf2453bd47422733a326acd8af4b0edc50e71e29020d7a8e9505d205a",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "求固定价格下平衡预算政策对产出的影响",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 6,
+          "path": "资料/证据/handbook-assets/pages/exam2026-6.jpg",
+          "sha256": "86d7dc7a3bb470e102a5d7c33d09b07e0128cfa3d66e92f59b0e0d39be0ff63d",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 7,
+          "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+          "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=C(Y−T)+I(i)+G；0<C′<1、I′<0",
+        "M/P=L(i,Y)，L_i<0、L_Y>0；dG=dT>0"
+      ],
+      "expectedOutputComponents": [
+        "固定P时dY/dG或等价变化表达",
+        "说明利率内生反馈与挤出"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-3:scope-1",
+      "questionId": "index-2026-macro-3",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "af8f64d324cf6ee9e1b259b1bc72932ba951707a728a3a236f3ba67240e874b6",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "推导总产出的动态方程",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 7,
+          "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+          "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam2026-8.jpg",
+          "sha256": "7adac8dd1172e1a3238cdab9f8b36dcb7ee6a4b18a2a872789fa8138b4595c93",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y_t=C_t+I_t+G_t+NX_t；C_t=C0+cY_t，C0>0、0<c<1",
+        "I_t=a(Y_t−Y_(t−1))，a>1"
+      ],
+      "expectedOutputComponents": [
+        "保留G_t、NX_t的总产出动态关系",
+        "滞后系数与外生项表达"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-3:scope-2",
+      "questionId": "index-2026-macro-3",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "06068e7322604d4a4edb67d0df95fd0eca826024fb70a96abf1c7509be910347",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断该系统稳定性并解释",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 7,
+          "path": "资料/证据/handbook-assets/pages/exam2026-7.jpg",
+          "sha256": "b02f4cc6257e6ea1c321d5e9a4cf99e16a1f93803f81f3cebafc2aab85cfd4aa",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam2026-8.jpg",
+          "sha256": "7adac8dd1172e1a3238cdab9f8b36dcb7ee6a4b18a2a872789fa8138b4595c93",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y_t=C_t+I_t+G_t+NX_t；C_t=C0+cY_t，C0>0、0<c<1",
+        "I_t=a(Y_t−Y_(t−1))，a>1"
+      ],
+      "expectedOutputComponents": [
+        "利用第1问齐次动态系数判断稳定性",
+        "给出为什么；区分内在稳定与外生时变路径"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "已逐项对照本题原页与草稿动作，未发现本问最终对象遗漏；仍需完成共同字段及输出身份整改。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-4:scope-1",
+      "questionId": "index-2026-macro-4",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "80f98700f4935e774b5921d2d26673a6693d1cdd88985f821f567de390082d70",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "分析目标汇率约束下财政扩张的Y、r和NX",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam2026-8.jpg",
+          "sha256": "7adac8dd1172e1a3238cdab9f8b36dcb7ee6a4b18a2a872789fa8138b4595c93",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        },
+        {
+          "page": 9,
+          "path": "资料/证据/handbook-assets/pages/exam2026-9.jpg",
+          "sha256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "题面名义为浮动汇率；已宣布当前均衡汇率为目标并承诺用M维持",
+        "Y=C(Y−T)+I(r)+G+NX(e)，M/P=L(r,Y)，NX(e)=CF(r)",
+        "e定义为单位本币可购买的外币量"
+      ],
+      "expectedOutputComponents": [
+        "收入Y变化",
+        "利率r变化",
+        "贸易余额NX变化",
+        "说明承诺如何约束e、货币供给怎样内生配合"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "财政扩张增支/减税两分支需修；目标汇率实际约束覆盖名称浮动，e为单位本币可买外币。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02",
+        "WP01-C-01"
+      ],
+      "specificRepair": "先修本条指定内容问题，再补共同字段；不得以仅新增字段关闭实质问题。",
+      "answerApproved": false,
+      "teachingApproved": false
+    },
+    {
+      "scopeId": "index-2026-macro-5:scope-1",
+      "questionId": "index-2026-macro-5",
+      "year": 2026,
+      "subject": "macro",
+      "inputFile": "工作区/原问分析/2024-2026.json",
+      "inputEntrySha256": "0ce47340430efaa1aab33941dd3bc37851f261e3c701154df1c244f2e84a8ce0",
+      "verdict": "needs-fix",
+      "identityCheck": true,
+      "taskRead": "判断人均资本能否长期增长并给参数条件",
+      "sourceIdToAdd": "exam2026",
+      "actualEvidenceRead": [
+        {
+          "page": 9,
+          "path": "资料/证据/handbook-assets/pages/exam2026-9.jpg",
+          "sha256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+          "actualRead": "image-visual",
+          "matchesBaselineHash": true
+        }
+      ],
+      "existingReviewReuse": null,
+      "missingFields": [
+        "originalConditions",
+        "scopeConditions",
+        "outputs",
+        "sourceId",
+        "outputChecklist",
+        "originalWording"
+      ],
+      "expectedConditionReference": [
+        "Y=AK+K^α L^(1−α)，A>0、0<α<1",
+        "储蓄率s，人口增长率n，折旧率δ；K̇=sY−δK"
+      ],
+      "expectedOutputComponents": [
+        "推导人均资本动态关系",
+        "区分有界稳态、无界增长及正长期增长率",
+        "给出对应参数条件，特别检查sA=n+δ等号"
+      ],
+      "outputIdentityWarning": "这些是经解释的答题组成，非全部原题逐字命令；补键时逐项标身份。",
+      "semanticFinding": "等号下无界但渐近增长率0需保留；该区分是解释原“长期增长”的必要边界。",
+      "issueIds": [
+        "WP01-C-S01",
+        "WP01-C-S03",
+        "WP01-C-S02"
+      ],
+      "specificRepair": "按原页补完整原问、来源身份与稳定outputKey；保留现有正确方法和边界。",
+      "answerApproved": false,
+      "teachingApproved": false
+    }
+  ],
+  "counts": {
+    "entries": 95,
+    "identityPass": 95,
+    "structuralNeedsFix": 95,
+    "specificContentFindings": 2,
+    "answerApprovals": 0
+  },
+  "missingQuestion": {
+    "questionId": "index-2024-macro-1",
+    "scopeCount": 0,
+    "status": "missing-stem-retained",
+    "newScopeCreated": false
+  },
+  "next": "主控逐项补95条字段/输出身份并修WP01-C-01与02；复验改动和关联后才能登记WP01通过。",
+  "notRun": [
+    "全部答案独立求解",
+    "学生教学与训练检查",
+    "DOCX生成或排版验收"
+  ],
+  "toolFailureResolved": "exam-six-54.jpg不存在；通过归集清单定位exam-six-54.png并已实看。",
+  "fixVerification": {
+    "date": "2026-11-01",
+    "reviewer": "/root/wp01_existing_review",
+    "inputFile": "工作区/原问分析/2024-2026.json",
+    "inputSha256": "d48e57a047b74e1148912806de39c6ba83329ac59ef011ec65b2f42860288004",
+    "originalReviewSha256": "dba4538ec06ce1acdf4e9489012d257a9d05249d7d9c211c998b6305b745faae",
+    "changedScopeIds": [
+      "index-2025-micro-1:scope-1",
+      "index-2025-micro-1:scope-2",
+      "index-2026-macro-4:scope-1"
+    ],
+    "unchangedEntriesInFile": 46,
+    "result": "pass-three-scopes-only",
+    "entries": [
+      {
+        "scopeId": "index-2025-micro-1:scope-1",
+        "verdict": "pass-scope-only",
+        "closedIssuesForThisScope": [
+          "WP01-C-S01",
+          "WP01-C-S02",
+          "WP01-C-S03",
+          "WP01-C-02"
+        ],
+        "sourceEvidence": {
+          "sourceId": "exam2025",
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2025-1.jpg",
+          "sha256": "4aee8d14c7c7a47aa03ffd168ab1cf744414ae2cd0d3727ad194a351d683f33f",
+          "section": "index-2025-micro-1:scope-1原题题面"
+        },
+        "semanticVerification": "原页1两期价格/数量、原(1)完整指令与输出一键；参考解闭区间35≤y≤50描述正确，现草稿上界40及等号检验保留。",
+        "schemaAccepted": "outputMap + literalRequirement + originalConditions + scopeConditions + teachingAuxiliary满足本次范围审查等价结构，不要求另造outputChecklist",
+        "remainingInThisScopeForWP01": [],
+        "remainingBeyondScope": [
+          "完整答案独立审校",
+          "教学/训练/核答/补救集成及材料验收"
+        ],
+        "answerApproved": false,
+        "teachingApproved": false
+      },
+      {
+        "scopeId": "index-2025-micro-1:scope-2",
+        "verdict": "pass-scope-only",
+        "closedIssuesForThisScope": [
+          "WP01-C-S01",
+          "WP01-C-S02",
+          "WP01-C-S03"
+        ],
+        "sourceEvidence": {
+          "sourceId": "exam2025",
+          "page": 1,
+          "path": "资料/证据/handbook-assets/pages/exam2025-1.jpg",
+          "sha256": "4aee8d14c7c7a47aa03ffd168ab1cf744414ae2cd0d3727ad194a351d683f33f",
+          "section": "index-2025-micro-1:scope-2原题题面"
+        },
+        "semanticVerification": "原页1(2)被动原句完整保留、单一条件输出与(1)分开、方向解释列为采用解释；未暗加全局一致性。",
+        "schemaAccepted": "outputMap + literalRequirement + originalConditions + scopeConditions + teachingAuxiliary满足本次范围审查等价结构，不要求另造outputChecklist",
+        "remainingInThisScopeForWP01": [],
+        "remainingBeyondScope": [
+          "完整答案独立审校",
+          "教学/训练/核答/补救集成及材料验收"
+        ],
+        "answerApproved": false,
+        "teachingApproved": false
+      },
+      {
+        "scopeId": "index-2026-macro-4:scope-1",
+        "verdict": "pass-scope-only",
+        "closedIssuesForThisScope": [
+          "WP01-C-S01",
+          "WP01-C-S02",
+          "WP01-C-S03",
+          "WP01-C-01"
+        ],
+        "sourceEvidence": {
+          "sourceId": "exam2026",
+          "page": 8,
+          "path": "资料/证据/handbook-assets/pages/exam2026-8.jpg",
+          "sha256": "7adac8dd1172e1a3238cdab9f8b36dcb7ee6a4b18a2a872789fa8138b4595c93",
+          "section": "index-2026-macro-4:scope-1原题题面"
+        },
+        "semanticVerification": "原页8三市场自变量、e标价、目标承诺与财政扩张保留；Y/r/NX三个原输出分别有键；全微分保留dG与dT，增支/减税两分支及货币配合已补。",
+        "schemaAccepted": "outputMap + literalRequirement + originalConditions + scopeConditions + teachingAuxiliary满足本次范围审查等价结构，不要求另造outputChecklist",
+        "remainingInThisScopeForWP01": [],
+        "remainingBeyondScope": [
+          "完整答案独立审校",
+          "教学/训练/核答/补救集成及材料验收"
+        ],
+        "answerApproved": false,
+        "teachingApproved": false
+      }
+    ],
+    "globallyClosedContentIssues": [
+      "WP01-C-01",
+      "WP01-C-02"
+    ],
+    "commonIssuesClosedOnlyForScopeIds": [
+      "index-2025-micro-1:scope-1",
+      "index-2025-micro-1:scope-2",
+      "index-2026-macro-4:scope-1"
+    ],
+    "commonIssuesStillOpenScopeIds": [
+      "index-2021-micro-1:scope-1",
+      "index-2021-micro-1:scope-2",
+      "index-2021-micro-1:scope-3",
+      "index-2021-micro-2:scope-1",
+      "index-2021-micro-2:scope-2",
+      "index-2021-micro-2:scope-3",
+      "index-2021-micro-3:scope-1",
+      "index-2021-micro-4:scope-1",
+      "index-2021-micro-4:scope-2",
+      "index-2021-micro-4:scope-3",
+      "index-2021-micro-5:scope-1",
+      "index-2021-micro-5:scope-2",
+      "index-2021-micro-5:scope-3",
+      "index-2021-macro-1:scope-1",
+      "index-2021-macro-1:scope-2",
+      "index-2021-macro-1:scope-3",
+      "index-2021-macro-2:scope-1",
+      "index-2021-macro-2:scope-2",
+      "index-2021-macro-3:scope-1",
+      "index-2021-macro-4:scope-1",
+      "index-2021-macro-5:scope-1",
+      "index-2022-micro-1:scope-1",
+      "index-2022-micro-1:scope-2",
+      "index-2022-micro-1:scope-3",
+      "index-2022-micro-2:scope-1",
+      "index-2022-micro-2:scope-2",
+      "index-2022-micro-2:scope-3",
+      "index-2022-micro-3:scope-1",
+      "index-2022-micro-3:scope-2",
+      "index-2022-micro-3:scope-3",
+      "index-2022-micro-4:scope-1",
+      "index-2022-micro-4:scope-2",
+      "index-2022-micro-4:scope-3",
+      "index-2022-micro-5:scope-1",
+      "index-2022-macro-1:scope-1",
+      "index-2022-macro-2:scope-1",
+      "index-2022-macro-2:scope-2",
+      "index-2022-macro-2:scope-3",
+      "index-2022-macro-3:scope-1",
+      "index-2022-macro-4:scope-1",
+      "index-2022-macro-4:scope-2",
+      "index-2022-macro-4:scope-3",
+      "index-2022-macro-5:scope-1",
+      "index-2022-macro-5:scope-2",
+      "index-2022-macro-5:scope-3",
+      "index-2022-macro-5:scope-4",
+      "index-2024-micro-1:scope-1",
+      "index-2024-micro-2:scope-1",
+      "index-2024-micro-3:scope-1",
+      "index-2024-micro-3:scope-2",
+      "index-2024-micro-4:scope-1",
+      "index-2024-micro-4:scope-2",
+      "index-2024-micro-4:scope-3",
+      "index-2024-micro-5:scope-1",
+      "index-2024-macro-2:scope-1",
+      "index-2024-macro-3:scope-1",
+      "index-2024-macro-3:scope-2",
+      "index-2024-macro-4:scope-1",
+      "index-2024-macro-4:scope-2",
+      "index-2024-macro-4:scope-3",
+      "index-2024-macro-5:scope-1",
+      "index-2024-macro-5:scope-2",
+      "index-2024-macro-5:scope-3",
+      "index-2025-micro-2:scope-1",
+      "index-2025-micro-2:scope-2",
+      "index-2025-micro-3:scope-1",
+      "index-2025-micro-3:scope-2",
+      "index-2025-micro-4:scope-1",
+      "index-2025-micro-5:scope-1",
+      "index-2025-micro-5:scope-2",
+      "index-2025-micro-5:scope-3",
+      "index-2025-macro-1:scope-1",
+      "index-2025-macro-2:scope-1",
+      "index-2025-macro-3:scope-1",
+      "index-2025-macro-4:scope-1",
+      "index-2025-macro-4:scope-2",
+      "index-2025-macro-4:scope-3",
+      "index-2025-macro-5:scope-1",
+      "index-2025-macro-5:scope-2",
+      "index-2026-micro-1:scope-1",
+      "index-2026-micro-2:scope-1",
+      "index-2026-micro-3:scope-1",
+      "index-2026-micro-4:scope-1",
+      "index-2026-micro-5:scope-1",
+      "index-2026-micro-5:scope-2",
+      "index-2026-micro-5:scope-3",
+      "index-2026-macro-1:scope-1",
+      "index-2026-macro-2:scope-1",
+      "index-2026-macro-2:scope-2",
+      "index-2026-macro-3:scope-1",
+      "index-2026-macro-3:scope-2",
+      "index-2026-macro-5:scope-1"
+    ],
+    "remainingStructuralScopeCount": 92,
+    "originalReviewPreserved": true,
+    "boundary": "旧95条审查保留为旧hash快照；本追加只批准三个原问范围分析与输出身份，非全95条/全WP01通过，不批准完整答案与教学。",
+    "actualChecks": [
+      "读取正式三条全部字段及方法步骤",
+      "与本轮已实看exam2025-1和exam2026-8原题/参考解逐项对照",
+      "核正式文件新SHA256",
+      "比较全部49条的稳定序列化签名，只有指定三条变化",
+      "核三条页图SHA及outputKey唯一性",
+      "核answerApproved/teachingApproved保持false"
+    ]
+  },
+  "currentDisposition": {
+    "scopeOnlyPass": 3,
+    "structuralNeedsFix": 92,
+    "specificContentFindingsOpen": 0,
+    "answerApprovals": 0,
+    "teachingApprovals": 0
+  }
+}

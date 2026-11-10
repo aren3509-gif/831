@@ -1,0 +1,168 @@
+{
+  "status": "主控已逐段核题意与公式，保原输出和唯一预算；发送须当前准入门",
+  "sourceCandidateSHA256": "1fbff7a88de21734246b0188dd18768cf947fd7c67e11439b48d89c349bbf684",
+  "actualRootReview": [
+    "差商与有限差分别6/7",
+    "正域链式一阶负1/3二阶负2/9",
+    "乘积展开导数9x²−6x+2",
+    "商求导分子x²+2x−2分母非零",
+    "四轮输出并集与旧两工具全部输出逐键相同"
+  ],
+  "changes": [
+    {
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "costStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "unchangedMinutes": 70,
+      "originalTaskId": "R5-TOOL:T03.base:rate-power-chain-second",
+      "originalStudentPromptBefore": "①C(q)=q²，写增加h的平均变化率、q=3处导数、整增1的费用；②w<4，u=(4−w)^(1/3)，写合法域并求一、二阶；",
+      "originalTeacherTextBefore": "用C(q)=q²说明边际。增加h时平均每单位增加为[(q+h)²−q²]/h=2q+h，h≠0；让h从允许方向靠近0，得到局部变化率2q，不等于整增1单位的2q+1。导函数是每个q处斜率的规则，再对它求导才是二阶。正域w^r用规则r w^(r−1)，参数固定；一般实数指数r的复合(4−w)^r先取4−w>0，再乘内层变化率−1。",
+      "originalTeacherAnswerBefore": "①2q+h(h≠0)、6、7。②一般实幂主口径4−w>0即w<4；u′=−(1/3)(4−w)^(−2/3)，u″=−(2/9)(4−w)^(−5/3)。",
+      "requiredOutputsUnchanged": [
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o1",
+          "required": "C的平均变化率及h条件"
+        },
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o2",
+          "required": "q=3处导数和整增1的费用区别"
+        },
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "required": "复合实幂合法域"
+        },
+        {
+          "key": "R5-TOOL:T03.base:rate-power-chain-second:o4",
+          "required": "一阶与二阶完整链式"
+        }
+      ],
+      "deliveryRounds": [
+        {
+          "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-1",
+          "goal": "差商怎样给出局部变化率，并与整增1单位分开",
+          "sequenceWithinPaidStage": 0,
+          "teacherText": "这一轮只比较两种“增加”。总费用为 $C(q)=q^2$，从 $q$ 增加到 $q+h$，费用增加 $(q+h)^2-q^2=2qh+h^2$。把这笔增加额除以增加的数量 $h\\ne0$，得到平均每单位变化 $2q+h$。让 $h$ 从允许方向越来越接近 $0$，平均变化趋近 $2q$；这个在当前位置的局部变化率记为 $C'(q)$，撇号表示对 $q$ 求导。\n整整多做1单位则是把 $h=1$ 代回原差额，增加 $2q+1$，它与局部变化率 $2q$ 是不同问题。先把本轮净题的三项交齐并核清，再学复合函数和二阶；不要求先背后面的公式。",
+          "studentPrompt": "① $C(q)=q^2$。写出数量增加 $h$ 时的平均变化率、$q=3$ 处的导数，以及从 $q=3$ 整增1单位的费用。",
+          "teacherAnswer": "平均变化率 $2q+h$，须 $h\\ne0$；$C'(3)=6$；$C(4)-C(3)=7$。最后一项是原函数的有限差，不拿导数6代替。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:rate-power-chain-second:o1",
+            "R5-TOOL:T03.base:rate-power-chain-second:o2"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "requiredPreviousGoalCheck": null,
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        },
+        {
+          "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-2",
+          "goal": "复合幂先看内外两层，再连续求两次导数",
+          "sequenceWithinPaidStage": 1,
+          "teacherText": "导函数给每个位置的斜率；再对这条斜率规则求导，才是二阶导数，不能把一阶平方。固定常数不随变量改变，所以导数是 $0$；变量 $w$ 自身增加 $h$ 时，平均变化为 $h/h=1$，所以它的导数是 $1$。和差的变化量就是各项变化量相加减，固定倍数也跟着保留，各项都可导时，可逐项求导。这里内层 $4-w$ 的导数就是 $0-1=-1$。\n正输入 $z>0$ 时，本轮采用幂求导规则 $\\frac{d}{dz}z^r=r z^{r-1}$，指数 $r$ 在求导时固定。\n对 $(4-w)^r$，外层是取 $r$ 次幂，内层是 $4-w$。先在本轮采用的正域 $4-w>0$ 操作，外层变化率为 $r(4-w)^{r-1}$，还要乘内层对 $w$ 的变化率 $-1$，所以一阶为 $-r(4-w)^{r-1}$。求第二次时，常数 $-r$ 保留，幂的指数由 $r-1$ 再减1，内层的 $-1$ 也必须再乘一次。现在只把原净题的指数代入这条操作，写域、一阶和二阶；交稿后再给本轮核答。",
+          "studentPrompt": "② 题给 $w<4$，$u(w)=(4-w)^{\\frac13}$。写本题采用的域，并求一阶、二阶导数。",
+          "teacherAnswer": "保题给域 $w<4$；$u'(w)=-\\frac13(4-w)^{-2/3}$，$u''(w)=-\\frac29(4-w)^{-5/3}$。二阶的系数是 $(-1/3)(-2/3)(-1)=-2/9$，不是一阶导数的平方。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:rate-power-chain-second:o3",
+            "R5-TOOL:T03.base:rate-power-chain-second:o4"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-CHECKED",
+          "requiredPreviousGoalCheck": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        }
+      ],
+      "stageBudgetPolicy": "保现有单一付费stage及总分钟；分轮只分发送和冻结/反馈顺序，不再为轮次各建收费活动，不虚构实测子轮分钟。",
+      "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+      "projectionImplementation": {
+        "file": "排程/工具逐段角色投影.py",
+        "hook": "在result中为这两个activity附deliveryRounds；材料循环遇deliveryRounds时循环每轮teacherText/studentPrompt/teacherAnswer，禁用该任务顶层三个旧flat材料。",
+        "sourceRefPattern": "/tasks/{taskIndex}/deliveryRounds/{roundIndex}/{field}",
+        "materialIdentitySuffix": "原materialId后增加:goal-{n}；sequenceWithinPaidStage按本轮序号；付费owner和stageId不变。",
+        "answerGate": "本轮answer.requiresFrozenDraft必须是本轮writeFreezeMilestoneId；后轮教学须等前轮feedbackCompleteMilestoneId，不能用仅计划序号当实际已核。",
+        "aggregateFinalGate": "任务最终核齐/总冻结仍在末轮末尾形成；原输出键不改。父级原完整稿冻结不能在第一轮后自动变true。",
+        "rendererHook": "逐日实施稿将每轮作为一个完整小目标，显式打印交稿后停与核查后继续；不能展开顶层teacherText把两轮重新合成一条。",
+        "requiredReadback": [
+          "恰有两轮×三类角色、各引用本轮字段",
+          "旧顶层teacher/net/answer材料不再释放",
+          "原输出键并集相同且无重复",
+          "两轮间真实停点与相应冻结门",
+          "70/35原付费分钟及活动数量不变"
+        ]
+      }
+    },
+    {
+      "activityId": "TOOL:T03.base:product-quotient",
+      "costStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+      "unchangedMinutes": 35,
+      "originalTaskId": "R5-TOOL:T03.base:product-quotient",
+      "originalStudentPromptBefore": "求(3x²+2)(x−1)和(x²+2)/(x+1)的导数及x=1点值/定义域。",
+      "originalTeacherTextBefore": "乘积变化有两条来源，所以(uv)′=u′v+uv′，可先展开简单多项式回验；商由zv=u求导得到z′=(u′v−uv′)/v²，先排v=0。",
+      "originalTeacherAnswerBefore": "乘积9x²−6x+2，点1为5，全实域；商(x²+2x−2)/(x+1)²，点1为1/4，x≠−1。",
+      "requiredOutputsUnchanged": [
+        {
+          "key": "R5-TOOL:T03.base:product-quotient:o1",
+          "required": "乘积导数及点1值、定义域"
+        },
+        {
+          "key": "R5-TOOL:T03.base:product-quotient:o2",
+          "required": "商导数及点1值、分母非零域"
+        }
+      ],
+      "deliveryRounds": [
+        {
+          "roundId": "TOOL:T03.base:product-quotient#GOAL-1",
+          "goal": "两因子相乘时保留两条变化来源",
+          "sequenceWithinPaidStage": 0,
+          "teacherText": "这里的 $u(x),v(x)$ 都随 $x$ 变。乘积的求导规则是 $(uv)'=u'v+uv'$：第一项保留第二因子，第二项保留第一因子，两项相加；两因子都可导才这样用，不能把两导数直接相乘。\n本轮给的是多项式乘积，可以再把原式展开后逐项求导，作为同一结果的回验。先完成这个乘积函数的导数、点值和定义域，核清后再进入分母会变的情形。",
+          "studentPrompt": "求 $f(x)=(3x^2+2)(x-1)$ 的导数、导函数在 $x=1$ 处的值，以及原函数的定义域。",
+          "teacherAnswer": "导数为 $6x(x-1)+(3x^2+2)=9x^2-6x+2$，在 $x=1$ 为 $5$，定义域为全体实数；展开原函数后再求导可核同一结果。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:product-quotient:o1"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "requiredPreviousGoalCheck": null,
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        },
+        {
+          "roundId": "TOOL:T03.base:product-quotient#GOAL-2",
+          "goal": "由乘积关系得到商的导数，并先排零分母",
+          "sequenceWithinPaidStage": 1,
+          "teacherText": "令 $z=\\frac uv$，先要求 $v\\ne0$。把除法改写成 $zv=u$，用上一轮已经核过的乘积规则，得 $z'v+zv'=u'$。移项、除 $v$，再代回 $z=\\frac uv$，得到 $z'=\\frac{u'v-uv'}{v^2}$。\n这说明分子是两项相减，分母要平方；同时原分母不能为0。现在按原题只完成这个商函数，并代入同一个 $x=1$ 求点值。末轮再回看原工具要求的两函数结果是否都已齐全，不另重做一张题卷。",
+          "studentPrompt": "求 $g(x)=\\frac{x^2+2}{x+1}$ 的导数、导函数在 $x=1$ 处的值，以及原函数的定义域。",
+          "teacherAnswer": "导数为 $\\frac{2x(x+1)-(x^2+2)}{(x+1)^2}=\\frac{x^2+2x-2}{(x+1)^2}$，在 $x=1$ 为 $\\frac14$；原函数和导数均要求 $x\\ne-1$。",
+          "originalOutputKeys": [
+            "R5-TOOL:T03.base:product-quotient:o2"
+          ],
+          "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+          "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-CHECKED",
+          "requiredPreviousGoalCheck": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+          "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+          "actualResult": null
+        }
+      ],
+      "stageBudgetPolicy": "保现有单一付费stage及总分钟；分轮只分发送和冻结/反馈顺序，不再为轮次各建收费活动，不虚构实测子轮分钟。",
+      "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+      "projectionImplementation": {
+        "file": "排程/工具逐段角色投影.py",
+        "hook": "在result中为这两个activity附deliveryRounds；材料循环遇deliveryRounds时循环每轮teacherText/studentPrompt/teacherAnswer，禁用该任务顶层三个旧flat材料。",
+        "sourceRefPattern": "/tasks/{taskIndex}/deliveryRounds/{roundIndex}/{field}",
+        "materialIdentitySuffix": "原materialId后增加:goal-{n}；sequenceWithinPaidStage按本轮序号；付费owner和stageId不变。",
+        "answerGate": "本轮answer.requiresFrozenDraft必须是本轮writeFreezeMilestoneId；后轮教学须等前轮feedbackCompleteMilestoneId，不能用仅计划序号当实际已核。",
+        "aggregateFinalGate": "任务最终核齐/总冻结仍在末轮末尾形成；原输出键不改。父级原完整稿冻结不能在第一轮后自动变true。",
+        "rendererHook": "逐日实施稿将每轮作为一个完整小目标，显式打印交稿后停与核查后继续；不能展开顶层teacherText把两轮重新合成一条。",
+        "requiredReadback": [
+          "恰有两轮×三类角色、各引用本轮字段",
+          "旧顶层teacher/net/answer材料不再释放",
+          "原输出键并集相同且无重复",
+          "两轮间真实停点与相应冻结门",
+          "70/35原付费分钟及活动数量不变"
+        ]
+      }
+    }
+  ],
+  "formalStarted": false,
+  "studentFactsWritten": 0,
+  "rootLinearDerivativeClarification": "由差商补常数、变量、和差与固定倍数的可导条件，不增题/输出/收费。"
+}

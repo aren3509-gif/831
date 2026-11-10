@@ -1,0 +1,62 @@
+{
+  "key": "D24-WEAK",
+  "day": 24,
+  "originStageId": "R5-GE-W2#WRITE",
+  "beforeEventId": "R5-GE-W2#CHECK",
+  "localDraftMilestoneId": "RECOVERY:D24-WEAK#LOCAL-DRAFT",
+  "localStudentMaterialId": "R5-GE-W2#WRITE::conditional-D24-WEAK-local",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "R5-GE-W2#TEACH::conditional-D24-WEAK-locate",
+      "remainingMinutes": 0.5,
+      "concreteWork": "先核教师是否实际说明弱改善和局部非饱和，再定位缺失推理。"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "R5-GE-W2#TEACH::conditional-D24-WEAK-bridge",
+      "remainingMinutes": 2.5,
+      "concreteWork": "用预算剩余解释附近严格改善仍可负担。"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "R5-GE-W2#WRITE::conditional-D24-WEAK-local",
+      "remainingMinutes": 2.5,
+      "concreteWork": "撤提示写弱改善支出下界的反证，区分严格改善。"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "R5-GE-W2#WRITE::conditional-D24-WEAK-local",
+      "remainingMinutes": 0.25,
+      "concreteWork": "保存这次局部最终稿与帮助内容。"
+    },
+    {
+      "actionId": "check",
+      "materialId": "R5-GE-W2#CHECK::conditional-D24-WEAK-check",
+      "remainingMinutes": 1.25,
+      "concreteWork": "核附近改善的可负担性和两种支出符号。"
+    },
+    {
+      "actionId": "return",
+      "materialId": "R5-GE-W2#TEACH::conditional-D24-WEAK-return",
+      "remainingMinutes": 1,
+      "concreteWork": "回原总支出证明，与已正确可行生产上界相接。"
+    }
+  ],
+  "budgetSlotId": "R5:DAY:24:REPAIR",
+  "minutes": 8,
+  "eligibility": "仅“弱改善也不能更便宜”的预算松弛/局部非饱和依据卡住；原可行生产总价值上界、两定理方向/边界已有正确稿。若这些亦缺，不能把本局部证明当完整福利重教。",
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "overrun": "先保实际超耗/原稿；只能从同日剩余有价额度支付，否则停止并在30日内逐任务审定重排，不能提前算未来额度。没有足额或间隔可行方案就如实保范围欠账，不造完成。",
+  "defaultActivated": false,
+  "R6HistoricalFunding": {
+    "day": 24,
+    "budgetSlotId": "R5:DAY:24:REPAIR",
+    "sourceActivityId": null,
+    "activation": "真实稿诊断及教师准备检查→同锁CAS实际失败与审单→register预约当前日额外槽→六动作逐一begin/clock-observe/finish→局部可信冻结→本CID局部核答→真实返回稿CID关闭；不调用整原问recordAssessment。",
+    "status": null
+  },
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。",
+  "defaultActivatedMinutes": 0
+}

@@ -1,0 +1,26 @@
+# 原理示意图可重建源。只作定点复现，不是全项目生成器。
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+root = Path(__file__).resolve().parent
+font = Path('C:/Windows/Fonts/msyh.ttc')
+im = Image.new('RGB', (1500, 680), 'white')
+d = ImageDraw.Draw(im)
+def tx(x, y, text, size=34, color='#16324f'):
+    d.text((x, y), text, font=ImageFont.truetype(str(font), size), fill=color)
+tx(48,28,'当前少交税，为什么不一定增加终身资源？',44)
+tx(48,97,'前提：政府支出路径不变，家庭预见并承担未来税负，能适当借贷储蓄。',29,'#465568')
+d.rounded_rectangle((45,170,700,430),radius=18,fill='#eef4f8',outline='#305b86',width=3)
+d.rounded_rectangle((800,170,1455,430),radius=18,fill='#eef4f8',outline='#305b86',width=3)
+tx(75,195,'现在',40)
+tx(830,195,'未来',40)
+tx(75,268,'减税：当前少交 q 元',34)
+tx(75,330,'家庭多存 q 元，准备承担未来税负',30)
+tx(830,268,'政府为偿还债务筹税',34)
+tx(830,330,'新增税负折回今天：价值 q 元',30)
+d.line((705,290,790,290),fill='#305b86',width=6)
+d.polygon([(790,290),(772,279),(772,301)],fill='#305b86')
+d.rounded_rectangle((45,470,1455,600),radius=16,fill='#ffe000')
+tx(75,490,'按同一时点价值比较：当前减税 q − 未来新增税负现值 q = 0',35,'#222222')
+tx(75,545,'等价条件成立时：终身资源不变，消费不变。',34,'#222222')
+tx(48,626,'原理示意，非原卷图。未来名义税款含利息，不能直接当作 q 元。税收还须不扭曲行为等。',26,'#465568')
+im.save(root / '税收时点与终身资源.png')

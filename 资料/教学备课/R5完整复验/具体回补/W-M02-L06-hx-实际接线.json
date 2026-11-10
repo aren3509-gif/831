@@ -1,0 +1,73 @@
+{
+  "status": "R6条件补救已备；来源为当前当日池，未发生、未预约、未花费",
+  "originStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE",
+  "localDraftMilestoneId": "RECOVERY:W-M02-L06:HX#LOCAL-DRAFT",
+  "localStudentMaterialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE::conditional-hx-local",
+  "actions": [
+    {
+      "actionId": "locate",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN::conditional-hx-locate",
+      "remainingMinutes": 1,
+      "concreteWork": "用当前真实稿指出最早漏的是可行下界、缩束矛盾还是唯一性；不登记学生已失败"
+    },
+    {
+      "actionId": "bridge",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN::conditional-hx-bridge",
+      "remainingMinutes": 3.5,
+      "concreteWork": "用当前√xy/24元例子再接一般条件讲清同一笔钱为什么对应同一束"
+    },
+    {
+      "actionId": "rewrite",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE::conditional-hx-local",
+      "remainingMinutes": 2.5,
+      "concreteWork": "撤讲稿重写该断点完整依据"
+    },
+    {
+      "actionId": "freeze",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE::conditional-hx-local",
+      "remainingMinutes": 0.25,
+      "concreteWork": "保存本次真实消息/版本及帮助史，不能改签第一次原稿"
+    },
+    {
+      "actionId": "check",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE::conditional-hx-check",
+      "remainingMinutes": 2,
+      "concreteWork": "核条件、两次比较、矛盾和唯一性，指出本次仍缺哪行"
+    },
+    {
+      "actionId": "return",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN::conditional-hx-return",
+      "remainingMinutes": 1.25,
+      "concreteWork": "回原G4稿标x的第二输入e(p,ū)，补链式收入项和对应点；只改真实缺口，不重抄已正确Shephard证明"
+    },
+    {
+      "actionId": "response",
+      "materialId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN::conditional-hx-response",
+      "remainingMinutes": 2,
+      "concreteWork": "学生阅读反馈、说明疑点或实际课堂等待；超出如实停留和重排，不把等模型当教学"
+    }
+  ],
+  "budgetSlotId": "R5:DAY:07:REPAIR",
+  "day": 7,
+  "beforeEventId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
+  "minutes": 12.5,
+  "activation": "先核真实原稿最早断点及教师表达；同锁保存实际failure与checkpoint并核当日池未用未预约足额，审单预约后按原动作逐项begin/clock-observe/finish；绑定本次新稿冻结后核答，再返回原任务关闭。不能调用原宿主转配旧槽，不预造通过。",
+  "overrun": "实际超过本槽则先保超耗与原稿，按剩余日容量与真实后继重排；没有足额来源不得继续，不重置时钟。",
+  "formalStateWritten": false,
+  "R6HistoricalFunding": {
+    "day": 9,
+    "budgetSlotId": "TEACH:W-M02-L06#CURRENT-STUDENT-FEEDBACK-RESERVE",
+    "sourceActivityId": null,
+    "activation": [
+      "可信教师按实际原稿判定最早h=x依据缺口，保其他已正确行，先查题面与教师表达",
+      "同锁CAS保存真实failure/checkpoint与本次有价审单；不得照模板预填失败",
+      "register只从持久审单取CID；begin/finish逐动作记录实际clock与稿证据",
+      "写稿2.5和保存.25真实结束后freeze-continuation-local-draft绑定本CID与当前新消息",
+      "核答必须同CID局部稿已冻结；返回G4补真实链式缺口，旧正确Shephard行保留",
+      "close逐输出核本断点恢复及其余正确行的真实证据；只给恢复就绪，不给原问独立或保持；本局部结果不调用整G4的recordAssessment"
+    ],
+    "status": "仅审单模板；真实failureId/原稿/消息/教师问题判读/日期/修订签名必须课堂生成，不是实际失败"
+  },
+  "failureBoundary": "仅原eligibility所列局部断点；更早或复合缺口另核。若当日池已花或不足，保存实际未完并审30日内未开始任务的具体去向，未审定不推进依赖课，不自动延长。",
+  "defaultActivatedMinutes": 0
+}

@@ -1,0 +1,134 @@
+{
+  "status": "当前条件回补材料；安装及准备身份按当前清单与准入核定，激活须有真实原稿和已付时段；不是学生已失败或个人用时已实测",
+  "key": "D30-IS-TAX-WHOLE",
+  "day": 30,
+  "minutes": 25,
+  "scopeId": "index-2024-macro-2:scope-1",
+  "parentId": "index-2024-macro-2",
+  "outputKeys": [
+    "index-2024-macro-2:scope-1:o1",
+    "index-2024-macro-2:scope-1:o2"
+  ],
+  "outputs": [
+    {
+      "key": "index-2024-macro-2:scope-1:o1",
+      "required": "IS曲线更陡峭还是更平缓的比较结论"
+    },
+    {
+      "key": "index-2024-macro-2:scope-1:o2",
+      "required": "两种税收设定下IS斜率及共同局部比较口径"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "jsonPointer": "/members/156",
+      "sha256": "a5b859b8705ddbf8c9e2dc40cfd5afc6a85b4ab372a2c671793e99dc8405a5dc",
+      "valueSHA256": "98394dba721837403a6f231e0eec5b972c1c6a24d15b7b08d084910b7e87812c",
+      "hashEncoding": "UTF8 ensure_ascii=False/sort_keys/compact JSON"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "jsonPointer": "/answers/index-2024-macro-2:scope-1",
+      "sha256": "bb7d724ee9b11addd1326c9d0b8822c1150c5299db827bad06e3feccf1fd56a9",
+      "valueSHA256": "44175ad292bd80ed3a8614013fab88b37a9cdd3d589fd89308d40fa9bdf4fafe",
+      "hashEncoding": "UTF8 ensure_ascii=False/sort_keys/compact JSON"
+    }
+  ],
+  "eligibility": "前期已经实际完整首做本原问；在当前C1实际完整稿核答（现计划第26天）或同问复验中发现税后收入链、两斜率或陡缓比较需要重新讲清。本次保原问题面/全部输出，独立程度按本次已受5分钟帮助记录；更早的求导/局部变化含义尚未成立时，25分钟不足承诺整个前置重新教学。",
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 0.5,
+      "action": "先核教师发送与旧稿，再确认本次实际最早错误。",
+      "content": "核实际旧稿是漏T′、移项符号错，还是混淆负斜率与绝对值；原题、图轴与税收导数是否在教师实际发送中完整。教师准备漏项先修，不记为学生能力失败。"
+    },
+    {
+      "id": "bridge",
+      "minutes": 5,
+      "action": "完整重接税后收入链、两种均衡微分与共同局部比较。",
+      "content": "这题的横轴是收入 $Y$，纵轴是利率 $i$。沿 IS 曲线移动，是让商品市场等式仍成立；政府购买 $G$ 保持不变。我们在共同的局部基点比较两种税制，把消费对税后收入的导数暂记为 $c\\in(0,1)$，投资对利率的导数记为 $b<0$。比较时这两个数相同，才可单看税制的作用。\n\n先拆税后收入这个内层量。外生税收不随本次 $Y$ 改变，故 $d(Y-T)=dY$。若税收是 $T(Y)$，收入变化还会带来 $dT=T'(Y)dY$，因此\n$$d(Y-T(Y))=(1-T')dY.$$\n消费再随这个税后收入变化，所以 $dC=c(1-T')dY$。题目只给 $T'>0$，没有给 $T'<1$；这里不能先声称税后收入一定上升。\n\n外生税时，商品市场两边微分得到 $dY=c\\,dY+b\\,di$。把收入项移到一边：$(1-c)dY=b\\,di$，所以纵轴对横轴的斜率是\n$$\\left.\\frac{di}{dY}\\right|_{\\text{外生税}}=\\frac{1-c}{b}<0.$$\n现在只把消费反馈改为刚才算出的 $c(1-T')dY$；投资项仍是 $b\\,di$，于是 $[1-c(1-T')]dY=b\\,di$，得到\n$$\\left.\\frac{di}{dY}\\right|_{\\text{内生税}}=\\frac{1-c+cT'}{b}<0.$$\n原题已给这个分子为正，分母仍为负。\n\n最后比较陡峭度要看绝对值，不是看负数谁更大。新分子比旧分子多 $cT'>0$；在相同负分母 $b$ 下，绝对斜率多 $\\frac{cT'}{-b}>0$，所以内生税的 IS 更陡。条件是同一局部的 $c,b$；不同均衡点的边际反应若也变了，不能只凭税制名字比较整条非线性曲线。现在撤掉这些步骤，回原题独立整理本次完整答卷。",
+      "planningParts": [
+        {
+          "minutes": 0.75,
+          "action": "图轴/固定G/共同局部c,b"
+        },
+        {
+          "minutes": 1,
+          "action": "两种税后收入变化及T′域"
+        },
+        {
+          "minutes": 1.25,
+          "action": "外生税商品均衡与斜率"
+        },
+        {
+          "minutes": 1.25,
+          "action": "内生税替换消费反馈与斜率"
+        },
+        {
+          "minutes": 0.75,
+          "action": "绝对值差/共同局部边界"
+        }
+      ]
+    },
+    {
+      "id": "rewrite",
+      "minutes": 12,
+      "action": "撤掉桥稿，按完整原题另交本次最终全稿；不拿局部补句充整问。",
+      "content": "传统 IS 曲线由 $Y=C(Y-T)+I(i)+G$ 给出，其中 $0<C'(Y-T)<1$、$I'(i)<0$，税收 $T$ 外生给定。现在改为 $T=T(Y)$，且 $T'(Y)>0$、$1-C'(Y-T)(1-T'(Y))>0$。\n\n$T(Y)$ 的增加相比于税收外生给定的情况，IS 曲线变得更陡峭还是变得更平缓了？请交完整原问答卷。"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.5,
+      "action": "保存本次完整原问原稿、实际消息、版本及帮助史；旧C1或旧原问稿保留不覆盖。"
+    },
+    {
+      "id": "check",
+      "minutes": 7,
+      "action": "逐输出核条件、两微分及结论，按实际错点反馈并收口。",
+      "content": "取横轴 $Y$、纵轴 $i$，固定 $G$，在共同局部基点记 $c=C'(Y-T)\\in(0,1)$、$b=I'(i)<0$。税收外生时全微分为 $dY=c\\,dY+b\\,di$，故\n$$\\frac{di}{dY}=\\frac{1-c}{b}<0.$$\n\n改为 $T=T(Y)$ 且 $T'>0$，先有 $d(Y-T(Y))=(1-T')dY$，再用链式法则得 $dC=c(1-T')dY$。商品市场变为 $[1-c(1-T')]dY=b\\,di$，所以\n$$\\frac{di}{dY}=\\frac{1-c+cT'}{b}<0.$$\n原题给分子为正，分母为负。\n\n在相同 $c,b$ 下，新斜率绝对值比旧值多 $\\frac{cT'}{-b}>0$，因而 IS 更陡峭。税收随收入增加削弱消费反馈；$T'\\ge1$ 时该反馈可为零或转负，不能把税后收入必上升当普遍理由。给定利率下降带来的同一投资增加，收入扩张较小。不同均衡点的 $c,b$ 可能变化，不能不加限制声称两条非线性曲线全域同样排序；若交换坐标，斜率需取倒数。",
+      "planningParts": [
+        {
+          "minutes": 1,
+          "action": "读实际新稿并核条件/轴/比较口径"
+        },
+        {
+          "minutes": 2,
+          "action": "逐行核两微分/链式/负分母"
+        },
+        {
+          "minutes": 1.5,
+          "action": "核绝对斜率与两输出"
+        },
+        {
+          "minutes": 2,
+          "action": "按实际新稿处理一处短错并让学生回改解释"
+        },
+        {
+          "minutes": 0.5,
+          "action": "用实际稿收口：先税后收入链，再两斜率，再绝对值"
+        }
+      ]
+    }
+  ],
+  "funding": {
+    "budgetSlotId": "R5:DAY:30:REPAIR",
+    "requestedConditionalMinutes": 25,
+    "defaultActivatedMinutes": 0,
+    "source": "当前当日公共有价池；须未花未预约足额，不加总占用；原宿主空槽已撤销"
+  },
+  "evidenceBoundary": "本次完整稿只能授真实已核的受助后重建结果；不能将刚讲后同稿自动授延迟保持或未见迁移。既有首次/保持记录不改写，C1另一原问仍独立判断。",
+  "overrun": "实际等待、读写、冻结和反馈全部进入总占用；超过25或仍不通过时保原稿与具体未完，不造完成、不默认D31。最终收口只能在实际30日剩余中有明确合法重排后继续；准备不承诺无限失败完成。",
+  "studentFactsWritten": false,
+  "historicalGenerationStatus": "末日25分钟完整原问回补内容候选；日期槽和实际跨日激活尚待闭合",
+  "historicalFormalSourceWritten": false,
+  "R6HistoricalFundingMetadata": {
+    "day": 30,
+    "funding": {
+      "budgetSlotId": "R5:DAY:30:REPAIR",
+      "requestedConditionalMinutes": 25,
+      "defaultActivatedMinutes": 0,
+      "source": "当前D30额外槽28分钟内安排本项条件回补25分钟；默认不激活，须据真实未用容量和原稿审单，不另加总占用"
+    }
+  }
+}
