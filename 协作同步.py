@@ -141,6 +141,14 @@ def check():
 SESSION_FILE = git_dir() / '831-teaching-session'
 
 
+def print_brief():
+    """领取授课权后自动打印开课简报（第一行之后），新会话不必另记一条命令。"""
+    if (ROOT / '开课简报.py').is_file():
+        p = subprocess.run([sys.executable, '-B', '开课简报.py'], cwd=ROOT, capture_output=True, text=True)
+        demand(p.returncode == 0, '开课简报生成失败；先诊断，不要凭记忆开讲。' + p.stderr[-300:])
+        print('\n' + p.stdout)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
@@ -172,6 +180,8 @@ def main():
         if not args.actor or mine(lock, args.actor):
             print(json.dumps(dict(passed=True, base=base, nextBase=base, checks=count, lock=public(lock),
                                   heldByThisSession=bool(args.actor)), ensure_ascii=False))
+            if args.actor:
+                print_brief()
             return
         if holder:
             demand(bool(args.takeover.strip()),
@@ -195,6 +205,7 @@ def main():
         commit = push_and_readback()
         print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
                               heldByThisSession=True), ensure_ascii=False))
+        print_brief()
         return
     # save
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
