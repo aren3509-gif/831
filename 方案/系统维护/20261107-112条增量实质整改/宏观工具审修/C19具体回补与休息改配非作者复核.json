@@ -1,0 +1,141 @@
+{
+  "status": "限定非作者内容/动作复核完成；未实测，不批准全日容量或实际路由安装",
+  "candidate": {
+    "file": "D:/ChatGPT/831手册/带学系统/方案/系统维护/20261107-112条增量实质整改/负荷与运行核查/C19具体回补与休息改配候选.json",
+    "sha256": "625b6c39909398cb2cc13fc4fd49d3e83a41143e912e1b8db64261acc7a0f84a"
+  },
+  "readRange": "完整读取候选全部字段；实读三段实际teacher/net/key，回读已审C19 R4原任务三角色确认只回补h=x断点并返回既有链式推导",
+  "exactContent": [
+    {
+      "pointer": "/actions/1/content",
+      "role": "teacher",
+      "value": "先回到本课已经算出的同一例子：效用是√(xy)，价格是(1,4)，要达到效用6，最低支出24，补偿束(12,3)。现在把24元当作普通预算。这个束本来就在预算内且达到6，所以普通最优效用至少是6。若另有一个花费不超过24元、效用严格大于6的束，把两个数量同时乘一个略小于1的数，连续性保证缩小后仍达到6；正价格及正支出使花费严格低于24。这样就与24是达到6的最低支出矛盾。因此普通最优效用恰好是6；补偿束同样达到它，普通最优唯一便使两束相同。一般题也是同一件事：在非负消费域、正价格、连续效用、正内点和正支出、给定目标绑定且需求唯一的当前条件下，用最低支出e(p,ū)当预算，得到h(p,ū)=x(p,e(p,ū))。先讲“同一笔最低钱恰能达到同一目标”，再回到两层输入；此处不必重新推整个Shephard式。",
+      "valueSHA256": "9250a860f6c69432417f658749db8f1c1af21e46d9da1724dd84876be117c477",
+      "hashEncoding": "UTF8原字符串"
+    },
+    {
+      "pointer": "/actions/2/content",
+      "role": "student",
+      "value": "给非负消费域、正价格、连续效用、正支出、正内点且唯一的普通需求与补偿需求，补偿目标ū绑定。令m等于达到ū的最低支出e(p,ū)。说明为什么这一普通预算下的普通最优束与补偿最优束相同，写全本次结论所用条件和理由。撤去刚才讲稿后只交这个断点的完整说明。",
+      "valueSHA256": "90c8352b69126ba7c1b6ab30210a185b872f65ff48469a1f3edc2f9923bb3231",
+      "hashEncoding": "UTF8原字符串"
+    },
+    {
+      "pointer": "/actions/4/content",
+      "role": "teacher-after-freeze",
+      "value": "补偿束以支出m达到ū，故普通最高效用至少ū。若普通可行束带来严格更高效用，连续性使它稍同比缩小仍达到ū；正价格、正支出与非负消费保证缩小束花费更低，违背e最小。故最高效用等于ū，补偿束亦为该预算普通最优，唯一性给两束相同。必须检查“严格更高→稍缩小仍达标”和“少花钱”两步；不能把h=x直接当定义。",
+      "valueSHA256": "64b1b6811a2670597bf69aae4037ba328b0e0a7d32510499c663593b0d520850",
+      "hashEncoding": "UTF8原字符串"
+    }
+  ],
+  "mathCheck": [
+    "sqrt(xy)=6、p=(1,4)：支出x+4y≥4sqrt(xy)=24，等号x=4y，故h=(12,3)、e=24，数值正确。",
+    "补偿束以m=e达目标，故普通最优效用至少目标；假设严格更高，连续性允许同比稍缩小仍达标，非负消费域保可行、正价格与正支出保严格少花钱，从而矛盾；普通最优唯一性才推出束相同。该段未把h=x当定义。",
+    "当前返回只恢复x的第二输入e及链式收入项、对应点；原G4的Shephard两次比较和其它已正确行不再重抄。一般微分条件来自原G4，回补未增加未教模型。"
+  ],
+  "netBoundary": "净题给足本轮条件且只问断点依据；未附缩束步骤/推导答案。teacher-after-freeze的核答必须绑定本次局部撤提示稿，不覆盖第一次原稿或帮助史。",
+  "actions": [
+    {
+      "id": "locate",
+      "minutes": 1,
+      "role": "teacher-review",
+      "assessment": "与已约定的具体局部回补动作一致"
+    },
+    {
+      "id": "bridge",
+      "minutes": 3.5,
+      "role": "teacher",
+      "assessment": "3.5分钟重讲已教数例→同目标最低钱→缩束矛盾→唯一性，当前范围正常点估可用"
+    },
+    {
+      "id": "rewrite",
+      "minutes": 2.5,
+      "role": "student",
+      "assessment": "2.5分钟只写同一断点的完整局部理由，不重做全课；不可保证首次必成或当实测"
+    },
+    {
+      "id": "freeze",
+      "minutes": 0.25,
+      "role": "trusted-submit",
+      "assessment": "与已约定的具体局部回补动作一致"
+    },
+    {
+      "id": "check",
+      "minutes": 2,
+      "role": "teacher-after-freeze",
+      "assessment": "与已约定的具体局部回补动作一致"
+    },
+    {
+      "id": "return",
+      "minutes": 1.25,
+      "role": "student-then-teacher",
+      "assessment": "1.25分钟只在真实原G4稿补缺口并回链式收入项；若原稿另缺Shephard证明须另付费回补，不吞入本分钟"
+    },
+    {
+      "id": "response",
+      "minutes": 2,
+      "role": "student-feedback-and-wait",
+      "assessment": "与已约定的具体局部回补动作一致"
+    }
+  ],
+  "costCheck": {
+    "sumActions": 12.5,
+    "normalKept": 46,
+    "retainedHost": 58.5,
+    "sameDayNecessaryBreak": 13.25,
+    "partitionTotal": 71.75,
+    "noActualConsumptionClaim": true,
+    "noCompletedStudentResult": true,
+    "overrun": "所有课堂等待均计300总占用；12.5仅一条规划回补，不保证一次恢复；超出须保真实欠项并用明确付费余量/30日内重排。"
+  },
+  "installationDependencies": [
+    "实际G4原稿缺h=x依据时启用；先查教师缺步，不能以课堂作系统准备试验。",
+    "将局部净题、实际提交/冻结、核答及返回G4绑定到本次帮助史；不能仅写description便称运行闭合。",
+    "13.25必须落本日已付必要休息，与本课剩12.5及正常46同笔核对，不可再作为已节省机动重复算。"
+  ],
+  "sourceOriginalTask": {
+    "courseIndex": 19,
+    "segmentIndex": 3,
+    "lessonId": "W-M02-L06",
+    "roles": {
+      "teacher": {
+        "value": "现在另给一般可微内点条件：正价格、同一效用目标ū，支出最小值及唯一需求连续可微，效用目标绑定。先证明价格提高一点时最低支出为何按该商品补偿数量变化。\n设只把第j价加t，旧补偿束在新价格下仍达同一效用，所以 $e(p+te_j,\\bar u)\\le e(p,\\bar u)+t h_j(p,\\bar u)$。反过来，新最省束在旧价格下也可行，所以 $e(p,\\bar u)\\le e(p+te_j,\\bar u)-t h_j(p+te_j,\\bar u)$。t>0时除t，得到支出差商夹在新旧hⱼ之间；t<0不等号反向但极限相同。由连续性，$e_{p_j}=h_j$。这是两次可行比较的结果，不是凭名称报公式。\n为什么最低支出m=e(p,ū)下的普通最优束就是补偿束？这里还用消费非负、效用连续、最优束为正内点及支出正。若这笔钱能买到效用严格高于ū的束，把该束每种数量都稍减同一比例，连续性保证仍达到ū，却在正价格下花更少，与最低支出矛盾。因此这笔钱的最高效用恰为ū；补偿束也达到它，普通最优的唯一性使两束相同，得到 $h_i(p,\\bar u)=x_i(p,e(p,\\bar u))$。固定ū对pⱼ求导，右边价格直接变、内部钱数也变：\n$$h_{i,p_j}=x_{i,p_j}+x_{i,m}e_{p_j}=x_{i,p_j}+x_{i,m}h_j.$$\n在对应点hⱼ=xⱼ，移项即 $x_{i,p_j}=h_{i,p_j}-x_jx_{i,m}$。每项均在同一价格及对应m,u处取值；普通价格偏导固定m，补偿价格偏导固定u。收入效应乘的是涨价商品j的数量xⱼ，不能任意改成xᵢ。",
+        "sha256": "a6319a97a5fb54f3ed980987fbfa8e49ad4fcd671f490faa90e73b2bfcf7545a",
+        "hashEncoding": "UTF8原字符串",
+        "source": {
+          "file": "D:/ChatGPT/831手册/带学系统/方案/系统维护/20261107-112条增量实质整改/微观审修/剩余主课实际三角色修稿候选.json",
+          "sha256": "5725165d8d55fc86640478dd64e0e00598c7a89339dc3aa363669846ec90d961",
+          "jsonPointer": "/rows/35/after",
+          "targetPointer": "/lessons/19/segments/3/say"
+        },
+        "readMode": "本轮最终增量逐字新读"
+      },
+      "net": {
+        "value": "给非负消费域、连续效用、正价格、固定效用目标和正支出，普通需求x(p,m)、补偿需求h(p,ū)与支出e(p,ū)存在唯一连续可微解，解为正内点、目标绑定且约束正则。证明普通需求对pⱼ的偏导怎样由补偿需求价格偏导和收入效应表示，给必要中间依据并标求值对应点。",
+        "sha256": "b6c4d2d2ccbf315cc2fa3496d64eebf027605c8a81bc0f785adbda0c722919cb",
+        "hashEncoding": "UTF8原字符串",
+        "source": {
+          "file": "D:/ChatGPT/831手册/带学系统/方案/系统维护/20261107-112条增量实质整改/微观审修/剩余主课实际三角色修稿候选.json",
+          "sha256": "5725165d8d55fc86640478dd64e0e00598c7a89339dc3aa363669846ec90d961",
+          "jsonPointer": "/rows/37/after",
+          "targetPointer": "/lessons/19/segments/3/currentGoalStudentPrompt"
+        },
+        "readMode": "本轮最终增量逐字新读"
+      },
+      "key": {
+        "value": "两最小支出比较夹住差商，得 $e_{p_j}=h_j$。若同一最低支出可买到更高效用束，连续性使稍同比缩小仍达标却花更少，矛盾；唯一性给 $h_i=x_i(p,e)$。链式得 $h_{i,p_j}=x_{i,p_j}+x_{i,m}h_j$，故 $x_{i,p_j}=h_{i,p_j}-x_jx_{i,m}$。m=e(p,ū)，ū=V(p,m)，普通偏导固定m、补偿偏导固定ū；乘j商品量。两比较须同一目标可行。全课回收：先分普通给钱与补偿给效用，再按原√刻度求三点；以同效用段和同价格段拼有限变化；一般同点链式给Slutsky，有限差不能直接冒局部偏导。",
+        "sha256": "20ccd9e36e4de989fe926fb8f1f7d31babc930b8118b72186826b356f796e9db",
+        "hashEncoding": "UTF8原字符串",
+        "source": {
+          "file": "D:/ChatGPT/831手册/带学系统/方案/系统维护/20261107-112条增量实质整改/微观审修/剩余主课实际三角色修稿候选.json",
+          "sha256": "5725165d8d55fc86640478dd64e0e00598c7a89339dc3aa363669846ec90d961",
+          "jsonPointer": "/rows/39/after",
+          "targetPointer": "/lessons/19/segments/3/currentGoalTeacherAnswer"
+        },
+        "readMode": "本轮最终增量逐字新读"
+      }
+    }
+  },
+  "formalSourceWritten": false,
+  "studentFactsWritten": false
+}

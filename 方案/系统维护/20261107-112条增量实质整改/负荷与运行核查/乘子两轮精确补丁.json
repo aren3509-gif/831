@@ -1,0 +1,1342 @@
+{
+  "status": "候选已具体化；待非作者运行/身份审查和主控采纳；非正式安装",
+  "formalSourceModified": false,
+  "studentStateModified": false,
+  "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+  "sourceFiles": {
+    "资料/教学备课/R5完整复验/工具逐段发送投影.json": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+    "方案/课堂执行/已审课堂活动登记R5.json": "e4de3d514afdef7a460869fbd4d6cae577412741291e6c3126ca4defa9d50ac9",
+    "资料/教学备课/R5完整复验/活动与子阶段登记.json": "e4de3d514afdef7a460869fbd4d6cae577412741291e6c3126ca4defa9d50ac9",
+    "资料/教学备课/逐日分包与规范答卷释放.json": "fc6c0820e2696ae2c63831cddd38200aa82aa0a265b2a77c39ec02d63e23bf9d",
+    "资料/教学备课/逐日实施稿/第07天.md": "7bab25a755c9566e7537096ce5b0d23f19b4922fc3da9cca1fc40cffdb2f3d88"
+  },
+  "beforeAfter": [
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "selector": "activities.activityId=TOOL:T05.multiplier",
+      "before": {
+        "activityId": "TOOL:T05.multiplier",
+        "ownerActivityId": "TOOL:T05.multiplier",
+        "day": 7,
+        "order": 5,
+        "minutes": 40,
+        "kind": "tool",
+        "netMinuteRange": [
+          125,
+          165
+        ],
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+            "jsonPointer": "/days/6/activities/4",
+            "sha256": "fc6c0820e2696ae2c63831cddd38200aa82aa0a265b2a77c39ec02d63e23bf9d",
+            "valueSHA256": "331e5f9fa49fd59dd3926f03cd3f7f9f0a24715586fd8fa1910009dc02c73fab",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "现行R4活动归属，日期和旧文本不作R5批准"
+          },
+          {
+            "file": "资料/教学备课/工具就地实施候选.json",
+            "jsonPointer": "/cards/20",
+            "sha256": "5d4d3a65694bda66b536ba48317c1ce7da83b40e70897a978bd4a61255b581e8",
+            "valueSHA256": "54ed53bc4ca4c98d0e9d76b6ffd3bb3ae8fd3a6e70fec278980bc78837d533fc",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "当前实际工具维护源；带分段ID时仅取本段，不重复整卡"
+          }
+        ],
+        "prerequisites": [
+          {
+            "id": "TOOL:T05.base:closed-candidates",
+            "gapDays": 0
+          },
+          {
+            "id": "TOOL:T04.base",
+            "gapDays": 0
+          }
+        ],
+        "stages": [
+          {
+            "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+            "kind": "teach-write-freeze-check-tool",
+            "minutes": 40,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              0,
+              40
+            ],
+            "netMinuteRange": [
+              125,
+              165
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.base:closed-candidates",
+                "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+              },
+              {
+                "stageId": "TOOL:T04.base#CURRENT-COMPLETE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T04.base",
+                "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+              }
+            ],
+            "title": "在已知严格正价格、m>0下，自编最大√(xy)、x,y≥0、x+y≤m",
+            "actualEvidence": null,
+            "phaseAccounting": "原工具点估含本part完整讲解、净题和核答；未凭空假造写核拆分分钟，实际各阶段计时并保完整输出。"
+          }
+        ],
+        "actualEvidence": null
+      },
+      "after": {
+        "activityId": "TOOL:T05.multiplier",
+        "ownerActivityId": "TOOL:T05.multiplier",
+        "day": 7,
+        "order": 5,
+        "minutes": 40,
+        "kind": "tool",
+        "netMinuteRange": [
+          125,
+          165
+        ],
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+            "jsonPointer": "/days/6/activities/4",
+            "sha256": "f632b30a3b311ed7949f8e8d3e972bed48259248783860322342b7ceae395573",
+            "valueSHA256": "8392c2e0ed51e660947613346b5f28000d0b97a8073278a9b455e54605b01013",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+            "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\逐日分包与规范答卷释放.json"
+          },
+          {
+            "file": "资料/教学备课/工具就地实施候选.json",
+            "jsonPointer": "/cards/20",
+            "sha256": "5d4d3a65694bda66b536ba48317c1ce7da83b40e70897a978bd4a61255b581e8",
+            "valueSHA256": "54ed53bc4ca4c98d0e9d76b6ffd3bb3ae8fd3a6e70fec278980bc78837d533fc",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "当前实际工具维护源；带分段ID时仅取本段，不重复整卡"
+          }
+        ],
+        "prerequisites": [
+          {
+            "id": "TOOL:T05.base:closed-candidates",
+            "gapDays": 0
+          },
+          {
+            "id": "TOOL:T04.base",
+            "gapDays": 0
+          }
+        ],
+        "stages": [
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#TEACH",
+            "kind": "teach-demonstrate",
+            "minutes": 9,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              0,
+              9
+            ],
+            "netMinuteRange": [
+              125,
+              134
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0/teacherText",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "2040783e175ba1598a7b6ecf76da5ce45ca8f86396ecb3b2f1e9244f77fb3d81",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.base:closed-candidates",
+                "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+              },
+              {
+                "stageId": "TOOL:T04.base#CURRENT-COMPLETE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T04.base",
+                "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+              }
+            ],
+            "title": "说明内点及沿预算线调整的依据，列辅助式并求可行候选：TEACH",
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#WRITE",
+            "kind": "complete-learning-task-write",
+            "minutes": 4,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              9,
+              13
+            ],
+            "netMinuteRange": [
+              134,
+              138
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0/studentPrompt",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "e5f75533b392cdc232366d9f22a3de1af6eb10e0950523277b3a33ad7112fe30",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R1#TEACH",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "说明内点及沿预算线调整的依据，列辅助式并求可行候选：WRITE",
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#FREEZE",
+            "kind": "freeze-draft",
+            "minutes": 0.5,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              13,
+              13.5
+            ],
+            "netMinuteRange": [
+              138,
+              138.5
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "126a7adcd6b986f13c0741f3b0f53b89dec95f2afd52fcacb92544dc39aae2b4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R1#WRITE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "说明内点及沿预算线调整的依据，列辅助式并求可行候选：FREEZE",
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。",
+            "actualAction": "保存本轮真实完整原稿、版本和帮助程度；原稿未交齐不得记已冻结。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#CHECK",
+            "kind": "learning-task-feedback-framework",
+            "minutes": 2,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              13.5,
+              15.5
+            ],
+            "netMinuteRange": [
+              138.5,
+              140.5
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0/teacherAnswer",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "28c3e05fcd9c195d0fc9167307c6b0b75d70023fa469e7d048e1cebd42948659",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R1#FREEZE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "说明内点及沿预算线调整的依据，列辅助式并求可行候选：CHECK",
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#TEACH",
+            "kind": "teach-demonstrate",
+            "minutes": 9,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              15.5,
+              24.5
+            ],
+            "netMinuteRange": [
+              140.5,
+              149.5
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1/teacherText",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "adb5391268b3fe61fc80a6f6e12dc8176c26684cad8b128efa553bb5ebd10106",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R1#CHECK",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出：TEACH",
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#WRITE",
+            "kind": "complete-learning-task-write",
+            "minutes": 10,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              24.5,
+              34.5
+            ],
+            "netMinuteRange": [
+              149.5,
+              159.5
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1/studentPrompt",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "06d6219434a05ff7ca3b18f5feedf136edfd623dbe9a9cc69cd29beedfc251ab",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R2#TEACH",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出：WRITE",
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#FREEZE",
+            "kind": "freeze-draft",
+            "minutes": 0.5,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              34.5,
+              35.0
+            ],
+            "netMinuteRange": [
+              159.5,
+              160.0
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "69b53f4f5e61608d75adb0d3c67d49e323337a6e261f52094e87b29962cd7cb2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R2#WRITE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出：FREEZE",
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。",
+            "actualAction": "保存本轮真实完整原稿、版本和帮助程度；原稿未交齐不得记已冻结。"
+          },
+          {
+            "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+            "kind": "learning-task-feedback-framework",
+            "minutes": 4,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              35.0,
+              39.0
+            ],
+            "netMinuteRange": [
+              160.0,
+              164.0
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [
+              "R5-TOOL:T05.multiplier"
+            ],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1/teacherAnswer",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "b82188cf452b6694c93e2fa36451b44a34d070a343cebbbc69a7cbd1790beab0",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "R5-TOOL:T05.multiplier:R2#FREEZE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出：CHECK",
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。"
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#RESERVE",
+            "kind": "in-activity-contingency",
+            "minutes": 1,
+            "ownerActivityId": "TOOL:T05.multiplier",
+            "day": 7,
+            "activityOrder": 5,
+            "relativeMinuteRange": [
+              39.0,
+              40.0
+            ],
+            "netMinuteRange": [
+              164.0,
+              165.0
+            ],
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "69b53f4f5e61608d75adb0d3c67d49e323337a6e261f52094e87b29962cd7cb2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "prerequisites": [
+              {
+                "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+                "minGapDays": 0,
+                "activityId": "TOOL:T05.multiplier",
+                "reason": "同一付费工具按真实前段完成再推进；首轮不冒整工具"
+              }
+            ],
+            "title": "完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出：RESERVE",
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "actualEvidence": null,
+            "phaseAccounting": "40分钟中唯一付费片段；前轮示范不代替后轮原净题。短休须另在每日300总窗口内明确占位。",
+            "actualAction": "本工具必要阅读、原位订正或重接手；未用不得预记已耗或已节省。"
+          }
+        ],
+        "actualEvidence": null,
+        "phaseAccounting": "R1引导15.5＋R2原净题完整24.5；阶段不重复收费，完成R1不授T20整工具。"
+      }
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "selector": "learningTasks.taskId=R5-TOOL:T05.multiplier",
+      "before": {
+        "taskId": "R5-TOOL:T05.multiplier",
+        "outputKeys": [
+          "R5-TOOL:T05.multiplier:o1",
+          "R5-TOOL:T05.multiplier:o2",
+          "R5-TOOL:T05.multiplier:o3",
+          "R5-TOOL:T05.multiplier:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-TOOL:T05.multiplier:o1",
+            "required": "最优两数量和原刻度V"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:o2",
+            "required": "既定辅助式下λ"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:o3",
+            "required": "全可行域最优依据及达到条件"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:o4",
+            "required": "改约束符号时μ与λ关系及经济价值解释"
+          }
+        ],
+        "comparisonTargetScopeIds": [],
+        "writeStageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+        "freezeStageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+        "freezeMilestoneId": "TOOL:T05.multiplier#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+        "checkStageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+        "costOwner": "TOOL:T05.multiplier",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+            "jsonPointer": "/tasks/19",
+            "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+            "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+            "publicationRequired": true
+          }
+        ],
+        "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+        "actualResult": null,
+        "plannedDay": 7
+      },
+      "after": {
+        "taskId": "R5-TOOL:T05.multiplier",
+        "outputKeys": [
+          "R5-TOOL:T05.multiplier:o1",
+          "R5-TOOL:T05.multiplier:o2",
+          "R5-TOOL:T05.multiplier:o3",
+          "R5-TOOL:T05.multiplier:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-TOOL:T05.multiplier:o1",
+            "required": "最优两数量和原刻度V"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:o2",
+            "required": "既定辅助式下λ"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:o3",
+            "required": "全可行域最优依据及达到条件"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:o4",
+            "required": "改约束符号时μ与λ关系及经济价值解释"
+          }
+        ],
+        "comparisonTargetScopeIds": [],
+        "writeStageId": "R5-TOOL:T05.multiplier:R2#WRITE",
+        "freezeStageId": "R5-TOOL:T05.multiplier:R2#FREEZE",
+        "freezeMilestoneId": "R5-TOOL:T05.multiplier:R2#FREEZE#END-FROZEN",
+        "checkStageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+        "costOwner": "TOOL:T05.multiplier",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+            "jsonPointer": "/tasks/19/deliveryRounds/1",
+            "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+            "valueSHA256": "69b53f4f5e61608d75adb0d3c67d49e323337a6e261f52094e87b29962cd7cb2",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+            "publicationRequired": true
+          }
+        ],
+        "identity": "原工具四输出全部保留；示范接手另记，不冒原问/延迟保持/未见迁移",
+        "actualResult": null,
+        "plannedDay": 7
+      }
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "selector": "learningTasks.taskId=R5-TOOL:T05.multiplier:GUIDED-EXAMPLE",
+      "before": null,
+      "after": {
+        "taskId": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE",
+        "outputKeys": [
+          "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o1",
+          "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o2",
+          "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o3",
+          "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o1",
+            "required": "正可行点排除零效用边界，余钱可改进说明预算用满"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o2",
+            "required": "由已建立两边际式和预算联立求本例候选x=y=5"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o3",
+            "required": "本例原U=10与指定辅助式lambda=1分别代回核对"
+          },
+          {
+            "key": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE:o4",
+            "required": "说明仅得必要条件候选，尚未证明全局最大"
+          }
+        ],
+        "comparisonTargetScopeIds": [],
+        "costOwner": "TOOL:T05.multiplier",
+        "identity": "示范2sqrt(xy)、预算10的引导接手；不计原工具四输出、不授原问/保持/迁移",
+        "actualResult": null,
+        "plannedDay": 7,
+        "writeStageId": "R5-TOOL:T05.multiplier:R1#WRITE",
+        "freezeStageId": "R5-TOOL:T05.multiplier:R1#FREEZE",
+        "freezeMilestoneId": "R5-TOOL:T05.multiplier:R1#FREEZE#END-FROZEN",
+        "checkStageId": "R5-TOOL:T05.multiplier:R1#CHECK",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+            "jsonPointer": "/tasks/19/deliveryRounds/0",
+            "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+            "valueSHA256": "126a7adcd6b986f13c0741f3b0f53b89dec95f2afd52fcacb92544dc39aae2b4",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+            "publicationRequired": true
+          }
+        ]
+      }
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "selector": "materials.activityId=TOOL:T05.multiplier",
+      "before": [
+        {
+          "materialId": "TOOL:T05.multiplier#CURRENT-COMPLETE::teacher-tool-goal",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+          "role": "teacher-tool-goal",
+          "contentType": "teaching",
+          "audience": "teacher",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/teacherText",
+              "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": false,
+          "requiresFrozenDraft": null,
+          "reviewEvidence": {
+            "rootAdoption": "方案/系统维护/20261107-复验整合R5/本轮主控内容采纳.json",
+            "scope": "当前精确sourceRefs所指正文；保原题、规范解及已审R5增量的对应范围，安装后另核当前源字节。"
+          },
+          "reviewState": "主控按现行正文、实际投影及明确独审范围采纳；非学习通过",
+          "releasePolicy": "plannedTeachingBeforeIndependent",
+          "teachingDeliverySourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/teacherText",
+              "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "plannedDay": 7
+        },
+        {
+          "materialId": "TOOL:T05.multiplier#CURRENT-COMPLETE::clean-tool-task",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+          "role": "clean-tool-task",
+          "contentType": "netQuestion",
+          "audience": "student",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/studentPrompt",
+              "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": true,
+          "requiresFrozenDraft": null,
+          "reviewEvidence": {
+            "rootAdoption": "方案/系统维护/20261107-复验整合R5/本轮主控内容采纳.json",
+            "scope": "当前精确sourceRefs所指正文；保原题、规范解及已审R5增量的对应范围，安装后另核当前源字节。"
+          },
+          "reviewState": "主控按现行正文、实际投影及明确独审范围采纳；非学习通过",
+          "plannedDay": 7
+        },
+        {
+          "materialId": "TOOL:T05.multiplier#CURRENT-COMPLETE::tool-answer",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+          "role": "tool-answer",
+          "contentType": "answer",
+          "audience": "teacher",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/teacherAnswer",
+              "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": false,
+          "requiresFrozenDraft": "TOOL:T05.multiplier#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+          "reviewEvidence": {
+            "rootAdoption": "方案/系统维护/20261107-复验整合R5/本轮主控内容采纳.json",
+            "scope": "当前精确sourceRefs所指正文；保原题、规范解及已审R5增量的对应范围，安装后另核当前源字节。"
+          },
+          "reviewState": "主控按现行正文、实际投影及明确独审范围采纳；非学习通过",
+          "plannedDay": 7
+        }
+      ],
+      "after": [
+        {
+          "materialId": "R5-TOOL:T05.multiplier:R1#TEACH::teacher-tool-goal:R1",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "R5-TOOL:T05.multiplier:R1#TEACH",
+          "role": "teacher-tool-goal",
+          "contentType": "teaching",
+          "audience": "teacher",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/0/teacherText",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "2040783e175ba1598a7b6ecf76da5ce45ca8f86396ecb3b2f1e9244f77fb3d81",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": false,
+          "requiresFrozenDraft": null,
+          "roundId": "R5-TOOL:T05.multiplier:R1",
+          "plannedDay": 7,
+          "reviewState": "候选；内容限定独审与主控最终采纳须另绑定，不自动授正式准入",
+          "reviewEvidence": {
+            "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\宏观工具审修\\首批精确修稿候选.json",
+            "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+            "installationCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮精确补丁.json"
+          },
+          "releasePolicy": "plannedTeachingBeforeIndependent",
+          "teachingDeliverySourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/0/teacherText",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "2040783e175ba1598a7b6ecf76da5ce45ca8f86396ecb3b2f1e9244f77fb3d81",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ]
+        },
+        {
+          "materialId": "R5-TOOL:T05.multiplier:R1#WRITE::clean-tool-task:R1",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "R5-TOOL:T05.multiplier:R1#WRITE",
+          "role": "clean-tool-task",
+          "contentType": "netQuestion",
+          "audience": "student",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/0/studentPrompt",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "e5f75533b392cdc232366d9f22a3de1af6eb10e0950523277b3a33ad7112fe30",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": true,
+          "requiresFrozenDraft": null,
+          "roundId": "R5-TOOL:T05.multiplier:R1",
+          "plannedDay": 7,
+          "reviewState": "候选；内容限定独审与主控最终采纳须另绑定，不自动授正式准入",
+          "reviewEvidence": {
+            "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\宏观工具审修\\首批精确修稿候选.json",
+            "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+            "installationCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮精确补丁.json"
+          }
+        },
+        {
+          "materialId": "R5-TOOL:T05.multiplier:R1#CHECK::tool-answer:R1",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "R5-TOOL:T05.multiplier:R1#CHECK",
+          "role": "tool-answer",
+          "contentType": "answer",
+          "audience": "teacher",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/0/teacherAnswer",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "28c3e05fcd9c195d0fc9167307c6b0b75d70023fa469e7d048e1cebd42948659",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": false,
+          "requiresFrozenDraft": "R5-TOOL:T05.multiplier:R1#FREEZE#END-FROZEN",
+          "roundId": "R5-TOOL:T05.multiplier:R1",
+          "plannedDay": 7,
+          "reviewState": "候选；内容限定独审与主控最终采纳须另绑定，不自动授正式准入",
+          "reviewEvidence": {
+            "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\宏观工具审修\\首批精确修稿候选.json",
+            "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+            "installationCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮精确补丁.json"
+          },
+          "feedbackMustCoverTaskId": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE",
+          "requiredDraftBinding": {
+            "version": 1,
+            "learningTaskId": "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE",
+            "freezeMilestoneId": "R5-TOOL:T05.multiplier:R1#FREEZE#END-FROZEN"
+          }
+        },
+        {
+          "materialId": "R5-TOOL:T05.multiplier:R2#TEACH::teacher-tool-goal:R2",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "R5-TOOL:T05.multiplier:R2#TEACH",
+          "role": "teacher-tool-goal",
+          "contentType": "teaching",
+          "audience": "teacher",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/1/teacherText",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "adb5391268b3fe61fc80a6f6e12dc8176c26684cad8b128efa553bb5ebd10106",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": false,
+          "requiresFrozenDraft": null,
+          "roundId": "R5-TOOL:T05.multiplier:R2",
+          "plannedDay": 7,
+          "reviewState": "候选；内容限定独审与主控最终采纳须另绑定，不自动授正式准入",
+          "reviewEvidence": {
+            "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\宏观工具审修\\首批精确修稿候选.json",
+            "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+            "installationCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮精确补丁.json"
+          },
+          "releasePolicy": "plannedTeachingBeforeIndependent",
+          "teachingDeliverySourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/1/teacherText",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "adb5391268b3fe61fc80a6f6e12dc8176c26684cad8b128efa553bb5ebd10106",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ]
+        },
+        {
+          "materialId": "R5-TOOL:T05.multiplier:R2#WRITE::clean-tool-task:R2",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "R5-TOOL:T05.multiplier:R2#WRITE",
+          "role": "clean-tool-task",
+          "contentType": "netQuestion",
+          "audience": "student",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/1/studentPrompt",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "06d6219434a05ff7ca3b18f5feedf136edfd623dbe9a9cc69cd29beedfc251ab",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": true,
+          "requiresFrozenDraft": null,
+          "roundId": "R5-TOOL:T05.multiplier:R2",
+          "plannedDay": 7,
+          "reviewState": "候选；内容限定独审与主控最终采纳须另绑定，不自动授正式准入",
+          "reviewEvidence": {
+            "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\宏观工具审修\\首批精确修稿候选.json",
+            "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+            "installationCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮精确补丁.json"
+          }
+        },
+        {
+          "materialId": "TOOL:T05.multiplier#CURRENT-COMPLETE::tool-answer:R2",
+          "activityId": "TOOL:T05.multiplier",
+          "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+          "role": "tool-answer",
+          "contentType": "answer",
+          "audience": "teacher",
+          "sourceRefs": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "jsonPointer": "/tasks/19/deliveryRounds/1/teacherAnswer",
+              "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+              "valueSHA256": "b82188cf452b6694c93e2fa36451b44a34d070a343cebbbc69a7cbd1790beab0",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+              "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+              "publicationRequired": true
+            }
+          ],
+          "directStudentRelease": false,
+          "requiresFrozenDraft": "R5-TOOL:T05.multiplier:R2#FREEZE#END-FROZEN",
+          "roundId": "R5-TOOL:T05.multiplier:R2",
+          "plannedDay": 7,
+          "reviewState": "候选；内容限定独审与主控最终采纳须另绑定，不自动授正式准入",
+          "reviewEvidence": {
+            "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\宏观工具审修\\首批精确修稿候选.json",
+            "contentCandidateSHA256": "4719f57014ff8cdd13c8f59ebeb51726992916f00a83bbf6bcd64d5dd25f20a8",
+            "installationCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮精确补丁.json"
+          },
+          "feedbackMustCoverTaskId": "R5-TOOL:T05.multiplier",
+          "requiredDraftBinding": {
+            "version": 1,
+            "learningTaskId": "R5-TOOL:T05.multiplier",
+            "freezeMilestoneId": "R5-TOOL:T05.multiplier:R2#FREEZE#END-FROZEN"
+          }
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+      "selector": "days.activities.activityId=TOOL:T05.multiplier",
+      "before": {
+        "activityId": "TOOL:T05.multiplier",
+        "day": 7,
+        "order": 5,
+        "minutes": 40,
+        "kind": "tool",
+        "title": "先核约束与内点条件，再求最优并解释乘子的含义",
+        "actualPrerequisiteGate": [
+          {
+            "activityId": "TOOL:T05.base:closed-candidates",
+            "plannedDay": 3,
+            "gapDays": 0,
+            "actualEvidence": null
+          },
+          {
+            "activityId": "TOOL:T04.base",
+            "plannedDay": 4,
+            "gapDays": 0,
+            "actualEvidence": null
+          }
+        ],
+        "scopeIds": [],
+        "outputKeys": [],
+        "studentPacketRule": "只按当前stage释放对应角色的精确投影；净题不带教师方法/答案；实际交稿/帮助和规范核答次序由准入门核。",
+        "chargeRule": "本活动唯一预算；所有子阶段与明列余量合计宿主，原scope和自身任务只是输出身份，不重复收分钟。",
+        "currentStageIds": [
+          "TOOL:T05.multiplier#CURRENT-COMPLETE"
+        ],
+        "executionRegistry": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+        "historicalR4Payload": {
+          "answerDeliveries": [],
+          "keepRequiredPriorResults": [],
+          "keepCoverageLimits": null
+        },
+        "answerDeliveries": [],
+        "currentTeachingExecution": [
+          {
+            "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+            "minutes": 40,
+            "kind": "teach-write-freeze-check-tool",
+            "materialIds": [
+              "TOOL:T05.multiplier#CURRENT-COMPLETE::teacher-tool-goal",
+              "TOOL:T05.multiplier#CURRENT-COMPLETE::clean-tool-task",
+              "TOOL:T05.multiplier#CURRENT-COMPLETE::tool-answer"
+            ]
+          }
+        ],
+        "restAnchors": [
+          {
+            "netMinutePointEstimate": 165.0,
+            "kind": "complete-stage-boundary",
+            "activityId": "TOOL:T05.multiplier",
+            "afterStageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+            "stageKind": "teach-write-freeze-check-tool",
+            "stageTitle": "在已知严格正价格、m>0下，自编最大√(xy)、x,y≥0、x+y≤m",
+            "teacherAnchor": "本目标已完成接手与核对，或完整净稿已经实际冻结后短休；未完成时先存真实断点，不按点估强行结束。",
+            "studentAnchor": "约束选择工具整组接手后",
+            "plannedNetSinceLastPause": 81.5,
+            "shortRestNetMinutes": 0
+          }
+        ]
+      },
+      "after": {
+        "activityId": "TOOL:T05.multiplier",
+        "day": 7,
+        "order": 5,
+        "minutes": 40,
+        "kind": "tool",
+        "title": "先核约束与内点条件，再求最优并解释乘子的含义",
+        "actualPrerequisiteGate": [
+          {
+            "activityId": "TOOL:T05.base:closed-candidates",
+            "plannedDay": 3,
+            "gapDays": 0,
+            "actualEvidence": null
+          },
+          {
+            "activityId": "TOOL:T04.base",
+            "plannedDay": 4,
+            "gapDays": 0,
+            "actualEvidence": null
+          }
+        ],
+        "scopeIds": [],
+        "outputKeys": [],
+        "studentPacketRule": "只按当前stage释放对应角色的精确投影；净题不带教师方法/答案；实际交稿/帮助和规范核答次序由准入门核。",
+        "chargeRule": "本活动唯一预算；所有子阶段与明列余量合计宿主，原scope和自身任务只是输出身份，不重复收分钟。",
+        "currentStageIds": [
+          "R5-TOOL:T05.multiplier:R1#TEACH",
+          "R5-TOOL:T05.multiplier:R1#WRITE",
+          "R5-TOOL:T05.multiplier:R1#FREEZE",
+          "R5-TOOL:T05.multiplier:R1#CHECK",
+          "R5-TOOL:T05.multiplier:R2#TEACH",
+          "R5-TOOL:T05.multiplier:R2#WRITE",
+          "R5-TOOL:T05.multiplier:R2#FREEZE",
+          "TOOL:T05.multiplier#CURRENT-COMPLETE",
+          "R5-TOOL:T05.multiplier:R2#RESERVE"
+        ],
+        "executionRegistry": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+        "historicalR4Payload": {
+          "answerDeliveries": [],
+          "keepRequiredPriorResults": [],
+          "keepCoverageLimits": null
+        },
+        "answerDeliveries": [],
+        "currentTeachingExecution": [
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#TEACH",
+            "kind": "teach-demonstrate",
+            "minutes": 9,
+            "materialIds": [
+              "R5-TOOL:T05.multiplier:R1#TEACH::teacher-tool-goal:R1"
+            ],
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0/teacherText",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "2040783e175ba1598a7b6ecf76da5ce45ca8f86396ecb3b2f1e9244f77fb3d81",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#WRITE",
+            "kind": "complete-learning-task-write",
+            "minutes": 4,
+            "materialIds": [
+              "R5-TOOL:T05.multiplier:R1#WRITE::clean-tool-task:R1"
+            ],
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0/studentPrompt",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "e5f75533b392cdc232366d9f22a3de1af6eb10e0950523277b3a33ad7112fe30",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#FREEZE",
+            "kind": "freeze-draft",
+            "minutes": 0.5,
+            "materialIds": [],
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "126a7adcd6b986f13c0741f3b0f53b89dec95f2afd52fcacb92544dc39aae2b4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R1#CHECK",
+            "kind": "learning-task-feedback-framework",
+            "minutes": 2,
+            "materialIds": [
+              "R5-TOOL:T05.multiplier:R1#CHECK::tool-answer:R1"
+            ],
+            "roundId": "R5-TOOL:T05.multiplier:R1",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/0/teacherAnswer",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "28c3e05fcd9c195d0fc9167307c6b0b75d70023fa469e7d048e1cebd42948659",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#TEACH",
+            "kind": "teach-demonstrate",
+            "minutes": 9,
+            "materialIds": [
+              "R5-TOOL:T05.multiplier:R2#TEACH::teacher-tool-goal:R2"
+            ],
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1/teacherText",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "adb5391268b3fe61fc80a6f6e12dc8176c26684cad8b128efa553bb5ebd10106",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#WRITE",
+            "kind": "complete-learning-task-write",
+            "minutes": 10,
+            "materialIds": [
+              "R5-TOOL:T05.multiplier:R2#WRITE::clean-tool-task:R2"
+            ],
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1/studentPrompt",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "06d6219434a05ff7ca3b18f5feedf136edfd623dbe9a9cc69cd29beedfc251ab",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#FREEZE",
+            "kind": "freeze-draft",
+            "minutes": 0.5,
+            "materialIds": [],
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "69b53f4f5e61608d75adb0d3c67d49e323337a6e261f52094e87b29962cd7cb2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+            "kind": "learning-task-feedback-framework",
+            "minutes": 4,
+            "materialIds": [
+              "TOOL:T05.multiplier#CURRENT-COMPLETE::tool-answer:R2"
+            ],
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1/teacherAnswer",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "b82188cf452b6694c93e2fa36451b44a34d070a343cebbbc69a7cbd1790beab0",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          },
+          {
+            "stageId": "R5-TOOL:T05.multiplier:R2#RESERVE",
+            "kind": "in-activity-contingency",
+            "minutes": 1,
+            "materialIds": [],
+            "roundId": "R5-TOOL:T05.multiplier:R2",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/19/deliveryRounds/1",
+                "sha256": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+                "valueSHA256": "69b53f4f5e61608d75adb0d3c67d49e323337a6e261f52094e87b29962cd7cb2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\负荷与运行核查\\乘子两轮候选\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ]
+          }
+        ],
+        "restAnchors": [
+          {
+            "netMinutePointEstimate": 165.0,
+            "kind": "complete-stage-boundary",
+            "activityId": "TOOL:T05.multiplier",
+            "afterStageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+            "stageKind": "teach-write-freeze-check-tool",
+            "stageTitle": "在已知严格正价格、m>0下，自编最大√(xy)、x,y≥0、x+y≤m",
+            "teacherAnchor": "本目标已完成接手与核对，或完整净稿已经实际冻结后短休；未完成时先存真实断点，不按点估强行结束。",
+            "studentAnchor": "约束选择工具整组接手后",
+            "plannedNetSinceLastPause": 81.5,
+            "shortRestNetMinutes": 0
+          }
+        ],
+        "deliveryAuthority": "只沿本候选逐阶段materialIds取本轮正文；不得沿旧整段teacherText取用。",
+        "learningTaskIds": [
+          "R5-TOOL:T05.multiplier:GUIDED-EXAMPLE",
+          "R5-TOOL:T05.multiplier"
+        ]
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第07天.md",
+      "selector": "T20完整区块",
+      "before": "## 先核约束与内点条件，再求最优并解释乘子的含义 · 40 分钟\n\n教师定位：`TOOL:T05.multiplier`。本日第 5 项，净分钟 125—165。\n\n### 在已知严格正价格、m>0下，自编最大√(xy)、x,y≥0、x+y≤m · 40 分钟\n\n阶段：`TOOL:T05.multiplier#CURRENT-COMPLETE`；teach-write-freeze-check-tool。\n\n**本小目标实际讲解**\n\n在已知严格正价格、m>0下，自编最大√(xy)、x,y≥0、x+y≤m。先由正可行点及可增进排掉0效用和余钱，内点预算x+y=m。定义L=√(xy)+λ(m−x−y)，内点求导得(1/2)√(y/x)=λ、(1/2)√(x/y)=λ，故x=y=m/2。候选还需全局证明：对非负x,y，(√x−√y)²≥0展开为x+y−2√xy≥0，所以√xy≤(x+y)/2≤m/2，等号要求x=y且预算用满。此时λ=1/2，原V=m/2，每多1单位预算的最优值变化率是1/2；不是可随便把所有约束乘子都当价格。角点、不可微或约束方向不同需重列KKT/比较，不能免费套内点式。\n\n**只发本份净题**\n\n自编。收入m>0，选择连续数量x,y≥0，在x+y≤m下使U(x,y)=√(xy)最大；定义L=√(xy)+λ(m−x−y)。求x*、y*、原刻度最优效用V和该定义下的λ，并给出适用于全部可行点的最优性依据。若改定义为L=√(xy)+μ(x+y−m)，求μ与λ的关系，并说明是否因此改变预算增加的价值。\n\n**实际冻结/交流后才给核答**\n\nx*=y*=m/2，V=m/2，λ=1/2；√xy≤(x+y)/2≤m/2，等号要求x=y且x+y=m，故唯一x=y=m/2可达。改约束符号时μ=−λ=−1/2，不能因此说预算影子价值变负；需把约束定义一起解释。\n\n**实际短休停点**：本目标已完成接手与核对，或完整净稿已经实际冻结后短休；未完成时先存真实断点，不按点估强行结束。 计划位置约当天净 165.0 分钟；短休暂停计时。\n\n本活动未完时保原稿、帮助范围和真实耗时；补最早断点后回本目标。本日共14.75分钟补救须按真实剩余额度预约，不承诺容纳任意整题，超出必须给实际未来槽或置换未开始任务。\n",
+      "after": "## 先核约束与内点条件，再求最优并解释乘子的含义 · 40 分钟\n\n教师定位：`TOOL:T05.multiplier`。本段40分钟是学习动作占用；每日必要短休在300总窗口另有明确付费，不外加。\n第一轮的示范接手不能登记为第二轮原净题结果。每轮先收稿，后核答。\n\n### 第1轮：说明内点及沿预算线调整的依据，列辅助式并求可行候选 · 15.5 分钟\n\n教师连续讲解（9分钟）：\n\n这一轮先看预算限制下怎样找出可能最好的购买方案。下一轮再检查它是否真的最好，并解释多一点预算的作用。先用一个不同于后面净题的自编例子：两种连续数量 x、y 都不能为负，每单位价格都是 1，预算为 10；效用是 U=2√(xy)。要找的是两种数量、原效用值，以及多一单位预算对最优效用的作用。\n先检查选择的位置，再求导。取 x=y=1，花费 2，效用为 2，说明有正效用的可行选择；只要 x 或 y 为零，效用就是零，所以最大值不会在这样的点。若 x、y 都正而 x+y<10，仍有余钱，增加一点 x 且不超预算就能使效用增加。因此最优点必须 x>0、y>0 且 x+y=10。这里两数量严格为正，根号的偏导也有意义。\n第一笔先把“预算用满后还能怎样动”写出来：从当前正的 x、y 出发，x 增加一个足够小的 h，y 就减少同样的 h，总花费不变。沿这条预算方向的效用导数是 U_x−U_y；乘上调整量 h 得一阶部分 U_x h−U_y h=(U_x−U_y)h。对一般有限的 h，这不是精确的总效用变化。若 U_x>U_y，就可把一点钱从 y 移到 x 提高效用；若 U_x<U_y，反过来移就更好。因为内点允许这两个方向，内点最优必须 U_x=U_y。也可以把 y=10−x 代入，得到沿预算线的导数 U_x−U_y，内点极值时它应为零。这一条只给必要条件，尚未证明全局最大。\n把这两个相同的边际量暂时记作 λ，得到 U_x=λ、U_y=λ，同时保留 x+y=10。λ 是新引入的待求量，不是题目另给的价格。为把三条关系放在一起，定义辅助式 L=2√(xy)+λ(10−x−y)。对 x 求偏导得 L_x=$\\sqrt{\\frac{y}{x}}$−λ，对 y 求偏导得 L_y=$\\sqrt{\\frac{x}{y}}$−λ，对 λ 求偏导得 L_λ=10−x−y。令这三个式子为零，恰好写回前面的两条边际关系和预算用满；辅助式没有改变题目要求最大化的原效用。\n\n学生接手（4分钟）：\n\n自编接手。本例 U=2√(xy)，x、y≥0、x+y≤10，L=2√(xy)+λ(10−x−y)。说明为什么最大点若存在应为正内点且用满预算，再解本轮已经建立的两条边际关系及预算关系，交候选 x、y、原 U、λ。此时是否已经证明全局最大，也请说明。\n\n冻结真实原稿（0.5分钟）；没交齐先保断点，不释核答。\n\n仅冻结后核答（2分钟）：\n\n现在解候选：$\\sqrt{\\frac{y}{x}}$=$\\sqrt{\\frac{x}{y}}$，两边非负且 x、y 为正，平方并乘 xy 得 y²=x²，再由数量为正得 x=y。和 x+y=10 联立得到 x=y=5，原效用 U=2√25=10；代回任一边际式得到 λ=1。数量、原效用和 λ 分别回答不同问题，不相互代替。 此轮仅得到必要条件候选；还没有交覆盖全部可行点的上界证明，不能提前登记全局最大已经证成。\n\n### 第2轮：完成全局最优证明、预算边际价值和约束变号解释，再独立交原净题全部输出 · 24.5 分钟\n\n教师连续讲解（9分钟）：\n\n还要证明所有可行点都不会更好。对任意非负 x、y，(√x−√y)²≥0，展开得 2√(xy)≤x+y，再用预算 x+y≤10，得到 U≤10。候选 (5,5) 正好达到 10。要达到等号，既要 x=y，又要 x+y=10，因此它是唯一的最大点；这个证明同时检查了边界，不是只在内点候选之间比较。\n最后解释 λ 的经济含义和符号。把预算从 10 改成附近的 10+h，同样的全局上界是 U≤10+h，并能在两数量各为 $\\frac{10+h}{2}$ 时达到。因此最优效用每增加一单位预算就增加一单位，本例的边际预算价值是 1，与 λ 一致，单位是“每预算单位的原效用单位”。若把辅助式改写为 L=2√(xy)+μ(x+y−10)，求导式变成 U_x+μ=0、U_y+μ=0，故 μ=−λ。变的是约束写法和乘子的记号，实际放宽预算的收益没有变；这时反映预算增加价值的是 −μ。\n后面的净题换了效用刻度并把预算写成参数。由你从题目重新写数量、原效用、指定辅助式的乘子、对全部可行点的最优证明，以及改变约束符号后的解释。不能把本例的效用值或 λ 数值直接抄过去。若别的题没有先证明内点、可微或预算用满，就要先检查那些条件，不能直接套这里的三条式子。\n\n学生接手（10分钟）：\n\n自编。收入 $m>0$，选择连续数量 $x,y\\ge0$，在 $x+y\\le m$ 下使 $U(x,y)=\\sqrt{xy}$ 最大；定义 $L=\\sqrt{xy}+\\lambda(m-x-y)$。求 $x^*,y^*$、原刻度最优效用 $V$ 和该定义下的 $\\lambda$，并给出覆盖全部可行点的最优性依据。若改定义为 $L=\\sqrt{xy}+\\mu(x+y-m)$，求 $\\mu$ 与 $\\lambda$ 的关系，并说明是否因此改变预算增加的价值。\n\n冻结真实原稿（0.5分钟）；没交齐先保断点，不释核答。\n\n仅冻结后核答（4分钟）：\n\n最优数量 $x^*=y^*=\\frac m2$，原最优效用 $V=\\frac m2$，指定辅助式下 $\\lambda=\\frac12$。对全部可行点，$\\sqrt{xy}\\leq\\frac{x+y}{2}\\leq\\frac m2$；等号同时要求 x=y 且 x+y=m，因此唯一最大点为两数量各 $\\frac m2$。把约束改为 x+y−m 时，$\\mu=-\\lambda=-\\frac12$；变化来自约束写法，不能据此说增加预算的价值变负。此时预算边际价值由 $-\\mu=\\frac12$ 表示。\n\n本工具必要阅读、订正或重接手余量1分钟；原位不足则保真实断点，转有价补救，不压后续原净题。\n"
+    }
+  ],
+  "load": {
+    "before": 40,
+    "after": 40,
+    "delta": 0,
+    "guide": 15.5,
+    "originalWholeTask": 24.5,
+    "identity": "教师逐动作估计；不是学生实耗/掌握，失败容量与全日含休息重排另审"
+  },
+  "identityDecision": "R1是不同效用刻度数值的示范接手，新增4个本任务产物；原工具4个输出仍完整归R2。不得沿旧两工具“原题拆两轮”的并集契约误标。旧两工具登记与验证器保持原样。",
+  "downstream": {
+    "oldCompletionStageIdRetainedAt": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+    "meaning": "仅在R2原净题完整交齐、冻结、逐输出核答后才完成；首轮CHECK为不同新id，不能放行下游"
+  },
+  "requiresBeforeAdoption": [
+    "候选完整源字节与非作者内容复核绑定",
+    "六份材料精确来源/冻结及下游负面测试",
+    "旧两长工具回归",
+    "每日总占用300含必要休息的新总日表合并",
+    "最终源hash重新冻结；当前候选文件不能当正式approved"
+  ],
+  "candidateFiles": {
+    "资料/教学备课/R5完整复验/工具逐段发送投影.json": "4eccc17b38fb8d916de4a18307d33ff12837d57d3856e190867e09971bf96068",
+    "方案/课堂执行/已审课堂活动登记R5.json": "25e2ed7381046e8d6332b95e474f4bf2e623896f507a56b6472de4ede4c81611",
+    "资料/教学备课/R5完整复验/活动与子阶段登记.json": "25e2ed7381046e8d6332b95e474f4bf2e623896f507a56b6472de4ede4c81611",
+    "资料/教学备课/逐日分包与规范答卷释放.json": "f632b30a3b311ed7949f8e8d3e972bed48259248783860322342b7ceae395573",
+    "资料/教学备课/逐日实施稿/第07天.md": "c63fe2e7d0b02c06657bc770442ccb90c698cdcde05885c63a12a6c9bf4514a0"
+  }
+}

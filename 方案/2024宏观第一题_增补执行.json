@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-05",
+  "status": "AUTHOR_SUBMITTED_SEE_CONTROLLER_ADMISSION",
+  "purpose": "落实已认可全部可核真题范围，在用户新增题源恢复后补齐原问；不是用户再次认可新路线，不改变连续30天或每日300分钟，不移动原课程。",
+  "basePlanId": "831-30D-v0.7-APPROVED",
+  "baseConfiguration": "方案/30天任务配置.json",
+  "baseConfigurationSha256": "2b76763e51f54a97191b1184dfb555ce2753b9109bfccfcabd6d280141597270",
+  "teacherCard": "资料/教学备课/增补原问/2024宏观第一题/教师实施与核答.json",
+  "studentPrompt": "资料/教学备课/增补原问/2024宏观第一题/学生净题.json#/studentPrompt",
+  "sourceEvidence": "资料/辅助维护文件/验收记录/当前验收/用户补充扫描版/2024宏观第一题_补充题源.json",
+  "scopeIds": [
+    "index-2024-macro-1:scope-1",
+    "index-2024-macro-1:scope-2"
+  ],
+  "scopeCountMeaning": "旧冻结180scope/423输出保持；本增补单列2个原问范围。全局输出原子身份须按其实际清单另核，不在此用教学步骤凑新输出数。",
+  "activities": [
+    {
+      "id": "SUPPLEMENT-TEACH:index-2024-macro-1",
+      "day": 10,
+      "minutes": 8,
+      "afterOriginalDayActivities": true,
+      "prerequisite": "第4天BRIDGE:GAP-DEBT-18-R4R5已完成其必要内容；未稳则先补具体断点",
+      "use": "把已学教材桥接落实为等价定义、机制及三个教材核心失效理由；不给新增第80课身份。"
+    },
+    {
+      "id": "SUPPLEMENT-ORIGINAL:index-2024-macro-1",
+      "day": 13,
+      "minutes": 12,
+      "afterOriginalDayActivities": true,
+      "prerequisite": "新增教学完成至少隔日；与第10天相隔3天",
+      "use": "完整原问两问无额外提示作答；实际回看/提示如实记录，不称纯未见。"
+    },
+    {
+      "id": "SUPPLEMENT-CHECK:index-2024-macro-1",
+      "day": 13,
+      "minutes": 6,
+      "after": "SUPPLEMENT-ORIGINAL:index-2024-macro-1",
+      "use": "核全部两问、成立条件、机制与规范表达，具体整改；不把核答后复写记独立。"
+    },
+    {
+      "id": "SUPPLEMENT-KEEP:index-2024-macro-1",
+      "day": 17,
+      "minutes": 6,
+      "afterOriginalDayActivities": true,
+      "prerequisite": "原问作答和核答完成至少隔2天；计划相隔4天",
+      "use": "无图无额外理由提示的整问重建；首次未通过则按实际身份改记复测，不伪记已会后的保持。"
+    }
+  ],
+  "budget": {
+    "addedFixedMinutes": 32,
+    "funding": "仅从原otherFlexMinutes扣32；原开结与必要补救600分钟保留，第4天桥接32分钟仍计其原执行不误并。",
+    "dayChanges": [
+      {
+        "day": 10,
+        "oldFixed": 258,
+        "added": 8,
+        "newFixed": 266,
+        "oldOtherFlex": 22,
+        "newOtherFlex": 14
+      },
+      {
+        "day": 13,
+        "oldFixed": 251,
+        "added": 18,
+        "newFixed": 269,
+        "oldOtherFlex": 29,
+        "newOtherFlex": 11
+      },
+      {
+        "day": 17,
+        "oldFixed": 268.5,
+        "added": 6,
+        "newFixed": 274.5,
+        "oldOtherFlex": 11.5,
+        "newOtherFlex": 5.5
+      }
+    ],
+    "newAllFixedMinutes": 8051.5,
+    "openingAndNecessaryRepairMinutes": 600,
+    "newAllOtherFlexMinutes": 348.5,
+    "totalMinutes": 9000,
+    "actualTimeMeasured": false,
+    "overrun": "按真实用时使用剩余机动/补救，公开具体积压并重排；不删原问、暗加天或承诺150小时兑现。"
+  },
+  "admissionBoundary": "源、教学与安排均审定后才激活。旧30份实施稿保字节，第10/13/17天须与本补充单一并读，不能只读旧日稿遗漏新增原问。",
+  "learningFactsChanged": false,
+  "controllerAdmission": "资料/辅助维护文件/验收记录/当前验收/用户补充扫描版/增补采纳.json"
+}

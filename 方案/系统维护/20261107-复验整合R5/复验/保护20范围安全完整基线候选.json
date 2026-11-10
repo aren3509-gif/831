@@ -1,0 +1,1989 @@
+{
+  "status": "20保护scope安全完整基线作者候选，待C全输出/曝光/预算非作者复核；未安装未开课",
+  "scopeCount": 20,
+  "taskOrReuseGroupCount": 13,
+  "outputCount": 44,
+  "additionalOver107Candidate": 13.0,
+  "trialPolicy": "正式教学/分钟完整执行；试课不抵扣，不作正式独立基线，仅保已见史。",
+  "tasks": [
+    {
+      "id": "R5-SAFE-AUCTION3",
+      "lessonId": "W-M07-L01",
+      "scopeIds": [
+        "index-2019-micro-5:scope-1"
+      ],
+      "studentPrompt": "三名投标人的估值各自只为本人知道，并独立均匀分布在 $[0,1]$。风险中性，按期望净收益选择；同时报价，允许任意实数。最高报价者取得物品并付自己的报价，其余人净收益为0，同价等概率决定得主。在对称连续可微、严格递增策略、估值0时报价0的范围内，求各人的报价函数，并检验全部实数报价偏离和估值端点。",
+      "teacherAnswerForFeedback": [
+        "先设共同严格递增策略 $b$。类型 $v$ 模仿类型 $z$ 时赢率 $z^2$，收益 $(v-b(z))z^2$；对 $z$ 求导并在 $0<v<1$ 的 $z=v$ 处取内点必要条件，得到 $v b^{\\prime}(v)+2b(v)=2v$，即 $(v^2b(v))^{\\prime}=2v^2$。由连续性及 $b(0)=0$ 确定积分常数，内点解连续延拓到 $v=1$，给 $b(v)=\\frac{2v}{3}$。还必须作下一步全域验证。",
+        "当两对手用它且 $0\\leq z\\leq\\frac23$，赢率为 $(\\frac{3z}{2})^2$，期望净收益 $\\frac94z^2(v-z)$；导数 $\\frac94z(2v-3z)$，故在区间内先增后减，峰值在 $z=\\frac{2v}{3}$，收益 $\\frac{v^3}{3}$。",
+        "$z<0$ 时赢率为0、收益0。$z\\geq\\frac23$ 时收益至多 $v-\\frac23$；与候选的差为 $\\frac{(v-1)^2(v+2)}3\\geq0$，故全部实数报价无有利偏离。$b(0)=0$、$b^{\\prime}=\\frac23>0$；$v=1$ 的界点可达。连续独立类型下同价事件概率0。"
+      ],
+      "baselineProducts": "各人的完整报价函数；由两个对手的联合胜率写期望收益并全域检验；零/最高估值、全实数报价域与策略正则性。",
+      "conditionChangeInProtectedOriginal": "三人变两人，联合胜率的幂改变，必须重新最大化与检验所有偏离；不能沿用三人报价系数。完整终局输出同齐，但不是同一原问重复。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/微观课程实施候选.json#/lessons/34",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 61.25,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          10,
+          11,
+          10,
+          8
+        ],
+        "completeWritingMinutes": 10,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 5,
+        "requiredActionMinutes": 54.5,
+        "proposedHostMinutes": 61.25,
+        "additionalOver107Candidate": 0.0,
+        "retainedContingency": 6.75,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-M07-L01#AUCTION3-WRITE",
+        "freezeStageId": "TEACH:W-M07-L01#AUCTION3-FREEZE",
+        "checkStageId": "TEACH:W-M07-L01#AUCTION3-CHECK",
+        "costOwner": "TEACH:W-M07-L01"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-micro-5:scope-1",
+          "outputKey": "index-2019-micro-5:scope-1:o1",
+          "originalRequired": "投标人1的均衡投标函数b₁(v₁)",
+          "baselineCompleteProduct": "各人的完整报价函数；由两个对手的联合胜率写期望收益并全域检验；零/最高估值、全实数报价域与策略正则性。",
+          "differenceMustRejudge": "三人变两人，联合胜率的幂改变，必须重新最大化与检验所有偏离；不能沿用三人报价系数。完整终局输出同齐，但不是同一原问重复。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-micro-5:scope-1",
+          "outputKey": "index-2019-micro-5:scope-1:o2",
+          "originalRequired": "投标人2的均衡投标函数b₂(v₂)",
+          "baselineCompleteProduct": "各人的完整报价函数；由两个对手的联合胜率写期望收益并全域检验；零/最高估值、全实数报价域与策略正则性。",
+          "differenceMustRejudge": "三人变两人，联合胜率的幂改变，必须重新最大化与检验所有偏离；不能沿用三人报价系数。完整终局输出同齐，但不是同一原问重复。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-micro-5:scope-1",
+          "outputKey": "index-2019-micro-5:scope-1:o3",
+          "originalRequired": "胜率与期望收益下最优偏离检验",
+          "baselineCompleteProduct": "各人的完整报价函数；由两个对手的联合胜率写期望收益并全域检验；零/最高估值、全实数报价域与策略正则性。",
+          "differenceMustRejudge": "三人变两人，联合胜率的幂改变，必须重新最大化与检验所有偏离；不能沿用三人报价系数。完整终局输出同齐，但不是同一原问重复。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-micro-5:scope-1",
+          "outputKey": "index-2019-micro-5:scope-1:o4",
+          "originalRequired": "题给边界和策略正则性满足情况",
+          "baselineCompleteProduct": "各人的完整报价函数；由两个对手的联合胜率写期望收益并全域检验；零/最高估值、全实数报价域与策略正则性。",
+          "differenceMustRejudge": "三人变两人，联合胜率的幂改变，必须重新最大化与检验所有偏离；不能沿用三人报价系数。完整终局输出同齐，但不是同一原问重复。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "currentTeachingOverrides": [
+        {
+          "stageIndex": 1,
+          "minutes": 11,
+          "actionMinutes": {
+            "continuousExplanationAndDemonstration": 7.5,
+            "oneMeaningfulGuidedBatch": 2.5,
+            "immediateFeedbackAndReturn": 1
+          },
+          "actualTeachingText": [
+            "现在不先报答案。设其他人共同用未知的连续可微、严格递增报价函数b，且b(0)=0。估值v的自己如果报b(z)，相当于模仿类型z；在 $0\\leq z\\leq1$ 中要同时超过两个独立对手的估值，所以赢率 $z^2$，期望净收益为 $(v-b(z))z^2$。先从信息与支付规则得这个目标。",
+            "如果同一规则真为对称最优，在 $0<v<1$ 的内点选择z=v时导数应为0：$-b^{\\prime}(v)v^2+2v[v-b(v)]=0$，除正v得 $vb^{\\prime}+2b=2v$。这时需要的只是乘积求导：再乘v，左边正好为 $(v^2b(v))^{\\prime}$，右边是 $2v^2$。",
+            "从0积到v，连续性和b(0)=0使起点乘积为0，幂积分给 $v^2b(v)=\\frac23v^3$；v>0时 $b(v)=\\frac{2v}3$，零点另按b(0)=0。先展开 $(v^2b)^{\\prime}=2vb+v^2b^{\\prime}$ 再积分，不依赖尚未教的“常微分方程”标签。这个必要条件只产生候选，下一轮仍须检验全部允许偏离。 估值v=1不把边界当内点取驻点条件；由内点报价函数的连续延拓得到候选，再随下一轮作全部偏离验证。"
+          ],
+          "actualGuidedTask": "从未知b写模仿z的赢率和收益，独立展开求导；再交乘v后如何识别乘积导数及从0积分的起点。最后说清候选尚缺哪一类验证。",
+          "teacherKey": "赢率z²，$vb^{\\prime}+2b=2v$；$(v^2b)^{\\prime}=2v^2$，端点乘积0，候选 $\\frac{2v}3$；后两轮全实数偏离仍完整保留。",
+          "conditions": "FOC只在0<v<1的z=v内点使用；v>0才除v，v=0和v=1分别由边界/连续性与全域偏离验证；b连续可微、严格递增，z是模仿估值。",
+          "why": "要求报价函数，先从信息和支付写任意模仿的收益；对称最优把z取回v，随后用乘积导数将未知b解出来。",
+          "firstPen": "估值v模仿z：$(v-b(z))z^2$",
+          "check": "0点不除v；候选出后不略全域偏离；乘积导数展开回验两项。"
+        }
+      ],
+      "learningTask": {
+        "taskId": "R5-SAFE-AUCTION3",
+        "outputKeys": [
+          "R5-SAFE-AUCTION3:o1",
+          "R5-SAFE-AUCTION3:o2",
+          "R5-SAFE-AUCTION3:o3",
+          "R5-SAFE-AUCTION3:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-AUCTION3:o1",
+            "required": "报价函数",
+            "teacherCriterion": "设共同b、模仿类型z赢率z²；内点FOC和乘积导数积分得到b(v)=2v/3，并交代连续端点。"
+          },
+          {
+            "key": "R5-SAFE-AUCTION3:o2",
+            "required": "支持内全部偏离",
+            "teacherCriterion": "在报价0至2/3计算收益及导数，得到先增后减与候选收益v³/3。"
+          },
+          {
+            "key": "R5-SAFE-AUCTION3:o3",
+            "required": "支持外全部偏离",
+            "teacherCriterion": "负报价收益0；报价≥2/3收益至多v−2/3，差(v−1)²(v+2)/3≥0。"
+          },
+          {
+            "key": "R5-SAFE-AUCTION3:o4",
+            "required": "正则性及估值端点",
+            "teacherCriterion": "b0、可微严格递增、v1及同价概率零逐项核验，不把内点FOC用于v1。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-micro-5:scope-1"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-M07-L01#AUCTION3-WRITE",
+        "freezeStageId": "TEACH:W-M07-L01#AUCTION3-FREEZE",
+        "checkStageId": "TEACH:W-M07-L01#AUCTION3-CHECK",
+        "costOwner": "TEACH:W-M07-L01"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/0/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-ROBINSON-LINEAR",
+      "lessonId": "W-M08-L02",
+      "scopeIds": [
+        "index-2023-micro-5:scope-1"
+      ],
+      "studentPrompt": "一人兼任消费者和企业所有者，总时间1，劳动 $l$、闲暇 $R=1-l$。效用 $u=\\frac13\\ln x+\\frac23\\ln R$，企业技术 $x=2l$，商品价格1，利润归此人，无其他收入。按竞争性工资接受者口径求均衡工资、劳动、闲暇、消费与利润，并检验家庭最优、企业最优和市场清算。",
+      "teacherAnswerForFeedback": [
+        "企业利润 $(2-w)l$。为支撑有限正产出，$w=2$，此时企业的任意规模均为零利润最优，而不是唯一劳动需求。",
+        "家庭在零利润下沿预算最大化 $\\frac13\\ln(2l)+\\frac23\\ln(1-l)$，$0<l<1$；导数 $\\frac1{3l}-\\frac2{3(1-l)}$，严格凹且两端效用趋负无穷，唯一最优 $l=\\frac13$。",
+        "取企业规模 $l=\\frac13$，得到 $x=\\frac23$、$R=\\frac23$、$\\pi=0$，两市场清算且 $x=wl+\\pi$。"
+      ],
+      "baselineProducts": "完整工资、劳动、消费三目标连同家庭/企业各自最优和市场清算；利润进入家庭预算且劳动需求可能集合值。",
+      "conditionChangeInProtectedOriginal": "保护卷改为平方根生产、24小时与乘积效用；企业边际产出递减和正利润须重算，不沿用线性技术的工资与零利润。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/微观课程实施候选.json#/lessons/39",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 42.25,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          7,
+          7,
+          7,
+          5
+        ],
+        "completeWritingMinutes": 8,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 4,
+        "requiredActionMinutes": 38.5,
+        "proposedHostMinutes": 42.25,
+        "additionalOver107Candidate": 0.0,
+        "retainedContingency": 3.75,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-M08-L02#ROBINSON-LINEAR-WRITE",
+        "freezeStageId": "TEACH:W-M08-L02#ROBINSON-LINEAR-FREEZE",
+        "checkStageId": "TEACH:W-M08-L02#ROBINSON-LINEAR-CHECK",
+        "costOwner": "TEACH:W-M08-L02"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2023-micro-5:scope-1",
+          "outputKey": "index-2023-micro-5:scope-1:o1",
+          "originalRequired": "均衡工资率w",
+          "baselineCompleteProduct": "完整工资、劳动、消费三目标连同家庭/企业各自最优和市场清算；利润进入家庭预算且劳动需求可能集合值。",
+          "differenceMustRejudge": "保护卷改为平方根生产、24小时与乘积效用；企业边际产出递减和正利润须重算，不沿用线性技术的工资与零利润。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-micro-5:scope-1",
+          "outputKey": "index-2023-micro-5:scope-1:o2",
+          "originalRequired": "均衡鱼消费量c",
+          "baselineCompleteProduct": "完整工资、劳动、消费三目标连同家庭/企业各自最优和市场清算；利润进入家庭预算且劳动需求可能集合值。",
+          "differenceMustRejudge": "保护卷改为平方根生产、24小时与乘积效用；企业边际产出递减和正利润须重算，不沿用线性技术的工资与零利润。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-micro-5:scope-1",
+          "outputKey": "index-2023-micro-5:scope-1:o3",
+          "originalRequired": "均衡劳动时间l",
+          "baselineCompleteProduct": "完整工资、劳动、消费三目标连同家庭/企业各自最优和市场清算；利润进入家庭预算且劳动需求可能集合值。",
+          "differenceMustRejudge": "保护卷改为平方根生产、24小时与乘积效用；企业边际产出递减和正利润须重算，不沿用线性技术的工资与零利润。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "learningTask": {
+        "taskId": "R5-SAFE-ROBINSON-LINEAR",
+        "outputKeys": [
+          "R5-SAFE-ROBINSON-LINEAR:o1",
+          "R5-SAFE-ROBINSON-LINEAR:o2",
+          "R5-SAFE-ROBINSON-LINEAR:o3",
+          "R5-SAFE-ROBINSON-LINEAR:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-ROBINSON-LINEAR:o1",
+            "required": "均衡工资与企业最优",
+            "teacherCriterion": "利润(2−w)l，正有限产出支撑w2；劳动需求为集合而非唯一。"
+          },
+          {
+            "key": "R5-SAFE-ROBINSON-LINEAR:o2",
+            "required": "家庭最优劳动",
+            "teacherCriterion": "在预算和对数域中求l1/3，给严格凹及两端依据。"
+          },
+          {
+            "key": "R5-SAFE-ROBINSON-LINEAR:o3",
+            "required": "闲暇消费利润",
+            "teacherCriterion": "R2/3、x2/3、π0全部交齐。"
+          },
+          {
+            "key": "R5-SAFE-ROBINSON-LINEAR:o4",
+            "required": "两市场与预算",
+            "teacherCriterion": "选企业规模1/3，劳动/商品市场清算，x=wl+π。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2023-micro-5:scope-1"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-M08-L02#ROBINSON-LINEAR-WRITE",
+        "freezeStageId": "TEACH:W-M08-L02#ROBINSON-LINEAR-FREEZE",
+        "checkStageId": "TEACH:W-M08-L02#ROBINSON-LINEAR-CHECK",
+        "costOwner": "TEACH:W-M08-L02"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/1/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-LIFECYCLE-2021",
+      "lessonId": "W-A01-L01",
+      "scopeIds": [
+        "index-2019-macro-1:scope-1"
+      ],
+      "studentPrompt": "复用107候选中2021宏5原问的完整净稿，不另发一次题。",
+      "teacherAnswerForFeedback": [
+        "必须在该稿同时写明短期/截面与长期事实、终身资源的消费平滑关系以及为什么财富收入比/年龄结构等条件使两种事实并存；只写理论名称不够。"
+      ],
+      "baselineProducts": "2021宏5与2019宏1同问消费之谜的两类事实和生命周期解释；完整三段因果与采用条件相同，已对照全部原输出。",
+      "conditionChangeInProtectedOriginal": "两个原问没有新增所求，仅表述不同；这一条是全输出等价复用，不由同章/关键词授关系。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "复用同一完整2021原问稿及同一核答；零新增写核",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/1",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 30,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          6,
+          6,
+          5,
+          4
+        ],
+        "completeWritingMinutes": 4,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 2,
+        "requiredActionMinutes": 27.5,
+        "proposedHostMinutes": 30,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 2.5,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A01-L01#R5-FULL-WRITE",
+        "freezeStageId": "TEACH:W-A01-L01#R5-FULL-FREEZE",
+        "checkStageId": "TEACH:W-A01-L01#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A01-L01"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-1:scope-1",
+          "outputKey": "index-2019-macro-1:scope-1:o1",
+          "originalRequired": "消费之谜的内容",
+          "baselineCompleteProduct": "2021宏5与2019宏1同问消费之谜的两类事实和生命周期解释；完整三段因果与采用条件相同，已对照全部原输出。",
+          "differenceMustRejudge": "两个原问没有新增所求，仅表述不同；这一条是全输出等价复用，不由同章/关键词授关系。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-1:scope-1",
+          "outputKey": "index-2019-macro-1:scope-1:o2",
+          "originalRequired": "生命周期假说对该谜的解释",
+          "baselineCompleteProduct": "2021宏5与2019宏1同问消费之谜的两类事实和生命周期解释；完整三段因果与采用条件相同，已对照全部原输出。",
+          "differenceMustRejudge": "两个原问没有新增所求，仅表述不同；这一条是全输出等价复用，不由同章/关键词授关系。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-1:scope-1",
+          "outputKey": "index-2019-macro-1:scope-1:o3",
+          "originalRequired": "区分短期/截面与长期消费规律并把生命周期机制接回这些事实",
+          "baselineCompleteProduct": "2021宏5与2019宏1同问消费之谜的两类事实和生命周期解释；完整三段因果与采用条件相同，已对照全部原输出。",
+          "differenceMustRejudge": "两个原问没有新增所求，仅表述不同；这一条是全输出等价复用，不由同章/关键词授关系。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "reuseExactScopeIds": [
+        "index-2021-macro-5:scope-1"
+      ],
+      "reuseExisting107Stages": true,
+      "learningTask": {
+        "taskId": "R5-SAFE-LIFECYCLE-2021",
+        "outputKeys": [
+          "R5-SAFE-LIFECYCLE-2021:o1",
+          "R5-SAFE-LIFECYCLE-2021:o2",
+          "R5-SAFE-LIFECYCLE-2021:o3"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-LIFECYCLE-2021:o1",
+            "required": "两组消费事实",
+            "teacherCriterion": "短期/截面消费随收入增而APC下降，长期APC较稳定；对象和比较范围说明。"
+          },
+          {
+            "key": "R5-SAFE-LIFECYCLE-2021:o2",
+            "required": "终身预算平滑关系",
+            "teacherCriterion": "说明当前消费取决于终身资源/财富而非仅当前收入，给生命周期关系及条件。"
+          },
+          {
+            "key": "R5-SAFE-LIFECYCLE-2021:o3",
+            "required": "并存机制",
+            "teacherCriterion": "用财富收入比、年龄/生命周期差异说明两组事实可并存，不只报理论名。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-1:scope-1"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A01-L01#R5-FULL-WRITE",
+        "freezeStageId": "TEACH:W-A01-L01#R5-FULL-FREEZE",
+        "checkStageId": "TEACH:W-A01-L01#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A01-L01"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/41/formalCompleteBaseline/studentPackets",
+        "studentTextField": "studentPrompt",
+        "rule": "只发实际学生题面，不发送“复用107”维护文字；同份原稿另按本任务完整产物核验一次，不再收费。"
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": false,
+        "evidenceKind": "完整共同任务/知识保持，原卷该问不另授条件迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-BALANCED-MULTIPLIERS",
+      "lessonId": "W-A02-L01",
+      "scopeIds": [
+        "index-2019-macro-2:scope-1"
+      ],
+      "studentPrompt": "107候选的2026宏2第(1)问完整净题保留；本次完整稿还需把政府购买与税收各自单独变化的收入响应系数写出，再交等量变化结果。其他原问所求不删。",
+      "teacherAnswerForFeedback": [
+        "固定 $i$ 且采用 $0<c<1$，$(1-c)dY=dG-c\\,dT$；故 $k_G=\\frac1{1-c}$，$k_T=-\\frac c{1-c}$，两者之和为1；当 $dG=dT$ 时 $dY=dG$。必须声明投资/利率闭合，不能混入同时固定实际货币的LM反馈。"
+      ],
+      "baselineProducts": "同一完整稿实际写出两个响应系数、求和1以及等量财政的收入变化和固定利率闭合；若只交dY=dG而无系数推导，不足本复用。",
+      "conditionChangeInProtectedOriginal": "保护题采用简单三部门交叉口径；先前固定i模型的相同商品市场闭合下全输出等价，不能把另一固定M/P分支混用。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/9",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 36.5,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          6,
+          6,
+          6,
+          4
+        ],
+        "completeWritingMinutes": 9.5,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 4.5,
+        "requiredActionMinutes": 36.5,
+        "proposedHostMinutes": 36.5,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 0.0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P2",
+        "freezeStageId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P2",
+        "checkStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A02-L01"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-2:scope-1",
+          "outputKey": "index-2019-macro-2:scope-1:o1",
+          "originalRequired": "政府购买支出乘数与税收乘数之和等于1的证明",
+          "baselineCompleteProduct": "同一完整稿实际写出两个响应系数、求和1以及等量财政的收入变化和固定利率闭合；若只交dY=dG而无系数推导，不足本复用。",
+          "differenceMustRejudge": "保护题采用简单三部门交叉口径；先前固定i模型的相同商品市场闭合下全输出等价，不能把另一固定M/P分支混用。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-2:scope-1",
+          "outputKey": "index-2019-macro-2:scope-1:o2",
+          "originalRequired": "明确简单三部门收入决定设定和乘数口径",
+          "baselineCompleteProduct": "同一完整稿实际写出两个响应系数、求和1以及等量财政的收入变化和固定利率闭合；若只交dY=dG而无系数推导，不足本复用。",
+          "differenceMustRejudge": "保护题采用简单三部门交叉口径；先前固定i模型的相同商品市场闭合下全输出等价，不能把另一固定M/P分支混用。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "extends107ScopeIds": [
+        "index-2026-macro-2:scope-1"
+      ],
+      "existing107WritingBefore": 8,
+      "existing107FeedbackBefore": 4,
+      "sameArtifactNoSecondTask": true,
+      "learningTask": {
+        "taskId": "R5-SAFE-BALANCED-MULTIPLIERS",
+        "outputKeys": [
+          "R5-SAFE-BALANCED-MULTIPLIERS:o1",
+          "R5-SAFE-BALANCED-MULTIPLIERS:o2",
+          "R5-SAFE-BALANCED-MULTIPLIERS:o3",
+          "R5-SAFE-BALANCED-MULTIPLIERS:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-BALANCED-MULTIPLIERS:o1",
+            "required": "闭合及完整响应关系",
+            "teacherCriterion": "固定i/投资，消费边际倾向0<c<1；由商品市场得(1−c)dY=dG−c dT。"
+          },
+          {
+            "key": "R5-SAFE-BALANCED-MULTIPLIERS:o2",
+            "required": "政府购买系数",
+            "teacherCriterion": "dT0时kG=1/(1−c)。"
+          },
+          {
+            "key": "R5-SAFE-BALANCED-MULTIPLIERS:o3",
+            "required": "税收系数",
+            "teacherCriterion": "dG0时kT=−c/(1−c)。"
+          },
+          {
+            "key": "R5-SAFE-BALANCED-MULTIPLIERS:o4",
+            "required": "等量财政结果及条件",
+            "teacherCriterion": "两系数和1，dG=dT时dY=dG；货币若有LM须内生适应，不同时固定实际余额。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-2:scope-1"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P2",
+        "freezeStageId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P2",
+        "checkStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A02-L01"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/32/formalCompleteBaseline/studentPackets/2/studentPrompt",
+        "needsPriorFrozenOriginalPacketIndices": [
+          0,
+          1
+        ],
+        "sharedOriginalPacketIndex": 1
+      },
+      "actualSequentialSubstages": [
+        {
+          "stageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P1",
+          "minutes": 8,
+          "action": "原两份净题完整读写",
+          "packetIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "stageId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P1",
+          "minutes": 0.25,
+          "action": "冻结原两稿"
+        },
+        {
+          "stageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P2",
+          "minutes": 1.5,
+          "action": "只发新增两响应系数所求；已有本人一般关系可引用，否则在本正常任务内从商品市场重新推两个系数和联系，不判P1合法等量解失败。",
+          "packetIndices": [
+            2
+          ]
+        },
+        {
+          "stageId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P2",
+          "minutes": 0.25,
+          "action": "冻结补问"
+        },
+        {
+          "stageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
+          "minutes": 4.5,
+          "action": "原完整输出核4分钟，新增两系数/固定i闭合核.5；P1合法直接代等量无需先写一般通式。正常P2推导计本任务，不转嫁补救。"
+        }
+      ],
+      "sharedBaselineSource": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/32/formalCompleteBaseline",
+        "rule": "唯一联合稿与唯一分段计时；本安全条目为镜像，不再加价。"
+      },
+      "legitimatePriorMethodDoesNotImplyFailure": "P1可直接在原均衡式用dG=dT等合法路线；未写一般dG/dT关系不属于缺陷。P2另求两个系数才需要相应关系，已给正常推导时间。",
+      "comparisonClassification": {
+        "decisiveConditionChange": false,
+        "evidenceKind": "完整共同任务/知识保持，原卷该问不另授条件迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-INTEREST-FEEDBACK",
+      "lessonId": "W-A02-L04",
+      "scopeIds": [
+        "index-2019-macro-3:scope-1",
+        "index-2019-macro-3:scope-2"
+      ],
+      "studentPrompt": "商品需求 $Y=C_0+c(Y-T)+I_0-bi+G$，$0<c<1,b>0$。央行按 $i=i_0+\\lambda(Y-Y_0)$ 调节名义货币供给，$\\lambda>0$，货币市场为 $\\frac MP=L(i,Y)$。财政和其他实物外生量固定，允许价格 $P>0$ 改变；采用非负货币需求和政策可实现的均衡域。求 $i-Y$ 平面的政策货币关系及斜率、$P-Y$ 平面的需求关系及斜率，并说明各价格下名义货币如何配合。",
+      "teacherAnswerForFeedback": [
+        "$i-Y$ 平面关系就是 $i=i_0+\\lambda(Y-Y_0)$，斜率为 $\\lambda$。将政策代商品市场，得 $Y_d=\\frac{C_0-cT+I_0-bi_0+b\\lambda Y_0+G}{1-c+b\\lambda}$。分母为正，$Y_d$ 不含 $P$，故横 $Y$ 纵 $P$ 的需求关系为 $Y=Y_d$ 的竖线。",
+        "每个可行价格下 $i_d=i_0+\\lambda(Y_d-Y_0)$、$M=P L(i_d,Y_d)$。货币内生适应，不能同时钉住原来的名义货币量。"
+      ],
+      "baselineProducts": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+      "conditionChangeInProtectedOriginal": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/12",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 30.5,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "completeWritingMinutes": 10,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 5,
+        "requiredActionMinutes": 30.5,
+        "proposedHostMinutes": 30.5,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 0.0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A02-L04#R5-FULL-WRITE-P2",
+        "freezeStageId": "TEACH:W-A02-L04#R5-FULL-FREEZE-P2",
+        "checkStageId": "TEACH:W-A02-L04#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A02-L04"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-3:scope-1",
+          "outputKey": "index-2019-macro-3:scope-1:o1",
+          "originalRequired": "LM斜率",
+          "baselineCompleteProduct": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+          "differenceMustRejudge": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-3:scope-1",
+          "outputKey": "index-2019-macro-3:scope-1:o2",
+          "originalRequired": "简要分析",
+          "baselineCompleteProduct": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+          "differenceMustRejudge": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-3:scope-1",
+          "outputKey": "index-2019-macro-3:scope-1:o3",
+          "originalRequired": "明确利率—收入坐标与内生货币供给适应",
+          "baselineCompleteProduct": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+          "differenceMustRejudge": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-3:scope-2",
+          "outputKey": "index-2019-macro-3:scope-2:o1",
+          "originalRequired": "AD斜率",
+          "baselineCompleteProduct": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+          "differenceMustRejudge": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-3:scope-2",
+          "outputKey": "index-2019-macro-3:scope-2:o2",
+          "originalRequired": "简要分析",
+          "baselineCompleteProduct": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+          "differenceMustRejudge": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-3:scope-2",
+          "outputKey": "index-2019-macro-3:scope-2:o3",
+          "originalRequired": "明确价格—产出坐标与利率盯住承诺",
+          "baselineCompleteProduct": "同一完整任务交LM形状/坐标/斜率、AD关系/坐标/斜率以及内生M适应；不是只讲固定利率一句。",
+          "differenceMustRejudge": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "combinedWith107Baseline": true,
+      "keeps107OriginalScopePackets": [
+        "index-2021-macro-2:scope-1",
+        "index-2021-macro-2:scope-2"
+      ],
+      "existing107WritingBefore": 6,
+      "existing107FeedbackBefore": 3,
+      "notes": "本写核总额同时包括107既有两原scope完整稿与此政策反馈完整小任务；增加4写+2核，非另加15分钟。",
+      "learningTask": {
+        "taskId": "R5-SAFE-INTEREST-FEEDBACK",
+        "outputKeys": [
+          "R5-SAFE-INTEREST-FEEDBACK:o1",
+          "R5-SAFE-INTEREST-FEEDBACK:o2",
+          "R5-SAFE-INTEREST-FEEDBACK:o3"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-INTEREST-FEEDBACK:o1",
+            "required": "政策货币关系",
+            "teacherCriterion": "i=i0+λ(Y−Y0)，横Y纵i斜率λ，不与固定名义货币LM混用。"
+          },
+          {
+            "key": "R5-SAFE-INTEREST-FEEDBACK:o2",
+            "required": "需求关系与图形",
+            "teacherCriterion": "代回商品市场求Yd的完整分式，分母1−c+bλ>0、不含P；横Y纵P为竖线，斜率无有限值。"
+          },
+          {
+            "key": "R5-SAFE-INTEREST-FEEDBACK:o3",
+            "required": "货币配合与可行域",
+            "teacherCriterion": "id由政策给定，M=P L(id,Yd)；核P>0、需求非负/政策可实现，不同时固定M。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-3:scope-1",
+          "index-2019-macro-3:scope-2"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A02-L04#R5-FULL-WRITE-P2",
+        "freezeStageId": "TEACH:W-A02-L04#R5-FULL-FREEZE-P2",
+        "checkStageId": "TEACH:W-A02-L04#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A02-L04"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/38/formalCompleteBaseline/studentPackets/1/studentPrompt",
+        "needsPriorFrozenOriginalPacketIndices": [
+          0
+        ]
+      },
+      "actualSequentialSubstages": [
+        {
+          "stageId": "TEACH:W-A02-L04#R5-FULL-WRITE-P1",
+          "minutes": 6,
+          "action": "原流动性陷阱两问完整读写",
+          "packetIndices": [
+            0
+          ]
+        },
+        {
+          "stageId": "TEACH:W-A02-L04#R5-FULL-FREEZE-P1",
+          "minutes": 0.25,
+          "action": "冻结原两问"
+        },
+        {
+          "stageId": "TEACH:W-A02-L04#R5-FULL-WRITE-P2",
+          "minutes": 4,
+          "action": "释放新利率反馈政策全净题并完整作答",
+          "packetIndices": [
+            1
+          ]
+        },
+        {
+          "stageId": "TEACH:W-A02-L04#R5-FULL-FREEZE-P2",
+          "minutes": 0.25,
+          "action": "冻结反馈政策稿"
+        },
+        {
+          "stageId": "TEACH:W-A02-L04#R5-FULL-CHECK",
+          "minutes": 5,
+          "action": "原两问3分钟、新安全三目标2分钟；相同输入不重复解释，实质缺口另计修复"
+        }
+      ],
+      "sharedBaselineSource": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/38/formalCompleteBaseline",
+        "rule": "唯一联合稿与唯一分段计时；本安全条目为镜像，不再加价。"
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-POLICY-QUADRATIC",
+      "lessonId": "W-A04-L04",
+      "scopeIds": [
+        "index-2019-macro-4:scope-1",
+        "index-2019-macro-4:scope-2"
+      ],
+      "studentPrompt": "失业 $u=4-(\\pi-E\\pi)$，政府损失 $L=u^2+\\pi^2$。通胀可取实数，本题只分析 $u\\geq0$ 的内点支。先固定公众预期 $E\\pi>-4$，求政府最优反应；再求理性预期均衡，并与可信零通胀规则比较通胀、失业、损失。检验零承诺在 $E\\pi=0$ 时是否自实施，并给一个可自实施的通胀承诺及条件。",
+      "teacherAnswerForFeedback": [
+        "给定 $E\\pi$，$L=(4-\\pi+E\\pi)^2+\\pi^2$。一阶条件给 $\\pi^{BR}=\\frac{4+E\\pi}{2}$，二阶导数4且所算 $u=\\frac{4+E\\pi}{2}>0$，全局严格凸。",
+        "理性预期 $pi=E\\pi$ 得 $pi=4,u=4,L=32$；可信零规则得 $pi=E\\pi=0,u=4,L=16$，更低的损失对应更高福利。给定 $E\\pi=0$ 时偏离到 $pi=2$ 可得 $u=2,L=8<16$，所以零承诺不自实施。",
+        "宣布4、公众预期4时政府最佳反应仍4，是本行动域内可自实施的承诺。失业边界或行动约束改变时须重验可行最优。"
+      ],
+      "baselineProducts": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+      "conditionChangeInProtectedOriginal": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/26",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 40,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          7,
+          7,
+          7,
+          6
+        ],
+        "completeWritingMinutes": 8,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 4,
+        "requiredActionMinutes": 39.5,
+        "proposedHostMinutes": 40,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 0.5,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A04-L04#POLICY-QUADRATIC-WRITE",
+        "freezeStageId": "TEACH:W-A04-L04#POLICY-QUADRATIC-FREEZE",
+        "checkStageId": "TEACH:W-A04-L04#POLICY-QUADRATIC-CHECK",
+        "costOwner": "TEACH:W-A04-L04"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-1",
+          "outputKey": "index-2019-macro-4:scope-1:o1",
+          "originalRequired": "固定规则社会福利",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-1",
+          "outputKey": "index-2019-macro-4:scope-1:o2",
+          "originalRequired": "相机抉择社会福利",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-1",
+          "outputKey": "index-2019-macro-4:scope-1:o3",
+          "originalRequired": "二者福利大小比较",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-1",
+          "outputKey": "index-2019-macro-4:scope-1:o4",
+          "originalRequired": "相应解释",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-1",
+          "outputKey": "index-2019-macro-4:scope-1:o5",
+          "originalRequired": "两制度对应的通胀、失业与预期一致性",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-2",
+          "outputKey": "index-2019-macro-4:scope-2:o1",
+          "originalRequired": "零通胀承诺能否可信实施",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-2",
+          "outputKey": "index-2019-macro-4:scope-2:o2",
+          "originalRequired": "判断原因",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-2",
+          "outputKey": "index-2019-macro-4:scope-2:o3",
+          "originalRequired": "若不能则给可作出的可信承诺",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-4:scope-2",
+          "outputKey": "index-2019-macro-4:scope-2:o4",
+          "originalRequired": "承诺需与政府事后最优选择及居民预期相容",
+          "baselineCompleteProduct": "两制度的实际/预期通胀、失业、损失/福利比较；先固定预期求BR、再一致性；零承诺偏离检验和一个可信承诺。",
+          "differenceMustRejudge": "保护卷失业损失由二次改为线性，BR是否依预期及福利差额都必须重推；不能抄数值或原系数位置。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "learningTask": {
+        "taskId": "R5-SAFE-POLICY-QUADRATIC",
+        "outputKeys": [
+          "R5-SAFE-POLICY-QUADRATIC:o1",
+          "R5-SAFE-POLICY-QUADRATIC:o2",
+          "R5-SAFE-POLICY-QUADRATIC:o3",
+          "R5-SAFE-POLICY-QUADRATIC:o4",
+          "R5-SAFE-POLICY-QUADRATIC:o5"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-POLICY-QUADRATIC:o1",
+            "required": "给定预期最优反应",
+            "teacherCriterion": "固定Eπ>-4，BR=(4+Eπ)/2；二阶导4，u正，所用行动域合法。"
+          },
+          {
+            "key": "R5-SAFE-POLICY-QUADRATIC:o2",
+            "required": "理性预期均衡",
+            "teacherCriterion": "π=Eπ4、u4、L32，并说明损失越低福利越高。"
+          },
+          {
+            "key": "R5-SAFE-POLICY-QUADRATIC:o3",
+            "required": "可信零规则比较",
+            "teacherCriterion": "π=Eπ0、u4、L16，与均衡完整比较。"
+          },
+          {
+            "key": "R5-SAFE-POLICY-QUADRATIC:o4",
+            "required": "承诺偏离检验",
+            "teacherCriterion": "Eπ0固定时改π2、u2、L8，说明零承诺不自实施。"
+          },
+          {
+            "key": "R5-SAFE-POLICY-QUADRATIC:o5",
+            "required": "可实施承诺",
+            "teacherCriterion": "宣布4且公众预期4时BR4；边界/行动约束变化须重核。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-4:scope-1",
+          "index-2019-macro-4:scope-2"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A04-L04#POLICY-QUADRATIC-WRITE",
+        "freezeStageId": "TEACH:W-A04-L04#POLICY-QUADRATIC-FREEZE",
+        "checkStageId": "TEACH:W-A04-L04#POLICY-QUADRATIC-CHECK",
+        "costOwner": "TEACH:W-A04-L04"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/5/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-STEADY-OUTPUT",
+      "lessonId": "W-A05-L02",
+      "scopeIds": [
+        "index-2019-macro-5:scope-1"
+      ],
+      "studentPrompt": "同一联合净题中2024宏5(1)(2)原问全部保留，另明列每个稳态对应的每总人口y*；实际净题/核答见联合完整净题与逐输出核答候选.json#/tasks/0，唯一成本归TEACH:W-A05-L02。",
+      "teacherAnswerForFeedback": [
+        "采用 $y=(1-u)^{1-\\alpha}k^\\alpha$，把已独立求得的每个稳态 $k^*$ 代回即得对应 $y^*$。正支 $k^*=(\\frac{s(1-u)^{1-\\alpha}}{n+\\delta})^{\\frac1{1-\\alpha}}$，域须满足分母正且有效生产项正。零资本产出0；退化时回原式，不能除掉零参数。保护题无失业和折旧时另按原条件独立求其 $k^*,y^*$ 与可行性。"
+      ],
+      "baselineProducts": "同一完整稳态问题实际交资本、产出、稳态存在/退化条件，全部从原动态和生产式核；只给k不能抵2019所求y。",
+      "conditionChangeInProtectedOriginal": "保护题取消失业和折旧项，且n条件须按原题/采用域处理；与有失业模型是条件特化，不是换尺度抄公式。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/30",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 65.5,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          10,
+          14,
+          10,
+          8
+        ],
+        "completeWritingMinutes": 15.5,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 7.5,
+        "requiredActionMinutes": 65.5,
+        "proposedHostMinutes": 65.5,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A05-L02#R5-FULL-WRITE",
+        "freezeStageId": "TEACH:W-A05-L02#R5-FULL-FREEZE",
+        "checkStageId": "TEACH:W-A05-L02#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A05-L02"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-1",
+          "outputKey": "index-2019-macro-5:scope-1:o1",
+          "originalRequired": "稳态人均资本k",
+          "baselineCompleteProduct": "同一完整稳态问题实际交资本、产出、稳态存在/退化条件，全部从原动态和生产式核；只给k不能抵2019所求y。",
+          "differenceMustRejudge": "保护题取消失业和折旧项，且n条件须按原题/采用域处理；与有失业模型是条件特化，不是换尺度抄公式。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-1",
+          "outputKey": "index-2019-macro-5:scope-1:o2",
+          "originalRequired": "稳态人均产出y",
+          "baselineCompleteProduct": "同一完整稳态问题实际交资本、产出、稳态存在/退化条件，全部从原动态和生产式核；只给k不能抵2019所求y。",
+          "differenceMustRejudge": "保护题取消失业和折旧项，且n条件须按原题/采用域处理；与有失业模型是条件特化，不是换尺度抄公式。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-1",
+          "outputKey": "index-2019-macro-5:scope-1:o3",
+          "originalRequired": "稳态存在及所需参数条件",
+          "baselineCompleteProduct": "同一完整稳态问题实际交资本、产出、稳态存在/退化条件，全部从原动态和生产式核；只给k不能抵2019所求y。",
+          "differenceMustRejudge": "保护题取消失业和折旧项，且n条件须按原题/采用域处理；与有失业模型是条件特化，不是换尺度抄公式。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "extends107ScopeIds": [
+        "index-2024-macro-5:scope-1"
+      ],
+      "existing107WritingBefore": 13,
+      "existing107FeedbackBefore": 6,
+      "sameArtifactNoSecondTask": true,
+      "learningTask": {
+        "taskId": "R5-SAFE-STEADY-OUTPUT",
+        "outputKeys": [
+          "R5-SAFE-STEADY-OUTPUT:o1",
+          "R5-SAFE-STEADY-OUTPUT:o2",
+          "R5-SAFE-STEADY-OUTPUT:o3",
+          "R5-SAFE-STEADY-OUTPUT:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-STEADY-OUTPUT:o1",
+            "required": "人均动态与尺度",
+            "teacherCriterion": "从带失业生产式及资本积累写按总人口k动态，u不误改分母。"
+          },
+          {
+            "key": "R5-SAFE-STEADY-OUTPUT:o2",
+            "required": "全部稳态资本",
+            "teacherCriterion": "给正常正支及零/退化分支，所有分母和有效生产项先判。"
+          },
+          {
+            "key": "R5-SAFE-STEADY-OUTPUT:o3",
+            "required": "对应全部稳态产出",
+            "teacherCriterion": "每个k*代y=(1−u)^(1−α)k^α，含零资本及退化原式。"
+          },
+          {
+            "key": "R5-SAFE-STEADY-OUTPUT:o4",
+            "required": "存在与动态核验",
+            "teacherCriterion": "原动态代回各稳态；共同已写的一般证明只在域相同时引用，不把除零分支隐藏。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-5:scope-1"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A05-L02#R5-FULL-WRITE",
+        "freezeStageId": "TEACH:W-A05-L02#R5-FULL-FREEZE",
+        "checkStageId": "TEACH:W-A05-L02#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A05-L02"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/联合完整净题与核答.json",
+        "jsonPointer": "/tasks/0/studentPackets/1/studentPrompt",
+        "rule": "同一次联合稿；完整资本/产出/边界从该稿本身检验，不把摘要当净题。"
+      },
+      "fullTeacherAnswerSource": {
+        "file": "资料/教学备课/R5完整复验/联合完整净题与核答.json",
+        "jsonPointer": "/tasks/0/teacherChecks/1/completeAnswer",
+        "note": "须解析实际联合完整核答，teacherAnswerForFeedback只为新增产出核点。"
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-GOLDEN-2024",
+      "lessonId": "W-A05-L04",
+      "scopeIds": [
+        "index-2019-macro-5:scope-2"
+      ],
+      "studentPrompt": "复用107候选中2024宏5第(3)问及2018宏5第(5)问的完整稿，不另发重复题。",
+      "teacherAnswerForFeedback": [
+        "必须实际构造可维持稳态消费目标、给最大化/边界依据并求黄金律资本；参数非正时分别处理形式目标与可行稳态。只有MPK等于维持率一句或一个k数值不能完整复用。"
+      ],
+      "baselineProducts": "有失业/折旧的黄金律完整求解及与给定稳态比较，含目标、条件、全局或边界依据；保护题的两个完整输出均可在同一任务类型中核。",
+      "conditionChangeInProtectedOriginal": "保护题无失业折旧项，h=n；n≤0时不能套正支公式或把形式无界目标冒可行正稳态。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "复用107完整实际稿与核答，不重复收费",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/32",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 30.5,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          5,
+          5,
+          5,
+          3
+        ],
+        "completeWritingMinutes": 8,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 4,
+        "requiredActionMinutes": 30.5,
+        "proposedHostMinutes": 30.5,
+        "additionalOver107Candidate": 0.0,
+        "retainedContingency": 0.0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A05-L04#R5-FULL-WRITE",
+        "freezeStageId": "TEACH:W-A05-L04#R5-FULL-FREEZE",
+        "checkStageId": "TEACH:W-A05-L04#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A05-L04"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-2",
+          "outputKey": "index-2019-macro-5:scope-2:o1",
+          "originalRequired": "黄金律人均资本k",
+          "baselineCompleteProduct": "有失业/折旧的黄金律完整求解及与给定稳态比较，含目标、条件、全局或边界依据；保护题的两个完整输出均可在同一任务类型中核。",
+          "differenceMustRejudge": "保护题无失业折旧项，h=n；n≤0时不能套正支公式或把形式无界目标冒可行正稳态。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-2",
+          "outputKey": "index-2019-macro-5:scope-2:o2",
+          "originalRequired": "稳态消费最优与参数条件",
+          "baselineCompleteProduct": "有失业/折旧的黄金律完整求解及与给定稳态比较，含目标、条件、全局或边界依据；保护题的两个完整输出均可在同一任务类型中核。",
+          "differenceMustRejudge": "保护题无失业折旧项，h=n；n≤0时不能套正支公式或把形式无界目标冒可行正稳态。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "reuseExactScopeIds": [
+        "index-2024-macro-5:scope-3",
+        "index-2018-macro-5:scope-5"
+      ],
+      "reuseExisting107Stages": true,
+      "learningTask": {
+        "taskId": "R5-SAFE-GOLDEN-2024",
+        "outputKeys": [
+          "R5-SAFE-GOLDEN-2024:o1",
+          "R5-SAFE-GOLDEN-2024:o2",
+          "R5-SAFE-GOLDEN-2024:o3"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-GOLDEN-2024:o1",
+            "required": "稳态可维持消费目标",
+            "teacherCriterion": "构造f(k)−hk或带失业对应产出减维持量，区分形式目标与可行稳态。"
+          },
+          {
+            "key": "R5-SAFE-GOLDEN-2024:o2",
+            "required": "黄金律完整最优",
+            "teacherCriterion": "正参数域求资本并给凹性/全局依据；h非正等边界回目标与可行性判断。"
+          },
+          {
+            "key": "R5-SAFE-GOLDEN-2024:o3",
+            "required": "给定平衡路径比较与解释",
+            "teacherCriterion": "与储蓄率决定的稳态比较，不断言所有BGP资本一定高或低；交消费/维持资本直觉。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-5:scope-2"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A05-L04#R5-FULL-WRITE",
+        "freezeStageId": "TEACH:W-A05-L04#R5-FULL-FREEZE",
+        "checkStageId": "TEACH:W-A05-L04#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A05-L04"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/31/formalCompleteBaseline/studentPackets",
+        "studentTextField": "studentPrompt",
+        "rule": "只发实际学生题面，不发送“复用107”维护文字；同份原稿另按本任务完整产物核验一次，不再收费。"
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-TIMEVARYING-PATH",
+      "lessonId": "W-A05-L03",
+      "scopeIds": [
+        "index-2019-macro-5:scope-3"
+      ],
+      "studentPrompt": "连续时间 $t\\geq0$，人均资本满足 $k^{\\prime}(t)=0.4e^{-0.1t}\\sqrt{k(t)}-0.2k(t)$，$k(0)=1$。储蓄率为 $s(t)=0.4e^{-0.1t}$。求完整资本路径，并核初值、正性、原动态方程及长期趋向。",
+      "teacherAnswerForFeedback": [
+        "令 $z=\\sqrt k>0$，得 $z^{\\prime}+0.1z=0.2e^{-0.1t}$，$z(0)=1$。乘 $e^{0.1t}$ 后为 $(e^{0.1t}z)^{\\prime}=0.2$，故 $z=e^{-0.1t}(1+0.2t)$，$k=e^{-0.2t}(1+0.2t)^2>0$。",
+        "$k(0)=1$，$k^{\\prime}=0.2e^{-0.2t}(1+0.2t)(1-0.2t)$，代回原右端同值；先增后减，$t=5$ 达峰 $\\frac4e$，长期趋0。正性保证换元除法合法。"
+      ],
+      "baselineProducts": "完整显式时间路径，实际做初值/正性/原动态代回以及适用域核验，不只给换元方法。",
+      "conditionChangeInProtectedOriginal": "保护题储蓄率改常数、幂指数一般化；强迫项和长期结果必须重算，不能照抄本例趋零。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/31",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 30,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          8,
+          0,
+          10,
+          12
+        ],
+        "completeWritingMinutes": 8,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 3,
+        "requiredActionMinutes": 41.5,
+        "proposedHostMinutes": 41.5,
+        "additionalOver107Candidate": 11.5,
+        "retainedContingency": 0.0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A05-L03#TIMEVARYING-PATH-WRITE",
+        "freezeStageId": "TEACH:W-A05-L03#TIMEVARYING-PATH-FREEZE",
+        "checkStageId": "TEACH:W-A05-L03#TIMEVARYING-PATH-CHECK",
+        "costOwner": "TEACH:W-A05-L03"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-3",
+          "outputKey": "index-2019-macro-5:scope-3:o1",
+          "originalRequired": "满足给定初值的k(t)显式表达式",
+          "baselineCompleteProduct": "完整显式时间路径，实际做初值/正性/原动态代回以及适用域核验，不只给换元方法。",
+          "differenceMustRejudge": "保护题储蓄率改常数、幂指数一般化；强迫项和长期结果必须重算，不能照抄本例趋零。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2019-macro-5:scope-3",
+          "outputKey": "index-2019-macro-5:scope-3:o2",
+          "originalRequired": "代初值与动态式核验及适用参数范围",
+          "baselineCompleteProduct": "完整显式时间路径，实际做初值/正性/原动态代回以及适用域核验，不只给换元方法。",
+          "differenceMustRejudge": "保护题储蓄率改常数、幂指数一般化；强迫项和长期结果必须重算，不能照抄本例趋零。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "stageZeroReason": "已实读现行budget.sameActionOwnership：同一z方程的乘积导数、0到t积分、初值、还原k及最小操作核答唯一归TOOL:T10.ode；本课经济目标1/3/4原8/10/12分钟全部保留。不是免费操作或凭零字段假定工具已会。",
+      "requiredToolActivity": "TOOL:T10.ode",
+      "toolCostEvidence": "资料/教学备课/宏观课程实施候选.json#/lessons/31/budget/sameActionOwnership",
+      "newBaselineIsAdditional": "完整资本路径的无提示净稿8+冻结0.5+全输出核答3=11.5，不能由旧最小操作检查抵扣，故主课30→41.5。",
+      "learningTask": {
+        "taskId": "R5-SAFE-TIMEVARYING-PATH",
+        "outputKeys": [
+          "R5-SAFE-TIMEVARYING-PATH:o1",
+          "R5-SAFE-TIMEVARYING-PATH:o2",
+          "R5-SAFE-TIMEVARYING-PATH:o3",
+          "R5-SAFE-TIMEVARYING-PATH:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-TIMEVARYING-PATH:o1",
+            "required": "完整资本路径",
+            "teacherCriterion": "正支换z=√k，积分因子求k=e^(-.2t)(1+.2t)^2。"
+          },
+          {
+            "key": "R5-SAFE-TIMEVARYING-PATH:o2",
+            "required": "初值和正性",
+            "teacherCriterion": "k0=1且t≥0严格正，换元除法域合法。"
+          },
+          {
+            "key": "R5-SAFE-TIMEVARYING-PATH:o3",
+            "required": "原方程回验",
+            "teacherCriterion": "直接求导并代原右端核两侧相同。"
+          },
+          {
+            "key": "R5-SAFE-TIMEVARYING-PATH:o4",
+            "required": "长期趋向",
+            "teacherCriterion": "证明指数衰减支配多项式故k→0；若给峰值需t5、4/e正确，不把峰值新增为必答门槛。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2019-macro-5:scope-3"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A05-L03#TIMEVARYING-PATH-WRITE",
+        "freezeStageId": "TEACH:W-A05-L03#TIMEVARYING-PATH-FREEZE",
+        "checkStageId": "TEACH:W-A05-L03#TIMEVARYING-PATH-CHECK",
+        "costOwner": "TEACH:W-A05-L03"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/8/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-WORLD-SAVING",
+      "lessonId": "W-A03-L02",
+      "scopeIds": [
+        "index-2023-macro-2:scope-1",
+        "index-2023-macro-2:scope-2",
+        "index-2023-macro-2:scope-3"
+      ],
+      "studentPrompt": "世界长期产出固定，其余国家增加政府购买，税收不变；在给定利率下私人消费不因该政策直接变化。世界储蓄供给随实际利率上升、投资需求随利率下降。一个未参与该政策的小国是世界利率接受者，其长期产出、政府购买及私人消费给定，本国投资随利率下降。实际汇率 $q$ 表示本国产品相对外国产品的实际比价，$NX_q<0$。依次说明世界利率、小国投资、贸易余额与实际汇率的变动及机制。",
+      "teacherAnswerForFeedback": [
+        "在同一利率处，G增加而私人消费不因该政策直接变化，所以S=Y−C−G下降，世界储蓄供给左移；随后沿新的世界储蓄供给与投资需求清算，在通常交叉条件下世界 $r^*$ 上升。小国投资下降，本国储蓄固定，故 $NX=S-I$ 上升；$NX_q<0$ 使 $q$ 下降，即实际贬值。",
+        "例如世界投资需求在各利率处上升，也会使世界清算利率上升；这是需求右移，与本例储蓄供给左移不同。世界利率对小国给定，不等于它对世界也外生。"
+      ],
+      "baselineProducts": "本安全P2单独交世界利率清算、小国投资、贸易余额及正确单位的实际汇率四完整因果；2020宏2(1)的其他世界冲击与大小国区分由先前已冻结的P1原稿另核，不作为P2第五个重复所求。",
+      "conditionChangeInProtectedOriginal": "保护题改为国外投资补贴且以其他收入维持税收；必须判断冲击投资需求而非直接照搬储蓄左移。短期固定汇率模型不可混用。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/16",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 31,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          6,
+          6,
+          6,
+          4
+        ],
+        "completeWritingMinutes": 5.5,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 3,
+        "requiredActionMinutes": 31.0,
+        "proposedHostMinutes": 31.0,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 0.0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A03-L02#R5-FULL-WRITE-P2",
+        "freezeStageId": "TEACH:W-A03-L02#R5-FULL-FREEZE-P2",
+        "checkStageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A03-L02"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2023-macro-2:scope-1",
+          "outputKey": "index-2023-macro-2:scope-1:o1",
+          "originalRequired": "世界利率的变动方向",
+          "baselineCompleteProduct": "世界利率的市场闭合；小国投资和储蓄到NX；NX曲线到正确单位的实际汇率，三个原输出均有完整因果。还包含2020宏2(1)原问的另一例及大小国区分。",
+          "differenceMustRejudge": "保护题改为国外投资补贴且以其他收入维持税收；必须判断冲击投资需求而非直接照搬储蓄左移。短期固定汇率模型不可混用。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-macro-2:scope-2",
+          "outputKey": "index-2023-macro-2:scope-2:o1",
+          "originalRequired": "该小型开放经济贸易余额的变动方向",
+          "baselineCompleteProduct": "世界利率的市场闭合；小国投资和储蓄到NX；NX曲线到正确单位的实际汇率，三个原输出均有完整因果。还包含2020宏2(1)原问的另一例及大小国区分。",
+          "differenceMustRejudge": "保护题改为国外投资补贴且以其他收入维持税收；必须判断冲击投资需求而非直接照搬储蓄左移。短期固定汇率模型不可混用。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-macro-2:scope-3",
+          "outputKey": "index-2023-macro-2:scope-3:o1",
+          "originalRequired": "该小型开放经济实际汇率的变动方向",
+          "baselineCompleteProduct": "世界利率的市场闭合；小国投资和储蓄到NX；NX曲线到正确单位的实际汇率，三个原输出均有完整因果。还包含2020宏2(1)原问的另一例及大小国区分。",
+          "differenceMustRejudge": "保护题改为国外投资补贴且以其他收入维持税收；必须判断冲击投资需求而非直接照搬储蓄左移。短期固定汇率模型不可混用。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "keeps107BaselineScopeIds": [
+        "index-2020-macro-2:scope-1"
+      ],
+      "preservesOriginalQuestion": "世界利率r*在什么情况下会上升",
+      "executionOrder": "先只发联合稿packet0中的2020宏2(1)原条件与原问，写3、冻.25；再发packet1安全新条件，写2.5、冻.25；统一核答3（第一稿2、第二稿1）。两个聚合写/冻/核stageId与107完全相同，不重复计费。",
+      "combinedArtifactNoDuplicate": true,
+      "actualSequentialSubstages": [
+        {
+          "stageId": "TEACH:W-A03-L02#R5-FULL-WRITE-P1",
+          "aggregateStageId": "TEACH:W-A03-L02#R5-FULL-WRITE",
+          "packetIndex": 0,
+          "action": "只释放2020宏2(1)完整原条件与原问，独立写全使r*上升的情形与大小国身份",
+          "minutes": 3
+        },
+        {
+          "stageId": "TEACH:W-A03-L02#R5-FULL-FREEZE-P1",
+          "aggregateStageId": "TEACH:W-A03-L02#R5-FULL-FREEZE",
+          "packetIndex": 0,
+          "action": "冻结第一稿，再允许发下一题；第一稿不因后一题提示追认原先独立",
+          "minutes": 0.25
+        },
+        {
+          "stageId": "TEACH:W-A03-L02#R5-FULL-WRITE-P2",
+          "aggregateStageId": "TEACH:W-A03-L02#R5-FULL-WRITE",
+          "packetIndex": 1,
+          "action": "才释放安全财政储蓄冲击题，独立交世界清算—小国投资—贸易—实际汇率全部因果",
+          "minutes": 2.5
+        },
+        {
+          "stageId": "TEACH:W-A03-L02#R5-FULL-FREEZE-P2",
+          "aggregateStageId": "TEACH:W-A03-L02#R5-FULL-FREEZE",
+          "packetIndex": 1,
+          "action": "冻结第二稿，保留提示和实际分钟",
+          "minutes": 0.25
+        },
+        {
+          "stageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+          "action": "对第一稿2分钟核两个原输出；第二稿1分钟核四环、同r移动和q单位；只修必要错点，实质断点另记修复",
+          "minutes": 3,
+          "parts": [
+            {
+              "packetIndex": 0,
+              "minutes": 2
+            },
+            {
+              "packetIndex": 1,
+              "minutes": 1
+            }
+          ]
+        }
+      ],
+      "sharedBaselineSource": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "lessonId": "W-A03-L02",
+        "studentPacketIndices": [
+          0,
+          1
+        ],
+        "scopeToPacket": {
+          "index-2020-macro-2:scope-1": 0,
+          "R5-SAFE-WORLD-SAVING": 1
+        },
+        "rule": "唯一完整主稿在107宿主；这里为安全目标镜像，不再收费。"
+      },
+      "learningTask": {
+        "taskId": "R5-SAFE-WORLD-SAVING",
+        "outputKeys": [
+          "R5-SAFE-WORLD-SAVING:o1",
+          "R5-SAFE-WORLD-SAVING:o2",
+          "R5-SAFE-WORLD-SAVING:o3",
+          "R5-SAFE-WORLD-SAVING:o4"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-WORLD-SAVING:o1",
+            "required": "世界利率变动与闭合",
+            "teacherCriterion": "同r处G增使世界S减；通常S/I斜率下新交点r*升。"
+          },
+          {
+            "key": "R5-SAFE-WORLD-SAVING:o2",
+            "required": "小国投资",
+            "teacherCriterion": "小国接受r*，本国投资随r递减故I降，不由小国自主降息闭合。"
+          },
+          {
+            "key": "R5-SAFE-WORLD-SAVING:o3",
+            "required": "贸易余额",
+            "teacherCriterion": "本国S固定，NX=S−I上升，明确条件。"
+          },
+          {
+            "key": "R5-SAFE-WORLD-SAVING:o4",
+            "required": "实际汇率",
+            "teacherCriterion": "q为本国商品相对价格，NX_q<0故q下降/实际贬值，不误用货币购买力单位。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2023-macro-2:scope-1",
+          "index-2023-macro-2:scope-2",
+          "index-2023-macro-2:scope-3"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A03-L02#R5-FULL-WRITE-P2",
+        "freezeStageId": "TEACH:W-A03-L02#R5-FULL-FREEZE-P2",
+        "checkStageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+        "costOwner": "TEACH:W-A03-L02"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/34/formalCompleteBaseline/studentPackets/1/studentPrompt",
+        "needsPriorFrozenOriginalPacketIndices": [
+          0
+        ]
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      },
+      "relatedOriginalPacket": {
+        "scopeId": "index-2020-macro-2:scope-1",
+        "packetIndex": 0,
+        "actualFullIndependentWriteStageId": "TEACH:W-A03-L02#R5-FULL-WRITE-P1",
+        "allOriginalOutputsRetained": true
+      }
+    },
+    {
+      "id": "R5-SAFE-MONEY-MIXED-RATIOS",
+      "lessonId": "W-A01-L06",
+      "scopeIds": [
+        "index-2023-macro-3:scope-1",
+        "index-2023-macro-3:scope-2",
+        "index-2023-macro-3:scope-3"
+      ],
+      "studentPrompt": "公众持有通货 $C$、存款 $D$，银行准备金为 $R$；货币供给 $M=C+D$，基础货币 $B=C+R=12000$。初始 $C=2D$、$R=\\frac14D$。求初始通货占货币供给的比例、通货存款比、货币乘数和货币供给量。随后公众将通货持有改为货币供给的 $\\frac35$，银行准备金改为存款的 $\\frac15$，基础货币不变；求新通货存款比、货币乘数和货币供给量，并用两项余额加总核验。",
+      "teacherAnswerForFeedback": [
+        "初始 $M=3D$，$B=\\frac94D$，故 $\\frac CM=\\frac23$、$\\frac CD=2$、$\\frac MB=\\frac43$、$M=16000$。可取 $D=\\frac{16000}{3}$、$C=\\frac{32000}{3}$、$R=\\frac{4000}{3}$ 回代。",
+        "新 $C=\\frac35M,D=\\frac25M,R=\\frac2{25}M$，故 $B=\\frac{17}{25}M$；$\\frac CD=\\frac32$、$\\frac MB=\\frac{25}{17}$、$M=\\frac{300000}{17}$。同时改变的两种比例均须保留。"
+      ],
+      "baselineProducts": "给C/D与给C/M两种输入的双向转换、乘数、总货币及条件改变后的完整新供给；每项能回到B=C+R和M=C+D。",
+      "conditionChangeInProtectedOriginal": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/6",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 20,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          4,
+          4,
+          3,
+          2
+        ],
+        "completeWritingMinutes": 5.5,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 2.5,
+        "requiredActionMinutes": 21.5,
+        "proposedHostMinutes": 21.5,
+        "additionalOver107Candidate": 1.5,
+        "retainedContingency": 0.0,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE",
+        "freezeStageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE",
+        "checkStageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+        "costOwner": "TEACH:W-A01-L06"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2023-macro-3:scope-1",
+          "outputKey": "index-2023-macro-3:scope-1:o1",
+          "originalRequired": "通货存款比",
+          "baselineCompleteProduct": "给C/D与给C/M两种输入的双向转换、乘数、总货币及条件改变后的完整新供给；每项能回到B=C+R和M=C+D。",
+          "differenceMustRejudge": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-macro-3:scope-2",
+          "outputKey": "index-2023-macro-3:scope-2:o1",
+          "originalRequired": "货币乘数",
+          "baselineCompleteProduct": "给C/D与给C/M两种输入的双向转换、乘数、总货币及条件改变后的完整新供给；每项能回到B=C+R和M=C+D。",
+          "differenceMustRejudge": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-macro-3:scope-2",
+          "outputKey": "index-2023-macro-3:scope-2:o2",
+          "originalRequired": "货币供给量",
+          "baselineCompleteProduct": "给C/D与给C/M两种输入的双向转换、乘数、总货币及条件改变后的完整新供给；每项能回到B=C+R和M=C+D。",
+          "differenceMustRejudge": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-macro-3:scope-3",
+          "outputKey": "index-2023-macro-3:scope-3:o1",
+          "originalRequired": "改变通货持有比例后的新货币供给量",
+          "baselineCompleteProduct": "给C/D与给C/M两种输入的双向转换、乘数、总货币及条件改变后的完整新供给；每项能回到B=C+R和M=C+D。",
+          "differenceMustRejudge": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "learningTask": {
+        "taskId": "R5-SAFE-MONEY-MIXED-RATIOS",
+        "outputKeys": [
+          "R5-SAFE-MONEY-MIXED-RATIOS:o1",
+          "R5-SAFE-MONEY-MIXED-RATIOS:o2",
+          "R5-SAFE-MONEY-MIXED-RATIOS:o3",
+          "R5-SAFE-MONEY-MIXED-RATIOS:o4",
+          "R5-SAFE-MONEY-MIXED-RATIOS:o5",
+          "R5-SAFE-MONEY-MIXED-RATIOS:o6"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-MONEY-MIXED-RATIOS:o1",
+            "required": "初始通货比例",
+            "teacherCriterion": "由C2D得C/M2/3、C/D2。"
+          },
+          {
+            "key": "R5-SAFE-MONEY-MIXED-RATIOS:o2",
+            "required": "初始乘数供给",
+            "teacherCriterion": "B9D/4得M/B4/3、M16000。"
+          },
+          {
+            "key": "R5-SAFE-MONEY-MIXED-RATIOS:o3",
+            "required": "初始余额回验",
+            "teacherCriterion": "C32000/3、D16000/3、R4000/3回验M与B。"
+          },
+          {
+            "key": "R5-SAFE-MONEY-MIXED-RATIOS:o4",
+            "required": "新通货存款比",
+            "teacherCriterion": "C3M/5、D2M/5给C/D3/2。"
+          },
+          {
+            "key": "R5-SAFE-MONEY-MIXED-RATIOS:o5",
+            "required": "新乘数与供给",
+            "teacherCriterion": "R2M/25，B17M/25，乘数25/17，M300000/17。"
+          },
+          {
+            "key": "R5-SAFE-MONEY-MIXED-RATIOS:o6",
+            "required": "新余额回验",
+            "teacherCriterion": "同一组C,D,R同时满足M=C+D及B=C+R，不能只改一种比例。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2023-macro-3:scope-1",
+          "index-2023-macro-3:scope-2",
+          "index-2023-macro-3:scope-3"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE",
+        "freezeStageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE",
+        "checkStageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+        "costOwner": "TEACH:W-A01-L06"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/10/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-INFLATION-COSTS",
+      "lessonId": "W-A01-L07",
+      "scopeIds": [
+        "index-2023-macro-4:scope-1"
+      ],
+      "studentPrompt": "撤掉此前六案例和所有分类提示。请用一份完整短答说明通货膨胀的必要成本类别、每项具体机制和成立条件，区分实际资源/效率损失与再分配效应。随后判断：工资与价格同步上涨、合同税收完全指数化且没有调整成本，是否足以证明所有通胀都无成本？",
+      "teacherAnswerForFeedback": [
+        "频繁管理现金耗费时间便利，重复改价耗用真实资源；不同步价格使相对价格信号失真、配置受扰；名义计税把通胀补偿纳税，扭曲实际税后回报；计价尺度变化增加核算比较困难；意外通胀改变未指数化债权债务的实际价值，债权人受损、债务人得益，但纯转移不自动等于新增社会净资源耗费。",
+        "工资和价格同步同比例上升时实际工资不变；完全指数化和无调整成本只是该反例的明确假设，不能外推一般通胀没有前列成本。预见通胀也可有管理现金/调价/税制扭曲，意外性另外产生再分配与不确定性。"
+      ],
+      "baselineProducts": "完整的通胀成本分类与每项具体机制，区分预期/意外、资源成本/转移及实际工资反例；对应原问完整论述，不只报几个名词。",
+      "conditionChangeInProtectedOriginal": "本正式基线已经撤掉案例/分类提示，测试完整公共知识短答；原卷仍须无提示写完整。该常见理论目标已明确曝光，不宣称纯未见，但不提前发原卷题面或来源定位。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/7",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 25,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "completeWritingMinutes": 6,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 3,
+        "requiredActionMinutes": 24.5,
+        "proposedHostMinutes": 25,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 0.5,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A01-L07#INFLATION-COSTS-WRITE",
+        "freezeStageId": "TEACH:W-A01-L07#INFLATION-COSTS-FREEZE",
+        "checkStageId": "TEACH:W-A01-L07#INFLATION-COSTS-CHECK",
+        "costOwner": "TEACH:W-A01-L07"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2023-macro-4:scope-1",
+          "outputKey": "index-2023-macro-4:scope-1:o1",
+          "originalRequired": "通货膨胀的成本及简要说明",
+          "baselineCompleteProduct": "完整的通胀成本分类与每项具体机制，区分预期/意外、资源成本/转移及实际工资反例；对应原问完整论述，不只报几个名词。",
+          "differenceMustRejudge": "本正式基线已经撤掉案例/分类提示，测试完整公共知识短答；原卷仍须无提示写完整。该常见理论目标已明确曝光，不宣称纯未见，但不提前发原卷题面或来源定位。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "learningTask": {
+        "taskId": "R5-SAFE-INFLATION-COSTS",
+        "outputKeys": [
+          "R5-SAFE-INFLATION-COSTS:o1",
+          "R5-SAFE-INFLATION-COSTS:o2",
+          "R5-SAFE-INFLATION-COSTS:o3",
+          "R5-SAFE-INFLATION-COSTS:o4",
+          "R5-SAFE-INFLATION-COSTS:o5",
+          "R5-SAFE-INFLATION-COSTS:o6"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-INFLATION-COSTS:o1",
+            "required": "现金管理资源成本",
+            "teacherCriterion": "为避通胀减少持币、管理现金增加时间/便利成本，说明机制。"
+          },
+          {
+            "key": "R5-SAFE-INFLATION-COSTS:o2",
+            "required": "调价与相对价格机制",
+            "teacherCriterion": "调价真实资源消耗；调价不同步扭曲相对价格信号/配置。"
+          },
+          {
+            "key": "R5-SAFE-INFLATION-COSTS:o3",
+            "required": "税制扭曲",
+            "teacherCriterion": "按名义收益征税会对通胀补偿纳税，影响实际税后回报；指数化条件说明。"
+          },
+          {
+            "key": "R5-SAFE-INFLATION-COSTS:o4",
+            "required": "计价核算成本",
+            "teacherCriterion": "计价尺度变化增加核算与跨期比较困难。"
+          },
+          {
+            "key": "R5-SAFE-INFLATION-COSTS:o5",
+            "required": "意外通胀再分配",
+            "teacherCriterion": "未指数化债权债务实际价值变化及双方方向；纯转移不自动是社会净资源损耗。"
+          },
+          {
+            "key": "R5-SAFE-INFLATION-COSTS:o6",
+            "required": "预期与反例边界",
+            "teacherCriterion": "预见通胀也可有成本；工资物价同比例不降实际工资；完全指数化/无调整成本的特例不能推出所有通胀无成本。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2023-macro-4:scope-1"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A01-L07#INFLATION-COSTS-WRITE",
+        "freezeStageId": "TEACH:W-A01-L07#INFLATION-COSTS-FREEZE",
+        "checkStageId": "TEACH:W-A01-L07#INFLATION-COSTS-CHECK",
+        "costOwner": "TEACH:W-A01-L07"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/11/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": false,
+        "evidenceKind": "完整共同任务/知识保持，原卷该问不另授条件迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    },
+    {
+      "id": "R5-SAFE-GROWTH-IDENTIFIED",
+      "lessonId": "W-A05-L06",
+      "scopeIds": [
+        "index-2023-macro-5:scope-1",
+        "index-2023-macro-5:scope-2"
+      ],
+      "studentPrompt": "连续增长模型 $\\dot K=sY-\\delta K$，$Y=ALf(k)$，$k=\\frac K{AL}$，$\\frac{\\dot A}A=g$，$\\frac{\\dot L}L=n$。采用 $s>0,g>0,h=\\delta+n+g>0$ 和可微正稳态，局部资本弹性 $\\alpha=\\frac{kf^{\\prime}(k)}{f(k)}\\in(0,1)$。①固定生产函数、$s,n,\\delta$，求有效人均稳态产出对 $g$ 的弹性。②另明确 $f(k)=\\sqrt k,s=0.25,n=0.01,\\delta=0.03$，比较 $g=0.02$ 与 $0.03$ 两条平衡路径；给有效人均产出的精确比率与起点一阶近似。两条路径有相同 $A(0)>0$，并在 $t=10$ 比较，求每总人口产出的比率。③如果只知道初始点 $\\alpha=\\frac12$，而没有给整个生产函数、初始技术及比较时点，哪些精确有限变化不能确定，为什么？",
+      "teacherAnswerForFeedback": [
+        "正稳态满足 $sf(k^*)=hk^*$。微分得 $sf^{\\prime}dk^*=h\\,dk^*+k^*dg$；利用 $sf^{\\prime}=\\frac{s\\alpha f}{k}=\\alpha h$，得 $\\frac{d\\ln k^*}{dg}=-\\frac1{(1-\\alpha)h}$，故 $\\frac{d\\ln y^*}{d\\ln g}=-\\frac{\\alpha}{1-\\alpha}\\frac gh$。所用参数与正域不能省略。",
+        "本例从 $s\\sqrt{k^*}=hk^*$ 出发，在正支除 $\\sqrt{k^*}$，得到 $\\sqrt{k^*}=\\frac sh$；因为 $y^*=\\sqrt{k^*}$，所以 $y^*=\\frac sh$。 本例 $\\alpha=\\frac12$ 在全区间固定，$y^*=\\frac{s}{h}$；$h$ 从0.06到0.07，所以有效人均精确比率 $\\frac67$，降 $\\frac17$；起点一阶近似 $\\frac{\\Delta y^*}{y^*}\\approx-\\frac{0.01}{0.06}=-\\frac16$，不是精确值。",
+        "每总人口产出为 $A(t)y^*$。同 $A(0)$、同 $t=10$ 下，比率为 $e^{(0.03-0.02)10}\\frac67=e^{0.1}\\frac67$。只给初始局部弹性不能推出全区间的精确幂比；没有初始技术和比较时点，也不能确定每总人口产出的精确有限变化。"
+      ],
+      "baselineProducts": "一般弹性完整推导；全局生产函数已知时精确/近似有限变化分别计算；每总人口与有效人均区分；撤掉关键资料后明确不可识别部分。",
+      "conditionChangeInProtectedOriginal": "保护原问不同参数，并且原文人均口径、全区间弹性/函数及比较时点未全部给定；必须按原题信息重新判断可识别性，不能复制本例唯一精确比率。",
+      "sameOriginalRecoveryClaim": false,
+      "farTransferClaim": false,
+      "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+      "mode": "新增或替换原课堂完整安全净稿",
+      "sourceLesson": "资料/教学备课/宏观课程实施候选.json#/lessons/34",
+      "cost": {
+        "priorCurrentOr107CandidateHost": 35,
+        "continuousTeachingAndGuidedMinutesByStage": [
+          7,
+          7,
+          6
+        ],
+        "completeWritingMinutes": 9,
+        "freezeMinutes": 0.5,
+        "fullFeedbackMinutes": 4,
+        "requiredActionMinutes": 33.5,
+        "proposedHostMinutes": 35,
+        "additionalOver107Candidate": 0,
+        "retainedContingency": 1.5,
+        "measured": false
+      },
+      "stages": {
+        "writeStageId": "TEACH:W-A05-L06#GROWTH-IDENTIFIED-WRITE",
+        "freezeStageId": "TEACH:W-A05-L06#GROWTH-IDENTIFIED-FREEZE",
+        "checkStageId": "TEACH:W-A05-L06#GROWTH-IDENTIFIED-CHECK",
+        "costOwner": "TEACH:W-A05-L06"
+      },
+      "allOutputMapping": [
+        {
+          "protectedScopeId": "index-2023-macro-5:scope-1",
+          "outputKey": "index-2023-macro-5:scope-1:o1",
+          "originalRequired": "平衡增长路径上有效人均产出对技术进步率g的弹性",
+          "baselineCompleteProduct": "一般弹性完整推导；全局生产函数已知时精确/近似有限变化分别计算；每总人口与有效人均区分；撤掉关键资料后明确不可识别部分。",
+          "differenceMustRejudge": "保护原问不同参数，并且原文人均口径、全区间弹性/函数及比较时点未全部给定；必须按原题信息重新判断可识别性，不能复制本例唯一精确比率。",
+          "actualCredit": null
+        },
+        {
+          "protectedScopeId": "index-2023-macro-5:scope-2",
+          "outputKey": "index-2023-macro-5:scope-2:o1",
+          "originalRequired": "在所给α、n、δ与g变化下，均衡人均产出的变化多少（原文字面为人均，未写有效人均）",
+          "baselineCompleteProduct": "一般弹性完整推导；全局生产函数已知时精确/近似有限变化分别计算；每总人口与有效人均区分；撤掉关键资料后明确不可识别部分。",
+          "differenceMustRejudge": "保护原问不同参数，并且原文人均口径、全区间弹性/函数及比较时点未全部给定；必须按原题信息重新判断可识别性，不能复制本例唯一精确比率。",
+          "actualCredit": null
+        }
+      ],
+      "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+      "failure": "无真实完整无提示稿则不授基线或保持；缺哪一输出就记录该项。到点冻结，实质重讲/补写计入真实修复槽，未完重排，不自动把原卷成功说成已有基线后的保持。",
+      "actualMinutes": null,
+      "learnerResult": null,
+      "replacesActiveSafeCase": "原A05L06-2/34及其主讲复制使用了2023原参数组；这些旧自编题保历史，保护卷前停止发送，不因改题名冒安全。",
+      "activeTeachingOverride": [
+        "先读清 $y=\\frac Y{AL}$ 与 $\\frac YL$ 是两个对象。固定 $f,s,n,\\delta$，只变 $g$；用正稳态方程微分，并用本题资本弹性把 $sf^{\\prime}$ 换成 $\\alpha h$，得到第①问的完整式。这里先交每个固定量，不能先套结论。",
+        "本安全例明确给整条 $f(k)=\\sqrt k$，所以全区间资本弹性是 $\\frac12$。$g$ 从0.02到0.03，$h$ 从0.06到0.07；由 $y^*=\\frac{s}{h}$ 得精确比率 $\\frac67$，起点一阶近似为 $-\\frac16$。有限变动不能把两个结果同称精确。",
+        "再看原来要比较哪个产出。每总人口产出为 $A(t)y^*$；本安全例明给同 $A(0)$、同 $t=10$，因此还乘 $e^{0.1}$。撤去整个函数或初始技术/时点后，就要说明哪些量不能精确识别，不能在缺条件时继续报前一个数字。"
+      ],
+      "oldProtectedOriginalNormativeAnswersUnchanged": true,
+      "mandatoryConsumerOverride": "主控安装本R5活跃任务和三轮actualTeachingOverride时，将A05L06原同组自编题入口/当前goal镜像/图表数值入口改指本安全题；原2023净题、规范答案及历史源保真且仍受卷后释放。未完成实际消费者切换不得先发送。",
+      "currentTeachingOverrides": [
+        {
+          "stageIndex": 0,
+          "minutes": 7,
+          "actualTeachingText": [
+            "先读清 $y=\\frac Y{AL}$ 与 $\\frac YL$ 是两个对象。固定 $f,s,n,\\delta$，只变 $g$；用正稳态方程微分，并用本题资本弹性把 $sf^{\\prime}$ 换成 $\\alpha h$，得到第①问的完整式。这里先交每个固定量，不能先套结论。",
+            "这里把资本弹性定义先改写为 $f^{\\prime}=\\frac{\\alpha f}{k}$，所以 $sf^{\\prime}=\\frac{s\\alpha f}{k}=\\alpha h$，最后一等号才用 $sf=hk$。",
+            "正稳态满足 $sf(k^*)=hk^*$。微分得 $sf^{\\prime}dk^*=h\\,dk^*+k^*dg$；利用 $sf^{\\prime}=\\alpha h$，得 $\\frac{d\\ln k^*}{dg}=-\\frac1{(1-\\alpha)h}$，故 $\\frac{d\\ln y^*}{d\\ln g}=-\\frac{\\alpha}{1-\\alpha}\\frac gh$。所用参数与正域不能省略。"
+          ],
+          "actualGuidedTask": "在本安全题的正式给定下独立推导弹性，写固定量、正稳态域及每个人均对象。",
+          "teacherKey": "$\\frac{d\\ln y^*}{d\\ln g}=-\\frac\\alpha{1-\\alpha}\\frac g{n+\\delta+g}$，采用g>0、h>0、α内部及可微正支。",
+          "firstPen": "$sf(k^*)=hk^*$，先列固定的f、s、n、δ",
+          "conditionsAndUse": [
+            "第①问为一般固定f，不先假定全局平方根或CD；固定s,n,δ，只变g。",
+            "采用s>0、g>0、h=n+δ+g>0、0<α<1和可微正稳态；α是当前点局部弹性。"
+          ]
+        },
+        {
+          "stageIndex": 1,
+          "minutes": 7,
+          "actualTeachingText": [
+            "第②问另给整条 $f(k)=\\sqrt k$，s=0.25、n=0.01、δ=0.03，g从0.02到0.03。现在分别求有效人均产出的精确比率和起点一阶近似；先列两组 $h=n+\\delta+g$，不要先把局部弹性当全函数。",
+            "正稳态满足 $s\\sqrt{k^*}=hk^*$。在正支除以 $\\sqrt{k^*}$，得 $\\sqrt{k^*}=\\frac sh$；因为 $y^*=\\sqrt{k^*}$，才得到 $y^*=\\frac sh$。本例整条平方根函数还给出全区间 $\\alpha=\\frac12$。",
+            "分别代入 $h_1=0.06,h_2=0.07$，精确比率为 $\\frac{y_2^*}{y_1^*}=\\frac{h_1}{h_2}=\\frac67$，即下降 $\\frac17$。若用第①问起点微分，只给 $\\frac{\\Delta y^*}{y_1^*}\\approx-\\frac{\\Delta g}{h_1}=-\\frac{0.01}{0.06}=-\\frac16$；这是起点一阶近似，不能与有限精确值混写。"
+          ],
+          "actualGuidedTask": "只用本安全题f=√k和两组g，独立交精确比率与起点近似，分别标清。",
+          "teacherKey": "$h:0.06\\to0.07$；精确y比 $\\frac67$，近似相对变化 $-\\frac16$，二者不同。",
+          "firstPen": "$h_1=0.06,h_2=0.07$；$s\\sqrt{k^*}=hk^*$，先核正支。",
+          "conditionsAndUse": [
+            "第②问另明确整条f(k)=√k、s=.25、n=.01、δ=.03、g .02→.03；全函数在两点都已知。",
+            "先核正稳态与h正再分别重算；有限精确比与起点近似不混。"
+          ]
+        },
+        {
+          "stageIndex": 2,
+          "minutes": 6,
+          "actualTeachingText": [
+            "再看原来要比较哪个产出。每总人口产出为 $A(t)y^*$；本安全例明给同 $A(0)$、同 $t=10$，因此还乘 $e^{0.1}$。撤去整个函数或初始技术/时点后，就要说明哪些量不能精确识别，不能在缺条件时继续报前一个数字。",
+            "每总人口产出为 $A(t)y^*$。同 $A(0)$、同 $t=10$ 下，比率为 $e^{(0.03-0.02)10}\\frac67=e^{0.1}\\frac67$。只给初始局部弹性不能推出全区间的精确幂比；没有初始技术和比较时点，也不能确定每总人口产出的精确有限变化。"
+          ],
+          "actualGuidedTask": "先在已给同A0、t10的条件下交每总人口比率；再撤掉整个f/初始/时点，分别说哪些结果不能精确识别。",
+          "teacherKey": "每总人口比 $e^{0.1}\\frac67$；无全f则有限精确量不可由单点弹性推出，无A0/时点则不能确定对应人均量。",
+          "firstPen": "$\\frac YL=A(t)y^*$，先看是否同A0、同t",
+          "conditionsAndUse": [
+            "第②问人均比较先采用同A0、同t10且常g路径；Y/L=A(t)y*。",
+            "第③问明确撤掉全函数、共同初始技术和比较时点，逐项重判不可识别部分，不沿用上一问给定。"
+          ]
+        }
+      ],
+      "learningTask": {
+        "taskId": "R5-SAFE-GROWTH-IDENTIFIED",
+        "outputKeys": [
+          "R5-SAFE-GROWTH-IDENTIFIED:o1",
+          "R5-SAFE-GROWTH-IDENTIFIED:o2",
+          "R5-SAFE-GROWTH-IDENTIFIED:o3",
+          "R5-SAFE-GROWTH-IDENTIFIED:o4",
+          "R5-SAFE-GROWTH-IDENTIFIED:o5"
+        ],
+        "outputs": [
+          {
+            "key": "R5-SAFE-GROWTH-IDENTIFIED:o1",
+            "required": "一般局部弹性",
+            "teacherCriterion": "正稳态微分及sf′=αh桥完整，求dlny*/dlng=−αg/[(1−α)h]并核固定量。"
+          },
+          {
+            "key": "R5-SAFE-GROWTH-IDENTIFIED:o2",
+            "required": "精确有限比率",
+            "teacherCriterion": "另给全√k后由s√k=hk推y=s/h，h .06/.07得6/7。"
+          },
+          {
+            "key": "R5-SAFE-GROWTH-IDENTIFIED:o3",
+            "required": "起点近似",
+            "teacherCriterion": "微分给相对变化约−1/6，与精确下降1/7分开。"
+          },
+          {
+            "key": "R5-SAFE-GROWTH-IDENTIFIED:o4",
+            "required": "每总人口产出",
+            "teacherCriterion": "同A0与t10下Y/L比e^.1×6/7，区分有效人均。"
+          },
+          {
+            "key": "R5-SAFE-GROWTH-IDENTIFIED:o5",
+            "required": "撤条件不可识别",
+            "teacherCriterion": "单点α不足完整有限变化；无A0/比较时点不能定对应人均精确比。"
+          }
+        ],
+        "comparisonTargetScopeIds": [
+          "index-2023-macro-5:scope-1",
+          "index-2023-macro-5:scope-2"
+        ],
+        "identity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。",
+        "actualSubmittedOutputKeys": [],
+        "actualResults": null,
+        "writeStageId": "TEACH:W-A05-L06#GROWTH-IDENTIFIED-WRITE",
+        "freezeStageId": "TEACH:W-A05-L06#GROWTH-IDENTIFIED-FREEZE",
+        "checkStageId": "TEACH:W-A05-L06#GROWTH-IDENTIFIED-CHECK",
+        "costOwner": "TEACH:W-A05-L06"
+      },
+      "studentTaskDelivery": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/12/studentPrompt",
+        "onlyStudentFields": true
+      },
+      "comparisonClassification": {
+        "decisiveConditionChange": true,
+        "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
+        "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
+        "actualResult": null
+      }
+    }
+  ],
+  "coverageMeaning": "逐输出完整任务类型保持和真实条件适配分别判断；原卷全部真实所求照原条件完整作答。没有把教材/改编任务登记为2019/2023原题已做，也没有授远迁移。",
+  "installationGate": "所有保护原题在原卷门禁前只给安全任务；完整基线失败不得把原卷后成功倒记之前已掌握。S须按实际完成核答后2日排列原卷；主控须同步实际教师入口与当前消费者。",
+  "revisionChanges": [
+    "STEADY-OUTPUT完整y目标并入实际联合组，成本由107宿主65.5唯一承担，additionalOver107Candidate归0；不是删除y输出。",
+    "联合增长第0包明列两稻田端点及含义；第2包将连续kdot的变化量改为瞬时变化率。真实反斜杠已核为单个，不改编码。",
+    "A04L03第3轮6→7.5，明确支付二阶→相邻差→几何和→累计牺牲率桥，原宿主40不增。",
+    "M04L04第三轮直接教有限同点反例及必要下包络区分，替换原同目标指针说明，不加新题或分钟。",
+    "安全三人拍卖净题明连续可微；第2轮11分钟实教未知b→模仿类型→乘积导数/幂积分，后两轮全域偏离保留，不借未教工具标签。",
+    "世界储蓄净题将私人消费“全程固定”改为“同一利率处不因政策直接变化”，核答明确同r供给移动→新交点；保允许r变化引起消费响应。",
+    "A05L06当前三goal主讲/why/条件/第一笔/接手/核答/释放绑定、当前课内题及图式全部切安全√k例；原卷/历史规范答卷不改。",
+    "拍卖FOC限定0<v<1，v1由连续延拓候选再全域偏离检验；净题/分钟不变。",
+    "增长第1目标一般f局部α、第2目标另给全√k、第3目标先给A0/t再撤条件逐段分开；实写sfprime= sαf/k=αh与s√k=hk到y=s/h两桥。"
+  ],
+  "learningTaskOutputCount": 55,
+  "learningTaskPolicy": "自己的learningTaskId及完整输出键判安全基线；comparisonTargetScopeIds不记原题已做。共同稿按真实冻结版本引用，原题先写后新增任务，混合/限时/迁移各判据分开。 合法异解按原条件/明确采用条件、全部所求、必要推理、计算和边界逐项核验；teacherCriterion与orderedActions是已审主路线，不把方法名称、符号外形、步骤次序的范文匹配当额外强制门。有效不同路线不得判错或强迫重写主路线。",
+  "currentExecutionProtocol": {
+    "submissionState": "求助、半段或继续推理不是最终交卷；先辨用户是在求助/续写还是明确交稿，模糊仅澄清模糊处，不批整份未交卷。",
+    "timedBoundary": "到实际写作窗口结束可以冻结现有版本，但如实标部分稿/未完成；冻结不等于完成、更不等于通过。帮助前保存原稿版本，帮助后的产物单独记帮助级别。",
+    "feedbackOwner": "本任务已排checkStageId或KEEP/MIX的CHECK段为唯一反馈归属，逐实际耗时扣。若短窗在其前关闭，保存下一具体未执行check段及剩余预算，重排到明确合法槽后再继续；没有槽位就保持待排，不能默写已反馈或超时免费教。",
+    "noWrongAttribution": "教师错读/题面遗漏记教师问题；已合法正确的不同解不记学生错。"
+  }
+}

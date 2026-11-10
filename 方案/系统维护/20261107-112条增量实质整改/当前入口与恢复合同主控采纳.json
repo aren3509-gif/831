@@ -1,0 +1,76 @@
+{
+  "status": "六个当前入口精确修好至候选；正式交接恢复合同已实时同步，其余随整套安装",
+  "patchSHA256": "09edad6a436dccdf7b68e54c4b9cca11b78ad26498a5041b895812f18343aed1",
+  "operationCount": 53,
+  "files": [
+    {
+      "file": "从这里开始.md",
+      "beforeSHA256": "12458e0f66ade89ba1b74edfcfdf9f1fe07fa473f78d03f06995766428d7d981",
+      "afterSHA256": "b42aeeea308b887da4c99ea968579ca4549727a6268b9e547367fec33d5cd150"
+    },
+    {
+      "file": "接续.md",
+      "beforeSHA256": "10b0a160f4e136aadcd8224eca07cfb7cc0608d392bf038496866fb9fd7c2d3a",
+      "afterSHA256": "f83d98a9d6dc0ae30e67cfb135058f1bbe01ad0724b7728a90b61e582ed17e44"
+    },
+    {
+      "file": "方案/课堂执行/R5当前升级准入.json",
+      "beforeSHA256": "1b5014a072b63a9bc5b09853fa6fb520168f7f31913cfc22ef074304fe17594a",
+      "afterSHA256": "b2216287ebe1bfc605518da2f3e542a9d9ba36fd4cd501ba2f51dc31ab57f623"
+    },
+    {
+      "file": "方案/课堂执行/正式教学新会话交接.md",
+      "beforeSHA256": "a15ad899b8de8c1dda7e82db3ba2b074933f9c598042f4b5d298bdce4171dad1",
+      "afterSHA256": "92c3db074a815c33e14695ac888bae56d085b02ec84f390563b6bc198cd19c78"
+    },
+    {
+      "file": "系统状态.json",
+      "beforeSHA256": "fce8d0ded308e9ee89013819874495fe8b9bfefc0b5fc651cc96176a7cbe479a",
+      "afterSHA256": "ad58b8256d5aa62c16464b4dfcaf20f9c84b7f08595c55b30d59bed55df350fd"
+    },
+    {
+      "file": "资料/教学备课/教师使用入口.md",
+      "beforeSHA256": "0d22fadc0700ac1771ae7131080107dbb1476eb408c9c8fe133ec63f80d3b8f2",
+      "afterSHA256": "9ad4a38a2d2c20627617780fd8680004345bbea9f74146ad18c538bb1310ef52"
+    }
+  ],
+  "wholeLearningCheckpointUnchanged": true,
+  "oldExplicitHistoryPreserved": true,
+  "formalStarted": false,
+  "studentFactsWritten": false,
+  "deferredBindings": [
+    {
+      "targets": [
+        "/recoveryReferences/snapshot",
+        "/recoveryReferences/currentR5Snapshot"
+      ],
+      "plannedRelativePath": "方案/系统维护/20261107-112条增量实质整改/本轮当前执行恢复包.zip",
+      "activateOnlyWhen": "本轮恢复实际读回.json实际passed=true且其所核包/清单hash匹配；未生成或未通过前保持null。"
+    },
+    {
+      "targets": [
+        "/recoveryReferences/currentR5Manifest"
+      ],
+      "plannedRelativePath": "方案/系统维护/20261107-112条增量实质整改/本轮恢复包清单.json",
+      "activateOnlyWhen": "本轮实际恢复读回passed且清单精确字节相符；校当前执行/课堂/控制和真实状态，并核原始资料/旧历史基线依赖，不能冒ZIP含全部教材。"
+    },
+    {
+      "targets": [
+        "/recoveryReferences/verification",
+        "/recoveryReferences/currentR5Verification"
+      ],
+      "plannedRelativePath": "方案/系统维护/20261107-112条增量实质整改/本轮恢复实际读回.json",
+      "activateOnlyWhen": "本报告真实passed=true且当前准入recoveryVerification指向本文件；据实际恢复验收结果，不据文件名或存在性写通过。"
+    },
+    {
+      "targets": [
+        "/planningAdmission/currentPlan/installationEvidence",
+        "/preCoursePreparation/currentApprovedPlan/installationEvidence"
+      ],
+      "plannedRelativePath": "方案/系统维护/20261107-112条增量实质整改/本轮安装实际读回.json",
+      "activateOnlyWhen": "安装读回真实passed=true、当前准入installationManifest为本轮现行安装清单.json且清单全部当前文件hash相符。"
+    }
+  ],
+  "recoveryAliasesStillNull": true,
+  "gateCopiedOnlyAsWorkingBase": "本次只修旧450语句；该O准入暂含旧来源清单，最终冻结必须整体按本轮真实实物重建，不授准入。"
+}

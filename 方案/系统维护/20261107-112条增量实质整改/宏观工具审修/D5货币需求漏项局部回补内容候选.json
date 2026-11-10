@@ -1,0 +1,109 @@
+{
+  "status": "新增局部回补作者候选，待非作者内容/动作独审与load实际接线；不改正常教学和原问",
+  "sourceEvidence": {
+    "file": "D:/ChatGPT/831手册/带学系统/方案/系统维护/20261107-112条增量实质整改/联合候选/资料/教学备课/R5完整复验/非保护完整基线.json",
+    "sha256": "ad465369615e357fd21a109b3d5aee1f288f8d213b23ea20ff893d9d5fb4caeb",
+    "jsonPointer": "/plans/48/teachingRounds/1",
+    "fieldsRead": [
+      "actualTeachingText",
+      "actualGuidedTask",
+      "teacherKey",
+      "actionMinutes"
+    ],
+    "scope": "另已完整读该plan全五轮与FULL两原问，当前回补仅使用第二轮一般联立关系",
+    "fieldSHA256": {
+      "actualTeachingText": "aaf0267efa2fb909651e2f49b5887589c1f9418ba76e468e6b3a360b4a61c4e2",
+      "actualGuidedTask": "d7d32bd4e0bacbb253f1db400399e9b29fc6acbde280e6baa6908a313c7e20ff",
+      "teacherKey": "ce2436a0d9739e66d8b38665e47fe701e8d2ebeab5b9d65269b79e33cd15be68"
+    }
+  },
+  "content": {
+    "key": "D5-LM",
+    "day": 5,
+    "activityId": "TEACH:W-A02-L02",
+    "originWriteStageId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
+    "originCheckStageId": "R5-W-A02-L02-TEACH-02",
+    "sourceTeachingStageId": "R5-W-A02-L02-TEACH-02#EXPLAIN",
+    "minutes": 7.5,
+    "eligibility": "仅本轮实际稿把固定真实余额误写成r、Y分别不变，或漏掉货币需求的收入变化项；原IS式 a dY=I_r dr+dG、a=1−c−I_Y、偏导与全微分的含义、L_r≠0及分母正负零的条件判断方法已实际核对。若偏导/全微分本身、IS条件或分母为零的含义也未理解，先回更早真实断点，不能用此7.5分钟冒整个联立系统重教。",
+    "localOutputKeys": [
+      "LM-LOCAL:固定余额与双通道变化",
+      "LM-LOCAL:利率变化与除法条件"
+    ],
+    "actions": [
+      {
+        "id": "locate",
+        "minutes": 0.5,
+        "action": "先核教师已讲两自变量变化，再定位旧稿遗漏的第一项。",
+        "content": "先看实际旧稿及已发教师正文：固定的是M/P，不能在教师没有说明时把r或Y被误固定记成学生能力失败。确认本轮IS式、偏导含义及条件分支已有真实正确过程，仅在LM总变化漏项处进入本回补；其余正确稿保留。"
+      },
+      {
+        "id": "bridge",
+        "minutes": 2,
+        "action": "先分清固定余额与会调整的两变量，再把两条需求变化相加。",
+        "content": "这一轮保持真实货币余额 $\\frac{M}{P}$ 不变，要求货币需求的总变化为零；它没有要求利率 $r$ 和收入 $Y$ 各自不变。货币需求写成 $L(r,Y)$，因为收入变了会改变交易需求，利率变了也会改变持有货币的需求。\n先把两笔变化分开：保持收入不变，只让利率变，局部一阶变化为 $L_r\\,dr$；保持利率不变，只让收入变，局部一阶变化为 $L_Y\\,dY$。两变量共同调整时，全微分把两笔相加，所以固定余额给\n$$0=L_r\\,dr+L_Y\\,dY.$$\n把收入这一项移到右边；本轮已给 $L_r\\ne0$，才可除以它：\n$$dr=-\\frac{L_Y}{L_r}\\,dY.$$\n这表示利率调整对货币需求的影响，正好抵消收入调整对货币需求的影响。这里没有预先规定 $L_r$ 的正负，因此不能直接套标准模型的方向；也不能把一般非线性模型的微分式称为任意有限冲击的精确差额。"
+      },
+      {
+        "id": "rewrite",
+        "minutes": 2.25,
+        "action": "撤提示重写固定余额关系、利率响应及合法条件。",
+        "content": "在当前均衡附近，真实货币余额 $\\frac{M}{P}$ 固定，货币需求为可微的 $L(r,Y)$，其中 $L_r\\ne0$；$r$ 与 $Y$ 都可调整。说明究竟固定了什么；用局部变化写出货币市场必须满足的关系，再解出 $dr$ 与 $dY$ 的关系，指出哪一步使用 $L_r\\ne0$。最后用一句话说明为什么不能把“余额不变”写成“利率和收入都不变”。不需要重抄旧稿已正确的商品市场推导。"
+      },
+      {
+        "id": "freeze",
+        "minutes": 0.25,
+        "action": "保存本次局部最终稿及实际提交消息，不覆盖旧原稿。"
+      },
+      {
+        "id": "check",
+        "minutes": 1.5,
+        "action": "核两项、零的依据、移项符号和除法条件。",
+        "content": "固定的是 $\\frac{M}{P}$，所以总需求的微分为零；两自变量都可动，必须有 $0=L_r\\,dr+L_Y\\,dY$。由 $L_r\\ne0$ 得 $dr=-\\frac{L_Y}{L_r}\\,dY$。只有各自作用互相抵消，并非要求两变量各为零。核实际稿是否说明了漏掉 $L_Y\\,dY$ 为什么改变同一均衡的关系；不因碰巧得到某个方向就忽略漏项。这是局部一阶关系，$L_r$ 的符号仍按当前题面另核。"
+      },
+      {
+        "id": "return",
+        "minutes": 1,
+        "action": "回原已正确IS式，仅替换真实错误的LM及其分母。",
+        "content": "回到你自己已正确的商品市场式 $a\\,dY=I_r\\,dr+dG$，其中 $a=1-c-I_Y$。请把这次得到的利率变化关系代入，在实际返回稿中自行写出收入响应分母 $D$；再沿你原稿已正确的判定方法，说清什么时候可以除以 $D$，以及增加政府购买时分母正、负、零各意味着什么。正确的IS推导和原条件解释不用重抄。",
+        "teacherOnlyReturnCheck": "仅收到本次真实返回稿后核：应得到 $\\left(a+I_r\\frac{L_Y}{L_r}\\right)dY=dG$，即 $D=a+I_r\\frac{L_Y}{L_r}$。$D\\ne0$ 才除；$dG>0$ 时正、负D给收入同向、反向局部变化；$D=0$ 且 $dG\\ne0$ 时一阶系统不相容，不能报无穷。只记本断点恢复，不因用满7.5分钟推进，不自动授原问独立或保持。"
+      }
+    ]
+  },
+  "funding": {
+    "sourceActivityId": "TOOL:T07.conditional",
+    "sourceStageId": "TOOL:T07.conditional#CURRENT-STUDENT-FEEDBACK-RESERVE",
+    "sourceNormalMinutes": 12.5,
+    "sourceReserveMinutes": 7.5,
+    "requestedTransferMinutes": 7.5,
+    "defaultTransferredMinutes": 0,
+    "conditions": [
+      "来源工具本身讲/写/冻结提交/核答全部实际完成且全部所求真实通过，当前提问已处理。",
+      "来源7.5分钟实际未花、未被别的动作预约；不能把尚未执行的剩余计划当节省。",
+      "同日真实释放及转配审单经当前运行锁检查，再预约本局部7.5；不足则不激活完整模板。",
+      "不挪后置积分16.5或连续分布11，不挪别日，不预减必要休息或正常教学。"
+    ],
+    "failureBoundary": "若来源工具自己需要其余量，或更早/复合缺口超出eligibility，保实际未完并先审30日内具体重排；未审定前不能假定本日仍完成所有后继。"
+  },
+  "implementationHints": {
+    "localDraftMilestoneId": "RECOVERY:D5-LM#LOCAL-DRAFT",
+    "originWriteStageId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
+    "beforeEventId": "R5-W-A02-L02-TEACH-02",
+    "localStudentRole": "只发actions/2/content",
+    "teacherRole": "actions/1/content",
+    "localAnswerRole": "actions/4/content，仅本CID局部稿可信冻结后发",
+    "returnRole": "actions/5/content只给撤提示返回要求；actions/5/teacherOnlyReturnCheck只能真实返回消息收到后由教师核，不提前随content发送。该一分钟含实际返回与核其一条分母和既有条件分支。",
+    "identity": "受助后本次局部恢复，不自动写原问独立/保持结果",
+    "timer": "全部课堂读写、提交、交流及等待计当日总占用；真实未使用的预约不能冒作已耗时"
+  },
+  "normalCostDelta": 0,
+  "requestedConditionalMinutes": 7.5,
+  "defaultActivatedMinutes": 0,
+  "authorMathChecks": [
+    "固定余额的全微分必须包含两个自变量项；L_r非零才可除。",
+    "代回a dY=I_r dr+dG后分母a+I_r L_Y/L_r，未暗加L_r负号。",
+    "D=0且非零冲击是一阶方程不相容，未推成有限模型绝无解或无限反应。"
+  ],
+  "independentStatus": "待根或微观非作者实读",
+  "formalSourceWritten": false,
+  "studentFactsWritten": false
+}

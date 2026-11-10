@@ -1,0 +1,108 @@
+{
+  "policyId": "831-MODEL-POLICY-20261110-01",
+  "passed": true,
+  "errors": [],
+  "nonAuthor": true,
+  "teachingPreparationApprovedByThisReview": false,
+  "manifestSHA256": "f85b8218f38c9eeebab6955c26cbf84d5f4ccf1be6b0aec7279423f0a29ff2af",
+  "reviewedHashes": {
+    "AGENTS.override.md": "caad24885aa25a8c273650510bae21c778426abac303e4cb661ae2442d16ab7a",
+    "方案/课堂执行/模型与强度切换规则.md": "2e7fd539d31bf10c2149c40f6886df6ac182d668faf36c2df857dfa6619950e2",
+    "方案/课堂执行/模型与强度切换规则.json": "3618a660631d24eb801eb7d8d1025709b6dfe11383abaab59a6185ae4e9a22bc",
+    "方案/课堂执行/正式教学新会话交接-模型策略补充.md": "36f2171f61d1f97a7a6a38656d27d9b82301059e45f2ff3a205cd6469b701871",
+    "方案/会话交接/20261110-模型切换规则补充/给新会话的指令.txt": "9539499f82c3bd76f3957dabf0d6e1a1352fc6bb26de470c0f6fdaa0242b56c4",
+    "方案/会话交接/20261110-模型切换规则补充/本次授权与采用边界.md": "dac8997451b45c882ac0ad5fb516cdd51c434618cb2ecd0009987a36ede83601",
+    "方案/会话交接/20261110-模型切换规则补充/核验模型策略接续.py": "cda0edb0bbe5e901c7677ca557775a117612c40a79848b46e556a585b58df563"
+  },
+  "reviewer": "gpt-6.1-sol/high",
+  "scope": "model-routing-only",
+  "checks": [
+    {
+      "name": "完整实际阅读新增七文件、原AGENTS、原正式交接及双会话四份交接正文",
+      "passed": true
+    },
+    {
+      "name": "MD、JSON、override及接续入口一致；仅覆盖旧模型禁令及固定型号，保其余教学规则",
+      "passed": true
+    },
+    {
+      "name": "日常Sol High；简单、复杂、重设计、系统、高难、并行与不可用回退均有范围及换回条件",
+      "passed": true
+    },
+    {
+      "name": "每次主会话模型或强度变更建议前主动通知，结束主动换回；建议、用户报告及已核事实分开",
+      "passed": true
+    },
+    {
+      "name": "子代理报告实际选型与采用范围，作者独审分离且主控亲核；未假称自动切换",
+      "passed": true
+    },
+    {
+      "name": "先查教师表达与真实断点；节额不降质，机械本地，未改证据按原范围复用",
+      "passed": true
+    },
+    {
+      "name": "额度不足、不可用、中断、响应过慢和质量不足保断点；不达标停受影响后继",
+      "passed": true
+    },
+    {
+      "name": "课堂切换及等待计每日300分钟；无预测节余、掌握或成绩背书",
+      "passed": true
+    },
+    {
+      "name": "override显式要求完整读原AGENTS与正式交接，不凭同目录替代省略原要求",
+      "passed": true
+    },
+    {
+      "name": "仅政策独立采用；教学准备仍由当前版本与有效准入同批凭证决定",
+      "passed": true
+    },
+    {
+      "name": "正式未开课、日期日号空；不恢复不试教；4.1(a)未答与全部试课保真且零抵扣",
+      "passed": true
+    },
+    {
+      "name": "实际命令--phase before-review通过但adopted=false，不构成已采用",
+      "passed": true
+    },
+    {
+      "name": "当前658批准源、126安装文件与旧交接149项及676系统事实原字节核验通过",
+      "passed": true
+    }
+  ],
+  "readOnlyVerification": {
+    "phase": "before-review",
+    "passed": true,
+    "adopted": false,
+    "executionVersion": "831-R11-20261110",
+    "formalStarted": false
+  },
+  "inMemoryMutationTests": [
+    {
+      "target": "方案/课堂执行/模型与强度切换规则.md",
+      "modification": "仅对Path.read_bytes返回值追加篡改标记",
+      "passed": true,
+      "verifierPassed": false,
+      "adopted": false,
+      "blockedBy": "七个新增文件冻结字节"
+    },
+    {
+      "target": "AGENTS.md",
+      "modification": "仅对Path.read_bytes返回值追加篡改标记",
+      "passed": true,
+      "verifierPassed": false,
+      "adopted": false,
+      "blockedBy": "当前教学准入批准源与原676系统事实基线"
+    }
+  ],
+  "diskTamperingPerformed": false,
+  "formalStarted": false,
+  "studentFactsWritten": false,
+  "recoveryPerformed": false,
+  "boundaries": [
+    "本审仅批准七文件精确字节的模型调度政策差分，非整套R11教学重新验收；不授正式开课、试教、恢复或个人学习结论。",
+    "冻结、审查回执后仍须主控亲核及另出安装读回，full核验通过才可记本补充已采用；本审查阶段未记采用。",
+    "只检文件链显式读取要求，不声称已另建新会话实测自动加载或切换应用全局模型。",
+    "仅创建本文件，未改原教学源、旧双会话包、正式运行或任何学习事实。"
+  ]
+}

@@ -1,0 +1,967 @@
+{
+  "status": "首批3个KEEP实质扩大候选，不是155全解决或正式采纳",
+  "sourceConfigSHA256": "c3859a3e88f9c7fd0617ba50367d95d9e445e991cfb3018b3f73779c06796b55",
+  "packs": [
+    {
+      "id": "R5-KEEP-M01-COMPLETE",
+      "replaces": "KEEP:W-M01-F01",
+      "scopes": [
+        "index-2018-micro-1:scope-1",
+        "index-2018-micro-1:scope-2",
+        "index-2018-micro-1:scope-3",
+        "index-2018-micro-1:scope-4"
+      ],
+      "oldScopes": [
+        "index-2018-micro-1:scope-3"
+      ],
+      "minutes": 25,
+      "sharedReason": "四问共享同一价格/最低量/收入和同一原U。最低费用R只计算一次；三需求/V所得可作为同份稿的后问输入，但归一化保序、零次对比一次仍须学生各自完整证明，不能由分配公式自动授证。",
+      "whyWithinPoint": "保原25分钟；新的自主产物部分17分钟，核答/订正8分钟。题面、R与原V不在每小问重新读算；不删原(3)全域依据，也不要求再抄规范全文。实际若17分钟未交齐则记未完并用真实剩余/补救，不填通过。",
+      "status": "作者实质候选；待C非作者内容/动作成本复核及S具体日期安置；未安装未执行",
+      "teacherOnly": true,
+      "oldActivity": {
+        "id": "KEEP:W-M01-F01",
+        "minutes": 25,
+        "kind": "keep",
+        "source": "KEEP:W-M01-F01",
+        "deadline": 30,
+        "fixed": null,
+        "prerequisites": [
+          {
+            "id": "CHECK:index-2018-micro-1:early",
+            "gapDays": 2
+          }
+        ]
+      },
+      "oldPlannedDay": 30,
+      "incrementalFixedMinutes": 0,
+      "newScopes": [
+        "index-2018-micro-1:scope-1",
+        "index-2018-micro-1:scope-2",
+        "index-2018-micro-1:scope-4"
+      ],
+      "studentPackets": [
+        {
+          "parentId": "index-2018-micro-1",
+          "givenConditions": [
+            "一人购买x、y、z三种商品，价格分别为p_x、p_y、p_z。效用U(x,y,z)=(x−a)^β(y−b)^γ(z−c)^η。收入m>p_xa+p_yb+p_zc。"
+          ],
+          "questions": [
+            {
+              "scopeId": "index-2018-micro-1:scope-1",
+              "scopeConditions": [],
+              "question": "解释a，b，c的经济含义"
+            },
+            {
+              "scopeId": "index-2018-micro-1:scope-2",
+              "scopeConditions": [],
+              "question": "为何可以假设β+γ+η=1"
+            },
+            {
+              "scopeId": "index-2018-micro-1:scope-3",
+              "scopeConditions": [
+                "β+γ+η=1"
+              ],
+              "question": "在β+γ+η=1假设下，求最优消费量和间接效用函数"
+            },
+            {
+              "scopeId": "index-2018-micro-1:scope-4",
+              "scopeConditions": [
+                "所判断对象为第（3）问间接效用函数"
+              ],
+              "question": "间接效用函数是零次的还是一次齐次的"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "sourceId": "exam-six",
+              "page": 3,
+              "path": "资料/参考与原页/已有原页图/exam-six-3.jpg",
+              "sha256": "cd220f01fe8d6847dc73c5f4ed733e16684f040ba1336680b9c62e8b72ebc3ef",
+              "originalPath": "handbook-assets/pages/exam-six-3.jpg",
+              "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-3.jpg",
+              "currentPathExists": true
+            },
+            {
+              "sourceId": "exam-six",
+              "page": 4,
+              "path": "资料/参考与原页/已有原页图/exam-six-4.jpg",
+              "sha256": "9eaff540c767cc6d8e8e0f865d10b3bd6e1f61238208db9cdce9c4933a9da45f",
+              "originalPath": "handbook-assets/pages/exam-six-4.jpg",
+              "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-4.jpg",
+              "currentPathExists": true
+            }
+          ],
+          "sendRule": "实际仅发送studentPromptForDelivery；源字面字段只供查证；不发送教师输出清单、方法、类型标题或核答。每包必须在全部相应原稿和必要核答后释放。",
+          "studentPromptForDelivery": "一人购买 $x,y,z$ 三种商品，价格为 $p_x,p_y,p_z$；效用 $U=(x-a)^\\beta(y-b)^\\gamma(z-c)^\\eta$，收入 $m>p_xa+p_yb+p_zc$。①解释 $a,b,c$ 的经济含义。②为何可以假设 $\\beta+\\gamma+\\eta=1$？③在这一假设下求三个最优消费量和原效用刻度的间接效用函数。④第③问的间接效用函数对价格与收入同时缩放是零次还是一次齐次，为什么？"
+        }
+      ],
+      "teacherChecks": [
+        {
+          "scopeId": "index-2018-micro-1:scope-1",
+          "outputs": [
+            {
+              "key": "index-2018-micro-1:scope-1:o1",
+              "required": "a的经济含义"
+            },
+            {
+              "key": "index-2018-micro-1:scope-1:o2",
+              "required": "b的经济含义"
+            },
+            {
+              "key": "index-2018-micro-1:scope-1:o3",
+              "required": "c的经济含义"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先逐项读(x−a)、(y−b)、(z−c)，说明x,y,z是总消费而括号是超过最低量的消费。",
+            "分别解释a、b、c为对应商品的最低/习惯消费基准；正指数有效域要求各剩余量非负，严格正效用要求均为正。",
+            "写最低开支p_x a+p_y b+p_z c，说明收入须覆盖它才有非负剩余预算。",
+            "用x=a时x剩余量为0检查单位和对象；a不是价格、效用指数或额外支出，不省略b、c。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2018-micro-1:scope-1",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2018-micro-1:scope-2",
+          "outputs": [
+            {
+              "key": "index-2018-micro-1:scope-2:o1",
+              "required": "β+γ+η=1归一化可行的理由"
+            },
+            {
+              "key": "index-2018-micro-1:scope-2:o2",
+              "required": "归一化所需的单调变换和适用条件"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先令S=β+γ+η>0，核各指数的采用正性及原U的非负定义域。",
+            "对效用作严格递增变换Ũ=U^(1/S)，逐个把指数变为β/S、γ/S、η/S，验证新指数和为1。",
+            "说明此变换保留消费束排序与最优选择，因此分析选择时可规范化；并非原指数在数值上自行变成和1。",
+            "需要原间接效用时把刻度变回V=Ṽ^S；用两束效用大小在变换前后相同来核偏好不变。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2018-micro-1:scope-2",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2018-micro-1:scope-3",
+          "outputs": [
+            {
+              "key": "index-2018-micro-1:scope-3:o1",
+              "required": "x最优消费量"
+            },
+            {
+              "key": "index-2018-micro-1:scope-3:o2",
+              "required": "y最优消费量"
+            },
+            {
+              "key": "index-2018-micro-1:scope-3:o3",
+              "required": "z最优消费量"
+            },
+            {
+              "key": "index-2018-micro-1:scope-3:o4",
+              "required": "按题给效用刻度的间接效用函数"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "原题已给m>最低消费费用，故R=m−p_xa−p_yb−p_zc>0；本问另给β+γ+η=1，采用三价正、指数正、数量达到最低量。",
+            "直接定义三笔额外支出s_x=p_x(x−a)、s_y=p_y(y−b)、s_z=p_z(z−c)，预算为s_x+s_y+s_z≤R。",
+            "令K=(β/p_x)^β(γ/p_y)^γ(η/p_z)^η，加权AM—GM给U≤K(s_x+s_y+s_z)≤KR；两处等号给s_x=βR、s_y=γR、s_z=ηR。",
+            "逐项除原价格并加回最低量，交x*=a+βR/p_x、y*=b+γR/p_y、z*=c+ηR/p_z及原V=KR；代预算得最低费用+R=m，并核等号唯一。原题R已严格正，不另插R≤0任务。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2018-micro-1:scope-3",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2018-micro-1:scope-4",
+          "outputs": [
+            {
+              "key": "index-2018-micro-1:scope-4:o1",
+              "required": "间接效用函数是零次还是一次齐次的判断"
+            },
+            {
+              "key": "index-2018-micro-1:scope-4:o2",
+              "required": "明确对价格与收入同时缩放的判断依据"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先明确缩放对象是全部价格和收入m、比例t>0，最低数量a,b,c不缩放，原问题须可行。",
+            "把(t p)·x≤tm同时除t，说明与原预算集合p·x≤m完全相同，因此原U的最优值不变。",
+            "也可核剩余收入R变tR、价格幂乘积变t^(β+γ+η)，在归一指数和1下恰好抵消。",
+            "写V(tp_x,tp_y,tp_z,tm)=V(p_x,p_y,p_z,m)，结论零次齐次；只把m加倍的变化不是本问齐次检验。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2018-micro-1:scope-4",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        }
+      ],
+      "releaseGate": {
+        "afterAllOriginalDraftsFrozen": [
+          "ORIGINAL:index-2018-micro-1:early",
+          "ORIGINAL:index-2018-micro-1:later",
+          "ORIGINAL:index-2018-micro-1:early",
+          "ORIGINAL:index-2018-micro-1:later"
+        ],
+        "afterNecessaryFeedbackComplete": [
+          "CHECK:index-2018-micro-1:early",
+          "CHECK:index-2018-micro-1:later",
+          "CHECK:index-2018-micro-1:early",
+          "CHECK:index-2018-micro-1:later"
+        ],
+        "minimumDaysAfterLastNecessaryReteachingOrValidBaseline": 2,
+        "newPlannedDay": null,
+        "noDay31": "必须由S在第1—30日足额安置；不以原日号或资源存在自动执行。"
+      },
+      "evidenceIdentity": {
+        "retention": "已做同一原问范围的完整无提示重建，要求先前每scope真实完整基线及真实间隔；当前只有计划。",
+        "adaptation": "这些保原条件重建不授新条件适配；适配在别的完整任务按实际变化另判。",
+        "farTransfer": false,
+        "actualMinutes": null,
+        "learnerResults": {
+          "index-2018-micro-1:scope-1": null,
+          "index-2018-micro-1:scope-2": null,
+          "index-2018-micro-1:scope-3": null,
+          "index-2018-micro-1:scope-4": null
+        },
+        "priorHints": "原题已做/已核身份保留；当轮看答案或被提示分别记录。"
+      },
+      "budgetBreakdown": [
+        {
+          "action": "读同一完整条件并定变量/原效用刻度",
+          "minutes": 2.5
+        },
+        {
+          "action": "独立解释三最低量及给归一化保序证明",
+          "minutes": 3.5
+        },
+        {
+          "action": "推出全域上界和达到条件，写三需求与原V并回代",
+          "minutes": 8
+        },
+        {
+          "action": "完整证明价格收入联合齐次并区别零次/一次",
+          "minutes": 3
+        },
+        {
+          "action": "教师逐11输出核必要依据与错误，已有正确过程只确认",
+          "minutes": 6
+        },
+        {
+          "action": "学生只订正实际错点并用同序主线收口；不重抄整解",
+          "minutes": 2
+        }
+      ],
+      "failureAndTimeRule": "点估非实测。到点冻结已写稿，未交齐输出不得通过；订正分钟只用于实际局部失误，CES/增长的1分钟不承诺能完成实质重教或重建证明。实质断点先查教师表达/前置，以当天尚未消费的真实修复槽计时回补并返回本问撤提示；不足则登记未完，必须重排具体未开始活动，不能删证明、无时长作业或转第31日。",
+      "trialPolicy": "试课不抵扣本正式教学、首做、核答或保持；只保留曾见/提示史。",
+      "postFeedbackSummaryLayers": {
+        "singleTask": "说明这次原问实际错点、改正动作、完整答案所用条件；没有错就不虚构学生错因。",
+        "typeFramework": "按各scope教师核答中已核同序步骤提炼可执行动作，明确哪条条件改变时不能照搬。",
+        "sectionKnowledge": "仅回收本次涉及的知识对象/边界，不把一道题的数值结论冒整类定律。"
+      }
+    },
+    {
+      "id": "R5-KEEP-CES-COMPLETE",
+      "replaces": "KEEP:W-M01-F03",
+      "scopes": [
+        "index-2021-micro-1:scope-1",
+        "index-2021-micro-1:scope-2",
+        "index-2021-micro-1:scope-3",
+        "index-2022-micro-1:scope-1",
+        "index-2022-micro-1:scope-2",
+        "index-2022-micro-1:scope-3"
+      ],
+      "oldScopes": [
+        "index-2021-micro-1:scope-1",
+        "index-2021-micro-1:scope-2"
+      ],
+      "minutes": 35,
+      "sharedReason": "A模型弹性与V复用同一MRS、预算和曲率分支；B的位似与MRS复用其独立原导数，但不能用A的外层1/δ效用值替代B的加法刻度。零次齐次用预算集合证明一次；δ=0规范极限仍独立列出，不能靠同名CES标签授证。",
+      "whyWithinPoint": "保原35分钟；完整独立产物26分钟、核答/订正9分钟。仅共享同份稿已经正确写出的导数/条件，绝不把给定V公式当学生求V。原来两scope保留，新增四scope均是完整证明任务。",
+      "status": "作者实质候选；待C非作者内容/动作成本复核及S具体日期安置；未安装未执行",
+      "teacherOnly": true,
+      "oldActivity": {
+        "id": "KEEP:W-M01-F03",
+        "minutes": 35,
+        "kind": "keep",
+        "source": "KEEP:W-M01-F03",
+        "deadline": 30,
+        "fixed": null,
+        "prerequisites": [
+          {
+            "id": "CHECK:index-2021-micro-1",
+            "gapDays": 2
+          }
+        ]
+      },
+      "oldPlannedDay": 29,
+      "incrementalFixedMinutes": 0,
+      "newScopes": [
+        "index-2021-micro-1:scope-3",
+        "index-2022-micro-1:scope-1",
+        "index-2022-micro-1:scope-2",
+        "index-2022-micro-1:scope-3"
+      ],
+      "studentPackets": [
+        {
+          "parentId": "index-2021-micro-1",
+          "givenConditions": [
+            "CES效用函数u(x,y)=(x^δ+y^δ)^(1/δ)，δ>0；x、y价格为p_x、p_y，消费者收入为m。"
+          ],
+          "questions": [
+            {
+              "scopeId": "index-2021-micro-1:scope-1",
+              "scopeConditions": [],
+              "question": "求解该效用函数的替代弹性"
+            },
+            {
+              "scopeId": "index-2021-micro-1:scope-2",
+              "scopeConditions": [],
+              "question": "求解间接效用函数"
+            },
+            {
+              "scopeId": "index-2021-micro-1:scope-3",
+              "scopeConditions": [],
+              "question": "间接效用函数对于m和p_x、p_y是否为零次齐次的，为什么"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "sourceId": "exam-six",
+              "page": 37,
+              "path": "资料/参考与原页/已有原页图/exam-six-37.jpg",
+              "sha256": "34d4e48011f570a45f510592e13b90bf07653337cc016e11f2d4076cee73d95d",
+              "originalPath": "handbook-assets/pages/exam-six-37.jpg",
+              "authorViewed": true,
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-37.jpg",
+              "currentPathExists": true
+            },
+            {
+              "sourceId": "exam-six",
+              "page": 38,
+              "path": "资料/参考与原页/已有原页图/exam-six-38.jpg",
+              "sha256": "bc15a76bd52f7f6cc3a6223d59a654dd88fda1e87bc17699875127ce6cca840a",
+              "originalPath": "handbook-assets/pages/exam-six-38.jpg",
+              "authorViewed": true,
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-38.jpg",
+              "currentPathExists": true
+            }
+          ],
+          "sendRule": "实际仅发送studentPromptForDelivery；源字面字段只供查证；不发送教师输出清单、方法、类型标题或核答。每包必须在全部相应原稿和必要核答后释放。",
+          "studentPromptForDelivery": "CES 效用为 $u(x,y)=(x^\\delta+y^\\delta)^{\\frac1\\delta}$，$\\delta>0$，价格为 $p_x,p_y$，收入为 $m$。①求替代弹性。②求原效用刻度的间接效用函数。③它对 $m,p_x,p_y$ 同时缩放是否零次齐次，为什么？"
+        },
+        {
+          "parentId": "index-2022-micro-1",
+          "givenConditions": [
+            "某消费者效用函数u(x,y)=a x^δ/δ+b y^δ/δ；a>0，b>0，δ≥0。"
+          ],
+          "questions": [
+            {
+              "scopeId": "index-2022-micro-1:scope-1",
+              "scopeConditions": [],
+              "question": "证明：u(x,y)是位似函数"
+            },
+            {
+              "scopeId": "index-2022-micro-1:scope-2",
+              "scopeConditions": [
+                "y/x增大。"
+              ],
+              "question": "若y/x增大，MRS如何变化"
+            },
+            {
+              "scopeId": "index-2022-micro-1:scope-3",
+              "scopeConditions": [
+                "题面写δ=0；v(x,y)=x^a y^b。"
+              ],
+              "question": "证明：δ=0时，u(x,y)等价于v(x,y)=x^a y^b"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "sourceId": "exam-six",
+              "page": 48,
+              "path": "资料/参考与原页/已有原页图/exam-six-48.jpg",
+              "sha256": "ee93a8329943e3ded51466d2ea27f4d30bd84f452ab37b0e613017672da06261",
+              "originalPath": "handbook-assets/pages/exam-six-48.jpg",
+              "authorViewed": true,
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-48.jpg",
+              "currentPathExists": true
+            }
+          ],
+          "sendRule": "实际仅发送studentPromptForDelivery；源字面字段只供查证；不发送教师输出清单、方法、类型标题或核答。每包必须在全部相应原稿和必要核答后释放。",
+          "studentPromptForDelivery": "原题给 $u(x,y)=\\frac{a x^\\delta}{\\delta}+\\frac{b y^\\delta}{\\delta}$，$a,b>0$，$\\delta\\geq0$。①证明该效用函数位似。②若 $\\frac yx$ 增大，MRS 如何变化？③原题写“证明：$\\delta=0$ 时，$u(x,y)$ 等价于 $v(x,y)=x^a y^b$”。请按原问处理。"
+        }
+      ],
+      "teacherChecks": [
+        {
+          "scopeId": "index-2021-micro-1:scope-1",
+          "outputs": [
+            {
+              "key": "index-2021-micro-1:scope-1:o1",
+              "required": "该效用函数的替代弹性"
+            },
+            {
+              "key": "index-2021-micro-1:scope-1:o2",
+              "required": "δ=1的特殊情形及其定义口径"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先限定x,y>0、δ>0及原效用形式，写MRS=MU_x/MU_y，明确替代弹性的对数比定义。",
+            "将MRS化为(x/y)^(δ−1)或等价y/x幂，对数微分得到σ=1/(1−δ)的带符号口径。",
+            "0<δ<1给通常正替代弹性；δ>1说明非凸偏好与该形式指标的符号，不把它当内点需求保证。",
+            "δ=1时MRS常数、完全替代，弹性极限/无穷口径另列；不能把δ=1直接代分母0。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2021-micro-1:scope-1",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2021-micro-1:scope-2",
+          "outputs": [
+            {
+              "key": "index-2021-micro-1:scope-2:o1",
+              "required": "原效用刻度的间接效用函数V(p_x,p_y,m)"
+            },
+            {
+              "key": "index-2021-micro-1:scope-2:o2",
+              "required": "覆盖0<δ<1、δ=1、δ>1与同价/不同价的完整适用分支"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先列p_x,p_y>0、m≥0、x,y≥0，按0<δ<1、δ=1、δ>1识别凹、线性、凸目标。",
+            "凹分支可先最大化Q=x^δ+y^δ解内点，但原U=Q^(1/δ)，必须最后恢复1/δ次幂；不能把Q冒作原刻度。",
+            "线性分支比较单位价格并处理同价全线；凸分支比较预算端点，低价品端点最优，同价时两端点并列但中间不自动最优。",
+            "凹分支令K=p_x^[δ/(δ−1)]+p_y^[δ/(δ−1)]，给V=mK^[(1−δ)/δ]；δ≥1给V=m/min(p_x,p_y)。核m=0与最优集合，不跨分支套FOC。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2021-micro-1:scope-2",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2021-micro-1:scope-3",
+          "outputs": [
+            {
+              "key": "index-2021-micro-1:scope-3:o1",
+              "required": "对于m和p_x、p_y是否为零次齐次的判断"
+            },
+            {
+              "key": "index-2021-micro-1:scope-3:o2",
+              "required": "上述判断的理由"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先列正价格、t>0及已合法的原效用/预算；不依赖该效用是否凹。",
+            "比较p·x≤m与tp·x≤tm，两集合相同，因此最大化对象与最优值相同。",
+            "写V(tp_x,tp_y,tm)=V(p_x,p_y,m)，结论零次齐次。",
+            "以原U=(x^δ+y^δ)^(1/δ)核刻度：V对收入一次，上一问中Q=x^δ+y^δ的m^δ只是中间量；同比缩放价格收入时各分支V不变，含m=0及非唯一最优。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2021-micro-1:scope-3",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2022-micro-1:scope-1",
+          "outputs": [
+            {
+              "key": "index-2022-micro-1:scope-1:o1",
+              "required": "u(x,y)位似性的证明"
+            },
+            {
+              "key": "index-2022-micro-1:scope-1:o2",
+              "required": "说明δ=0原式未定义及所采用的处理范围"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先保留原u=a x^δ/δ+b y^δ/δ，a,b>0、δ≥0；δ>0时采用x,y≥0，δ=0原分式未定义。",
+            "对t>0直接代(tx,ty)，得u(tx,ty)=t^δu(x,y)，这是δ次齐次而非一次齐次CES根式。",
+            "任意两束效用差在同比伸缩后乘正数t^δ，符号不变，所以偏好位似，无需额外δ<1。",
+            "δ=0仅按下一问规范化极限另论；对数表示同比伸缩只加共同常数，不能给原分式直接补值。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2022-micro-1:scope-1",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2022-micro-1:scope-2",
+          "outputs": [
+            {
+              "key": "index-2022-micro-1:scope-2:o1",
+              "required": "y/x增大时MRS如何变化"
+            },
+            {
+              "key": "index-2022-micro-1:scope-2:o2",
+              "required": "δ<1、δ=1、δ>1适用分支及δ=0解释"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先列x,y>0、a,b>0，定义MRS=MU_x/MU_y，并标δ=0原式缺定义。",
+            "求边际效用并约去共同正因子，得MRS=(a/b)(y/x)^(1−δ)。",
+            "对r=y/x求导，按δ<1、δ=1、δ>1给增加、不变、减少三分支。",
+            "在δ=1代回线性效用核常数a/b；δ=0只能在已定义规范化极限中论，不能向原未定义式直接代0。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2022-micro-1:scope-2",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2022-micro-1:scope-3",
+          "outputs": [
+            {
+              "key": "index-2022-micro-1:scope-3:o1",
+              "required": "题面所称δ=0时与v(x,y)=x^a y^b等价的证明"
+            },
+            {
+              "key": "index-2022-micro-1:scope-3:o2",
+              "required": "明确原式未定义，说明规范化极限/偏好等价的采用解释"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先说明δ=0原a x^δ/δ+b y^δ/δ无定义，限定x,y>0；不改成另一CES根式。",
+            "减去与消费无关的常数(a+b)/δ，得hδ=a(x^δ−1)/δ+b(y^δ−1)/δ，保留偏好。",
+            "由z^δ=e^(δlnz)求各商极限lnz，得h0=a ln x+b ln y=ln(x^a y^b)。",
+            "指数为严格递增变换，故规范化极限偏好等价于v=x^a y^b；核不是有限δ时等价或原u直接趋v，零数量只按乘积连续延伸。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2022-micro-1:scope-3",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        }
+      ],
+      "releaseGate": {
+        "afterAllOriginalDraftsFrozen": [
+          "ORIGINAL:index-2021-micro-1",
+          "ORIGINAL:index-2021-micro-1",
+          "ORIGINAL:index-2021-micro-1",
+          "ORIGINAL:index-2022-micro-1",
+          "ORIGINAL:index-2022-micro-1",
+          "ORIGINAL:index-2022-micro-1"
+        ],
+        "afterNecessaryFeedbackComplete": [
+          "CHECK:index-2021-micro-1",
+          "CHECK:index-2021-micro-1",
+          "CHECK:index-2021-micro-1",
+          "CHECK:index-2022-micro-1",
+          "CHECK:index-2022-micro-1",
+          "CHECK:index-2022-micro-1"
+        ],
+        "minimumDaysAfterLastNecessaryReteachingOrValidBaseline": 2,
+        "newPlannedDay": null,
+        "noDay31": "必须由S在第1—30日足额安置；不以原日号或资源存在自动执行。"
+      },
+      "evidenceIdentity": {
+        "retention": "已做同一原问范围的完整无提示重建，要求先前每scope真实完整基线及真实间隔；当前只有计划。",
+        "adaptation": "这些保原条件重建不授新条件适配；适配在别的完整任务按实际变化另判。",
+        "farTransfer": false,
+        "actualMinutes": null,
+        "learnerResults": {
+          "index-2021-micro-1:scope-1": null,
+          "index-2021-micro-1:scope-2": null,
+          "index-2021-micro-1:scope-3": null,
+          "index-2022-micro-1:scope-1": null,
+          "index-2022-micro-1:scope-2": null,
+          "index-2022-micro-1:scope-3": null
+        },
+        "priorHints": "原题已做/已核身份保留；当轮看答案或被提示分别记录。"
+      },
+      "budgetBreakdown": [
+        {
+          "action": "读两完整原条件，分别标原U的刻度和参数域",
+          "minutes": 2
+        },
+        {
+          "action": "模型A独立推MRS/替代弹性，解全部参数与同价分支并给原V/全局依据",
+          "minutes": 13
+        },
+        {
+          "action": "模型A完整交价格收入联合缩放证明",
+          "minutes": 3
+        },
+        {
+          "action": "模型B完整证明位似及数量比改变时MRS分支",
+          "minutes": 5
+        },
+        {
+          "action": "模型B按原问交δ=0处理的完整规范化极限/保序依据",
+          "minutes": 3
+        },
+        {
+          "action": "教师逐全部输出、参数域、两个原刻度核验，解释真实错点",
+          "minutes": 8
+        },
+        {
+          "action": "只订正失误并收口两类证明何时可用",
+          "minutes": 1
+        }
+      ],
+      "failureAndTimeRule": "点估非实测。到点冻结已写稿，未交齐输出不得通过；订正分钟只用于实际局部失误，CES/增长的1分钟不承诺能完成实质重教或重建证明。实质断点先查教师表达/前置，以当天尚未消费的真实修复槽计时回补并返回本问撤提示；不足则登记未完，必须重排具体未开始活动，不能删证明、无时长作业或转第31日。",
+      "trialPolicy": "试课不抵扣本正式教学、首做、核答或保持；只保留曾见/提示史。",
+      "postFeedbackSummaryLayers": {
+        "singleTask": "说明这次原问实际错点、改正动作、完整答案所用条件；没有错就不虚构学生错因。",
+        "typeFramework": "按各scope教师核答中已核同序步骤提炼可执行动作，明确哪条条件改变时不能照搬。",
+        "sectionKnowledge": "仅回收本次涉及的知识对象/边界，不把一道题的数值结论冒整类定律。"
+      }
+    },
+    {
+      "id": "R5-KEEP-GROWTH-COMPLETE",
+      "replaces": "KEEP:W-A05-F05",
+      "scopes": [
+        "index-2020-macro-5:scope-1",
+        "index-2020-macro-5:scope-2",
+        "index-2018-macro-5:scope-1",
+        "index-2018-macro-5:scope-2"
+      ],
+      "oldScopes": [
+        "index-2020-macro-5:scope-2"
+      ],
+      "minutes": 28,
+      "sharedReason": "同一份答卷共享有效劳动单位的对象说明，离散除增长因子与连续求商导数各自完整完成；不把差分式近似成微分式。原离散稳定完整目标全保，新增离散递推及连续集约化/动态各为完整原scope。",
+      "whyWithinPoint": "保原28分钟；产物20分钟、核答/订正8分钟。没有安排2018原(3)(4)等未列范围，也不拿会写更新式代替离散全域收敛。",
+      "status": "作者实质候选；待C非作者内容/动作成本复核及S具体日期安置；未安装未执行",
+      "teacherOnly": true,
+      "oldActivity": {
+        "id": "KEEP:W-A05-F05",
+        "minutes": 28,
+        "kind": "keep",
+        "source": "KEEP:W-A05-F05",
+        "deadline": 30,
+        "fixed": null,
+        "prerequisites": [
+          {
+            "id": "CHECK:index-2020-macro-5",
+            "gapDays": 2
+          }
+        ]
+      },
+      "oldPlannedDay": 30,
+      "incrementalFixedMinutes": 0,
+      "newScopes": [
+        "index-2020-macro-5:scope-1",
+        "index-2018-macro-5:scope-1",
+        "index-2018-macro-5:scope-2"
+      ],
+      "studentPackets": [
+        {
+          "parentId": "index-2020-macro-5",
+          "givenConditions": [
+            "离散时间索洛模型：仅生产一种商品，可消费可投资。Y_t=F(K_t,A_tL_t)=K_t^α(A_tL_t)^(1−α)，α∈[0,1]。",
+            "A_(t+1)=(1+g)A_t，L_(t+1)=(1+n)L_t，K_(t+1)=K_t+sY_t−δK_t；g、n、s、δ为外生技术进步率、劳动人口增长率、储蓄率、折旧率。",
+            "定义有效劳动人均量y_t=Y_t/(A_tL_t)、k_t=K_t/(A_tL_t)。"
+          ],
+          "questions": [
+            {
+              "scopeId": "index-2020-macro-5:scope-1",
+              "scopeConditions": [],
+              "question": "将k_(t+1)表示为k_t的函数"
+            },
+            {
+              "scopeId": "index-2020-macro-5:scope-2",
+              "scopeConditions": [],
+              "question": "求均衡的资本水平k，该均衡稳定吗"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "sourceId": "exam-six",
+              "page": 35,
+              "path": "资料/参考与原页/已有原页图/exam-six-35.jpg",
+              "sha256": "ae60339347c1092b3993c2a722cc48711fdb3b2564df36ad515bbf1b1f768ace",
+              "originalPath": "handbook-assets/pages/exam-six-35.jpg",
+              "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-35.jpg",
+              "currentPathExists": true
+            },
+            {
+              "sourceId": "exam-six",
+              "page": 36,
+              "path": "资料/考情与真题分析/原问分析/核题补充页图/exam-task-2018-2020/exam-six-36.png",
+              "sha256": "7dc9acbf57529642cb21d84862ee075d4f114f23c57bb1cf60d491c986592696",
+              "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-36.png",
+              "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+              "legacyPath": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-36.png",
+              "currentPathExists": true
+            }
+          ],
+          "sendRule": "实际仅发送studentPromptForDelivery；源字面字段只供查证；不发送教师输出清单、方法、类型标题或核答。每包必须在全部相应原稿和必要核答后释放。",
+          "studentPromptForDelivery": "离散索洛模型只生产一种可消费或投资的商品：$Y_t=F(K_t,A_tL_t)=K_t^\\alpha(A_tL_t)^{1-\\alpha}$，$\\alpha\\in[0,1]$；$A_{t+1}=(1+g)A_t$，$L_{t+1}=(1+n)L_t$，$K_{t+1}=K_t+sY_t-\\delta K_t$。其中 $g,n,s,\\delta$ 分别为外生技术进步率、人口增长率、储蓄率、折旧率。定义 $y_t=\\frac{Y_t}{A_tL_t}$、$k_t=\\frac{K_t}{A_tL_t}$。①将 $k_{t+1}$ 表示为 $k_t$ 的函数。②求均衡资本水平并判断稳定性。"
+        },
+        {
+          "parentId": "index-2018-macro-5",
+          "givenConditions": [
+            "利用索洛模型。生产函数Y=F(K(t),A(t)L(t))；Y为产出、K为资本、A为知识、L为劳动。",
+            "资本动态原式印为K̇=sY−σK；紧接文字定义s为外生储蓄率、δ为折旧率，原式σ与文字δ不一致。定义k=K/(AL)、y=Y/(AL)、g=Ȧ/A为技术进步率。K₀、L₀、A₀为初始资本、劳动、技术。"
+          ],
+          "questions": [
+            {
+              "scopeId": "index-2018-macro-5:scope-1",
+              "scopeConditions": [],
+              "question": "为何可以写成f(k)=Y/(AL)，k=K/(AL)"
+            },
+            {
+              "scopeId": "index-2018-macro-5:scope-2",
+              "scopeConditions": [],
+              "question": "求k的动态方程"
+            }
+          ],
+          "sourceEvidence": [
+            {
+              "sourceId": "exam-six",
+              "page": 14,
+              "path": "资料/参考与原页/已有原页图/exam-six-14.jpg",
+              "sha256": "c75b00d42a23a9dbaa8990f741e76018571ef39e6f6120d618bf62009013076d",
+              "originalPath": "handbook-assets/pages/exam-six-14.jpg",
+              "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+              "legacyPath": "资料/证据/handbook-assets/pages/exam-six-14.jpg",
+              "currentPathExists": true
+            },
+            {
+              "sourceId": "exam-six",
+              "page": 15,
+              "path": "资料/考情与真题分析/原问分析/核题补充页图/exam-task-2018-2020/exam-six-15.png",
+              "sha256": "25b44afd16fff3f1e5faba82c9d9b2f4acb8896900c84d126673ed55e6fa5a0a",
+              "originalPath": "tmp/qa/exam-task-2018-2020/exam-six-15.png",
+              "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+              "legacyPath": "资料/证据/tmp/qa/exam-task-2018-2020/exam-six-15.png",
+              "currentPathExists": true
+            }
+          ],
+          "sendRule": "实际仅发送studentPromptForDelivery；源字面字段只供查证；不发送教师输出清单、方法、类型标题或核答。每包必须在全部相应原稿和必要核答后释放。",
+          "studentPromptForDelivery": "索洛模型生产函数为 $Y=F(K(t),A(t)L(t))$，其中 $Y,K,A,L$ 分别为产出、资本、知识、劳动。原资本动态式印为 $\\dot K=sY-\\sigma K$，紧接文字以 $s$ 表示外生储蓄率、$\\delta$ 表示折旧率；保留原式与文字的不一致。定义 $k=\\frac K{AL}$、$y=\\frac Y{AL}$、$g=\\frac{\\dot A}A$；$K_0,L_0,A_0$ 为各初值。①为何可以写成 $f(k)=\\frac Y{AL}$、$k=\\frac K{AL}$？②求 $k$ 的动态方程。"
+        }
+      ],
+      "teacherChecks": [
+        {
+          "scopeId": "index-2020-macro-5:scope-1",
+          "outputs": [
+            {
+              "key": "index-2020-macro-5:scope-1:o1",
+              "required": "离散迭代函数k_(t+1)=T(k_t)"
+            },
+            {
+              "key": "index-2020-macro-5:scope-1:o2",
+              "required": "共同增长的精确分母与定义域"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先列A0,L0>0、1+g>0且1+n>0、0≤s≤1、0≤δ≤1、k≥0，分别核两个增长因子，不能只验乘积正。",
+            "两边除A_(t+1)L_(t+1)，逐项把分母换为A_tL_t(1+g)(1+n)。",
+            "代原生产式y=k^α，α=0采用资本不入生产的连续定义y=1含k=0；令D=(1+g)(1+n)，写T(k)=[(1−δ)k+s k^α]/D。",
+            "核分母含gn项、k=0定义及0≤δ≤1等非负不变域；连续近似n+g不能冒充精确离散关系。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2020-macro-5:scope-1",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2020-macro-5:scope-2",
+          "outputs": [
+            {
+              "key": "index-2020-macro-5:scope-2:o1",
+              "required": "均衡资本水平"
+            },
+            {
+              "key": "index-2020-macro-5:scope-2:o2",
+              "required": "该均衡是否稳定"
+            },
+            {
+              "key": "index-2020-macro-5:scope-2:o3",
+              "required": "α=0、α=1与内部参数的稳态分支"
+            },
+            {
+              "key": "index-2020-macro-5:scope-2:o4",
+              "required": "存在、非负域及离散稳定性条件"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "沿前问两个正增长因子与非负映射，令D=(1+n)(1+g)、B=D−1+δ；固定点先写Bk=s k^α，不预先除k或B。",
+            "0<α<1、s>0时零为定点；B>0有唯一k*=(s/B)^[1/(1−α)]。T单调且T(k)−k在k*两侧正/负，不越k*，故所有正初值单调收敛；B≤0则正路径严格增，无正定点使其无界。",
+            "α=0且s>0：T=rk+s/D、r=(1−δ)/D，B>0趋s/B，B=0线性无界，B<0无非负固定点且发散。",
+            "α=1：T=qk、q=(1−δ+s)/D，q<1零全域吸引、q=1每点固定而不吸引他点、q>1正路径无界；s=0各α统一T=rk按同样三分支判。",
+            "逐项回代固定点和误差递推；零初值、δ=1与B=0不算0/0。|T′|=1不能机械判非线性稳定，主全域结论使用已给单调不越界证明。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2020-macro-5:scope-2",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2018-macro-5:scope-1",
+          "outputs": [
+            {
+              "key": "index-2018-macro-5:scope-1:o1",
+              "required": "为何可写成集约形式f(k)=Y/(AL)"
+            },
+            {
+              "key": "index-2018-macro-5:scope-1:o2",
+              "required": "所需规模报酬不变条件及代入依据"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "先指明总量生产F(K,AL)，A,L>0与一次齐次是所用条件；k=K/(AL)与普通K/L不可混。",
+            "在F(λK,λAL)=λF(K,AL)中明确取λ=1/(AL)。",
+            "得到Y/(AL)=F(K/(AL),1)，定义f(k)=F(k,1)，完成所问集约形式。",
+            "用乘回AL还原总量式检查；若F非一次齐次，不能仅靠把两边除AL就认定只依赖k。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2018-macro-5:scope-1",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        },
+        {
+          "scopeId": "index-2018-macro-5:scope-2",
+          "outputs": [
+            {
+              "key": "index-2018-macro-5:scope-2:o1",
+              "required": "有效劳动人均资本k的动态方程"
+            },
+            {
+              "key": "index-2018-macro-5:scope-2:o2",
+              "required": "增长稀释项各自来源及所用人口增长设定"
+            }
+          ],
+          "necessaryWrittenActions": [
+            "列k=K/(AL)、Kdot=sY−δK、Adot/A=g及采用的Ldot/L=n；原首式σ与文字δ不一致，此处按折旧δ解释，人口增长率也标采用条件。",
+            "对商逐项求导：kdot=Kdot/(AL)−k(Adot/A+Ldot/L)。",
+            "代Y/(AL)=f(k)，合并为kdot=sf(k)−(δ+g+n)k，解释三项各自维持什么。",
+            "检验把g,n置零会回到普通人均模型；不把连续时间n+g误写成离散乘积，也不漏人口项。"
+          ],
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers/index-2018-macro-5:scope-2",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "fullScopeCriterion": "全部所求、必要推理、原采用域/边界必须在该份学生稿中出现；答案正确但缺必要证据仍不作完整通过。"
+        }
+      ],
+      "releaseGate": {
+        "afterAllOriginalDraftsFrozen": [
+          "ORIGINAL:index-2020-macro-5",
+          "ORIGINAL:index-2020-macro-5",
+          "ORIGINAL:index-2018-macro-5",
+          "ORIGINAL:index-2018-macro-5"
+        ],
+        "afterNecessaryFeedbackComplete": [
+          "CHECK:index-2020-macro-5",
+          "CHECK:index-2020-macro-5",
+          "CHECK:index-2018-macro-5",
+          "CHECK:index-2018-macro-5"
+        ],
+        "minimumDaysAfterLastNecessaryReteachingOrValidBaseline": 2,
+        "newPlannedDay": null,
+        "noDay31": "必须由S在第1—30日足额安置；不以原日号或资源存在自动执行。"
+      },
+      "evidenceIdentity": {
+        "retention": "已做同一原问范围的完整无提示重建，要求先前每scope真实完整基线及真实间隔；当前只有计划。",
+        "adaptation": "这些保原条件重建不授新条件适配；适配在别的完整任务按实际变化另判。",
+        "farTransfer": false,
+        "actualMinutes": null,
+        "learnerResults": {
+          "index-2020-macro-5:scope-1": null,
+          "index-2020-macro-5:scope-2": null,
+          "index-2018-macro-5:scope-1": null,
+          "index-2018-macro-5:scope-2": null
+        },
+        "priorHints": "原题已做/已核身份保留；当轮看答案或被提示分别记录。"
+      },
+      "budgetBreakdown": [
+        {
+          "action": "读两组原生产/资本积累条件，分清离散与连续时间",
+          "minutes": 2
+        },
+        {
+          "action": "推离散有效劳动人均资本递推，保增长因子正性",
+          "minutes": 3
+        },
+        {
+          "action": "求全部稳态及α端点/零储蓄分支",
+          "minutes": 6
+        },
+        {
+          "action": "证明正内部稳态全正域收敛并判端点稳定性",
+          "minutes": 4
+        },
+        {
+          "action": "对连续模型证明集约形式的规模条件和代入",
+          "minutes": 2
+        },
+        {
+          "action": "从定义求连续k动态，交代稀释来源及原σ/δ口径",
+          "minutes": 3
+        },
+        {
+          "action": "教师逐全部输出核时间口径/分母/稳态边界和证明；纠正真实错点",
+          "minutes": 7
+        },
+        {
+          "action": "学生只改错处，给两条不同更新规律的短小结",
+          "minutes": 1
+        }
+      ],
+      "failureAndTimeRule": "点估非实测。到点冻结已写稿，未交齐输出不得通过；订正分钟只用于实际局部失误，CES/增长的1分钟不承诺能完成实质重教或重建证明。实质断点先查教师表达/前置，以当天尚未消费的真实修复槽计时回补并返回本问撤提示；不足则登记未完，必须重排具体未开始活动，不能删证明、无时长作业或转第31日。",
+      "trialPolicy": "试课不抵扣本正式教学、首做、核答或保持；只保留曾见/提示史。",
+      "postFeedbackSummaryLayers": {
+        "singleTask": "说明这次原问实际错点、改正动作、完整答案所用条件；没有错就不虚构学生错因。",
+        "typeFramework": "按各scope教师核答中已核同序步骤提炼可执行动作，明确哪条条件改变时不能照搬。",
+        "sectionKnowledge": "仅回收本次涉及的知识对象/边界，不把一道题的数值结论冒整类定律。"
+      }
+    }
+  ],
+  "summary": {
+    "oldTotalMinutes": 88,
+    "newTotalMinutes": 88,
+    "netAdditionalMinutes": 0,
+    "originalScopeCoverage": 4,
+    "newScopeCoverage": 14,
+    "newlyCoveredScopes": 10,
+    "targetTruth": "在保留4个旧完整scope目标的基础上，三份同题完整复验稿增10个原清单scope；全部须未来真实独立产物与核答，预算为逐动作设计估计，非速度证明。"
+  },
+  "latestRevision": {
+    "basis": "C限定非作者复读e1da11b4…后实修",
+    "changed": [
+      "三包增加超时/实质断点处置",
+      "五完整父题增加实际横线分式发送层",
+      "三包明确试课不抵扣与三层回收"
+    ],
+    "unchanged": "14 scopes/33 outputs、原源字面、核答、逐动作预算25/35/28均保留",
+    "independentReview": "修订增量待C读回，不沿用旧SHA批准"
+  }
+}

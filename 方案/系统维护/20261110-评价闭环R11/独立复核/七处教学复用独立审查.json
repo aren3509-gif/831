@@ -1,0 +1,133 @@
+{
+  "reviewId": "R11-SEVEN-TEACHER-REUSE-INDEPENDENT-20261110",
+  "reviewer": "非作者独立审查 /root/lesson_review",
+  "verdict": "pass-with-limited-scope",
+  "scope": "仅批准01/02/03/04/05/07/08七处所绑定候选正文、相应新静态讲解点估及纯登记变换的局部正确性；不批准整系统准入、每日时间实测可行性、恢复或正式开课。",
+  "requiredContentFixes": [],
+  "formalTeachingAuthorized": false,
+  "formalFilesWritten": false,
+  "authorFilesModified": false,
+  "candidateRoot": "方案/系统维护/20261110-评价闭环R11/去重施工/候选",
+  "fileBindings": {
+    "资料/教学备课/微观课程实施候选.json": {
+      "inputFileSHA256": "6c6fde2b4204990b3e0b232552449b022d1e4baaee954c2b34d1b61b2debbd0f",
+      "candidateFileSHA256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+      "inputMeaning": "已审首课候选为输入，首课改动逐字保留"
+    },
+    "资料/教学备课/宏观课程实施候选.json": {
+      "inputFileSHA256": "9ab7fd0733c8a193e6c6c40061598baa882369e42b7a43c204f3e44dd0483937",
+      "candidateFileSHA256": "a81437e07344ad9b7ab3545e0f38fc428b98ea2957c3db4a65a7923bd8ba58b4"
+    },
+    "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json": {
+      "inputFileSHA256": "e47ac6a990b2d9f4838710f07599cb75c596dcde1a758b85b4b689b9a845bb8f",
+      "candidateFileSHA256": "94e73a9a80db4965194c5d1a74faeee360d15c083f762fac841fa380a5339e01"
+    },
+    "资料/教学备课/R5完整复验/非保护完整基线.json": {
+      "inputFileSHA256": "e610fa902a6c94861f32debd6f6d12896a44fa5fbdc0d13aa403b5f8c7948d0d",
+      "candidateFileSHA256": "69c13349444a9c6405def6a72f4cb64506fa8730ab5fe3ba8e841838428b7a0b"
+    }
+  },
+  "reviewMethod": [
+    "实读七处新正文、对应原正式讲解、全部10项具体先修正文、各自原完整接手及教师答案，核四源候选中的实际内容；未以作者报告通过代替实质审查。",
+    "逐式独立检查数学条件、代数、边界、对象与适用范围；逐动作审查新讲解费用是否覆盖本轮新任务，不以字数下降自动证明节时。",
+    "读取纯补丁代码与作者核验代码，随后仅在内存调用build_documents和transform_registry；独立比较候选实物、非讲解阶段、历史子树、先修位置与当前引用值。",
+    "先用正式登记只读副本作独立保护性检查，再用训练基线加已审首课rebind重建精确作者输入；后者规范JSON值摘要与原作者报告完全一致。未执行写候选或正式目录的主入口。"
+  ],
+  "findings": [
+    {
+      "id": "R11-REUSE-01",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 3,
+      "content": "六个期望值与三个选择均正确：u下4/5、v下11/13、ln下ln4/ln3。正域、逐态效用再加权、线性期望及a>0一般关系均在正文。先修实际含正仿射完整一般论证与非线性破坏无差异例，复用不依赖待求结论。",
+      "timing": "0.5分钟交代彩票；1分钟逐态计算原/仿射效用；1分钟对数反例；0.5分钟对象与域核对。对已完成先修者是可接受的新3分钟点估；正文只删少量重复推理，不能据此称已证明原6分钟确可省3分钟。原4分钟完整接手和2分钟核答不承担被删的新教学。"
+    },
+    {
+      "id": "R11-REUSE-02",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 5.5,
+      "content": "二次EU由方差定义展开正确；未把均值在递增域当全正态支持递增。指数一二阶导、A=rho、原负号、t=-rho代入、零方差恒常量处理均正确。先修明确sigma>0密度、归一常数、完整配方和平移密度积分1，并含sigma=0处理，因此本轮引用精确公式有实质依据。",
+      "timing": "1.5分钟方差与域、1.5分钟导数及绝对风险厌恶、1.5分钟识别已核正态关系并代入、1分钟负号/精确性/零方差，合5.5。旧配方积分证明完整保在先修，本轮并未转移到WRITE/CHECK，重复删除依据较强；4.5分钟差仍只是静态设计差。"
+    },
+    {
+      "id": "R11-REUSE-03",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 3.5,
+      "content": "停止概率2^-n、平均奖金有限截断N(N+1)/2发散、ln(n2^n)拆分与0<=ln n<=n正确。对有限部分和先比较、非负项使其递增、统一有限上界推出有限极限，未先假定无限和存在。先修确有S_N=2-(N+2)/2^N逐列相减及尾项用3/4几何控制完整证明。新奖金和新增ln n项均另讲，不冒同题或精确闭式。",
+      "timing": "3.5分钟用于新奖金/概率、新对数项、有限比较与解释；复用的是先修已完整核过的S_N和尾项证明。原接手及核答不变，无将新比较论证留到作答再首次教学。该处重复证明删减有较强文本依据，3分钟差仍非实测。"
+    },
+    {
+      "id": "R11-REUSE-04",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 3.5,
+      "content": "固定P/M/T/预期通胀及c、I_i、L_i、L_Y条件先列。等额财政右侧(1-c)dG改为单增G的dG，货币联立得D0=1-c+I_i L_Y/L_i>1-c，乘数正且小于1/(1-c)，Y/i/C升、I降正确。前课确已完整讲核两市场、反馈机制及图方向。新正文仍在讲解阶段推四量、给图轴/旧新IS/固定LM/交点和箭头，未把关键推理搬到核答。",
+      "timing": "0.5分钟条件；1分钟右侧变更与联立；1.5分钟四量与实际作图示范；0.5分钟范围，合3.5。仅在先修真实核清、教师实际展示图的条件下可作点估。1.5分钟四量加图较紧，应真实计时；不能只念作图指令、让学生WRITE承担首次展示，也不据此宣称3分钟已回收。"
+    },
+    {
+      "id": "R11-REUSE-05",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 1.5,
+      "content": "标准投资模型、L_r>0且I(Y,r)的一般模型、名义/真实利率模型分开。第二模型的先修确推分母及零分母限制；第三模型先修完整讲费雪桥和两市场，但实际只有EXPLAIN无短task/CHECK。本轮只调用已讲内容并重新明示r=i-Epi；先修登记未造CHECK，也未授第三模型独立掌握。前两模型要求真实CHECK，原(b)稿与图真实存在才可对齐。",
+      "timing": "1分钟对齐决定性条件、0.5分钟定位旧稿并交原接手，合1.5；其对象仅复盘和定位，不是重教三模型。原1分钟接手/1分钟核答及之后8分钟完整WRITE、0.5冻结、4核答均保留。现有新正文较旧正文并非明显缩短，4分钟差只能作为重排后的新点估；任何实际缺项修补超出原费必须付费或重排，不能强压或变免费。",
+      "metadataBoundary": "费用动作描述中的“已核模型”只能按两次CHECK加一次EXPLAIN理解，不能用该词对第三模型生成核清或掌握事实；交付说明与实际前置kind已准确限定。"
+    },
+    {
+      "id": "R11-REUSE-07",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 2.5,
+      "content": "保正指数与非负剩余域、S>0、整体U^(1/S)、新指数和1、任意两束严格保序、U=新U^S原刻度还原和预算/价格/最低量不变。先修六次根的完整示范与接手真实存在；本轮从具体6扩展任意S，仍完整讲一般依据，不把具体例当一般证明，也不代完成最优量原问。",
+      "timing": "0.5分钟核域、1分钟一般化整体变换、1分钟排序与还原，合2.5。该数学主线足以在已核先修后复用，全部4分钟完整一般参数接手与1.5分钟核答保留。正文较原稿不一定更短，因此只批准新点估，不能宣称实际省2.5分钟。"
+    },
+    {
+      "id": "R11-REUSE-08",
+      "verdict": "pass-static-estimate-only",
+      "newTeacherMinutes": 1.5,
+      "content": "前课确给同函数、完整初值、外币/本币报价与政策限制分析。新正文重给关键初值与e方向、明确供币守e使e固定/m内生，未提前偷授i方向。接手题完整附函数和原背景，仅要求固定/内生及额外约束；后续轮再求Y/i/NX/m。若再固定m多加限制的判断正确。",
+      "timing": "0.5分钟调用同背景、1分钟翻译新承诺与额外约束，合1.5。本轮不是完整均衡计算，旧函数初值分析确可按先修复用；不删后续计算讲解及完整训练。1.5分钟差只属点估，不能将接手核答里出现的i不变冒记本轮已独立会推。"
+    }
+  ],
+  "timingConclusion": {
+    "oldTeacherMinutes": 42.5,
+    "newTeacherMinutes": 21,
+    "staticDesignDifferenceMinutes": 21.5,
+    "actualStudentMinutes": null,
+    "provenActualSavedMinutes": null,
+    "meaning": "七处各新点估及其完整教学动作可限定采纳；02/03重复证明删除依据较强，其他五处主要是依赖已核先修后的重新估时。不能把21.5当已经获得的实际公共池余额，不能据字节变短证明课堂容量。",
+    "notShiftedToWriteOrCheck": true,
+    "conditions": "先修实际完成且对应要求核清后才复用；缺先修/遇真实卡点拦截当前依赖、付费补救或重排。读写、交流、提交、核答、实际图示与课堂等待照真实钟计入。"
+  },
+  "pureTransformVerification": {
+    "patchFile": "方案/系统维护/20261110-评价闭环R11/去重施工/七处教学复用补丁.py",
+    "patchFileSHA256": "832fb3d74c18d4cbee32c4612c6636d9c05aea08ed9e7c693bfedb4ea773b25b",
+    "formalRegistryFileSHA256": "97eb3b0b9d4d4f3163a1b04975ad483140b20020834d7b0dabe89fd1d74ddb63",
+    "trainingBaselineRegistryFileSHA256": "97eb3b0b9d4d4f3163a1b04975ad483140b20020834d7b0dabe89fd1d74ddb63",
+    "firstLessonCurrentReferencesReboundInMemory": 109,
+    "reconstructedInputRegistryValueSHA256": "c7eb762a180c434726f631aea99e8f4163e3501cb9589e2d775604c30f0e8417",
+    "matchesAuthorInputRegistryValueSHA256": true,
+    "transformedRegistryValueSHA256": "7ed0a3d587c327afe8ac84a0456c778ddfc3184f85c952b247642e00e765e38a",
+    "assembledRegistryFileSHA256AtReview": "67c6e21562160390f9d4b4a2f60d08c13f4d3ee487867aa6a032a13475e64734",
+    "assembledRegistryValueMatchesTransformation": true,
+    "digestEncodingNote": "FileSHA256是原字节；ValueSHA256是ensure_ascii=False、sort_keys=True、compact JSON的UTF-8对象摘要，两者不同不得混称。",
+    "inputRegistryAndDocumentsUnchanged": true,
+    "fourCandidateDocumentsByteReproduced": true,
+    "changedTeacherStages": 7,
+    "nonTeacherStagesUnchanged": 1235,
+    "historicalSubtreesDeepComparedUnchanged": 4212,
+    "earlierPrerequisiteStagesVerified": 10,
+    "currentReferencesVerified": 4091,
+    "completeGuidedTasksAndTeacherKeysPreserved": true,
+    "allFormalCompleteBaselinesPreserved": true,
+    "studentEvidenceFieldsUnchanged": true,
+    "newActiveStageMinutes": 8141.75,
+    "errors": []
+  },
+  "integrationRequirements": [
+    "本批准只绑定所列四源字节和pure逻辑；后续变化须按影响重新审，不把本报告扩充为其他三处也通过。",
+    "阶段日序、短休、日稿、开场和公共池由主控整合重排再核；本报告不认证全部日计划或300分钟容量。",
+    "04教师须在已付讲解中真正展示和解释图，不能以文字列出画图步骤充当实际展示验收。",
+    "05第三模型只允许已讲身份；真实反馈和完整独立结果必须分别依据实际稿，不能靠复盘或EXPLAIN自动授予。",
+    "实际材料释放和结果登记仍执行课堂准入核验，并等待用户新的明确正式开课授权。"
+  ],
+  "studentFactsCreated": 0,
+  "systemFullAdmissionGranted": false,
+  "remainingRequiredFixesWithinReviewedCandidate": []
+}

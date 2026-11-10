@@ -1,0 +1,1128 @@
+{
+  "passed": true,
+  "stageCount": 1686,
+  "sameStageContracts": true,
+  "logicalActivities": 343,
+  "physicalActivities": 343,
+  "removedPrivateOnlyFiles": [
+    {
+      "file": "方案/课堂执行/R11分目标排程.py",
+      "sha256": "b922de379ee1b15a754e8a9741ed984588ad109159c01e171701a554600ef08a"
+    },
+    {
+      "file": "方案/课堂执行/补救槽运行R5.py",
+      "sha256": "b0bff9f274825e4e972eb2e7442c81dddb05c05661c896251861c86b5dc1fec5"
+    },
+    {
+      "file": "方案/课堂执行/补救槽运行R5-分轮增量.py",
+      "sha256": "b0bff9f274825e4e972eb2e7442c81dddb05c05661c896251861c86b5dc1fec5"
+    },
+    {
+      "file": "资料/教学备课/R11分目标/A05-L08后段已核条件与本轮讲稿.json",
+      "sha256": "50ab239ffe0b5aa136aeccc6f1efe296054f9edc5154d171ded0cd37994fd124"
+    }
+  ],
+  "formalFilesWritten": false,
+  "studentFactsWritten": false,
+  "scheduleSHA256": "9c3add8980e867954bb451c30b932655e8710ec236189da48573292ca1edf300",
+  "sourceBindings": 9440,
+  "files": 119,
+  "audit": {
+    "inputScheduleSHA256": null,
+    "training": {
+      "scopes": 182,
+      "outputs": 425,
+      "protectedStages": 447,
+      "allNonTeachingStagesPreserved": 1235,
+      "tasksPreserved": 418,
+      "fixed": 8139.0,
+      "dailyPool": {
+        "1": 41.75,
+        "2": 37.25,
+        "3": 29.75,
+        "4": 5.25,
+        "5": 12.75,
+        "6": 5.0,
+        "7": 18.0,
+        "8": 15.0,
+        "9": 5.25,
+        "10": 13.25,
+        "11": 5.0,
+        "12": 5.0,
+        "13": 5.0,
+        "14": 5.25,
+        "15": 5.25,
+        "16": 5.25,
+        "17": 5.0,
+        "18": 11.75,
+        "19": 12.25,
+        "20": 5.25,
+        "21": 13.25,
+        "22": 11.25,
+        "23": 5.0,
+        "24": 13.25,
+        "25": 5.25,
+        "26": 13.25,
+        "27": 5.25,
+        "28": 5.25,
+        "29": 5.25,
+        "30": 30.25
+      },
+      "routeStructures": {
+        "(True, False, False)": 170,
+        "(False, True, False)": 8,
+        "(False, False, True)": 4
+      },
+      "classroomEvidenceCreated": false
+    },
+    "daily": [
+      {
+        "day": 1,
+        "fixed": 238.5,
+        "pool": 41.75,
+        "maxUnbroken": 82.75,
+        "toolMinutes": 63.5,
+        "toolActivities": [
+          "TOOL:T02.base:budget",
+          "TOOL:T08.base:powers",
+          "TOOL:T02.base:parameter",
+          "TOOL:T08.scaling"
+        ],
+        "candidateScenarioBalance": 0.75,
+        "combinedDepthPlusWaitRequired": 41,
+        "combinedDepthPlusWaitBalance": 0.75
+      },
+      {
+        "day": 2,
+        "fixed": 246.0,
+        "pool": 37.25,
+        "maxUnbroken": 77.0,
+        "toolMinutes": 130.5,
+        "toolActivities": [
+          "TOOL:T08.base:log-domain",
+          "TOOL:T03.base:rate-power-chain-second",
+          "TOOL:T04.base",
+          "TOOL:T06.base",
+          "TOOL:T07.base"
+        ],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 37,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 3,
+        "fixed": 253.5,
+        "pool": 29.75,
+        "maxUnbroken": 83.0,
+        "toolMinutes": 58.5,
+        "toolActivities": [
+          "TOOL:T03.logexp",
+          "TOOL:T05.base:closed-candidates",
+          "TOOL:T08.growth",
+          "TOOL:T12.base"
+        ],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 29.5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 4,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 88.0,
+        "toolMinutes": 103.5,
+        "toolActivities": [
+          "TOOL:T11.base",
+          "TOOL:T07.series",
+          "TOOL:T07.continuous",
+          "TOOL:T05.multiplier"
+        ],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 5,
+        "fixed": 270.5,
+        "pool": 12.75,
+        "maxUnbroken": 73.0,
+        "toolMinutes": 66.5,
+        "toolActivities": [
+          "TOOL:T03.base:product-quotient",
+          "TOOL:T07.normal",
+          "TOOL:T06.improper"
+        ],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 7.75
+      },
+      {
+        "day": 6,
+        "fixed": 278.25,
+        "pool": 5.0,
+        "maxUnbroken": 80.0,
+        "toolMinutes": 45.5,
+        "toolActivities": [
+          "TOOL:T05.base:open-domain",
+          "TOOL:T10.ode"
+        ],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 7,
+        "fixed": 265.25,
+        "pool": 18.0,
+        "maxUnbroken": 83.0,
+        "toolMinutes": 25,
+        "toolActivities": [
+          "TOOL:T02.base:root",
+          "TOOL:T09.history"
+        ],
+        "candidateScenarioBalance": 0.5,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 13.0
+      },
+      {
+        "day": 8,
+        "fixed": 268.25,
+        "pool": 15.0,
+        "maxUnbroken": 89,
+        "toolMinutes": 12.5,
+        "toolActivities": [
+          "TOOL:T07.conditional"
+        ],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 10.0
+      },
+      {
+        "day": 9,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 77.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 10,
+        "fixed": 270.0,
+        "pool": 13.25,
+        "maxUnbroken": 78.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 8.25
+      },
+      {
+        "day": 11,
+        "fixed": 278.25,
+        "pool": 5.0,
+        "maxUnbroken": 88.5,
+        "toolMinutes": 15,
+        "toolActivities": [
+          "TOOL:T12.bayes"
+        ],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 12,
+        "fixed": 278.25,
+        "pool": 5.0,
+        "maxUnbroken": 85.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 13,
+        "fixed": 278.25,
+        "pool": 5.0,
+        "maxUnbroken": 74.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 14,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 78.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 15,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 80.0,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 16,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 75.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 17,
+        "fixed": 278.25,
+        "pool": 5.0,
+        "maxUnbroken": 74.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 18,
+        "fixed": 271.5,
+        "pool": 11.75,
+        "maxUnbroken": 85.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 11.75,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 19,
+        "fixed": 271.0,
+        "pool": 12.25,
+        "maxUnbroken": 82.0,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 7.25
+      },
+      {
+        "day": 20,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 77.0,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 21,
+        "fixed": 270.0,
+        "pool": 13.25,
+        "maxUnbroken": 89.0,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 8.25
+      },
+      {
+        "day": 22,
+        "fixed": 272.0,
+        "pool": 11.25,
+        "maxUnbroken": 89.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 6.25
+      },
+      {
+        "day": 23,
+        "fixed": 278.25,
+        "pool": 5.0,
+        "maxUnbroken": 88.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.0,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.0
+      },
+      {
+        "day": 24,
+        "fixed": 270.0,
+        "pool": 13.25,
+        "maxUnbroken": 75.5,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 8.25
+      },
+      {
+        "day": 25,
+        "fixed": 278,
+        "pool": 5.25,
+        "maxUnbroken": 181.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 26,
+        "fixed": 270.0,
+        "pool": 13.25,
+        "maxUnbroken": 88,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 8.25
+      },
+      {
+        "day": 27,
+        "fixed": 278,
+        "pool": 5.25,
+        "maxUnbroken": 181.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 28,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 91.25,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 29,
+        "fixed": 278.0,
+        "pool": 5.25,
+        "maxUnbroken": 85.0,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 5,
+        "combinedDepthPlusWaitBalance": 0.25
+      },
+      {
+        "day": 30,
+        "fixed": 253.0,
+        "pool": 30.25,
+        "maxUnbroken": 83,
+        "toolMinutes": 0,
+        "toolActivities": [],
+        "candidateScenarioBalance": 0.25,
+        "combinedDepthPlusWaitRequired": 30,
+        "combinedDepthPlusWaitBalance": 0.25
+      }
+    ],
+    "moves": [
+      {
+        "activityId": "TOOL:T08.scaling",
+        "oldDay": 4,
+        "newDay": 1
+      },
+      {
+        "activityId": "R5-ECONOMIC-COST",
+        "oldDay": 1,
+        "newDay": 2
+      },
+      {
+        "activityId": "TOOL:T08.base:log-domain",
+        "oldDay": 1,
+        "newDay": 2
+      },
+      {
+        "activityId": "TEACH:W-A01-L04",
+        "oldDay": 3,
+        "newDay": 2
+      },
+      {
+        "activityId": "R5-MAC-CORE-01",
+        "oldDay": 3,
+        "newDay": 2
+      },
+      {
+        "activityId": "TOOL:T03.logexp",
+        "oldDay": 2,
+        "newDay": 3
+      },
+      {
+        "activityId": "TOOL:T05.base:closed-candidates",
+        "oldDay": 2,
+        "newDay": 3
+      },
+      {
+        "activityId": "TOOL:T12.base",
+        "oldDay": 4,
+        "newDay": 3
+      },
+      {
+        "activityId": "TEACH:W-A02-L04",
+        "oldDay": 4,
+        "newDay": 3
+      },
+      {
+        "activityId": "TOOL:T11.base",
+        "oldDay": 2,
+        "newDay": 4
+      },
+      {
+        "activityId": "TEACH:W-M04-L01",
+        "oldDay": 3,
+        "newDay": 4
+      },
+      {
+        "activityId": "KEEP:R6:12",
+        "oldDay": 6,
+        "newDay": 4
+      },
+      {
+        "activityId": "BRIDGE:GAP-DEBT-18-R4R5",
+        "oldDay": 10,
+        "newDay": 4
+      },
+      {
+        "activityId": "TOOL:T03.base:product-quotient",
+        "oldDay": 2,
+        "newDay": 5
+      },
+      {
+        "activityId": "TEACH:W-M01-L07",
+        "oldDay": 4,
+        "newDay": 6
+      },
+      {
+        "activityId": "R5-MRS-FIRST-USE",
+        "oldDay": 5,
+        "newDay": 6
+      },
+      {
+        "activityId": "TOOL:T02.base:root",
+        "oldDay": 2,
+        "newDay": 7
+      },
+      {
+        "activityId": "TEACH:W-M01-L06",
+        "oldDay": 8,
+        "newDay": 7
+      },
+      {
+        "activityId": "TOOL:T07.conditional",
+        "oldDay": 5,
+        "newDay": 8
+      },
+      {
+        "activityId": "KEEP:R6:25",
+        "oldDay": 7,
+        "newDay": 8
+      },
+      {
+        "activityId": "SUPPLEMENT-TEACH:index-2024-macro-1",
+        "oldDay": 10,
+        "newDay": 8
+      },
+      {
+        "activityId": "TEACH:W-M02-L02",
+        "oldDay": 12,
+        "newDay": 8
+      },
+      {
+        "activityId": "R5-MAC-CORE-06",
+        "oldDay": 6,
+        "newDay": 9
+      },
+      {
+        "activityId": "ORIGINAL:index-2020-macro-3",
+        "oldDay": 7,
+        "newDay": 9
+      },
+      {
+        "activityId": "CHECK:index-2020-macro-3",
+        "oldDay": 7,
+        "newDay": 9
+      },
+      {
+        "activityId": "TEACH:W-M01-L05",
+        "oldDay": 11,
+        "newDay": 9
+      },
+      {
+        "activityId": "R5-RISK-RELATIVE",
+        "oldDay": 12,
+        "newDay": 9
+      },
+      {
+        "activityId": "ORIGINAL:index-2025-macro-3",
+        "oldDay": 9,
+        "newDay": 10
+      },
+      {
+        "activityId": "CHECK:index-2025-macro-3",
+        "oldDay": 9,
+        "newDay": 10
+      },
+      {
+        "activityId": "BRIDGE:GAP-COMPOSITE-N6Q3",
+        "oldDay": 12,
+        "newDay": 10
+      },
+      {
+        "activityId": "TEACH:W-M02-L05",
+        "oldDay": 16,
+        "newDay": 10
+      },
+      {
+        "activityId": "TEACH:W-M04-L04",
+        "oldDay": 10,
+        "newDay": 11
+      },
+      {
+        "activityId": "TOOL:T12.bayes",
+        "oldDay": 10,
+        "newDay": 11
+      },
+      {
+        "activityId": "R5-MACRO-CLOSURES",
+        "oldDay": 14,
+        "newDay": 11
+      },
+      {
+        "activityId": "DELAY:W-M02-L06",
+        "oldDay": 14,
+        "newDay": 11
+      },
+      {
+        "activityId": "TEACH:W-A02-L06",
+        "oldDay": 8,
+        "newDay": 12
+      },
+      {
+        "activityId": "KEEP:W-M03-F01",
+        "oldDay": 11,
+        "newDay": 12
+      },
+      {
+        "activityId": "ORIGINAL:index-2020-macro-2",
+        "oldDay": 13,
+        "newDay": 12
+      },
+      {
+        "activityId": "CHECK:index-2020-macro-2",
+        "oldDay": 13,
+        "newDay": 12
+      },
+      {
+        "activityId": "TEACH:W-A01-L08",
+        "oldDay": 18,
+        "newDay": 12
+      },
+      {
+        "activityId": "KEEP:R6:04",
+        "oldDay": 18,
+        "newDay": 12
+      },
+      {
+        "activityId": "R5-INFORMATION-TIMING",
+        "oldDay": 19,
+        "newDay": 12
+      },
+      {
+        "activityId": "TEACH:W-M03-L05",
+        "oldDay": 9,
+        "newDay": 13
+      },
+      {
+        "activityId": "R5-OPEN-LONG-RUN",
+        "oldDay": 12,
+        "newDay": 13
+      },
+      {
+        "activityId": "R5-MAC-CORE-10",
+        "oldDay": 15,
+        "newDay": 13
+      },
+      {
+        "activityId": "KEEP:R6:01",
+        "oldDay": 18,
+        "newDay": 13
+      },
+      {
+        "activityId": "TEACH:W-A05-L03",
+        "oldDay": 21,
+        "newDay": 13
+      },
+      {
+        "activityId": "R5-POLICY-LAGS",
+        "oldDay": 21,
+        "newDay": 13
+      },
+      {
+        "activityId": "KEEP:R6:02",
+        "oldDay": 6,
+        "newDay": 14
+      },
+      {
+        "activityId": "SLUTSKY-ASSESS:W-M02-L06",
+        "oldDay": 12,
+        "newDay": 14
+      },
+      {
+        "activityId": "TEACH:W-M05-L01",
+        "oldDay": 13,
+        "newDay": 14
+      },
+      {
+        "activityId": "R5-DEPOSIT-INSURANCE",
+        "oldDay": 16,
+        "newDay": 14
+      },
+      {
+        "activityId": "TEACH:W-A03-L04",
+        "oldDay": 16,
+        "newDay": 14
+      },
+      {
+        "activityId": "TEACH:W-M06-L02",
+        "oldDay": 16,
+        "newDay": 14
+      },
+      {
+        "activityId": "ORIGINAL:index-2022-macro-1",
+        "oldDay": 19,
+        "newDay": 14
+      },
+      {
+        "activityId": "CHECK:index-2022-macro-1",
+        "oldDay": 19,
+        "newDay": 14
+      },
+      {
+        "activityId": "KEEP:R6:21",
+        "oldDay": 10,
+        "newDay": 15
+      },
+      {
+        "activityId": "ORIGINAL:index-2021-micro-1",
+        "oldDay": 20,
+        "newDay": 15
+      },
+      {
+        "activityId": "CHECK:index-2021-micro-1",
+        "oldDay": 20,
+        "newDay": 15
+      },
+      {
+        "activityId": "R5-MIC-LABOR-POWER",
+        "oldDay": 9,
+        "newDay": 16
+      },
+      {
+        "activityId": "TEACH:W-A04-L05",
+        "oldDay": 14,
+        "newDay": 16
+      },
+      {
+        "activityId": "ORIGINAL:index-2024-macro-2",
+        "oldDay": 19,
+        "newDay": 16
+      },
+      {
+        "activityId": "CHECK:index-2024-macro-2",
+        "oldDay": 19,
+        "newDay": 16
+      },
+      {
+        "activityId": "ORIGINAL:index-2018-micro-3",
+        "oldDay": 23,
+        "newDay": 16
+      },
+      {
+        "activityId": "CHECK:index-2018-micro-3",
+        "oldDay": 23,
+        "newDay": 16
+      },
+      {
+        "activityId": "R5-MIC-SECOND-AUCTION",
+        "oldDay": 23,
+        "newDay": 16
+      },
+      {
+        "activityId": "R5-COURNOT-BOUNDARY",
+        "oldDay": 14,
+        "newDay": 17
+      },
+      {
+        "activityId": "TEACH:W-M06-L04",
+        "oldDay": 21,
+        "newDay": 17
+      },
+      {
+        "activityId": "ORIGINAL:index-2022-micro-1",
+        "oldDay": 17,
+        "newDay": 18
+      },
+      {
+        "activityId": "CHECK:index-2022-micro-1",
+        "oldDay": 17,
+        "newDay": 18
+      },
+      {
+        "activityId": "TEACH:W-M07-L02",
+        "oldDay": 17,
+        "newDay": 18
+      },
+      {
+        "activityId": "KEEP:R6:22",
+        "oldDay": 17,
+        "newDay": 18
+      },
+      {
+        "activityId": "R5-MIC-EXCHANGE",
+        "oldDay": 22,
+        "newDay": 18
+      },
+      {
+        "activityId": "R5-MAC-CORE-08",
+        "oldDay": 23,
+        "newDay": 18
+      },
+      {
+        "activityId": "ORIGINAL:index-2018-macro-5",
+        "oldDay": 14,
+        "newDay": 19
+      },
+      {
+        "activityId": "CHECK:index-2018-macro-5",
+        "oldDay": 14,
+        "newDay": 19
+      },
+      {
+        "activityId": "R5-MAC-CORE-04",
+        "oldDay": 15,
+        "newDay": 19
+      },
+      {
+        "activityId": "TEACH:W-A05-L06",
+        "oldDay": 23,
+        "newDay": 19
+      },
+      {
+        "activityId": "TEACH:W-M03-L06",
+        "oldDay": 12,
+        "newDay": 20
+      },
+      {
+        "activityId": "TEACH:W-A03-L01",
+        "oldDay": 16,
+        "newDay": 20
+      },
+      {
+        "activityId": "KEEP:R6:08",
+        "oldDay": 16,
+        "newDay": 20
+      },
+      {
+        "activityId": "TEACH:W-M05-L04",
+        "oldDay": 18,
+        "newDay": 20
+      },
+      {
+        "activityId": "KEEP:R6:15",
+        "oldDay": 18,
+        "newDay": 20
+      },
+      {
+        "activityId": "R5-PUBLIC-CLASSIFICATION",
+        "oldDay": 19,
+        "newDay": 20
+      },
+      {
+        "activityId": "KEEP:R6:19",
+        "oldDay": 21,
+        "newDay": 20
+      },
+      {
+        "activityId": "KEEP:R6:10",
+        "oldDay": 22,
+        "newDay": 20
+      },
+      {
+        "activityId": "ORIGINAL:index-2020-micro-2",
+        "oldDay": 13,
+        "newDay": 21
+      },
+      {
+        "activityId": "CHECK:index-2020-micro-2",
+        "oldDay": 13,
+        "newDay": 21
+      },
+      {
+        "activityId": "KEEP:R6:18",
+        "oldDay": 15,
+        "newDay": 21
+      },
+      {
+        "activityId": "ORIGINAL:index-2022-micro-5",
+        "oldDay": 16,
+        "newDay": 21
+      },
+      {
+        "activityId": "CHECK:index-2022-micro-5",
+        "oldDay": 16,
+        "newDay": 21
+      },
+      {
+        "activityId": "ORIGINAL:index-2021-micro-5",
+        "oldDay": 18,
+        "newDay": 21
+      },
+      {
+        "activityId": "CHECK:index-2021-micro-5",
+        "oldDay": 18,
+        "newDay": 21
+      },
+      {
+        "activityId": "R5-MAC-CORE-07",
+        "oldDay": 18,
+        "newDay": 21
+      },
+      {
+        "activityId": "TEACH:W-M08-L02",
+        "oldDay": 20,
+        "newDay": 21
+      },
+      {
+        "activityId": "KEEP:R6:23",
+        "oldDay": 20,
+        "newDay": 21
+      },
+      {
+        "activityId": "KEEP:R6:17",
+        "oldDay": 15,
+        "newDay": 22
+      },
+      {
+        "activityId": "R5-AGGREGATE-INCOME",
+        "oldDay": 20,
+        "newDay": 22
+      },
+      {
+        "activityId": "BRIDGE:GAP-CAPITAL-N17Q1A",
+        "oldDay": 21,
+        "newDay": 22
+      },
+      {
+        "activityId": "KEEP:R6:20",
+        "oldDay": 29,
+        "newDay": 22
+      },
+      {
+        "activityId": "KEEP:R6:27",
+        "oldDay": 19,
+        "newDay": 23
+      },
+      {
+        "activityId": "R5-MAC-CORE-05",
+        "oldDay": 24,
+        "newDay": 23
+      },
+      {
+        "activityId": "TEACH:W-M08-L04",
+        "oldDay": 24,
+        "newDay": 23
+      },
+      {
+        "activityId": "ORIGINAL:index-2026-micro-2",
+        "oldDay": 24,
+        "newDay": 23
+      },
+      {
+        "activityId": "CHECK:index-2026-micro-2",
+        "oldDay": 24,
+        "newDay": 23
+      },
+      {
+        "activityId": "KEEP:R6:07",
+        "oldDay": 28,
+        "newDay": 23
+      },
+      {
+        "activityId": "ORIGINAL:index-2021-micro-4",
+        "oldDay": 30,
+        "newDay": 23
+      },
+      {
+        "activityId": "CHECK:index-2021-micro-4",
+        "oldDay": 30,
+        "newDay": 23
+      },
+      {
+        "activityId": "TEACH:W-M03-L03",
+        "oldDay": 19,
+        "newDay": 24
+      },
+      {
+        "activityId": "BRIDGE:GAP-FINANCE-19-A1",
+        "oldDay": 20,
+        "newDay": 24
+      },
+      {
+        "activityId": "KEEP:R6:06",
+        "oldDay": 21,
+        "newDay": 24
+      },
+      {
+        "activityId": "R5-COST-SHARE",
+        "oldDay": 22,
+        "newDay": 24
+      },
+      {
+        "activityId": "R5-VOTE-VERSUS-SURPLUS",
+        "oldDay": 22,
+        "newDay": 24
+      },
+      {
+        "activityId": "ORIGINAL:index-2024-micro-3",
+        "oldDay": 26,
+        "newDay": 24
+      },
+      {
+        "activityId": "CHECK:index-2024-micro-3",
+        "oldDay": 26,
+        "newDay": 24
+      },
+      {
+        "activityId": "KEEP:R6:03",
+        "oldDay": 28,
+        "newDay": 24
+      },
+      {
+        "activityId": "KEEP:R6:24",
+        "oldDay": 28,
+        "newDay": 24
+      },
+      {
+        "activityId": "R5-CROSS-EFFECT",
+        "oldDay": 21,
+        "newDay": 25
+      },
+      {
+        "activityId": "R5-MAC-CORE-09",
+        "oldDay": 19,
+        "newDay": 26
+      },
+      {
+        "activityId": "R5-SHUTDOWN-ENTRY",
+        "oldDay": 23,
+        "newDay": 26
+      },
+      {
+        "activityId": "CHECK:index-2019-macro-3",
+        "oldDay": 25,
+        "newDay": 26
+      },
+      {
+        "activityId": "ORIGINAL:index-2020-micro-3",
+        "oldDay": 24,
+        "newDay": 27
+      },
+      {
+        "activityId": "CHECK:index-2020-micro-3",
+        "oldDay": 24,
+        "newDay": 27
+      },
+      {
+        "activityId": "SUPPLEMENT-KEEP:index-2024-macro-1",
+        "oldDay": 24,
+        "newDay": 28
+      },
+      {
+        "activityId": "ORIGINAL:index-2024-macro-5",
+        "oldDay": 30,
+        "newDay": 28
+      },
+      {
+        "activityId": "CHECK:index-2024-macro-5",
+        "oldDay": 30,
+        "newDay": 28
+      },
+      {
+        "activityId": "KEEP:R6:05",
+        "oldDay": 27,
+        "newDay": 29
+      },
+      {
+        "activityId": "R5-PAPER-KEEP-2019-micro-3",
+        "oldDay": 27,
+        "newDay": 29
+      },
+      {
+        "activityId": "R5-PAPER-KEEP-2019-macro-2",
+        "oldDay": 28,
+        "newDay": 29
+      },
+      {
+        "activityId": "R5-PAPER-KEEP-2023-micro-3",
+        "oldDay": 30,
+        "newDay": 29
+      },
+      {
+        "activityId": "ORIGINAL:index-2025-macro-5",
+        "oldDay": 23,
+        "newDay": 30
+      },
+      {
+        "activityId": "CHECK:index-2025-macro-5",
+        "oldDay": 23,
+        "newDay": 30
+      },
+      {
+        "activityId": "KEEP:R6:13",
+        "oldDay": 28,
+        "newDay": 30
+      },
+      {
+        "activityId": "R5-PAPER-KEEP-2019-micro-1",
+        "oldDay": 29,
+        "newDay": 30
+      },
+      {
+        "activityId": "KEEP:R6:14",
+        "oldDay": 29,
+        "newDay": 30
+      }
+    ],
+    "loadIssues": [],
+    "stagePrerequisiteViolations": [],
+    "stress350AggregateBalance": 5.5,
+    "formalFilesWritten": false,
+    "studentFactsWritten": false
+  }
+}

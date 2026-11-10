@@ -1,0 +1,3318 @@
+{
+  "id": "R11-EARLIEST-CAUSE-DEPTH-CANDIDATE",
+  "status": "pending-independent-and-budget-not-admitted",
+  "formalStarted": false,
+  "sourceRegistry": {
+    "file": "方案/课堂执行/已审课堂活动登记R5.json",
+    "sha256": "97eb3b0b9d4d4f3163a1b04975ad483140b20020834d7b0dabe89fd1d74ddb63",
+    "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f"
+  },
+  "pressureBoundary": "10份材料分支包含H02互斥菜单，不能替代10次20分钟独立事件；原350有限压力另核。费用均为设计点估，课堂实际计时另取证。",
+  "newSpecs": [
+    {
+      "taskId": "R11-DEPTH-B2",
+      "sourceTaskId": "GUIDED:R5-FIRST:B2#ROUND",
+      "day": 1,
+      "originStageId": "R5-FIRST:B2#ROUND",
+      "minutes": 16,
+      "sourceActivityId": "TEACH:W-M01-L01",
+      "originalWriteStageId": "R5-FIRST:B2#ROUND#GUIDED-WRITE",
+      "originalFreezeMilestoneId": "R5-FIRST:B2#ROUND#GUIDED-WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "GUIDED:R5-FIRST:B2#ROUND:batch"
+      ],
+      "beforeEventId": "R5-FIRST:B3#TEACH",
+      "budgetSlotId": "R5:DAY:01:REPAIR",
+      "branchCondition": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:B2:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:B2:bridge",
+          "remainingMinutes": 4.75,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:B2:write",
+          "remainingMinutes": 5,
+          "plannedWorkMinutes": 5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "B2-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:B2:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:B2:check",
+          "remainingMinutes": 3.75,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:B2:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:B2:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B2#ROUND",
+        "studentMaterialId": "R11:DEPTH:B2:write",
+        "freezeMilestoneId": "R11:LOCAL:B2:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-FIRST:B2#ROUND:batch"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-B3",
+      "sourceTaskId": "R5-FIRST:B3",
+      "day": 1,
+      "originStageId": "R5-FIRST:B3#CHECK",
+      "minutes": 20,
+      "sourceActivityId": "TEACH:W-M01-L01",
+      "originalWriteStageId": "R5-FIRST:B3#WRITE",
+      "originalFreezeMilestoneId": "R5-FIRST:B3#WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "R5-FIRST:B3:o1",
+        "R5-FIRST:B3:o2",
+        "R5-FIRST:B3:o3",
+        "R5-FIRST:B3:o4",
+        "R5-FIRST:B3:o5"
+      ],
+      "beforeEventId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
+      "budgetSlotId": "R5:DAY:01:REPAIR",
+      "branchCondition": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:B3:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:B3:bridge",
+          "remainingMinutes": 5.25,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 1.25,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:B3:write",
+          "remainingMinutes": 7,
+          "plannedWorkMinutes": 7,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "B3-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:B3:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:B3:check",
+          "remainingMinutes": 5.25,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 1.25,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:B3:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:B3:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B3#CHECK",
+        "studentMaterialId": "R11:DEPTH:B3:write",
+        "freezeMilestoneId": "R11:LOCAL:B3:FROZEN",
+        "outputKeys": [
+          "R5-FIRST:B3:o1",
+          "R5-FIRST:B3:o2",
+          "R5-FIRST:B3:o3",
+          "R5-FIRST:B3:o4",
+          "R5-FIRST:B3:o5"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-T03-CHAIN",
+      "sourceTaskId": "R5-TOOL:T03.base:rate-power-chain-second",
+      "day": 2,
+      "originStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "minutes": 16,
+      "sourceActivityId": "TOOL:T03.base:rate-power-chain-second",
+      "originalWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-WRITE",
+      "originalFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+      "originalOutputKeys": [
+        "R5-TOOL:T03.base:rate-power-chain-second:o3",
+        "R5-TOOL:T03.base:rate-power-chain-second:o4"
+      ],
+      "beforeEventId": "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "budgetSlotId": "R5:DAY:02:REPAIR",
+      "branchCondition": "第一轮局部率/有限差实际核清，第二轮在域、逐次乘内层或二阶定义的最早断点",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:T03-CHAIN:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+          "remainingMinutes": 4.75,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:T03-CHAIN:write",
+          "remainingMinutes": 5,
+          "plannedWorkMinutes": 5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "T03-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:T03-CHAIN:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:T03-CHAIN:check",
+          "remainingMinutes": 3.75,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:T03-CHAIN:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "studentMaterialId": "R11:DEPTH:T03-CHAIN:write",
+        "freezeMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "R5-TOOL:T03.base:rate-power-chain-second:o4"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-T04-FIXED",
+      "sourceTaskId": "R5-TOOL:T04.base#GOAL-1",
+      "day": 2,
+      "originStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "minutes": 16,
+      "sourceActivityId": "TOOL:T04.base",
+      "originalWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "originalFreezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "originalOutputKeys": [
+        "R5-TOOL:T04.base:o1"
+      ],
+      "beforeEventId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "budgetSlotId": "R5:DAY:02:REPAIR",
+      "branchCondition": "一元求导及乘积基础已核清，第一轮只动一个对象/同点/一阶近似未建；更早求导缺口不冒本分支",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:T04-FIXED:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:T04-FIXED:bridge",
+          "remainingMinutes": 4.75,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:T04-FIXED:write",
+          "remainingMinutes": 5,
+          "plannedWorkMinutes": 5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "T04-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:T04-FIXED:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:T04-FIXED:check",
+          "remainingMinutes": 3.75,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:T04-FIXED:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "studentMaterialId": "R11:DEPTH:T04-FIXED:write",
+        "freezeMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T04.base:o1"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-H02-A",
+      "sourceTaskId": "GUIDED:R5-W-M05-L06-TEACH-02",
+      "day": 3,
+      "originStageId": "R5-W-M05-L06-TEACH-02",
+      "minutes": 8,
+      "sourceActivityId": "TEACH:W-M05-L06",
+      "originalWriteStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
+      "originalFreezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+      ],
+      "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+      "budgetSlotId": "R5:DAY:03:REPAIR",
+      "branchCondition": "两张实际原附件曲线、交点、固定线正确，但图内市场/轴对象错；核真实新标注并全输出返回",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:H02-A:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "03-住房H02教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:H02-A:bridge",
+          "remainingMinutes": 1.75,
+          "plannedWorkMinutes": 1.5,
+          "includedModelWaitMinutes": 0.25,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "03-住房H02教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:H02-A:write",
+          "remainingMinutes": 2,
+          "plannedWorkMinutes": 2,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "H02-A学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:H02-A:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:H02-A:check",
+          "remainingMinutes": 2.25,
+          "plannedWorkMinutes": 2,
+          "includedModelWaitMinutes": 0.25,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:H02-A:return",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:H02-A:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-A:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-A:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": {
+        "previousSpecId": "H02:A1",
+        "maxPreviouslyPaidMinutes": 0.5,
+        "requiresActualTimingAndSameFailureBinding": true,
+        "topupOnly": true
+      },
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-H02-B",
+      "sourceTaskId": "GUIDED:R5-W-M05-L06-TEACH-02",
+      "day": 3,
+      "originStageId": "R5-W-M05-L06-TEACH-02",
+      "minutes": 12,
+      "sourceActivityId": "TEACH:W-M05-L06",
+      "originalWriteStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
+      "originalFreezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+      ],
+      "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+      "budgetSlotId": "R5:DAY:03:REPAIR",
+      "branchCondition": "一图或两图未交，已交图正确且原文字有完整单面推理；4分钟动笔预留两张完整重建，图传送故障先查教师",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:H02-B:inspect",
+          "remainingMinutes": 1.5,
+          "plannedWorkMinutes": 1.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "03-住房H02教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:H02-B:bridge",
+          "remainingMinutes": 1.75,
+          "plannedWorkMinutes": 1.5,
+          "includedModelWaitMinutes": 0.25,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "03-住房H02教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:H02-B:write",
+          "remainingMinutes": 4,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "H02-BC学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:H02-B:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:H02-B:check",
+          "remainingMinutes": 3.25,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.25,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:H02-B:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:H02-B:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-B:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-B:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": {
+        "previousSpecId": "H02:A1",
+        "maxPreviouslyPaidMinutes": 0.5,
+        "requiresActualTimingAndSameFailureBinding": true,
+        "topupOnly": true
+      },
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-H02-C",
+      "sourceTaskId": "GUIDED:R5-W-M05-L06-TEACH-02",
+      "day": 3,
+      "originStageId": "R5-W-M05-L06-TEACH-02",
+      "minutes": 20,
+      "sourceActivityId": "TEACH:W-M05-L06",
+      "originalWriteStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
+      "originalFreezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+      ],
+      "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+      "budgetSlotId": "R5:DAY:03:REPAIR",
+      "branchCondition": "实际图或文字尚不能分清移线/沿线和固定对象；付费演示两幅不同数字图，随后完整两图独立重建",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:H02-C:inspect",
+          "remainingMinutes": 2,
+          "plannedWorkMinutes": 2,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "03-住房H02教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:H02-C:bridge",
+          "remainingMinutes": 6.25,
+          "plannedWorkMinutes": 6,
+          "includedModelWaitMinutes": 0.25,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "03-住房H02教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:H02-C:write",
+          "remainingMinutes": 7,
+          "plannedWorkMinutes": 7,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "H02-BC学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:H02-C:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:H02-C:check",
+          "remainingMinutes": 3.25,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.25,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:H02-C:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:H02-C:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-C:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-C:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "仅候选，预算逐日闭合和当前非作者绑定后才可接入正式gate",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-供给.png",
+          "sha256": "9b8c2c8c6862f4e6d14d46f82282dab1c79a0167b6b500cfe51bbd9f54e71610",
+          "displayPhase": "bridge",
+          "displayOrder": 1,
+          "withinPaidBridgeMinutes": 6,
+          "explanation": "先示范同价4时供给由4增8，再展示新交点(6,2)及固定需求",
+          "studentWriteMustHide": true
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-需求.png",
+          "sha256": "c2e1e78227362397a65682952ffe17ad97b81ba7ac3fe1e3bae3b0b01cbec3a5",
+          "displayPhase": "bridge",
+          "displayOrder": 2,
+          "withinPaidBridgeMinutes": 6,
+          "explanation": "另起图示范同价4时需求由4减2，再展示新交点(3,3)及固定供给",
+          "studentWriteMustHide": true
+        }
+      ],
+      "paidInspectCarryover": {
+        "previousSpecId": "H02:A1",
+        "maxPreviouslyPaidMinutes": 0.5,
+        "requiresActualTimingAndSameFailureBinding": true,
+        "topupOnly": true
+      },
+      "sameDayGeneralWaitMinutesAdditional": 5
+    }
+  ],
+  "legacyReuse": [
+    {
+      "segmentId": "G02",
+      "day": 18,
+      "originStageId": "R5-W-M02-L03-TEACH-02",
+      "sourceActivityId": "TEACH:W-M02-L03",
+      "minutes": 3.25,
+      "actions": [
+        {
+          "actionId": "G02:A1",
+          "materialId": "R10:GROUP:G02:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "读本task原冻结行和原消息，核是否教师“固定”措辞含混；只确认h_p固定量/同点解释这一个最早断点，不另检测整工具。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "G02:A2",
+          "materialId": "R10:GROUP:G02:bridge",
+          "remainingMinutes": 0.75,
+          "concreteWork": "给一次固定收入/固定效用具体对照，接到同点、一阶购买力解释；本动作含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "G02:A3",
+          "materialId": "R10:GROUP:G02:write",
+          "remainingMinutes": 0.75,
+          "concreteWork": "学生只修G02-L01的h_p固定量、原点V，并在需要时补G02-L03的一阶边界；G02-L02正确分解不抄。",
+          "kind": "write"
+        },
+        {
+          "actionId": "G02:A4",
+          "materialId": "R10:GROUP:G02:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "保存本task自己的patch、完整组装snapshot及新CID冻结，保原始稿和帮助。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "G02:A5",
+          "materialId": "R10:GROUP:G02:check-return",
+          "remainingMinutes": 1.0,
+          "concreteWork": "逐核固定量、分解/负号/收入项号、同点及一阶边界全部原输出，并读回修订行如何接原稿；本动作含可能核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/R10教学接续/共同最早原因补救.json",
+        "sha256": "a277b694b9797d4d1e635d0c5cd37d8938159759d8d8b3ca73fa09a1c232f8c3",
+        "jsonPointer": "/segments/0"
+      },
+      "reusedExactly": true,
+      "noAdditionalSameActionCharge": true,
+      "condition": {
+        "candidateObservedPattern": [
+          "G02-L01把h_p固定量写收入",
+          "G02-L02分解和收入项号正确",
+          "G02-L03已有同点意识"
+        ],
+        "confirmFromRealDraft": "先读实际稿。若只是文字误写但能解释两实验，按真实表达订正；若此前教师没解释补偿目标，归教师漏桥。不可据合成例判学生不会链式/代数。",
+        "differentRootBranch": "若分解式、符号或原点定义本身未明，停止本包已有点估，记录具体缺口，另审补救，不把它硬塞成同一种固定量问题。"
+      },
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false
+    },
+    {
+      "segmentId": "G03",
+      "day": 18,
+      "originStageId": "R5-W-M02-L03-TEACH-03",
+      "sourceActivityId": "TEACH:W-M02-L03",
+      "minutes": 3.5,
+      "actions": [
+        {
+          "actionId": "G03:A1",
+          "materialId": "R10:GROUP:G03:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "一次读G03自己的原冻结稿及两行推理。核是否确为同一严格/弱号规则误用；必要时让学生用原稿解释“等于0算不算严格增加”，不另加测题。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "G03:A2",
+          "materialId": "R10:GROUP:G03:bridge",
+          "remainingMinutes": 0.75,
+          "concreteWork": "在同一张符号表连讲G03-L02与L03两个应用，保x_p=B−A和x_m=0消去项；含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "G03:A3",
+          "materialId": "R10:GROUP:G03:write",
+          "remainingMinutes": 1.0,
+          "concreteWork": "学生实际修改两行：L02完整写B>A/B=A/B<A与价格导数号；L03保x_m>0分支，修x_m=0为≤0并写可等号。正向证明L01不抄。",
+          "kind": "write"
+        },
+        {
+          "actionId": "G03:A4",
+          "materialId": "R10:GROUP:G03:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "两行修完一次性冻本task完整snapshot，保G03自己的attempt/CID/原稿/patch；绝不复用G02冻结。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "G03:A5",
+          "materialId": "R10:GROUP:G03:check-return",
+          "remainingMinutes": 1.0,
+          "concreteWork": "核两行且连同保留的L01逐项核本轮全部原输出，确认正消费/正向证明、三分支与正常/零收入效应边界；保本次帮助，接回既定完整原问，含核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/R10教学接续/共同最早原因补救.json",
+        "sha256": "a277b694b9797d4d1e635d0c5cd37d8938159759d8d8b3ca73fa09a1c232f8c3",
+        "jsonPointer": "/segments/1"
+      },
+      "reusedExactly": true,
+      "noAdditionalSameActionCharge": true,
+      "condition": {
+        "candidateObservedPattern": [
+          "L01正向证明已正确",
+          "L02把B=A并入严格吉芬",
+          "L03把x_m=0与h_p≤0说成严格负"
+        ],
+        "confirmFromRealDraft": "共因只是候选。检查实际两行理由；若学生将等号仍称严格增/减，才可用统一表。若L02其实漏定义B−A，或L03不懂收入项如何消失，则是额外逻辑断点，不能合并宣布同因已修。",
+        "branchDecisionRecorded": "记录每行真实理由、是否教师术语误导及是否共因，不写推测学生标签。",
+        "differentRootBranch": "不满足共因条件则保本task原稿，先修最早原因，另审正分钟和本日剩余池；3.5不再视为已足，不提前放行。"
+      },
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false
+    },
+    {
+      "segmentId": "H03",
+      "day": 3,
+      "originStageId": "R5-W-M05-L06-TEACH-03",
+      "sourceActivityId": "TEACH:W-M05-L06",
+      "minutes": 4.5,
+      "actions": [
+        {
+          "actionId": "H03:A1",
+          "materialId": "R10:GROUP:H03:inspect",
+          "remainingMinutes": 0.5,
+          "concreteWork": "一次读H03本task四行及教师材料，核“需要消失”是否教师措辞造成；确认保留行已含购转租与租供/需。",
+          "kind": "inspect"
+        },
+        {
+          "actionId": "H03:A2",
+          "materialId": "R10:GROUP:H03:bridge",
+          "remainingMinutes": 1.25,
+          "concreteWork": "同一家庭→两市场→租金两股力→保障范围，分先后完整讲；不声称两处一定一个能力错误，含本次生成等待0.25分钟。",
+          "kind": "bridge"
+        },
+        {
+          "actionId": "H03:A3",
+          "materialId": "R10:GROUP:H03:write",
+          "remainingMinutes": 1.25,
+          "concreteWork": "学生实际修H03-L01“需要仍在”、L03租金不定/通常租量增，并在L04补保障对象不等同全市场。保L02正确机制，三处必要理由均要写。",
+          "kind": "write"
+        },
+        {
+          "actionId": "H03:A4",
+          "materialId": "R10:GROUP:H03:freeze",
+          "remainingMinutes": 0.25,
+          "concreteWork": "三处齐后一次冻结H03自己完整snapshot，保原稿/patch/帮助；不得借H02图或冻结冒本task作答。",
+          "kind": "freeze"
+        },
+        {
+          "actionId": "H03:A5",
+          "materialId": "R10:GROUP:H03:check-return",
+          "remainingMinutes": 1.25,
+          "concreteWork": "核家庭选择、购/租需求和租供方向、租金不定、通常租量、资格/保障范围与居住需要全输出，返回本task原所求；含核答等待0.25分钟。",
+          "kind": "check-return"
+        }
+      ],
+      "sourceRef": {
+        "file": "资料/教学备课/R10教学接续/共同最早原因补救.json",
+        "sha256": "a277b694b9797d4d1e635d0c5cd37d8938159759d8d8b3ca73fa09a1c232f8c3",
+        "jsonPointer": "/segments/3"
+      },
+      "reusedExactly": true,
+      "noAdditionalSameActionCharge": true,
+      "condition": {
+        "candidateObservedPattern": [
+          "需要消失与购转租同稿矛盾",
+          "租供需方向本来正确，但总租金说必降",
+          "保障资格结论大体正确"
+        ],
+        "confirmFromRealDraft": "只据实际稿确认。家庭对象链与租金合并有先后联系，但可能是两个不同断点；本包保两次具体解释，不靠一句“都是概念不清”跳过。",
+        "differentRootBranch": "若家庭租买替代本身没教、租需/租供单面作用也未建立，记录额外缺口；4.5不承诺覆盖新缺口，停依赖另审。"
+      },
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false
+    }
+  ],
+  "materialAdditions": [
+    {
+      "materialId": "R11:DEPTH:B2:inspect",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/0/payload",
+          "valueSHA256": "3791bd241f767303fb8bda60591c8e7eeb66488fa8b0469e5aea98303738a82a"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B2:bridge",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "# 首课 B2｜从已知预算重建比较式\n\n候选教师材料。只处理实际首次稿在「支出归一、规则条件、两个等号」的最早断点。若原稿更早就把商品数量当钱，先核本轮 B1 的支出、还原及预算证据。仅当通过下列金额短桥能回到 B2，才适用本包；完整 B1 重教另审。\n\n## 查原稿和教师表达\n\n读当前 B2 正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。已付的原核答照常做，追加的定位时间用于比对教师实际话语与原稿并选桥。教师若先报份额或没讲清「输入」是什么，记教师表达缺口。稿中有预算但直接写份额，须从实际推导或一句具体澄清核是否卡在构造输入。仅漏写条件、仅把两处等号混成一个和构造完全空白，各按真实最早断点选下面的讲法。\n\n## 带做桥\n\n拿三种连续商品的支出 9、6、3 元，预算上限 20 元。权重取 1/2、1/3、1/6。我们已经知道总支出 18≤20，目标是让规则右边的三项刚好是 9、6、3 元。先看第一项，规则给某个金额乘 1/2。要拿到 9 元，问「哪个金额的一半是 9 元」，从 1/2×A=9 解得 A=18 元。请学生给第二、第三项的方程和输入，听到 1/3×B=6、1/6×C=3，对应都为 18 元。把三个金额分别乘回各自权重，核对能还原 9、6、3 元；三个输入相等但三笔支出各不相同。若第一种单价 3 元，9 元能买 3 单位；9 元除 1/2 得 18 元，两个运算单位不同。\n\n规则的输入是非负金额。权重都正才能倒除，三权重加为 1 才能用这条加权平均规则。于是 18^(1/2)·18^(1/3)·18^(1/6)=18，等于三笔支出的总和。再比较 18≤20，此处为严格小于。这个例子第一处等号成立但没花完钱。反过来，把支出改成 8、8、4 元时，花完 20 元而输入为 16、24、24 元，所以第一处严格小于、第二处取等号。让学生指出是哪一个条件改变了。用实际错误选取这两个例子中的相关段落；保留必要的两个等号核验。\n\n原稿若单位出错，先让学生说出「9 元是金额、3 元/单位是单价、9÷3 是数量」，再到权重倒除；若 B1 三笔均不能建立或无法判断预算方向，保存最早未完 B1，当前 B2 方案不签通过。若只记规则却说权重可为零，先展示权重为零时 0×A 无法还原正支出。若权重和不是 1，取三个输入都为 4 作验算，代入原式会发现不能沿用这里的等号结论。按题给条件使用一般正实权重规则，实例只验证构造和等号，实例自身不证明一般规则。\n\n## 撤提示和返回\n\n收起上面例子、表格及教师答卷，只发对应净题文件的 B2 段。学生重新写完整 B2 比较段；原正确稿、第一次失败与帮助记录均保留。本回做稿另冻，与原 CHECK 绑同一原任务但各有独立尝试和精确内容。全部 B2 子项通过后接既定 B3 讲解，再按原 7 分钟独立完整净题及 3.5 分钟核答，原动作均计在既定固定时间内。B2 复作证明本轮能自己重建该段，受前桥影响，留「撤提示复作」及已给帮助。B3 实际无提示稿单列并保留曝光及相关帮助，不能凭 B2 通过给 B3 或 2018 原问独立、保持、迁移结论。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "c5abe14d0919599be21e2ddd3977270678f06c5376e72f0643bac047e4ff0428"
+        }
+      ],
+      "figureDisplays": [],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "c5abe14d0919599be21e2ddd3977270678f06c5376e72f0643bac047e4ff0428"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B2:write",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "三笔支出 \\(s_x,s_y,s_z\\) 都非负，总支出不超过收入 \\(m>0\\)。权重 \\(\\beta,\\gamma,\\eta\\) 都大于 0，且 \\(\\beta+\\gamma+\\eta=1\\)。\n\n写出三项用于比较的输入、使用规则的条件，以及把三项的加权乘积和预算 \\(m\\) 联系起来的完整不等式链。逐一说明两处等号在什么情况下成立。说明三项输入和原商品数量的单位有何区别。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/2/payload",
+          "valueSHA256": "4b280720d278b1d2090e6547571914c32217e856bef8d1ecb2cbf6cd1a84973c"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "R5-FIRST:B2#ROUND",
+        "freezeMilestoneId": "R11:LOCAL:B2:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-FIRST:B2#ROUND:batch"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/B2-学生净题.md",
+          "sha256": "bd73371abc8b984d44daadaa72ce76e85778d9e82e62d02c0ee60ed250519808"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B2:freeze",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/3/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B2:check",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## B2\n\n三项输入为 \\(A=s_x/\\beta,B=s_y/\\gamma,C=s_z/\\eta\\)。正权重可相除、各输入因支出非负而非负、权重和为 1，故\n\\[\n(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le \\beta A+\\gamma B+\\eta C=s_x+s_y+s_z\\le m。\n\\]\n比较乘积和总支出的等号当且仅当 \\(s_x/\\beta=s_y/\\gamma=s_z/\\eta\\)；总支出和收入的等号当且仅当花完预算。除权重后仍是金额；原数量分别须用支出除商品单价。逐项核输入、适用条件、链、两等号、单位。操作框架是「拿右边已知的金额倒推每项输入，再分开检查比较式和预算」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/4/payload",
+          "valueSHA256": "97bcfd42fed4278680ed6c66baab5080f2e0fb0143091ceb4ad7181be6467b23"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B2#ROUND",
+        "studentMaterialId": "R11:DEPTH:B2:write",
+        "freezeMilestoneId": "R11:LOCAL:B2:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-FIRST:B2#ROUND:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:B2:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B2:return",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n三项输入为 \\(A=s_x/\\beta,B=s_y/\\gamma,C=s_z/\\eta\\)。正权重可相除、各输入因支出非负而非负、权重和为 1，故\n\\[\n(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le \\beta A+\\gamma B+\\eta C=s_x+s_y+s_z\\le m。\n\\]\n比较乘积和总支出的等号当且仅当 \\(s_x/\\beta=s_y/\\gamma=s_z/\\eta\\)；总支出和收入的等号当且仅当花完预算。除权重后仍是金额；原数量分别须用支出除商品单价。逐项核输入、适用条件、链、两等号、单位。操作框架是「拿右边已知的金额倒推每项输入，再分开检查比较式和预算」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/5/payload",
+          "valueSHA256": "ef478ca0c44fdf48fd20f36b60549a075290f4e75e9cb9d8558e04197a00fa2f"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B2#ROUND",
+        "studentMaterialId": "R11:DEPTH:B2:write",
+        "freezeMilestoneId": "R11:LOCAL:B2:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-FIRST:B2#ROUND:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:B2:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B3:inspect",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/6/payload",
+          "valueSHA256": "71f50b9fcb8e3c8bc3f91c476326f545c864cab94cb8e892708e709679600654"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B3:bridge",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "若首次正确 B2 而 B3 完整稿失在「原效用系数/等号解/还原」，使用同包 B3 单独返回。此时先确认 B2 正确、能给一般不等式链。用不同数字给出下面一条连续示范，然后收起。对某商品，价格 2，指数 1/2，已得构造输入 \\(s/(1/2)=2s\\)。原数量 \\(s/2=(1/4)(2s)\\)。一般三项逐个对照。$x=s_x/p_x=(\\beta/p_x)(s_x/\\beta)$，$y=s_y/p_y=(\\gamma/p_y)(s_y/\\gamma)$，$z=s_z/p_z=(\\eta/p_z)(s_z/\\eta)$。把它们分别带回 $x^\\beta$、$y^\\gamma$、$z^\\eta$，得到 $U=KQ$，其中 $Q=(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta$ 是已经界定的比较乘积，三个固定因子 $(\\beta/p_x)^\\beta$、$(\\gamma/p_y)^\\gamma$、$(\\eta/p_z)^\\eta$ 相乘形成 \\(K\\)，不随选择变化。正数 \\(K\\) 乘上界保持方向：把 B2 已核清的 \\(Q\\le s_x+s_y+s_z\\le m\\) 逐段乘 \\(K>0\\)，得到 \\(U=KQ\\le K(s_x+s_y+s_z)\\le Km\\)。设三个输入共同为 \\(d\\)，第一处取等号给三笔支出为 \\(\\beta d,\\gamma d,\\eta d\\)；第二处取等号给和为收入，故 \\(d=m\\)。要找原效用值，代回原 \\(U\\) 或已精确等价的 \\(Km\\)，不可将 \\(m\\) 当效用分数。原完整稿已存在时，另发 B3 原净题完整复作，另冻并核五项。B3 复作不会回改首次独立稿，也不占用或抵扣后续正式 2018 教学及完整练习。\n\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/7/payload",
+          "valueSHA256": "26bce717567524504886b070286a7c960ccc19cd158379e72711797d893de88c"
+        }
+      ],
+      "figureDisplays": [],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/7/payload",
+          "valueSHA256": "26bce717567524504886b070286a7c960ccc19cd158379e72711797d893de88c"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B3:write",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "消费者可连续选择非负数量 \\(x,y,z\\)。三种单价 \\(p_x,p_y,p_z\\) 均为正，收入 \\(m>0\\)，总支出不超过收入。偏好评分为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad\n\\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1。\n\\]\n求全部最优购买量和题给评分的最高值，并证明其对全部可行选择最优，检验所得购买量满足原条件。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/8/payload",
+          "valueSHA256": "cfb71793cd1169b9be3634c879ee61083232b959a0fd551ae679e53484cab4c6"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "R5-FIRST:B3#CHECK",
+        "freezeMilestoneId": "R11:LOCAL:B3:FROZEN",
+        "outputKeys": [
+          "R5-FIRST:B3:o1",
+          "R5-FIRST:B3:o2",
+          "R5-FIRST:B3:o3",
+          "R5-FIRST:B3:o4",
+          "R5-FIRST:B3:o5"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/B3-学生净题.md",
+          "sha256": "b880b003d14ba4a481f595e70fa7466955d24c4810cc250f2de8b362c58b4fc3"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B3:freeze",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/9/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B3:check",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## B3\n\n令 \\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过 \\(m\\)。取\n\\[\nK=(\\beta/p_x)^\\beta(\\gamma/p_y)^\\gamma(\\eta/p_z)^\\eta>0。\n\\]\n将原 \\(U\\) 逐项拆回构造输入，可得\n\\[\nU=K(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n上界覆盖全部可行束，包括零消费与未花完的预算。达到上界要求三比值共同为 \\(d\\) 且三笔支出和为 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，得 \\(d=m\\)。支出分别为 \\(\\beta m,\\gamma m,\\eta m\\)，数量唯一为 \\((\\beta m/p_x,\\gamma m/p_y,\\eta m/p_z)\\)，全正且总支出确为 \\(m\\)。原效用代回是 \\(V=Km\\)。逐核金额转换、全域上界、等号/唯一性、全部数量/可行性及原效用。操作框架是「在原目标中提出常数，用全域上界，再找达到者并按原刻度报告」。回既定后续，保本轮复作单独证据，保 2018 全原问另做。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/10/payload",
+          "valueSHA256": "da7f9f15d05206fd144a1286cbded5143aef80c3f8cf8797b6cc4e176bb33c55"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B3#CHECK",
+        "studentMaterialId": "R11:DEPTH:B3:write",
+        "freezeMilestoneId": "R11:LOCAL:B3:FROZEN",
+        "outputKeys": [
+          "R5-FIRST:B3:o1",
+          "R5-FIRST:B3:o2",
+          "R5-FIRST:B3:o3",
+          "R5-FIRST:B3:o4",
+          "R5-FIRST:B3:o5"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:B3:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:B3:return",
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n令 \\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过 \\(m\\)。取\n\\[\nK=(\\beta/p_x)^\\beta(\\gamma/p_y)^\\gamma(\\eta/p_z)^\\eta>0。\n\\]\n将原 \\(U\\) 逐项拆回构造输入，可得\n\\[\nU=K(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n上界覆盖全部可行束，包括零消费与未花完的预算。达到上界要求三比值共同为 \\(d\\) 且三笔支出和为 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，得 \\(d=m\\)。支出分别为 \\(\\beta m,\\gamma m,\\eta m\\)，数量唯一为 \\((\\beta m/p_x,\\gamma m/p_y,\\eta m/p_z)\\)，全正且总支出确为 \\(m\\)。原效用代回是 \\(V=Km\\)。逐核金额转换、全域上界、等号/唯一性、全部数量/可行性及原效用。操作框架是「在原目标中提出常数，用全域上界，再找达到者并按原刻度报告」。回既定后续，保本轮复作单独证据，保 2018 全原问另做。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 1,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/11/payload",
+          "valueSHA256": "169a3bc3eb3917ec9a113636c50f7a540e2cc5d653c982590126c4994e82ab58"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B3#CHECK",
+        "studentMaterialId": "R11:DEPTH:B3:write",
+        "freezeMilestoneId": "R11:LOCAL:B3:FROZEN",
+        "outputKeys": [
+          "R5-FIRST:B3:o1",
+          "R5-FIRST:B3:o2",
+          "R5-FIRST:B3:o3",
+          "R5-FIRST:B3:o4",
+          "R5-FIRST:B3:o5"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:B3:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:inspect",
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "第一轮局部率/有限差实际核清，第二轮在域、逐次乘内层或二阶定义的最早断点\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/12/payload",
+          "valueSHA256": "5d20fdb909c142cb7228085d9cef7d517b8edb44dfb644bdb6ad73a5f04e8013"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/02-第2天工具教师稿.md",
+          "sha256": "556a5300dbda2f2b50294a0741e2b2cc7460bc9679e11e879cfdb887ae894549"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "## T03 第二轮：内层变化须每次乘，题给域随每次求导保留\n\n读本轮冻结稿和第一轮已核稿。若第一轮还不能区分 \\(C'(3)=6\\) 与 \\(C(4)-C(3)=7\\)，第二轮包不代补；保真实前轮断点。若首次答卷把 \\(-1\\) 只乘一次、把二阶写为平方、或者先写导数再忘正输入，定位到第一处不合法或少因子的行；若教师先跳到结果，记录实际跳步。按实际稿给一句任务级澄清，不提前送答案。\n\n示范用 \\(f(t)=(6-2t)^{1/2}\\)，本例采用正输入 \\(6-2t>0\\) 即 \\(t<3\\)。当 \\(t\\) 增加一个很小的量，里面的 \\(6-2t\\) 同时往下变两倍。外层对它的输入斜率是 \\(\\tfrac12(6-2t)^{-1/2}\\)，所以第一阶把它乘 \\(-2\\)，得 \\(-(6-2t)^{-1/2}\\)。二阶求的是这条新规则的斜率。式首 \\(-1\\) 固定，新的幂指数是 \\(-1/2\\)，里面仍是 \\(6-2t\\)。相乘得到系数 \\((-1)(-1/2)(-2)=-1\\)，幂指数变成 \\(-3/2\\)。让学生说一次「谁是固定系数、谁是当前指数、里面随变量变多少」，教师只核顺序。若只漏域，先让学生把正输入要求写在两行前。撤掉示范式及口诀，回本轮完整净题。冻结并核域、两阶，正例在域内代一点核符号，只是自验。\n\n第二轮提交须绑原 task、自己的新尝试和两项输出。前轮核答证据维持原绑，不另造共用尝试；两轮汇合须仍能读取原第一轮三项实证。第二轮未核清时不打开后续对数和指数求导。此处修后才开后续，若时间不足保存第一条缺失步骤和未开的实际阶段。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/13/payload",
+          "valueSHA256": "e76aa6903fb47a53797ca923ab0150c5fcc42f82ef91a782e7340c0fa5a54d3b"
+        }
+      ],
+      "figureDisplays": [],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/02-第2天工具教师稿.md",
+          "sha256": "556a5300dbda2f2b50294a0741e2b2cc7460bc9679e11e879cfdb887ae894549"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/13/payload",
+          "valueSHA256": "e76aa6903fb47a53797ca923ab0150c5fcc42f82ef91a782e7340c0fa5a54d3b"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:write",
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "题给 \\(w<4\\)，\\(u(w)=(4-w)^{1/3}\\)。写本题采用的域，并求一阶、二阶导数。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/14/payload",
+          "valueSHA256": "c39e2470f7c3d620bccea4c0fe3ad12e7ecbd5e326c0967ec46f6676bccd5a5d"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "freezeMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "R5-TOOL:T03.base:rate-power-chain-second:o4"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T03-学生净题.md",
+          "sha256": "11200d16d11f4d820846c2eb094a3c8547e973c3a657b4e9a5827c959d120b41"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:freeze",
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/15/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/02-第2天工具教师稿.md",
+          "sha256": "556a5300dbda2f2b50294a0741e2b2cc7460bc9679e11e879cfdb887ae894549"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:check",
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## T03 第二轮\n\n本题采用 \\(w<4\\)，故 \\(4-w>0\\)。第一阶\n\\[\nu'(w)=\\tfrac13(4-w)^{-2/3}(-1)=-\\tfrac13(4-w)^{-2/3}，\n\\]\n第二阶\n\\[\nu''(w)=(-\\tfrac13)(-\\tfrac23)(4-w)^{-5/3}(-1)\n=-\\tfrac29(4-w)^{-5/3}。\n\\]\n在 \\(w=3\\) 可验结果一阶为 \\(-1/3\\)，二阶为 \\(-2/9\\)。框架是「从题给域认外幂和内层，逐阶保固定系数并重新乘内层导数」。不因指数是三分之一扩大题给域。验两项登记输出和各自推理，保第一轮独立版本，回对数指数的既定讲写核。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/16/payload",
+          "valueSHA256": "9f19d81bbf7265d4202d8fb6159bbfe0633983bc01a2e2fb1ad0ef09dfe6449a"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "studentMaterialId": "R11:DEPTH:T03-CHAIN:write",
+        "freezeMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "R5-TOOL:T03.base:rate-power-chain-second:o4"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:T03-CHAIN:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:return",
+      "activityId": "TOOL:T03.base:rate-power-chain-second",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## T03 第二轮\n\n本题采用 \\(w<4\\)，故 \\(4-w>0\\)。第一阶\n\\[\nu'(w)=\\tfrac13(4-w)^{-2/3}(-1)=-\\tfrac13(4-w)^{-2/3}，\n\\]\n第二阶\n\\[\nu''(w)=(-\\tfrac13)(-\\tfrac23)(4-w)^{-5/3}(-1)\n=-\\tfrac29(4-w)^{-5/3}。\n\\]\n在 \\(w=3\\) 可验结果一阶为 \\(-1/3\\)，二阶为 \\(-2/9\\)。框架是「从题给域认外幂和内层，逐阶保固定系数并重新乘内层导数」。不因指数是三分之一扩大题给域。验两项登记输出和各自推理，保第一轮独立版本，回对数指数的既定讲写核。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/17/payload",
+          "valueSHA256": "330d0d47645eaed9f99c982e956fe1831de8a24061fd0da05db52398c4b1cb1b"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "studentMaterialId": "R11:DEPTH:T03-CHAIN:write",
+        "freezeMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "R5-TOOL:T03.base:rate-power-chain-second:o4"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:T03-CHAIN:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T04-FIXED:inspect",
+      "activityId": "TOOL:T04.base",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "一元求导及乘积基础已核清，第一轮只动一个对象/同点/一阶近似未建；更早求导缺口不冒本分支\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/18/payload",
+          "valueSHA256": "ac4c3f906475f6fdc6a2db37b70100e331dc6f32b7eff4916fec0327cb4b7823"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/02-第2天工具教师稿.md",
+          "sha256": "556a5300dbda2f2b50294a0741e2b2cc7460bc9679e11e879cfdb887ae894549"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T04-FIXED:bridge",
+      "activityId": "TOOL:T04.base",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "## T04 第一轮：先固定另一变量，两条偏导同点取值\n\n当首次 \\(F_x\\) 把 \\(y\\) 也改了、代入点后把 \\(F\\) 变成常数再求导，或把全微分当作任意有限差时，从原稿首个错误等式核原因。若实际障碍是前轮乘积规则、连一元固定倍数都不会，保更早断点，本包只覆盖可从固定对象理解纠正的情况。不要因其他规则缺口而登记这项概念失败。\n\n示范用 \\(G(a,b)=a^2+2ab\\) 在 \\((1,3)\\)。一次只推一个旋钮：只推 \\(a\\)，把 \\(b\\) 固定为 3，便是看 \\(a^2+6a\\) 在 \\(a=1\\) 的斜率 8；只推 \\(b\\)，把 \\(a\\) 固定为 1，便是看 \\(1+2b\\) 在 \\(b=3\\) 的斜率 2。点的坐标是同一出发处，两次试验各留一个变量可变。学生回答「若只动 \\(b\\)，哪一部分保持不变，为什么不能先把 \\(b\\) 也代成 3」。随后全微分 \\(8\\,da+2\\,db\\) 把两个一阶影响相加。实际有限差还要加 \\((\\Delta a)^2+2\\Delta a\\Delta b\\)。取 \\(\\Delta a=1,\\Delta b=0\\) 核，线性部分为 8，直接从 \\(G(1,3)=7\\) 到 \\(G(2,3)=16\\) 的增量为 9，差的 1 就是平方项。撤掉示范及旋钮提示，回正式第一轮的完整净题。只有两个偏导和全微分均过核才进入第二轮联立模型；该模型尚须独立核唯一性、相容性及精确有限改变量的既有完整输出，本包不得替代。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/19/payload",
+          "valueSHA256": "ffb38d0185f1c62c16e0cf33aa0b1555f86ae857217d2f986b93beed29f50453"
+        }
+      ],
+      "figureDisplays": [],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/02-第2天工具教师稿.md",
+          "sha256": "556a5300dbda2f2b50294a0741e2b2cc7460bc9679e11e879cfdb887ae894549"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/19/payload",
+          "valueSHA256": "ffb38d0185f1c62c16e0cf33aa0b1555f86ae857217d2f986b93beed29f50453"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T04-FIXED:write",
+      "activityId": "TOOL:T04.base",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "自编。\\(F(x,y)=x^2+3xy\\)，求在 \\((x,y)=(1,2)\\) 处对 \\(x\\) 和 \\(y\\) 的偏导数及全微分。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/20/payload",
+          "valueSHA256": "132fc65dc6d7dfcca1608be5fd3503e78e8d1500da8778f277d947fbcfe94b03"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "freezeMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T04.base:o1"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04-学生净题.md",
+          "sha256": "a3d7bc8048a39088a970fbb475811d2ad30958887926b33bcd3f8a040cf2d17f"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T04-FIXED:freeze",
+      "activityId": "TOOL:T04.base",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/21/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/02-第2天工具教师稿.md",
+          "sha256": "556a5300dbda2f2b50294a0741e2b2cc7460bc9679e11e879cfdb887ae894549"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T04-FIXED:check",
+      "activityId": "TOOL:T04.base",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## T04 第一轮\n\n在同一点分别把另一变量固定。\\(F(x,2)=x^2+6x\\)，故 \\(F_x(1,2)=2+6=8\\)。\\(F(1,y)=1+3y\\)，故 \\(F_y(1,2)=3\\)。全微分为 \\(dF=8\\,dx+3\\,dy\\)。同点有限差另含 \\((\\Delta x)^2+3\\Delta x\\Delta y\\)，一般不可用全微分当精确有限变化。框架是「一次只让一个输入动，在同一点取两斜率，最后按各变化量线性相加」。一项登记输出内完整核三个子结果及对象；全过才进原第二轮联立模型。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/22/payload",
+          "valueSHA256": "decf6cca29f9ef3ceb8a8f4e9a7eb6dc9fd7ed5cd314013a3dd476fdf5d1e6eb"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "studentMaterialId": "R11:DEPTH:T04-FIXED:write",
+        "freezeMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T04.base:o1"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:T04-FIXED:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:T04-FIXED:return",
+      "activityId": "TOOL:T04.base",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## T04 第一轮\n\n在同一点分别把另一变量固定。\\(F(x,2)=x^2+6x\\)，故 \\(F_x(1,2)=2+6=8\\)。\\(F(1,y)=1+3y\\)，故 \\(F_y(1,2)=3\\)。全微分为 \\(dF=8\\,dx+3\\,dy\\)。同点有限差另含 \\((\\Delta x)^2+3\\Delta x\\Delta y\\)，一般不可用全微分当精确有限变化。框架是「一次只让一个输入动，在同一点取两斜率，最后按各变化量线性相加」。一项登记输出内完整核三个子结果及对象；全过才进原第二轮联立模型。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 2,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/23/payload",
+          "valueSHA256": "d7323634d1ddf43f597d0e7d92799061d5190e7b6eb0a8b2a136f3106fbf298a"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "studentMaterialId": "R11:DEPTH:T04-FIXED:write",
+        "freezeMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T04.base:o1"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:T04-FIXED:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-A:inspect",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "两张实际原附件曲线、交点、固定线正确，但图内市场/轴对象错；核真实新标注并全输出返回\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/24/payload",
+          "valueSHA256": "a185e96984449946a8449cba55c9eb5700ee9c387f4e1ff582cbd2e27a754ad9"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-A:bridge",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "## A｜对象和合并结论\n\n回原图找到写「租金」的那一处，指出当前两条线的交易对象都是可出售住房。买卖图的一纵一横写「购房价格 P」「购房交易量 Q」，租金留在另一个市场。让学生用原两图各说一遍「谁保持原样、谁变、点往哪里去」。如果听到供给增导致量增、需求减导致量减，再问两股力量合在一起时，数量是哪两个相反方向。价格同降；数量取决于力度。若原稿两幅图已分别写明市场与示意身份，只改真实错误轴和必要正文。收起解释并发 A 净题；学生在自己的两图中修订标注。核新图真实字节和全部文字结论。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/25/payload",
+          "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+        }
+      ],
+      "figureDisplays": [],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/25/payload",
+          "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-A:write",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "购房者可选择购买住房，买卖市场上短期供给曲线向右上、需求曲线向右下。设分析的两项变化是可出售房源增加和以短期转售为目的的购房需求减少。没有给变化幅度或真实政策结果。\n\n沿用你刚交的两张隔离示意图，交两张你自己标注的图。每张写清市场和两轴含义、原新交点以及固定不变的曲线。写两项各自发生时价格和数量的变化，再说明在同一买卖市场两项同时发生时，价格和交易量各能判断到哪一步，并说明依据。图中的数字只作自编示意。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/26/payload",
+          "valueSHA256": "87d2d13a337353dc9b2ab9307f8e96682f04eaf8d571df527176ef95c8ab1e13"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "freezeMilestoneId": "R11:LOCAL:H02-A:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02-A学生净题.md",
+          "sha256": "c4bc3e5d30502cacca512ba44076dc6a2dbcedaee3695868ad07e4936a4e2191"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-A:freeze",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/27/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-A:check",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## H02\n\n两图的纵轴都是购房价格 \\(P\\)，横轴都是购房交易量 \\(Q\\)。第一图需求不动，供给在同一价格下提供更多，线向右。联立 \\(10-P=P\\) 得旧点 \\((Q,P)=(5,5)\\)，联立 \\(10-P=P+2\\) 得新点 \\((6,4)\\)，价格下降、数量上升。第二图供给不动，需求同价下更少，线向左。旧点同为 \\((5,5)\\)，联立 \\(8-P=P\\) 得新点 \\((4,4)\\)，价格下降、数量下降。两张是隔离示意，均标固定线、移动线和旧新点，数值不是原题政策实测。\n\n合并只在同一买卖市场，原价处出现过剩，正常供需下新平衡价格下降；供给增单独使量增，需求减单独使量减，量取决于相对幅度。可举一般买卖市场 \\(Q_D=10-P-b,Q_S=P+a\\) 的内部均衡为例，新量 \\(5+(a-b)/2\\)。未给真实 \\(a,b>0\\)，可增、可减、可不变。合并推理不把两张隔离图的示意 +2 误当真实两力都等大。\n\n按新附件实际检视两轴、曲线、交点与数值、单面方向和合并正文；旧图中正确内容可保留，图内实际错误必须有修后附件，漏图必须有新增附件。任何一项未核，留原 H02 未完，不放 H03。全过后 H03 仍从既定开讲、接手、冻结和核答起。框架是「先定同一市场，分开用同价横向找移线，读交点，最后合并」。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/28/payload",
+          "valueSHA256": "f77ccfd2b2ec9d6c2534701c86acd8791c30f01019fa298a9eb83d346563ab36"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-A:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-A:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:H02-A:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-A:return",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## H02\n\n两图的纵轴都是购房价格 \\(P\\)，横轴都是购房交易量 \\(Q\\)。第一图需求不动，供给在同一价格下提供更多，线向右。联立 \\(10-P=P\\) 得旧点 \\((Q,P)=(5,5)\\)，联立 \\(10-P=P+2\\) 得新点 \\((6,4)\\)，价格下降、数量上升。第二图供给不动，需求同价下更少，线向左。旧点同为 \\((5,5)\\)，联立 \\(8-P=P\\) 得新点 \\((4,4)\\)，价格下降、数量下降。两张是隔离示意，均标固定线、移动线和旧新点，数值不是原题政策实测。\n\n合并只在同一买卖市场，原价处出现过剩，正常供需下新平衡价格下降；供给增单独使量增，需求减单独使量减，量取决于相对幅度。可举一般买卖市场 \\(Q_D=10-P-b,Q_S=P+a\\) 的内部均衡为例，新量 \\(5+(a-b)/2\\)。未给真实 \\(a,b>0\\)，可增、可减、可不变。合并推理不把两张隔离图的示意 +2 误当真实两力都等大。\n\n按新附件实际检视两轴、曲线、交点与数值、单面方向和合并正文；旧图中正确内容可保留，图内实际错误必须有修后附件，漏图必须有新增附件。任何一项未核，留原 H02 未完，不放 H03。全过后 H03 仍从既定开讲、接手、冻结和核答起。框架是「先定同一市场，分开用同价横向找移线，读交点，最后合并」。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/29/payload",
+          "valueSHA256": "0ff34f871f7b73b8e24e7988f0f10078639561573fc2eb919ab8940862e4ab1a"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-A:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-A:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:H02-A:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-B:inspect",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "一图或两图未交，已交图正确且原文字有完整单面推理；4分钟动笔预留两张完整重建，图传送故障先查教师\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/30/payload",
+          "valueSHA256": "4a6c909991549040488c732e3623b6b17de9847196f3441f7cc9f9b051e02bd4"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-B:bridge",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "## B｜缺图但已有隔离推理\n\n核对缺失附件并说明提交要求，把原来已完成的图和文字保留。让学生自己根据本轮两个自编情景的式子补缺图；用本稿 C 的「同一价格比较数量」首段只校验其已说出的原步骤，需要讲移动原理则另走 C。两张图都缺而原文字含完整单面证据时，允许 B 两张重建，但必须预约足额。收起模型、样图和全部文字答案，只发 B/C 净题。用新图和原稿已有正确图组成完整回做稿，实际核两图及合并文字。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/31/payload",
+          "valueSHA256": "a8b404cffd3e026e4cc6e43a6a9158f8d7927259b504e120073bfc0de0c51201"
+        }
+      ],
+      "figureDisplays": [],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/31/payload",
+          "valueSHA256": "a8b404cffd3e026e4cc6e43a6a9158f8d7927259b504e120073bfc0de0c51201"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-B:write",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "购房者可选择购买住房，买卖市场上短期供给曲线向右上、需求曲线向右下。分析两项变化：可出售房源增加和以短期转售为目的的购房需求减少。没有给变化幅度或真实政策结果。\n\n以下两组式子是自编示意，式子右边表示给定价格 \\(P\\) 时的数量，只画价格和数量非负的部分。\n\n- 第一幅，需求 \\(Q_D=10-P\\) 不变，供给由 \\(Q_S=P\\) 改为 \\(Q_S=P+2\\)。\n- 第二幅，供给 \\(Q_S=P\\) 不变，需求由 \\(Q_D=10-P\\) 改为 \\(Q_D=8-P\\)。\n\n交两幅有你实际绘制或标注的隔离示意图。每幅标明市场和两轴含义、旧新交点以及固定不变的曲线，用文字说明价格和数量各怎样变。然后说明在同一买卖市场两项同时发生、幅度未知时，价格和交易量各能判断到哪一步，并说明依据。给定式子里的数字只作隔离示意，不把两组数字当成真实政策冲击规模。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/32/payload",
+          "valueSHA256": "2994bf8954d6f3ebba40626c8ec895783b862a4c7958c4d0230a41e654ef35e9"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "freezeMilestoneId": "R11:LOCAL:H02-B:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02-BC学生净题.md",
+          "sha256": "31f365bfd18faf04b76dd51c7138554fb8311fc229dac848a1171d5a908d3342"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-B:freeze",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/33/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-B:check",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## H02\n\n两图的纵轴都是购房价格 \\(P\\)，横轴都是购房交易量 \\(Q\\)。第一图需求不动，供给在同一价格下提供更多，线向右。联立 \\(10-P=P\\) 得旧点 \\((Q,P)=(5,5)\\)，联立 \\(10-P=P+2\\) 得新点 \\((6,4)\\)，价格下降、数量上升。第二图供给不动，需求同价下更少，线向左。旧点同为 \\((5,5)\\)，联立 \\(8-P=P\\) 得新点 \\((4,4)\\)，价格下降、数量下降。两张是隔离示意，均标固定线、移动线和旧新点，数值不是原题政策实测。\n\n合并只在同一买卖市场，原价处出现过剩，正常供需下新平衡价格下降；供给增单独使量增，需求减单独使量减，量取决于相对幅度。可举一般买卖市场 \\(Q_D=10-P-b,Q_S=P+a\\) 的内部均衡为例，新量 \\(5+(a-b)/2\\)。未给真实 \\(a,b>0\\)，可增、可减、可不变。合并推理不把两张隔离图的示意 +2 误当真实两力都等大。\n\n按新附件实际检视两轴、曲线、交点与数值、单面方向和合并正文；旧图中正确内容可保留，图内实际错误必须有修后附件，漏图必须有新增附件。任何一项未核，留原 H02 未完，不放 H03。全过后 H03 仍从既定开讲、接手、冻结和核答起。框架是「先定同一市场，分开用同价横向找移线，读交点，最后合并」。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/34/payload",
+          "valueSHA256": "f77ccfd2b2ec9d6c2534701c86acd8791c30f01019fa298a9eb83d346563ab36"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-B:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-B:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:H02-B:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-B:return",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## H02\n\n两图的纵轴都是购房价格 \\(P\\)，横轴都是购房交易量 \\(Q\\)。第一图需求不动，供给在同一价格下提供更多，线向右。联立 \\(10-P=P\\) 得旧点 \\((Q,P)=(5,5)\\)，联立 \\(10-P=P+2\\) 得新点 \\((6,4)\\)，价格下降、数量上升。第二图供给不动，需求同价下更少，线向左。旧点同为 \\((5,5)\\)，联立 \\(8-P=P\\) 得新点 \\((4,4)\\)，价格下降、数量下降。两张是隔离示意，均标固定线、移动线和旧新点，数值不是原题政策实测。\n\n合并只在同一买卖市场，原价处出现过剩，正常供需下新平衡价格下降；供给增单独使量增，需求减单独使量减，量取决于相对幅度。可举一般买卖市场 \\(Q_D=10-P-b,Q_S=P+a\\) 的内部均衡为例，新量 \\(5+(a-b)/2\\)。未给真实 \\(a,b>0\\)，可增、可减、可不变。合并推理不把两张隔离图的示意 +2 误当真实两力都等大。\n\n按新附件实际检视两轴、曲线、交点与数值、单面方向和合并正文；旧图中正确内容可保留，图内实际错误必须有修后附件，漏图必须有新增附件。任何一项未核，留原 H02 未完，不放 H03。全过后 H03 仍从既定开讲、接手、冻结和核答起。框架是「先定同一市场，分开用同价横向找移线，读交点，最后合并」。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/35/payload",
+          "valueSHA256": "0ff34f871f7b73b8e24e7988f0f10078639561573fc2eb919ab8940862e4ab1a"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-B:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-B:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:H02-B:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-C:inspect",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-inspect",
+      "contentType": "teaching",
+      "payload": "实际图或文字尚不能分清移线/沿线和固定对象；付费演示两幅不同数字图，随后完整两图独立重建\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/36/payload",
+          "valueSHA256": "cd32cc55da7e40a0dc529e2dfa6001c53d9f3177246819dbea143fbf3a095ad4"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-C:bridge",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-bridge",
+      "contentType": "teaching",
+      "payload": "## C｜先教如何隔离，再重画\n\n在本桥6分钟内先显示供给桥图并指读两轴。\n\n![供给右移，需求固定](D:/ChatGPT/831手册/带学系统/方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-供给.png)\n\n用区别于原两张图的自编线 \\(D_0=8-P,S_0=P\\)。每个字母在这一句都是在某个购房价格下的交易意愿数量，横轴购房交易量 \\(Q\\)，纵轴购房价格 \\(P\\)。原两线在 \\(8-P=P\\) 相遇，故 \\((Q,P)=(4,4)\\)。画两条线及这个交点。添可出售房源，先把价格留在 4，新供给 \\(S_1=P+4\\) 此时给 8 套，原供给只给 4 套；因此同一高度的新供给线在右边。需求这一整条不动。求新交点 \\(8-P=P+4\\)，得到 \\((6,2)\\)，沿未动需求线下行到右侧的均衡，和供给线整体右移是图上两个不同动作。\n\n第二次另起图，显示需求桥图，从原两线出发。\n\n![需求左移，供给固定](D:/ChatGPT/831手册/带学系统/方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-需求.png)\n\n购房需求减少时，价格先留在 4，新需求 \\(D_1=6-P\\) 只要 2 套，原来要 4 套；同一高度新需求线在左边，供给线完整保留。联立 \\(6-P=P\\) 得 \\((3,3)\\)。让学生分别指出「哪条线移动」与「旧点到新点是在未动哪条线上」，指出错的那一步即时重说一次。如果用下倾需求的逆函数表示，仍用同价读横向数量来检验。\n\n合并比较只在同一个买卖市场。按通常向右上、右下的曲线和本轮两项移动，原价格处新供给更大、新需求更少，出现过剩。下降价格令供给量减、需求量增，从而在更低价格重新相等；数量大小需要相对幅度。自编线可验算：\\(Q_S=P+a,\\ Q_D=8-P-b\\)，在正的内部交点有 \\(P'=4-(a+b)/2,\\ Q'=4+(a-b)/2\\)。仅用于说明如果 \\(a>b,a<b,a=b\\)，量可以增、减、相等；原政策没有给 \\(a,b\\)，不把这些线或点当真实数据。\n\n桥中真正给学生展示另画的两幅演示图，边指点边讲。撤掉教师图、原示意带答案图及讲稿，然后给 B/C 净题。交两张由学生绘制或重标的完整图、两组单动比较和合并结论。正确原附件保留并标明是否作为新稿未改部分；错误附件不得冒充新结果。只给文字或重发教师图不算完成。冻结后再给规范核答。核过后回 H02 原阶段的独立复作判断及 H03；不授 H03、2018 保持或迁移。不能在预算不足时凭口述放行 H03。\n\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "cc63a2d4b9683e0332e66b95e0b876aa1285484c9cca4cc51aae8e7ca7aa656b"
+        }
+      ],
+      "figureDisplays": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-供给.png",
+          "sha256": "9b8c2c8c6862f4e6d14d46f82282dab1c79a0167b6b500cfe51bbd9f54e71610",
+          "displayPhase": "bridge",
+          "displayOrder": 1,
+          "withinPaidBridgeMinutes": 6,
+          "explanation": "先示范同价4时供给由4增8，再展示新交点(6,2)及固定需求",
+          "studentWriteMustHide": true
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-需求.png",
+          "sha256": "c2e1e78227362397a65682952ffe17ad97b81ba7ac3fe1e3bae3b0b01cbec3a5",
+          "displayPhase": "bridge",
+          "displayOrder": 2,
+          "withinPaidBridgeMinutes": 6,
+          "explanation": "另起图示范同价4时需求由4减2，再展示新交点(3,3)及固定供给",
+          "studentWriteMustHide": true
+        }
+      ],
+      "releasePolicy": "plannedTeachingBeforeIndependent",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ],
+      "teachingDeliverySourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "cc63a2d4b9683e0332e66b95e0b876aa1285484c9cca4cc51aae8e7ca7aa656b"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-C:write",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "student",
+      "role": "recovery-local-task",
+      "contentType": "netQuestion",
+      "payload": {
+        "studentPrompt": "购房者可选择购买住房，买卖市场上短期供给曲线向右上、需求曲线向右下。分析两项变化：可出售房源增加和以短期转售为目的的购房需求减少。没有给变化幅度或真实政策结果。\n\n以下两组式子是自编示意，式子右边表示给定价格 \\(P\\) 时的数量，只画价格和数量非负的部分。\n\n- 第一幅，需求 \\(Q_D=10-P\\) 不变，供给由 \\(Q_S=P\\) 改为 \\(Q_S=P+2\\)。\n- 第二幅，供给 \\(Q_S=P\\) 不变，需求由 \\(Q_D=10-P\\) 改为 \\(Q_D=8-P\\)。\n\n交两幅有你实际绘制或标注的隔离示意图。每幅标明市场和两轴含义、旧新交点以及固定不变的曲线，用文字说明价格和数量各怎样变。然后说明在同一买卖市场两项同时发生、幅度未知时，价格和交易量各能判断到哪一步，并说明依据。给定式子里的数字只作隔离示意，不把两组数字当成真实政策冲击规模。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/38/payload",
+          "valueSHA256": "2994bf8954d6f3ebba40626c8ec895783b862a4c7958c4d0230a41e654ef35e9"
+        }
+      ],
+      "continuationLocalSubmission": {
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "freezeMilestoneId": "R11:LOCAL:H02-C:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02-BC学生净题.md",
+          "sha256": "31f365bfd18faf04b76dd51c7138554fb8311fc229dac848a1171d5a908d3342"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-C:freeze",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-freeze",
+      "contentType": "teaching",
+      "payload": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/39/payload",
+          "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+        }
+      ],
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/03-住房H02教师稿.md",
+          "sha256": "4b50ce31fb4f45042eb45cda1f02b42e07c58136d936779ce5e898c5a4a559a1"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-C:check",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "## H02\n\n两图的纵轴都是购房价格 \\(P\\)，横轴都是购房交易量 \\(Q\\)。第一图需求不动，供给在同一价格下提供更多，线向右。联立 \\(10-P=P\\) 得旧点 \\((Q,P)=(5,5)\\)，联立 \\(10-P=P+2\\) 得新点 \\((6,4)\\)，价格下降、数量上升。第二图供给不动，需求同价下更少，线向左。旧点同为 \\((5,5)\\)，联立 \\(8-P=P\\) 得新点 \\((4,4)\\)，价格下降、数量下降。两张是隔离示意，均标固定线、移动线和旧新点，数值不是原题政策实测。\n\n合并只在同一买卖市场，原价处出现过剩，正常供需下新平衡价格下降；供给增单独使量增，需求减单独使量减，量取决于相对幅度。可举一般买卖市场 \\(Q_D=10-P-b,Q_S=P+a\\) 的内部均衡为例，新量 \\(5+(a-b)/2\\)。未给真实 \\(a,b>0\\)，可增、可减、可不变。合并推理不把两张隔离图的示意 +2 误当真实两力都等大。\n\n按新附件实际检视两轴、曲线、交点与数值、单面方向和合并正文；旧图中正确内容可保留，图内实际错误必须有修后附件，漏图必须有新增附件。任何一项未核，留原 H02 未完，不放 H03。全过后 H03 仍从既定开讲、接手、冻结和核答起。框架是「先定同一市场，分开用同价横向找移线，读交点，最后合并」。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/40/payload",
+          "valueSHA256": "f77ccfd2b2ec9d6c2534701c86acd8791c30f01019fa298a9eb83d346563ab36"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-C:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-C:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:H02-C:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    },
+    {
+      "materialId": "R11:DEPTH:H02-C:return",
+      "activityId": "TEACH:W-M05-L06",
+      "stageId": "R5-W-M05-L06-TEACH-02",
+      "audience": "teacher",
+      "role": "recovery-local-answer-return",
+      "contentType": "answer",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## H02\n\n两图的纵轴都是购房价格 \\(P\\)，横轴都是购房交易量 \\(Q\\)。第一图需求不动，供给在同一价格下提供更多，线向右。联立 \\(10-P=P\\) 得旧点 \\((Q,P)=(5,5)\\)，联立 \\(10-P=P+2\\) 得新点 \\((6,4)\\)，价格下降、数量上升。第二图供给不动，需求同价下更少，线向左。旧点同为 \\((5,5)\\)，联立 \\(8-P=P\\) 得新点 \\((4,4)\\)，价格下降、数量下降。两张是隔离示意，均标固定线、移动线和旧新点，数值不是原题政策实测。\n\n合并只在同一买卖市场，原价处出现过剩，正常供需下新平衡价格下降；供给增单独使量增，需求减单独使量减，量取决于相对幅度。可举一般买卖市场 \\(Q_D=10-P-b,Q_S=P+a\\) 的内部均衡为例，新量 \\(5+(a-b)/2\\)。未给真实 \\(a,b>0\\)，可增、可减、可不变。合并推理不把两张隔离图的示意 +2 误当真实两力都等大。\n\n按新附件实际检视两轴、曲线、交点与数值、单面方向和合并正文；旧图中正确内容可保留，图内实际错误必须有修后附件，漏图必须有新增附件。任何一项未核，留原 H02 未完，不放 H03。全过后 H03 仍从既定开讲、接手、冻结和核答起。框架是「先定同一市场，分开用同价横向找移线，读交点，最后合并」。\n\n",
+      "reviewEvidence": null,
+      "reviewState": "pending-independent-not-admitted",
+      "conditionalRecoveryOnly": true,
+      "plannedDay": 3,
+      "sourceRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "b22f30e83dcaf35f8d080589eba1193a02281e5ecb390fd0a44b70a17dd3ba74",
+          "jsonPointer": "/materials/41/payload",
+          "valueSHA256": "0ff34f871f7b73b8e24e7988f0f10078639561573fc2eb919ab8940862e4ab1a"
+        }
+      ],
+      "requiredContinuationDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-W-M05-L06-TEACH-02",
+        "studentMaterialId": "R11:DEPTH:H02-C:write",
+        "freezeMilestoneId": "R11:LOCAL:H02-C:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-W-M05-L06-TEACH-02:batch"
+        ]
+      },
+      "requiresFrozenDraft": "R11:LOCAL:H02-C:FROZEN",
+      "provenanceTextRefs": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+        }
+      ]
+    }
+  ],
+  "proposalTemplates": [
+    {
+      "specTaskId": "R11-DEPTH-B2",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "R5-FIRST:B2#ROUND",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:B2:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:B2:bridge",
+            "remainingMinutes": 4.75,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:B2:write",
+            "remainingMinutes": 5,
+            "plannedWorkMinutes": 5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "B2-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:B2:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:B2:check",
+            "remainingMinutes": 3.75,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:B2:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "R5-FIRST:B3#TEACH"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 1,
+            "budgetSlotId": "R5:DAY:01:REPAIR",
+            "minutes": 16,
+            "beforeEventId": "R5-FIRST:B3#TEACH",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 1,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 4.75,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 5,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 3.75,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 1,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 1,
+              "bridge": 4.75,
+              "write": 5,
+              "freeze": 0.5,
+              "check": 3.75,
+              "return": 1
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    },
+    {
+      "specTaskId": "R11-DEPTH-B3",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "R5-FIRST:B3#CHECK",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:B3:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:B3:bridge",
+            "remainingMinutes": 5.25,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 1.25,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:B3:write",
+            "remainingMinutes": 7,
+            "plannedWorkMinutes": 7,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "B3-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:B3:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:B3:check",
+            "remainingMinutes": 5.25,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 1.25,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:B3:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
+          "ORIGINAL:index-2018-micro-1:early#CURRENT-COMPLETE",
+          "R5-PREFERENCE-CONDITIONS:R1#TEACH",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#EXPLAIN",
+          "R5-W-M02-L01-TEACH-01#EXPLAIN",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G1#EXPLAIN",
+          "BRIDGE:GAP-COMPOSITE-N6Q3#TEACH",
+          "R5-PUBLIC-CLASSIFICATION:R1#TEACH",
+          "R5-W-M08-L01-TEACH-01#EXPLAIN"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 1,
+            "budgetSlotId": "R5:DAY:01:REPAIR",
+            "minutes": 20,
+            "beforeEventId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 1,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 5.25,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 7,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 5.25,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 1,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 1,
+              "bridge": 5.25,
+              "write": 7,
+              "freeze": 0.5,
+              "check": 5.25,
+              "return": 1
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    },
+    {
+      "specTaskId": "R11-DEPTH-T03-CHAIN",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:T03-CHAIN:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "02-第2天工具教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+            "remainingMinutes": 4.75,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "02-第2天工具教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:T03-CHAIN:write",
+            "remainingMinutes": 5,
+            "plannedWorkMinutes": 5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "T03-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:T03-CHAIN:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:T03-CHAIN:check",
+            "remainingMinutes": 3.75,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:T03-CHAIN:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T11.base#EXPLAIN",
+          "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "R5-W-M01-L07-TEACH-01#EXPLAIN",
+          "R5-MRS-FIRST-USE:R1#TEACH",
+          "R5-VNM-TRANSFORM:R1#TEACH",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TOOL:T05.base:open-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G1#EXPLAIN",
+          "R5-MAC-CORE-03:R1#TEACH",
+          "R5-RISK-01#explainAndDemonstrate",
+          "R5-W-M03-L04-TEACH-01#EXPLAIN",
+          "R5-W-M04-L04-TEACH-01#EXPLAIN",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-1#EXPLAIN",
+          "R5-W-A05-L04-TEACH-01#EXPLAIN",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-1#EXPLAIN",
+          "R5-W-A01-L03-TEACH-01#EXPLAIN",
+          "R5-W-M08-L04-TEACH-01#EXPLAIN"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 2,
+            "budgetSlotId": "R5:DAY:02:REPAIR",
+            "minutes": 16,
+            "beforeEventId": "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 1,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 4.75,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 5,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 3.75,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 1,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 1,
+              "bridge": 4.75,
+              "write": 5,
+              "freeze": 0.5,
+              "check": 3.75,
+              "return": 1
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    },
+    {
+      "specTaskId": "R11-DEPTH-T04-FIXED",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:T04-FIXED:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "02-第2天工具教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:T04-FIXED:bridge",
+            "remainingMinutes": 4.75,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "02-第2天工具教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:T04-FIXED:write",
+            "remainingMinutes": 5,
+            "plannedWorkMinutes": 5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "T04-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:T04-FIXED:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:T04-FIXED:check",
+            "remainingMinutes": 3.75,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:T04-FIXED:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 2,
+            "budgetSlotId": "R5:DAY:02:REPAIR",
+            "minutes": 16,
+            "beforeEventId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 1,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 4.75,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 5,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 3.75,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 1,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 1,
+              "bridge": 4.75,
+              "write": 5,
+              "freeze": 0.5,
+              "check": 3.75,
+              "return": 1
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    },
+    {
+      "specTaskId": "R11-DEPTH-H02-A",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "R5-W-M05-L06-TEACH-02",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:H02-A:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "03-住房H02教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:H02-A:bridge",
+            "remainingMinutes": 1.75,
+            "plannedWorkMinutes": 1.5,
+            "includedModelWaitMinutes": 0.25,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "03-住房H02教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:H02-A:write",
+            "remainingMinutes": 2,
+            "plannedWorkMinutes": 2,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "H02-A学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:H02-A:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:H02-A:check",
+            "remainingMinutes": 2.25,
+            "plannedWorkMinutes": 2,
+            "includedModelWaitMinutes": 0.25,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:H02-A:return",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "R5-W-M05-L06-TEACH-03#EXPLAIN"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 3,
+            "budgetSlotId": "R5:DAY:03:REPAIR",
+            "minutes": 8,
+            "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 1,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 1.75,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 2,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 2.25,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 0.5,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 1,
+              "bridge": 1.75,
+              "write": 2,
+              "freeze": 0.5,
+              "check": 2.25,
+              "return": 0.5
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    },
+    {
+      "specTaskId": "R11-DEPTH-H02-B",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "R5-W-M05-L06-TEACH-02",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:H02-B:inspect",
+            "remainingMinutes": 1.5,
+            "plannedWorkMinutes": 1.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "03-住房H02教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:H02-B:bridge",
+            "remainingMinutes": 1.75,
+            "plannedWorkMinutes": 1.5,
+            "includedModelWaitMinutes": 0.25,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "03-住房H02教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:H02-B:write",
+            "remainingMinutes": 4,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "H02-BC学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:H02-B:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:H02-B:check",
+            "remainingMinutes": 3.25,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.25,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:H02-B:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "R5-W-M05-L06-TEACH-03#EXPLAIN"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 3,
+            "budgetSlotId": "R5:DAY:03:REPAIR",
+            "minutes": 12,
+            "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 1.5,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 1.75,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 4,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 3.25,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 1,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 1.5,
+              "bridge": 1.75,
+              "write": 4,
+              "freeze": 0.5,
+              "check": 3.25,
+              "return": 1
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    },
+    {
+      "specTaskId": "R11-DEPTH-H02-C",
+      "notExecutableUntilRuntimeBound": true,
+      "proposal": {
+        "continuationId": "$CURRENT_CID",
+        "sourceConfigSHA256": "261fb9bccf1a2d9f829de8e65f6df66c3a68650cea8f5e5c67516697d40b447f",
+        "originStageId": "R5-W-M05-L06-TEACH-02",
+        "failureId": "$REAL_CURRENT_FAILURE_ID",
+        "unfinishedActions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:H02-C:inspect",
+            "remainingMinutes": 2,
+            "plannedWorkMinutes": 2,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "03-住房H02教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:H02-C:bridge",
+            "remainingMinutes": 6.25,
+            "plannedWorkMinutes": 6,
+            "includedModelWaitMinutes": 0.25,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "03-住房H02教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:H02-C:write",
+            "remainingMinutes": 7,
+            "plannedWorkMinutes": 7,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "H02-BC学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:H02-C:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:H02-C:check",
+            "remainingMinutes": 3.25,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.25,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:H02-C:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "blockedConsumersReviewed": [
+          "R5-W-M05-L06-TEACH-03#EXPLAIN"
+        ],
+        "consumerReviewEvidence": "$TRUSTED_ACTUAL_CONSUMER_REVIEW",
+        "noBlockedConsumersReason": null,
+        "slots": [
+          {
+            "day": 3,
+            "budgetSlotId": "R5:DAY:03:REPAIR",
+            "minutes": 20,
+            "beforeEventId": "R5-W-M05-L06-TEACH-03#EXPLAIN",
+            "chunks": [
+              {
+                "chunkId": "$CURRENT_CID:inspect",
+                "actionId": "inspect",
+                "minutes": 2,
+                "completionBoundary": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+              },
+              {
+                "chunkId": "$CURRENT_CID:bridge",
+                "actionId": "bridge",
+                "minutes": 6.25,
+                "completionBoundary": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:write",
+                "actionId": "write",
+                "minutes": 7,
+                "completionBoundary": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件"
+              },
+              {
+                "chunkId": "$CURRENT_CID:freeze",
+                "actionId": "freeze",
+                "minutes": 0.5,
+                "completionBoundary": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留"
+              },
+              {
+                "chunkId": "$CURRENT_CID:check",
+                "actionId": "check",
+                "minutes": 3.25,
+                "completionBoundary": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。"
+              },
+              {
+                "chunkId": "$CURRENT_CID:return",
+                "actionId": "return",
+                "minutes": 1,
+                "completionBoundary": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断"
+              }
+            ],
+            "actionMinutes": {
+              "inspect": 2,
+              "bridge": 6.25,
+              "write": 7,
+              "freeze": 0.5,
+              "check": 3.25,
+              "return": 1
+            }
+          }
+        ]
+      },
+      "mandatoryTrustedFields": [
+        "本次真实failure/attempt/版本/原稿与消息",
+        "付费inspect审因与costBinding",
+        "当前reviewerEvidence和runtimeRecoveryRevision",
+        "实际消费者/插入点/日未花未预约容量",
+        "原附件真实检视或确证缺图",
+        "当前非作者材料批准与sourceRefs精确值"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": "r11-350-content-independent-review-v1",
+  "reviewer": "/root/lesson_review，非作者独立内容与费用复核",
+  "reviewDate": "2026-11-10",
+  "passed": true,
+  "contentApproved": true,
+  "staticFeesApproved": true,
+  "runtimeApproved": false,
+  "wholeSystemAdmissionApproved": false,
+  "formalClassAuthorized": false,
+  "requiredFixes": [],
+  "scope": "仅十个自编条件深化单元22轮66角色、U05A教师图、每轮六动作静态点估；不重审旧专项，不替代运行、日内放置/休息、真实同锁支付、整系统或开课准入。",
+  "bindings": {
+    "authorSource": {
+      "file": "方案/系统维护/20261110-评价闭环R11/有限深化施工/材料/十单元条件深化源.json",
+      "sha256": "b79a42eab7206e94d4124192db38b5439c2832c3c04123cd17a603a10959f906",
+      "canonicalSHA256": "639d0828d9354698422ed37f9961c9f400c3a38e5ca71e0d33b5735394d8508d"
+    },
+    "builder": {
+      "file": "方案/系统维护/20261110-评价闭环R11/有限深化施工/材料/R11条件材料构建.py",
+      "sha256": "a613b786d6f96aef09eab698020b04a26e0fcaee0c447a54263ab3073c86bea7"
+    },
+    "generator": {
+      "file": "方案/系统维护/20261110-评价闭环R11/有限深化施工/材料/生成材料源.py",
+      "sha256": "1cc2709327b3ca81e995e601c9e932778a3b38bb81723720568caaa195765868"
+    },
+    "figure": {
+      "file": "方案/系统维护/20261110-评价闭环R11/有限深化施工/材料/U05A-教师示范.svg",
+      "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+    },
+    "nativeRender": {
+      "file": "方案/系统维护/20261110-评价闭环R11/独立复核/350-U05A图实看.png",
+      "sha256": "9e010a40d7dd8f36321bd773bb7c2f019023afe43d2563b65222e57524a34f35"
+    },
+    "authorTests": {
+      "file": "方案/系统维护/20261110-评价闭环R11/有限深化施工/材料/材料纯构建自验.py",
+      "sha256": "88b14400ac9fac92de3353f5bb557ff150ab337c7a7fa0e06ec4ad48e8d7c655"
+    },
+    "authorTestReport": {
+      "file": "方案/系统维护/20261110-评价闭环R11/有限深化施工/材料/材料纯构建自验.json",
+      "sha256": "ca44dec5ffae891f8da99a7e2bb1cf44d54f73170b3a7ca6a856c13c9e2d33d8"
+    },
+    "inputRegistry": {
+      "file": "方案/系统维护/20261110-评价闭环R11/候选执行树/方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "8d769e99330cb68d48147e43ddd8e17ed22376f6c16a6d99b5ea64a53eceec5e"
+    },
+    "blueprint": {
+      "file": "方案/系统维护/20261110-评价闭环R11/容量设计/十单元350有限情景-施工蓝图.md",
+      "sha256": "ebf0dded5c7a455839fd8866ece1a90bc98419a703bed25de369d21a9cc05bb5"
+    },
+    "runtimeInterfaceDesign": {
+      "file": "方案/系统维护/20261110-评价闭环R11/容量设计/十单元350-独立扩展运行接口.md",
+      "sha256": "8538c758300cfa59ce0104741fac66bb378f16a2bb4c71d0c62de88bda25c557"
+    }
+  },
+  "constructedPublicationBindings": [
+    {
+      "file": "资料/教学备课/R11条件深化/U05A-教师示范.svg",
+      "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+    },
+    {
+      "file": "资料/教学备课/R11条件深化/十单元条件深化.json",
+      "sha256": "5aba71a511f629762616ac655523b8fb32710b243afb5c211163f6574f4b8596"
+    }
+  ],
+  "fixVerification": [
+    {
+      "id": "F01",
+      "issue": "U02A半份措辞不能唯一确定连续数量域",
+      "status": "fixed-and-readback",
+      "actual": "净题明确任意非负实数（包括半份），匹配预算域。"
+    },
+    {
+      "id": "F02",
+      "issue": "U04B额外多元链式公式不必要且前置未说明",
+      "status": "fixed-and-readback",
+      "actual": "桥改为固定/沿线先代成两一元式，答案删除额外链式法，保两率及路径解释。"
+    },
+    {
+      "id": "F03",
+      "issue": "U10C的c,b未在本轮定义",
+      "status": "fixed-and-readback",
+      "actual": "净题明确c=C′(Y−T)、b=I′(i)、T′及含义。"
+    },
+    {
+      "id": "F04",
+      "issue": "两4分钟桥还承担重复恢复的阅读负担",
+      "status": "fixed-and-readback",
+      "actual": "恢复只在付费probe核已存B完整回执；桥缩为短边界示范和一问，U09C仍明确sqrt效用，不重读旧整稿。"
+    }
+  ],
+  "figureReview": {
+    "passed": true,
+    "method": "独立实读SVG全部坐标及文本，再用现有sharp从最终SVG原生渲染PNG并实看；非Pillow重画替代。",
+    "facts": "720×560；横Q纵p；D:p=10−Q固定，S0:p=Q，S1:p=Q−2；E0(5,5)→E1(6,4)沿蓝D向右下；固定p5时Qs5→7；线、坐标、交点、箭头和标签清晰。",
+    "deliveryBoundary": "bridge在对应时点实际显示此图并解释；学生须提交正式新题的独立图附件，不能拿示范冒充。真实显示/附件防冒充由运行独审另外验。"
+  },
+  "feeJudgment": {
+    "passedAsStaticEstimate": true,
+    "conditionalMinutes": 200,
+    "unitMinutes": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "roundCount": 22,
+    "includedModelWaitMinutes": 11,
+    "plannedWorkMinutes": 189,
+    "additionalGeneralWaitMinutes": 150,
+    "combinedFiniteScenarioMinutes": 350,
+    "personalTimingMeasured": false,
+    "arbitraryFailuresGuaranteed": false,
+    "basis": "逐轮审实际动作复杂度：U01完整上界/等号给7分钟新稿与4.75分钟实际核答；U05A含新图给5分钟写画及3分钟实际核答；其余继承已真核基础，以一项新条件对照组成2至3短输出。桥均使用不同数值和具体第一笔，未把必要新教学塞入WRITE/CHECK。费用来自可见动作内容的有限点估，不因池差倒推。",
+    "fourMinuteRounds": "U09C/U10C各仅2项短边界。probe .75含.25恢复与.5新条件/第一笔，bridge .75含.5工作+.25等待，write1、freeze.25、check1含.75工作+.25等待、return.25。此前完整轮实际核清仍有效且只核已存回执时可作为有限点估；不是重新读旧稿/重教概率或微分。",
+    "conditions": [
+      "真实慢读、求助、交流、图显示、提交及模型等待照计；超出点估不得压缩完整稿与核答，须保未完并按实际剩余容量处理。",
+      "探查发新条件/第一笔/求助/复启都收费，未答不记错；若实际已会，不制造错误或强讲满20。",
+      "另150分钟须为与22轮内11分钟不同的真实等待区间，同一时间只扣一次；静态合计不是个人实测。",
+      "本有限350情景不同时担保另一套七原task深补救完整菜单；不据本报告承诺任意失败组合。"
+    ]
+  },
+  "prerequisiteAndEvidenceBoundary": {
+    "builderReadback": "独立在当前O登记内存construct；输入reg深值完全不变，返回0新增固定活动/任务的独立目录；实查首轮原点任务/原scope全部输出绑定，T03/T04两轮、共同课四轮、住房原图/原scope非仅末stage标签。此项不是运行实现已通过。",
+    "requiredForUse": [
+      "原必要同稿全部输出真实正确、冻结/核答/帮助曝光绑定且仍有效，才允许新增自足条件对照。",
+      "原基础一旦失效必须转既有原task补救，不能用新增标签绕过先修或回填原结果。",
+      "跨日须上一轮完整新稿、冻结、全输出真实CHECK与return；各轮独立attempt/版本/附件保真。",
+      "U10B必须MIX:C1真实核答之后且基础未失效，不覆盖两份混合卷原稿。",
+      "原343活动、全部原问题和固定训练保持；新增不授原问独立/保持/迁移，也不创建学生已发生事实。",
+      "本报告只给确切材料/图/费用批准，实际发布role reviewEvidence及运行gate须另有最终集成验证。"
+    ]
+  },
+  "items": [
+    {
+      "taskId": "R11-D20-U01-A",
+      "sourcePointer": "/rounds/0",
+      "passed": true,
+      "mathTeachingJudgment": "全域AM–GM上界、零购买边界、两等号唯一(5,4)、原U=80^(1/3)及同时倍增名义量保持数量正确。已学B3权重规则足以承接，不重教一般定理。",
+      "minutes": 20,
+      "actionMinutes": {
+        "probe": 1.5,
+        "bridge": 4.5,
+        "write": 7,
+        "freeze": 0.5,
+        "check": 5,
+        "return": 1.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1.5,
+        "bridge": 4.25,
+        "write": 7,
+        "freeze": 0.5,
+        "check": 4.75,
+        "return": 1.5
+      },
+      "outputsCount": 4,
+      "roundCanonicalSHA256": "dadd677b8790b154641fdcc5ae0a016fc6e20f19f7003b27aa5ade729dacac09",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/0/roles/bridge/payload",
+          "utf8SHA256": "5e0b9e82800af1975f198b631e6163438e362a2c72da0df3898762f430534fc8",
+          "canonicalSHA256": "a8a75dbee83806df55a5371895d6451d886cad1ccf7f40153d5b560c657b30bf"
+        },
+        "student": {
+          "jsonPointer": "/rounds/0/roles/student/payload",
+          "utf8SHA256": "a2a1b3cd9fc8f3d4b0fd5eb89dd5a17076d474cc6390405072bff49ce1fc40a8",
+          "canonicalSHA256": "1844008c9e391f46c58b87c1a38ed5137e2a25cd0542d3378a0d2e780c534f9e"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/0/roles/answer/payload",
+          "utf8SHA256": "2e13dd9e2d7dded5fcc045b7148720a79496bdfa01eaeb9b01234132f4092639",
+          "canonicalSHA256": "ea2ae6198b8e763ccfe14d444e088f2a6a2f2d17130132d61f58427e850610c2"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U02-A",
+      "sourcePointer": "/rounds/1",
+      "passed": true,
+      "mathTeachingJudgment": "明确任意非负实数量；元/分全部同换，12与11费用正确，可买与用尽区别清楚。",
+      "minutes": 8.5,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.75,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.5,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "43611c02f90be08169cdea76d7540e3c02883f6b74c1f4f818ba7a03ad93a637",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/1/roles/bridge/payload",
+          "utf8SHA256": "a59f28fb2dfff4219705f4110850f11cb90a2a778c94cf0aacba59c17589fa00",
+          "canonicalSHA256": "2db0c68a746e05c99ba0cc25be8342c7042ef7bbd72410a477b65dbeb346b487"
+        },
+        "student": {
+          "jsonPointer": "/rounds/1/roles/student/payload",
+          "utf8SHA256": "8e35bdd7aca94c903ff0b81066c45966d432f539b26e2b27a314faa27ca94e99",
+          "canonicalSHA256": "2f8767b3fc6492c843cb2280882d0d1c53d64b362266520deb9624bf9b8f7ac2"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/1/roles/answer/payload",
+          "utf8SHA256": "dc37cc9630ef37a838e69e7097ef6841fc374e44e2b0969f37d8b0984522087c",
+          "canonicalSHA256": "b4db493dad1f5a2e3da8fd23bb64daa655896c6b17adf7dcd2a2670c69a920da"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U02-B",
+      "sourcePointer": "/rounds/2",
+      "passed": true,
+      "mathTeachingJudgment": "M/P=40、V=2，币制改变后不变，实际M翻倍且PY固定只要求V=1；单位及非因果边界完整。",
+      "minutes": 11.5,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2.5,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 3,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 2.25,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 2.75,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "639bcb39273b1c9ef99d65a660542a3b58d72354d6a5324b2fae3282159032d6",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/2/roles/bridge/payload",
+          "utf8SHA256": "a95dd13c367d3dc570a6aa305a95ea9c72ab80799a77e6d61b422dc4ef95bdd4",
+          "canonicalSHA256": "e8a2c31a56fd06953e82e3a8a7c1d252c69ffd858e11555bb22a5debc21f82f7"
+        },
+        "student": {
+          "jsonPointer": "/rounds/2/roles/student/payload",
+          "utf8SHA256": "7b80cd799be514b9b12d557d80f473d8a22159c03e414c9db10526f64c0eee2a",
+          "canonicalSHA256": "4a5c8fb17052bfc2cd717e897d08219d202133038c2072a6eeafbad05a32393e"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/2/roles/answer/payload",
+          "utf8SHA256": "ae011027d6e9cfeb1452243f89a0ca079f0a19448548aa42de01bb6ab25704a7",
+          "canonicalSHA256": "d8d82d2f73c7930786f3afa38a1149a962be4fff0b291822c393a14102bf8136"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U03-A",
+      "sourcePointer": "/rounds/3",
+      "passed": true,
+      "mathTeachingJudgment": "一般正域倍率t与t²、8/16及64/256核对正确，单点不充全域证明。",
+      "minutes": 8,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "499e33f62f8df29899c6b83ba4a40aea92cd11566b2c88a3b0421e5003fa9c46",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/3/roles/bridge/payload",
+          "utf8SHA256": "55f096fbd4db2daa53d3ab066d2fc7f822531f954cb57728045f956e974ed42a",
+          "canonicalSHA256": "d541d9aeb67353bd648cce5fad43a029b754dd77ccb288d06462c2d80dc907b4"
+        },
+        "student": {
+          "jsonPointer": "/rounds/3/roles/student/payload",
+          "utf8SHA256": "580fbec3b04464eab181b4c8a4a67b484ca65f9b0c9a613a7a13fb5dc4f290be",
+          "canonicalSHA256": "3c02c98ef073b2d685a039cd6f1ee255f97ee2cc1d4af8249818b4b9b8f244f0"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/3/roles/answer/payload",
+          "utf8SHA256": "e85ceade3fbcce0e0f269d10e7fe73407390bcbb1e426c78f6e9d311a0eab6fb",
+          "canonicalSHA256": "4e06727952d1bf4627ce4e1878ad7e9b5efd0029e0e14cf74ecc856073ebc857"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U03-B",
+      "sourcePointer": "/rounds/4",
+      "passed": true,
+      "mathTeachingJudgment": "H域xy>0含同负，J仅同正；共同域相等但函数域不同；合法反例否定对数拆和。原对数课实际正文已教正域乘积规则。",
+      "minutes": 12,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2.5,
+        "write": 4.5,
+        "freeze": 0.5,
+        "check": 3,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 2.25,
+        "write": 4.5,
+        "freeze": 0.5,
+        "check": 2.75,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "37487ffb2b842bbf0087b6b8389e6bad117d3945f08ec7dc49dd2d9c0cde62d3",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/4/roles/bridge/payload",
+          "utf8SHA256": "362bbfda00b49d7c0c87a6e2b18a3f7c99a6bf8819d73864f5f3bb881aefa58b",
+          "canonicalSHA256": "736b5f5a3b564656ad30678f10ac27dc62fadf818a016cee06bd6ea2cfce3844"
+        },
+        "student": {
+          "jsonPointer": "/rounds/4/roles/student/payload",
+          "utf8SHA256": "4114014c1419bee0f6c54bb02b50fa753fe160a45740edde823cd1b92e81d1c6",
+          "canonicalSHA256": "27f6d28669b16243ba6a65be60068431903960439866de2186d7de281fae6300"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/4/roles/answer/payload",
+          "utf8SHA256": "e08ef2c54ea88f8e2736726c01924fe694a623bc4f51e5b03cf8f52791007c07",
+          "canonicalSHA256": "e87d7fb91947a2a7a273a812aa6404f4f258db22305cef926badafbeb0b015b3"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U04-A",
+      "sourcePointer": "/rounds/5",
+      "passed": true,
+      "mathTeachingJudgment": "先代一元C(t)，瞬时率4与有限差5、单位及二次余项明确。",
+      "minutes": 8.5,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.75,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.5,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "49ba18861665271e4161fe9369f7a192a4bddff8745477dc63457fa645e7864f",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/5/roles/bridge/payload",
+          "utf8SHA256": "4baffe4f57d4d2bd67b11ebcd5f0eeedad7770482faa86a524d1706cc2c42e08",
+          "canonicalSHA256": "9ed9839e6cc22419814362ee072415e35e7e5da36d54fbd0f494f3c8c3fcb7b5"
+        },
+        "student": {
+          "jsonPointer": "/rounds/5/roles/student/payload",
+          "utf8SHA256": "a34fca7fb9e63d8181fc8974aef647c3deabfe37065760a230ee8b4c80161dc7",
+          "canonicalSHA256": "24be259db225c9190ba12eb67b9d385ad71c172b29de722a722158010a7219c6"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/5/roles/answer/payload",
+          "utf8SHA256": "f5e8d7a066ba2e50087552c3fc382d5acb6d37151c89c9440addfa3f98c35c2c",
+          "canonicalSHA256": "40ad925ebab8fa12911d71cb3f60bf7ebf7b7140a3d99ca40d1578dd4024f26f"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U04-B",
+      "sourcePointer": "/rounds/6",
+      "passed": true,
+      "mathTeachingJudgment": "固定另一变量和沿线先代入两一元式，4与6正确；陌生多元链式旁证已删除，不依赖D5乘积课。",
+      "minutes": 11.5,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2.5,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 3,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 2.25,
+        "write": 4,
+        "freeze": 0.5,
+        "check": 2.75,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "cee1f81e224c6b2ccfdef6036998d12a00e30f5b1d39f18736c20b8d7c17f078",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/6/roles/bridge/payload",
+          "utf8SHA256": "33c9c846f5fca7712fa971bddf3bb586728e9fa1c70f3d3790dc8bab28e192b1",
+          "canonicalSHA256": "05897c313b9f62caa89e263a299f7ef2eb869b9fd1cdb5d710588ca3f38f9e88"
+        },
+        "student": {
+          "jsonPointer": "/rounds/6/roles/student/payload",
+          "utf8SHA256": "321faf55dfca4871d2e50384bdf298085c37b2f4f8b7e2998c8e665b127ecf4d",
+          "canonicalSHA256": "4ea5735171a9cdeea942665537417413cf4445c7e56ddacf4ebc5a207fea6802"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/6/roles/answer/payload",
+          "utf8SHA256": "b6f19d9e26dfea425f380348771e66a90663eb9c881da10575e1264cf22e557a",
+          "canonicalSHA256": "741a33702c9d0160a73dd855d6b106a787919dcaf1e4d4a4f841ce10d8dbb759"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U05-A",
+      "sourcePointer": "/rounds/7",
+      "passed": true,
+      "mathTeachingJudgment": "均衡(8,4)与(9,3)，固定p4供给8→11；三线两点新图真实附件要求完整。示范为另一组数字，不代学生新图。",
+      "minutes": 13,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2.75,
+        "write": 5,
+        "freeze": 0.5,
+        "check": 3.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 2.5,
+        "write": 5,
+        "freeze": 0.5,
+        "check": 3.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "6c26022ba3d888f9e043d0f4d49a8783bb79ba129256a4c5d5d39fb3a28bc975",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/7/roles/bridge/payload",
+          "utf8SHA256": "22fce0175f6be2108581fa88b9991cbba286ff5ba43c83e25e30ad5f403a0c5d",
+          "canonicalSHA256": "5bf85578b897492f0c8788a2f168c49e80472c7aea005b47afb81a5b3c2ae8d2"
+        },
+        "student": {
+          "jsonPointer": "/rounds/7/roles/student/payload",
+          "utf8SHA256": "d7c57c112ce0c6d0516764d9af00296fe797adc18e266a5ea25d0599797a9206",
+          "canonicalSHA256": "fb3f0e6cff6d233b36c5503180e5c486b58626e10f5744a7ef28b55183182149"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/7/roles/answer/payload",
+          "utf8SHA256": "c7089bf2a3f0d9aa21d71c1413c44ad83c24186641ce7a2adc2b53787ad69a56",
+          "canonicalSHA256": "3b4356af4a9216462e1379046d55b4ba22ad501e3778c6ff2bd8a5cd8d7812dc"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U05-B",
+      "sourcePointer": "/rounds/8",
+      "passed": true,
+      "mathTeachingJudgment": "税楔pc=ps+2，7/5/5、无税6/6，三变化及卖方净价正确；不暗加完整图要求。",
+      "minutes": 7,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2,
+        "freeze": 0.25,
+        "check": 2,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.0,
+        "write": 2,
+        "freeze": 0.25,
+        "check": 1.75,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "6519ec4c9a4190f52eb63c09429949a6d79708891d93ed6e3988884738d2b203",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/8/roles/bridge/payload",
+          "utf8SHA256": "1a82fe74bab2b292cc76e39c22675ec83ed1cf213b8057bb6a3a4dbe48f541e4",
+          "canonicalSHA256": "ea200552697c8002495fede1ce23d1bd6e97d8c5917377af5c3b8ce259234bf6"
+        },
+        "student": {
+          "jsonPointer": "/rounds/8/roles/student/payload",
+          "utf8SHA256": "b29b574c2d895c14b9fdc8e0914d485001b1cb34eb7d233251a1f03fe1f987c5",
+          "canonicalSHA256": "9d25ddca4b6bf4bc880d09bfd4fe0ba7a67f1281220c77371888e0c186fdf4d1"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/8/roles/answer/payload",
+          "utf8SHA256": "7d5f6e7538523bcec35320aa4821fb567fa9b82e95fb1dc21b1f4fded77927e7",
+          "canonicalSHA256": "9ad7641d809f932203c0879fed54944335c4796050fdc30298169bf28ab30523"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U06-A",
+      "sourcePointer": "/rounds/9",
+      "passed": true,
+      "mathTeachingJudgment": "LM i=.25Y−10，Y80时10，ΔY2对应Δi.5为沿线移动。",
+      "minutes": 7.5,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2,
+        "freeze": 0.25,
+        "check": 2.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "4af53e3d1b81aff40d3821b667b45699dd1a1925dbb3b4a24e13a87503916d3a",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/9/roles/bridge/payload",
+          "utf8SHA256": "825df4f0ee96cb2b5092a214c7451fb286bccd5d63dfc0cfe67276f9b2682d47",
+          "canonicalSHA256": "ad34c609e06f4852143b0a7753f98a01312175e8c0b658a78c4d21f9f20bf67a"
+        },
+        "student": {
+          "jsonPointer": "/rounds/9/roles/student/payload",
+          "utf8SHA256": "5dcfa0bacf7774ae1ca75ba840465dc057c1cd905ba2a79b09aa22c6ca6f701f",
+          "canonicalSHA256": "983b4e77aa0eb5f20a280bf18bb6f9659e030f39bff900d6fc21675afc84b05a"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/9/roles/answer/payload",
+          "utf8SHA256": "174d13f3e1a9bf3871e2519f513bba8d31490a57e28443c8354b540f9dab4484",
+          "canonicalSHA256": "e2f6150efac16467205519539d585409812d8fdeead5d946df58ca736af810b6"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U06-B",
+      "sourcePointer": "/rounds/10",
+      "passed": true,
+      "mathTeachingJudgment": "余额20→24，两截距−10/−12，同Y80时10→8为整线移动。",
+      "minutes": 6.5,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1,
+        "write": 1.75,
+        "freeze": 0.25,
+        "check": 2,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 0.75,
+        "write": 1.75,
+        "freeze": 0.25,
+        "check": 1.75,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "008dca8ff764015a34f3306aeff16f0b923acd8a2a01e415eca4ce34d65a9e41",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/10/roles/bridge/payload",
+          "utf8SHA256": "2ed0ddcd5c06b48f4a0bb6a2cd72c871154059989c408ce1af570987ff817b80",
+          "canonicalSHA256": "4a7e98c8cb4da0fb8967794931704b2929d4002e8c46856a53e8cd61aa38ee69"
+        },
+        "student": {
+          "jsonPointer": "/rounds/10/roles/student/payload",
+          "utf8SHA256": "65848d3e04c9c29d7940097d130204e11fe8d15120dd788b7fa8c52dacc7871a",
+          "canonicalSHA256": "23438a61cffeb891c72d78031c34eb59cd7799c405521281244a2b237bc5c47c"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/10/roles/answer/payload",
+          "utf8SHA256": "42de4d65bdaa49c3c282311b90c58b7716468728cacef472c3f13773d432ba3a",
+          "canonicalSHA256": "5816a0f91f25eea13f7f58b8d8d7405d1e58df8f1cb55d95e488cef6fb6cbf3c"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U06-C",
+      "sourcePointer": "/rounds/11",
+      "passed": true,
+      "mathTeachingJudgment": "M60固定但P3→4使实余额20→15，i10→12.5，仅固定题给条件。",
+      "minutes": 6,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1,
+        "write": 1.5,
+        "freeze": 0.25,
+        "check": 1.75,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 0.75,
+        "write": 1.5,
+        "freeze": 0.25,
+        "check": 1.5,
+        "return": 0.5
+      },
+      "outputsCount": 2,
+      "roundCanonicalSHA256": "05607bf5374a4611299924d577bfd20ceaa923479bf6d691714054638c3dd2d6",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/11/roles/bridge/payload",
+          "utf8SHA256": "132d51cd8ae23f437057402184529ad041da59eb6aa8fb853c821a4a3ef7f102",
+          "canonicalSHA256": "e418c3272969eaf7a799344b1f28d4eb8332645a502d0971b1c3cd60c65d913a"
+        },
+        "student": {
+          "jsonPointer": "/rounds/11/roles/student/payload",
+          "utf8SHA256": "06fef0e641c6f1b1ac527d983ba79ffc0e1972ad90507b1ab5e01834b7e4e234",
+          "canonicalSHA256": "0c1a9350f887b12c33b938494ddd9c04554f85cce4415ce2ac22c3ca07b16b1a"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/11/roles/answer/payload",
+          "utf8SHA256": "d86fc0b9a96fb80a8b8e25bd73126795be939dcaed9ff36da0f8aef8c73f2ddf",
+          "canonicalSHA256": "76801a4c42da9fcaa98a883cd020860d9ac54edf7e879eb50cee78bd32b6efc3"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U07-A",
+      "sourcePointer": "/rounds/12",
+      "passed": true,
+      "mathTeachingJudgment": "目标u≥4的最省问题，两全域下界8与完整取等条件，分别唯一角点，不强套内点FOC。",
+      "minutes": 13,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2.75,
+        "write": 5,
+        "freeze": 0.5,
+        "check": 3.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 2.5,
+        "write": 5,
+        "freeze": 0.5,
+        "check": 3.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "941c04d7f8586a54efea3074e57fa884c0ab3a582319b55b28ef8ec64954bb88",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/12/roles/bridge/payload",
+          "utf8SHA256": "e38fdb3d0a8682674efa47fb95da41bdcfbbf3ccb194bed16734100e31ca5754",
+          "canonicalSHA256": "d443dc93ed6d29d758b2347c43d43a15a6caf244399341f77ce6aac40449380e"
+        },
+        "student": {
+          "jsonPointer": "/rounds/12/roles/student/payload",
+          "utf8SHA256": "15a411eefdd5038c31fffccee0c42bc9cc2a0195a2b21d10561f8b8c61e6783e",
+          "canonicalSHA256": "6d52e664072454a095ef886847de016eb28a5049ac2a08df50af32ed23f07134"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/12/roles/answer/payload",
+          "utf8SHA256": "d0402489504c09c3fdbbf274cd9f4dcbf0077c2a21552f705969cc39fbaeefd8",
+          "canonicalSHA256": "ac880ef4dadaf16d6af7445468ff6e0c14f8e6248bc4dcd35cdc9a795c49cde5"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U07-B",
+      "sourcePointer": "/rounds/13",
+      "passed": true,
+      "mathTeachingJudgment": "同价下全部非负x+y4皆最优，最小8；不漏内部点或误报唯一。",
+      "minutes": 7,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2,
+        "freeze": 0.25,
+        "check": 2,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.0,
+        "write": 2,
+        "freeze": 0.25,
+        "check": 1.75,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "0a8b7608f831d830f0850f57269e9b738b6e1baa703b41eea4867eccff36cfc7",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/13/roles/bridge/payload",
+          "utf8SHA256": "7163012df62feb08c4d17114f0bbf51c4f412583617dcf68b05aa379b16da660",
+          "canonicalSHA256": "a436f76018830b1de21802fd73976c89e1bf4c6ebf00ca5de67b735df6dddca3"
+        },
+        "student": {
+          "jsonPointer": "/rounds/13/roles/student/payload",
+          "utf8SHA256": "822d29de51c5ce09fd1f234d71c78cf444cbc2847ab48f13ad05d0316d68de97",
+          "canonicalSHA256": "882a790e71485c5869ac675a813f7cd37da32664e84de78637a53732b9e6dbf6"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/13/roles/answer/payload",
+          "utf8SHA256": "85262d2380c0bffee3a6635a6feeae16f9707ba68f5e35da9035cfbc99c13081",
+          "canonicalSHA256": "8d59957214ef45e322d1d12e191641a67ea5a1ea8decd054fabf5c234e8fb38b"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U08-A",
+      "sourcePointer": "/rounds/14",
+      "passed": true,
+      "mathTeachingJudgment": "互斥区域20/10/50、条件2/3和1/2，分母筛选正确，无独立假设。",
+      "minutes": 10,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2,
+        "write": 3.5,
+        "freeze": 0.5,
+        "check": 2.5,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.75,
+        "write": 3.5,
+        "freeze": 0.5,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "ac0e56cd4e08113aa4b9696e8a8ebca452afb0450a460ddc41464036c806f3d6",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/14/roles/bridge/payload",
+          "utf8SHA256": "d5f1f30af258e7aaecc09dfa55e8ff735e7d7ff727c02988575b09da4d83e47e",
+          "canonicalSHA256": "4225556f62c04a2ce8983e990980f66a0fa009231bc8bdea53829e2ef929f3b5"
+        },
+        "student": {
+          "jsonPointer": "/rounds/14/roles/student/payload",
+          "utf8SHA256": "d7fa27b85528c9a1f074acdc0e928102cc1b1910ec220e5b7f1397fc54aac5ce",
+          "canonicalSHA256": "1fab2f225a0ee8d63c473d5e47eed1dd24e66d4f2cf82903e14020f806f960d4"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/14/roles/answer/payload",
+          "utf8SHA256": "4c75fd20b53373fea4d2488672ed1141dfa4dd33d47682893c778127865cb56a",
+          "canonicalSHA256": "ce27501b96b7ce5be6afaa95d517ec6083d11d3a3cf6fd76a1413b4c8c4f09d0"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U08-B",
+      "sourcePointer": "/rounds/15",
+      "passed": true,
+      "mathTeachingJudgment": "精确频数20/15/35，后验4/7与正向80%区分，无题外应用推断。",
+      "minutes": 10,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 2,
+        "write": 3.5,
+        "freeze": 0.5,
+        "check": 2.5,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.75,
+        "write": 3.5,
+        "freeze": 0.5,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "143c3e989fdc5e81bd111c37f902652c442138f44b898e31f48447ab21d7ec20",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/15/roles/bridge/payload",
+          "utf8SHA256": "4bbf59880125116d6e1b8f55ffbae5e61d63c00ae864cf18ece13d15c5531f85",
+          "canonicalSHA256": "9bd2477f045a3cd1491f90a16f92345362fc34b75d80c72062a6633d140f23e6"
+        },
+        "student": {
+          "jsonPointer": "/rounds/15/roles/student/payload",
+          "utf8SHA256": "5ff8fa03f1c783e9de443619bed985917a84d8016f0e180af1b6f8fbdc45f0a0",
+          "canonicalSHA256": "2d1bc442495b83bc879a46f7d01a1735d79a8f1bd0a4fd2dcc4bee1f084f6a5d"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/15/roles/answer/payload",
+          "utf8SHA256": "d536bc5d5af16f77d9eada3ead7ce6e6f6ec05877273f97fe9073880dafbb897",
+          "canonicalSHA256": "0e31a7787dd1418c9561b6854ede758fd5e564447aff345054d51c3374e2f01f"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U09-A",
+      "sourcePointer": "/rounds/16",
+      "passed": true,
+      "mathTeachingJudgment": "保险财富94/74、EW89对不保90；均值不足确定风险厌恶者EU偏好。",
+      "minutes": 8,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "0a16037c663d3cb547ccccd837ac238302ec7a7f527c7daa3afa072551d2780b",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/16/roles/bridge/payload",
+          "utf8SHA256": "acf7271236dd8283c5265802cea7ec6235f51ce0f722cbf847e0b22eafba7f7b",
+          "canonicalSHA256": "3c27fc8f682d505bc19f67ce72748a9d728731bc95fbeafd6e44b95ad7b5a610"
+        },
+        "student": {
+          "jsonPointer": "/rounds/16/roles/student/payload",
+          "utf8SHA256": "507e42890e9c469f2532d3ed42abf778bfcc1a6c0adbc561d0632e9c0974ccaa",
+          "canonicalSHA256": "97b2552f62ece0b7ea4a981b960b47fd29813a84307f604e6c62766dc74335aa"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/16/roles/answer/payload",
+          "utf8SHA256": "ce2fe7b0d2f4de811d8ae302296f34f2fdd6ab3cfa48283b2daf42f3e5365c14",
+          "canonicalSHA256": "ae4caf39fd80983c6eaea93baa7b21e92f5ee0bdb26b6c95b9ad66be5803c610"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U09-B",
+      "sourcePointer": "/rounds/17",
+      "passed": true,
+      "mathTeachingJudgment": "不保100/64、EU9.5；全险91、sqrt91>9.5，比较只限两给定合同。",
+      "minutes": 8,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "bdc409c37673a16d847cca47a958be7f93d9375d81a9f9f5a1ebeadbb093fc7b",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/17/roles/bridge/payload",
+          "utf8SHA256": "f72f6c03f6d88b757bf367e27e4f746b9904b7968c680eb91923426849d07186",
+          "canonicalSHA256": "90cf779cde3e1fb6efb7c6d2c60edb5f74ffcc43266d8d94757da2f11830d160"
+        },
+        "student": {
+          "jsonPointer": "/rounds/17/roles/student/payload",
+          "utf8SHA256": "8e7780f863d791dcc89ded2321c8ec778f56015c562b5185f77c5cead60cc905",
+          "canonicalSHA256": "76d155c11936792ad9fced9ec0f49a8a8e400d7deaeb3fbb43847a26b71ed207"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/17/roles/answer/payload",
+          "utf8SHA256": "a11bf738adc262e7f5c2e5a035305ae63b4315fef903c15e5415acde7d1c3763",
+          "canonicalSHA256": "eaa8bf2bc8e13174f781f2a9323e125720e08c007c58166d6f31f660ca00e571"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U09-C",
+      "sourcePointer": "/rounds/18",
+      "passed": true,
+      "mathTeachingJudgment": "零事故概率及零公平保费，两方案唯一正概率状态财富100、效用10，严格偏好不成立；仅两短输出。",
+      "minutes": 4,
+      "actionMinutes": {
+        "probe": 0.75,
+        "bridge": 0.75,
+        "write": 1,
+        "freeze": 0.25,
+        "check": 1,
+        "return": 0.25
+      },
+      "actionWorkMinutes": {
+        "probe": 0.75,
+        "bridge": 0.5,
+        "write": 1,
+        "freeze": 0.25,
+        "check": 0.75,
+        "return": 0.25
+      },
+      "outputsCount": 2,
+      "roundCanonicalSHA256": "16062d28ccbf11be3e3308bcf7d9ba9b413422e854cccedf7646877d47c947e4",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/18/roles/bridge/payload",
+          "utf8SHA256": "90512b08f7af84baeb7e106dbb6f64f1ae5151cd2a0e9e293d234c396e2e6a05",
+          "canonicalSHA256": "b1a4c064e019bf1b94ff866ad4925b9b4de20bbf03f6693e3c0cf093dd0013f5"
+        },
+        "student": {
+          "jsonPointer": "/rounds/18/roles/student/payload",
+          "utf8SHA256": "b84dbeffb4237882feac2453fd3167b4c40ca57fc18084f4d415da8dcb5db856",
+          "canonicalSHA256": "99b80a3801252994b442cb777ff13fc8f35f44407d17ba88b02e0cbcc1bdcb7d"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/18/roles/answer/payload",
+          "utf8SHA256": "45ee5ce6d7b4ba99c6a7a67ce066cd245da6718049646a2fc6fdab8e109a5f09",
+          "canonicalSHA256": "f7190354430d441b227c2bde858f0f0f40f93bb357e9c1d48f5bb625b20cb166"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U10-A",
+      "sourcePointer": "/rounds/19",
+      "passed": true,
+      "mathTeachingJudgment": "共同局部C′=.6、I′=−2，必要两微分给斜率−.2/−.275；固定坐标和共同反应条件。",
+      "minutes": 8,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.0,
+        "return": 0.5
+      },
+      "outputsCount": 2,
+      "roundCanonicalSHA256": "fa654ccafa5b34fbefe5ee142d99335ff6078fc81fdb1b59c73d8ff876386d8d",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/19/roles/bridge/payload",
+          "utf8SHA256": "31a99042700d0f0b1bd6710c31c6e377ad32b685050df21bb42d11a6a5c84e89",
+          "canonicalSHA256": "6b1aa72fdf2b6cc68a3443a82c817095b6ed385631c1191005f518cc6b034552"
+        },
+        "student": {
+          "jsonPointer": "/rounds/19/roles/student/payload",
+          "utf8SHA256": "6d9d4c909e85e02ef9bb1b17f07950a3cbb17bbd15d4c7e813d0d5036a727090",
+          "canonicalSHA256": "35c4eb928a06ede5c86ca390e3fdc841b81381592edac5e35b4bbacdb7cf7479"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/19/roles/answer/payload",
+          "utf8SHA256": "1e96eaf9dfd1dcb6e3e5ebb8ae39be1350273e455cf474717db59ee7d874bba5",
+          "canonicalSHA256": "b7c577d5676a729b4a3ddff0df3079cbae1531b4972980845e7208c85e91ecca"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U10-B",
+      "sourcePointer": "/rounds/20",
+      "passed": true,
+      "mathTeachingJudgment": "非零局部斜率倒数−5/−40/11及绝对值排序翻转正确；独立坐标对照，不回填MIX原稿。",
+      "minutes": 8,
+      "actionMinutes": {
+        "probe": 1,
+        "bridge": 1.5,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.25,
+        "return": 0.5
+      },
+      "actionWorkMinutes": {
+        "probe": 1,
+        "bridge": 1.25,
+        "write": 2.5,
+        "freeze": 0.25,
+        "check": 2.0,
+        "return": 0.5
+      },
+      "outputsCount": 3,
+      "roundCanonicalSHA256": "ecbdf2ced546e3662dfcab1d1f7d2db5bf07a0b234068468eb445d1d06493646",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/20/roles/bridge/payload",
+          "utf8SHA256": "3021fa45b6338e45a10e448a93ee1bf1c30eb10f2f614133b2ac722b9d631cd6",
+          "canonicalSHA256": "25e01045c13a4a690ad90b5fdb6b8302aca8d2c136785c53cff9759251912897"
+        },
+        "student": {
+          "jsonPointer": "/rounds/20/roles/student/payload",
+          "utf8SHA256": "b45af912079eda351d42c0e1d1f460b68c94719fc573d914fc752b086deb3d85",
+          "canonicalSHA256": "5e42d213929608cc56695ad46487c1cbbad120315ca1a244e64fde9e4b0ab999"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/20/roles/answer/payload",
+          "utf8SHA256": "1f398ab7a12c6cbfb108278e265edaefc0370d9528a6d4e427c220b97dbcef55",
+          "canonicalSHA256": "b2eb63dc078d3eb20465e599e955a2c13fea62033ad95c205f724f16f63864ed"
+        }
+      },
+      "requiredFixes": []
+    },
+    {
+      "taskId": "R11-D20-U10-C",
+      "sourcePointer": "/rounds/21",
+      "passed": true,
+      "mathTeachingJudgment": "净题已定义c、b、T′；两局部斜率−.2/−.1375，b变化使只看税率结论失效；仅两短输出。",
+      "minutes": 4,
+      "actionMinutes": {
+        "probe": 0.75,
+        "bridge": 0.75,
+        "write": 1,
+        "freeze": 0.25,
+        "check": 1,
+        "return": 0.25
+      },
+      "actionWorkMinutes": {
+        "probe": 0.75,
+        "bridge": 0.5,
+        "write": 1,
+        "freeze": 0.25,
+        "check": 0.75,
+        "return": 0.25
+      },
+      "outputsCount": 2,
+      "roundCanonicalSHA256": "78cc8f6de48082fc7355c5247f23fd714ff25c4e7dbab271d97929fe45e0c2a1",
+      "roles": {
+        "bridge": {
+          "jsonPointer": "/rounds/21/roles/bridge/payload",
+          "utf8SHA256": "2a2fc4886a63acea8ee39ed8ee8feba7b8173f44de5d90eaeba11766efb68bed",
+          "canonicalSHA256": "be86ae864602b006376470c362d3b392598501751aaff82d7a5e98f50a70a6c1"
+        },
+        "student": {
+          "jsonPointer": "/rounds/21/roles/student/payload",
+          "utf8SHA256": "bf97c54dd3279be561ee245f747ad4c442ab8781924ac4f09461c3a435f37e77",
+          "canonicalSHA256": "5afc1884b072eb37f72194fa246d02d1d9a77194813629299f3d38824754afb4"
+        },
+        "answer": {
+          "jsonPointer": "/rounds/21/roles/answer/payload",
+          "utf8SHA256": "7279f1fc2ab12729bc9f1ef1b43515d7cc91b037364adbac15e55a17580fbec8",
+          "canonicalSHA256": "21347b1d9078e9af27bbb12967a56ef1eb12bdb6523c38532048d00d208e7231"
+        }
+      },
+      "requiredFixes": []
+    }
+  ],
+  "conclusion": "当前精确字节在上述内容与静态费用范围通过，发现的四项均已实际修正；无剩余内容必修。运行与整系统准入另审，未授开课。"
+}

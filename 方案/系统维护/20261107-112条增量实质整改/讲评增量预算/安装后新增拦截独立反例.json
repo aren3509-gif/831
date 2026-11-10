@@ -1,0 +1,133 @@
+{
+  "status": "当前新增块正常通过，三条限定内存反例均由对应检查拦截",
+  "verifierScriptSHA256": "bddba42ba32b366ae7f291a5eebe48e87fe0530eb4f7e972170e88bf8bc72aaa",
+  "extractedBlock": {
+    "firstLine": 45,
+    "lastLine": 85,
+    "ASTSHA256": "16083abee87995f95b91dc5e95826cf1c13089d7ea7c0cb08dd898b8ceecff79",
+    "executionBoundary": "只编译stage_rows到parser赋值之前的新增块；source只读内存cache，未运行核验脚本主流程、导入gate或施工脚本。"
+  },
+  "sourceSignatures": [
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "3f1b2164bc2327493f50027fda062a038b360a4084f1bf1a7e0f60cbaea98751"
+    },
+    {
+      "file": "方案/30天任务配置.json",
+      "sha256": "4c0428ee4acdc8e30654e95bf3afc60a35cde2f814b3e64883bcdf962b77a38c"
+    },
+    {
+      "file": "方案/30天带学规划.md",
+      "sha256": "6ce24078e1a9f93bb00de512e689c2042d99137c9b1a1a4884c03009bf5a0ee8"
+    },
+    {
+      "file": "资料/教学备课/教师使用入口.md",
+      "sha256": "b6593174c69e5bd8a58d1065635d56ba3e691553be0cf039c33317d0824d0f96"
+    },
+    {
+      "file": "资料/教学备课/本期教学覆盖与资源边界R5.json",
+      "sha256": "b0ef07607157a086b8bd2880119e9ec791813a5da5eb93a9ee417ce24d941f40"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/30日开场具体目标R5.json",
+      "sha256": "eaac5abd5e718cdb620d9625d4fdecd32c0dd0c12e0557264bdbd241d208991c"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "sha256": "41a4349cd548c0d42535e79455480d2809902d65beb30cc47446ab5672d4f0b9"
+    },
+    {
+      "file": "资料/教学备课/宏观课程实施候选.json",
+      "sha256": "371867a9ac07a07276b41ec034f5e4173126879d80262d5202626c5e42c09bbe"
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/系统问题与预防表.json",
+      "sha256": "18ae8b8c2ea9fe3067ab1a0aa579d36612ba76d0ab09cd9d815a9c34977952f6"
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/教师问题与预防表.json",
+      "sha256": "918c07f83864e09d8c039d424a93f8f4da02e0d66e791307bc9384ca0711ef09"
+    }
+  ],
+  "normalCurrent": {
+    "checkCount": 290,
+    "failedChecks": [],
+    "allPassed": true
+  },
+  "counterexamples": [
+    {
+      "case": "规划D6回旧279/4，总数仍300",
+      "inMemoryMutation": {
+        "file": "方案/30天带学规划.md",
+        "before": "| 6 | 280 | 2 | 15 | 3 | 开放冲击、失业与风险 |",
+        "after": "| 6 | 279 | 2 | 15 | 4 | 开放冲击、失业与风险 |"
+      },
+      "expectedRejection": "planning exact occupied day 6",
+      "result": {
+        "checkCount": 290,
+        "failedChecks": [
+          {
+            "check": "planning exact occupied day 6",
+            "detail": [
+              280.0,
+              2.0,
+              15,
+              3.0
+            ]
+          }
+        ],
+        "allPassed": false
+      },
+      "passed": true
+    },
+    {
+      "case": "必要单元配置minutes回旧16",
+      "inMemoryMutation": {
+        "file": "方案/30天任务配置.json",
+        "unitId": "R5-ABATEMENT-INSTITUTIONS",
+        "field": "minutes",
+        "before": 16.5,
+        "after": 16
+      },
+      "expectedRejection": "necessary exact cost R5-ABATEMENT-INSTITUTIONS",
+      "result": {
+        "checkCount": 290,
+        "failedChecks": [
+          {
+            "check": "necessary exact cost R5-ABATEMENT-INSTITUTIONS",
+            "detail": null
+          }
+        ],
+        "allPassed": false
+      },
+      "passed": true
+    },
+    {
+      "case": "教师入口退回旧长解唯一来源，保新总数",
+      "inMemoryMutation": {
+        "file": "资料/教学备课/教师使用入口.md",
+        "before": "全部原问从教师全量训练任务索引按scope取完整题面和所求；核答先按当前登记中本阶段的教师角色材料取用：有answerDeliverySourceRefs时发送其精练规范答卷；否则取该角色sourceRefs。53单元框架按当前登记已选的56次sourceRefs及具体步骤、当前日稿顺序给出；一般n只发本轮对应步骤，不把完整框架提前整包追加。规范答卷逐问审定R3.json保完整教师参考，不替代已排精练核答或把整份长解一次发给学生。净题、教师方法和答案分开；实际尝试后给规范答卷及框架。图按课堂图示实际取用.json与当轮材料实际展示、解释；最低费用组合图在early原问稿冻结并核答后占既有4分钟，不提前泄份额。图文件存在不算学生已看。",
+        "after": "全部原问从教师全量训练任务索引按scope取完整题面和所求；核答只取规范答卷逐问审定R3.json的该问唯一长解及框架，不取当前角色核答投影。",
+        "791_25Preserved": true
+      },
+      "expectedRejection": "teacher current answer route",
+      "result": {
+        "checkCount": 290,
+        "failedChecks": [
+          {
+            "check": "teacher current answer route",
+            "detail": null
+          }
+        ],
+        "allPassed": false
+      },
+      "passed": true
+    }
+  ],
+  "sourceFilesUnchanged": true,
+  "inMemoryOnly": true,
+  "otherOldChecksReexecuted": false,
+  "scopeLimit": "只验证新增拦截能力，不重审内容数学、5813原全量或长runtime；不宣称恢复通过。",
+  "O_B_written": false,
+  "studentFactsWritten": 0
+}

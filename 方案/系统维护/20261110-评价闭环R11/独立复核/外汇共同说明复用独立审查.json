@@ -1,0 +1,146 @@
+{
+  "reviewId": "R11-FX-SHARED-CARD-INDEPENDENT",
+  "reviewDate": "2026-11-10",
+  "reviewer": "/root/lesson_review，非设计作者",
+  "passed": true,
+  "requiredFixes": [],
+  "scope": "仅A03-L04/L05/L06各第一段EXPLAIN的实际正文/可见报价卡及新动作静态费用设计；24个精确源落点。不重审其他已批准正文，不冒施工或安装完成。",
+  "sourceBinding": {
+    "candidateFile": "方案/系统维护/20261110-评价闭环R11/容量设计/三课汇率条件卡复用-精确候选.json",
+    "candidateSHA256": "c127db85985004d9aaadfa1ec26f882b9bb0bc80772b1d4a99a3de9a4eece4c5",
+    "inputSourceHashes": {
+      "资料/教学备课/R5完整复验/非保护完整基线.json": "69c13349444a9c6405def6a72f4cb64506fa8730ab5fe3ba8e841838428b7a0b",
+      "资料/教学备课/宏观课程实施候选.json": "a81437e07344ad9b7ab3545e0f38fc428b98ea2957c3db4a65a7923bd8ba58b4",
+      "方案/课堂执行/已审课堂活动登记R5.json": "6d6ccfa754f79a0666325b18992e99858e5024bc6987b255a041d27928b66b89"
+    },
+    "sharedVisibleCardSHA256": "59866ccd196e39317ad48a00940df7275c9f52395b98c3218cdd766c758e29bd",
+    "firstTeachingSource": {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/34/teachingRounds/0/actualTeachingText",
+      "sha256": "da4de3584419291f40cb92216c1bf681dc9ca6c196881024ee90d77e3cd11e7b"
+    },
+    "firstCheckSourceValueSHA256": "62d2af8730fee1d38ff170ea487921c3c68ab5b93e5a252cac7e68d27f58c0d2"
+  },
+  "closedFinding": {
+    "id": "FX-01",
+    "originalProblem": "只有P/P*固定，q与e才同方向把充分条件错写成必要条件；两国相对价格变化时也可能同方向。",
+    "requiredCorrection": "P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。",
+    "verification": "作者已将可见卡、3段正文及所有实际patch镜像共16处同步；本报告绑定修后的最终候选。"
+  },
+  "items": [
+    {
+      "id": "R11-FX-CARD-L04",
+      "stageId": "R5-W-A03-L04-TEACH-01#EXPLAIN",
+      "passed": true,
+      "newTeacherTextSHA256": "fb2d0a0e270fc4555519756424ebe0d72848e9d17c7166c4e2cacb9fcf097211",
+      "patchesCanonicalSHA256": "a7b6a4b2ab58ead42cc75a5dd6bb5db73d13ba9426b1a090ae7d33e7e311cd9d",
+      "mathematicsAndTeaching": "采用标准L(i,Y)、短期两国价格与世界利率固定、纯NX(e)；增税降消费。浮动由货币约束定Y不变、NX补消费缺口而e降；固定e使NX不变，Y降且供币收缩。条件与L(Y−T)差异明确，不新增作图。",
+      "newActionTimeApproved": true,
+      "oldExplainMinutes": 3.0,
+      "approvedNewExplainMinutes": 2.25,
+      "staticDifference": 0.75,
+      "timeReason": "2.25分钟可作为已核L03两制度框架后的本题短解释点估：卡回指15秒、条件与增税30秒、浮动45秒、固定30秒、接手15秒。无需重新教坐标/IS/LM/报价，但本题传导链仍连续可见。",
+      "preservedGuidedTaskSHA256": "e8adc356d70370339d1401ef4754ccca04f6d15e081ae4247ce5479a1b093715",
+      "preservedTeacherKeySHA256": "9d2bad212305f0f84733451368afd18f84ab15b7fc240d611da70bd79de4ba57",
+      "preservedWriteMinutes": 2.5,
+      "preservedCheckMinutes": 1,
+      "priorCheck": "TEACH:W-A03-L03#R5-FULL-CHECK",
+      "transitiveFirstCheckVerified": "R5-W-A03-L02-TEACH-01",
+      "actualPriorCompletionClaim": false
+    },
+    {
+      "id": "R11-FX-CARD-L05",
+      "stageId": "R5-W-A03-L05-TEACH-01#EXPLAIN",
+      "passed": true,
+      "newTeacherTextSHA256": "c8ac91f6101342e4ba94c9108696278dc94ef2d0658030bba289035b937ab57d",
+      "patchesCanonicalSHA256": "87fecd3209643baccf81af0f5c85b8f1328698717775cb56e3221f766a4c4703",
+      "mathematicsAndTeaching": "偏好外国汽车令同一e的NX下降，不偷换保护贸易政策。浮动Y不变、汇率贬值抵消偏好冲击，最终NX不变；固定e时NX/Y下降、供币缩。两幅原问图的横纵轴、IS*/LM*移动与原核答一致。",
+      "newActionTimeApproved": true,
+      "oldExplainMinutes": 3.0,
+      "approvedNewExplainMinutes": 2.25,
+      "staticDifference": 0.75,
+      "timeReason": "2.25分钟可作为已核L03框架后的新冲击短解释点估：保持偏好与沿曲线调整区分，交代两图；实际作图仍在原5分钟WRITE，2分钟CHECK及原图不缩。",
+      "preservedGuidedTaskSHA256": "b4d14b50331115cf3c1da49eb281427990939baa94bf2f2c04fb70697da25502",
+      "preservedTeacherKeySHA256": "379d1b714a4a3fd2f8faff91019424fd6546165ad6eb78826cf314ed26bd1bfa",
+      "preservedWriteMinutes": 5,
+      "preservedCheckMinutes": 2,
+      "priorCheck": "TEACH:W-A03-L03#R5-FULL-CHECK",
+      "transitiveFirstCheckVerified": "R5-W-A03-L02-TEACH-01",
+      "actualPriorCompletionClaim": false
+    },
+    {
+      "id": "R11-FX-CARD-L06",
+      "stageId": "R5-W-A03-L06-TEACH-01#EXPLAIN",
+      "passed": true,
+      "newTeacherTextSHA256": "afcd7e07b2bac071738fca64ac94ec311716593fe34a0dedfc1f4eee26af860c",
+      "patchesCanonicalSHA256": "bad0f08d2b81201ff4e02dc1c07b9c854abf579473fcef80a9015c3fca59cd1b",
+      "mathematicsAndTeaching": "已知T40/i2/e10/Y260先给C130、I80、CF30；外汇出清求z−10，商品式求G20，货币式求m110，三式回代正确。z为参数负值，未暗改i数字口径；后轮政策目标保留。",
+      "newActionTimeApproved": true,
+      "oldExplainMinutes": 6.5,
+      "approvedNewExplainMinutes": 5.25,
+      "staticDifference": 1.25,
+      "timeReason": "5.25分钟覆盖给定/待求45秒、C/I/CF60秒、NX=CF求z60秒、G45秒、m45秒、三式复核45秒，加卡15秒；是具体代入与回代，未把推导转嫁给WRITE。",
+      "preservedGuidedTaskSHA256": "99c360d7afd914a4f75622dec45004f4648042701f93e293fa4981581365d710",
+      "preservedTeacherKeySHA256": "17ea6d4ecf0360b339005a18f8c4ec6ccee5ac4a6efc182021ad96d9e9890af1",
+      "preservedWriteMinutes": 2.5,
+      "preservedCheckMinutes": 1,
+      "priorCheck": "TEACH:W-A03-L02#R5-FULL-CHECK",
+      "transitiveFirstCheckVerified": "R5-W-A03-L02-TEACH-01",
+      "actualPriorCompletionClaim": false
+    }
+  ],
+  "definitionJudgment": "e为每单位本币可换外币，e升为本币升值；P/P*分别本外价格，eP/P*为本国产品相对外国产品价格。反向E=1/e限同一货币对同口径。修后条件判断正确。显示卡保留定义与单位，未用缩写代必要解释。",
+  "prerequisiteVerification": {
+    "readActualFirstTeachingAndKey": "/plans/34/teachingRounds/0",
+    "readPriorModelTeaching": "W-A03-L03现行两制度、报价及图坐标讲解与接手/核答",
+    "actualRegistryPathsVerified": true,
+    "L04L05": "本段→L03 FULL-CHECK→L02 FULL-CHECK→首教CHECK可达",
+    "L06": "本段→L02 FULL-CHECK→首教CHECK可达；另保A02-L02与数学工具既有前置",
+    "limit": "这些是必要真实核答链，静态可达不证明学生已学会。真实前置未核清不执行“已知词直接复用”；需有价补回。"
+  },
+  "exactPatchVerification": {
+    "allThreeInputFileSHA256Match": true,
+    "all24OldLeafValuesOrSHA256Match": true,
+    "sourceFirstTeachingLeafSHAMatch": true,
+    "allActionMinutesSumMatch": true,
+    "allGoalTotalsMatch": true,
+    "stagePrerequisitesExactlyMatchCandidate": true,
+    "scope": "本次验证设计patch落点/旧值与保留字段；实际施工后的登记、投影、开场、预算、封签仍由主控验证。"
+  },
+  "timeDecision": {
+    "approved": true,
+    "approvedExplainMinutes": [
+      2.25,
+      2.25,
+      5.25
+    ],
+    "totalStaticDifference": 2.75,
+    "measuredPersonalSaving": false,
+    "actualAvailableNewMinutes": 0,
+    "basis": "按已真实核清的报价与两制度框架后，本题条件、传导/计算、检查、接手动作逐项估计；没有从105字或旧预算残差换秒。原termDelivery已允许熟词复用，故不称删除了已证实的三次重复讲解实耗。",
+    "limits": [
+      "每段0.25分钟是显示和核本题单位的熟悉卡回指，不是从零逐字新教整卡；本题新条件和机制在后续动作另有时间。",
+      "新2.75为可采用的新流程静态设计差额，非个人实测节省；等待/交流/卡点照实计时，超耗不挤入WRITE/CHECK免费消化。",
+      "stageBudgetMinutes旧7.5/7.5/15系缓存错位；只按真实EXPLAIN的3→2.25、3→2.25、6.5→5.25计差，不另计缓存差。"
+    ]
+  },
+  "preservationBoundary": "原WRITE/FREEZE/CHECK、所有原输出、指导接手与完整独立稿身份、图冻结后对照时点不变。L04原题不要求图，不新增图；L05原两图及核答保原值。不得把讲解后的有提示作答升成独立或保持。",
+  "graphEvidence": [
+    {
+      "file": "资料/教学备课/图解库/宏观原问图/A03-L05-浮动.png",
+      "sha256": "3d8d00042334a2e70db637998b2592bce4a03524ed798f7aa24b8decbdf246ca",
+      "scope": "既有核答图链接可解析且未改；复用既有图审，本次不声称重新视觉验图或实际已向学生展示。"
+    },
+    {
+      "file": "资料/教学备课/图解库/宏观原问图/A03-L05-固定.png",
+      "sha256": "18e427f98df8810c9701ddd3caf3629183be323b3c097eef54d7beb6c332d75e",
+      "scope": "既有核答图链接可解析且未改；复用既有图审，本次不声称重新视觉验图或实际已向学生展示。"
+    }
+  ],
+  "notApproved": [
+    "整系统静态准入",
+    "实际安装完成",
+    "个人速度/学习效果",
+    "正式开课授权"
+  ]
+}

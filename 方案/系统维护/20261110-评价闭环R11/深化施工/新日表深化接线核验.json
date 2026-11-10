@@ -1,0 +1,988 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "branch": "B2",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "R5-FIRST:B2#ROUND",
+      "poolMinutes": 41.75,
+      "paidMinutes": 16,
+      "modelWaitMinutes": 1.5,
+      "closedCID": "SYNTHETIC:R11:B2",
+      "actualClockOccupied": 104.0
+    },
+    {
+      "branch": "B3",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "R5-FIRST:B3#CHECK",
+      "poolMinutes": 41.75,
+      "paidMinutes": 20,
+      "modelWaitMinutes": 2.5,
+      "closedCID": "SYNTHETIC:R11:B3",
+      "actualClockOccupied": 122.5
+    },
+    {
+      "branch": "T03-CHAIN",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "poolMinutes": 37.25,
+      "paidMinutes": 16,
+      "modelWaitMinutes": 1.5,
+      "closedCID": "SYNTHETIC:R11:T03-CHAIN",
+      "actualClockOccupied": 83.75
+    },
+    {
+      "branch": "T04-FIXED",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "poolMinutes": 37.25,
+      "paidMinutes": 16,
+      "modelWaitMinutes": 1.5,
+      "closedCID": "SYNTHETIC:R11:T04-FIXED",
+      "actualClockOccupied": 105.25
+    },
+    {
+      "branch": "H02-A",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "R5-W-M05-L06-TEACH-02",
+      "poolMinutes": 29.75,
+      "paidMinutes": 8,
+      "modelWaitMinutes": 0.5,
+      "closedCID": "SYNTHETIC:R11:H02-A",
+      "actualClockOccupied": 192.25
+    },
+    {
+      "branch": "H02-B",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "R5-W-M05-L06-TEACH-02",
+      "poolMinutes": 29.75,
+      "paidMinutes": 12,
+      "modelWaitMinutes": 0.5,
+      "closedCID": "SYNTHETIC:R11:H02-B",
+      "actualClockOccupied": 196.25
+    },
+    {
+      "branch": "H02-C",
+      "onePhotoContainsTwoGraphs": false,
+      "origin": "R5-W-M05-L06-TEACH-02",
+      "poolMinutes": 29.75,
+      "paidMinutes": 20,
+      "modelWaitMinutes": 0.5,
+      "closedCID": "SYNTHETIC:R11:H02-C",
+      "actualClockOccupied": 204.25
+    }
+  ],
+  "tests": [
+    {
+      "test": "B2:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "B2:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "B2:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "B2:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "B2:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "B2:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "B2:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "B2:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "B2:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "B2:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "B2:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "B2:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "关闭审单没有准确指向本CID新局部稿的版本、内容和真实消息；原整稿不能顶替"
+    },
+    {
+      "test": "B2:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "B2:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B2:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "B3:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "B3:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "B3:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "B3:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "B3:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "B3:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "B3:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "B3:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "B3:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "B3:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "B3:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "关闭审单没有准确指向本CID新局部稿的版本、内容和真实消息；原整稿不能顶替"
+    },
+    {
+      "test": "B3:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "B3:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "B3:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03第二轮此前真实第一轮付费CHECK已核",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "T03-CHAIN:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "T03-CHAIN:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "T03-CHAIN:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "T03-CHAIN:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "T03-CHAIN:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "T03-CHAIN:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "T03-CHAIN:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "T03-CHAIN:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "T03-CHAIN:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "T03-CHAIN:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "T03-CHAIN:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "T03-CHAIN:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "当前GOAL关闭的局部稿未由本CID修写/核答/返回各动作最后真实产物共同定位"
+    },
+    {
+      "test": "T03-CHAIN:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "T03-CHAIN:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03-CHAIN:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T03第二轮恢复可由原已付核答合同重核",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "T04-FIXED:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "T04-FIXED:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "T04-FIXED:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "T04-FIXED:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "T04-FIXED:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "T04-FIXED:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "T04-FIXED:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "T04-FIXED:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "T04-FIXED:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "T04-FIXED:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "T04-FIXED:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "T04-FIXED:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "当前GOAL关闭的局部稿未由本CID修写/核答/返回各动作最后真实产物共同定位"
+    },
+    {
+      "test": "T04-FIXED:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "T04-FIXED:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "T04-FIXED:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "H02-A:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "H02-A:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "H02-A:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "H02-A:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "H02-A:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "H02-A:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "H02-A:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "H02-A:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "H02-A:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "H02-A:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "H02-A:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "关闭审单没有准确指向本CID新局部稿的版本、内容和真实消息；原整稿不能顶替"
+    },
+    {
+      "test": "H02-A:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "H02-A:缺新图拒关闭",
+      "passed": true,
+      "detail": "R11深化：H02新稿必须有两图实际区域及各自核答，一张照片可含两图"
+    },
+    {
+      "test": "H02-A:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-A:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "H02-B:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "H02-B:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "H02-B:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "H02-B:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "H02-B:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "H02-B:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "H02-B:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "H02-B:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "H02-B:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "H02-B:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "H02-B:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "关闭审单没有准确指向本CID新局部稿的版本、内容和真实消息；原整稿不能顶替"
+    },
+    {
+      "test": "H02-B:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "H02-B:缺新图拒关闭",
+      "passed": true,
+      "detail": "R11深化：H02新稿必须有两图实际区域及各自核答，一张照片可含两图"
+    },
+    {
+      "test": "H02-B:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-B:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:缺一个R11材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "H02-C:混材料不回退旧门",
+      "passed": true,
+      "detail": "R11深化：R11材料集合混入/缺项/跨分支或origin不符"
+    },
+    {
+      "test": "H02-C:把全链改0.8分钟拒预约",
+      "passed": true,
+      "detail": "R11深化：已审动作/顺序/费用被改"
+    },
+    {
+      "test": "H02-C:换未来槽拒预约",
+      "passed": true,
+      "detail": "R11深化：分支插入日/来源/费用不符"
+    },
+    {
+      "test": "H02-C:余额不足拒预约",
+      "passed": true,
+      "detail": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "test": "H02-C:真实原register",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:未付检查拒后续",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "H02-C:实付:inspect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:错CID拒语义",
+      "passed": true,
+      "detail": "R11深化：语义审单未绑定当前原稿/费用/CID"
+    },
+    {
+      "test": "H02-C:假定位计时拒语义",
+      "passed": true,
+      "detail": "R11深化：定位计时/边界不符"
+    },
+    {
+      "test": "H02-C:假原文拒审因",
+      "passed": true,
+      "detail": "R11深化：审因文字引用与原稿不符"
+    },
+    {
+      "test": "H02-C:拒用退未开始且检查保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:净题未交不提前核答",
+      "passed": true,
+      "detail": "先完成并计时前一动作片段，不能先核答后写作\n缺实际冻结原稿/附件及版本\n冻结内容指纹缺失或与原文/附件不一致\n须先判读实际意图：final/help/draft/critique\n缺实际学生消息或附件，不能凭教师代填提交意图\n意图判读未绑定本条真实消息及具体理由\n缺实际原话或附件判读依据\n只冻结了半稿/求助，尚非最终提交；不得释放完整核答\n最终提交判读未绑定该条真实消息与这份具体原稿\n局部回补稿未绑定本次续接、原断点和准确局部输出\n局部原稿未与本次实际写作/保存边界相同，不能借旧整题稿\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作\n先完成并计时前一动作片段，不能先核答后写作"
+    },
+    {
+      "test": "H02-C:未展示两实际图拒结束桥",
+      "passed": true,
+      "detail": "R11深化：C桥须按实际图顺序展示并解释，两图未显不能结束桥"
+    },
+    {
+      "test": "H02-C:实付:bridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:实付:write",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:实付:freeze",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:原冻结接口",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:实付:check",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:实付:return",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:漏输出拒关闭",
+      "passed": true,
+      "detail": "R11深化：完整原目标输出必须逐项实核，不能只核原失败小片"
+    },
+    {
+      "test": "H02-C:旧稿拒冒新稿",
+      "passed": true,
+      "detail": "关闭审单没有准确指向本CID新局部稿的版本、内容和真实消息；原整稿不能顶替"
+    },
+    {
+      "test": "H02-C:原稿漂移拒关闭",
+      "passed": true,
+      "detail": "R11深化：冻结内容指纹缺失或与原文/附件不一致；最终提交判读未绑定该条真实消息与这份具体原稿"
+    },
+    {
+      "test": "H02-C:缺新图拒关闭",
+      "passed": true,
+      "detail": "R11深化：H02新稿必须有两图实际区域及各自核答，一张照片可含两图"
+    },
+    {
+      "test": "H02-C:原close实闭",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:原稿历史保真",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "H02-C:预约归零，真实等待实付或未耗按原边界释放",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "identity": "用候选真实日表与现役课堂算法；合成稿/授权/时间，不写真实学生事实",
+  "registrySHA256": "f1ea9ab6f4934bc5bf4d8cf63c810b43cce3ae9bba8cc431cf02728db5b0e6b7",
+  "packageSHA256": "a79e2aa74f71f35218ec70783f0088a0a8ee83374e1eec940200a14da1c5fa5b",
+  "fixtureSHA256": "df51cc197e21a8e7ba7981317a809fd197461d7d51e59d22e819d07498033f94",
+  "formalFactsWritten": false
+}

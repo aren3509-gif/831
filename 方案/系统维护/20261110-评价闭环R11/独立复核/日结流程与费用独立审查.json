@@ -1,0 +1,77 @@
+{
+  "reviewId": "R11-DAY-CLOSE-INDEPENDENT-20261110",
+  "reviewer": "非作者独立审查 /root/lesson_review",
+  "passed": true,
+  "status": "approved-limited-process-and-static-estimate",
+  "requiredFixes": [],
+  "sourceSHA256": "9235e060d44faaa7ab82af98ec986a079ece09825cbbdc2d3374b9d8e8b4b6c2",
+  "testScriptSHA256": "a7f0a14eccb75df615d27afce943c24ce35e68ecb1b02cc279909e9048565efc",
+  "testReportSHA256": "6a489ae1a5f7e7c0cf97f3f106195b5254624c1c17ac5245fcc984fb26deecad",
+  "designReportSHA256": "b6f4ef56cf82ff0e152bf20bad9902309f509a539d25b979221e2d90992bc751",
+  "scope": "只批准所绑日结纯回执与原可信close包装流程及普通0.5/首日1.75分钟的新静态费用点估；不是正式安装、全系统准入、个人用时实测、350分钟整轮压力或正式开课批准。",
+  "resolvedFindings": [
+    {
+      "id": "DC01",
+      "status": "fixed-verified",
+      "evidence": "任务核答复用当前多目标/原deliveryRound核验，普通核答绑定task/attempt/精确稿及全部输出并调用原对话合同；缺核答不由complete标签清欠，跨日同规则。闭合补救只引用原可信close及就绪记录，不重写首次。"
+    },
+    {
+      "id": "DC02",
+      "status": "fixed-verified",
+      "evidence": "保护卷调用check_protected_paper_final，综合卷assessmentSessions调用check_mixed_completion；冻结或complete标签缺原稿仍待核。原校验通过后的跨日PAPER/MIXED可解除；独立最小反例已翻转为正确行为。"
+    },
+    {
+      "id": "DC03",
+      "status": "fixed-verified",
+      "evidence": "validate_close保完整已知欠项各字段；未解对象原样延续，同ID当前事实仅留一层sourcePending。独立连续两轮build验证未解债条目字节不膨胀。"
+    },
+    {
+      "id": "DC04",
+      "status": "fixed-verified",
+      "evidence": "有欠项nextStart指完整保留项；无欠项须真实登记stage/task或第30天终点，仍需教师明确理由。它只记录下一起点，不授权绕过次日/先修门。"
+    },
+    {
+      "id": "DC05",
+      "status": "fixed-verified",
+      "evidence": "时间债按原事实摘要及原结算历史review ID销欠，单独清空容器不够；checkpoint按原摘要，须真实阶段/核答或同断点closed补救。独立验证无结算历史时两类债保留、对应历史存在才解除。"
+    }
+  ],
+  "processAssessment": {
+    "pureView": true,
+    "noLearningCredit": true,
+    "snapshotRecheck": "回执绑定runtime对象与源字节；包装在原close前重读并比较锁内运行快照，已closed明确拒绝。",
+    "trustedBoundary": "沿用原clock-close-day可信入口的授权/CAS/锁，未新增绕过入口。31项含原close最后30秒及事实保真、快照漂移；不将该局部测试宣称全部正式事务已验。",
+    "teacherDisplay": "无欠项可读摘要和下一起点；有欠项切逐项审阅并真实计时，不要求半分钟看完后台全部凭证。"
+  },
+  "validation": {
+    "authorBoundaryTestsRead": 31,
+    "allPassedAndSourceBound": true,
+    "independentDifferenceProbe": {
+      "pureBuildInputUnchanged": true,
+      "validPaperAndMixedCarriedItemsClear": true,
+      "missingSettlementHistoryKeepsDebts": true,
+      "unchangedPendingStableAcrossDays": true,
+      "matchingSettlementHistoriesClearDebts": true
+    },
+    "reranAuthorWholeSuite": false
+  },
+  "staticClosingEstimateApproved": true,
+  "ordinaryClosingMinutes": 0.5,
+  "firstDayClosingMinutes": 1.75,
+  "newThirtyDayClosingMinutes": 16.25,
+  "priorThirtyDayClosingMinutes": 23.75,
+  "staticDesignDifferenceMinutes": 7.5,
+  "estimateJudgment": "无新增核答、无复杂欠项且实际交流不延长时，10秒生成与读摘要、15秒教师确认下一起点及一句收束、5秒真实封存读回，共30秒可作合理静态点估。首日另保1.25分钟余量。不是证明旧流程每天重复抄录15秒，也不是实测节省。",
+  "measuredPersonalSeconds": null,
+  "provenActualSavedMinutes": null,
+  "capacityApprovalBoundary": "仅同意实现整合后采用新静态费用；当前是否已安装及公共池增加须主控按实际登记重排并复核。不能因距350差4.75而倒推收费，也不能据7.5设计差声称任意异常可容纳。",
+  "operationalLimits": [
+    "新增核答、追补稿件、多项欠项、交流、计算或本地等待超过正常点估时必须全部照时钟计入，不得截断或课后隐形完成。",
+    "原首次稿/核答/尝试/保护卷和混合卷事实保留；回执只引用和提示，不替代原教学核答。",
+    "安装后仍需核真实入口及当前源清单/准入，未开课状态不产生日结。"
+  ],
+  "formalFilesWritten": false,
+  "studentFactsCreated": 0,
+  "formalTeachingAuthorized": false,
+  "systemFullAdmissionGranted": false
+}

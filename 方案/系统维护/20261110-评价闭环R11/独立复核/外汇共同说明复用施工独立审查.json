@@ -1,0 +1,85 @@
+{
+  "reviewId": "R11-FX-PURE-TRANSFORM-INDEPENDENT",
+  "reviewDate": "2026-11-10",
+  "reviewer": "/root/lesson_review，非施工作者",
+  "passed": true,
+  "pureTransformApproved": true,
+  "releaseReady": false,
+  "requiredFixes": [],
+  "scope": "只批准当前纯变换代码在343逻辑前态上的精确源与登记差分，主控另补本轮内容审查绑定并统一投影封签；本附件不更改原5331正文/费用报告。",
+  "bindings": {
+    "implementation": {
+      "file": "方案/系统维护/20261110-评价闭环R11/外汇施工/纯变换.py",
+      "sha256": "b67b0c2eda912ace8980e2f5d8d362ba2763b51b3af8f3601bac9a8db276dc77"
+    },
+    "authorTestScript": {
+      "file": "方案/系统维护/20261110-评价闭环R11/外汇施工/纯变换自验.py",
+      "sha256": "cab8765f26346f43f3fa5fd99d4b74a9a6b444f06583e7bf3464959b19ba9de6"
+    },
+    "authorReport": {
+      "file": "方案/系统维护/20261110-评价闭环R11/外汇施工/纯变换自验.json",
+      "sha256": "6540421cb1b42866164d6e9b882de0dc7f10ab798f77e524bbe24116f4278a12"
+    },
+    "contentApproval": {
+      "file": "方案/系统维护/20261110-评价闭环R11/独立复核/外汇共同说明复用独立审查.json",
+      "sha256": "5331bc278b9791b639f093b7ed17c87bfc759efde84432944ddef3af413c8994"
+    },
+    "design": {
+      "file": "方案/系统维护/20261110-评价闭环R11/容量设计/三课汇率条件卡复用-精确候选.json",
+      "sha256": "c127db85985004d9aaadfa1ec26f882b9bb0bc80772b1d4a99a3de9a4eece4c5"
+    },
+    "registryBeforeSHA256": "6d6ccfa754f79a0666325b18992e99858e5024bc6987b255a041d27928b66b89",
+    "sourceBeforeHashes": {
+      "资料/教学备课/宏观课程实施候选.json": "a81437e07344ad9b7ab3545e0f38fc428b98ea2957c3db4a65a7923bd8ba58b4",
+      "资料/教学备课/R5完整复验/非保护完整基线.json": "69c13349444a9c6405def6a72f4cb64506fa8730ab5fe3ba8e841838428b7a0b"
+    },
+    "sourceAfterHashes": {
+      "资料/教学备课/宏观课程实施候选.json": "c704703f5c6dc85db31fc32b6398a12e2b6bf5c175839528acc6e8a9a40c2119",
+      "资料/教学备课/R5完整复验/非保护完整基线.json": "30aaac0ab6264fa948f3ced86e1b8339c5330cead463437804f43352406d319c"
+    }
+  },
+  "independentChecks": {
+    "constructActuallyReplayedInMemory": true,
+    "inputImmutable": true,
+    "sourceReferenceObjectsRebound": 2740,
+    "registryChangedReferenceLeavesIndividuallyVerified": 2770,
+    "baselineChangedReferenceLeavesIndividuallyVerified": 2,
+    "referenceCheck": "每个变化的SHA字段均定位真实file引用，旧整文件签名须等于实际输入；局部valueSHA须等于旧指针值，新签名和值须等于真实输出，未采用全局剥离所有SHA后比较代替核验。",
+    "nonReferenceRegistryDiff": "恰3宿主分钟、3EXPLAIN分钟、3同字payload新增、2readSourceHashes；其余登记字段不变。",
+    "nonReferenceSourceDiff": "24已批准落点+3宿主预算/执行镜像同步及旧budget完整历史保存。缓存旧费用不另计节省。",
+    "preservation": "实际源与登记逐叶比较，其他正文、接手、核答、WRITE/FREEZE/CHECK阶段及分钟、图引用、原输出、学习任务与路线均不变。",
+    "releasePayloadExact": "3份teachingTextForDelivery与c127设计对应newTeacherText同字，sourceRefs/teachingDeliverySourceRefs仍指本轮实际段落。",
+    "negativeRebindingTests": [
+      {
+        "mutation": "sha256",
+        "rejected": true,
+        "reason": "现役来源原签名不符：资料/教学备课/R5完整复验/非保护完整基线.json"
+      },
+      {
+        "mutation": "valueSHA256",
+        "rejected": true,
+        "reason": "现役来源原局部值不符：资料/教学备课/R5完整复验/非保护完整基线.json"
+      }
+    ]
+  },
+  "mandatoryIntegrationRequirements": [
+    {
+      "id": "FX-INTEGRATION-01",
+      "blockingBeforeRelease": true,
+      "finding": "纯变换保留3份material旧reviewEvidence，尚不含本轮新正文批准；旧R5审查不能独自授权新正文释放。",
+      "requiredAction": "主控对construct返回reg中的3份teacher-guided-goal材料，将旧reviewEvidence原样存历史；当前reviewEvidence精确绑定原5331报告路径/SHA、对应/items/0/1/2及项值SHA、新正文原文SHA、construct后sourceRefs/teachingDeliverySourceRefs。可附本施工附件路径/SHA。不得改原释放策略、冻结保护或凭据内容。"
+    },
+    {
+      "id": "FX-INTEGRATION-02",
+      "blockingBeforeRelease": true,
+      "requiredAction": "调用前核design c127…及原批准5331…精确字节；construct后主控统一重排和投影，核实际教学材料/正文同字、冻结核答/图时点保留、日预算守恒及其他受改源消费者重封。不要以本函数只改两源即称全部外层依赖闭合。"
+    }
+  ],
+  "timeBoundary": "只接受原独审2.25/2.25/5.25及合计2.75新静态点估；无实测节省、无额外缓存差额。",
+  "notApproved": [
+    "现阶段直接释放新材料",
+    "主控最终集成/安装已成功",
+    "整系统准入",
+    "正式开课"
+  ]
+}

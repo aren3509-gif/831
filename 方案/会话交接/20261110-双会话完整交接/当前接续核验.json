@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "当前版本与规则登记配置状态一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "本版整体准备通过且已知准备缺陷为空",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "当前批准来源实际全部匹配",
+      "passed": true,
+      "detail": {
+        "count": 658,
+        "drift": []
+      }
+    },
+    {
+      "name": "安装清单属于同一当前版本",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "同批整版非作者审查通过并绑定安装回执",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "同批装后实物验收通过且精确绑定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "本版全部安装实物仍是批准字节",
+      "passed": true,
+      "detail": {
+        "files": 126,
+        "drift": []
+      }
+    },
+    {
+      "name": "未开课时只因尚未开始而拒释放",
+      "passed": true,
+      "detail": {
+        "allowed": false,
+        "reasons": [
+          "正式学习尚未开始；不自动建立日期和学习结果"
+        ],
+        "readOnly": true,
+        "studentFactsWritten": 0,
+        "limit": "自动检查只拦明确规则与字节/归属冲突；表达、数学与时间估计仍需真实内容审查和课堂实测。未接到登记的自由输出不受此程序自动拦截，教师仍须执行发送前审查。"
+      }
+    },
+    {
+      "name": "未开课控制不设日期和日号",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "executionVersion": "831-R11-20261110",
+  "formalStarted": false,
+  "studentFactsWritten": false,
+  "recoveryPerformed": false,
+  "boundary": "只读当前准备及正式门。个人速度、保持、迁移、成绩未知；不授开课、不恢复。",
+  "currentEvidence": {
+    "installation": "方案/系统维护/20261110-评价闭环R11/R11安装实际读回.json",
+    "review": "方案/系统维护/20261110-评价闭环R11/独立复核/R11冻结实物独立审查.json",
+    "actual": "方案/系统维护/20261110-评价闭环R11/R11装后实物核验.json"
+  }
+}

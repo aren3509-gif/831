@@ -1,0 +1,191 @@
+{
+  "status": "pass",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "high",
+  "sourceRegistrySHA256": "46d974e0c62db404f3c68edb20f5b91dd80e11d3c8a1fa89a8858e8e4364c66c",
+  "sourceConfigSHA256": "8538d4dc86ccdaf9ca6ada0eaf08b9496d5d097aca9a26fd58279479c4ed80b8",
+  "gateSHA256": "b38075ac47580e790613ffe0c88b05c4088a466c218c595a47158db6f1b967d9",
+  "helperSHA256": "7045f12dc09912c137267ae34ba5e6a4f4fa6eb3b34d1949a492465b2bfdeffe",
+  "sourceToolSHA256": "507ea116c937231cd1d9d5274701c38537555360d4c6b9bbfe4f65deeae514a9",
+  "toolImplementationSHA256": "6e5dd9906fe01f1afc85d77a7da1dd45eaf2f09640f77ccfa7b66b916969930f",
+  "failures": [],
+  "checks": [
+    {
+      "case": "真实inspect_current读取模拟控制及原始当前登记",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "case": "G1讲解当前门准入",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "拒绝1：当前冻结后尚未付CHECK，不能0费发答案",
+      "passed": true,
+      "detail": [
+        "请求分钟低于已审阶段剩余分钟，不能临时改价绕过预算"
+      ],
+      "expectedAllowed": false,
+      "observedAllowed": false
+    },
+    {
+      "case": "G1冻结后有价CHECK准入",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G1实际付核答后记录本次评估",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "正常首轮写冻核后后轮释放",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G1讲解当前门准入",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G1冻结后有价CHECK准入",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G1实际付核答后记录本次评估",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "错误首轮阻止后轮",
+      "passed": true,
+      "detail": [
+        "缺真实正式前置：TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "前轮GOAL缺真实核清的CHECK及逐输出评估，完成标签不能解锁：TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "当前GOAL缺唯一已闭合的真实局部恢复链：TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED"
+      ],
+      "expectedAllowed": false,
+      "observedAllowed": false
+    },
+    {
+      "case": "拒绝2：本CID从未产出的幽灵稿不得公开close",
+      "passed": true,
+      "detail": "当前GOAL关闭的局部稿未由本CID修写/核答/返回各动作最后真实产物共同定位"
+    },
+    {
+      "case": "公开close实际关闭且保原错误冻结稿",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "有价回补公开close后后轮释放",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G2讲解当前门准入",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G2冻结后有价CHECK准入",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "G2实际付核答后记录本次评估",
+      "passed": true,
+      "detail": [],
+      "expectedAllowed": true,
+      "observedAllowed": true
+    },
+    {
+      "case": "CAS最终读回等于内存",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "case": "当前真实宿主槽只付本CID三分钟",
+      "passed": true,
+      "detail": {
+        "slot": "TOOL:T03.base:product-quotient#CURRENT-STUDENT-FEEDBACK-RESERVE",
+        "capacity": 8.0,
+        "spent": 3.0
+      }
+    }
+  ],
+  "fictionOnly": true,
+  "formalWritten": false,
+  "O_written": false,
+  "realRuntimeBeforeSHA256": "1f3f85d9f52c9582fdc8806c25b08383b8ccb49a1470b1896079d84121b83264",
+  "limits": [
+    "模拟开课/外部准备批准与前置均明确FICTION；不启动正式课程，不授学生正确或掌握。",
+    "正常TEACH/CHECK的发送/数学评估由可信教师经CAS记账；公开操作用于真实写/冻及有价回补begin/finish/close。",
+    "只跑PRODUCT两GOAL及局部修复，另两拒绝；未重跑全旧192例。"
+  ],
+  "currentBudget": {
+    "timeBasis": "occupied-wall-clock-v1",
+    "fixed": 8402.0,
+    "openingClosing": 63.0,
+    "necessaryRest": 450,
+    "extraRepairAndWait": 85.0,
+    "includedHostFeedback": 382.0,
+    "hostFeedbackNotAddedAgain": true,
+    "totalOccupied": 9000
+  },
+  "continuationId": "FICTION:FINAL-CURRENT:PRODUCT-LOCAL",
+  "continuationStatus": "closed",
+  "slotId": "TOOL:T03.base:product-quotient#CURRENT-STUDENT-FEEDBACK-RESERVE",
+  "slotCapacity": 8.0,
+  "actualSlotSpent": 3.0,
+  "finalRuntimeSHA256": "2144ae57c17d7e436c9e27a8aa6cc27405a339a0f761c4244b351d3c901e10a3",
+  "finalSpent": {
+    "3": 30.0
+  },
+  "normalCaseWasSeparateFictionBranch": true,
+  "realRuntimeAfterSHA256": "1f3f85d9f52c9582fdc8806c25b08383b8ccb49a1470b1896079d84121b83264",
+  "realRuntimeUnchanged": true,
+  "currentOInputBytesUnchanged": true,
+  "assertions": 18,
+  "persistedCASReadback": {
+    "beforeCloseRuntimeSHA256": "cde166a4a9a96c40b6a5877a6f4c40acda9359a1f79ca9f2aa1f19283006a0e2",
+    "beforeCloseRecoveryRevision": 18,
+    "afterPublicCloseRuntimeSHA256": "a1792217520257f579bd2e105d621c45bf20f31fda3171246d5536affde78500",
+    "afterPublicCloseRecoveryRevision": 19,
+    "finalRuntimeSHA256": "2144ae57c17d7e436c9e27a8aa6cc27405a339a0f761c4244b351d3c901e10a3",
+    "finalRecoveryRevision": 25,
+    "productionDerivedSourceBinding": {
+      "learningTaskId": "R5-TOOL:T03.base:product-quotient#GOAL-1",
+      "checkStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "sourceConfigSHA256": "8538d4dc86ccdaf9ca6ada0eaf08b9496d5d097aca9a26fd58279479c4ed80b8",
+      "attemptId": "WRITE:fc2e2b85e57042f9832fbc031f665f18",
+      "draftVersionId": "FICTION:FINAL:G1:True",
+      "draftContentSHA256": "48c6728e36b97dae46218360fcdc236be6569d7aee370580e8e76d23b4427a35"
+    },
+    "normalAndWrongBranchesExplicitlySeparate": true,
+    "productionGateAndHelperNotMonkeyPatched": true
+  }
+}

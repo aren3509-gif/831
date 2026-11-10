@@ -1,0 +1,1881 @@
+{
+  "status": "当前831条件执行方案；仅在所列真实触发和未占用槽条件满足时执行，不表示已有欠账或学生失误。原322日表仍按当前配置；实际触发后的置换必须逐项记账。",
+  "sourceConfigSha256": "c3859a3e88f9c7fd0617ba50367d95d9e445e991cfb3018b3f73779c06796b55",
+  "sourceStudentQuestionSha256": "13efd92715200093f6aa5d347a8cf469d2b783dfb653d12fdd92fdac4402dddc",
+  "planBinding": "全部槽位依据当前323配置：原322固定8295保留，末日新增完整变式19后固定8314、普通机动86；第29日固定280、普通机动0，第30日固定275、普通机动5。D2/D29的15/28/35条件槽不变；未采备选不得自动执行。",
+  "transactionRequiredFields": [
+    "未完具体段及输出",
+    "已用真实分钟",
+    "剩余点估及依据",
+    "下一槽位/待排原因",
+    "置换且尚未开始的活动",
+    "真实依赖阻断",
+    "失败后的具体去向"
+  ],
+  "scenarios": [
+    {
+      "id": "R4-SIM-D1-RETURN",
+      "status": "条件演练，不是实际欠账或学生失误记录",
+      "trigger": "仅在未来真实课堂发生首日预算关系、全域最优依据或读图未闭合时启用。当前实际仍为课前最后接手未答，不预填本演练发生。",
+      "originalActivityOwners": [
+        "TOOL:T02.base:budget",
+        "TEACH:W-M01-L01"
+      ],
+      "beforeCarryingOver": "先核当日实际剩余和已发生补救；仍有足够分钟完成当前完整小目标时先在当日接回，不仅因一句卡顿便自动延到次日。本演练仅说明日末真实仍未闭合时的可用位置。",
+      "branchA": {
+        "trigger": "日1最后实际断点仍是A1：数量怎样变成两笔费用及预算关系；此前正确算术直接引用。",
+        "debtId": "DEBT:R4-D1-A1",
+        "unfinishedSegment": "首课教师执行稿-R3.md#A1；只补预算对象/单位/可行关系，不称完成最优购买题或整课。",
+        "minimumCompleteTask": "保留4.1(a)完整原题，当前只交两笔费用及总额与1美元的关系、两数量非负、以及为什么该关系只说明付得起而尚未说明最喜欢。",
+        "studentPacket": {
+          "source": "资料/教学备课/首段/净题面/尼克尔森4.1a.json#/fullQuestion",
+          "fullQuestion": [
+            {
+              "type": "p",
+              "text": "尼克尔森《微观经济理论 基本原理与扩展》第12版，练习4.1(a)。三年级学生保罗每天在学校用午餐，他只喜欢奶油小蛋糕t和苏打水s，从中得到的效用为$U(t,s)=\\sqrt{ts}$。"
+            },
+            {
+              "type": "p",
+              "text": "如果每份奶油小蛋糕0.1美元、每杯苏打水0.25美元，为使效用最大化，保罗应如何将妈妈给他的1美元伙食费分配在这两种食品上？"
+            },
+            {
+              "type": "note",
+              "text": "这里按份量计算：半份蛋糕记作t=0.5；购买量不能为负。允许买部分份量是这份解答采用的解释，原题没有单独写这条规定。这里只做原(a)问，(b)问另按原课程安排。"
+            }
+          ],
+          "currentTask": "这次只完成预算这一段：写出t份蛋糕和s杯饮料各花多少钱，两笔相加与1美元有什么关系，并说明这一步已经说明什么、还没有说明什么。"
+        },
+        "teacherResponseAfterAttempt": "核0.1t+0.25s≤1、t,s≥0及美元单位；若卡半份只用0.5代回单价×数量；若把≤先写成=，先分可行条件与尚待证明的最优预算用尽。回原预算行让学生接手，不加全科测试。",
+        "slot": {
+          "day": 2,
+          "position": "开场5分钟后、TOOL:T02.base:parameter之前",
+          "funding": "第2日必要补救15分钟；须核当天这15分钟尚未使用或被其他更早必要补救占用。",
+          "pointMinutes": 15,
+          "parts": {
+            "teacherGapRepair": 4,
+            "studentConnectedAttempt": 7,
+            "checkAndReturn": 4
+          },
+          "displacedUnstartedActivityIds": [],
+          "dailyArithmetic": "278.25原固定 + 5开结 + 15本补救 + 0其余可用补救 + 1.75机动 = 300",
+          "notGuarantee": "15只是本小目标点估；没有完整接手证据不以到钟判通过。"
+        },
+        "configDependencyClosureAuditOnly": {
+          "count": 317,
+          "notAutomaticFreeze": true,
+          "meaning": "配置依赖的传递闭包只是需要诊断的候选影响集合，混有课程编排关系；不是317项都由本题预算语义构成数学硬前置，不得据此冻结全科。",
+          "activities": [
+            {
+              "activityId": "BRIDGE:FIN-SYSTEM-2",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "FULL:W-A01-L09",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "PREVIEW:index-2018-micro-1:scope-1",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "TEACH:W-A01-L06",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "TEACH:W-A01-L08",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "TEACH:W-A01-L09",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "TEACH:W-M01-L01",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "TOOL:T08.base:powers",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-1:early",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "CHECK:index-2026-macro-1",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-1:early",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-macro-1",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "TEACH:W-M04-L01",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "TOOL:T02.base:parameter",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "TOOL:T03.base:rate-power-chain-second",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "TOOL:T04.base",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "TOOL:T05.base:closed-candidates",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "TEACH:W-A02-L01",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TEACH:W-A02-L02",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TEACH:W-A02-L05",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TEACH:W-A03-L02",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TOOL:T03.base:product-quotient",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TOOL:T06.base",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TOOL:T07.base",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "TOOL:T08.base:log-domain",
+              "plannedDay": 3
+            },
+            {
+              "activityId": "BRIDGE:GAP-DEBT-18-R4R5",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TEACH:W-A02-L03",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TEACH:W-A02-L04",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TEACH:W-A03-L03",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TEACH:W-M04-L02",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TOOL:T07.continuous",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TOOL:T07.normal",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "TOOL:T07.series",
+              "plannedDay": 4
+            },
+            {
+              "activityId": "CHECK:index-2024-macro-2",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-macro-3",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-macro-2",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TEACH:W-M03-L01",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TEACH:W-M03-L05",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TEACH:W-M03-L06",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TEACH:W-M03-L07",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TOOL:T02.base:root",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TOOL:T03.logexp",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "TOOL:T05.base:open-domain",
+              "plannedDay": 5
+            },
+            {
+              "activityId": "BRIDGE:GAP-FINANCE-19-A1",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "CHECK:index-2020-macro-1",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "CHECK:index-2020-macro-3",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "CHECK:index-2021-macro-2",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-2",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-macro-1",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-macro-2",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-2",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-2",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "TEACH:W-A01-L05",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "TEACH:W-A03-L01",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "TOOL:T08.growth",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "TOOL:T08.scaling",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "TOOL:T09.base",
+              "plannedDay": 6
+            },
+            {
+              "activityId": "BRIDGE:FIN-SYSTEM-1",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "CHECK:index-2018-macro-2",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "CHECK:index-2021-macro-1",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-2",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "CHECK:index-2025-macro-2",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-macro-2",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-macro-2",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-macro-1",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-macro-4",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-macro-2",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "TEACH:W-A03-L04",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "TEACH:W-A03-L05",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "TEACH:W-M03-L03",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "TOOL:T11.base",
+              "plannedDay": 7
+            },
+            {
+              "activityId": "CHECK:index-2020-macro-2",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "CHECK:index-2022-macro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "CHECK:index-2022-macro-4",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-macro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-macro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-3",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "TEACH:W-A03-L06",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "TEACH:W-A03-L07",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "TEACH:W-M03-L04",
+              "plannedDay": 8
+            },
+            {
+              "activityId": "CHECK:index-2024-macro-3",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "CHECK:index-2025-macro-3",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "CHECK:index-2026-macro-4",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-4",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-macro-3",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-macro-4",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "TEACH:W-A04-L07",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "TEACH:W-A05-L01",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "TEACH:W-A05-L05",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "TOOL:T09.nonlinear",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "TOOL:T10.scale",
+              "plannedDay": 9
+            },
+            {
+              "activityId": "ASSESS:W-A01-L09",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "CHECK:index-2020-macro-5",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-4",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-2",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "CHECK:index-2026-macro-2",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "KEEP:W-M03-F01",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-macro-5",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-2",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-macro-2",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "SUPPLEMENT-TEACH:index-2024-macro-1",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "TEACH:W-A05-L02",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "TEACH:W-A05-L04",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "TEACH:W-A05-L07",
+              "plannedDay": 10
+            },
+            {
+              "activityId": "CHECK:index-2025-macro-5",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-macro-3",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-macro-5",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-macro-5",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "TEACH:W-A02-L06",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "TEACH:W-A04-L01",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "TEACH:W-A04-L02",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "TEACH:W-A05-L08",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "TOOL:T09.history",
+              "plannedDay": 11
+            },
+            {
+              "activityId": "ASSESS:W-M02-L06",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "CHECK:index-2021-macro-3",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "CHECK:index-2021-macro-4",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "CHECK:index-2024-macro-5",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-macro-4",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "SLUTSKY-ASSESS:W-M02-L06",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "SUPPLEMENT-ORIGINAL:index-2024-macro-1",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "TEACH:W-A01-L07",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "TEACH:W-A04-L03",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "TEACH:W-M02-L06",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "TOOL:T05.multiplier",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "DELAY:W-M02-L06",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "MIX:C1:CHECK",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "MIX:C1:CONTINUE",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "MIX:C1:WRITE",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-macro-5",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "SLUTSKY-DELAY:W-M02-L06",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "SUPPLEMENT-CHECK:index-2024-macro-1",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "TEACH:W-A04-L06",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "TEACH:W-A05-L03",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "TEACH:W-A05-L06",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "TOOL:T10.ode",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "CHECK:index-2022-macro-1",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "CHECK:index-2022-macro-2",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "CHECK:index-2022-macro-5",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-macro-1",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-macro-2",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-macro-3",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "TEACH:W-M01-L02",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "TEACH:W-M01-L03",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "TEACH:W-M02-L01",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "BRIDGE:GAP-GROWTH-M10Q2",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "CHECK:index-2018-macro-5",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-1:later",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "CHECK:index-2024-macro-4",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "CHECK:index-2026-macro-3",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-macro-5",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-1:later",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-macro-4",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "TEACH:W-M01-L04",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "TEACH:W-M02-L04",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "TEACH:W-M02-L05",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "TEACH:W-A01-L01",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "TEACH:W-A04-L05",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "TEACH:W-M02-L03",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "TEACH:W-M04-L04",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-2",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-2",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "SUPPLEMENT-KEEP:index-2024-macro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "TEACH:W-M02-L02",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "TEACH:W-M04-L03",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "TEACH:W-M06-L01",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "TOOL:T12.base",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "BRIDGE:GAP-CROSS-N6Q1",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M01-L07",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M05-L01",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M05-L04",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M05-L05",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TOOL:T06.improper",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TOOL:T06.log",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-1",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "CHECK:index-2026-macro-5",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-1",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-macro-5",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M05-L02",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M06-L03",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M08-L03",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M08-L04",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-3",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-3",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-macro-4",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-4",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "TEACH:W-M06-L02",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "TEACH:W-M07-L03",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "TEACH:W-M08-L01",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-4",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "CHECK:index-2025-macro-4",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-4",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-2",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-4",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-3",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "TEACH:W-A01-L03",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "TEACH:W-M06-L04",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "TOOL:T07.conditional",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-2",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-3",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "TEACH:W-A01-L02",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "TEACH:W-M01-L06",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "TEACH:W-M07-L04",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "TEACH:W-M08-L02",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "TOOL:T12.bayes",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-3",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "MIX:C2:CHECK",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "MIX:C2:CONTINUE",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "MIX:C2:WRITE",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-macro-5",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-3",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "TEACH:W-M01-L05",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "TEACH:W-M05-L03",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "TEACH:W-M07-L02",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "BRIDGE:GAP-CAPITAL-N17Q1A",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "BRIDGE:GAP-COMPOSITE-N6Q3",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "CHECK:index-2021-macro-5",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "TEACH:W-A01-L04",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "TEACH:W-A04-L04",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "TEACH:W-M03-L02",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "TEACH:W-M07-L01",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "TOOL:T03.taylor",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "CHECK:index-2018-macro-1",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2018-macro-3",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2018-macro-4",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-2",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-macro-1",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-macro-3",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-macro-4",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-2",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-4",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2020-macro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-2",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-3",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-1",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-5",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-macro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-2",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-3",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-1",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-5",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-5",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-macro-1",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-macro-2",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-macro-3",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-macro-4",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-macro-5",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-1",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-2",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-3",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-4",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-5",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-5",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-3",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-4",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-macro-1",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-macro-2",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-macro-3",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-macro-4",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-macro-5",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-1",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-2",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-3",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-4",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-5",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-3",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-4",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-4",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-5",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-4",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "CHECK:index-2025-macro-1",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-5",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "KEEP:W-M01-F03",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-macro-1",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-macro-2",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-macro-3",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-macro-4",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-macro-5",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-1",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-2",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-3",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-4",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-5",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-macro-1",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "CHECK:index-2023-macro-1",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-macro-2",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-macro-3",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-macro-4",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-macro-5",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-1",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-2",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-3",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-4",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-5",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "KEEP:W-A02-F02",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "KEEP:W-A05-F05",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "KEEP:W-M01-F01",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "KEEP:index-2018-micro-4:whole",
+              "plannedDay": 30
+            }
+          ]
+        },
+        "actualConsumerHolds": [
+          {
+            "consumer": "TEACH:W-M01-L01的当前预算→同一支出→全域比较主线",
+            "missingInput": "若还不能把本题两笔费用连到可行预算，就不以已懂这步继续该模型求最优；只补最早缺口。"
+          },
+          {
+            "consumer": "ORIGINAL:index-2018-micro-1:early",
+            "missingInput": "完整首教中的最低费用、剩余支出、上界与全部数量/V尚未实教或未接手，不能按日期发整组完整重建。"
+          },
+          {
+            "consumer": "CHECK:index-2018-micro-1:early",
+            "missingInput": "没有对应完整尝试就不打开整组答案；若仅某scope已有尝试，只能如实核其已尝试部分。"
+          }
+        ],
+        "specificGate": "先分三件事：工具的哪一个具体输出已有证据、当前经济解释还缺哪一行、后课是否真需要这一行。T08幂不因这道预算语义未接通自动冻结；宏观账户、货币加总等逐项核其自己的对象/运算证据。仅4.1(a)预算段通过也不能冒T02所有分支已过。",
+        "fullActivityGate": {
+          "activityId": "FULL:W-A01-L09",
+          "whenActuallyHeld": "其自身A01-L09的账户/存流/实际余额/恒等式与行为四目标未实际教完或相应输出缺证时，FULL四完整题不得凭日期放行。",
+          "whenNotHeld": "若A01-L09及该四任务实际需要的能力已具证据，只欠微观4.1(a)的预算解释，不自动冻结宏观FULL。",
+          "evidenceNotSubstituted": "T02整卡标签、M01进度或本演练未触发都不是A0四目标的通过证据。"
+        },
+        "whatStillRemains": "A2/A3/B1/B2/B3未真实执行的段仍列具体未完成，不因15分钟A1闭环抹掉。剩余整课分钟须按尚未完成动作重新估，未知时填null。",
+        "failureDestination": {
+          "state": "待排",
+          "remainingMinutes": null,
+          "reason": "本日15补救不足则剩余1.75机动不能假定完成整个最优问题；必须先记录当前剩余段和新估时。",
+          "blockedNext": "ORIGINAL:index-2018-micro-1:early及CHECK:index-2018-micro-1:early保持阻断；首教全部完成及真实间隔前不恢复。"
+        }
+      },
+      "branchB": {
+        "trigger": "经真实记录确认A1/A2已会，当前唯一正在补的是A3的全域上界、等号达到与图1所表达的量；B1—B3尚未进入。不得把此条件倒填为当前事实。",
+        "debtId": "DEBT:R4-D1-A3",
+        "unfinishedSegment": "首课教师执行稿-R3.md#A3及A交流后；同一道4.1(a)讲评和撤提示完整重建。",
+        "minimumCompleteTask": "同一4.1(a)交两笔金额、两数量、原效用、全域上界及等号达到的依据、原预算核验；读图只辨w是金额、纵轴ts是乘积，图不代证明。",
+        "slot": {
+          "day": 2,
+          "position": "原ORIGINAL:index-2018-micro-1:early和紧邻CHECK时段",
+          "pointMinutes": 28,
+          "parts": {
+            "targetedExplanationAndFigure": 8,
+            "withdrawnWholeSameProblemDraft": 14,
+            "checkAndExactReturn": 6
+          },
+          "displacedUnstartedActivityIds": [
+            "ORIGINAL:index-2018-micro-1:early",
+            "CHECK:index-2018-micro-1:early"
+          ],
+          "mustBeUnstarted": true,
+          "dailyArithmetic": "278.25 − 20 − 8 + 28 + 5 + 15 + 1.75 = 300",
+          "sourceOfTime": "将因首教未闭合本来就不得启动的20+8原题/核答槽用于当前完整小目标；不是删除原题。"
+        },
+        "studentPacket": {
+          "source": "资料/教学备课/首段/净题面/尼克尔森4.1a.json#/fullQuestion",
+          "release": "重建只发完整原题，不带w、配方、不等式、答案图或所得数值；已讲同题身份保留，不称未见。"
+        },
+        "teacherAndFigureGate": "先读实际尝试，补最早断点；讲评中完成全域推导后才开图1解释。随后收起图与推导，再让学生完整重建；核答在该稿提交后按A交流后释放。",
+        "afterThisUnit": "只可能闭合A3及4.1(a)这一完整任务。B1/B2/B3仍需真实完成，TEACH:W-M01-L01不得整课提前通过；若全课直到第2日才闭合，原2018完整重建最早第3日，不能同日回填第2日原计划。",
+        "displacedDebt": [
+          {
+            "activityId": "ORIGINAL:index-2018-micro-1:early",
+            "minutes": 20,
+            "state": "待排",
+            "earliest": "实际完整首教结束后至少隔1日"
+          },
+          {
+            "activityId": "CHECK:index-2018-micro-1:early",
+            "minutes": 8,
+            "state": "待排",
+            "earliest": "对应完整原稿提交冻结后"
+          }
+        ],
+        "whyNoAutomaticDay3Slot": "第3日原固定280+开结5+补救15已满300，没有28分钟普通机动；不预占必要补救，也不把两项塞成免费作业。移出第3日35分钟乘积商式工具需要逐项重核后课真实用到的导数规则与已具证据；配置传递闭包不是全科冻结依据。本演练未找到同时安置该工具和被置换28分钟完整原问的明确可行槽，因此仍标待排。",
+        "failedAgain": {
+          "state": "待排",
+          "remainingMinutes": null,
+          "action": "保留该槽真实已用分钟及提示史；28是预算而非自动实测。记录具体还缺上界/等号/原U/图量哪一项，已经使用的同一20+8槽不能抵第二次。"
+        },
+        "configCourseClosureAuditOnly": {
+          "count": 86,
+          "notAutomaticFreeze": true,
+          "activities": [
+            {
+              "activityId": "PREVIEW:index-2018-micro-1:scope-1",
+              "plannedDay": 1
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-1:early",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-1:early",
+              "plannedDay": 2
+            },
+            {
+              "activityId": "ASSESS:W-M02-L06",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "SLUTSKY-ASSESS:W-M02-L06",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "TEACH:W-M02-L06",
+              "plannedDay": 12
+            },
+            {
+              "activityId": "DELAY:W-M02-L06",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "SLUTSKY-DELAY:W-M02-L06",
+              "plannedDay": 13
+            },
+            {
+              "activityId": "TEACH:W-M01-L02",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "TEACH:W-M01-L03",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "TEACH:W-M02-L01",
+              "plannedDay": 14
+            },
+            {
+              "activityId": "CHECK:index-2018-micro-1:later",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "ORIGINAL:index-2018-micro-1:later",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "TEACH:W-M01-L04",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "TEACH:W-M02-L04",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "TEACH:W-M02-L05",
+              "plannedDay": 15
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-1",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "TEACH:W-M02-L03",
+              "plannedDay": 16
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-2",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-2",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-1",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "TEACH:W-M02-L02",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "TEACH:W-M04-L03",
+              "plannedDay": 17
+            },
+            {
+              "activityId": "BRIDGE:GAP-CROSS-N6Q1",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M05-L01",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M05-L04",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "TEACH:W-M05-L05",
+              "plannedDay": 18
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-1",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-1",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M05-L02",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M06-L03",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M08-L03",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "TEACH:W-M08-L04",
+              "plannedDay": 19
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-3",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-3",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-4",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "TEACH:W-M08-L01",
+              "plannedDay": 20
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-4",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "ORIGINAL:index-2021-micro-3",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "TEACH:W-M06-L04",
+              "plannedDay": 21
+            },
+            {
+              "activityId": "CHECK:index-2021-micro-3",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "TEACH:W-M08-L02",
+              "plannedDay": 22
+            },
+            {
+              "activityId": "MIX:C2:CHECK",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "MIX:C2:CONTINUE",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "MIX:C2:WRITE",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "TEACH:W-M01-L05",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "TEACH:W-M05-L03",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "TEACH:W-M07-L02",
+              "plannedDay": 23
+            },
+            {
+              "activityId": "BRIDGE:GAP-CAPITAL-N17Q1A",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "BRIDGE:GAP-COMPOSITE-N6Q3",
+              "plannedDay": 24
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-4",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "ORIGINAL:index-2026-micro-5",
+              "plannedDay": 25
+            },
+            {
+              "activityId": "CHECK:index-2022-micro-3",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2024-micro-5",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2026-micro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2022-micro-3",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-4",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "ORIGINAL:index-2024-micro-5",
+              "plannedDay": 26
+            },
+            {
+              "activityId": "CHECK:index-2020-micro-5",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-2",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-3",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2019-micro-4",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "ORIGINAL:index-2020-micro-5",
+              "plannedDay": 27
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-2",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-3",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2019-micro-4",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "ORIGINAL:index-2025-micro-5",
+              "plannedDay": 28
+            },
+            {
+              "activityId": "CHECK:index-2025-micro-5",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "KEEP:W-M01-F03",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-1",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-2",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-4",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "ORIGINAL:index-2023-micro-5",
+              "plannedDay": 29
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-1",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-2",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-4",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "CHECK:index-2023-micro-5",
+              "plannedDay": 30
+            },
+            {
+              "activityId": "KEEP:W-M01-F01",
+              "plannedDay": 30
+            }
+          ],
+          "meaning": "86项只是配置传递关系，逐项判断当前缺失的上界/等号/图量是否真是必要输入；不作自动停课列表。"
+        },
+        "actualConsumerHolds": [
+          "TEACH:W-M01-L01当前A3及尚未完成的B1—B3不冒整课通过",
+          "ORIGINAL:index-2018-micro-1:early待完整必要首教和真实间隔",
+          "CHECK:index-2018-micro-1:early待对应完整尝试"
+        ],
+        "unrelatedFullGate": "仅微观A3未闭合不会自动阻断宏观FULL:W-A01-L09；该FULL能否执行独立取决于T01/T02预算和A01-L09自己的实际证据，不能把教学选择冒硬依赖。"
+      }
+    },
+    {
+      "id": "R4-SIM-PAPER-LOCAL",
+      "status": "条件演练；没有假定2019卷已作或已错",
+      "trigger": "第27日2019整卷180分钟及明确44分钟续做已真实独立并冻结；第28日整卷核答实际不足以对所有范围完成讲评和撤提示重建，选其中一个真实完整范围接续。只有其实际未完才能启用。",
+      "debtId": "DEBT:R4-2019-MACRO1",
+      "originalCheckActivityId": "CHECK:index-2019-macro-1",
+      "originalDay": 28,
+      "originalPointMinutes": 6,
+      "scopeIds": [
+        "index-2019-macro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-macro-1:scope-1:o1",
+        "index-2019-macro-1:scope-1:o2",
+        "index-2019-macro-1:scope-1:o3"
+      ],
+      "unfinishedSegment": "同一完整题：消费之谜事实、生命周期解释，以及短期/截面与长期事实之间的衔接。只做定义或只给公式不算这一范围闭环。",
+      "pointRemainingMinutes": 35,
+      "remainingPointBasis": {
+        "repairAndCommentary": 12,
+        "withdrawnWholeSameScopeDraft": 15,
+        "checkAndFramework": 8
+      },
+      "slot": {
+        "day": 29,
+        "position": "2023整卷180分钟及明确9分钟续做全部冻结之后；原KEEP:W-M01-F03的35分钟位置",
+        "displacedUnstartedActivityId": "KEEP:W-M01-F03",
+        "displacedMinutes": 35,
+        "mustBeUnstarted": true,
+        "dailyArithmetic": "280 − 35 + 35 + 5 + 15 + 0 = 300",
+        "protection": "不得为这段讲评打断2023连续卷，不得在该卷交稿前显示答案、方法或框架；原日表末尾2025宏观1的12+6仍保留，不与本35重复占位。"
+      },
+      "studentPacket": {
+        "completeQuestion": "经济学家库兹涅茨提出的“消费之谜”是什么？莫迪利亚尼提出的生命周期假说是如何解释该谜的",
+        "givenConditions": [
+          "题问库兹涅茨提出的消费之谜，并指定用莫迪利亚尼生命周期假说解释。未给数值。"
+        ],
+        "sourceEvidence": [
+          {
+            "sourceId": "exam-six",
+            "page": 21,
+            "path": "资料/参考与原页/已有原页图/exam-six-21.jpg",
+            "sha256": "e45e31ab05c47a64f5253e4cbab561d47520cdd836f06790b2528291206f2207",
+            "originalPath": "handbook-assets/pages/exam-six-21.jpg",
+            "visualCheck": "WP01-A作者已实看题面及跨页范围；非答案批准",
+            "legacyPath": "资料/证据/handbook-assets/pages/exam-six-21.jpg",
+            "currentPathExists": true
+          }
+        ],
+        "release": "重建只发这一题的完整净题。原题自身指定生命周期假说，保留原指定；不追加TC=W+RY、MPC、APC的公式、段落标题或答案。"
+      },
+      "answerGate": {
+        "file": "资料/教学备课/规范答卷逐问审定R3.json",
+        "pointer": "/answers/index-2019-macro-1:scope-1/answerMarkdown",
+        "firstReview": "已冻结原2019独立稿后，先据真实断点讲评；完整原稿未冻结就不开放。",
+        "withdrawnRecheck": "讲评后收起答案和框架，15分钟内重建同一个完整scope；交稿后再核三输出及采用条件。",
+        "statusIdentity": "同题讲评后撤提示重建，不能据此倒写原卷独立通过、跨日保持或未见迁移。"
+      },
+      "whatCanBeRecorded": "只记录此scope三输出各自真实表现、提示、用时；2019其余scope分别保持原来的已核/未核/待补状态，不由本段升级成整卷完成。",
+      "displacedDebt": {
+        "activityId": "KEEP:W-M01-F03",
+        "minutes": 35,
+        "state": "待排",
+        "scope": "原2021微观第1题对应保持活动的原范围，按原净题和全部输出保留。",
+        "whyNotDay30": "第30日普通机动只有5<35；不把未使用的15必要补救事前当新增保持额度，也不允许自动加第31日。",
+        "downstreamBlockedByDisplacement": []
+      },
+      "relatedGuards": [
+        "有限复用E02只看第27日已经冻结的原始稿；第29日讲评后新补出的理论不能倒填成原始无提示证据。",
+        "JOINT:index-2019-macro-1仍等2019整卷必要核答实际完成及真实间隔；若这项核答到29日才闭合，即使其他题已闭合，完整联合复验最早31日，当前30日内标待排。",
+        "若其余9项原核答也未完成，逐项列实际剩余scope与分钟，不将它们装入本35分钟或默认为已做。"
+      ],
+      "failureDestination": {
+        "state": "待排",
+        "remainingMinutes": null,
+        "nextSlot": null,
+        "reason": "35分钟槽到时若该完整scope仍未闭合，记录真实用时与实际剩余输出；已经使用的分钟不能再释放，次日5机动是否足够须由新的完整任务估时决定，不先填通过或把预算直接记实测。"
+      }
+    }
+  ],
+  "dailyTeacherInsertions": [
+    {
+      "day": 1,
+      "location": "日末实际状态/欠账收口",
+      "text": "若本日未闭合，按R4具体欠账续排演练的R4-SIM-D1-RETURN登记真实段落和已用分钟；次日15补救只可支付当前小目标，不能把A1通过写成全课通过。"
+    },
+    {
+      "day": 2,
+      "location": "开场与ORIGINAL:index-2018-micro-1:early之前",
+      "text": "先核首日实际证据。A1缺口可占未使用15补救；A3完整讲评重建可条件置换尚未开始的原2018 early 20+CHECK8。被置换的原题与核答仍待排，至少一天真实教学间隔不可省。"
+    },
+    {
+      "day": 28,
+      "location": "2019整卷核答收口",
+      "text": "若只够处理局部，选一个完整真实scope讲评和撤提示重建；未闭合范围写具体欠账，不用整卷标题或已打开答案代完成。本条件方案提供2019宏观1接续到第29日的35分钟槽。"
+    },
+    {
+      "day": 29,
+      "location": "2023卷全部冻结之后、KEEP:W-M01-F03之前",
+      "text": "若真实触发R4-SIM-PAPER-LOCAL且KEEP尚未开始，以该35分钟处理2019宏观1同一完整范围讲评+重建+核答。原KEEP35进入待排，相关保持不授通过；未经触发仍执行原日表。"
+    }
+  ],
+  "uniqueChargeRule": "同一补救槽或被置换活动只能付一次；原活动从当天未开始队列移到欠账后才可占位。不能同时保留其原执行又使用其分钟。",
+  "formalStarted": false,
+  "actualTrigger": null,
+  "actualTime": null,
+  "learnerResult": null
+}

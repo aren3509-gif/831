@@ -1,0 +1,39 @@
+{
+  "reviewer": "critical_final / gpt-6-astra / max；非本修复作者",
+  "snapshotTime": "2026-11-09T15:20:34.497046+08:00",
+  "verdict": "limited-pass-root-resolution-change",
+  "fullAdmission": false,
+  "exactScope": "独立阅读当前定位器全文、find_root局部变更及45项真实CLI/正反例报告；不重跑Sol已完成测试，不替代完整安装或恢复。",
+  "sourceSHA256": "ccb339c79ba735af5ae2a142546e9fc404d469c8f114bcce398f774916073b63",
+  "sourceFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261108-余量负荷与48范围整合\\候选执行树\\方案\\课堂执行\\当前任务只读索引R6.py",
+  "oldSourceSHA256": "305dcc57f38c4e16a548a3d526d80483021f166b85265d8284bcc537fd8c8184",
+  "testReport": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261108-余量负荷与48范围整合\\只读索引恢复定位非作者核验R6.json",
+  "testReportSHA256": "6ede4aaa928f0a5687e85ea88e68a4bcff006f5fe97c405f3166c23253c0e486",
+  "reportedTests": 45,
+  "reportedPassed": 45,
+  "changedFunctions": [
+    "find_root"
+  ],
+  "unchangedFunctions": [
+    "build",
+    "check_ref",
+    "figure_matches",
+    "material_refs",
+    "pointer",
+    "read"
+  ],
+  "codeReview": [
+    "旧祖先向上探测可越过指定恢复根并静默命中外层正式B；报告实际复现此根选择错误。新代码从真实脚本固定层级取唯一root，只接受精确三个授权绝对根，坏本地身份立即失败，不继续外层查找。",
+    "候选/正式/指定恢复根仍必须有本地AGENTS、登记与系统状态systemId；恢复根另须明确未授权、正式日期日号空、正式尝试/冻稿/结果等容器空。该边界只适用于本次准备核验副本，不声称任意路径迁移。",
+    "AST比较除find_root外全部函数未变，新增顶层常量限定精确部署位置。teacher角色限制、material_refs按角色取源、check_ref文件SHA/局部值SHA与路径检查均未放宽；不返回教学或答案正文，不执行准入，不写学习事实。",
+    "45项报告含恢复自身路径、真实CLI、学生拒绝、非法活动/步骤、路径逃逸、旧SHA、非空恢复状态、伪同名目录及损坏身份拒绝；当前代码与报告的源SHA匹配，当前登记与报告SHA也匹配。",
+    "测试清理按精确本次文件且无递归删除；报告保留12真实事实不变。独审未再次运行会创建恢复副本的测试，避免与主控完整恢复施工争用同一路径。"
+  ],
+  "knownUnresolvedDefectsInChangedScope": [],
+  "limitations": [
+    "定位器只给教师精确位置与计划步骤，不能授材料释放、正式开课、掌握或准备总通过。",
+    "本报告不扩为全部历史函数安全审计、任意目录恢复或完整恢复包验收。"
+  ],
+  "formalFilesWritten": false,
+  "studentFactsWritten": 0
+}

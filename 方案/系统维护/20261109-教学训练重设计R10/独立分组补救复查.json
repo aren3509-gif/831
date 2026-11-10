@@ -1,0 +1,386 @@
+{
+  "reviewId": "R10-INDEPENDENT-GROUPED-RECOVERY-20261109",
+  "reviewedAt": "2026-11-09T23:13:23+08:00",
+  "reviewerIdentity": "非作者独立正文、估时与接口限定复查；本代理仅写本报告",
+  "verdict": "限定内容及有条件动作点估通过；正式分组补救采用、当前候选接线和整轮准入未通过",
+  "passScope": [
+    "G02/G03/H02/H03四个具体task的对象、条件、桥接、修订范围和全部原输出覆盖",
+    "3.25、3.5、4、4.5分钟在本报告适用条件下的设计点估，不是学生实测或上限",
+    "原完整WRITE/FREEZE/CHECK与KEEP未削减的对应字段和作者内存演练",
+    "作者91项断言的独立不落盘重放、同池累计扣费和独立局部稿绑定"
+  ],
+  "notGranted": [
+    "正式材料释放或预约",
+    "可信共因审单已经接入登记/开始门",
+    "H02真实图稿或学生标注已经演练验证",
+    "新候选D18池16的完整运行验收",
+    "真实学生错误、掌握、用时或已获得全期节余",
+    "全课程、全日或30日整体准入"
+  ],
+  "realStudentErrorsObserved": false,
+  "realClassroomMinutesObserved": null,
+  "confirmedGlobalSavingsMinutes": 0,
+  "formalAdmission": false,
+  "scopeLimits": "只审本次四task补救，复用对应原任务、原完整基线及KEEP，不重审全课程、不求解其余原问，不修改正文或运行代码。必要回补是正常学习分支；出现未知困难本身不判作系统缺陷。",
+  "frozenArtifacts": [
+    {
+      "file": "方案/系统维护/20261109-教学训练重设计R10/按共同最早原因分组补救包.json",
+      "sha256": "3b299bb6193a6bb81ee96012e19f01b5f3ff0c7547cea158ddd9d4e6f1b2b817"
+    },
+    {
+      "file": "方案/系统维护/20261109-教学训练重设计R10/按共同最早原因分组补救包.md",
+      "sha256": "e0a7c90a44068cd280feef1cb23193cc88c8a14750f7b612b5fbbea3def932b1"
+    },
+    {
+      "file": "方案/系统维护/20261109-教学训练重设计R10/分组补救同池完整运行.py",
+      "sha256": "174d82a5694254bdcb15a32487f9d78003f62ecf839d29319dfbb4cf74235b73"
+    },
+    {
+      "file": "方案/系统维护/20261109-教学训练重设计R10/分组补救同池完整运行.json",
+      "sha256": "10b38fe7d2698eee803aa08e2adeb1869879f39a510811db98b82c8241ef31ef"
+    }
+  ],
+  "sourceBindings": {
+    "officialRegistry": {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "23610ba51d4ef24ef3827f4054ec0e265072421ff9536ced0f904c873ed50124"
+    },
+    "officialBaseline": {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "sha256": "74eba720dada6644f0aa3618aaa7d686aabec8ccdb4b1fe317dcc46cce7062e6"
+    },
+    "gate": {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "sha256": "3e206efdba5daccd0538c83df1229c1f19e4ea7c2124ecf820b25b7ee50e25f9"
+    },
+    "runtime": {
+      "file": "方案/课堂执行/补救槽运行R5.py",
+      "sha256": "22dd2d6b5c5e8b9cdd0bd53611ac678ba068052b765f44a105729b7d7b8240a5"
+    },
+    "actuallyLoadedRuntime": {
+      "file": "方案/课堂执行/补救槽运行R5-分轮增量.py",
+      "sha256": "22dd2d6b5c5e8b9cdd0bd53611ac678ba068052b765f44a105729b7d7b8240a5"
+    },
+    "formalRuntimeFacts": {
+      "file": "方案/课堂执行/正式课堂运行证据R5.json",
+      "sha256": "1f3f85d9f52c9582fdc8806c25b08383b8ccb49a1470b1896079d84121b83264"
+    },
+    "currentCandidateRegistrySnapshot": {
+      "file": "方案/系统维护/20261109-教学训练重设计R10/候选执行树/方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "d0b871f79580e97079a6ea342423738742b455cc7207380120966fe0d2510927",
+      "meaning": "仅下述D3/D18池和四task对应字段快照，非候选整体验收"
+    }
+  },
+  "originalCoverageChecks": {
+    "fourOriginalTaskRefsAndQuestionAndKeyRefs": "逐一读实际JSON指针，文件hash及值hash均相符；字符串值按原UTF8而非带引号JSON计算。",
+    "fourOriginalPromptsExact": true,
+    "fourOutputKeyListsExact": true,
+    "batchKeyBoundary": "每task虽只有一个batch键，不能当一个得分点；本报告按下述语义子输出逐项读核。",
+    "candidateVsOfficialFourTasks": "四task除sourceRefs整文件hash因其他候选内容更新重封外，其余字段完全相同；原教学轮对象的valueSHA256不变。",
+    "groupMaterialsRegisteredOfficial": 0,
+    "groupMaterialsRegisteredCandidate": 0,
+    "completeOriginalBaselines": [
+      {
+        "scopeId": "index-2020-micro-1:scope-1",
+        "minutes": {
+          "WRITE": 6,
+          "FREEZE": 0.5,
+          "CHECK": 3
+        },
+        "allOriginalOutputCount": 3,
+        "KEEP": {
+          "activityId": "KEEP:R6:03",
+          "day": 28,
+          "WRITE": 4.5,
+          "CHECK": 2,
+          "total": 6.5
+        }
+      },
+      {
+        "scopeId": "index-2018-micro-5:scope-1",
+        "minutes": {
+          "WRITE": 6,
+          "FREEZE": 0.5,
+          "CHECK": 3
+        },
+        "allOriginalOutputCount": 3,
+        "KEEP": {
+          "activityId": "KEEP:R6:02",
+          "day": 6,
+          "WRITE": 6.25,
+          "CHECK": 3.5,
+          "total": 9.75
+        }
+      }
+    ],
+    "baselineAndRouteAndKEEPReferences": "文件与值指纹均实核相符；对应候选KEEP阶段ID/分钟也不变。作者内存运行保全部固定活动阶段/分钟相等；不是重新验证完整原问学习效果。"
+  },
+  "taskReviews": [
+    {
+      "segmentId": "G02",
+      "verdict": "conditional-pass",
+      "mathAndObject": "普通价格导数固定收入，收入导数固定价格，补偿价格导数固定原点效用ū=V(p,m)。在同一考察点有x_p=h_p−x x_m；h_p≤0，劣等时收入项正。−x是涨价后购买力变化的一阶系数，再乘x_m；不把初始数量乘任意大价格差当精确补偿。",
+      "allSemanticOutputs": [
+        "三种固定量和原点V",
+        "同点分解、两项作用和符号",
+        "购买力负号理由",
+        "不同点不能直接相加",
+        "一阶与任意有限变化的边界"
+      ],
+      "realPrerequisite": "只在实际原稿分解、收入项符号、同点关系已正确且可解释时用本局部桥；不是假定学生普遍缺链式或代数。先核教师是否漏解释补偿目标。",
+      "studentWork": "修h_p固定原效用及原点V，必要时补一阶边界；保其他正确行并完整组装供核。没有新增大段推导。",
+      "budget": {
+        "inspect": 0.5,
+        "bridgeIncludingWait": 0.75,
+        "write": 0.75,
+        "freeze": 0.25,
+        "checkReturnIncludingWait": 1,
+        "total": 3.25,
+        "includedWait": 0.5
+      },
+      "timeVerdict": "可采用3.25作为该窄断点的点估，不再减；若实际尚缺分解/收入符号/原点定义，须另审有价回补，不能压入本预算。"
+    },
+    {
+      "segmentId": "G03",
+      "verdict": "conditional-pass",
+      "mathAndObject": "x>0、x_p>0、h_p≤0推出−x x_m=x_p−h_p>0，故x_m<0。反向x_p=B−A的正/零/负分别由B>A/B=A/B<A给出；B>0不保证B>A。x_m>0时x_p<0，x_m=0时只得x_p=h_p≤0。另加h_p=0且x_m<0可以吉芬，不与一般非充分相矛盾。",
+      "allSemanticOutputs": [
+        "吉芬必劣等的完整正向证明及x>0",
+        "逆向三分支和劣等非充分",
+        "x_m>0严格负",
+        "x_m=0弱负及等号",
+        "h_p=0附加边界不漏"
+      ],
+      "realCauseRequirement": "必须读两处真实理由，确认都已理解B−A与零收入效应消去，只在严格/弱号判断上同因。若一处缺分解或另一处不会消项，拒绝沿用同因3.5点估；不根据两行错误表面相似就判共同原因。",
+      "studentWork": "实际改三分支、零收入效应及必要等号理由；保已正确正向证明和正常品分支。检查仍覆盖保留行及附加边界。",
+      "budget": {
+        "inspect": 0.5,
+        "bridgeIncludingWait": 0.75,
+        "write": 1,
+        "freeze": 0.25,
+        "checkReturnIncludingWait": 1,
+        "total": 3.5,
+        "includedWait": 0.5
+      },
+      "timeVerdict": "可采用3.5作为已确认共同严格/弱号错误的点估，不再减。不能拿一个符号表替代实际漏学的分解或消项。"
+    },
+    {
+      "segmentId": "H02",
+      "verdict": "conditional-pass-with-graph-evidence-pending",
+      "mathAndObject": "同一买卖市场Q为购房交易量、P为购房价格。需求固定供给右移：由(5,5)至(6,4)，P降Q增；供给固定需求左移：至(4,4)，P降Q减。同市场两项合并时价格同向下降，数量反向，未给相对幅度则不定。这是隔离自编示意，非原题实测或实际政策效果保证。",
+      "allSemanticOutputs": [
+        "两图市场对象与轴",
+        "旧/新交点及固定曲线实际标注",
+        "各单面移动、P/Q结论和理由",
+        "同市场合并P降/Q不定及相对幅度条件",
+        "自编隔离示意身份"
+      ],
+      "realCauseRequirement": "轴对象误用与合并数量过断不必同一心理原因；同task按对象→原两条已对的单面结果→合并顺序，两处都讲、改、核，不省第二个解释。",
+      "studentWork": "只修对象轴与合并Q/理由及实际遗漏标签。原两张图及正确标注必须已经存在；未画或不会单面移动不能按1分钟补完全部作图。",
+      "budget": {
+        "inspect": 0.5,
+        "bridgeIncludingWait": 1,
+        "write": 1,
+        "freeze": 0.25,
+        "checkReturnIncludingWait": 1.25,
+        "total": 4,
+        "includedWait": 0.5
+      },
+      "timeVerdict": "已有两张可核原图且仅局部标注/短句修订时，4分钟点估可采用，不再减。完整新作图、文件寻找/上传或重新教单面移动须据实际另外计价。"
+    },
+    {
+      "segmentId": "H03",
+      "verdict": "conditional-pass",
+      "mathAndObject": "家庭由购转租改变获取居住服务方式，不消灭居住服务需要。部分购房需求左移，租需右移；新增出租房源使租供右移。在常规供给上斜/需求下斜并且两项确实发生的条件下，租量同增，租金相对幅度未给而不定；保障资格及可负担性不能代替全市场租金判断。",
+      "allSemanticOutputs": [
+        "租改善→部分家庭购转租并保居住需要",
+        "购需/租需/租供方向及各自原因",
+        "租金不定及通常租量增加",
+        "方向成立的条件",
+        "资格/区位/规模、保障可得性与全市场租金分开"
+      ],
+      "realCauseRequirement": "保留家庭对象链与同市场两力两个具体解释，允许两处不同断点；不能统一贴“概念不清”标签跳过其中一步。",
+      "studentWork": "修需要仍在、租金/租量及两力、保障范围三处；保原已正确购租链。不是要求重抄整段或额外计算。",
+      "budget": {
+        "inspect": 0.5,
+        "bridgeIncludingWait": 1.25,
+        "write": 1.25,
+        "freeze": 0.25,
+        "checkReturnIncludingWait": 1.25,
+        "total": 4.5,
+        "includedWait": 0.5
+      },
+      "timeVerdict": "已建立家庭租买替代及单面租供/租需时，4.5分钟点估可采用，不再减。前述关系未教或真实未懂则另审补桥，不让时间到点代替输出核清。"
+    }
+  ],
+  "graphSourceRead": {
+    "visuallyInspected": [
+      {
+        "file": "资料/教学备课/图解库/必要补图/微观供给单面.png",
+        "sha256": "e65dc5f45ec5d8482c2129b4989f45807997fb9457b35db13160685ab8a1a18d",
+        "math": "P=10−Q与P=Q旧交点(5,5)；新供给P=Q−2交点(6,4)。"
+      },
+      {
+        "file": "资料/教学备课/图解库/必要补图/微观需求单面.png",
+        "sha256": "08338cd0853e797980c184212edd6803dce375e2438f90a112c5b6123ff4cdd9",
+        "math": "P=Q与旧需求P=10−Q交点(5,5)；新需求P=8−Q交点(4,4)。"
+      }
+    ],
+    "boundary": "原图为自编一般价格/服务量图。本task使用为买卖图时必须由正文/实际标注明确Q购房交易量、P购房价格；未检查真实学生图。"
+  },
+  "budgetJudgment": {
+    "acceptedPointEstimates": {
+      "GIFFEN": 6.75,
+      "HOUSING": 8.5
+    },
+    "recommendedFurtherReductionMinutes": 0,
+    "mandatoryExtraStudentWorkMinutesFound": 0,
+    "whyNoExtraMinutesForced": "与原任务相比只保留已正确行、修实际错误与下游必要短句，没有发现新增整段运算或强制重写，故不因未知速度随意加时。此判断不是保守上界或个人用时验证。",
+    "savingsMechanism": "同task共享一次真实定位、连续桥接、一次完整局部快照冻结、一次全输出返回；不同task仍独立attempt/CID/原稿/patch/冻结/核答。原完整无提示WRITE及完整KEEP均未减少。",
+    "oldPerLineStressComparison": {
+      "GIFFEN": {
+        "oldRange": [
+          9,
+          11.25
+        ],
+        "newPoint": 6.75,
+        "arithmeticDifferenceRange": [
+          2.25,
+          4.5
+        ]
+      },
+      "HOUSING": {
+        "oldRange": [
+          12,
+          15
+        ],
+        "newPoint": 8.5,
+        "arithmeticDifferenceRange": [
+          3.5,
+          6.5
+        ]
+      },
+      "identity": "旧分行费为作者压力设计，不是实测；差额不能登记已获得全期容量。"
+    },
+    "waiting": "每task桥接0.25、核答0.25；每两task包共1分钟等待，四task总2分钟已含点估。超过此等候按真实占用计，不准免费。",
+    "authorSimulationPool": {
+      "D18": {
+        "pool": 7,
+        "spent": 6.75,
+        "staticRemainder": 0.25
+      },
+      "D3": {
+        "pool": 12.25,
+        "spent": 8.5,
+        "staticRemainder": 3.75
+      }
+    },
+    "newCandidateReadOnlyArithmetic": {
+      "D18": {
+        "fixed": 267,
+        "opening": 2,
+        "necessaryRest": 15,
+        "repairPool": 16,
+        "sum": 300,
+        "groupPointRemainder": 9.25,
+        "oldScatteredCauseWorstPlusStress": 15.25,
+        "stressRemainder": 0.75
+      },
+      "D3": {
+        "fixed": 270.75,
+        "opening": 2,
+        "necessaryRest": 15,
+        "repairPool": 12.25,
+        "sum": 300,
+        "groupPointPlusSpecifiedExtra": 12.25,
+        "remainderAfterSpecifiedExtra": 0
+      },
+      "boundary": "实读候选D18池16和D3池12.25。D18的11.25+4=15.25、D3的8.5+3.75=12.25是指定压力算术；D18政策9分钟迁移语义沿主控已有审查，本代理未重审。作者91项运行仍基于旧池7/12.25，不能当作新候选全日运行。"
+    },
+    "liveFeasibility": "预约/开始必须取当天真实未花未预约余额并计全部课堂占用。学不会、等待超时或真实根因不合本模式时保存真实未完、付费续接并重核日预算，不能用点估作为必须学会的限时，也不能保证任意失败都容纳。"
+  },
+  "independentRuntimeReplay": {
+    "method": "以AST只移除作者脚本第171行报告write_text；其余完整执行逻辑和91断言不变，__file__仍绑定原脚本以加载实际门及运行模块。禁止pycache；不写作者报告或正式事实。",
+    "assertions": 91,
+    "allPassed": true,
+    "errors": [],
+    "sameTestRowsAsAuthorReport": true,
+    "sameWalletAndDraftRowsAsAuthorReport": true,
+    "sourceHashesMatchAuthorReport": true,
+    "sameRuntimeAndPool": true,
+    "walletOrClockResetBetweenTasks": false,
+    "paidWaitingMinutesByPackage": {
+      "GIFFEN": 1,
+      "HOUSING": 1
+    },
+    "independentLocalDrafts": [
+      "R10:LOCAL:G02:FROZEN",
+      "R10:LOCAL:G03:FROZEN",
+      "R10:LOCAL:H02:FROZEN",
+      "R10:LOCAL:H03:FROZEN"
+    ],
+    "realAPICallChain": "begin_execution → work/model-wait观察 → finish_execution → freeze_trusted_continuation_local_draft → 全输出核答/返回 → close_reviewed；原普通阶段随后用同一内存账本继续。",
+    "negativeChecksReplayed": [
+      "余额不足拒预约",
+      "已预约额度不能再给普通活动",
+      "缺输出拒关闭",
+      "原错稿不能代新局部稿",
+      "另一task稿不能代本CID稿",
+      "G03作者verify_cause对显式false的同因标记拒绝"
+    ],
+    "formalRegistryBytesUnchanged": true,
+    "formalRuntimeFactsBytesUnchanged": true,
+    "authorScriptAndReportBytesUnchanged": true,
+    "notProved": "稿、授权、时钟、审单和正确核答为作者合成；普通阶段的完成为夹具，不是完整真实课堂。代码通过不证明真实语义诊断、学生速度或图标注内容。"
+  },
+  "causeBindingProbe": {
+    "performed": true,
+    "steps": [
+      "沿实际API在同一内存钱包完成G02",
+      "付原已排阶段并到G03原错稿",
+      "按作者proposal函数生成G03审单",
+      "移除syntheticCauseReviews",
+      "直接调用实际rt.register_reviewed"
+    ],
+    "registrationAcceptedAfterCauseReviewRemoved": true,
+    "proposalHasCauseReviewBinding": false,
+    "evidenceLocations": [
+      "分组补救同池完整运行.py:81-94",
+      "补救槽运行R5.py:362-395"
+    ],
+    "meaning": "作者wrapper的bool/标签/行号与原稿hash校验未变成实际登记所依赖的可信共同原因审单。它能拒绝调用者主动填false，不证明正式门能拒绝原因不符或遗失审单。这里在测试内存构造可信记录，不宣称外部用户任意request可以修改可信状态。",
+    "programVsTeacher": "真实是否同因由教师审实际原稿/理由判定；程序仅须校验已审记录的身份、版本、来源和适用分支，不要求程序证明数学或推断心理。"
+  },
+  "notPassedItems": [
+    {
+      "id": "GROUP-ADOPT-01",
+      "severity": "blocking-for-formal-adoption",
+      "title": "共同原因判定尚未绑定正式释放边界",
+      "evidence": "独立探针删除cause审查仍可登记；4task模板没有绑定可信原因审单。作者proposal还给所有task同一个strict-versus-weak标签，仅G03会查该标签，不能照搬成实际因果事实。",
+      "requiredCorrection": "按每task真实情况保存可信审查记录：当前failureId、task/attempt、原稿版本/hash/原消息或图附件、实际受影响行/理由、先查教师表达、已正确保留项、是否可同因/顺序合并、所选分支、材料最终hash与费用、proposal/recovery修订。桥接开始前必须核这些绑定仍匹配；缺失、过期、换稿/换分支或明确不同因时拒绝继续该合并桥。",
+      "chargedOrder": "A1已有0.5分钟真实检查，不能新增不计时的先审共因门。可先预约检查，在已付A1内形成审单，首个bridge开始前核验；不符则释放未开始预约并另审有价方案。若原已付CHECK已含完整诊断，可准确引用而不重复收费。"
+    },
+    {
+      "id": "GROUP-ADOPT-02",
+      "severity": "blocking-for-claiming-graph-evidence-verified",
+      "title": "住房图稿保真链未被当前演练覆盖",
+      "evidence": "freshdraft设置attachmentRefs=[]；H02合成稿只有“图均实际标...”的文字。两原PNG本身已实看正确，但这不证明学生两图标注已经存在或在patch冻结中保留。",
+      "requiredCorrection": "采用时核真实原图/标注来源及字节或稳定画布快照；完整局部稿保原图与变化的标签，逐图核旧/新交点和固定曲线。利用现有附件来源/hash机制即可，不要求重复画正确图。补一个真实附件/图快照合成链验证，再声称该图稿运行链已验。"
+    },
+    {
+      "id": "GROUP-ADOPT-03",
+      "severity": "blocking-for-formal-adoption",
+      "title": "候选材料、来源和最终执行树尚未接线",
+      "evidence": "当前正式登记和所读候选登记各有0个R10:GROUP材料；20份候选材料reviewEvidence仍为空，模板保真实failure/唯一CID等占位值，sourceConfigSHA256为旧正式配置。",
+      "requiredCorrection": "主控按最终经审正文封入准确来源与审查凭据，保同task局部净题/核答绑定及帮助身份；从当前可信失败生成唯一CID，重算后继和真实余额。在最终候选配置上实走接续、负例和全日占用核验后才申请相应采用。不得给占位模板填成功字样直接当准入。"
+    },
+    {
+      "id": "GROUP-ADOPT-04",
+      "severity": "scope-limit",
+      "title": "设计点估和指定压力不等于任意失败可容纳",
+      "evidence": "目前无真实学生错误/用时；91项夹具按计划时长推进，不能验证个人读写/等待分布。",
+      "requiredCorrection": "保设计点估与真实实耗两栏，依真实根因/未完动作及未花未预约池续接；不得把组内差额写成已释放全期容量或保证全部30日失败都容纳。"
+    }
+  ],
+  "finalDecision": "允许保留四task正文及6.75/8.5有条件设计点估作后续接线依据；不降低任何原输出、完整原问或KEEP。采用前须关闭GROUP-ADOPT-01至03相应缺口，GROUP-ADOPT-04作为持续证据边界。本报告不授整轮准入，不预授学习结果。"
+}

@@ -1,0 +1,119 @@
+{
+  "reviewId": "R11-FIRST-B2-B3-INDEPENDENT-20261110",
+  "reviewer": "非作者独立审查子代理 /root/lesson_review",
+  "date": "2026-11-10",
+  "verdict": "pass-with-limited-scope",
+  "scope": "只批准所列精确字节中的首课B2/B3教学改动及对应发送材料、引用重绑方案的局部正确性；不是整课、整系统准入、恢复或真实课堂验收。",
+  "formalTeachingAuthorized": false,
+  "formalFilesWritten": false,
+  "authorFilesModified": false,
+  "candidateRoot": "方案/系统维护/20261110-评价闭环R11/首课施工/候选",
+  "files": {
+    "资料/教学备课/微观课程实施候选.json": {
+      "formalSHA256AtReview": "b39825827ac59cc73a235ebc5a1e4d8dfdf673bf22432b0bc6d7be1b92645a2f",
+      "candidateSHA256": "6c6fde2b4204990b3e0b232552449b022d1e4baaee954c2b34d1b61b2debbd0f"
+    },
+    "资料/教学备课/R5完整复验/首课逐轮发送投影.json": {
+      "formalSHA256AtReview": "be6f44672ef7da15e30fe52a2ade9ff28ea591e562cf21a478dae746e773da2c",
+      "candidateSHA256": "d6f0952f071a928b7dc02e664fdcfd1e0fde603c463074c9c98b199a9e420f99"
+    },
+    "资料/教学备课/首段/首课教师执行稿-R5.md": {
+      "formalSHA256AtReview": "ffb3049dac05c68ebf881d78523c7cba711dd73aa0d44d9e35e506592d48b857",
+      "candidateSHA256": "17bda546b09bbebf82cbb84dee177ed4822b4c2782b439a1c9689726a1d164b7"
+    },
+    "资料/教学备课/逐日实施稿/第01天.md": {
+      "formalSHA256AtReview": "adff96d673bada27e21e02db43361cc7bc1e0eb4b1bd6f9e53d5f038f46467b8",
+      "candidateSHA256": "943a3c643fb1f37a47d46cc3cd3ce2c0a96a59817cd3418a4c2b2889950afab2"
+    },
+    "方案/课堂执行/课堂发送前核对.md": {
+      "formalSHA256AtReview": "96a4495722a43358c021732c474b5c210399f8bec1d819e86f5b924e6d8c2237",
+      "candidateSHA256": "03a2276a74d7df07b2c19ede36040c8be96c077356d479ac0d18bdd5813bafe9"
+    }
+  },
+  "method": {
+    "substantiveReading": "实读交付说明、B2讲解/接手/核答、B3讲解、教师发送动作、候选教师全文、候选投影B2/B3全部角色、课程B2/B3、逐日首课段及发送前核对；读取作者两份检查报告和两份补丁/核验脚本但未执行它们。",
+    "independentChecks": "以独立Python只读逻辑重新计算五个前后文件SHA、各角色SHA、课程引用值SHA，比较实际角色和课程变化边界；在内存独立模拟仅匹配现役旧SHA的登记重绑并核历史引用；未以作者passed替代实审。",
+    "mathematicalMethod": "独立逐步解析核查条件、恒等式、非负边界、一般加权AM-GM及等号充要条件、达到性和唯一性。作者1500例数值结果仅作辅助，未把有限样本当全域证明。",
+    "teachingStandardApplied": "连续讲清具体对象和目标，第一笔有已知依据，条件使用前判断、操作处引用、结果后检查，完整接手，交流后同序规范答卷/框架/小结。"
+  },
+  "findings": [
+    {
+      "id": "L01",
+      "status": "pass",
+      "location": "B1完整条件、B2讲解/接手、B3讲解及完整净题",
+      "finding": "完整域为连续非负购买量、m>0、价格均正、三权重均正且和为1。B2除权重前核正性；B3数量恒等式前核价格与权重正，求正支出时再援引m>0；完整净题再次给全部条件。不存在把只对内点成立的步骤当全域依据。"
+    },
+    {
+      "id": "L02",
+      "status": "pass",
+      "location": "B2数值桥与一般式",
+      "finding": "6元除1/2得到12元，再乘回6元；另两输入12元和8元使加权和回到11元。构造输入的理由是已有预算支出和，未先假定待求最优份额。比较金额与购买量明确分开：前者除权重，后者除价格。"
+    },
+    {
+      "id": "L03",
+      "status": "pass",
+      "location": "B2非负平方演示与一般加权AM-GM",
+      "finding": "平方非负证明两数均值不等式；再两次使用得到权重1/2、1/4、1/4的特例。正文明确一般正权重使用标准规则，并未声称特例已证明任意实权重。特例链两步等号联合等价于A=B=C；一般正权重、非负输入的等号亦当且仅当三输入相等，含全零情形。"
+    },
+    {
+      "id": "L04",
+      "status": "pass",
+      "location": "B3数量恒等式、K和全域上界",
+      "finding": "x=(beta/p_x)(s_x/beta)等三式正确；K为固定正系数，U=KQ在零购买量处仍成立。Q不超过总支出不超过m，乘K保持不等号和取等条件。任一购买量为零则U=0；存在达到Km>0的正购买束，故这些边界不可能最优。未花完预算时U<=K支出<Km，同样排除。"
+    },
+    {
+      "id": "L05",
+      "status": "pass",
+      "location": "B3共同金额d、还原与规范参考答案",
+      "finding": "两等号联合：三个支出/权重同为d，权重和1使总支出=d，再由花完预算得d=m；唯一支出为(beta m,gamma m,eta m)。正价格使支出与购买量一一对应，故全部可行域唯一最优。数量代回预算等于m，代回原U为Km，保留原效用刻度而非重定义目标。"
+    },
+    {
+      "id": "L06",
+      "status": "pass",
+      "location": "B2/B3逐轮讲解与交流后核答",
+      "finding": "B2以比较链为一个完整目标；B3以完整原问证明与还原为一个目标。Q、K、d均在使用处给对象/定义，V说明为最高原评分；钱、数量、效用未混淆。主线从预算和到乘积界、原评分界、达到者及检验，未以零散逐笔小考替代连续讲清。B2完整接手含规则条件与两等号；B3完整净题要求全部最优量、最高原评分、全域证明和原条件检验，无缩水。"
+    },
+    {
+      "id": "L07",
+      "status": "pass",
+      "location": "候选投影/rounds/4、/rounds/5，候选第01天相应六阶段，课堂发送前核对末段",
+      "finding": "教师正文、完整接手和核答三个角色分别存在，并与教师稿和逐日正文逐字同步。登记六阶段顺序为B2讲10/写5/核3，再B3讲4/独立写7/核3.5，后轮依赖前轮真实核答。发送动作要求先检查教师实际表达，求助/半稿保真，撤新增提示回原接手；核真实稿后按条件支出→输入上界→等号→还原检查给完整参考答卷/框架/小结。此为静态材料与阶段衔接通过，未实际发送或产生课堂核答事实。"
+    },
+    {
+      "id": "L08",
+      "status": "pass",
+      "location": "五个候选文件和当前已审课堂活动登记R5.json",
+      "finding": "五个候选及当前正式字节分别与作者after/before签名一致。实际角色变化仅B2三个角色和B3讲解；课程变化仅B2/B3讲解片段。B3完整净题、全部规范答案、全部分钟及其他轮角色正文不变。投影顶层绑定候选教师稿；全部角色签名与课程源引用值签名正确。独立内存重绑核得109处匹配旧SHA的现役引用，37处其他历史引用未变；正式登记尚未因本审查改写。"
+    },
+    {
+      "id": "L09",
+      "status": "pass-with-limitation",
+      "location": "分钟计划、教师发送动作、作者局部核验",
+      "finding": "18+14.5=32.5分钟沿用点估，实测为空；新增清楚解释不构成节省或容量证据。交流、提交、核答和在课堂等待仍计总占用，超时须按真实余额与具体未完动作补救或重排。不能据此批准每日5小时计划已可行或学生已掌握。"
+    }
+  ],
+  "independentMechanicalResults": {
+    "fiveBeforeAndAfterHashesMatch": true,
+    "candidateRoleAndSourceHashesMatch": true,
+    "roleChanges": ["B2/teacherText", "B2/studentPrompt", "B2/teacherAnswer", "B3/teacherText"],
+    "unchangedRoleTextWithPriorStaleHashNowCorrected": ["A1/teacherText", "A1/studentPrompt", "A2/teacherAnswer", "B1/teacherAnswer"],
+    "B3FullPromptByteIdentity": true,
+    "B3FullAnswerByteIdentity": true,
+    "courseUnrelatedContentUnchanged": true,
+    "plannedMinutesUnchanged": true,
+    "currentReferenceRebindVerifiedInMemory": 109,
+    "otherHistoricalReferencesUnchanged": 37,
+    "errors": []
+  },
+  "requiredContentFixes": [],
+  "integrationRequirements": [
+    "主控整合时按实际新字节更新登记及当前源清单；若候选改变，本报告不能直接批准变化后的内容。",
+    "正式材料释放与结果登记前仍须执行当前课堂准入核验；本报告不等于fullAdmission通过。",
+    "正式开课仍须用户新的明确授权；不把试教、候选审查或历史通过记录抵扣正式课时。",
+    "真实首课仍需核渲染与发送内容、同次稿及核答和实际用时；本次未运行现场授课或全部运行时门禁。"
+  ],
+  "studentFactsCreated": 0,
+  "actualMinutesMeasured": null,
+  "systemReady": false,
+  "remainingContentBlockersWithinReviewedChange": []
+}

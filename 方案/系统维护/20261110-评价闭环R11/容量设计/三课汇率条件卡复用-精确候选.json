@@ -1,0 +1,452 @@
+{
+  "identity": "Astra xhigh有界实际教学重设计候选；未施工未采纳",
+  "sourceHashes": {
+    "资料/教学备课/R5完整复验/非保护完整基线.json": "69c13349444a9c6405def6a72f4cb64506fa8730ab5fe3ba8e841838428b7a0b",
+    "资料/教学备课/宏观课程实施候选.json": "a81437e07344ad9b7ab3545e0f38fc428b98ea2957c3db4a65a7923bd8ba58b4",
+    "方案/课堂执行/已审课堂活动登记R5.json": "6d6ccfa754f79a0666325b18992e99858e5024bc6987b255a041d27928b66b89"
+  },
+  "sharedVisibleCard": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。",
+  "firstTeachingSource": {
+    "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+    "pointer": "/plans/34/teachingRounds/0/actualTeachingText",
+    "sha256": "da4de3584419291f40cb92216c1bf681dc9ca6c196881024ee90d77e3cd11e7b"
+  },
+  "verbatimRepeatedPrefix": "本课名义汇率e表示1单位本币可换的外币数量，e升是本币升值；P为本国价格、P*为外国价格，q=eP/P*为本国产品换外国产品的实际比价。与借贷课E=本币/外币的记法互为倒数，先核报价再判断升贬，不沿用字母外形。",
+  "repeatedPrefixCharacters": 105,
+  "firstCheckSource": {
+    "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+    "pointer": "/plans/34/teachingRounds/0/teacherKey",
+    "text": "Y/G给定，C减少使S=Y−C−G增；小国取r*给定，I不变，故NX=S−I增。q表示本国产品相对价格且NXq<0，所需q下降即实际贬值。若 $q=eP/P^*$ 且P/P*固定，e也降（外币/本币报价，本币名义贬值）；两国价格若变，仅q方向不够定e。"
+  },
+  "items": [
+    {
+      "id": "R11-FX-CARD-L04",
+      "activityId": "TEACH:W-A03-L04",
+      "stageId": "R5-W-A03-L04-TEACH-01#EXPLAIN",
+      "oldExplainMinutes": 3.0,
+      "newExplainMinutes": 2.25,
+      "staticDesignDifference": 0.75,
+      "oldTeacherText": "本课名义汇率e表示1单位本币可换的外币数量，e升是本币升值；P为本国价格、P*为外国价格，q=eP/P*为本国产品换外国产品的实际比价。与借贷课E=本币/外币的记法互为倒数，先核报价再判断升贬，不沿用字母外形。 首教复习1的标准L(i,Y)增税：浮动M/P固定且r*不变使Y不变，NX增加抵消费下降，e贬；固定e则Y降、NX不变、供币缩。这里先教完整原书整问，不把它冒原题L(Y−T)。",
+      "newTeacherText": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n本轮是标准货币需求L(i,Y)的增税题。采用短期价格固定、小国资本完全流动，利率由世界利率给定；净出口只随e变。先写增税使可支配收入减少，消费下降，商品需求曲线IS*左移。\n\n浮动制固定M/P，利率也不变，标准货币需求式使Y不变。商品市场里消费少了，要由NX增加补上；NX对e递减，所以e下降，本币贬值。固定制先守e不变，纯NX(e)因而不变；消费下降使均衡Y下降，货币需求随之下降，央行减少M以维持固定汇率。\n\n现在交原复习整问的两套结论及理由。这里是L(i,Y)，不能提前套后面L(Y−T)的题；若净出口另依收入变化，固定制NX不变也须重新判断。",
+      "newActionMinutes": [
+        {
+          "action": "显示并核本题报价卡，直接对应本题e",
+          "minutes": 0.25
+        },
+        {
+          "action": "核短期/资本流动/标准L(i,Y)/纯NX(e)并解释增税冲击",
+          "minutes": 0.5
+        },
+        {
+          "action": "从货币约束到Y、NX、e讲清浮动链",
+          "minutes": 0.75
+        },
+        {
+          "action": "从固定e到NX、Y、M讲清固定链",
+          "minutes": 0.5
+        },
+        {
+          "action": "点明后继税后收入模型差异及完整接手",
+          "minutes": 0.25
+        }
+      ],
+      "requiredExistingPriorCheck": "TEACH:W-A03-L03#R5-FULL-CHECK",
+      "firstTeachingCheck": "R5-W-A03-L02-TEACH-01",
+      "actualPriorCompletionClaim": false,
+      "existingStagePrerequisites": [
+        {
+          "stageId": "TEACH:W-A03-L03#R5-FULL-CHECK",
+          "minGapDays": 0,
+          "activityId": "TEACH:W-A03-L03",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "TOOL:T04.base#CURRENT-COMPLETE",
+          "minGapDays": 0,
+          "activityId": "TOOL:T04.base",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "R5-FIRST:A1#CHECK",
+          "minGapDays": 0,
+          "activityId": "TOOL:T02.base:budget",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+          "minGapDays": 0,
+          "activityId": "TOOL:T02.base:parameter",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "FULL:W-A01-L09#A0-T4#CHECK",
+          "minGapDays": 0,
+          "activityId": "FULL:W-A01-L09",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        }
+      ],
+      "preservedWriteMinutes": 2.5,
+      "preservedCheckMinutes": 1,
+      "patches": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/44/teachingRounds/0/actualTeachingText",
+          "oldSHA256": "22892befa1b14e156d4a6945914ae5f3d48685bf5aefb14098212b781f98df8c",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n本轮是标准货币需求L(i,Y)的增税题。采用短期价格固定、小国资本完全流动，利率由世界利率给定；净出口只随e变。先写增税使可支配收入减少，消费下降，商品需求曲线IS*左移。\n\n浮动制固定M/P，利率也不变，标准货币需求式使Y不变。商品市场里消费少了，要由NX增加补上；NX对e递减，所以e下降，本币贬值。固定制先守e不变，纯NX(e)因而不变；消费下降使均衡Y下降，货币需求随之下降，央行减少M以维持固定汇率。\n\n现在交原复习整问的两套结论及理由。这里是L(i,Y)，不能提前套后面L(Y−T)的题；若净出口另依收入变化，固定制NX不变也须重新判断。"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/44/teachingRounds/0/actionMinutes/continuousExplanationAndDemonstration",
+          "oldValue": 3.0,
+          "value": 2.25
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/44/teachingRounds/0/minutes",
+          "oldValue": 6.5,
+          "value": 5.75
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/18/goals/0/teacherLanguage",
+          "oldSHA256": "22892befa1b14e156d4a6945914ae5f3d48685bf5aefb14098212b781f98df8c",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n本轮是标准货币需求L(i,Y)的增税题。采用短期价格固定、小国资本完全流动，利率由世界利率给定；净出口只随e变。先写增税使可支配收入减少，消费下降，商品需求曲线IS*左移。\n\n浮动制固定M/P，利率也不变，标准货币需求式使Y不变。商品市场里消费少了，要由NX增加补上；NX对e递减，所以e下降，本币贬值。固定制先守e不变，纯NX(e)因而不变；消费下降使均衡Y下降，货币需求随之下降，央行减少M以维持固定汇率。\n\n现在交原复习整问的两套结论及理由。这里是L(i,Y)，不能提前套后面L(Y−T)的题；若净出口另依收入变化，固定制NX不变也须重新判断。"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/18/goals/0/termsAtUse/e~1q报价",
+          "oldSHA256": "e18589059699178c50434272d9815c6bfef6ef96ed8d2277fe240db6b903e059",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/18/goals/0/continuousTeachingSteps",
+          "oldSHA256": "198bf2a65f0e52110db780f3c66f562e569db80acdccc922b476f2c805420d2a",
+          "value": [
+            "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。",
+            "本轮是标准货币需求L(i,Y)的增税题。采用短期价格固定、小国资本完全流动，利率由世界利率给定；净出口只随e变。先写增税使可支配收入减少，消费下降，商品需求曲线IS*左移。",
+            "浮动制固定M/P，利率也不变，标准货币需求式使Y不变。商品市场里消费少了，要由NX增加补上；NX对e递减，所以e下降，本币贬值。固定制先守e不变，纯NX(e)因而不变；消费下降使均衡Y下降，货币需求随之下降，央行减少M以维持固定汇率。",
+            "现在交原复习整问的两套结论及理由。这里是L(i,Y)，不能提前套后面L(Y−T)的题；若净出口另依收入变化，固定制NX不变也须重新判断。",
+            {
+              "handoffOutput": "标准LM：L_YdY=0（浮动）",
+              "nextUse": "原LM改税后收入，减税会直接推高持币需要"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/18/goals/0/stageBudgetMinutes",
+          "oldValue": 7.5,
+          "value": 5.75,
+          "reason": "同步当前真实讲写核总额，旧字段不同于现登记总额；差额只按EXPLAIN旧新计，不按此旧字段计"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/18/goals/0/termDelivery",
+          "oldValue": "若本目标出现首用陌生量/术语，在原式旁调用上述解释；已在前目标明确会的词直接复用，不重读整表。",
+          "value": "在本轮EXPLAIN开始时显示上述报价卡并核本题单位；首教及前置核答已明确的定义按卡引用，不再从借贷报价重新讲倒数来源。首次出现的新量仍当场解释；实际卡点须在有价时间内补回，不把卡片可见当成理解证据。"
+        }
+      ],
+      "registryPatchByStableId": {
+        "minutes": 2.25,
+        "sourceRefs": "after real text edit rebind current exact source; other stages byte-preserved"
+      },
+      "newGoalTotalMinutes": 5.75
+    },
+    {
+      "id": "R11-FX-CARD-L05",
+      "activityId": "TEACH:W-A03-L05",
+      "stageId": "R5-W-A03-L05-TEACH-01#EXPLAIN",
+      "oldExplainMinutes": 3.0,
+      "newExplainMinutes": 2.25,
+      "staticDesignDifference": 0.75,
+      "oldTeacherText": "本课名义汇率e表示1单位本币可换的外币数量，e升是本币升值；P为本国价格、P*为外国价格，q=eP/P*为本国产品换外国产品的实际比价。与借贷课E=本币/外币的记法互为倒数，先核报价再判断升贬，不沿用字母外形。 首教原(b)偏好外国汽车增强，让同一e下NX减少。它与保护政策方向相反，必须重新说明，不悄换题。两制度仍沿同一套MF市场关系计算全部变量。",
+      "newTeacherText": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n仍用短期价格固定、资本完全流动的小国模型。本题变的是购买偏好：更多人想买外国汽车，所以在同一个e下进口增加、NX下降，IS*左移。它与限制进口的保护政策方向相反，不能换成保护政策的答案。\n\n浮动制固定M/P且世界利率不变，Y保持；为维持商品市场平衡，e下降使本国产品更便宜，带来的净出口增加抵掉偏好冲击，最终NX不变。固定制守住e，NX的偏好下降不能靠汇率抵回，Y下降；央行相应收缩M，LM*左移。\n\n按原净题交两制度下Y、e、NX的全部方向，并画横轴Y、纵轴e的两张图：IS*都左移，浮动制LM*不动，固定制LM*左移。图的标准对照仍在真实稿冻结后给。",
+      "newActionMinutes": [
+        {
+          "action": "显示并核本题报价卡，直接对应本题e",
+          "minutes": 0.25
+        },
+        {
+          "action": "核模型条件及偏好冲击原方向",
+          "minutes": 0.5
+        },
+        {
+          "action": "浮动制数量约束与汇率抵消的整条因果链",
+          "minutes": 0.75
+        },
+        {
+          "action": "固定制NX/Y/M方向与图的移动关系",
+          "minutes": 0.5
+        },
+        {
+          "action": "交代全部方向及两图接手；不提前发核答图",
+          "minutes": 0.25
+        }
+      ],
+      "requiredExistingPriorCheck": "TEACH:W-A03-L03#R5-FULL-CHECK",
+      "firstTeachingCheck": "R5-W-A03-L02-TEACH-01",
+      "actualPriorCompletionClaim": false,
+      "existingStagePrerequisites": [
+        {
+          "stageId": "TEACH:W-A03-L03#R5-FULL-CHECK",
+          "minGapDays": 0,
+          "activityId": "TEACH:W-A03-L03",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "TOOL:T04.base#CURRENT-COMPLETE",
+          "minGapDays": 0,
+          "activityId": "TOOL:T04.base",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "R5-FIRST:A1#CHECK",
+          "minGapDays": 0,
+          "activityId": "TOOL:T02.base:budget",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "FULL:W-A01-L09#A0-T4#CHECK",
+          "minGapDays": 0,
+          "activityId": "FULL:W-A01-L09",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        }
+      ],
+      "preservedWriteMinutes": 5,
+      "preservedCheckMinutes": 2,
+      "patches": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/actualTeachingText",
+          "oldSHA256": "fa6fa3654ea438f12e9c8405d93cd80866abd87cb8253c9e73e415dbbd754ebe",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n仍用短期价格固定、资本完全流动的小国模型。本题变的是购买偏好：更多人想买外国汽车，所以在同一个e下进口增加、NX下降，IS*左移。它与限制进口的保护政策方向相反，不能换成保护政策的答案。\n\n浮动制固定M/P且世界利率不变，Y保持；为维持商品市场平衡，e下降使本国产品更便宜，带来的净出口增加抵掉偏好冲击，最终NX不变。固定制守住e，NX的偏好下降不能靠汇率抵回，Y下降；央行相应收缩M，LM*左移。\n\n按原净题交两制度下Y、e、NX的全部方向，并画横轴Y、纵轴e的两张图：IS*都左移，浮动制LM*不动，固定制LM*左移。图的标准对照仍在真实稿冻结后给。"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/actionMinutes/continuousExplanationAndDemonstration",
+          "oldValue": 3.0,
+          "value": 2.25
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/minutes",
+          "oldValue": 10.0,
+          "value": 9.25
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/19/goals/0/teacherLanguage",
+          "oldSHA256": "fa6fa3654ea438f12e9c8405d93cd80866abd87cb8253c9e73e415dbbd754ebe",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n仍用短期价格固定、资本完全流动的小国模型。本题变的是购买偏好：更多人想买外国汽车，所以在同一个e下进口增加、NX下降，IS*左移。它与限制进口的保护政策方向相反，不能换成保护政策的答案。\n\n浮动制固定M/P且世界利率不变，Y保持；为维持商品市场平衡，e下降使本国产品更便宜，带来的净出口增加抵掉偏好冲击，最终NX不变。固定制守住e，NX的偏好下降不能靠汇率抵回，Y下降；央行相应收缩M，LM*左移。\n\n按原净题交两制度下Y、e、NX的全部方向，并画横轴Y、纵轴e的两张图：IS*都左移，浮动制LM*不动，固定制LM*左移。图的标准对照仍在真实稿冻结后给。"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/19/goals/0/termsAtUse/e~1q报价",
+          "oldSHA256": "e18589059699178c50434272d9815c6bfef6ef96ed8d2277fe240db6b903e059",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/19/goals/0/continuousTeachingSteps",
+          "oldSHA256": "0c5218295c9b17aa227b08068d426285230f8244d641290b14d8f481e47038a6",
+          "value": [
+            "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。",
+            "仍用短期价格固定、资本完全流动的小国模型。本题变的是购买偏好：更多人想买外国汽车，所以在同一个e下进口增加、NX下降，IS*左移。它与限制进口的保护政策方向相反，不能换成保护政策的答案。",
+            "浮动制固定M/P且世界利率不变，Y保持；为维持商品市场平衡，e下降使本国产品更便宜，带来的净出口增加抵掉偏好冲击，最终NX不变。固定制守住e，NX的偏好下降不能靠汇率抵回，Y下降；央行相应收缩M，LM*左移。",
+            "按原净题交两制度下Y、e、NX的全部方向，并画横轴Y、纵轴e的两张图：IS*都左移，浮动制LM*不动，固定制LM*左移。图的标准对照仍在真实稿冻结后给。",
+            {
+              "handoffOutput": "偏好外国货：dτ<0",
+              "nextUse": "浮动时先问最终差额能否改变"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/19/goals/0/stageBudgetMinutes",
+          "oldValue": 7.5,
+          "value": 9.25,
+          "reason": "同步当前真实讲写核总额，旧字段不同于现登记总额；差额只按EXPLAIN旧新计，不按此旧字段计"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/19/goals/0/termDelivery",
+          "oldValue": "若本目标出现首用陌生量/术语，在原式旁调用上述解释；已在前目标明确会的词直接复用，不重读整表。",
+          "value": "在本轮EXPLAIN开始时显示上述报价卡并核本题单位；首教及前置核答已明确的定义按卡引用，不再从借贷报价重新讲倒数来源。首次出现的新量仍当场解释；实际卡点须在有价时间内补回，不把卡片可见当成理解证据。"
+        }
+      ],
+      "registryPatchByStableId": {
+        "minutes": 2.25,
+        "sourceRefs": "after real text edit rebind current exact source; other stages byte-preserved"
+      },
+      "newGoalTotalMinutes": 9.25
+    },
+    {
+      "id": "R11-FX-CARD-L06",
+      "activityId": "TEACH:W-A03-L06",
+      "stageId": "R5-W-A03-L06-TEACH-01#EXPLAIN",
+      "oldExplainMinutes": 6.5,
+      "newExplainMinutes": 5.25,
+      "staticDesignDifference": 1.25,
+      "oldTeacherText": "本课名义汇率e表示1单位本币可换的外币数量，e升是本币升值；P为本国价格、P*为外国价格，q=eP/P*为本国产品换外国产品的实际比价。与借贷课E=本币/外币的记法互为倒数，先核报价再判断升贬，不沿用字母外形。 首题给C=20+.5(Y−T)、I=100−10i、NX=80+z−4e、CF=40−5i、m=.5Y−10i，初始T40/i2/e10/Y260。先还原C130、I80、CF/NX30，才有z−10、G20、m110。",
+      "newTeacherText": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n本轮只建立初始均衡，求贸易移位参数z、政府购买G和实际货币余额m；下一轮才设计政策变动。沿题给数字口径用T=40、i=2、e=10、Y=260，不把i的2自行改成0.02。商品市场Y=C+I+G+NX、外汇出清NX=CF、货币式m=.5Y−10i，三式都要成立。\n\n先算已有数据能确定的量：C=20+.5(260−40)=130，I=100−10×2=80，资本净流出CF=40−5×2=30。外汇出清要求NX也为30；代NX=80+z−4e，得30=80+z−40，所以z=−10。z是整条贸易函数的移位参数，负数不表示出口量为负，也不是汇率e。\n\n再回商品市场：G=260−130−80−30=20。货币式给m=.5×260−10×2=110。最后逐式回代：260=130+80+20+30；80−10−4×10=30=40−5×2；110=.5×260−10×2。这些才是后续政策比较的初始基数。现在按原净题完整交z、G、m以及三市场检查。",
+      "newActionMinutes": [
+        {
+          "action": "显示并核本题报价卡，直接对应本题e",
+          "minutes": 0.25
+        },
+        {
+          "action": "明确未知量/给定基数及三市场方程",
+          "minutes": 0.75
+        },
+        {
+          "action": "逐式演示C、I、CF，区分资本净流出与NX",
+          "minutes": 1.0
+        },
+        {
+          "action": "以NX=CF解z并解释负参数含义",
+          "minutes": 1.0
+        },
+        {
+          "action": "商品市场解G，核收支身份",
+          "minutes": 0.75
+        },
+        {
+          "action": "货币式解m，保i原数字口径",
+          "minutes": 0.75
+        },
+        {
+          "action": "完整回代三市场并说明本轮接手边界",
+          "minutes": 0.75
+        }
+      ],
+      "requiredExistingPriorCheck": "TEACH:W-A03-L02#R5-FULL-CHECK",
+      "firstTeachingCheck": "R5-W-A03-L02-TEACH-01",
+      "actualPriorCompletionClaim": false,
+      "existingStagePrerequisites": [
+        {
+          "stageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
+          "minGapDays": 0,
+          "activityId": "TEACH:W-A02-L02",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+          "minGapDays": 0,
+          "activityId": "TEACH:W-A03-L02",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "TOOL:T04.base#CURRENT-COMPLETE",
+          "minGapDays": 0,
+          "activityId": "TOOL:T04.base",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "R5-FIRST:A1#CHECK",
+          "minGapDays": 0,
+          "activityId": "TOOL:T02.base:budget",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+          "minGapDays": 0,
+          "activityId": "TOOL:T02.base:parameter",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        },
+        {
+          "stageId": "FULL:W-A01-L09#A0-T4#CHECK",
+          "minGapDays": 0,
+          "activityId": "FULL:W-A01-L09",
+          "reason": "已核活动必要前置；实际缺口逐输出判定，不全科冻结"
+        }
+      ],
+      "preservedWriteMinutes": 2.5,
+      "preservedCheckMinutes": 1,
+      "patches": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/49/teachingRounds/0/actualTeachingText",
+          "oldSHA256": "2339eeb894133812af145cedf21b5042c25cd799bb5b3b9f7512c8e9634ffbcf",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n本轮只建立初始均衡，求贸易移位参数z、政府购买G和实际货币余额m；下一轮才设计政策变动。沿题给数字口径用T=40、i=2、e=10、Y=260，不把i的2自行改成0.02。商品市场Y=C+I+G+NX、外汇出清NX=CF、货币式m=.5Y−10i，三式都要成立。\n\n先算已有数据能确定的量：C=20+.5(260−40)=130，I=100−10×2=80，资本净流出CF=40−5×2=30。外汇出清要求NX也为30；代NX=80+z−4e，得30=80+z−40，所以z=−10。z是整条贸易函数的移位参数，负数不表示出口量为负，也不是汇率e。\n\n再回商品市场：G=260−130−80−30=20。货币式给m=.5×260−10×2=110。最后逐式回代：260=130+80+20+30；80−10−4×10=30=40−5×2；110=.5×260−10×2。这些才是后续政策比较的初始基数。现在按原净题完整交z、G、m以及三市场检查。"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/49/teachingRounds/0/actionMinutes/continuousExplanationAndDemonstration",
+          "oldValue": 6.5,
+          "value": 5.25
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/49/teachingRounds/0/minutes",
+          "oldValue": 10,
+          "value": 8.75
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/20/goals/0/teacherLanguage",
+          "oldSHA256": "2339eeb894133812af145cedf21b5042c25cd799bb5b3b9f7512c8e9634ffbcf",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。\n\n本轮只建立初始均衡，求贸易移位参数z、政府购买G和实际货币余额m；下一轮才设计政策变动。沿题给数字口径用T=40、i=2、e=10、Y=260，不把i的2自行改成0.02。商品市场Y=C+I+G+NX、外汇出清NX=CF、货币式m=.5Y−10i，三式都要成立。\n\n先算已有数据能确定的量：C=20+.5(260−40)=130，I=100−10×2=80，资本净流出CF=40−5×2=30。外汇出清要求NX也为30；代NX=80+z−4e，得30=80+z−40，所以z=−10。z是整条贸易函数的移位参数，负数不表示出口量为负，也不是汇率e。\n\n再回商品市场：G=260−130−80−30=20。货币式给m=.5×260−10×2=110。最后逐式回代：260=130+80+20+30；80−10−4×10=30=40−5×2；110=.5×260−10×2。这些才是后续政策比较的初始基数。现在按原净题完整交z、G、m以及三市场检查。"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/20/goals/0/termsAtUse/e~1q报价",
+          "oldSHA256": "e18589059699178c50434272d9815c6bfef6ef96ed8d2277fe240db6b903e059",
+          "value": "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/20/goals/0/continuousTeachingSteps",
+          "oldSHA256": "3333cafc14974e09d12c49509ee8f204f8486f763122cc0fbcd2540dc3f0db15",
+          "value": [
+            "【本题报价卡】e＝外币／本币；e上升表示本币升值。P是本国价格，P*是外国价格，q=eP/P*是本国产品相对外国产品的价格。P/P*固定时，q与e同方向；若两国相对价格变化，不能仅由q的方向判断e。相同币种对及报价口径下，借贷课E＝本币／外币＝1/e。先读单位，再用本题的固定量。",
+            "本轮只建立初始均衡，求贸易移位参数z、政府购买G和实际货币余额m；下一轮才设计政策变动。沿题给数字口径用T=40、i=2、e=10、Y=260，不把i的2自行改成0.02。商品市场Y=C+I+G+NX、外汇出清NX=CF、货币式m=.5Y−10i，三式都要成立。",
+            "先算已有数据能确定的量：C=20+.5(260−40)=130，I=100−10×2=80，资本净流出CF=40−5×2=30。外汇出清要求NX也为30；代NX=80+z−4e，得30=80+z−40，所以z=−10。z是整条贸易函数的移位参数，负数不表示出口量为负，也不是汇率e。",
+            "再回商品市场：G=260−130−80−30=20。货币式给m=.5×260−10×2=110。最后逐式回代：260=130+80+20+30；80−10−4×10=30=40−5×2；110=.5×260−10×2。这些才是后续政策比较的初始基数。现在按原净题完整交z、G、m以及三市场检查。",
+            {
+              "handoffOutput": "Y=C+I+G+NX；NX=CF；m=L",
+              "nextUse": "目标投资多10，先反推利率和净出口"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/20/goals/0/stageBudgetMinutes",
+          "oldValue": 15.0,
+          "value": 8.75,
+          "reason": "同步当前真实讲写核总额，旧字段不同于现登记总额；差额只按EXPLAIN旧新计，不按此旧字段计"
+        },
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/20/goals/0/termDelivery",
+          "oldValue": "若本目标出现首用陌生量/术语，在原式旁调用上述解释；已在前目标明确会的词直接复用，不重读整表。",
+          "value": "在本轮EXPLAIN开始时显示上述报价卡并核本题单位；首教及前置核答已明确的定义按卡引用，不再从借贷报价重新讲倒数来源。首次出现的新量仍当场解释；实际卡点须在有价时间内补回，不把卡片可见当成理解证据。"
+        }
+      ],
+      "registryPatchByStableId": {
+        "minutes": 5.25,
+        "sourceRefs": "after real text edit rebind current exact source; other stages byte-preserved"
+      },
+      "newGoalTotalMinutes": 8.75
+    }
+  ],
+  "totalStaticDesignDifference": 2.75,
+  "measuredSaving": 0,
+  "actualAvailableNewMinutes": 0,
+  "budgetIfApproved": {
+    "fixed": 8139.0,
+    "openingAndClosing": 55.5,
+    "rest": 450,
+    "pool": 355.5,
+    "total": 9000
+  },
+  "limits": [
+    "已存在termDelivery规则允许已知术语复用，但连续正文仍重复整段；本案落实可见卡和当前任务因果链，不证明旧课堂必然逐字重教。",
+    "分钟是新完整动作点估，不把107字换算为固定节省；显示/阅读/交流/生成等待全计时。",
+    "前置尚未实际发生；仅有当前课程顺序和完整核答绑定。真实前置未核清不能跳过必要解释，按本日有价回补执行。",
+    "原训练、写冻核、所有原问输出、图在冻结后对照时点、开场/日结/短休不变。",
+    "本稿正文更展开本题因果与代回，成本降低只按新流程独审；不能从词数直接推断必然更快。",
+    "课堂投影、材料payload、开场/日预算和活动总额由当前组装器同步，不能只改registry分钟或只刷新hash。"
+  ],
+  "independentReviewCorrection": "依lesson_review实质指出，将相对价格固定写为充分条件；不声称其为同向的必要条件。"
+}

@@ -1,0 +1,66 @@
+{
+  "reviewId": "R11-T04-REORDERED-PREREQUISITE-INDEPENDENT",
+  "reviewer": "/root/lesson_review（非作者独立复核）",
+  "reviewDate": "2026-11-10",
+  "passed": true,
+  "requiredFixes": [],
+  "scope": "仅T04 inspect、bridge两段与branchCondition的调序先修更正；实读候选第02天T03两轮及T04两轮，不重新批准其他深化材料。",
+  "roleSourceRef": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+  "roleSourceSHA256": "b5463c90c073f580e05b6cf3cdb73c66afd7c962c6f6e75628e71e2e11474cbb",
+  "patchRef": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置补丁.py",
+  "patchSHA256": "71d904db2a00250ba586958ba6b92b79ffa615baec7c0fca14ddc81561f6d52b",
+  "payloadCanonicalDigests": {
+    "R11:DEPTH:T04-FIXED:inspect": "146e67302a3ca842a23a782ca255021812e5ee2f943bb881d0a5dc008eb4c2b7",
+    "R11:DEPTH:T04-FIXED:bridge": "e5113089dc23992a54e69f80272824d17f9656212ba40b2ec3bb9f11766092b6"
+  },
+  "digestDefinition": "SHA256(UTF8(json.dumps(payload,ensure_ascii=False,sort_keys=True,separators=(comma,colon))))；payload为字符串，含JSON字符串引号及转义，区别于sourceRefs.valueSHA256的原文UTF8摘要。",
+  "readEvidence": [
+    {
+      "file": "方案/系统维护/20261110-评价闭环R11/候选执行树/资料/教学备课/逐日实施稿/第02天.md",
+      "sha256": "5c9e7e8cafea95e1effa7dca5789a1dcae1bb9f6775fd246325b3ec1bb2258c7",
+      "scope": "第90—191行：T03两轮讲解/接手/核答、T04两轮讲解/接手/核答"
+    },
+    {
+      "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料候选.json",
+      "sha256": "eca421f4679356552019b89267d9c732adc620b86a5a71ac484346c2bb27876b",
+      "scope": "仅作为纯补丁输入与差分保全校验，不重审全包"
+    }
+  ],
+  "findings": [
+    {
+      "id": "T04-PREQ-01",
+      "passed": true,
+      "finding": "T03本日第一轮建立q²的变化率及导数；第二轮明确常数导数0、变量导数1、和差逐项与常数倍保留、幂及复合求导。T04以T03两轮实际核清为条件，材料出现于日表不被等同学习已通过。更早固定倍数或幂求导缺口回原断点。"
+    },
+    {
+      "id": "T04-PREQ-02",
+      "passed": true,
+      "finding": "固定y后3xy=(3y)x、固定x后3xy=(3x)y，均为固定系数乘单变量；T04本轮无需两个变因子的乘积求导法则。Fx=2x+3y、Fy=3x，(1,2)处8与3、dF=8dx+3dy正确。精确差的平方项及交叉项来自代数展开，不是偷用后续乘积求导课程。"
+    },
+    {
+      "id": "T04-PREQ-03",
+      "passed": true,
+      "finding": "补救示范G=a²+2ab在(1,3)固定另一个变量后得到a²+6a与1+2b，斜率8、2正确；dG=8da+2db与有限差余项(Δa)²+2ΔaΔb区分完整。Δa=1,Δb=0时原值7到16、精确差9对线性8的例子正确。示范后撤提示，完整返回原净题；未缩成只算一条偏导。"
+    },
+    {
+      "id": "T04-PREQ-04",
+      "passed": true,
+      "finding": "第二轮线性联立仍需完整核两内生变量响应、唯一性/相容性与有限差精确性。G增加2且M不变得ΔY=2、Δi=1；相冲突两式无解。补丁未让第一轮补救替代第二轮核答。"
+    },
+    {
+      "id": "T04-PREQ-05",
+      "passed": true,
+      "finding": "独立执行纯补丁并深比：仅两payload及其来源绑定、T04 branchCondition改变；角色源实际字节与补丁生成字节相等，原输入未变。净题、核答、动作、16分钟费用、全部输出及其余材料均未改。"
+    }
+  ],
+  "approvalBoundary": {
+    "approved": "本次先修差分的数学、教学衔接与纯构造范围，可在精确绑定下集成。",
+    "notApproved": [
+      "整系统安装或准入",
+      "正式开课",
+      "个人实际学习用时或掌握",
+      "将T03尚未完成的实际核答自动记为通过"
+    ],
+    "timeStatus": "16分钟沿用原限定静态设计费用；本次未新增计时证据。"
+  }
+}

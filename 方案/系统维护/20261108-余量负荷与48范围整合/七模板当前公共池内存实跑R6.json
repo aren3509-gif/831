@@ -1,0 +1,1006 @@
+{
+  "scope": "当前7模板真实运行API内存合成演练；不写课堂/学生状态，不代表实际开课、用时或学生通过",
+  "synthetic": true,
+  "formalFilesWritten": false,
+  "studentFactsWritten": false,
+  "frozenTestClock": "每次完整真实gate.check_request调用时，仅将系统当前时刻冻结于合成occupiedClock.lastObservedAtUTC；运行算法、参数校验及准入结果保持原实现",
+  "gateSHA256": "b38075ac47580e790613ffe0c88b05c4088a466c218c595a47158db6f1b967d9",
+  "registrySHA256": "dd512be86eb1dec9bfbcf6aab05707cb884930cffab3e2ff1bbdbc725c51a4ef",
+  "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4",
+  "runtimeSHA256": "7045f12dc09912c137267ae34ba5e6a4f4fa6eb3b34d1949a492465b2bfdeffe",
+  "tests": [
+    {
+      "name": "D20-IC:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D20-IC:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D20-IC:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "D20-IC:不能预花未来日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D20-IC:超池预约拒绝",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量\n实际运行排程来源槽已被占，不能重复插入"
+    },
+    {
+      "name": "D20-IC:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D20-IC:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "D20-IC:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:resolve:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:实耗计时:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D20-IC:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D20-IC:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D20-IC:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D22-CS:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D22-CS:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D22-CS:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "D22-CS:不能预花未来日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D22-CS:超池预约拒绝",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量\n实际运行排程来源槽已被占，不能重复插入"
+    },
+    {
+      "name": "D22-CS:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D22-CS:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "D22-CS:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:resolve:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:实耗计时:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D22-CS:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D22-CS:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D22-CS:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D24-WEAK:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D24-WEAK:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D24-WEAK:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "D24-WEAK:不能预花未来日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D24-WEAK:超池预约拒绝",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量\n实际运行排程来源槽已被占，不能重复插入"
+    },
+    {
+      "name": "D24-WEAK:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D24-WEAK:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "D24-WEAK:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:resolve:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:实耗计时:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D24-WEAK:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D24-WEAK:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D24-WEAK:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:不能重用过去日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:超池预约拒绝",
+      "passed": true,
+      "details": "后置恢复必须完整支付已审25分钟及真实末日额外槽，不换为旧C1阶段费用"
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D30-IS-TAX-WHOLE:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D5-LM:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D5-LM:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D5-LM:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "D5-LM:不能预花未来日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "D5-LM:超池预约拒绝",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量\n实际运行排程来源槽已被占，不能重复插入"
+    },
+    {
+      "name": "D5-LM:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D5-LM:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "D5-LM:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:resolve:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:实耗计时:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "D5-LM:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D5-LM:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "D5-LM:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M02-L06-hx:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M02-L06-hx:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "W-M02-L06-hx:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "W-M02-L06-hx:不能预花未来日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "W-M02-L06-hx:超池预约拒绝",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量\n实际运行排程来源槽已被占，不能重复插入"
+    },
+    {
+      "name": "W-M02-L06-hx:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M02-L06-hx:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:resolve:response",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:实耗计时:response",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M02-L06-hx:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M02-L06-hx:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M02-L06-hx:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:真实预约",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:提前插入仍300且保全部固定事件",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:已预约容量不得重花",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:已花容量不得重花",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量"
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:不能预花未来日池",
+      "passed": true,
+      "details": "同日补救槽真实可用容量不足；不能挪未来或重复花预约"
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:超池预约拒绝",
+      "passed": true,
+      "details": "过去已花/已预约/本次累计超过唯一补救容量\n实际运行排程来源槽已被占，不能重复插入"
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:超耗先保原事实并停排",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:超耗未清不得新预约",
+      "passed": true,
+      "details": "已有未结清真实超耗，不能用另一预约遮住原欠账"
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:resolve:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:实耗计时:locate",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:resolve:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:实耗计时:bridge",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:resolve:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:实耗计时:rewrite",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:resolve:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:实耗计时:freeze",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:resolve:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:实耗计时:check",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:resolve:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:实耗计时:return",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:真实返回关闭与保账",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:全部实耗恰为模板且预约归零",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:等待计占用不冒学习",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "W-M03-L04-insurance-cashflow:没有独立保持迁移整卷信用",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/个人档案/个人档案.md",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/个人档案/学习卡点与教学响应.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/个人档案/学习总览.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/个人档案/教学适配与问题闭环.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/每日学习/每日学习情况模板.md",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/试学_未计入正式天数/20261105-06_本会话课前试教.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/试学_未计入正式天数/完整卡点表小范围试教.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:学习记录/试学_未计入正式天数/方法试行-M01L01.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:教学内容记录/内容索引.md",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:教学内容记录/每日索引/每日教学索引模板.md",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:教学内容记录/试学_未计入正式天数/消费者选择_完整试教.md",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "protected unchanged:方案/课堂执行/正式课堂运行证据R5.json",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "seven templates replayed",
+      "passed": true,
+      "details": 7
+    }
+  ],
+  "templates": [
+    {
+      "key": "D20-IC",
+      "day": 22,
+      "origin": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#GUIDED-WRITE",
+      "beforeEventId": "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#CHECK",
+      "pool": 7.5,
+      "minutes": 6,
+      "actions": 6,
+      "closed": "closed",
+      "occupied": 101.75,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    },
+    {
+      "key": "D22-CS",
+      "day": 26,
+      "origin": "ORIGINAL:index-2024-micro-3#CURRENT-COMPLETE",
+      "beforeEventId": "CHECK:index-2024-micro-3#CURRENT-COMPLETE",
+      "pool": 12.0,
+      "minutes": 8,
+      "actions": 6,
+      "closed": "closed",
+      "occupied": 34.25,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    },
+    {
+      "key": "D24-WEAK",
+      "day": 24,
+      "origin": "R5-GE-W2#WRITE",
+      "beforeEventId": "R5-GE-W2#CHECK",
+      "pool": 8.25,
+      "minutes": 8,
+      "actions": 6,
+      "closed": "closed",
+      "occupied": 225.5,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    },
+    {
+      "key": "D30-IS-TAX-WHOLE",
+      "day": 30,
+      "origin": "MIX:C1:WRITE#R5-CURRENT",
+      "beforeEventId": "R5:DAY:30:REPAIR",
+      "pool": 25.0,
+      "minutes": 25,
+      "actions": 5,
+      "closed": "closed",
+      "occupied": 299.25,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    },
+    {
+      "key": "D5-LM",
+      "day": 5,
+      "origin": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
+      "beforeEventId": "R5-W-A02-L02-TEACH-02",
+      "pool": 7.5,
+      "minutes": 7.5,
+      "actions": 6,
+      "closed": "closed",
+      "occupied": 121.25,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    },
+    {
+      "key": "W-M02-L06-hx",
+      "day": 7,
+      "origin": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE",
+      "beforeEventId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
+      "pool": 12.5,
+      "minutes": 12.5,
+      "actions": 7,
+      "closed": "closed",
+      "occupied": 217.75,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    },
+    {
+      "key": "W-M03-L04-insurance-cashflow",
+      "day": 10,
+      "origin": "TEACH:W-M03-L04#R5-FULL-WRITE",
+      "beforeEventId": "TEACH:W-M03-L04#R5-FULL-CHECK",
+      "pool": 6.75,
+      "minutes": 5.5,
+      "actions": 6,
+      "closed": "closed",
+      "occupied": 103.25,
+      "configSHA256": "5b3f6ceedab600c8b89a69a007c19140e1121c466f7a3e1715d0b2d30c0081b4"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

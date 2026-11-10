@@ -1,0 +1,158 @@
+{
+  "status": "默认只排2022宏4完整19；同槽两备选未选择，非并行必做任务",
+  "sourceConfigSha256": "4c0428ee4acdc8e30654e95bf3afc60a35cde2f814b3e64883bcdf962b77a38c",
+  "default": {
+    "activityId": "JOINT:index-2022-macro-4",
+    "day": 30,
+    "position": "当前D30第16项活动；准确写冻核位置读已审登记，不再使用旧14项顺序。",
+    "pointMinutes": 19,
+    "studentPrompt": "教师自编条件变化复验，不是新发现真题。\n\n实际货币需求满足Mᵈ/P=√Y/(iλ)，Y、i、λ及价格均为正，λ>0。\n\n（1）本情景Y普通年度增长10%，i普通年度增长5%，λ本期不变。求实际货币需求的普通年度增长率，并说明它增加还是减少。若只知道Y普通年度增长10%、λ不变，却不知道i的年度涨幅g_i，应如何表示结果？另给出i不变时的条件化结果，并说明能否直接把连续增长率的结论当普通年度精确值。\n\n（2）在货币市场均衡下求货币流通速度V(Y,i,λ)，写清所用定义。\n\n（3）先说明只改变λ时，讨论其增大对V的影响须保持哪些量不变。随后另一个比较情景中λ加倍、i减半且Y固定，判断V的总变化，并解释两种比较为何不同。",
+    "teacherAnswerAfterAttempt": "（1）记m=Mᵈ/P。先比较新旧实际货币需求，而非直接把年度百分数相减：m₁/m₀=√(Y₁/Y₀)÷(i₁/i₀)÷(λ₁/λ₀)=√1.10/1.05。因此g_m=√1.10/1.05−1，约−0.1134%，需求略降；因为1.05²=1.1025>1.10，所以该比值小于1。\n\n若利率年度涨幅g_i未知（g_i>−1），则g_m=√1.10/(1+g_i)−1，不能给唯一数值。i不变时g_i=0，得√1.10−1≈4.8809%。连续率关系是ρ_m=ρ_Y/2−ρ_i−ρ_λ；只有“Y连续增长率10%、i和λ不变”时才精确得到连续ρ_m=5%。当前明确是普通年度10%，不能把5%冒作年度精确结果。\n\n（2）货币市场均衡时M=Mᵈ，速度定义V=PY/M=Y/(M/P)，代入需求得V=iλ√Y。只求货币需求时不能未说明均衡便把它当实际货币供给。\n\n（3）固定i、Y时，λ增大使V增大，∂V/∂λ=i√Y>0；这句话所固定的量必须写出。另一情景λ₁/λ₀=2、i₁/i₀=1/2、Y不变，V₁/V₀=(1/2)×2×1=1，所以V不变。偏效应只改λ，总变化还包括i变化，两者回答不同问题。以上分别交齐增长率、未知利率条件关系、V、λ偏效应以及保持不变量五输出。",
+    "frameworkAfterAttempt": [
+      "先核普通年度还是连续率，及本次哪些量给了变化；以新旧比写实际需求倍率，未知利率保留，不先把它设零。",
+      "已知利率增长5%和未知g_i、不变i是三个明确分支；保正值域，普通年度精确值与连续近似/连续率分开。",
+      "货币市场均衡时用V=Y/(M/P)，代当前需求式，保原变量与定义。",
+      "只变λ的比较先固定i、Y，再与λ和i同时变化的总倍率区分；原五项分别核，不由一次数值答对自动授全部保持。"
+    ],
+    "scopeIds": [
+      "index-2022-macro-4:scope-1",
+      "index-2022-macro-4:scope-2",
+      "index-2022-macro-4:scope-3"
+    ],
+    "outputKeys": [
+      "index-2022-macro-4:scope-1:o1",
+      "index-2022-macro-4:scope-1:o2",
+      "index-2022-macro-4:scope-2:o1",
+      "index-2022-macro-4:scope-3:o1",
+      "index-2022-macro-4:scope-3:o2"
+    ],
+    "stages": [
+      {
+        "stage": "完整净题独立作答",
+        "minutes": 12,
+        "parts": {
+          "readAndIdentifyInputs": 2,
+          "knownAnnualRate": 2,
+          "unknownRateAndConstantCase": 3,
+          "velocity": 2,
+          "partialAndCombinedChange": 3
+        }
+      },
+      {
+        "stage": "原稿冻结后核答与具体框架",
+        "minutes": 7,
+        "parts": {
+          "checkFiveOutputs": 3,
+          "correctEarliestGapAndReturn": 2,
+          "organizeSameProblemFramework": 2
+        }
+      }
+    ],
+    "plausibleUnmeasuredRange": [
+      16,
+      25
+    ],
+    "prerequisite": "对应原三scope完整原稿与全部输出核答真实完成后至少2日；计划核答位置为D12:CHECK:index-2022-macro-4#CURRENT-COMPLETE。工具及实际必要前置未具证据则先补，不以计划日期授保持。",
+    "gate": "不在净题边附方法或答案；作答12冻结后才核7。已见本变式则记再做/条件适配，不能宣称未见。",
+    "scopeBoundary": "当前完整变式覆盖原三scope五输出槽位；只有实际明确交出的原条件一般式、定义和固定变量能支持相应保持，不能只看五键或正确最终数。",
+    "budget": "当前D30固定255（含本19）＋开收2.0＋必要短休15＋额外回补/等待28.0=300。短休不是补救；该额外槽可能被末日25分钟完整回补占用，不能重复预约。",
+    "failure": "保存真实剩余步骤、分钟与提示史，足额预约本日尚未花且未预约的回补/等待段；已预约或已花容量不再可用。若不足完整续段，先明确30日内未开始任务去向；不能借短休、默认另加15或设置第31日。",
+    "learnerResult": null,
+    "currentWriteStageId": "JOINT:index-2022-macro-4#WRITE",
+    "currentCheckStageId": "JOINT:index-2022-macro-4#CHECK"
+  },
+  "alternatives": [
+    {
+      "taskId": "R3-JOINT:index-2021-macro-2",
+      "activityId": "JOINT:index-2021-macro-2",
+      "status": "未选择；只作发生真实不同风险时的互斥同槽方案",
+      "source": "资料/教学备课/跨日保持与条件变化复验R3.json",
+      "pointer": "/tasks/13",
+      "studentPrompt": "这是教师自编条件变化题，不是新发现真题。先给基础条件：\n在发生流动性陷阱时。\n\n原始分问条件（仅用于对照；本次明确替换的条件优先）：\n原题2问：价格完全弹性。\n\n\n本次明确替换/新增条件（与基础冲突处以本段为准）：\n将题意明确为陷阱内利率钉住i0、IS给Yd=100+G，初始G=20；古典AS为Ybar=130。问AD方向、是否存在同时市场清算均衡；G升至30后又如何。\n\n本次只按替换后条件交出以下所求，原条件只用于题中明确要求的比较，不自动再做一套原题：\n总需求曲线的斜率；该斜率的原因\n价格完全弹性时总需求与总产出是否有关；说明所用供给与需求闭合、成立条件和原因",
+      "teacherKeyAfterAttempt": "陷阱内Yd=120故AD垂直；与Ybar130不交，不能取min当均衡。G30时两垂线重合于130，可满足产出清算但P未由两线唯一决定，仍需核陷阱区。",
+      "cost": {
+        "writing": 15,
+        "check": 8,
+        "total": 23,
+        "measured": false
+      },
+      "scopeIds": [
+        "index-2021-macro-2:scope-1",
+        "index-2021-macro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2021-macro-2:scope-1:o1",
+        "index-2021-macro-2:scope-1:o2",
+        "index-2021-macro-2:scope-2:o1",
+        "index-2021-macro-2:scope-2:o2"
+      ],
+      "requiredOriginalCheckIds": [
+        "CHECK:index-2021-macro-2"
+      ],
+      "newDay30FixedMinutes": 259,
+      "newDay30FlexMinutes": 0,
+      "arithmetic": "255−19+23+2.0+15+24.0=300",
+      "replacement": "仍未选择。只在默认19尚未开始且已明确移出时替换，原三scope保完整任务并记待排去向；备选真实原问核答、2日间隔和曝光先核。差额从当前额外回补/等待容量支付，短休不借，原25分钟条件完整回补若因此不足，必须先另行审定互斥与完整去向，不能双重承诺。同步配置、登记、日稿和签名后才执行。",
+      "riskTrigger": "实际更早断点涉及陷阱AD与古典供给的兼容，且本题全部前置已具证据",
+      "learnerResult": null,
+      "newDay30RepairReserveMinutes": 24.0
+    },
+    {
+      "taskId": "R3-JOINT:index-2024-macro-2",
+      "activityId": "JOINT:index-2024-macro-2",
+      "status": "未选择；只作发生真实不同风险时的互斥同槽方案",
+      "source": "资料/教学备课/跨日保持与条件变化复验R3.json",
+      "pointer": "/tasks/85",
+      "studentPrompt": "原始情景供对照：\n传统IS：Y=C(Y-T)+I(i)+G\n0<C′(Y-T)<1，I′(i)<0，传统税收外生给定\n现改为T=T(Y)，T′(Y)>0\n1-C′(Y-T)(1-T′(Y))>0\n问T(Y)增加相较税收外生给定时IS更陡峭还是更平缓\n\n本次完整任务（以下明确变化覆盖原条件）：\nC=C₀+c(Y−T),I=I₀−bi，0<c<1,b>0,G固定。分别税制T=T₀与T=T₀+τY，τ>0。推两IS方程、纵i横Y斜率并解释陡峭比较；再把坐标互换，说明斜率绝对值变化为何反过来。",
+      "teacherKeyAfterAttempt": "i=(C₀−cT₀+I₀+G−(1−c)Y)/b；内生税Y系数1−c+cτ。di/dY更负，纵i横Y更陡；dY/di绝对值b/(1−c+cτ)更小。反馈乘数减小。",
+      "cost": {
+        "writing": 13,
+        "check": 8,
+        "total": 21,
+        "measured": false
+      },
+      "scopeIds": [
+        "index-2024-macro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2024-macro-2:scope-1:o1",
+        "index-2024-macro-2:scope-1:o2"
+      ],
+      "requiredOriginalCheckIds": [
+        "CHECK:index-2024-macro-2"
+      ],
+      "newDay30FixedMinutes": 257,
+      "newDay30FlexMinutes": 0,
+      "arithmetic": "255−19+21+2.0+15+26.0=300",
+      "replacement": "仍未选择。只在默认19尚未开始且已明确移出时替换，原三scope保完整任务并记待排去向；备选真实原问核答、2日间隔和曝光先核。差额从当前额外回补/等待容量支付，短休不借，原25分钟条件完整回补若因此不足，必须先另行审定互斥与完整去向，不能双重承诺。同步配置、登记、日稿和签名后才执行。",
+      "riskTrigger": "实际更早断点涉及税制改变后的IS斜率/坐标口径，且本题全部前置已具证据",
+      "learnerResult": null,
+      "newDay30RepairReserveMinutes": 26.0
+    }
+  ],
+  "formalStarted": false,
+  "actualMinutes": null,
+  "historicalBeforeCurrent112ConsumerSync": {
+    "sourceConfigSha256": "c3859a3e88f9c7fd0617ba50367d95d9e445e991cfb3018b3f73779c06796b55",
+    "defaultBudget": {
+      "position": "原全部14活动之后",
+      "prerequisite": "原CHECK:index-2022-macro-4计划D8，最早计划D10，但实际必须三scope已完整无提示并核答且隔2日；课程W-A01-L05、增长率/幂/对数工具的实际必要输出须已具证据。",
+      "budget": "256原固定+19本任务+5开结+15必要补救+5机动=300；同一19已在90池3696中，不重复加总。",
+      "failure": "记录真实剩余步骤/分钟与提示史；普通机动最多5且需尚未用，15补救按真实优先缺口占用；不足一个完整续段时标待排，无默认第31日。"
+    },
+    "alternativesBudget": [
+      {
+        "newDay30FixedMinutes": 279,
+        "newDay30FlexMinutes": 1,
+        "arithmetic": "275−19+23+5+15+1=300",
+        "replacement": "默认19必须尚未开始且明确移出；该三scope改为待排，保其完整任务/输出。不把默认题和备选都算已排。先核备选真实完整原稿/核答/2日间隔及曝光，再同步当日配置和R4签名；必要补救15不借。"
+      },
+      {
+        "newDay30FixedMinutes": 277,
+        "newDay30FlexMinutes": 3,
+        "arithmetic": "275−19+21+5+15+3=300",
+        "replacement": "默认19必须尚未开始且明确移出；该三scope改为待排，保其完整任务/输出。不把默认题和备选都算已排。先核备选真实完整原稿/核答/2日间隔及曝光，再同步当日配置和R4签名；必要补救15不借。"
+      }
+    ]
+  }
+}
