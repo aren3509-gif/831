@@ -188,41 +188,74 @@ def build():
     lock_path = ROOT / '授课权.json'
     lock = json.loads(lock_path.read_text(encoding='utf-8')) if lock_path.is_file() else {}
     done = completed_ids(state)
+    plan_day = day
     total, plan_lines, resume = day_plan(day, done)
 
     out.append('# 831开课简报（现场生成）')
     out.append('\n## 一、当前状态与真实停点（以运行账为准）')
     out.append(f"- 版本：{version}｜授课权：{lock.get('holder') or '空闲'}（{lock.get('since') or ''}）")
     if formal:
-        out.append(f"- 正式课：已开始，开始日 {state.get('formalStartDate')}，当前第{day}天；正式结果 {len(state.get('formalResults', []))} 条")
-        att = state.get('activeAttempts') or {}
-        frz = state.get('frozenDrafts') or {}
-        out.append(f"- 进行中的尝试：{('、'.join(list(att)[:8]) or '无')}")
-        out.append(f"- 已冻结稿：{len(frz)} 份{('（最近：' + '、'.join(list(frz)[-5:]) + '）') if frz else ''}")
-        out.append(f"- 已完成阶段：{len(done)} 段")
-        out.append('- **处理顺序**：活跃事务 → 日结回执欠项 → 进行中尝试 → 今日恢复点。前一类有内容时先处理它，不从后面另起。')
-        rae = state.get('recoveryActiveExecution')
-        out.append(f"- 活跃补救事务：{json.dumps(rae, ensure_ascii=False)[:400] if rae else '无'}")
+        clock = state.get('occupiedClock') or {}
+        sealed = clock.get('closed') is True
+        out.append(f"- 正式课：已开始，开始日 {state.get('formalStartDate')}，当前第{day}天"
+                   f"{'（本日已封存）' if sealed else ''}；正式结果 {len(state.get('formalResults', []))} 条")
+        out.append('- **处理顺序**：活跃事务 → 未结欠时 → 欠项与未完（含上日带入、条件深化待完成）→ 进行中尝试 → 计划恢复点。'
+                   '前一类有内容时先处理它，不从后面另起；本节任一项读取失败就停下诊断，不开讲。')
+        gate = None
         try:
             spec = importlib.util.spec_from_file_location('gate831_brief', ROOT / '方案/课堂执行/课堂准入核验R5.py')
             gate = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(gate)
-            rec = gate.read_r11_day_receipt()
-            out.append(f"- 日结只读回执：状态 {rec.get('status')}｜当前阶段 {rec.get('currentStageId')}｜"
-                       f"普通核答进行中 {json.dumps(rec.get('originalCheckActive'), ensure_ascii=False)[:200] or '无'}｜"
-                       f"条件深化进行中 {json.dumps(rec.get('conditionalDepthActive'), ensure_ascii=False)[:200] or '无'}")
-            pend = rec.get('pendingCandidates') or []
-            out.append(f"- 回执欠项 {len(pend)} 项" + ('：' if pend else '（无）'))
-            for row in pend[:15]:
-                out.append(f"  · {row.get('id')}｜{row.get('kind')}｜{str(row.get('reason'))[:120]}")
-            if len(pend) > 15:
-                out.append(f'  · ……另 {len(pend) - 15} 项，须运行 read_r11_day_receipt 读全')
         except Exception as exc:
-            out.append(f'- **日结只读回执生成失败：{str(exc)[:200]}。先诊断，不要开讲或发材料。**')
-        if resume:
-            out.append(f"- 今日计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。")
+            out.append(f'- **课堂准入模块加载失败：{str(exc)[:200]}。先诊断，不要开讲或发材料。**')
+
+        def show(label, value, limit=400):
+            text = json.dumps(value, ensure_ascii=False) if value else ''
+            out.append(f"- {label}：{(text[:limit] + ('…' if len(text) > limit else '')) if value else '无'}")
+        out.append('- 活跃事务（运行账直读）：')
+        show('  补救执行中', state.get('recoveryActiveExecution'))
+        show('  条件深化执行中', state.get('extensionActiveExecution'))
+        show('  普通联合核答执行中', state.get('originalCheckActiveExecution'))
+        out.append('- 未结欠时（运行账直读）：')
+        show('  条件深化欠时', state.get('extensionTimeDebts'))
+        show('  普通欠时', state.get('normalTimeDebt'))
+        show('  整卷欠时', state.get('paperTimeDebt'))
+        show('上一日带入的未完', state.get('pendingWorkFromPreviousDay'), 800)
+        if sealed:
+            ok = gate is not None and clock.get('closedSHA256') == gate.recovery.object_sha(
+                {k: v for k, v in clock.items() if k != 'closedSHA256'})
+            ev = clock.get('closeEvidence') or {}
+            if not ok:
+                out.append('- **本日封存校验不一致：先诊断，不要换日或开讲。**')
+            else:
+                out.append('- 本日已正常封存（封存校验一致）。下一步只能按原可信换日流程 advance_occupied_day 明确进入下一日：'
+                           '须原样带入下列未完清单，并实核次日开场与后继排程；不按日期自动换日、不重开本日。')
+                show('  封存时的未完清单', ev.get('pendingWork'), 1200)
+                show('  教师核定的下一起点', ev.get('nextStart'), 400)
         else:
-            out.append('- 今日计划阶段均已完成；若上面无活跃事务和欠项，按日结处理。')
+            try:
+                rec = gate.read_r11_day_receipt()
+                out.append(f"- 日结只读回执：状态 {rec.get('status')}｜当前阶段 {rec.get('currentStageId')}")
+                pend = rec.get('pendingCandidates') or []
+                out.append(f"- 回执欠项 {len(pend)} 项" + ('：' if pend else '（无）'))
+                for row in pend[:15]:
+                    out.append(f"  · {row.get('id')}｜{row.get('kind')}｜{str(row.get('reason'))[:120]}")
+                if len(pend) > 15:
+                    out.append(f'  · ……另 {len(pend) - 15} 项，须运行 read_r11_day_receipt 读全')
+                show('条件深化待完成（回执）', rec.get('conditionalDepthPending'), 800)
+            except Exception as exc:
+                out.append(f'- **日结只读回执生成失败（本日未封存）：{str(exc)[:200]}。先诊断，不要开讲或发材料。**')
+        att = state.get('activeAttempts') or {}
+        frz = state.get('frozenDrafts') or {}
+        out.append(f"- 进行中的尝试：{('、'.join(list(att)[:8]) or '无')}")
+        out.append(f"- 已冻结稿：{len(frz)} 份{('（最近：' + '、'.join(list(frz)[-5:]) + '）') if frz else ''}；已完成阶段 {len(done)} 段")
+        if sealed and day < 30:
+            plan_day = day + 1
+            total, plan_lines, resume = day_plan(plan_day, done)
+        if resume:
+            out.append(f"- 第{plan_day}天计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。")
+        else:
+            out.append(f'- 第{plan_day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。')
         cp = json.dumps(state.get('checkpoint'), ensure_ascii=False)
         out.append(f"- 运行账 checkpoint 原文：{cp[:1200]}{'…（截断，需要时读运行账）' if len(cp) > 1200 else ''}")
     else:
@@ -247,12 +280,12 @@ def build():
     out.append('\n## 四、用户约定（原文全文，优先执行）\n')
     out.append((ROOT / '手机课堂记录/系统改进约定.md').read_text(encoding='utf-8').strip())
 
-    cfg = next((d for d in load('方案/30天任务配置.json')['days'] if d['day'] == day), {})
-    out.append(f"\n## 五、第{day}天日表与时间（当天合计 {cfg.get('capacityMinutes', 300):g} 分）")
+    cfg = next((d for d in load('方案/30天任务配置.json')['days'] if d['day'] == plan_day), {})
+    out.append(f"\n## 五、第{plan_day}天日表与时间（当天合计 {cfg.get('capacityMinutes', 300):g} 分）")
     out.append(f"- 固定活动 {cfg.get('fixedMinutes', total):g} 分｜开收 {cfg.get('openingMinutes', 0):g} 分｜必要短休 "
                f"{cfg.get('necessaryRestMinutes', 0):g} 分｜公共补救/等待池 {cfg.get('repairReserveMinutes', 0):g} 分"
                f"｜其他 {cfg.get('otherFlexMinutes', 0):g} 分。以上是计划点估，实际用时按真实时钟。")
-    if day == 1:
+    if plan_day == 1:
         out.append('- 首课教师稿：资料/教学备课/首段/首课教师执行稿-R5.md（开课前完整读）')
     out.append('- 阶段按登记真实顺序列出（讲/跟写/反馈/完整写/冻结/核答 + 分钟），逐轮完成，不跳段：')
     out += plan_lines
