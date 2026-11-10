@@ -2,7 +2,7 @@
 
 命令与数学二仓库一致：start --actor 领取授课权；save 只允许当前持有会话写入，--release 释放；
 上一会话未释放时，须用户确认后 --takeover "原因" 接管。831 另加：权限只认已核对提交中的锁、
-会话凭据（同一软件的另一会话不能冒用）、提交前失败回滚锁。"""
+检出凭据（另一检出不能冒用；每个聊天会话须使用自己的检出）、提交前失败回滚锁。"""
 import argparse
 import hashlib
 import json
@@ -27,9 +27,27 @@ def git_dir():
 
 
 def lock_at(commit):
-    """从已核对的提交读取授课权；工作区文件不作权限依据。"""
+    """从已核对的提交读取授课权；工作区文件不作权限依据。
+    只有该提交确实不含授课权文件时才视为首次无锁；其余读取或结构错误一律停止。"""
+    commit = git('rev-parse', '--verify', commit + '^{commit}')
+    listed = git('ls-tree', '-z', '--name-only', commit, '--', LOCK).rstrip('\0')
+    if not listed:
+        return {'holder': None, 'since': None, 'history': []}
+    demand(listed == LOCK, '授课权文件路径异常；停止操作。')
     p = subprocess.run(['git', 'show', f'{commit}:{LOCK}'], cwd=ROOT, capture_output=True, text=True)
-    return json.loads(p.stdout) if p.returncode == 0 else {'holder': None, 'since': None, 'history': []}
+    demand(p.returncode == 0, '读取授课权失败；不能当作无人持有，先诊断。')
+    try:
+        lock = json.loads(p.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError('授课权文件不是有效 JSON；停止操作，先诊断。')
+    holder = lock.get('holder') if isinstance(lock, dict) else '?'
+    demand(isinstance(lock, dict) and holder in (None, 'GPT', 'Claude')
+           and isinstance(lock.get('history'), list)
+           and (holder is None) == (lock.get('sessionHash') is None)
+           and (holder is None or (isinstance(lock.get('sessionHash'), str)
+                                   and len(lock['sessionHash']) == 64 and lock.get('since'))),
+           '授课权文件结构异常；停止操作，先诊断。')
+    return lock
 
 
 def token_hash(token):
