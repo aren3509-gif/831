@@ -1,0 +1,352 @@
+{
+  "id": "METHOD-PILOT-M01L01",
+  "date": "2026-11-03",
+  "authorization": "用户接受单课试行建议；先用实际作答、提示与隔日表现核学习路线，再决定推广。未授权自动恢复M03新增正文。",
+  "status": "按192项卡点表启动小范围完整经济任务试教，等待接手题实际作答",
+  "scope": "W-M01-L01一课；先核预算前置，再示范/撤提示/完整独立作答/条件对照/隔日重建。不同阶段按实际需要安排，全部原问必要输出不删。",
+  "formalBaseline": {
+    "version": "v31",
+    "path": "成品/831方法与真题学习册.docx",
+    "sha256": "d02ad4b0ce46e302f9961a9b1a027fabaff8b4019465144e7e491a05f9ea4a31",
+    "modifiedByPilot": false
+  },
+  "approvedSource": {
+    "path": "工作区/单元/M01/B01/lesson.json",
+    "sha256": "4c41b6ab9873591d1bee41c34ee3d4695da149452a2de18acfdffc29b6c40775",
+    "lessonId": "W-M01-L01",
+    "diagnosticAnchor": "M1-MEAN",
+    "sourcePrompt": "小检查：价格为2、1、2元/单位，最低量为1、2、1单位，收入14元。先独立写出最低费用和剩余钱，再看M1-CHECK。"
+  },
+  "firstDiagnostic": {
+    "identity": "既有自编预算小检查，非原真题、非预留卷",
+    "data": {
+      "prices": [
+        2,
+        1,
+        2
+      ],
+      "minimumQuantities": [
+        1,
+        2,
+        1
+      ],
+      "income": 14
+    },
+    "requestedOutputs": [
+      "满足三种最低需要的总费用及算式",
+      "满足后剩余金额及算式"
+    ],
+    "delivery": "聊天题面；不显示答案、方法标签或额外提示",
+    "response": "不会",
+    "elapsedMinutes": null,
+    "elapsedEvidence": null,
+    "priorExposure": null,
+    "hintsUsed": null,
+    "errorLocations": null,
+    "assessment": {
+      "result": "有教师分步支持后完成预算小检查",
+      "observedCorrect": [
+        "第二种商品单价乘数量得2元",
+        "对教师给出的三项金额求和得6元",
+        "14元扣除6元得8元"
+      ],
+      "supportBoundary": "第一种与第三种分项金额由教师提供，求和与扣减顺序由教师引导；不能计首次无提示完整作答通过，尚无隔日或迁移证据。",
+      "elapsedMinutes": null,
+      "studentMasteryVerified": false
+    },
+    "responseHistory": [
+      "不会",
+      "2元",
+      "2+2+2=6元",
+      "14-6=8元"
+    ]
+  },
+  "measures": {
+    "initialLearningMinutes": null,
+    "guidedHints": {
+      "teacherSupportRounds": 3,
+      "definition": "按提供解题示范或下一步动作的教师回复计轮；不是用户主动索取提示次数。",
+      "events": [
+        "给单价乘数量关系并示范第一种金额",
+        "补给第三种金额并引导三项求和",
+        "给总费用并引导收入扣减"
+      ],
+      "learnerRequestedHintCount": null,
+      "scope": "仅首个预算诊断的教师支持轮次，非整个试学总提示数"
+    },
+    "independentOriginalOutputs": null,
+    "delayedReconstruction": null,
+    "conditionVariation": null,
+    "mixedPerformance": null,
+    "netTimeSaving": null
+  },
+  "rules": [
+    "未知不填0；用时以用户实际记录为准，不用回复间隔推算",
+    "首次、订正、延迟复测分别记录；看提示后的作答保留提示身份",
+    "已看或做过同题须记录，不能冒称未见迁移",
+    "单次答对不等于独立掌握；小检查通过不等于整课、整单元或全册通过",
+    "试行不改变正式正文、预算估计、验收门槛和通过计数",
+    "仅凭一课或小样本不能证明优于原路线、30天完成或140分结果"
+  ],
+  "nextAction": "两商品最低需要的选择：完整示范后检查读题、条件、求解、全部输出及最优依据，不重复碎片算术。",
+  "deferredBodyCheckpoint": {
+    "task": "WP04-M03-MIX-AND-BOOKS",
+    "candidateFiles": {
+      "工作区/单元/M03/B08/lesson.json": {
+        "exists": true,
+        "sha256": "e5e91b685cd71c9bbf5ce7e19175f0f77fa2a319e809bd4a65beba64402373c5"
+      },
+      "工作区/单元/M03/B08/author-evidence.json": {
+        "exists": true,
+        "sha256": "59c3e0555a024e27325f3079487142bd8527a5a47e3d62541543dce0a2f7d43b"
+      }
+    },
+    "status": "候选已落盘，未完整独审、未构建、未WPS核验、未合入；恢复后先核作者证据完整性并非作者实审",
+    "notYetApproved": [
+      "M03混合正文",
+      "M03四书必要补强收口",
+      "M03正文阶段放行",
+      "W097整单元最终"
+    ]
+  },
+  "interactionLog": [
+    {
+      "speaker": "user",
+      "text": "不会",
+      "elapsedMinutes": null,
+      "stage": "首次预算诊断"
+    },
+    {
+      "speaker": "user",
+      "text": "2元",
+      "stage": "教师示范后接手第二种商品",
+      "assessment": "第二种分项金额正确",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "2+2+2=6元",
+      "stage": "已给三项金额后的求和",
+      "assessment": "求和与金额单位正确",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "14-6=8元",
+      "stage": "已给总费用后的收入扣减",
+      "assessment": "扣减与金额单位正确",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "1. 1×1+2×1+1×2=5元；2.13-5=8元",
+      "stage": "近例预算核算，无额外步骤提示",
+      "assessment": "最低总费用与剩余金额及算式均正确；仅一次即时近例，延迟和迁移未核",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "1+4=5单位",
+      "stage": "最低数量1单位，单价1元，额外支出4元的总购买量",
+      "assessment": "结果正确；单价为1时不能据此确认能独立处理金额除以单价，下一用单价2元检查",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "1+1=2单位",
+      "stage": "单价2元、最低1单位、额外支出2元的总数量",
+      "assessment": "总数量结果正确，式中额外数量为1；教师补全1+2÷2=2，未独立核金额除单价的全部表达",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "不会；看不懂题目",
+      "stage": "三商品总数量(5,2,4)减最低量(1,1,2)的文字题",
+      "assessment": "用户明确不理解题面；不能推断不会减法。暂停三商品并列提问，改单商品生活化解释后接手。",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "1袋",
+      "stage": "最低1袋、实际2袋的超出数量",
+      "assessment": "正确",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "4-2=2单位",
+      "stage": "恢复三商品表格后的第三项超出量",
+      "assessment": "正确",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "5-2=3单位；感觉都是小学计算；一开始不懂效用函数是什么意思就觉得不会，未认真看后面；理解题目后觉得不难",
+      "stage": "字母代入及用户对卡点的解释",
+      "assessment": "代入减法正确；用户明确报告术语不理解影响继续阅读，当前无依据继续做小学级运算回补。",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "收入5元选甲；收入增加到7元选乙，因为甲乙都买得起，但是乙的效用更大",
+      "stage": "自编两组合例中的预算可行性与效用排序",
+      "assessment": "两种收入情形及理由正确：能区分可行性与在给定两组合中比较偏好。不据此认定全域最优或整课掌握。",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "0",
+      "stage": "x=1时sqrt(x-1)的值",
+      "assessment": "正确；仅该项即时检查",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "不能，因为0乘以任何数都是0",
+      "stage": "第一项为0时，仅增加其他两项是否能令效用变正",
+      "assessment": "正确，已能把乘积结构用于给定效用函数判断；尚未完成全域最优推导",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "为什么是9元，你没说它们每单位分别是多少元啊，怎么能算出来花费",
+      "stage": "可行正效用例的费用依据",
+      "assessment": "用户指出教师当前回复未列单价。教师需补齐当前条件；不能诊断用户不会算费用。",
+      "elapsedMinutes": null
+    },
+    {
+      "speaker": "user",
+      "text": "不一定，就算花完了13元，但是只要有一种没买，效用都是0",
+      "stage": "花完预算是否足以最优",
+      "assessment": "不一定的结论正确；需澄清完全没买不符合本例正最低量条件，效用0的可行边界是一种只买到最低量。尚未检验所有因子正时仍可改进的理解。",
+      "elapsedMinutes": null
+    }
+  ],
+  "currentSupport": {
+    "identity": "同一M1-GUIDE条件下聊天自编对照，不改原题",
+    "income": 13,
+    "prices": [
+      1,
+      2,
+      1
+    ],
+    "minimumQuantities": [
+      1,
+      1,
+      2
+    ],
+    "utility": "sqrt(x-1)*(y-1)^(1/4)*(z-2)^(1/4)",
+    "clarification": "完全没买不满足本例正最低量；可行零效用边界为至少一种恰好买到最低量。",
+    "positiveInteriorComparisons": [
+      {
+        "purchase": [
+          4,
+          2,
+          5
+        ],
+        "excess": [
+          3,
+          1,
+          3
+        ],
+        "spending": 13,
+        "U4ForControllerOnly": 27
+      },
+      {
+        "purchase": [
+          4,
+          3,
+          3
+        ],
+        "excess": [
+          3,
+          2,
+          1
+        ],
+        "spending": 13,
+        "U4ForControllerOnly": 18
+      }
+    ],
+    "studentFacingComparison": "甲U=sqrt(3)*1*fourthroot(3)，乙U=sqrt(3)*fourthroot(2)*1；sqrt3相同且为正，fourthroot3>fourthroot2，所以甲更好。",
+    "conclusion": "两者均花13且三种均超过最低，乙仍被甲严格改进。甲也未据此证明全局最优。",
+    "learnerUnderstanding": null
+  },
+  "nextCheck": {
+    "source": "工作区/单元/M01/B01/lesson.json#M1-GUIDE",
+    "identity": "已有自编接手题的预算核算片段；本次只测前置，不称完成整道接手或整课",
+    "data": {
+      "prices": [
+        1,
+        2,
+        1
+      ],
+      "minimumQuantities": [
+        1,
+        1,
+        2
+      ],
+      "income": 13
+    },
+    "prompt": "三种商品价格分别1、2、1元/单位，最低需要量分别1、1、2单位，收入13元。求最低需要的总费用，以及满足后剩余金额，写算式。",
+    "methodHintsInPrompt": false,
+    "response": "1×1+2×1+1×2=5元；13-5=8元",
+    "elapsedMinutes": null,
+    "priorExposure": null,
+    "isUnseenTransferVerified": false,
+    "assessment": {
+      "outputsCorrect": 2,
+      "allRequestedOutputsCorrect": true,
+      "scope": "预算前置即时近例，不是原问完整独立作答",
+      "delayedVerified": false,
+      "unseenTransferVerified": false
+    }
+  },
+  "observedLearningIssue": {
+    "evidence": [
+      "预算近例两输出、数量换算及5-2=3均实际答对",
+      "用户明确称遇到不懂的效用函数一词即觉得不会、未认真看后文；理解题意后认为不难"
+    ],
+    "userReportedCause": "效用函数术语未理解导致无法继续读题",
+    "controllerCorrection": "此前把看不懂题面按算术薄弱处理，连续回退过细；本次聊天应先定义术语并举具体经济例，再按实际错误回补。",
+    "scope": "本次聊天试学；不外推所有能力，也不自动认定正式正文有缺陷。已有M1-MEAN本身有偏好排序解释，正式源未改。",
+    "remainingUnknowns": [
+      "实际学习分钟",
+      "本课效用计算和优化能力",
+      "完整无提示原问输出",
+      "延迟保持与条件变化",
+      "相较旧路线的净节时"
+    ]
+  },
+  "pilotAdjustments": [
+    {
+      "trigger": "用户本次实际反馈",
+      "action": [
+        "新术语首次出现立即用通俗语言解释其含义和本题用途",
+        "先检查是否理解问题与名词，再检查运算；不要把不会直接判作算术不会",
+        "当前已答对的基础计算直接用于经济问题，实际出错才局部回补",
+        "用一个明确标注的自编具体偏好例解释效用函数，再回原课；不改原题条件、正式正文或通过计数"
+      ],
+      "rollout": "仅当前试学；未完成整课和隔日检验，未全册推广或证明节时"
+    },
+    {
+      "trigger": "用户指出9元未给单价",
+      "issue": "聊天回复由两商品名词例回到三商品模型时，未在当前回复明确重列单价；紧接着另问剩2元也未明确与支出9元的实例区分。",
+      "correction": [
+        "当前同屏给收入13、单价(1,2,1)、最低量(1,1,2)、本次购买(2,2,3)",
+        "逐项费用2、4、3相加9，实际余款4",
+        "后续沿用本组数据，保留其仅为正效用可行例而非最优的用途；不无提示切换参数",
+        "这是教师表达缺漏，不是学生运算错误；是否读懂补全条件尚待反馈"
+      ],
+      "scope": "当前聊天试学；不修改正式源、不宣称全册回查或试行通过"
+    }
+  ],
+  "conceptCheck": {
+    "task": "两组合与两种收入下的选择",
+    "correct": true,
+    "evidence": "收入5元选甲；收入增加到7元选乙，因为甲乙都买得起，但是乙的效用更大",
+    "scope": "当前自编例子；未检验三商品效用、全域优化或延迟保持",
+    "elapsedMinutes": null
+  },
+  "latestLearnerBarrierAnalysis": "带学系统/学习记录/个人档案/学习卡点与教学响应.json",
+  "smallScopePilot": "带学系统/学习记录/试学_未计入正式天数/完整卡点表小范围试教.json"
+}
