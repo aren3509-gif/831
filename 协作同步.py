@@ -40,8 +40,13 @@ def lock_at(commit):
         lock = json.loads(p.stdout)
     except json.JSONDecodeError:
         raise RuntimeError('授课权文件不是有效 JSON；停止操作，先诊断。')
-    holder = lock.get('holder') if isinstance(lock, dict) else '?'
-    demand(isinstance(lock, dict) and holder in (None, 'GPT', 'Claude')
+    demand(isinstance(lock, dict) and {'holder', 'since', 'history'} <= lock.keys(),
+           '授课权文件缺少必需字段（holder/since/history）；停止操作，先诊断。')
+    holder = lock['holder']
+    demand(all(isinstance(e, dict) and e.get('event') in ('claim', 'release', 'takeover') and e.get('actor')
+               in ('GPT', 'Claude') and e.get('at') for e in lock['history'] if isinstance(lock['history'], list)),
+           '授课权历史记录结构异常；停止操作，先诊断。')
+    demand(holder in (None, 'GPT', 'Claude')
            and isinstance(lock.get('history'), list)
            and (holder is None) == (lock.get('sessionHash') is None)
            and (holder is None or (isinstance(lock.get('sessionHash'), str)
