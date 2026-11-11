@@ -214,7 +214,7 @@
     "1": 7.27089115
   },
   "daySpentOccupiedMinutes": {
-    "1": 194.55693639999998
+    "1": 198.82063476666664
   },
   "deliveryRoundChecks": {},
   "exposureRecords": [],
@@ -244,7 +244,7 @@
   ],
   "occupiedClock": {
     "day": 1,
-    "lastObservedAtUTC": "2026-11-11T11:21:44.178098+00:00",
+    "lastObservedAtUTC": "2026-11-11T12:20:00+00:00",
     "observations": [
       {
         "elapsedMinutes": 17.442002933333335,
@@ -406,9 +406,30 @@
         "phase": "work",
         "sequence": 16,
         "toUTC": "2026-11-11T11:21:44.178098+00:00"
+      },
+      {
+        "elapsedMinutes": 4.263698366666667,
+        "evidence": {
+          "review": {
+            "actualSourceInspection": "19:26用户明说暂停离开休息（太困），按用户约定⑩“离开前说一声，暂停才不计时”停表；19:21:44—19:26为发考场版答卷与跟写等待，计入占用。",
+            "pausePurpose": "user-left-class-for-unrelated-business",
+            "quotedEvidence": "先暂停，我休息一下",
+            "sourceMessageId": "MSG:2026-11-11T19:26:00+08:00#a"
+          },
+          "userMessage": {
+            "messageId": "MSG:2026-11-11T19:26:00+08:00#a",
+            "text": "先暂停，我休息一下，我太困了"
+          }
+        },
+        "factSHA256": "61994fd2accce3f31012b03022da94691f85069d2e24296e49817175ec3bf80d",
+        "fromUTC": "2026-11-11T11:21:44.178098+00:00",
+        "observationId": "OBS:5f914d794cf44e4d83aa565622bad58c",
+        "phase": "work",
+        "sequence": 17,
+        "toUTC": "2026-11-11T11:26:00+00:00"
       }
     ],
-    "occupiedMinutes": 194.55693639999998,
+    "occupiedMinutes": 198.82063476666664,
     "overrunMinutes": 0,
     "pauseIntervals": [
       {
@@ -427,10 +448,27 @@
           "messageId": "MSG:2026-11-11T17:06:00+08:00#a",
           "text": "我吃饭去了"
         }
+      },
+      {
+        "factSHA256": "08f1a87f5646c3d3f4663dee916e6b88ecd522de66d542462be6febf4c8f7f53",
+        "fromUTC": "2026-11-11T11:26:00+00:00",
+        "resumeEvidence": "20:20用户发“继续”回到课堂（实时消息）",
+        "review": {
+          "actualSourceInspection": "19:26用户明说暂停离开休息（太困），按用户约定⑩“离开前说一声，暂停才不计时”停表；19:21:44—19:26为发考场版答卷与跟写等待，计入占用。",
+          "pausePurpose": "user-left-class-for-unrelated-business",
+          "quotedEvidence": "先暂停，我休息一下",
+          "sourceMessageId": "MSG:2026-11-11T19:26:00+08:00#a"
+        },
+        "sequence": 18,
+        "toUTC": "2026-11-11T12:20:00+00:00",
+        "userMessage": {
+          "messageId": "MSG:2026-11-11T19:26:00+08:00#a",
+          "text": "先暂停，我休息一下，我太困了"
+        }
       }
     ],
     "paused": false,
-    "sequence": 16,
+    "sequence": 18,
     "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
     "startEvidence": "第1日开场：用户实时发送“正式开课”后，Claude端教师于本次运行时刻开始当天开场与总占用计时",
     "startedAtUTC": "2026-11-11T07:32:10.761914+00:00",
@@ -488,10 +526,10 @@
   "recoveredStageReadiness": {},
   "recoveryActiveExecution": null,
   "recoveryFailures": {},
-  "recoveryRevision": 20,
-  "remainingNetMinutes": 105.44306360000002,
+  "recoveryRevision": 22,
+  "remainingNetMinutes": 101.17936523333336,
   "remainingNetMinutesMeaning": "legacy-key-mirrors-remaining-occupied-minutes-not-net-capacity",
-  "remainingOccupiedMinutes": 105.44306360000002,
+  "remainingOccupiedMinutes": 101.17936523333336,
   "sourceConfigSHA256": "6947ce5acbea14d156fcb52dd2cfbb1d3d6a7a45662d73553e0d98e8829dd0e5",
   "stageSpentNetMinutes": {
     "R5-FIRST:A1#WRITE": 7.27089115
