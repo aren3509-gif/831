@@ -1203,6 +1203,20 @@ def observe_occupied_time(runtime,observed_at_utc,observation_id,phase,evidence)
     return new
 
 
+def user_overtime_grant_minutes(runtime,day=None):
+    """第12轮：当日总占用到300后，用户明确说继续时，教师按当条原话登记的续时（userOvertimeGrants）。
+    只放宽当日继续发课的上限；300外实际占用仍照实记为overrunMinutes，不改日计划容量、不改30日总量。"""
+    d=runtime.get('day') if day is None else day
+    total=0
+    for g in runtime.get('userOvertimeGrants') or []:
+        m=g.get('extraOccupiedMinutes') if isinstance(g,dict) else None
+        if (isinstance(g,dict) and g.get('day')==d and minutes(m) and m>0 and g.get('sourceUserMessage') and
+                g.get('liveMessageRef') and g.get('grantedAtUTC') and minutes(g.get('occupiedMinutesAtGrant')) and
+                g['occupiedMinutesAtGrant']>=285-EPS):
+            total+=m
+    return total
+
+
 def check_occupied_clock(runtime,allow_overrun=False):
     clock=runtime.get('occupiedClock',{});errors=[]
     if clock.get('day')!=runtime.get('day') or not clock.get('startEvidence'):
@@ -1243,8 +1257,8 @@ def check_occupied_clock(runtime,allow_overrun=False):
         net=runtime.get('daySpentNetMinutes',{}).get(str(runtime['day']),0)
         if not minutes(net) or net>total+EPS:
             errors.append('实际学习时间不能超过已实录总占用')
-        if total>300+EPS and not allow_overrun:
-            errors.append('当日总占用已超过300，保真实欠账，不继续发课')
+        if total>300+user_overtime_grant_minutes(runtime)+EPS and not allow_overrun:
+            errors.append('当日总占用已超过300（及用户明确续时），保真实欠账，不继续发课')
         if clock.get('paused') and not allow_overrun:
             errors.append('用户已明确离开课堂，须真实恢复后才继续')
     except (KeyError,TypeError,ValueError) as exc:
@@ -1262,7 +1276,7 @@ def occupied_remaining_now(runtime,observed_at_utc=None):
         raise ValueError('用户已明确暂停离开课堂，不可发新教学')
     if now<_utc(clock['lastObservedAtUTC']):
         raise ValueError('当前真实时刻早于最近实录；核时钟，不能增长余额')
-    return max(0,300-clock['occupiedMinutes']-(now-_utc(clock['lastObservedAtUTC'])).total_seconds()/60)
+    return max(0,300+user_overtime_grant_minutes(runtime)-clock['occupiedMinutes']-(now-_utc(clock['lastObservedAtUTC'])).total_seconds()/60)
 
 
 def pause_occupied(runtime,observed_at_utc,observation_id,phase,user_message,review):

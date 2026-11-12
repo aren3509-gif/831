@@ -1,6 +1,6 @@
 {
   "status": "R5当前备课实物；实际内容与安装依据见本轮主控采纳及独审，正式未启动。",
-  "sourceSHA256": "17bda546b09bbebf82cbb84dee177ed4822b4c2782b439a1c9689726a1d164b7",
+  "sourceSHA256": "992b878001402a4b6ea00591bc0a937d2d2a69f3922ebb6e4a1ab7e366f3e356",
   "rounds": [
     {
       "roundId": "A1",
@@ -11,7 +11,7 @@
       "sourceRef": {
         "file": "资料/教学备课/微观课程实施候选.json",
         "jsonPointer": "/lessons/0/R5DeliveryRounds/0/teacherMarkdown",
-        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "sha256": "d37e65e609404245155c24f2528eead364b55e5d926c3c92d832ea7eef0b897c",
         "valueSHA256": "7d573fa565abdbb8b502cfe9d2f6cc89c01ecce5611ee873ab7ab39d5c7a253e",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -29,7 +29,7 @@
       "sourceRef": {
         "file": "资料/教学备课/微观课程实施候选.json",
         "jsonPointer": "/lessons/0/R5DeliveryRounds/1/teacherMarkdown",
-        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "sha256": "d37e65e609404245155c24f2528eead364b55e5d926c3c92d832ea7eef0b897c",
         "valueSHA256": "20467ed4ca6d6304935cab53e179c11e053a100bb56e18a311559e45f1e05856",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -55,7 +55,7 @@
       "sourceRef": {
         "file": "资料/教学备课/微观课程实施候选.json",
         "jsonPointer": "/lessons/0/R5DeliveryRounds/2/teacherMarkdown",
-        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "sha256": "d37e65e609404245155c24f2528eead364b55e5d926c3c92d832ea7eef0b897c",
         "valueSHA256": "246cfabbf4ffeacd942b799106d863a7914ea02768e7ca54bb11ff829fe0b044",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -81,7 +81,7 @@
       "sourceRef": {
         "file": "资料/教学备课/微观课程实施候选.json",
         "jsonPointer": "/lessons/0/R5DeliveryRounds/3/teacherMarkdown",
-        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+        "sha256": "d37e65e609404245155c24f2528eead364b55e5d926c3c92d832ea7eef0b897c",
         "valueSHA256": "b1abd2ac2b2bc655743bf3d49ecccd08813004f2a7c4ce494ac51e07819a01dc",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -100,21 +100,21 @@
     },
     {
       "roundId": "B2",
-      "teacherText": "## B2 把乘积接到已知预算\n\n**这轮交一条完整的比较链。** 三笔支出 \\(s_x,s_y,s_z\\) 都是钱，非负且 \\(s_x+s_y+s_z\\le m\\)。我们已经有“三笔钱的和”这个界，现在要让一个乘积也能用这个界。\n\n**先拿一笔钱看怎么倒推。** 例如手里12元，三样分别花6元、3元、2元，一共11元。假设三个权重是 \\(\\frac12,\\frac14,\\frac14\\)，要让“某金额的一半”恰好是第一笔6元，就用 \\(6\\div\\frac12=12\\) 元。另两笔用 \\(3\\div\\frac14=12\\) 元、\\(2\\div\\frac14=8\\) 元。三个新金额乘回各自权重就还原为 \\(6+3+2=11\\) 元。这解释了为什么要除权重。新金额供比较，用支出除各自单价才能得到购买量。\n\n**为什么乘积能用上这个和？** 先看上面的三个权重。非负数 \\(a,b\\) 满足 \\((\\sqrt a-\\sqrt b)^2\\ge0\\)，展开得 \\(\\sqrt{ab}\\le\\frac{a+b}{2}\\)，等号要求 \\(a=b\\)。于是对非负金额 \\(A,B,C\\)，先合并 \\(B,C\\)，再和 \\(A\\) 合并。\n\\[\nA^{1/2}B^{1/4}C^{1/4}=\\sqrt{A\\sqrt{BC}}\n\\le\\frac{A+\\sqrt{BC}}{2}\\le\\frac A2+\\frac B4+\\frac C4。\n\\]\n两步分别在 \\(A=\\sqrt{BC}\\)、\\(B=C\\) 时取等，同时取等就是 \\(A=B=C\\)。所以本例乘积不超过11元，11元又不超过12元。三个输入 \\(12,12,8\\) 不全相等，第一处界取不到，且还剩1元，第二处界也取不到。\n\n**回到题给权重。** 一般的正权重 \\(\\beta,\\gamma,\\eta\\) 和为1、\\(A,B,C\\) 非负时，标准规则仍给出\n\\[\n A^\\beta B^\\gamma C^\\eta\\le \\beta A+\\gamma B+\\eta C,\n \\qquad \\text{等号当且仅当 } A=B=C。\n\\]\n这叫加权算术—几何平均不等式。上面用平方说明的是特定权重，一般情形用这条标准规则。要让右侧还原成三笔支出，就先写 \\(\\beta A=s_x,\\ \\gamma B=s_y,\\ \\eta C=s_z\\)。权重为正才可相除，所得输入仍非负，所以对每个可行买法都有\n\\[\n\\underbrace{\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta}_{\\text{比较乘积 }Q}\n\\le s_x+s_y+s_z\\le m。\n\\]\n第一处等号看三个比较金额是否相等，第二处等号看总支出是否正好为 \\(m\\)。这条链下一轮用来给原评分找界。",
-      "studentPrompt": "三笔支出 \\(s_x,s_y,s_z\\) 的单位是元，均非负且 \\(s_x+s_y+s_z\\le m\\)，\\(m>0\\) 为收入。权重 \\(\\beta,\\gamma,\\eta>0\\)，和为1。\n\n请用这些条件写一条“比较乘积不超过总支出，总支出不超过收入”的完整证明。写清三个比较金额怎样由支出得到、规则为什么可用、两处等号各要求什么，并说明比较金额怎样区别于原购买量。",
-      "teacherAnswer": "要把右侧接到预算，先令 \\(\\beta A=s_x,\\ \\gamma B=s_y,\\ \\eta C=s_z\\)。三个权重都为正，因而 \\(A=\\frac{s_x}{\\beta},B=\\frac{s_y}{\\gamma},C=\\frac{s_z}{\\eta}\\)。三个输入非负且权重和为1，加权算术—几何平均不等式给出\n\\[\nQ=\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le s_x+s_y+s_z\\le m。\n\\]\n第一处等号要求 \\(\\frac{s_x}{\\beta}=\\frac{s_y}{\\gamma}=\\frac{s_z}{\\eta}\\)，第二处要求 \\(s_x+s_y+s_z=m\\)。三个比较金额的单位仍是元。购买量用每笔支出除对应单价。\n\n核实际稿时，若第一笔无依据，只退到“6元是一笔金额的一半，先求这笔金额，再乘回核对”。若两处等号混淆，回到11元支出与12元收入，分别核三个输入是否相等、总支出是否为12元。解释清楚后撤掉这组数，回原接手对应行；据本次实际稿核清比较链后再接B3。",
+      "teacherText": "## B2 每元边际效用相等：求最优买法的通用方法\n\n**本段学求最优买法的通用方法：比较“多花1元，买哪种商品换来的效用多”，让两边一样多。两种、三种商品都这样做，后面厂商求最低成本也用同一想法。**\n\n先复习要用的求导，再用第1天的蛋糕和苏打水题验证：新方法的答案和配方法一样。\n\n---\n\n**题目**（尼克尔森第12版练习4.1(a)，按真题问法）\n\n已知某学生的效用函数为\n\\[\nU(t,s)=\\sqrt{ts}=t^{\\frac12}s^{\\frac12}，\n\\]\n其中 \\(t\\) 为蛋糕份数，\\(s\\) 为苏打水杯数。蛋糕价格 \\(p_t=0.1\\) 美元/份，苏打水价格 \\(p_s=0.25\\) 美元/杯，收入 \\(m=1\\) 美元，购买量可取非负实数。\n\n（1）求两种商品的边际效用；\n\n（2）求最优消费量；\n\n（3）求最大效用。\n\n---\n\n**思路**\n\n钱要在两种商品之间分\n\n↓ 先看每种商品多买一点，效用多多少（边际效用）\n\n↓ 再除以价格，比较多花1元在哪边换来的效用多\n\n↓ 哪边多就把钱往哪边挪，挪到两边一样多才不能再改进\n\n↓ “两边一样多”和预算两个方程，解出两个数量\n\n↓ 核对不买某种商品不会更好，代回效用函数\n\n---\n\n**第1步　复习幂函数求导（本题要用）**\n\n公式：\n\\[\n\\left(x^{n}\\right)'=n\\,x^{n-1}\n\\]\n指数拿下来当系数，指数再减1。指数可以是分数，例如 \\(\\sqrt x=x^{\\frac12}\\)：\n\\[\n\\left(x^{\\frac12}\\right)'=\\frac12\\,x^{\\frac12-1}=\\frac12\\,x^{-\\frac12}=\\frac{1}{2\\sqrt x}\n\\]\n\n**第2步　求两种商品的边际效用**\n\n\\(U\\) 里有 \\(t\\)、\\(s\\) 两个量。对 \\(t\\) 求导时，把 \\(s\\) 看成固定的数，像常数一样留在原处，只对 \\(t\\) 用第1步的公式：\n\\[\nMU_t=\\frac{\\partial U}{\\partial t}=\\frac12\\,t^{-\\frac12}s^{\\frac12}\n\\]\n同样，把 \\(t\\) 看成固定的数，对 \\(s\\) 求导：\n\\[\nMU_s=\\frac{\\partial U}{\\partial s}=\\frac12\\,t^{\\frac12}s^{-\\frac12}\n\\]\n经济含义：\\(MU_t\\) 是蛋糕多买一点时（按每份算）效用增加多少，叫蛋糕的边际效用。\n\n**第3步　列“每元边际效用相等”**\n\n蛋糕每份 \\(p_t\\) 美元，多花1美元能多买 \\(\\frac{1}{p_t}\\) 份，效用约多 \\(\\frac{MU_t}{p_t}\\)，这叫蛋糕的每元边际效用。苏打水同理是 \\(\\frac{MU_s}{p_s}\\)。\n\n如果 \\(\\frac{MU_t}{p_t}>\\frac{MU_s}{p_s}\\)，从苏打水上省下1分钱改买蛋糕，花的钱不变，效用变大，原买法就不是最好；反过来也一样。所以两种都买的最优买法必须满足\n\\[\n\\frac{MU_t}{p_t}=\\frac{MU_s}{p_s}\n\\]\n两边同乘 \\(\\frac{p_t}{MU_s}\\)，得到同一个条件的另一种写法：\n\\[\n\\frac{MU_t}{MU_s}=\\frac{p_t}{p_s}\n\\]\n左边叫边际替代率。“边际替代率等于价格比”和“每元边际效用相等”是同一个条件。\n\n**第4步　说明钱花完，写出预算等式**\n\n\\(t,s>0\\) 时 \\(MU_t>0\\)、\\(MU_s>0\\)：还剩钱就能再多买一点，效用还能变大。所以最优时钱花完：\n\\[\n0.1t+0.25s=1\n\\]\n\n**第5步　联立求最优消费量**\n\n把第2步代入第3步。分子分母的 \\(\\frac12\\) 约掉，\\(t^{-\\frac12}\\div t^{\\frac12}=t^{-1}\\)，\\(s^{\\frac12}\\div s^{-\\frac12}=s\\)：\n\\[\n\\frac{MU_t}{MU_s}=\\frac{\\frac12t^{-\\frac12}s^{\\frac12}}{\\frac12t^{\\frac12}s^{-\\frac12}}=\\frac{s}{t}，\n\\qquad\n\\frac{p_t}{p_s}=\\frac{0.1}{0.25}=\\frac25\n\\]\n所以 \\(\\frac{s}{t}=\\frac25\\)，即 \\(s=\\frac25t\\)。代入预算：\n\\[\n0.1t+0.25\\times\\frac25t=0.2t=1\n\\quad\\Rightarrow\\quad t=5，\\quad s=2\n\\]\n经济含义：蛋糕花 \\(0.1\\times5=0.5\\) 美元，苏打水花 \\(0.25\\times2=0.5\\) 美元，各花一半。\n\n**第6步　核对边界，求最大效用**\n\n只买一种时 \\(ts=0\\)，\\(U=0\\)；而 \\(U(5,2)=\\sqrt{10}>0\\)，最优不在边界上。能买的范围有边有界、\\(U\\) 连续，最大值一定存在；它不在边界上，就一定满足第3、4步，而满足的只有 \\((5,2)\\)，所以它就是最优买法：\n\\[\nU_{\\max}=\\sqrt{5\\times2}=\\sqrt{10}\n\\]\n和第1天用配方法得到的 \\(t=5\\)、\\(s=2\\)、\\(U=\\sqrt{10}\\) 完全一样。配方法以后留作验算。\n\n---\n\n**接手：用同样的步骤做一道新题（下一条发题）。**",
+      "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。",
+      "teacherAnswer": "**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n---\n\n**核稿要点（教师用）**\n\n- 求导：\\(\\frac13-1=-\\frac23\\)，\\(\\frac23-1=-\\frac13\\)。指数算错回第1步，把公式写在旁边再算。\n- 漏除价格或比值写反：回第3步“多花1元”那句，用 \\(p_x=1\\)、\\(p_y=2\\) 说清每元各多买几件。\n- 比值化简：\\(x^{-\\frac23}\\div x^{\\frac13}=x^{-1}\\)，\\(y^{\\frac23}\\div y^{-\\frac13}=y\\)，系数 \\(\\frac13\\div\\frac23=\\frac12\\)。\n- 没写钱花完或边界的理由：本题最优性要靠这两句，不能只列等式。\n- 验算：\\(x\\) 花 \\(1\\times4=4\\) 元，\\(y\\) 花 \\(2\\times4=8\\) 元，正好是收入的 \\(\\frac13\\) 和 \\(\\frac23\\)，等于两个指数；B3 会说明这不是巧合。\n\n核清后接 B3。",
       "minutes": 18,
       "sourceRef": {
         "file": "资料/教学备课/微观课程实施候选.json",
         "jsonPointer": "/lessons/0/R5DeliveryRounds/4/teacherMarkdown",
-        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
-        "valueSHA256": "9eb950735521c3084c0261eec41edf7f668793f911a4efa985c17fb34ea0d836",
+        "sha256": "d37e65e609404245155c24f2528eead364b55e5d926c3c92d832ea7eef0b897c",
+        "valueSHA256": "eda806255ded35922776df13fafcb7240f9aa74f658e5789f28c453fff9b0c8f",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
-      "teacherTextSHA256": "9eb950735521c3084c0261eec41edf7f668793f911a4efa985c17fb34ea0d836",
-      "studentPromptSHA256": "9a80eaf2cc086687f2ebfd305fef7776ee77c1ad192c2a22ad20fadef76ced6c",
-      "teacherAnswerSHA256": "465aad255c527e9bdd140569d98f5ea9b86c78e9e159aaeb17e84549dbeeb8a1",
+      "teacherTextSHA256": "eda806255ded35922776df13fafcb7240f9aa74f658e5789f28c453fff9b0c8f",
+      "studentPromptSHA256": "d6f7ed4c98a6d51632fcffd0df1b2f6e42a0f9742ef17ca6cdf6ae60f991fc78",
+      "teacherAnswerSHA256": "4473d1e977cbc19e62b20cfc983a981a84ce3716ed7885446fcbc37628863b47",
       "actionMinutes": {
         "explainAndDemonstrate": 10,
         "guidedWriteIncludingSubmission": 5,
@@ -126,23 +126,73 @@
     },
     {
       "roundId": "B3",
-      "teacherText": "## B3 把原效用接到上界，求达到者\n\n**这轮完成原题。** 证明哪一组购买量使题给评分最高，再交最高评分。手里已有一条覆盖所有可行买法的界。\n\\[\nQ=\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le s_x+s_y+s_z\\le m。\n\\]\n\n**先把界换成原评分的界。** 比较式第一项用 \\(\\frac{s_x}{\\beta}\\)，原评分 \\(U=x^\\beta y^\\gamma z^\\eta\\) 第一项用数量 \\(x\\)。由 \\(p_x,\\beta>0\\)，\n\\[\nx=\\frac{s_x}{p_x}=\\frac{\\beta}{p_x}\\frac{s_x}{\\beta}。\n\\]\n另两项分别用 \\(y=\\frac{\\gamma}{p_y}\\frac{s_y}{\\gamma}\\)、\\(z=\\frac{\\eta}{p_z}\\frac{s_z}{\\eta}\\)。放回原 \\(U\\)，把三项固定倍数的幂合成\n\\[\nK=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\n\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\n\\left(\\frac{\\eta}{p_z}\\right)^\\eta>0。\n\\]\n所以 \\(U=KQ\\le K(s_x+s_y+s_z)\\le Km\\)。乘同一个正数保住不等号与等号。这一界覆盖零购买量和有余钱的方案。\n\n**再找确实达到界的买法。** 第一处等号让三个比较金额相等。把它们共同的金额叫 \\(d\\)，则 \\(s_x=\\beta d,\\ s_y=\\gamma d,\\ s_z=\\eta d\\)。第二处等号要求花完 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，即 \\(d=m\\)。因此只有 \\((\\beta m,\\gamma m,\\eta m)\\) 这组支出能取等。由本题收入 \\(m>0\\) 及三个正权重，三笔均正，和正好为 \\(m\\)，所以这组确实能买，也确实达到界。\n\n**交回原单位。** 各除对应单价，得\n\\[\n(x^*,y^*,z^*)=\\left(\\frac{\\beta m}{p_x},\\frac{\\gamma m}{p_y},\\frac{\\eta m}{p_z}\\right)。\n\\]\n代回原 \\(U\\)，三项中的 \\(m\\) 合成 \\(m^{\\beta+\\gamma+\\eta}=m\\)，最高评分为 \\(V=Km\\)。这里的 \\(V\\) 是题给的偏好评分，三笔支出之和是 \\(m\\) 元。",
-      "studentPrompt": "消费者可连续选择非负数量\\(x,y,z\\)。三种单价\\(p_x,p_y,p_z\\)均为正，收入\\(m>0\\)，总支出不超过收入。偏好评分为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\n\\quad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1。\n\\]\n求全部最优购买量和题给评分的最高值，并证明其对全部可行选择最优，检验所得购买量满足原条件。",
-      "teacherAnswer": "**规范参考答案。** 令\\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过\\(m\\)。定义\n\\[\nK=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\n\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\n\\left(\\frac{\\eta}{p_z}\\right)^\\eta。\n\\]\n由非负输入、正权重和1的加权AM—GM，对每个可行束有\n\\[\nU=K\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n两处等号同时成立当且仅当三个比值等于\\(m\\)，故唯一最优为\n\\[\nx^*=\\frac{\\beta m}{p_x},\\qquad\ny^*=\\frac{\\gamma m}{p_y},\\qquad\nz^*=\\frac{\\eta m}{p_z}。\n\\]\n原效用最大值为\n\\[\nV(p_x,p_y,p_z,m)=\n\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m。\n\\]\n预算回代为\\((\\beta+\\gamma+\\eta)m=m\\)，数量均正，原\\(U\\)代回即为上式；因此可行且达到全域上界。\n\n**正指数乘积选择的操作框架。** 先识别乘积目标及线性预算，核正价格、连续非负数量、正指数和1；把数量乘价格改成支出，使预算成为支出和；为让不等式的加权和等于预算，逐项解“权重×输入=支出”；在原效用中补出相同输入并提出固定正系数；写全可行域的上界链，同时解输入相等及花完预算两条件；支出除原价，代回原评分，核全数量、预算和等号唯一。这些步骤适用于本轮所列条件下的不同数值；更多项需先给出相应多项权重规则，本轮只完成三项。指数和不为1先由后课讲保序归一与原刻度还原；有最低量、上限、整数、零或负指数时须重审可行域与上界能否达到，不自动授这些变式已掌握。\n\n**本题复盘。** 从已知“预算是支出之和”选择比较式，再构造输入，最后由等号解支出份额；没有把待求份额当起笔依据。\n\n**本小节知识总结。** 预算给可行集合，效用决定其中的排序；变换成钱或单调比较式不等于修改原所求刻度。证明全域最优要有覆盖全部允许选择的上界，以及一个确实达到的可行束。必要工具必须先核适用条件；等号条件既用来求选择，也用来判断是否唯一。\n\n**失败返回。** 除权重/除单价混淆回B1的单位；条件漏正性或和1回B2规则；会报份额却无依据回B2构造输入与B3两等号；原\\(V\\)系数丢失回B3原效用拆分。每次补后回本净题对应整段，保留首次稿，不用教师核答替代独立产物。",
+      "teacherText": "## B3 三种商品：同一个条件，三项一起相等\n\n**本段把“每元边际效用相等”用到三种商品，求出需求函数和最大效用（间接效用）。第1天后面的2018年真题第1题就要用这个结果。**\n\n---\n\n**题目**\n\n已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优。\n\n---\n\n**思路**\n\n钱要在三种商品之间分\n\n↓ 算三种商品的边际效用\n\n↓ 任意两种的每元边际效用不相等，就还能挪钱改进，所以三个一起相等\n\n↓ 三个相等的式子和预算，解出三个数量\n\n↓ 核对边界，代回效用函数得最大效用\n\n---\n\n**第1步　求三个边际效用**\n\n对 \\(x\\) 求导时把 \\(y,z\\) 看成常数，用幂函数公式 \\(\\left(x^{\\beta}\\right)'=\\beta x^{\\beta-1}\\)：\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta\n\\]\n因为 \\(x^{\\beta-1}=\\frac{x^\\beta}{x}\\)（指数减1就是再除以一个 \\(x\\)），可以写成\n\\[\nMU_x=\\frac{\\beta\\,x^\\beta y^\\gamma z^\\eta}{x}=\\frac{\\beta U}{x}\n\\]\n同理\n\\[\nMU_y=\\frac{\\gamma U}{y}，\\qquad MU_z=\\frac{\\eta U}{z}\n\\]\n经济含义：某商品的边际效用＝指数×效用÷该商品数量；买得越多，再多买一点带来的效用越少。\n\n**第2步　三个每元边际效用相等**\n\n\\[\n\\frac{\\beta U}{p_xx}=\\frac{\\gamma U}{p_yy}=\\frac{\\eta U}{p_zz}\n\\]\n\\(x,y,z>0\\) 时 \\(U>0\\)，各项约去 \\(U\\) 再取倒数：\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}\n\\]\n经济含义：每种商品的支出除以它的指数都相同，也就是支出和指数成比例。\n\n**第3步　钱花完，解出三个数量**\n\n\\(x,y,z>0\\) 时三个边际效用都为正，还剩钱就能再多买，所以最优时\n\\[\np_xx+p_yy+p_zz=m\n\\]\n把第2步的共同值记作 \\(k\\)：\\(p_xx=\\beta k\\)，\\(p_yy=\\gamma k\\)，\\(p_zz=\\eta k\\)。三式相加：\n\\[\n(\\beta+\\gamma+\\eta)k=m\\quad\\Rightarrow\\quad k=m\n\\]\n所以\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}\n\\]\n经济含义：每种商品花掉收入的固定比例，比例就是它的指数（\\(x\\) 花 \\(\\beta m\\) 元）。B2 接手题里 \\(x\\) 花 \\(\\frac13\\)、\\(y\\) 花 \\(\\frac23\\) 正是这个结论。\n\n**第4步　核对边界，求最大效用**\n\n任一商品买0时 \\(U=0\\)，而上面的买法 \\(U>0\\)。能买的范围有边有界、\\(U\\) 连续，最大值存在且不在边界，必满足第2、3步，满足的只有这一组，所以它就是最优。代回：\n\\[\nV=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m\n\\]\n最后一步用了 \\(m^\\beta m^\\gamma m^\\eta=m^{\\beta+\\gamma+\\eta}=m\\)。经济含义：最大效用与收入成正比，价格越高最大效用越低。\n\n---\n\n**接手：下一条发完整净题，自己从头写一遍。**",
+      "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优，并检验它满足预算。",
+      "teacherAnswer": "**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n---\n\n**这类题的骨架**\n\n求边际效用 → 每元边际效用相等 → 说明钱花完、联立预算 → 核对边界与唯一 → 代回求最大效用\n\n**小总结**\n\n- 经济含义：钱往“每元换来效用多”的商品挪，挪到各商品每元边际效用相等；乘积型效用下，每种商品花收入的固定比例，比例就是指数。\n- 认出它：给出效用函数、价格和收入，求需求函数、最优消费量或最大效用（间接效用）。\n- 骨架：边际效用 → 每元边际效用相等 → 预算用尽联立 → 边界与唯一 → 代回。\n- 边界：要最优点各商品都买、钱花完；有最低购买量时先扣最低费用再分（2018年第1题）；指数和不为1、线性或凸效用、有上限时另核（后面的课）。\n- 易错：指数减1算错；漏除价格；只列等式不写钱花完和边界的理由；代回时丢掉系数 \\(\\beta^\\beta\\gamma^\\gamma\\eta^\\eta\\)。\n\n---\n\n**验算（原方法保留，教师用）**\n\n令 \\(s_x=p_xx\\)、\\(s_y=p_yy\\)、\\(s_z=p_zz\\)，\\(K=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\\left(\\frac{\\eta}{p_z}\\right)^\\eta\\)。由加权平均不等式，\n\\[\nU=K\\left(\\frac{s_x}{\\beta}\\right)^\\beta\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\\left(\\frac{s_z}{\\eta}\\right)^\\eta\\le K(s_x+s_y+s_z)\\le Km，\n\\]\n当且仅当 \\(s_x=\\beta m\\)、\\(s_y=\\gamma m\\)、\\(s_z=\\eta m\\) 时，等号成立，\\(V=Km\\)，与上面一致。\n\n**失败返回（教师用）**：求导指数错回B2第1步；漏除价格或比值写反回B2第3步；不会把 \\(\\beta x^{\\beta-1}y^\\gamma z^\\eta\\) 写成 \\(\\frac{\\beta U}{x}\\) 回B3第1步（\\(x^{\\beta-1}=\\frac{x^\\beta}{x}\\)）；解不出 \\(k\\) 回B3第3步三式相加；漏最优性说明回B3第4步。补后回本净题对应整段，保留首次稿，不用教师核答代替独立产物。",
       "minutes": 14.5,
       "sourceRef": {
         "file": "资料/教学备课/微观课程实施候选.json",
         "jsonPointer": "/lessons/0/R5DeliveryRounds/5/teacherMarkdown",
-        "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
-        "valueSHA256": "edcfea6ed311c82b6f8b9ad16447553a282a020a22f7dc1e39e32130da25e691",
+        "sha256": "d37e65e609404245155c24f2528eead364b55e5d926c3c92d832ea7eef0b897c",
+        "valueSHA256": "c5132eb7117723cbc8fd226b4324083f0a463f97bf212c9d89068b605f70f3db",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
-      "teacherTextSHA256": "e996c85ad6bc9fd91b9f11e85d27346225ffb17b5dd71ae6c3c45bdca307a2cf",
-      "studentPromptSHA256": "7675095c4f6878d0edd714b45a864e3e53e1ee583d632174967079ba05375837",
-      "teacherAnswerSHA256": "a8427e0e85d7cf672cc85ee514583c4177a46c774b3a36c8dc00ce991340fa7a"
+      "teacherTextSHA256": "c5132eb7117723cbc8fd226b4324083f0a463f97bf212c9d89068b605f70f3db",
+      "studentPromptSHA256": "0a66f857380e0179558e9b67c486e66d0a285e3a41bcc49b98d3a3c53903f778",
+      "teacherAnswerSHA256": "781b1e19b048e67821f4a3e7cef2e56cf41bf1f8e0dc5f00cfb0802cf7e91cf5"
     }
   ],
   "formalStarted": false,
-  "generationStatus": "当前R5首课精确分角色投影作者候选，待根审；不改分钟或学生事实"
+  "generationStatus": "当前R5首课精确分角色投影作者候选，待根审；不改分钟或学生事实",
+  "R12HistoricalBeforeMethodChange": {
+    "meaning": "第12轮改主法前的B2、B3投影原样（加权平均不等式稿）；只作验算与追溯，不得发送。",
+    "note": "第12轮（2026-11-12）方法主干：B2、B3由加权算术—几何平均不等式改为每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；B2开头先复习幂函数求导与偏导。A1—B1不变（两商品配方法保留为理解“上界＋达到”和验算）。阶段ID与分钟不变。授权：用户2026-11-11 22:44/22:58/23:01/23:06，2026-11-12 04:02/04:03。",
+    "rounds": [
+      {
+        "roundId": "B2",
+        "teacherText": "## B2 把乘积接到已知预算\n\n**这轮交一条完整的比较链。** 三笔支出 \\(s_x,s_y,s_z\\) 都是钱，非负且 \\(s_x+s_y+s_z\\le m\\)。我们已经有“三笔钱的和”这个界，现在要让一个乘积也能用这个界。\n\n**先拿一笔钱看怎么倒推。** 例如手里12元，三样分别花6元、3元、2元，一共11元。假设三个权重是 \\(\\frac12,\\frac14,\\frac14\\)，要让“某金额的一半”恰好是第一笔6元，就用 \\(6\\div\\frac12=12\\) 元。另两笔用 \\(3\\div\\frac14=12\\) 元、\\(2\\div\\frac14=8\\) 元。三个新金额乘回各自权重就还原为 \\(6+3+2=11\\) 元。这解释了为什么要除权重。新金额供比较，用支出除各自单价才能得到购买量。\n\n**为什么乘积能用上这个和？** 先看上面的三个权重。非负数 \\(a,b\\) 满足 \\((\\sqrt a-\\sqrt b)^2\\ge0\\)，展开得 \\(\\sqrt{ab}\\le\\frac{a+b}{2}\\)，等号要求 \\(a=b\\)。于是对非负金额 \\(A,B,C\\)，先合并 \\(B,C\\)，再和 \\(A\\) 合并。\n\\[\nA^{1/2}B^{1/4}C^{1/4}=\\sqrt{A\\sqrt{BC}}\n\\le\\frac{A+\\sqrt{BC}}{2}\\le\\frac A2+\\frac B4+\\frac C4。\n\\]\n两步分别在 \\(A=\\sqrt{BC}\\)、\\(B=C\\) 时取等，同时取等就是 \\(A=B=C\\)。所以本例乘积不超过11元，11元又不超过12元。三个输入 \\(12,12,8\\) 不全相等，第一处界取不到，且还剩1元，第二处界也取不到。\n\n**回到题给权重。** 一般的正权重 \\(\\beta,\\gamma,\\eta\\) 和为1、\\(A,B,C\\) 非负时，标准规则仍给出\n\\[\n A^\\beta B^\\gamma C^\\eta\\le \\beta A+\\gamma B+\\eta C,\n \\qquad \\text{等号当且仅当 } A=B=C。\n\\]\n这叫加权算术—几何平均不等式。上面用平方说明的是特定权重，一般情形用这条标准规则。要让右侧还原成三笔支出，就先写 \\(\\beta A=s_x,\\ \\gamma B=s_y,\\ \\eta C=s_z\\)。权重为正才可相除，所得输入仍非负，所以对每个可行买法都有\n\\[\n\\underbrace{\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta}_{\\text{比较乘积 }Q}\n\\le s_x+s_y+s_z\\le m。\n\\]\n第一处等号看三个比较金额是否相等，第二处等号看总支出是否正好为 \\(m\\)。这条链下一轮用来给原评分找界。",
+        "studentPrompt": "三笔支出 \\(s_x,s_y,s_z\\) 的单位是元，均非负且 \\(s_x+s_y+s_z\\le m\\)，\\(m>0\\) 为收入。权重 \\(\\beta,\\gamma,\\eta>0\\)，和为1。\n\n请用这些条件写一条“比较乘积不超过总支出，总支出不超过收入”的完整证明。写清三个比较金额怎样由支出得到、规则为什么可用、两处等号各要求什么，并说明比较金额怎样区别于原购买量。",
+        "teacherAnswer": "要把右侧接到预算，先令 \\(\\beta A=s_x,\\ \\gamma B=s_y,\\ \\eta C=s_z\\)。三个权重都为正，因而 \\(A=\\frac{s_x}{\\beta},B=\\frac{s_y}{\\gamma},C=\\frac{s_z}{\\eta}\\)。三个输入非负且权重和为1，加权算术—几何平均不等式给出\n\\[\nQ=\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le s_x+s_y+s_z\\le m。\n\\]\n第一处等号要求 \\(\\frac{s_x}{\\beta}=\\frac{s_y}{\\gamma}=\\frac{s_z}{\\eta}\\)，第二处要求 \\(s_x+s_y+s_z=m\\)。三个比较金额的单位仍是元。购买量用每笔支出除对应单价。\n\n核实际稿时，若第一笔无依据，只退到“6元是一笔金额的一半，先求这笔金额，再乘回核对”。若两处等号混淆，回到11元支出与12元收入，分别核三个输入是否相等、总支出是否为12元。解释清楚后撤掉这组数，回原接手对应行；据本次实际稿核清比较链后再接B3。",
+        "minutes": 18,
+        "sourceRef": {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "jsonPointer": "/lessons/0/R5DeliveryRounds/4/teacherMarkdown",
+          "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+          "valueSHA256": "9eb950735521c3084c0261eec41edf7f668793f911a4efa985c17fb34ea0d836",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+        "teacherTextSHA256": "9eb950735521c3084c0261eec41edf7f668793f911a4efa985c17fb34ea0d836",
+        "studentPromptSHA256": "9a80eaf2cc086687f2ebfd305fef7776ee77c1ad192c2a22ad20fadef76ced6c",
+        "teacherAnswerSHA256": "465aad255c527e9bdd140569d98f5ea9b86c78e9e159aaeb17e84549dbeeb8a1",
+        "actionMinutes": {
+          "explainAndDemonstrate": 10,
+          "guidedWriteIncludingSubmission": 5,
+          "feedbackAndReturn": 3,
+          "estimatedNotMeasured": true,
+          "submissionIncluded": true,
+          "overrunRule": "课堂中的讲解、学生读写、提交、反馈、模型回复等待及补救均计入每日总占用300分钟。只有用户明确因无关事务离开时才停钟；模型回复等待不计净学习或完成证据。实际超时只用已排且有余额的时间槽，未完须重排，不能课外免费完成。"
+        }
+      },
+      {
+        "roundId": "B3",
+        "teacherText": "## B3 把原效用接到上界，求达到者\n\n**这轮完成原题。** 证明哪一组购买量使题给评分最高，再交最高评分。手里已有一条覆盖所有可行买法的界。\n\\[\nQ=\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le s_x+s_y+s_z\\le m。\n\\]\n\n**先把界换成原评分的界。** 比较式第一项用 \\(\\frac{s_x}{\\beta}\\)，原评分 \\(U=x^\\beta y^\\gamma z^\\eta\\) 第一项用数量 \\(x\\)。由 \\(p_x,\\beta>0\\)，\n\\[\nx=\\frac{s_x}{p_x}=\\frac{\\beta}{p_x}\\frac{s_x}{\\beta}。\n\\]\n另两项分别用 \\(y=\\frac{\\gamma}{p_y}\\frac{s_y}{\\gamma}\\)、\\(z=\\frac{\\eta}{p_z}\\frac{s_z}{\\eta}\\)。放回原 \\(U\\)，把三项固定倍数的幂合成\n\\[\nK=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\n\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\n\\left(\\frac{\\eta}{p_z}\\right)^\\eta>0。\n\\]\n所以 \\(U=KQ\\le K(s_x+s_y+s_z)\\le Km\\)。乘同一个正数保住不等号与等号。这一界覆盖零购买量和有余钱的方案。\n\n**再找确实达到界的买法。** 第一处等号让三个比较金额相等。把它们共同的金额叫 \\(d\\)，则 \\(s_x=\\beta d,\\ s_y=\\gamma d,\\ s_z=\\eta d\\)。第二处等号要求花完 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，即 \\(d=m\\)。因此只有 \\((\\beta m,\\gamma m,\\eta m)\\) 这组支出能取等。由本题收入 \\(m>0\\) 及三个正权重，三笔均正，和正好为 \\(m\\)，所以这组确实能买，也确实达到界。\n\n**交回原单位。** 各除对应单价，得\n\\[\n(x^*,y^*,z^*)=\\left(\\frac{\\beta m}{p_x},\\frac{\\gamma m}{p_y},\\frac{\\eta m}{p_z}\\right)。\n\\]\n代回原 \\(U\\)，三项中的 \\(m\\) 合成 \\(m^{\\beta+\\gamma+\\eta}=m\\)，最高评分为 \\(V=Km\\)。这里的 \\(V\\) 是题给的偏好评分，三笔支出之和是 \\(m\\) 元。",
+        "studentPrompt": "消费者可连续选择非负数量\\(x,y,z\\)。三种单价\\(p_x,p_y,p_z\\)均为正，收入\\(m>0\\)，总支出不超过收入。偏好评分为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\n\\quad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1。\n\\]\n求全部最优购买量和题给评分的最高值，并证明其对全部可行选择最优，检验所得购买量满足原条件。",
+        "teacherAnswer": "**规范参考答案。** 令\\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过\\(m\\)。定义\n\\[\nK=\\left(\\frac{\\beta}{p_x}\\right)^\\beta\n\\left(\\frac{\\gamma}{p_y}\\right)^\\gamma\n\\left(\\frac{\\eta}{p_z}\\right)^\\eta。\n\\]\n由非负输入、正权重和1的加权AM—GM，对每个可行束有\n\\[\nU=K\\left(\\frac{s_x}{\\beta}\\right)^\\beta\n\\left(\\frac{s_y}{\\gamma}\\right)^\\gamma\n\\left(\\frac{s_z}{\\eta}\\right)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n两处等号同时成立当且仅当三个比值等于\\(m\\)，故唯一最优为\n\\[\nx^*=\\frac{\\beta m}{p_x},\\qquad\ny^*=\\frac{\\gamma m}{p_y},\\qquad\nz^*=\\frac{\\eta m}{p_z}。\n\\]\n原效用最大值为\n\\[\nV(p_x,p_y,p_z,m)=\n\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m。\n\\]\n预算回代为\\((\\beta+\\gamma+\\eta)m=m\\)，数量均正，原\\(U\\)代回即为上式；因此可行且达到全域上界。\n\n**正指数乘积选择的操作框架。** 先识别乘积目标及线性预算，核正价格、连续非负数量、正指数和1；把数量乘价格改成支出，使预算成为支出和；为让不等式的加权和等于预算，逐项解“权重×输入=支出”；在原效用中补出相同输入并提出固定正系数；写全可行域的上界链，同时解输入相等及花完预算两条件；支出除原价，代回原评分，核全数量、预算和等号唯一。这些步骤适用于本轮所列条件下的不同数值；更多项需先给出相应多项权重规则，本轮只完成三项。指数和不为1先由后课讲保序归一与原刻度还原；有最低量、上限、整数、零或负指数时须重审可行域与上界能否达到，不自动授这些变式已掌握。\n\n**本题复盘。** 从已知“预算是支出之和”选择比较式，再构造输入，最后由等号解支出份额；没有把待求份额当起笔依据。\n\n**本小节知识总结。** 预算给可行集合，效用决定其中的排序；变换成钱或单调比较式不等于修改原所求刻度。证明全域最优要有覆盖全部允许选择的上界，以及一个确实达到的可行束。必要工具必须先核适用条件；等号条件既用来求选择，也用来判断是否唯一。\n\n**失败返回。** 除权重/除单价混淆回B1的单位；条件漏正性或和1回B2规则；会报份额却无依据回B2构造输入与B3两等号；原\\(V\\)系数丢失回B3原效用拆分。每次补后回本净题对应整段，保留首次稿，不用教师核答替代独立产物。",
+        "minutes": 14.5,
+        "sourceRef": {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "jsonPointer": "/lessons/0/R5DeliveryRounds/5/teacherMarkdown",
+          "sha256": "cc3a9e897a70b26e198ceab645b8b82deca6a130001f616a3700d1248e95c723",
+          "valueSHA256": "edcfea6ed311c82b6f8b9ad16447553a282a020a22f7dc1e39e32130da25e691",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        "projectionRule": "按实际小目标接手/交流标题截取原字；不改条件、推理或净题。教师只先发teacherText，停在接手，收到实际稿/求助后再按意图给反馈。",
+        "teacherTextSHA256": "e996c85ad6bc9fd91b9f11e85d27346225ffb17b5dd71ae6c3c45bdca307a2cf",
+        "studentPromptSHA256": "7675095c4f6878d0edd714b45a864e3e53e1ee583d632174967079ba05375837",
+        "teacherAnswerSHA256": "a8427e0e85d7cf672cc85ee514583c4177a46c774b3a36c8dc00ce991340fa7a"
+      }
+    ]
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "format": "831-R12-runtime-binding-repair-v1",
+  "at": "2026-11-12T09:03:46+08:00",
+  "authorization": "用户2026-11-11 23:01/23:06“把整个系统都改了，所有联动的地方都要一起改”、22:58“你自己审自己改”；2026-11-12 04:03“不用确认，直接改，改完后审”。执行说明第二节：装入时同时修复运行账配置绑定，保留第1天全部真实事实，留连续性证据。",
+  "field": "sourceConfigSHA256",
+  "from": "6947ce5acbea14d156fcb52dd2cfbb1d3d6a7a45662d73553e0d98e8829dd0e5",
+  "to": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+  "runtimeSHA256Before": "0b4935c02aafc1ce27dfec56bf3c7fce447c4805c7e9d98a7a6a44cb2f067a51",
+  "runtimeSHA256After": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+  "changedTopLevelKeys": [
+    "sourceConfigSHA256"
+  ],
+  "continuityEvidence": {
+    "currentConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "registrySourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "activeAttemptBindingsRecordedOnDay1": {
+      "R5-FIRST:A1#WRITE": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2"
+    },
+    "configUnchangedSinceR11Install": true,
+    "meaning": "第1天开课时 start_formal_from_live_user 以 dict(old, …) 沿用了R11安装前空运行账里的旧配置哈希；第1天真实发生的尝试在当时登记的正是当前配置哈希，登记与配置自R11安装后未改。故只改该绑定字段，学习事实、时钟、尝试、完成阶段逐字节不变。"
+  },
+  "notChanged": "除 sourceConfigSHA256 外运行账全部字段不变；未补写、未改写任何学习或计时事实。"
+}

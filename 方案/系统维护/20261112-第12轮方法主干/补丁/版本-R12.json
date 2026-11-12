@@ -1,0 +1,42 @@
+{
+ "lesson": "版本",
+ "ops": [
+  {
+   "op": "set-new",
+   "file": "当前版本.json",
+   "pointer": "/maintenanceRound",
+   "value": {
+    "round": 12,
+    "id": "R12-20261112",
+    "name": "第12轮方法主干维护",
+    "meaning": "在执行合同831-R11-20261110上做的同轮内容维护：改主法的课换正文与联动，阶段ID与分钟不变；executionVersion串不变（课堂门、手机包、进度包均硬绑该串）。",
+    "authorization": "用户2026-11-11 22:44/22:58/23:01/23:06；2026-11-12 04:02/04:03（自审自改、不用确认、改完自审）",
+    "report": "方案/系统维护/20261112-第12轮方法主干/本轮交付与证据.md",
+    "installation": "方案/系统维护/20261112-第12轮方法主干/R12装入记录.json",
+    "actualCheck": "方案/系统维护/20261112-第12轮方法主干/R12装后核验.json",
+    "formalStateAuthority": "正式开课状态、日号与学习事实以 方案/课堂执行/正式课堂运行证据R5.json 为准；本文件 formalStarted/formalDates 为R11准备时快照"
+   }
+  },
+  {
+   "op": "set",
+   "file": "当前版本.json",
+   "pointer": "/current/report",
+   "value": "方案/系统维护/20261112-第12轮方法主干/本轮交付与证据.md"
+  },
+  {
+   "op": "set",
+   "file": "当前版本.json",
+   "pointer": "/current/installation",
+   "value": "方案/系统维护/20261112-第12轮方法主干/R12装入记录.json"
+  },
+  {
+   "op": "set-new",
+   "file": "当前版本.json",
+   "pointer": "/historicalR11CurrentPointers",
+   "value": {
+    "report": "方案/系统维护/20261110-评价闭环R11/本轮交付与证据.md",
+    "installation": "方案/系统维护/20261110-评价闭环R11/R11安装实际读回.json"
+   }
+  }
+ ]
+}
