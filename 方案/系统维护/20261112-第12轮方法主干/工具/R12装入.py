@@ -151,15 +151,27 @@ def cmd_apply(patch_path):
     ops = patch['ops']
     cache = {}
     touched = []
+    rewrites = []
     for op in ops:
         rel = op['file']
         demand(not rel.startswith(('学习记录/',)) and rel != RUNTIME, f'补丁不得改学习记录或运行账：{rel}')
         kind = op['op']
-        if kind in ('set', 'set-new', 'append'):
+        if kind in ('set', 'set-new', 'append', 'rewrite'):
             if rel not in cache:
                 cache[rel] = list(load_json(rel))
             obj, fmt = cache[rel]
-            if kind == 'set':
+            if kind == 'rewrite':
+                # 改写已有字段并把原值存进父对象 R12HistoricalBeforeRewrite（父须为对象；已存过的不覆盖，保最早原值）
+                parent_ptr, last = op['pointer'].rsplit('/', 1)
+                parent = walk_pointer(obj, parent_ptr)
+                last = unesc(last)
+                demand(isinstance(parent, dict) and last in parent, f'rewrite 目标须为对象中已有字段：{op["pointer"]}')
+                demand(not last.startswith('R12Historical'), 'rewrite 不得改历史字段')
+                hist = parent.setdefault('R12HistoricalBeforeRewrite', {})
+                hist.setdefault(last, parent[last])
+                rewrites.append({'old': parent[last], 'new': op['value']})
+                parent[last] = op['value']
+            elif kind == 'set':
                 walk_pointer(obj, op['pointer'])  # 必须已存在
                 set_pointer(obj, op['pointer'], op['value'], create=False)
             elif kind == 'set-new':
@@ -184,7 +196,12 @@ def cmd_apply(patch_path):
         touched.append(rel)
     for rel, (obj, fmt) in cache.items():
         save_json(rel, obj, fmt)
-    print(json.dumps({'applied': len(ops), 'files': sorted(set(touched))}, ensure_ascii=False))
+    if rewrites:
+        # 供 propagate 同步其他文件中的同文副本
+        pp = Path(patch_path).with_suffix('.pairs.json')
+        pp.write_text(json.dumps([r for r in rewrites if isinstance(r['old'], str) and isinstance(r['new'], str)],
+                                 ensure_ascii=False, indent=1), encoding='utf-8')
+    print(json.dumps({'applied': len(ops), 'files': sorted(set(touched)), 'rewrites': len(rewrites)}, ensure_ascii=False))
 
 
 # ---------------- rebind ----------------
@@ -355,6 +372,58 @@ def repair_against_head(files):
             (ROOT / rel).write_bytes(dump(cur, fmt))
             total[rel] = n
     return total
+
+
+# ---------------- 正文副本同步 ----------------
+def cmd_propagate(pairs_path):
+    """把同一段旧正文在全部当前文件里的副本一起换成新正文：JSON 只换完全相等的字符串值（histor 字段不动），md 换子串。
+    pairs: [{"old":..., "new":...}]；只处理长度≥40的旧文，避免误伤短语。"""
+    pairs = [p for p in json.loads(Path(pairs_path).read_text(encoding='utf-8')) if len(p['old']) >= 40 and p['old'] != p['new']]
+    table = {p['old']: p['new'] for p in pairs}
+    hits = {}
+    for rel in binding_set():
+        raw = (ROOT / rel).read_bytes()
+        text = raw.decode('utf-8-sig', errors='replace')
+        if rel.endswith('.md'):
+            t2 = text
+            for o, n in table.items():
+                if o in t2:
+                    t2 = t2.replace(o, n)
+            if t2 != text:
+                (ROOT / rel).write_text(t2, encoding='utf-8')
+                hits[rel] = 'md'
+            continue
+        # JSON 内字符串转义后才出现在文本里，先粗筛
+        if not any(json.dumps(o, ensure_ascii=False)[1:41] in text for o in table):
+            continue
+        try:
+            obj, fmt = fmt_of(raw)
+        except SystemExit:
+            continue
+        n = [0]
+
+        def walk(o, path):
+            if isinstance(o, dict):
+                if is_hist(path):
+                    return
+                for k in o:
+                    if isinstance(o[k], str) and o[k] in table:
+                        o[k] = table[o[k]]
+                        n[0] += 1
+                    else:
+                        walk(o[k], path + (k,))
+            elif isinstance(o, list):
+                for i in range(len(o)):
+                    if isinstance(o[i], str) and o[i] in table:
+                        o[i] = table[o[i]]
+                        n[0] += 1
+                    else:
+                        walk(o[i], path + (i,))
+        walk(obj, ())
+        if n[0]:
+            (ROOT / rel).write_bytes(dump(obj, fmt))
+            hits[rel] = n[0]
+    print(json.dumps({'pairs': len(table), 'files': hits}, ensure_ascii=False, indent=1))
 
 
 # ---------------- 由登记导出的契约摘要 ----------------
@@ -639,4 +708,4 @@ def cmd_verify(out_rel, before_path=None):
 if __name__ == '__main__':
     cmd, *args = sys.argv[1:]
     {'apply': cmd_apply, 'rebind': cmd_rebind, 'fixrt': cmd_fixrt, 'admit': cmd_admit, 'verify': cmd_verify,
-     'attest-r11cond': cmd_attest_r11cond}[cmd](*args)
+     'attest-r11cond': cmd_attest_r11cond, 'propagate': cmd_propagate}[cmd](*args)
