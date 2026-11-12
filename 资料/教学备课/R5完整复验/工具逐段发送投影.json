@@ -5,9 +5,9 @@
     {
       "activityId": "TOOL:T08.base:powers",
       "taskId": "R5-TOOL:T08.base:powers",
-      "teacherText": "先把幂看成明确的运算。底数 $a>0$ 时，$a^{1/2}$ 是平方后等于 $a$ 的正数；更一般，$m,n$ 为正整数时，$a^{m/n}=(\\sqrt[n]{a})^m$，表示先开 $n$ 次方，再取 $m$ 次方。例如 $8^{2/3}$：先得立方根 $2$，再平方得 $4$。负指数表示取倒数，不表示结果为负：$a^{-r}=1/a^r$；例如 $2^{-3}=1/8$。零的正次幂为 $0$，零的负次幂因分母为 $0$ 而无定义。\n下面三条是本课操作所用的幂运算规则，先说适用域再用：对正数 $a,b$ 及固定实数指数 $r,s$，$(ab)^r=a^r b^r$，$(a/b)^r=a^r/b^r$，$(a^r)^s=a^{rs}$；同底数相乘则 $a^r a^s=a^{r+s}$。本课遇到正指数 $r$ 时，乘积这条也允许某个底数为 $0$；除法的分母仍须非零。例如 $(p x)^{1/2}=p^{1/2}x^{1/2}$ 在 $p>0,x\\ge0$ 成立。这是在同一笔乘积上换写法，不能把 $(a+b)^r$ 擅自拆成 $a^r+b^r$。\n非负数的平方根保持大小顺序：数越大，非负平方根也越大。所以本题比较 $\\sqrt{ts}$ 可以先比较 $ts$，但最后的原效用仍要开根号。随后三商品把 $(s_x/p_x)^\\beta$ 拆成固定系数与选择量，正是用上面的商与乘积规则；遇到新符号，先核底数和指数条件，不能只看样子套。\n",
+      "teacherText": "## 把分数幂和负幂读成运算\n\n这一段学会算效用里的根号和幂，并检查什么值不能代入。\n\n接着数量与费用的区分；这里只教运算，不提前求经济最优。\n\n### 题目与要交的内容\n\n讲解例：求\\(8^{\\frac{2}{3}}\\)、\\(2^{-3}\\)，并说明正幂与根号如何用于\\(\\sqrt{ts}\\)的比较。先采用正底数；另单独判断零底数。\n\n答卷要交齐：接手净题中两个幂的数值及零的负幂是否有定义。这是交付清单，不是解题顺序。\n\n### 思路\n\n先认清底数和指数\n↓\n把分数幂读成开方与乘方，把负幂读成倒数\n↓\n核合法域后算数值，最后回原效用刻度\n\n### 第1步 把分数幂写成根式\n\n正数\\(a\\)的\\(n\\)次方根，是取\\(n\\)次幂后等于\\(a\\)的正数。正整数\\(m,n\\)下\n\\[\na^{\\frac{m}{n}}=(\\sqrt[n]{a})^m。\n\\]\n分母管开几次方，分子管再取几次幂。例如先开立方，再平方：\n\\[\n8^{\\frac{2}{3}}=(\\sqrt[3]{8})^2=2^2=4。\n\\]\n效用里的分数指数也是运算规则，不是金额比例。\n\n### 第2步 把负幂写成倒数\n\n\\(a>0\\)时，负指数表示取倒数：\n\\[\na^{-r}=\\frac{1}{a^r},\\qquad2^{-3}=\\frac{1}{2^3}=\\frac{1}{8}。\n\\]\n它不表示结果为负。零的正幂为零；零的负幂会使倒数分母为零，因此无定义。\n\n### 第3步 在合法域内拆乘积\n\n对正数\\(a,b\\)与固定实指数\\(r,s\\)，\n\\[\n(ab)^r=a^rb^r,\\qquad\n\\left(\\frac{a}{b}\\right)^r=\\frac{a^r}{b^r},\n\\qquad(a^r)^s=a^{rs},\\qquad a^ra^s=a^{r+s}。\n\\]\n正指数时，乘积拆分可允许一个底数为零；分母仍不能为零。比如\\(p>0,x\\ge0\\)时\n\\[\n(px)^{\\frac{1}{2}}=p^{\\frac{1}{2}}x^{\\frac{1}{2}}。\n\\]\n这条规则拆的是乘积，不能把\\((a+b)^r\\)拆成\\(a^r+b^r\\)。\n\n非负平方根保持大小顺序。因此比较\\(\\sqrt{ts}\\)可以先比较\\(ts\\)；但最后题目要的效用仍须开平方\\(\\sqrt{ts}\\)，不能把乘积直接当效用。\n\n### 接手\n\n讲完后只发当前登记的完整接手净题，收齐这一轮要求的稿，再按对应核答材料反馈；不先发规范答案或小总结中的检查提示。遇阻先查教师表达和题面，保留已正确步骤。\n\n【以下为核答后收口，不在写稿前发送】\n\n### 小总结\n\n经济含义：幂和根号把购买数量转成题给的效用评分。\n\n认出它：遇到分数指数先认开方，遇负指数先认倒数。\n\n骨架：核底数域 → 改成明确运算 → 计算 → 回到原量。\n\n边界：零不能作负幂的底数，实指数拆商先核分母与底数。\n\n易错：负指数不是负数，分数幂也不能逐项拆加法。\n\n### 段尾\n\n按本日实际时钟报告已用时间和准确下一停点；不以计划分钟代替实耗。本轮接手是否完成、是否受助，以真实原稿和核答为准。",
       "studentPrompt": "求 $3^{-2}$、$27^{\\frac23}$，并判断 $0^{-1}$ 是否有定义。",
-      "teacherAnswer": "$3^{-2}=\\frac19$，$27^{\\frac23}=9$；$0^{-1}$ 无定义。",
+      "teacherAnswer": "由负指数与分数指数的定义，\n\\[\n3^{-2}=\\frac{1}{3^2}=\\frac{1}{9},\\qquad\n27^{\\frac{2}{3}}=(\\sqrt[3]{27})^2=3^2=9。\n\\]\n\\(0^{-1}\\)需要计算\\(\\frac{1}{0}\\)，故无定义。\n\n得分要点（非官方）：负幂写倒数；分数幂先开方再乘方；零分母明确排除。",
       "requiredOutputs": [
         {
           "key": "R5-TOOL:T08.base:powers:o1",
@@ -21,7 +21,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/4",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "c3188c8e967f0efe0a631ec8c595838108aecfcd4c189a15d6cabe01b9271cac",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -39,14 +39,18 @@
         "file": "方案/课堂执行/已审课堂活动登记R5.json",
         "activityId": "TOOL:T08.base:powers",
         "meaning": "当前活动8分钟讲解、3分钟独写、2分钟核答；旧20为历史点估，不在当前13之外加计。"
+      },
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "先把幂看成明确的运算。底数 $a>0$ 时，$a^{1/2}$ 是平方后等于 $a$ 的正数；更一般，$m,n$ 为正整数时，$a^{m/n}=(\\sqrt[n]{a})^m$，表示先开 $n$ 次方，再取 $m$ 次方。例如 $8^{2/3}$：先得立方根 $2$，再平方得 $4$。负指数表示取倒数，不表示结果为负：$a^{-r}=1/a^r$；例如 $2^{-3}=1/8$。零的正次幂为 $0$，零的负次幂因分母为 $0$ 而无定义。\n下面三条是本课操作所用的幂运算规则，先说适用域再用：对正数 $a,b$ 及固定实数指数 $r,s$，$(ab)^r=a^r b^r$，$(a/b)^r=a^r/b^r$，$(a^r)^s=a^{rs}$；同底数相乘则 $a^r a^s=a^{r+s}$。本课遇到正指数 $r$ 时，乘积这条也允许某个底数为 $0$；除法的分母仍须非零。例如 $(p x)^{1/2}=p^{1/2}x^{1/2}$ 在 $p>0,x\\ge0$ 成立。这是在同一笔乘积上换写法，不能把 $(a+b)^r$ 擅自拆成 $a^r+b^r$。\n非负数的平方根保持大小顺序：数越大，非负平方根也越大。所以本题比较 $\\sqrt{ts}$ 可以先比较 $ts$，但最后的原效用仍要开根号。随后三商品把 $(s_x/p_x)^\\beta$ 拆成固定系数与选择量，正是用上面的商与乘积规则；遇到新符号，先核底数和指数条件，不能只看样子套。\n",
+        "teacherAnswer": "$3^{-2}=\\frac19$，$27^{\\frac23}=9$；$0^{-1}$ 无定义。"
       }
     },
     {
       "activityId": "TOOL:T02.base:parameter",
       "taskId": "R5-TOOL:T02.base:parameter",
-      "teacherText": "这一轮要解决的是：一个乘数的正负还没有给定时，怎样把所有允许的 x 写全。这里 x 是要找的实数；参数的意思是，它在一道具体题中是固定的，但题目要求我们把它可能的情形都说明。“解不等式”要交满足原式的全部 x，不是只试出一个数。\n先用另一个自编例子 cx≤6 来看每一步为什么合法。若 c>0，两边除以同一个正数，大小顺序不变，得到 $x\\leq\\frac{6}{c}$；这些数全都满足原式，因为乘回正数 c 就回到 cx≤6。例如 c=2 时，允许 x≤3；3 是上界，不是唯一可取的 x。\n若 c<0，先不要照抄上一行。用 c=−2 看，−2x≤6 可以两边加 2x 得 0≤6+2x，再减 6 得 −6≤2x，最后除正数 2 得 −3≤x，也就是 x≥−3。x=0 满足原式，x=−4 不满足，这也核对了应当向哪一边取值。一般的负 c 也一样：把 −c 记作正数 b，原式是 −bx≤6，移项得到 bx≥−6，除正数 b 后 $x\\geq-\\frac{6}{b}=\\frac{6}{c}$。因此，两边直接除以负数时，不等号必须反向；这不是额外背的一种例外，而是前面合法移项和除正数的结果。\n还有 c=0 这一支，既不能除 c，也不能塞进 $\\frac{6}{c}$。把 c=0 代回最初的式子，得到 0≤6；它对每个实数 x 都成立，所以这一支的解集是全体实数。注意，这个结果来自本例右边为 6；若原式是 0·x≤−1，就没有任何 x 能成立，不能把“系数为零”直接背成“全体实数”。\n最后把三支并列写好：先写参数条件，再写该条件下允许的全部 x。每一支都能回到原不等式核查；正负分支检查方向，零分支直接代原式。接下来换一个右端数，由你完成一整组分支、理由和自验。",
+      "teacherText": "## 按参数正负写全不等式解集\n\n这一段处理乘数正负未定的不等式，防止漏支或除错方向。\n\n接着预算不等式：前面单价为正可以直接除，这里乘数的正负尚未给定。\n\n### 题目与要交的内容\n\n自编讲解题：对实数参数\\(c\\)，解关于实数\\(x\\)的不等式\\(cx\\le6\\)。参数在一道具体题中是固定数；题目要求把它可能的情形全部说明。\n\n答卷要交齐：接手题的正、负、零三支解集及方向依据。这是交付清单，不是解题顺序。\n\n### 思路\n\n乘数的符号决定除法是否合法\n↓\n把正、负、零分开\n↓\n各支回原式，写出允许的全部取值\n\n### 第1步 先处理正乘数\n\n\\(c>0\\)时，两边除以同一正数不改变大小顺序，故\n\\[\nx\\le\\frac{6}{c}。\n\\]\n这些值乘回正数\\(c\\)都满足原式。例如\\(c=2\\)时是\\(x\\le3\\)，3是上界而不是唯一答案。\n\n### 第2步 用移项核负乘数的方向\n\n不能把负乘数当正数。先看\\(c=-2\\)：\n\\[\n-2x\\le6\\Longleftrightarrow -6\\le2x\n\\Longleftrightarrow x\\ge-3。\n\\]\n前一次变形在两边加\\(2x-6\\)，后一次只除正数2。一般令\\(b=-c>0\\)，则\n\\[\n-bx\\le6\\Longleftrightarrow bx\\ge-6\n\\Longleftrightarrow x\\ge-\\frac{6}{b}=\\frac{6}{c}。\n\\]\n所以除以负数必须反向。\\(c=-2,x=0\\)可行而\\(x=-4\\)不可行，可再核方向。\n\n### 第3步 把零代回原式\n\n\\(c=0\\)时不能除\\(c\\)，原式成为\\(0\\le6\\)，对每个实数\\(x\\)都成立。解集为全体实数。\n\n这个结果依赖本例右端为6；若原式变成\\(0x\\le-1\\)，就无解。系数为零时应回原式，不能背成总是全体实数。\n\n### 接手\n\n讲完后只发当前登记的完整接手净题，收齐这一轮要求的稿，再按对应核答材料反馈；不先发规范答案或小总结中的检查提示。遇阻先查教师表达和题面，保留已正确步骤。\n\n【以下为核答后收口，不在写稿前发送】\n\n### 小总结\n\n经济含义：约束里系数的符号不同，可行方向可能不同。\n\n认出它：待除的参数没有固定正负，先分类。\n\n骨架：正支保方向 → 负支反方向 → 零支代原式。\n\n边界：零支结论取决于原式右端，不能代入含零分母的公式。\n\n易错：题目求解集，不能只写一个满足的数。\n\n### 段尾\n\n按本日实际时钟报告已用时间和准确下一停点；不以计划分钟代替实耗。本轮接手是否完成、是否受助，以真实原稿和核答为准。",
       "studentPrompt": "对实数参数 $a$，解关于 $x$ 的不等式 $ax\\le4$。",
-      "teacherAnswer": "$a>0$ 时 $x\\le\\frac4a$；$a<0$ 时 $x\\ge\\frac4a$；$a=0$ 时原式为 $0\\le4$，解集为全体实数。",
+      "teacherAnswer": "当\\(a>0\\)时，原式两边除以\\(a\\)，得\\(x\\le\\frac{4}{a}\\)。\n\n当\\(a<0\\)时，两边除以负数\\(a\\)须反向，得\\(x\\ge\\frac{4}{a}\\)。\n\n当\\(a=0\\)时，原式为\\(0\\le4\\)，恒成立，故\\(x\\in\\mathbb R\\)。\n\n得分要点（非官方）：三支齐全；除负数反向；零支直接代回原式。",
       "requiredOutputs": [
         {
           "key": "R5-TOOL:T02.base:parameter:o1",
@@ -56,7 +60,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/1",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "8df1fbb1f6ecda15b082914d5803c5b2d91d2b79d1f36248252d15714b551fab",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -68,7 +72,11 @@
         "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
         "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
       },
-      "result": null
+      "result": null,
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "这一轮要解决的是：一个乘数的正负还没有给定时，怎样把所有允许的 x 写全。这里 x 是要找的实数；参数的意思是，它在一道具体题中是固定的，但题目要求我们把它可能的情形都说明。“解不等式”要交满足原式的全部 x，不是只试出一个数。\n先用另一个自编例子 cx≤6 来看每一步为什么合法。若 c>0，两边除以同一个正数，大小顺序不变，得到 $x\\leq\\frac{6}{c}$；这些数全都满足原式，因为乘回正数 c 就回到 cx≤6。例如 c=2 时，允许 x≤3；3 是上界，不是唯一可取的 x。\n若 c<0，先不要照抄上一行。用 c=−2 看，−2x≤6 可以两边加 2x 得 0≤6+2x，再减 6 得 −6≤2x，最后除正数 2 得 −3≤x，也就是 x≥−3。x=0 满足原式，x=−4 不满足，这也核对了应当向哪一边取值。一般的负 c 也一样：把 −c 记作正数 b，原式是 −bx≤6，移项得到 bx≥−6，除正数 b 后 $x\\geq-\\frac{6}{b}=\\frac{6}{c}$。因此，两边直接除以负数时，不等号必须反向；这不是额外背的一种例外，而是前面合法移项和除正数的结果。\n还有 c=0 这一支，既不能除 c，也不能塞进 $\\frac{6}{c}$。把 c=0 代回最初的式子，得到 0≤6；它对每个实数 x 都成立，所以这一支的解集是全体实数。注意，这个结果来自本例右边为 6；若原式是 0·x≤−1，就没有任何 x 能成立，不能把“系数为零”直接背成“全体实数”。\n最后把三支并列写好：先写参数条件，再写该条件下允许的全部 x。每一支都能回到原不等式核查；正负分支检查方向，零分支直接代原式。接下来换一个右端数，由你完成一整组分支、理由和自验。",
+        "teacherAnswer": "$a>0$ 时 $x\\le\\frac4a$；$a<0$ 时 $x\\ge\\frac4a$；$a=0$ 时原式为 $0\\le4$，解集为全体实数。"
+      }
     },
     {
       "activityId": "TOOL:T03.base:rate-power-chain-second",
@@ -97,7 +105,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/2",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "5f03ef0a453659475522c1d31c6a04b6d0e1890515455575edd279b417dc14fb",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -179,7 +187,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/3",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "e1a0a659c2a29ff9a0f7943a39e6d6a26a264fd7443d78ebfe314a0680c48a54",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -216,7 +224,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/12",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "ecb08206bac304099e4479e79717c40ed556bff4dbb813ac64c082c0d7d8d802",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -293,7 +301,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/5",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "9f44fa91bc2dbbce082ad3787d8a964e195e42a2f549b00aa97c1e62ed4b9161",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -330,7 +338,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/6",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "36c2d4bcf6eed686d30dccbcad725307b612d4fec7d619b2aee74c611844bcad",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -367,7 +375,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/4",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "c3188c8e967f0efe0a631ec8c595838108aecfcd4c189a15d6cabe01b9271cac",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -400,7 +408,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/2",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "5f03ef0a453659475522c1d31c6a04b6d0e1890515455575edd279b417dc14fb",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -488,7 +496,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/9",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "37650a2729032c876cae227c75f166008c68a1ccf5798894c41bbe653d883504",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -540,7 +548,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/7",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "dc459ad5271a72df4811dabc718c7391ef1963bc9303d92dc0e4cb90df55ad73",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -581,7 +589,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/8",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "c979ca1dd1d506d6afbc9f36858642277e8fdd3c54acea60aa1d2136bf91650d",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -623,7 +631,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/1",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "8df1fbb1f6ecda15b082914d5803c5b2d91d2b79d1f36248252d15714b551fab",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -656,7 +664,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/3",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "e1a0a659c2a29ff9a0f7943a39e6d6a26a264fd7443d78ebfe314a0680c48a54",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -689,7 +697,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/10",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "11f03a20794570c13014b456b21e0219970dfde67e2141fbc60a9794c294a30f",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -706,9 +714,9 @@
     {
       "activityId": "TOOL:T08.scaling",
       "taskId": "R5-TOOL:T08.scaling",
-      "teacherText": "本段K,L,w,r,Y均取严格正，缩放倍数t>0。f(K,L)=K^(1/3)L^(2/3)，两投入同乘t时得到t^(1/3+2/3)f=tf，是一次齐次；只把K翻倍却是2^(1/3)倍，不能用总次数代单投入。有限增长率=(新/旧)−1，不把导数弹性乘大幅百分数当精确式。给定候选成本表达式C=w^(2/3)r^(1/4)Y^(1/2)，只缩放价格得t^(11/12)，11/12是次数不是价格11和12。 成本函数指在既定技术下达到给定产出的最低总费用。技术和产出固定时，全部投入价格同乘t，会使每个可行投入束的费用都乘t，所以它们中的最低费用也乘t。因此真正的成本函数在全部投入价格同乘t时必须变为原来的t倍；这里11/12不等于1，所以该表达式不能直接当作有效的常规成本函数。这是判别反例。",
+      "teacherText": "## 用同倍缩放检查生产与成本\n\n这一段分清全部投入一起变与只变一个投入，并用必要性质检查成本公式。\n\n接着正幂运算；这里只作缩放比较，不展开成本最小化全章。\n\n### 题目与要交的内容\n\n讲解给定\\(K,L,w,r,Y,t>0\\)，生产函数\\(f(K,L)=K^{\\frac{1}{3}}L^{\\frac{2}{3}}\\)。比较两投入都乘\\(t\\)与只把\\(K\\)乘\\(t\\)时的产出倍数。另给候选\\(C=w^{\\frac{2}{3}}r^{\\frac{1}{4}}Y^{\\frac{1}{2}}\\)，固定\\(Y\\)，判断全部价格同乘\\(t\\)时怎样变化，是否满足常规成本函数的必要性质。\n\n答卷要交齐：接手题中两种产出倍数、候选价格齐次次数及成本性质判断。这是交付清单，不是解题顺序。\n\n### 思路\n\n先说明哪些输入一起变\n↓\n在原式对应位置替换，收集缩放倍数\n↓\n再用经济定义核这个倍数能否成立\n\n### 第1步 同时替换两个投入\n\n两投入一起变化，原式两个位置都要代入：\n\\[\nf(tK,tL)=(tK)^{\\frac{1}{3}}(tL)^{\\frac{2}{3}}\n=t^{\\frac{1}{3}+\\frac{2}{3}}f(K,L)=tf(K,L)。\n\\]\n两投入同乘\\(t\\)，产出也同乘\\(t\\)，这叫对投入一次齐次。\n\n只改变资本而劳动不变时，只有资本位置代入：\n\\[\nf(tK,L)=t^{\\frac{1}{3}}f(K,L)。\n\\]\n这时不能把两个指数相加。有限增长率是\\(\\frac{\\text{新}}{\\text{旧}}-1\\)，不能把导数弹性乘大幅变化当作精确增长率。\n\n### 第2步 只缩放价格\n\n产出\\(Y\\)固定，所以\n\\[\nC(tw,tr,Y)=t^{\\frac{2}{3}+\\frac{1}{4}}C(w,r,Y)\n=t^{\\frac{11}{12}}C(w,r,Y)。\n\\]\n\\(\\frac{11}{12}\\)是候选式对价格的齐次次数，不是价格水平。\n\n### 第3步 回到最低费用定义\n\n成本函数表示既定技术下达到给定产出的最低总费用。固定技术和产出后，每个可行投入束都不变，价格同乘\\(t>0\\)只把其费用变成原来的\\(t\\)倍。\n\n所有可行费用都同乘同一正数，最小的一笔也同乘\\(t\\)；因此常规成本函数必须对全部投入价格一次齐次。本候选次数\\(\\frac{11}{12}\\ne1\\)，不满足这一必要性质，不能据它反推有效技术。\n\n### 接手\n\n讲完后只发当前登记的完整接手净题，收齐这一轮要求的稿，再按对应核答材料反馈；不先发规范答案或小总结中的检查提示。遇阻先查教师表达和题面，保留已正确步骤。\n\n【以下为核答后收口，不在写稿前发送】\n\n### 小总结\n\n经济含义：投入缩放问产出，价格缩放问同一技术下的费用。\n\n认出它：出现“同乘几倍”，先圈出究竟改哪些变量。\n\n骨架：逐位代入 → 收共同倍数 → 与定义要求比较。\n\n边界：比较成本价格齐次性须固定技术与产出，缩放倍数为正。\n\n易错：只改一个投入时不能把所有投入指数相加。\n\n### 段尾\n\n按本日实际时钟报告已用时间和准确下一停点；不以计划分钟代替实耗。本轮接手是否完成、是否受助，以真实原稿和核答为准。",
       "studentPrompt": "自编。$K,L,w,r,Y$ 均为严格正数，$t>0$。给定 $f(K,L)=K^{\\frac13}L^{\\frac23}$，两投入都乘8时产出是原来的几倍？只把 $K$ 乘8而 $L$ 不变呢？另给 $C(w,r,Y)=w^{\\frac23}r^{\\frac14}Y^{\\frac12}$，保持 $Y$ 不变，把 $w,r$ 同时乘 $t$，求其关于这两个价格的齐次次数，并判断是否满足常规成本函数对全部投入价格一次齐次的必要性质。",
-      "teacherAnswer": "产出分别变为8倍和2倍。候选 $C$ 在全部价格同乘 $t$ 时变为 $t^{\\frac{11}{12}}$ 倍，价格次数为 $\\frac23+\\frac14=\\frac{11}{12}\\ne1$。固定技术和产出时，每个可行投入束的费用都同乘 $t$，最低费用也须同乘 $t$。该表达式不满足此必要性质，不能据它反推生产技术。",
+      "teacherAnswer": "由\n\\[\nf(8K,8L)=8^{\\frac{1}{3}+\\frac{2}{3}}f(K,L)=8f(K,L),\n\\]\n两投入同乘8时，产出为原来的8倍；而\n\\[\nf(8K,L)=8^{\\frac{1}{3}}f(K,L)=2f(K,L),\n\\]\n只把资本乘8时，产出为原来的2倍。\n\n固定\\(Y\\)，\n\\[\nC(tw,tr,Y)=t^{\\frac{2}{3}+\\frac{1}{4}}C(w,r,Y)\n=t^{\\frac{11}{12}}C(w,r,Y)。\n\\]\n候选式对全部投入价格的齐次次数为\\(\\frac{11}{12}\\)。固定技术与产出时，每个可行投入束的费用均乘\\(t>0\\)，最低费用也须乘\\(t\\)，故常规成本函数对全部价格一次齐次。本候选\\(\\frac{11}{12}\\ne1\\)，不满足此必要性质。\n\n得分要点（非官方）：同变与单变分开代入；产出倍数正确；价格次数正确；用最低费用定义说明不合法。",
       "requiredOutputs": [
         {
           "key": "R5-TOOL:T08.scaling:o1",
@@ -730,8 +738,8 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/13",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
-        "valueSHA256": "e00dc4c53916a275cc820bbd9fab03be811134f8a417faf3da0a5fa9973631fd",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
+        "valueSHA256": "60b661870a01247b554da34da53fc8fa2e41567b1cd7d3e72f1f47ce3c614f74",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "pointMinutes": 17,
@@ -742,7 +750,11 @@
         "returnTo": "补完回本题第一次调用此工具的那一行，由学生接手下一整段；先明确那一行和预期输出。",
         "withdrawnRecheck": "撤掉新增步骤与方法标签，重做本卡所列完整检查；同题重建不冒异题迁移，隔日另据真实作答。"
       },
-      "result": null
+      "result": null,
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "本段K,L,w,r,Y均取严格正，缩放倍数t>0。f(K,L)=K^(1/3)L^(2/3)，两投入同乘t时得到t^(1/3+2/3)f=tf，是一次齐次；只把K翻倍却是2^(1/3)倍，不能用总次数代单投入。有限增长率=(新/旧)−1，不把导数弹性乘大幅百分数当精确式。给定候选成本表达式C=w^(2/3)r^(1/4)Y^(1/2)，只缩放价格得t^(11/12)，11/12是次数不是价格11和12。 成本函数指在既定技术下达到给定产出的最低总费用。技术和产出固定时，全部投入价格同乘t，会使每个可行投入束的费用都乘t，所以它们中的最低费用也乘t。因此真正的成本函数在全部投入价格同乘t时必须变为原来的t倍；这里11/12不等于1，所以该表达式不能直接当作有效的常规成本函数。这是判别反例。",
+        "teacherAnswer": "产出分别变为8倍和2倍。候选 $C$ 在全部价格同乘 $t$ 时变为 $t^{\\frac{11}{12}}$ 倍，价格次数为 $\\frac23+\\frac14=\\frac{11}{12}\\ne1$。固定技术和产出时，每个可行投入束的费用都同乘 $t$，最低费用也须同乘 $t$。该表达式不满足此必要性质，不能据它反推生产技术。"
+      }
     },
     {
       "activityId": "TOOL:T08.growth",
@@ -767,7 +779,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/14",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "a98aba4444ba428e9cd4c63ad64076d658ad15b911e77ce1cb2b618c44b719b6",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -804,7 +816,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/11",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "b4a9586e0ba27dc2d500b286d2f0d26f0f5ed6b2da362155efa4f9e2ce3c0ffd",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -845,7 +857,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/19",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "47e61c5073e7c5b5957e8ab9bfb49264df47bc73071bd098873c55e447457013",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -886,7 +898,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/20",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "7d80d50986a6b15ffae5eb5d7100a737e6d0312665c782e30d03b9a358570d0c",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -965,7 +977,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/16",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "9b97ae145540f7ce61dc86a1efe436f9e4bfcfa3d1d7a3018696b4ba20b9ff46",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1002,7 +1014,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/23",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "3bc3c9e79d14e0335f1a3500fc3fc256fc86993f5d8d47b9a956ba7a430789f5",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1039,7 +1051,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/22",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "8278f96760c8ffbf2c64921e7b85f75c55e0aab3a7589b6ed9ecb800ffe04909",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1080,7 +1092,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/24",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "35f8939bfafee424ece1fd1dcebcdea38419d1351999db57e3cb6d370cfe9407",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1121,7 +1133,7 @@
       "sourceRef": {
         "file": "资料/教学备课/工具就地实施候选.json",
         "jsonPointer": "/cards/25",
-        "sha256": "2e70ba4eb27fdb02979b67f6e53499761471c07d3fbd19fbdd56d4c131aae809",
+        "sha256": "8bdb90bde6cb1b390e3dcb83d845669eacf53f9ac8696c20c9368c1f3901793b",
         "valueSHA256": "40751ef2a4b3a9192334128e5b96cee453fba7b5a3edc9a42aec3a4d93929b7e",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },

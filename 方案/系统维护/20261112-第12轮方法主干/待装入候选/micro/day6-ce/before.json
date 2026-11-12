@@ -1,0 +1,122 @@
+[
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/20/teacherText",
+    "old": "本轮要把“效用分数”反解为同样好的钱数。效用是 $u(w)=-e^{-w}$。先看等概率得到8或12的收入 $X$：均值是10，方差是 $\\frac{(8-10)^2+(12-10)^2}{2}=4$。期望效用要分别代入再加权：\n$$E[u(X)]=-\\frac{e^{-8}+e^{-12}}2=-e^{-10}\\frac{e^2+e^{-2}}2.$$\n确定性等值 $CE_X$ 要满足 $-e^{-CE_X}=E[u(X)]$。先将等式两边除以共同的负号，得到正数指数的等式；再取对数，得\n$$CE_X=10-\\ln\\!\\left(\\frac{e^2+e^{-2}}2\\right).$$\n这才是钱数，不是负的效用分数。它低于10，因为括号内大于1；它又高于8，因为括号内小于 $e^2$。下一轮比较同均值同方差的正态收入，不能先假定两个CE相同。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/20/teacherAnswer",
+    "old": "EX=10、VarX=4，$EU=-e^{-10}\\frac{e^2+e^{-2}}2$；$CE_X=10-\\ln\\frac{e^2+e^{-2}}2$。先约负号再取ln，8<CE_X<10；CE是钱，不是负EU。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/21/teacherText",
+    "old": "另一个收入 $Y$ 明确服从均值10、方差4的正态分布；两收入的均值和方差相同，但分布不同。前置工具已推过：若 $Y$ 正态且效用为 $-e^{-\\rho Y}$，$\\rho>0$，则\n$$E[-e^{-\\rho Y}]=-\\exp\\!\\left(-\\rho\\mu+\\frac{\\rho^2\\sigma_Y^2}{2}\\right).$$\n这是正态指数矩的精确式。把它与 $-e^{-\\rho CE_Y}$ 相等，先约去负号，再比较指数并除以 $-\\rho$，得到\n$$CE_Y=\\mu-\\frac{\\rho\\sigma_Y^2}{2}.$$\n本题 $\\rho=1,\\mu=10,\\sigma_Y^2=4$，故 $CE_Y=8$。而上一轮已证 $CE_X>8$，所以同均值、同方差不能保证相同CE。两点分布的 $X$ 必须用上一轮的精确期望，不能直接套正态式。本轮接手要交两者CE、比较及正态条件用在何处；若前置指数矩推导尚未完成，先回已排工具段，不以记住公式替代。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/21/teacherAnswer",
+    "old": "正态指数矩给 $CE_Y=\\mu-\\frac{\\rho\\sigma^2}{2}=8$；上一轮CE_X>8，所以不相等。两点X不能套正态CE式；不是重新抄X完整推导。ρ>0、正态或退化正态是公式条件。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/22/teacherText",
+    "old": "另给的确定收入10、确定货币成本2，净收入每个状态都等于8，所以 $CE=8$。这是先从钱里扣真实成本，再计算效用；不能从负指数效用分数中直接减2。对本课CARA效用，若随机收入也扣确定的 $k$，则\n$$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]=-e^{-\\rho(CE_X-k)},$$\n因此 $CE(X-k)=CE(X)-k$。这里 $k$ 确定，故只减均值，不改方差。接回经理原问时，给定所选努力 $a$，$\\frac{a^2}{2}$ 才是这笔确定成本；它不是随噪声起伏的随机损失。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/22/teacherAnswer",
+    "old": "确定净收入8，CE8。$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]$，所以CE(X−k)=CE(X)−k；均值减k，方差不变。不能从EU效用分数中直接减货币2。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/23/teacherText",
+    "old": "接回已释放的2018经理原问，先重列原条件：产出 $\\pi=a+\\theta$，$\\theta\\sim N(0,\\sigma^2)$；合同 $S=b\\pi+F$，努力成本 $\\frac{a^2}{2}$，经理效用 $-e^{-\\rho X}$、$\\rho>0$。给定努力和合同，经理净收入为\n$$X=S-\\frac{a^2}{2}=ba+F-\\frac{a^2}{2}+b\\theta.$$\n固定项只改均值，随机项系数进入方差要平方，所以 $\\mu_X=ba+F-\\frac{a^2}{2}$、$\\sigma_X^2=b^2\\sigma^2$。正态CARA公式给\n$$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}.$$\n股东风险中性，效用就是其钱数，故其确定性等值直接等于期望净收入：\n$$CE_P=E[\\pi-S]=(1-b)a-F.$$\n不对股东扣经理的风险项，也不把经理自己承担的努力成本再从股东收入扣一次。两式都以钱计量，后续参与约束才可写 $CE_A\\ge x_0$。本轮只交两人的CE、随机与确定项身份；原题严格 $F>0$ 及风险乘积限制继续保留，最优合同在后课另求。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/23/teacherAnswer",
+    "old": "$X=ba+F-\\frac{a^2}{2}+b\\theta$，均值ba+F−a²/2、方差b²σ²，$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}$。股东净收入(1−b)(a+θ)−F，$CE_P=(1-b)a-F$；不能再扣经理成本/风险项，二者均货币。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "pointer": "/answers/index-2018-micro-4:scope-2/answerMarkdown",
+    "old": "先按题给风险规避采用ρ>0、σ²≥0及正态噪声θ∼N(0,σ²)；经理净收入是工资减努力成本，不是只取工资。\n\n采用努力成本为货币扣减的解释，X=S(π)−c(a)=ba+F−a²/2+bθ。固定合同与努力后，M=E[X]=ba+F−a²/2，V=Var(X)=b²σ²。X为正态（V=0时退化），故E[u(X)]=−exp(−ρM+ρ²V/2)。与u(CE)=−exp(−ρCE)相等，指数一一对应给CE_A=ba+F−a²/2−ρb²σ²/2。这是指数效用与正态下精确值；不另加未给的初始财富。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "pointer": "/answers/index-2018-micro-4:scope-2/R12ReadingGuide",
+    "old": null,
+    "setNew": true
+  },
+  {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "pointer": "/answers/index-2018-micro-4:scope-3/answerMarkdown",
+    "old": "股东净财富Y=π−S(π)=(1−b)(a+θ)−F。由v(y)=y，v(CE_p)=E[v(Y)]给CE_p=(1−b)a−F。经理努力成本已由经理负担，股东不能再扣一次；此问a尚是给定变量。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "pointer": "/answers/index-2018-micro-4:scope-3/R12ReadingGuide",
+    "old": null,
+    "setNew": true
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/0/say",
+    "old": "本轮要把“效用分数”反解为同样好的钱数。效用是 $u(w)=-e^{-w}$。先看等概率得到8或12的收入 $X$：均值是10，方差是 $\\frac{(8-10)^2+(12-10)^2}{2}=4$。期望效用要分别代入再加权：\n$$E[u(X)]=-\\frac{e^{-8}+e^{-12}}2=-e^{-10}\\frac{e^2+e^{-2}}2.$$\n确定性等值 $CE_X$ 要满足 $-e^{-CE_X}=E[u(X)]$。先将等式两边除以共同的负号，得到正数指数的等式；再取对数，得\n$$CE_X=10-\\ln\\!\\left(\\frac{e^2+e^{-2}}2\\right).$$\n这才是钱数，不是负的效用分数。它低于10，因为括号内大于1；它又高于8，因为括号内小于 $e^2$。下一轮比较同均值同方差的正态收入，不能先假定两个CE相同。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/0/expectedResponse",
+    "old": "EX=10、VarX=4，$EU=-e^{-10}\\frac{e^2+e^{-2}}2$；$CE_X=10-\\ln\\frac{e^2+e^{-2}}2$。先约负号再取ln，8<CE_X<10；CE是钱，不是负EU。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/1/say",
+    "old": "另一个收入 $Y$ 明确服从均值10、方差4的正态分布；两收入的均值和方差相同，但分布不同。前置工具已推过：若 $Y$ 正态且效用为 $-e^{-\\rho Y}$，$\\rho>0$，则\n$$E[-e^{-\\rho Y}]=-\\exp\\!\\left(-\\rho\\mu+\\frac{\\rho^2\\sigma_Y^2}{2}\\right).$$\n这是正态指数矩的精确式。把它与 $-e^{-\\rho CE_Y}$ 相等，先约去负号，再比较指数并除以 $-\\rho$，得到\n$$CE_Y=\\mu-\\frac{\\rho\\sigma_Y^2}{2}.$$\n本题 $\\rho=1,\\mu=10,\\sigma_Y^2=4$，故 $CE_Y=8$。而上一轮已证 $CE_X>8$，所以同均值、同方差不能保证相同CE。两点分布的 $X$ 必须用上一轮的精确期望，不能直接套正态式。本轮接手要交两者CE、比较及正态条件用在何处；若前置指数矩推导尚未完成，先回已排工具段，不以记住公式替代。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/1/expectedResponse",
+    "old": "正态指数矩给 $CE_Y=\\mu-\\frac{\\rho\\sigma^2}{2}=8$；上一轮CE_X>8，所以不相等。两点X不能套正态CE式；不是重新抄X完整推导。ρ>0、正态或退化正态是公式条件。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/2/say",
+    "old": "另给的确定收入10、确定货币成本2，净收入每个状态都等于8，所以 $CE=8$。这是先从钱里扣真实成本，再计算效用；不能从负指数效用分数中直接减2。对本课CARA效用，若随机收入也扣确定的 $k$，则\n$$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]=-e^{-\\rho(CE_X-k)},$$\n因此 $CE(X-k)=CE(X)-k$。这里 $k$ 确定，故只减均值，不改方差。接回经理原问时，给定所选努力 $a$，$\\frac{a^2}{2}$ 才是这笔确定成本；它不是随噪声起伏的随机损失。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/2/expectedResponse",
+    "old": "确定净收入8，CE8。$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]$，所以CE(X−k)=CE(X)−k；均值减k，方差不变。不能从EU效用分数中直接减货币2。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/3/say",
+    "old": "接回已释放的2018经理原问，先重列原条件：产出 $\\pi=a+\\theta$，$\\theta\\sim N(0,\\sigma^2)$；合同 $S=b\\pi+F$，努力成本 $\\frac{a^2}{2}$，经理效用 $-e^{-\\rho X}$、$\\rho>0$。给定努力和合同，经理净收入为\n$$X=S-\\frac{a^2}{2}=ba+F-\\frac{a^2}{2}+b\\theta.$$\n固定项只改均值，随机项系数进入方差要平方，所以 $\\mu_X=ba+F-\\frac{a^2}{2}$、$\\sigma_X^2=b^2\\sigma^2$。正态CARA公式给\n$$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}.$$\n股东风险中性，效用就是其钱数，故其确定性等值直接等于期望净收入：\n$$CE_P=E[\\pi-S]=(1-b)a-F.$$\n不对股东扣经理的风险项，也不把经理自己承担的努力成本再从股东收入扣一次。两式都以钱计量，后续参与约束才可写 $CE_A\\ge x_0$。本轮只交两人的CE、随机与确定项身份；原题严格 $F>0$ 及风险乘积限制继续保留，最优合同在后课另求。",
+    "setNew": false
+  },
+  {
+    "file": "资料/教学备课/微观课程实施候选.json",
+    "pointer": "/lessons/18/segments/3/expectedResponse",
+    "old": "$X=ba+F-\\frac{a^2}{2}+b\\theta$，均值ba+F−a²/2、方差b²σ²，$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}$。股东净收入(1−b)(a+θ)−F，$CE_P=(1-b)a-F$；不能再扣经理成本/风险项，二者均货币。",
+    "setNew": false
+  }
+]

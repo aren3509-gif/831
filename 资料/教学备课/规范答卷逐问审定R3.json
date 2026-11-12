@@ -14957,7 +14957,29 @@
       "actualMinutes": null,
       "learnerResult": null,
       "formalStarted": false,
-      "status": "整合候选待非作者逐行复查"
+      "status": "整合候选待非作者逐行复查",
+      "R12ReadingGuide": {
+        "asks": "说明效用函数里a、b、c在经济上代表什么（三个各说一句）。",
+        "termsInThisQuestion": [
+          {
+            "term": "经济含义",
+            "meaning": "用经济语言说这个参数代表什么，不是求它的数值。"
+          },
+          {
+            "term": "x−a",
+            "meaning": "满足最低需要之后多买的x的数量。"
+          }
+        ],
+        "submitList": [
+          "a的经济含义",
+          "b的经济含义",
+          "c的经济含义"
+        ],
+        "commonMisreadings": [
+          "把a、b、c说成最低花费（它们是数量，乘价格才是花费）",
+          "只答一个参数，漏答另两个"
+        ]
+      }
     },
     "index-2018-micro-1:scope-2": {
       "scopeId": "index-2018-micro-1:scope-2",
@@ -15087,7 +15109,7 @@
           "required": "按题给效用刻度的间接效用函数"
         }
       ],
-      "answerMarkdown": "本问明确β+γ+η=1；另采用正价格、正指数、a,b,c≥0和连续数量x≥a,y≥b,z≥c。记R=m−p_xa−p_yb−p_zc>0，s_x=p_x(x−a)、s_y=p_y(y−b)、s_z=p_z(z−c)。预算等价于s_x+s_y+s_z≤R，且各s非负。\n\n令K=(β/p_x)^β(γ/p_y)^γ(η/p_z)^η>0。对任何可行束，加权算术—几何平均不等式给出U=K(s_x/β)^β(s_y/γ)^γ(s_z/η)^η≤K(s_x+s_y+s_z)≤KR。正权重和为1使不等式适用；第一处等号要求三个比值相等，第二处等号要求全部R用完。\n\n两处等号同时成立当且仅当s_x=βR、s_y=γR、s_z=ηR。该束非负且支出和为R，确实可行，故达到全域上界；等号条件还证明唯一性。换回总数量，x*=a+βR/p_x，y*=b+γR/p_y，z*=c+ηR/p_z。\n\n将这三个数量代入题给原U，V=β^βγ^γη^η R/(p_x^βp_y^γp_z^η)。预算回代为最低费用+R=m；各剩余量为正，边界U=0不可能更优。z项分母是p_z，V系数底数是指数β,γ,η，不是最低量a,b,c。这里保留原刻度，没有换为对数或另一个效用函数。",
+      "answerMarkdown": "本问给定 \\(\\beta+\\gamma+\\eta=1\\)；采用正价格、正指数、\\(a,b,c\\ge0\\) 及连续数量 \\(x\\ge a\\)、\\(y\\ge b\\)、\\(z\\ge c\\)。\n\n记 \\(R=m-p_xa-p_yb-p_zc\\)，由题设 \\(R>0\\)。预算 \\(p_xx+p_yy+p_zz\\le m\\) 等价于\n\\[\np_x(x-a)+p_y(y-b)+p_z(z-c)\\le R。\n\\]\n\n若 \\(x-a\\)、\\(y-b\\)、\\(z-c\\) 中有一个为0，则 \\(U=0\\)；而三者均为正时 \\(U>0\\)，故最优点满足 \\(x>a\\)、\\(y>b\\)、\\(z>c\\)。此时\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac{\\beta U}{x-a}，\\qquad\nMU_y=\\frac{\\gamma U}{y-b}，\\qquad\nMU_z=\\frac{\\eta U}{z-c}，\n\\]\n均为正，故最优时预算用尽：\\(p_x(x-a)+p_y(y-b)+p_z(z-c)=R\\)。\n\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_x(x-a)}{\\beta}=\\frac{p_y(y-b)}{\\gamma}=\\frac{p_z(z-c)}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=R\\)，故 \\(k=R\\)。所以最优消费量为\n\\[\nx^*=a+\\frac{\\beta R}{p_x}，\\qquad\ny^*=b+\\frac{\\gamma R}{p_y}，\\qquad\nz^*=c+\\frac{\\eta R}{p_z}，\n\\qquad R=m-p_xa-p_yb-p_zc。\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故上述消费为最优。回代：\\(p_xx^*+p_yy^*+p_zz^*=p_xa+p_yb+p_zc+R=m\\)。\n\n间接效用函数为\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta R}{p_x}\\right)^\\beta\\left(\\frac{\\gamma R}{p_y}\\right)^\\gamma\\left(\\frac{\\eta R}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\left(m-p_xa-p_yb-p_zc\\right)。\n\\]\n（\\(V\\) 的系数底数是指数 \\(\\beta,\\gamma,\\eta\\)，不是最低量；保留题给效用原刻度。）",
       "authorLineChecks": [
         {
           "line": 1,
@@ -15160,7 +15182,49 @@
       "actualMinutes": null,
       "learnerResult": null,
       "formalStarted": false,
-      "status": "整合候选待非作者逐行复查"
+      "status": "整合候选待非作者逐行复查",
+      "R12HistoricalBeforeRewrite": {
+        "answerMarkdown": "本问明确β+γ+η=1；另采用正价格、正指数、a,b,c≥0和连续数量x≥a,y≥b,z≥c。记R=m−p_xa−p_yb−p_zc>0，s_x=p_x(x−a)、s_y=p_y(y−b)、s_z=p_z(z−c)。预算等价于s_x+s_y+s_z≤R，且各s非负。\n\n令K=(β/p_x)^β(γ/p_y)^γ(η/p_z)^η>0。对任何可行束，加权算术—几何平均不等式给出U=K(s_x/β)^β(s_y/γ)^γ(s_z/η)^η≤K(s_x+s_y+s_z)≤KR。正权重和为1使不等式适用；第一处等号要求三个比值相等，第二处等号要求全部R用完。\n\n两处等号同时成立当且仅当s_x=βR、s_y=γR、s_z=ηR。该束非负且支出和为R，确实可行，故达到全域上界；等号条件还证明唯一性。换回总数量，x*=a+βR/p_x，y*=b+γR/p_y，z*=c+ηR/p_z。\n\n将这三个数量代入题给原U，V=β^βγ^γη^η R/(p_x^βp_y^γp_z^η)。预算回代为最低费用+R=m；各剩余量为正，边界U=0不可能更优。z项分母是p_z，V系数底数是指数β,γ,η，不是最低量a,b,c。这里保留原刻度，没有换为对数或另一个效用函数。"
+      },
+      "R12MethodChange": {
+        "method": "第12轮主法：每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；先扣最低费用得剩余收入R",
+        "previousMethod": "加权算术—几何平均不等式上界＋两处等号（原答卷存 R12HistoricalBeforeRewrite.answerMarkdown，作验算）",
+        "numericCheck": "方案/系统维护/20261112-第12轮方法主干/正文/数值核对.py 2018微观1：x*、y*、z*、V 与原答卷逐项一致"
+      },
+      "R12ReadingGuide": {
+        "asks": "在指数和为1时，求三种商品各买多少（最优消费量）和用题给效用算出的最大效用（间接效用函数，写成价格和收入的式子）。",
+        "termsInThisQuestion": [
+          {
+            "term": "最优消费量",
+            "meaning": "在收入能买得起的范围内，使题给U最大的x、y、z，要写成价格、收入和a、b、c的式子。"
+          },
+          {
+            "term": "间接效用函数",
+            "meaning": "把最优消费量代回题给U得到的最大效用，写成价格和收入的函数V(p_x,p_y,p_z,m)；不是收入本身，也不是换成对数后的效用。"
+          },
+          {
+            "term": "a、b、c",
+            "meaning": "三种商品的最低消费量（数量），乘上各自价格才是最低花费。"
+          },
+          {
+            "term": "m>p_xa+p_yb+p_zc",
+            "meaning": "收入付完最低花费后还有剩，剩下的R=m−p_xa−p_yb−p_zc>0才在三种商品间分。"
+          }
+        ],
+        "submitList": [
+          "x的最优消费量",
+          "y的最优消费量",
+          "z的最优消费量",
+          "间接效用函数V（按题给效用原刻度）",
+          "最优的依据：边界U=0、预算用尽、条件联立得唯一候选"
+        ],
+        "commonMisreadings": [
+          "把剩余收入R当成总收入m来分",
+          "只写额外数量βR/p_x，忘了加回最低量a",
+          "把间接效用写成R或m，或换成对数效用",
+          "V的系数底数写成a、b、c"
+        ]
+      }
     },
     "index-2018-micro-1:scope-4": {
       "scopeId": "index-2018-micro-1:scope-4",

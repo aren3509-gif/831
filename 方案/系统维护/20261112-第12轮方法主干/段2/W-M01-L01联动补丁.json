@@ -1,0 +1,446 @@
+{
+ "lesson": "W-M01-L01-联动",
+ "note": "段2：第1天补完所需联动",
+ "ops": [
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/规范答卷逐问审定R3.json",
+   "pointer": "/answers/index-2018-micro-1:scope-3/answerMarkdown",
+   "value": "本问给定 \\(\\beta+\\gamma+\\eta=1\\)；采用正价格、正指数、\\(a,b,c\\ge0\\) 及连续数量 \\(x\\ge a\\)、\\(y\\ge b\\)、\\(z\\ge c\\)。\n\n记 \\(R=m-p_xa-p_yb-p_zc\\)，由题设 \\(R>0\\)。预算 \\(p_xx+p_yy+p_zz\\le m\\) 等价于\n\\[\np_x(x-a)+p_y(y-b)+p_z(z-c)\\le R。\n\\]\n\n若 \\(x-a\\)、\\(y-b\\)、\\(z-c\\) 中有一个为0，则 \\(U=0\\)；而三者均为正时 \\(U>0\\)，故最优点满足 \\(x>a\\)、\\(y>b\\)、\\(z>c\\)。此时\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac{\\beta U}{x-a}，\\qquad\nMU_y=\\frac{\\gamma U}{y-b}，\\qquad\nMU_z=\\frac{\\eta U}{z-c}，\n\\]\n均为正，故最优时预算用尽：\\(p_x(x-a)+p_y(y-b)+p_z(z-c)=R\\)。\n\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_x(x-a)}{\\beta}=\\frac{p_y(y-b)}{\\gamma}=\\frac{p_z(z-c)}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=R\\)，故 \\(k=R\\)。所以最优消费量为\n\\[\nx^*=a+\\frac{\\beta R}{p_x}，\\qquad\ny^*=b+\\frac{\\gamma R}{p_y}，\\qquad\nz^*=c+\\frac{\\eta R}{p_z}，\n\\qquad R=m-p_xa-p_yb-p_zc。\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故上述消费为最优。回代：\\(p_xx^*+p_yy^*+p_zz^*=p_xa+p_yb+p_zc+R=m\\)。\n\n间接效用函数为\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta R}{p_x}\\right)^\\beta\\left(\\frac{\\gamma R}{p_y}\\right)^\\gamma\\left(\\frac{\\eta R}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\left(m-p_xa-p_yb-p_zc\\right)。\n\\]\n（\\(V\\) 的系数底数是指数 \\(\\beta,\\gamma,\\eta\\)，不是最低量；保留题给效用原刻度。）"
+  },
+  {
+   "op": "set-new",
+   "file": "资料/教学备课/规范答卷逐问审定R3.json",
+   "pointer": "/answers/index-2018-micro-1:scope-3/R12MethodChange",
+   "value": {
+    "method": "第12轮主法：每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；先扣最低费用得剩余收入R",
+    "previousMethod": "加权算术—几何平均不等式上界＋两处等号（原答卷存 R12HistoricalBeforeRewrite.answerMarkdown，作验算）",
+    "numericCheck": "方案/系统维护/20261112-第12轮方法主干/正文/数值核对.py 2018微观1：x*、y*、z*、V 与原答卷逐项一致"
+   }
+  },
+  {
+   "op": "set-new",
+   "file": "资料/教学备课/规范答卷逐问审定R3.json",
+   "pointer": "/answers/index-2018-micro-1:scope-3/R12ReadingGuide",
+   "value": {
+    "asks": "在指数和为1时，求三种商品各买多少（最优消费量）和用题给效用算出的最大效用（间接效用函数，写成价格和收入的式子）。",
+    "termsInThisQuestion": [
+     {
+      "term": "最优消费量",
+      "meaning": "在收入能买得起的范围内，使题给U最大的x、y、z，要写成价格、收入和a、b、c的式子。"
+     },
+     {
+      "term": "间接效用函数",
+      "meaning": "把最优消费量代回题给U得到的最大效用，写成价格和收入的函数V(p_x,p_y,p_z,m)；不是收入本身，也不是换成对数后的效用。"
+     },
+     {
+      "term": "a、b、c",
+      "meaning": "三种商品的最低消费量（数量），乘上各自价格才是最低花费。"
+     },
+     {
+      "term": "m>p_xa+p_yb+p_zc",
+      "meaning": "收入付完最低花费后还有剩，剩下的R=m−p_xa−p_yb−p_zc>0才在三种商品间分。"
+     }
+    ],
+    "submitList": [
+     "x的最优消费量",
+     "y的最优消费量",
+     "z的最优消费量",
+     "间接效用函数V（按题给效用原刻度）",
+     "最优的依据：边界U=0、预算用尽、条件联立得唯一候选"
+    ],
+    "commonMisreadings": [
+     "把剩余收入R当成总收入m来分",
+     "只写额外数量βR/p_x，忘了加回最低量a",
+     "把间接效用写成R或m，或换成对数效用",
+     "V的系数底数写成a、b、c"
+    ]
+   }
+  },
+  {
+   "op": "set-new",
+   "file": "资料/教学备课/规范答卷逐问审定R3.json",
+   "pointer": "/answers/index-2018-micro-1:scope-1/R12ReadingGuide",
+   "value": {
+    "asks": "说明效用函数里a、b、c在经济上代表什么（三个各说一句）。",
+    "termsInThisQuestion": [
+     {
+      "term": "经济含义",
+      "meaning": "用经济语言说这个参数代表什么，不是求它的数值。"
+     },
+     {
+      "term": "x−a",
+      "meaning": "满足最低需要之后多买的x的数量。"
+     }
+    ],
+    "submitList": [
+     "a的经济含义",
+     "b的经济含义",
+     "c的经济含义"
+    ],
+    "commonMisreadings": [
+     "把a、b、c说成最低花费（它们是数量，乘价格才是花费）",
+     "只答一个参数，漏答另两个"
+    ]
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/教师全量训练任务索引.json",
+   "pointer": "/members/0/methodFamilyAudit/currentMethodDecision",
+   "value": "第12轮主法（用户授权自审）：每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；有最低量时先扣最低费用得剩余收入R再分配。加权平均不等式降为验算，原决定见 R12HistoricalBeforeRewrite。"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/教师全量训练任务索引.json",
+   "pointer": "/members/0/methodFamilyAudit/currentTaskMainLine",
+   "value": "先付最低消费费用得到剩余收入R；解释三个最低量；求三个边际效用，列每元边际效用相等，说明预算用尽与边界U=0；联立得额外支出与指数成比例；逐一除价格并加回最低量；代回题给U求V，不换效用刻度。"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/教师全量训练任务索引.json",
+   "pointer": "/members/2/methodFamilyAudit/currentMethodDecision",
+   "value": "第12轮主法（用户授权自审）：每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；有最低量时先扣最低费用得剩余收入R再分配。加权平均不等式降为验算，原决定见 R12HistoricalBeforeRewrite。"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/教师全量训练任务索引.json",
+   "pointer": "/members/2/methodFamilyAudit/currentTaskMainLine",
+   "value": "先付最低消费费用得到剩余收入R；解释三个最低量；求三个边际效用，列每元边际效用相等，说明预算用尽与边界U=0；联立得额外支出与指数成比例；逐一除价格并加回最低量；代回题给U求V，不换效用刻度。"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/教师全量训练任务索引.json",
+   "pointer": "/members/2/framework/courseMainLine",
+   "value": "最低消费平移后的三用途预算分配：原题已给m>最低消费费用，故R=m−p_xa−p_yb−p_zc>0 → 边界上U=0，最优点x>a、y>b、z>c，边际效用MU_x=βU/(x−a)等均为正，预算用尽 → 每元边际效用相等给p_x(x−a)/β=p_y(y−b)/γ=p_z(z−c)/η=k，代预算得k=R → 交x*=a+βR/p_x、y*=b+γR/p_y、z*=c+ηR/p_z，代回原U得V=β^βγ^γη^η·R/(p_x^βp_y^γp_z^η)"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/教师全量训练任务索引.json",
+   "pointer": "/members/2/framework/writtenAnswerOrder",
+   "value": [
+    "原题已给m>最低消费费用，故R=m−p_xa−p_yb−p_zc>0；本问另给β+γ+η=1，采用三价正、指数正、数量达到最低量。",
+    "边界上某商品只买最低量时U=0，故最优点各商品都多于最低量；三个边际效用MU_x=βU/(x−a)等均为正，最优时预算用尽。",
+    "每元边际效用相等：p_x(x−a)/β=p_y(y−b)/γ=p_z(z−c)/η=k；代入预算(β+γ+η)k=R，得k=R。",
+    "交x*=a+βR/p_x、y*=b+γR/p_y、z*=c+ηR/p_z；说明最大值存在、在内部、候选唯一；回代预算为最低费用+R=m；代回原U得V=β^βγ^γη^η·R/(p_x^βp_y^γp_z^η)。"
+   ]
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/任务类型与条件选法R5.json",
+   "pointer": "/members/2/specificFramework/courseMainLine",
+   "value": "最低消费平移后的三用途预算分配：原题已给m>最低消费费用，故R=m−p_xa−p_yb−p_zc>0 → 边界上U=0，最优点x>a、y>b、z>c，边际效用MU_x=βU/(x−a)等均为正，预算用尽 → 每元边际效用相等给p_x(x−a)/β=p_y(y−b)/γ=p_z(z−c)/η=k，代预算得k=R → 交x*=a+βR/p_x、y*=b+γR/p_y、z*=c+ηR/p_z，代回原U得V=β^βγ^γη^η·R/(p_x^βp_y^γp_z^η)"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/任务类型与条件选法R5.json",
+   "pointer": "/members/2/specificFramework/writtenAnswerOrder",
+   "value": [
+    "原题已给m>最低消费费用，故R=m−p_xa−p_yb−p_zc>0；本问另给β+γ+η=1，采用三价正、指数正、数量达到最低量。",
+    "边界上某商品只买最低量时U=0，故最优点各商品都多于最低量；三个边际效用MU_x=βU/(x−a)等均为正，最优时预算用尽。",
+    "每元边际效用相等：p_x(x−a)/β=p_y(y−b)/γ=p_z(z−c)/η=k；代入预算(β+γ+η)k=R，得k=R。",
+    "交x*=a+βR/p_x、y*=b+γR/p_y、z*=c+ηR/p_z；说明最大值存在、在内部、候选唯一；回代预算为最低费用+R=m；代回原U得V=β^βγ^γη^η·R/(p_x^βp_y^γp_z^η)。"
+   ]
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/必要方法覆盖映射.json",
+   "pointer": "/rows/0/steps",
+   "value": "先付最低消费费用得到剩余收入R；解释三个最低量；求三个边际效用，列每元边际效用相等，说明预算用尽与边界U=0；联立得额外支出与指数成比例；逐一除价格并加回最低量；代回题给U求V，不换效用刻度。"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/必要方法覆盖映射.json",
+   "pointer": "/rows/0/selectionEvidence",
+   "value": "第12轮主法（用户授权自审）：每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；有最低量时先扣最低费用得剩余收入R再分配。加权平均不等式降为验算，原决定见 R12HistoricalBeforeRewrite。选法依据：手机课堂记录/方法调整/消费者选择主干方法.md。"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/考点覆盖映射.json",
+   "pointer": "/rows/5/actualGoal",
+   "value": "三商品每元边际效用相等，解需求函数并交原V，说明最优"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/考点覆盖映射.json",
+   "pointer": "/rows/5/actualKeyRelation",
+   "value": "无最低量模型：MU_i/p_i相等给p_ix_i/α_i=k，预算得k=m，x_i*=α_im/p_i，V=∏(α_i/p_i)^{α_i}·m；边界U=0、候选唯一。"
+  },
+  {
+   "op": "md_replace",
+   "file": "资料/教学备课/首段/2018早段核答组合例-R5.md",
+   "old": "由刚核过的完整组合方法，额外支出分别为",
+   "new": "由每元边际效用相等，额外支出与指数成比例，分别为"
+  },
+  {
+   "op": "md_replace",
+   "file": "资料/教学备课/首段/2018早段核答组合例-R5.md",
+   "old": "代原评分，\\(U=3^{\\frac14}3^{\\frac12}3^{\\frac14}=3\\)。\\(K=\\frac14\\)，KR=3；预算5+8+3=16。",
+   "new": "代原评分，\\(U=3^{\\frac14}3^{\\frac12}3^{\\frac14}=3\\)；预算5+8+3=16。核每元边际效用：\\(\\frac{MU_x}{p_x}=\\frac{\\frac14\\times3}{5-2}\\div1=\\frac14\\)，\\(\\frac{MU_y}{p_y}=\\frac{\\frac12\\times3}{4-1}\\div2=\\frac14\\)，\\(\\frac{MU_z}{p_z}=\\frac{\\frac14\\times3}{3}\\div1=\\frac14\\)，三者相等。（验算：加权平均不等式 \\(K=\\frac14\\)，\\(KR=3\\)，同值。）"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/0/payload",
+   "value": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导时把另一量也求导）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/0/payload",
+   "value": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导时把另一量也求导）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1715/payload",
+   "value": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导时把另一量也求导）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1715/payload",
+   "value": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导时把另一量也求导）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/1/payload",
+   "value": "# 首课 B2｜从求导到每元边际效用相等的补桥\n\n候选教师材料。只处理实际首次B2接手稿在「求导、每元边际效用相等、钱花完与边界」的最早断点。若原稿更早就把商品数量当钱，先核本轮B1的支出、还原及预算证据；完整B1重教另审。\n\n## 查原稿和教师表达\n\n读当前B2正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。教师若一次引入多个新对象、例子放在目的之前，记教师表达缺口。按真实最早断点选下面一段讲。\n\n## 带做桥\n\n**求导断点。** 写出公式 \\(\\left(x^{n}\\right)'=n\\,x^{n-1}\\)。先做 \\(x^{\\frac13}\\)：指数 \\(\\frac13\\) 拿下来，指数变成 \\(\\frac13-1=-\\frac23\\)，得 \\(\\frac13x^{-\\frac23}\\)。再对 \\(U=x^{\\frac13}y^{\\frac23}\\) 求关于 \\(x\\) 的偏导：\\(y^{\\frac23}\\) 看成常数原样留下，得 \\(\\frac13x^{-\\frac23}y^{\\frac23}\\)。请学生自己写关于 \\(y\\) 的偏导，听到 \\(\\frac23x^{\\frac13}y^{-\\frac13}\\) 再往下。\n\n**每元边际效用断点。** 用 \\(p_x=1\\)、\\(p_y=2\\)：多花1元，\\(x\\) 多买1件，\\(y\\) 多买 \\(\\frac12\\) 件，所以每元换来的效用是 \\(\\frac{MU_x}{1}\\) 和 \\(\\frac{MU_y}{2}\\)。两者不等就能挪钱改进，最优时相等。写成 \\(\\frac{MU_x}{MU_y}=\\frac{p_x}{p_y}\\) 后化简：系数 \\(\\frac13\\div\\frac23=\\frac12\\)，\\(x^{-\\frac23}\\div x^{\\frac13}=x^{-1}\\)，\\(y^{\\frac23}\\div y^{-\\frac13}=y\\)，得 \\(\\frac{y}{2x}\\)。\n\n**钱花完与边界断点。** 只列等式只得到候选。补三句：边际效用为正，剩钱还能多买，所以钱花完；某种商品买0时 \\(U=0\\)，不是最优；满足条件的点只有一个，所以它是最优。\n\n## 撤提示和返回\n\n收起上面例子和教师答卷，只发本包净题。学生重新写完整B2接手题；原稿、第一次失败与帮助记录均保留。本回做稿另冻，与原CHECK绑同一原任务但各有独立尝试和精确内容。全部子项通过后接B3讲解，再按原7分钟独立完整净题及3.5分钟核答。B2复作受前桥影响，留「撤提示复作」及已给帮助；不能凭B2通过给B3或2018原问独立、保持、迁移结论。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/1/payload",
+   "value": "# 首课 B2｜从求导到每元边际效用相等的补桥\n\n候选教师材料。只处理实际首次B2接手稿在「求导、每元边际效用相等、钱花完与边界」的最早断点。若原稿更早就把商品数量当钱，先核本轮B1的支出、还原及预算证据；完整B1重教另审。\n\n## 查原稿和教师表达\n\n读当前B2正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。教师若一次引入多个新对象、例子放在目的之前，记教师表达缺口。按真实最早断点选下面一段讲。\n\n## 带做桥\n\n**求导断点。** 写出公式 \\(\\left(x^{n}\\right)'=n\\,x^{n-1}\\)。先做 \\(x^{\\frac13}\\)：指数 \\(\\frac13\\) 拿下来，指数变成 \\(\\frac13-1=-\\frac23\\)，得 \\(\\frac13x^{-\\frac23}\\)。再对 \\(U=x^{\\frac13}y^{\\frac23}\\) 求关于 \\(x\\) 的偏导：\\(y^{\\frac23}\\) 看成常数原样留下，得 \\(\\frac13x^{-\\frac23}y^{\\frac23}\\)。请学生自己写关于 \\(y\\) 的偏导，听到 \\(\\frac23x^{\\frac13}y^{-\\frac13}\\) 再往下。\n\n**每元边际效用断点。** 用 \\(p_x=1\\)、\\(p_y=2\\)：多花1元，\\(x\\) 多买1件，\\(y\\) 多买 \\(\\frac12\\) 件，所以每元换来的效用是 \\(\\frac{MU_x}{1}\\) 和 \\(\\frac{MU_y}{2}\\)。两者不等就能挪钱改进，最优时相等。写成 \\(\\frac{MU_x}{MU_y}=\\frac{p_x}{p_y}\\) 后化简：系数 \\(\\frac13\\div\\frac23=\\frac12\\)，\\(x^{-\\frac23}\\div x^{\\frac13}=x^{-1}\\)，\\(y^{\\frac23}\\div y^{-\\frac13}=y\\)，得 \\(\\frac{y}{2x}\\)。\n\n**钱花完与边界断点。** 只列等式只得到候选。补三句：边际效用为正，剩钱还能多买，所以钱花完；某种商品买0时 \\(U=0\\)，不是最优；满足条件的点只有一个，所以它是最优。\n\n## 撤提示和返回\n\n收起上面例子和教师答卷，只发本包净题。学生重新写完整B2接手题；原稿、第一次失败与帮助记录均保留。本回做稿另冻，与原CHECK绑同一原任务但各有独立尝试和精确内容。全部子项通过后接B3讲解，再按原7分钟独立完整净题及3.5分钟核答。B2复作受前桥影响，留「撤提示复作」及已给帮助；不能凭B2通过给B3或2018原问独立、保持、迁移结论。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1716/payload",
+   "value": "# 首课 B2｜从求导到每元边际效用相等的补桥\n\n候选教师材料。只处理实际首次B2接手稿在「求导、每元边际效用相等、钱花完与边界」的最早断点。若原稿更早就把商品数量当钱，先核本轮B1的支出、还原及预算证据；完整B1重教另审。\n\n## 查原稿和教师表达\n\n读当前B2正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。教师若一次引入多个新对象、例子放在目的之前，记教师表达缺口。按真实最早断点选下面一段讲。\n\n## 带做桥\n\n**求导断点。** 写出公式 \\(\\left(x^{n}\\right)'=n\\,x^{n-1}\\)。先做 \\(x^{\\frac13}\\)：指数 \\(\\frac13\\) 拿下来，指数变成 \\(\\frac13-1=-\\frac23\\)，得 \\(\\frac13x^{-\\frac23}\\)。再对 \\(U=x^{\\frac13}y^{\\frac23}\\) 求关于 \\(x\\) 的偏导：\\(y^{\\frac23}\\) 看成常数原样留下，得 \\(\\frac13x^{-\\frac23}y^{\\frac23}\\)。请学生自己写关于 \\(y\\) 的偏导，听到 \\(\\frac23x^{\\frac13}y^{-\\frac13}\\) 再往下。\n\n**每元边际效用断点。** 用 \\(p_x=1\\)、\\(p_y=2\\)：多花1元，\\(x\\) 多买1件，\\(y\\) 多买 \\(\\frac12\\) 件，所以每元换来的效用是 \\(\\frac{MU_x}{1}\\) 和 \\(\\frac{MU_y}{2}\\)。两者不等就能挪钱改进，最优时相等。写成 \\(\\frac{MU_x}{MU_y}=\\frac{p_x}{p_y}\\) 后化简：系数 \\(\\frac13\\div\\frac23=\\frac12\\)，\\(x^{-\\frac23}\\div x^{\\frac13}=x^{-1}\\)，\\(y^{\\frac23}\\div y^{-\\frac13}=y\\)，得 \\(\\frac{y}{2x}\\)。\n\n**钱花完与边界断点。** 只列等式只得到候选。补三句：边际效用为正，剩钱还能多买，所以钱花完；某种商品买0时 \\(U=0\\)，不是最优；满足条件的点只有一个，所以它是最优。\n\n## 撤提示和返回\n\n收起上面例子和教师答卷，只发本包净题。学生重新写完整B2接手题；原稿、第一次失败与帮助记录均保留。本回做稿另冻，与原CHECK绑同一原任务但各有独立尝试和精确内容。全部子项通过后接B3讲解，再按原7分钟独立完整净题及3.5分钟核答。B2复作受前桥影响，留「撤提示复作」及已给帮助；不能凭B2通过给B3或2018原问独立、保持、迁移结论。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1716/payload",
+   "value": "# 首课 B2｜从求导到每元边际效用相等的补桥\n\n候选教师材料。只处理实际首次B2接手稿在「求导、每元边际效用相等、钱花完与边界」的最早断点。若原稿更早就把商品数量当钱，先核本轮B1的支出、还原及预算证据；完整B1重教另审。\n\n## 查原稿和教师表达\n\n读当前B2正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。教师若一次引入多个新对象、例子放在目的之前，记教师表达缺口。按真实最早断点选下面一段讲。\n\n## 带做桥\n\n**求导断点。** 写出公式 \\(\\left(x^{n}\\right)'=n\\,x^{n-1}\\)。先做 \\(x^{\\frac13}\\)：指数 \\(\\frac13\\) 拿下来，指数变成 \\(\\frac13-1=-\\frac23\\)，得 \\(\\frac13x^{-\\frac23}\\)。再对 \\(U=x^{\\frac13}y^{\\frac23}\\) 求关于 \\(x\\) 的偏导：\\(y^{\\frac23}\\) 看成常数原样留下，得 \\(\\frac13x^{-\\frac23}y^{\\frac23}\\)。请学生自己写关于 \\(y\\) 的偏导，听到 \\(\\frac23x^{\\frac13}y^{-\\frac13}\\) 再往下。\n\n**每元边际效用断点。** 用 \\(p_x=1\\)、\\(p_y=2\\)：多花1元，\\(x\\) 多买1件，\\(y\\) 多买 \\(\\frac12\\) 件，所以每元换来的效用是 \\(\\frac{MU_x}{1}\\) 和 \\(\\frac{MU_y}{2}\\)。两者不等就能挪钱改进，最优时相等。写成 \\(\\frac{MU_x}{MU_y}=\\frac{p_x}{p_y}\\) 后化简：系数 \\(\\frac13\\div\\frac23=\\frac12\\)，\\(x^{-\\frac23}\\div x^{\\frac13}=x^{-1}\\)，\\(y^{\\frac23}\\div y^{-\\frac13}=y\\)，得 \\(\\frac{y}{2x}\\)。\n\n**钱花完与边界断点。** 只列等式只得到候选。补三句：边际效用为正，剩钱还能多买，所以钱花完；某种商品买0时 \\(U=0\\)，不是最优；满足条件的点只有一个，所以它是最优。\n\n## 撤提示和返回\n\n收起上面例子和教师答卷，只发本包净题。学生重新写完整B2接手题；原稿、第一次失败与帮助记录均保留。本回做稿另冻，与原CHECK绑同一原任务但各有独立尝试和精确内容。全部子项通过后接B3讲解，再按原7分钟独立完整净题及3.5分钟核答。B2复作受前桥影响，留「撤提示复作」及已给帮助；不能凭B2通过给B3或2018原问独立、保持、迁移结论。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/2/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/2/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1717/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1717/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/4/payload",
+   "value": "## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/4/payload",
+   "value": "## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1719/payload",
+   "value": "## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1719/payload",
+   "value": "## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/5/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/5/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1720/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1720/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/6/payload",
+   "value": "B2已核清，原B3完整稿失于三商品边际效用化简（x^(β−1)=x^β/x）、由条件解出支出比例或代回求V；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/6/payload",
+   "value": "B2已核清，原B3完整稿失于三商品边际效用化简（x^(β−1)=x^β/x）、由条件解出支出比例或代回求V；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1721/payload",
+   "value": "B2已核清，原B3完整稿失于三商品边际效用化简（x^(β−1)=x^β/x）、由条件解出支出比例或代回求V；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1721/payload",
+   "value": "B2已核清，原B3完整稿失于三商品边际效用化简（x^(β−1)=x^β/x）、由条件解出支出比例或代回求V；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/7/payload",
+   "value": "若首次正确B2而B3完整稿失在「边际效用化简、解共同值、代回求最大效用」，使用同包B3单独返回。先确认B2正确。用不同数字示范一条，然后收起。\n\n例：\\(U=x^{\\frac12}y^{\\frac14}z^{\\frac14}\\)，\\(p_x=2\\)、\\(p_y=1\\)、\\(p_z=4\\)，\\(m=16\\)。\n\n① 边际效用：\\(MU_x=\\frac12x^{-\\frac12}y^{\\frac14}z^{\\frac14}=\\frac{U}{2x}\\)（因为 \\(x^{-\\frac12}=\\frac{x^{\\frac12}}{x}\\)）；同理 \\(MU_y=\\frac{U}{4y}\\)，\\(MU_z=\\frac{U}{4z}\\)。\n\n② 每元边际效用相等：\\(\\frac{U}{2\\times2x}=\\frac{U}{4\\times1\\times y}=\\frac{U}{4\\times4z}\\)，约去 \\(U\\) 取倒数得 \\(\\frac{2x}{\\frac12}=\\frac{y}{\\frac14}=\\frac{4z}{\\frac14}=k\\)。\n\n③ 钱花完：\\(2x+y+4z=16\\)，即 \\(\\frac12k+\\frac14k+\\frac14k=k=16\\)，所以 \\(2x=8\\)、\\(y=4\\)、\\(4z=4\\)，得 \\(x=4\\)、\\(y=4\\)、\\(z=1\\)。\n\n④ 最大效用：\\(U=4^{\\frac12}\\times4^{\\frac14}\\times1^{\\frac14}=2\\sqrt2\\)。\n\n一般情形逐项对照：\\(p_xx=\\beta k\\) 等，三式相加 \\((\\beta+\\gamma+\\eta)k=m\\) 得 \\(k=m\\)；代回 \\(V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m\\)，其中 \\(m^{\\beta+\\gamma+\\eta}=m\\)。不可把 \\(m\\) 当效用值。原完整稿已存在时，另发B3原净题完整复作，另冻并核五项。B3复作不回改首次独立稿，也不占用或抵扣后续正式2018教学及完整练习。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/7/payload",
+   "value": "若首次正确B2而B3完整稿失在「边际效用化简、解共同值、代回求最大效用」，使用同包B3单独返回。先确认B2正确。用不同数字示范一条，然后收起。\n\n例：\\(U=x^{\\frac12}y^{\\frac14}z^{\\frac14}\\)，\\(p_x=2\\)、\\(p_y=1\\)、\\(p_z=4\\)，\\(m=16\\)。\n\n① 边际效用：\\(MU_x=\\frac12x^{-\\frac12}y^{\\frac14}z^{\\frac14}=\\frac{U}{2x}\\)（因为 \\(x^{-\\frac12}=\\frac{x^{\\frac12}}{x}\\)）；同理 \\(MU_y=\\frac{U}{4y}\\)，\\(MU_z=\\frac{U}{4z}\\)。\n\n② 每元边际效用相等：\\(\\frac{U}{2\\times2x}=\\frac{U}{4\\times1\\times y}=\\frac{U}{4\\times4z}\\)，约去 \\(U\\) 取倒数得 \\(\\frac{2x}{\\frac12}=\\frac{y}{\\frac14}=\\frac{4z}{\\frac14}=k\\)。\n\n③ 钱花完：\\(2x+y+4z=16\\)，即 \\(\\frac12k+\\frac14k+\\frac14k=k=16\\)，所以 \\(2x=8\\)、\\(y=4\\)、\\(4z=4\\)，得 \\(x=4\\)、\\(y=4\\)、\\(z=1\\)。\n\n④ 最大效用：\\(U=4^{\\frac12}\\times4^{\\frac14}\\times1^{\\frac14}=2\\sqrt2\\)。\n\n一般情形逐项对照：\\(p_xx=\\beta k\\) 等，三式相加 \\((\\beta+\\gamma+\\eta)k=m\\) 得 \\(k=m\\)；代回 \\(V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m\\)，其中 \\(m^{\\beta+\\gamma+\\eta}=m\\)。不可把 \\(m\\) 当效用值。原完整稿已存在时，另发B3原净题完整复作，另冻并核五项。B3复作不回改首次独立稿，也不占用或抵扣后续正式2018教学及完整练习。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1722/payload",
+   "value": "若首次正确B2而B3完整稿失在「边际效用化简、解共同值、代回求最大效用」，使用同包B3单独返回。先确认B2正确。用不同数字示范一条，然后收起。\n\n例：\\(U=x^{\\frac12}y^{\\frac14}z^{\\frac14}\\)，\\(p_x=2\\)、\\(p_y=1\\)、\\(p_z=4\\)，\\(m=16\\)。\n\n① 边际效用：\\(MU_x=\\frac12x^{-\\frac12}y^{\\frac14}z^{\\frac14}=\\frac{U}{2x}\\)（因为 \\(x^{-\\frac12}=\\frac{x^{\\frac12}}{x}\\)）；同理 \\(MU_y=\\frac{U}{4y}\\)，\\(MU_z=\\frac{U}{4z}\\)。\n\n② 每元边际效用相等：\\(\\frac{U}{2\\times2x}=\\frac{U}{4\\times1\\times y}=\\frac{U}{4\\times4z}\\)，约去 \\(U\\) 取倒数得 \\(\\frac{2x}{\\frac12}=\\frac{y}{\\frac14}=\\frac{4z}{\\frac14}=k\\)。\n\n③ 钱花完：\\(2x+y+4z=16\\)，即 \\(\\frac12k+\\frac14k+\\frac14k=k=16\\)，所以 \\(2x=8\\)、\\(y=4\\)、\\(4z=4\\)，得 \\(x=4\\)、\\(y=4\\)、\\(z=1\\)。\n\n④ 最大效用：\\(U=4^{\\frac12}\\times4^{\\frac14}\\times1^{\\frac14}=2\\sqrt2\\)。\n\n一般情形逐项对照：\\(p_xx=\\beta k\\) 等，三式相加 \\((\\beta+\\gamma+\\eta)k=m\\) 得 \\(k=m\\)；代回 \\(V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m\\)，其中 \\(m^{\\beta+\\gamma+\\eta}=m\\)。不可把 \\(m\\) 当效用值。原完整稿已存在时，另发B3原净题完整复作，另冻并核五项。B3复作不回改首次独立稿，也不占用或抵扣后续正式2018教学及完整练习。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1722/payload",
+   "value": "若首次正确B2而B3完整稿失在「边际效用化简、解共同值、代回求最大效用」，使用同包B3单独返回。先确认B2正确。用不同数字示范一条，然后收起。\n\n例：\\(U=x^{\\frac12}y^{\\frac14}z^{\\frac14}\\)，\\(p_x=2\\)、\\(p_y=1\\)、\\(p_z=4\\)，\\(m=16\\)。\n\n① 边际效用：\\(MU_x=\\frac12x^{-\\frac12}y^{\\frac14}z^{\\frac14}=\\frac{U}{2x}\\)（因为 \\(x^{-\\frac12}=\\frac{x^{\\frac12}}{x}\\)）；同理 \\(MU_y=\\frac{U}{4y}\\)，\\(MU_z=\\frac{U}{4z}\\)。\n\n② 每元边际效用相等：\\(\\frac{U}{2\\times2x}=\\frac{U}{4\\times1\\times y}=\\frac{U}{4\\times4z}\\)，约去 \\(U\\) 取倒数得 \\(\\frac{2x}{\\frac12}=\\frac{y}{\\frac14}=\\frac{4z}{\\frac14}=k\\)。\n\n③ 钱花完：\\(2x+y+4z=16\\)，即 \\(\\frac12k+\\frac14k+\\frac14k=k=16\\)，所以 \\(2x=8\\)、\\(y=4\\)、\\(4z=4\\)，得 \\(x=4\\)、\\(y=4\\)、\\(z=1\\)。\n\n④ 最大效用：\\(U=4^{\\frac12}\\times4^{\\frac14}\\times1^{\\frac14}=2\\sqrt2\\)。\n\n一般情形逐项对照：\\(p_xx=\\beta k\\) 等，三式相加 \\((\\beta+\\gamma+\\eta)k=m\\) 得 \\(k=m\\)；代回 \\(V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m\\)，其中 \\(m^{\\beta+\\gamma+\\eta}=m\\)。不可把 \\(m\\) 当效用值。原完整稿已存在时，另发B3原净题完整复作，另冻并核五项。B3复作不回改首次独立稿，也不占用或抵扣后续正式2018教学及完整练习。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/8/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优，并检验它满足预算。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/8/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优，并检验它满足预算。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1723/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优，并检验它满足预算。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1723/payload",
+   "value": {
+    "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优，并检验它满足预算。\n\n",
+    "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+   }
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/10/payload",
+   "value": "## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/10/payload",
+   "value": "## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1725/payload",
+   "value": "## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1725/payload",
+   "value": "## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+   "pointer": "/materials/11/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化材料与当天插入点.json",
+   "pointer": "/materialAdditions/11/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "方案/课堂执行/已审课堂活动登记R5.json",
+   "pointer": "/materials/1726/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  },
+  {
+   "op": "rewrite",
+   "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+   "pointer": "/materials/1726/payload",
+   "value": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n"
+  }
+ ]
+}

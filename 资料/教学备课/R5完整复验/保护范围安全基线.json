@@ -1525,8 +1525,8 @@
       ],
       "studentPrompt": "公众持有通货 $C$、存款 $D$，银行准备金为 $R$；货币供给 $M=C+D$，基础货币 $B=C+R=12000$。初始 $C=2D$、$R=\\frac14D$。求初始通货占货币供给的比例、通货存款比、货币乘数和货币供给量。随后公众将通货持有改为货币供给的 $\\frac35$，银行准备金改为存款的 $\\frac15$，基础货币不变；求新通货存款比、货币乘数和货币供给量，并用两项余额加总核验。",
       "teacherAnswerForFeedback": [
-        "初始 $M=3D$，$B=\\frac94D$，故 $\\frac CM=\\frac23$、$\\frac CD=2$、$\\frac MB=\\frac43$、$M=16000$。可取 $D=\\frac{16000}{3}$、$C=\\frac{32000}{3}$、$R=\\frac{4000}{3}$ 回代。",
-        "新 $C=\\frac35M,D=\\frac25M,R=\\frac2{25}M$，故 $B=\\frac{17}{25}M$；$\\frac CD=\\frac32$、$\\frac MB=\\frac{25}{17}$、$M=\\frac{300000}{17}$。同时改变的两种比例均须保留。"
+        "由\\(C=2D\\)、\\(R=\\frac{1}{4}D\\)，\n\\[\nM=C+D=3D,\\qquad B=C+R=\\frac{9}{4}D。\n\\]\n因此\n\\[\n\\frac{C}{M}=\\frac{2}{3},\\qquad \\frac{C}{D}=2,\\qquad\n\\frac{M}{B}=\\frac{3}{\\frac{9}{4}}=\\frac{4}{3},\n\\]\n\\[\nM=\\frac{4}{3}\\times12000=16000。\n\\]\n由此\\(D=\\frac{16000}{3}\\)、\\(C=\\frac{32000}{3}\\)、\\(R=\\frac{4000}{3}\\)。回代得\\(C+D=16000=M\\)、\\(C+R=12000=B\\)。",
+        "改变比例后，\\(C=\\frac{3}{5}M\\)，故\\(D=M-C=\\frac{2}{5}M\\)；又\\(R=\\frac{1}{5}D=\\frac{2}{25}M\\)。因此\n\\[\nB=C+R=\\left(\\frac{3}{5}+\\frac{2}{25}\\right)M=\\frac{17}{25}M。\n\\]\n所以\n\\[\n\\frac{C}{D}=\\frac{\\frac{3}{5}}{\\frac{2}{5}}=\\frac{3}{2},\\qquad\n\\frac{M}{B}=\\frac{25}{17},\\qquad\nM=\\frac{25}{17}\\times12000=\\frac{300000}{17}。\n\\]\n新余额为\\(C=\\frac{180000}{17}\\)、\\(D=\\frac{120000}{17}\\)、\\(R=\\frac{24000}{17}\\)。回代得\n\\[\nC+D=\\frac{300000}{17}=M,\\qquad\nC+R=\\frac{204000}{17}=12000=B。\n\\]\n两种比例都已改变，计算保留两者的新值。\n\n得分要点（非官方）：初始三种比例及货币供给、新比例下三个结果齐全；两套余额加总均核验。"
       ],
       "baselineProducts": "给C/D与给C/M两种输入的双向转换、乘数、总货币及条件改变后的完整新供给；每项能回到B=C+R和M=C+D。",
       "conditionChangeInProtectedOriginal": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
@@ -1661,6 +1661,12 @@
         "evidenceKind": "完整任务类型保持与指定条件改变分别核；不授远迁移",
         "protectedSourceFirstAppearanceIsNotTaskUnseen": true,
         "actualResult": null
+      },
+      "R12HistoricalBeforeRewrite": {
+        "teacherAnswerForFeedback": [
+          "初始 $M=3D$，$B=\\frac94D$，故 $\\frac CM=\\frac23$、$\\frac CD=2$、$\\frac MB=\\frac43$、$M=16000$。可取 $D=\\frac{16000}{3}$、$C=\\frac{32000}{3}$、$R=\\frac{4000}{3}$ 回代。",
+          "新 $C=\\frac35M,D=\\frac25M,R=\\frac2{25}M$，故 $B=\\frac{17}{25}M$；$\\frac CD=\\frac32$、$\\frac MB=\\frac{25}{17}$、$M=\\frac{300000}{17}$。同时改变的两种比例均须保留。"
+        ]
       }
     },
     {

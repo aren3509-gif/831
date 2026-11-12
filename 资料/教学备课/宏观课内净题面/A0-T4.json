@@ -2,9 +2,12 @@
   "caseId": "A0-T4",
   "identity": "明确教师自编的课内短重建任务；不冒教材原问或新真题",
   "studentPrompt": "自编，只给GDP用途恒等式及净税T减少10，能否保证C增10？另给C=30+.8(Y−T)、Y暂固定，求C变化；能否据此定全经济Y的最终变化或推出M/P=Y？",
-  "teacherAnswer": "不能；需要消费行为与其他闭合。固定Y的给定函数内C增8；不由局部计算定一般均衡Y，GDP恒等式不含货币市场，不推出M/P=Y。",
+  "teacherAnswer": "只给\\(Y=C+I+G+NX\\)及净税减少10，不能保证消费增加10；恒等式未给消费行为。\n\n若另给\\(C=30+0.8(Y-T)\\)且本次\\(Y\\)固定，则\n\\[\nC_{\\text{新}}=30+0.8[Y-(T-10)],\\qquad\nC_{\\text{旧}}=30+0.8(Y-T),\n\\]\n故\n\\[\nC_{\\text{新}}-C_{\\text{旧}}=0.8\\times10=8。\n\\]\n这一局部结论不能确定全经济\\(Y\\)的最终变化；还需其余行为、市场及政策条件。GDP用途恒等式没有货币市场信息，不能推出\\(\\frac{M}{P}=Y\\)。\n\n得分要点（非官方）：恒等式与行为区分；固定\\(Y\\)后消费增8；不外推一般均衡或货币关系。",
   "sourceBasis": "v31 A0-T4/A0-A4。",
   "budget": "仅替换当前实施goal已有短接手/撤提示任务，不额外加一轮整题；若另单独执行则需单列活动，不当免费。",
   "release": "仅发studentPrompt；teacherAnswer与当前goal标题不发。",
-  "independentApproved": false
+  "independentApproved": false,
+  "R12HistoricalBeforeRewrite": {
+    "teacherAnswer": "不能；需要消费行为与其他闭合。固定Y的给定函数内C增8；不由局部计算定一般均衡Y，GDP恒等式不含货币市场，不推出M/P=Y。"
+  }
 }

@@ -201,7 +201,13 @@ for i, m in enumerate(role):
         ops.append(dict(op='rewrite', file=PKG, pointer=f'/materialAdditions/{pkgi[mid]}/payload', value=NEW_PAYLOADS[mid]))
         for rel in (REG, REGCOPY):
             ops.append(dict(op='rewrite', file=rel, pointer=f'/materials/{regi[mid]}/payload', value=NEW_PAYLOADS[mid]))
-assert sum(1 for o in ops if o['file'] == ROLE) == 12
+# 两个目标各有六种角色；freeze 只绑定原稿，不含教学正文，本轮保持原字节。
+# 不把“角色总数12”误当作应改写的10份教学载荷数。
+expected_ids = {f'R11:DEPTH:{goal}:{role}' for goal in ('B2', 'B3')
+                for role in ('inspect', 'bridge', 'write', 'check', 'return')}
+assert set(NEW_PAYLOADS) == expected_ids
+assert {m['materialId'] for m in role if m.get('materialId') in NEW_PAYLOADS} == expected_ids
+assert sum(1 for o in ops if o['file'] == ROLE) == len(expected_ids)
 
 out = Path(sys.argv[1])
 out.write_text(json.dumps({'lesson': 'W-M01-L01-联动', 'note': '段2：第1天补完所需联动', 'ops': ops}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

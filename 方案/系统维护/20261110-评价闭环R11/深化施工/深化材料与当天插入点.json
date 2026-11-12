@@ -23,7 +23,7 @@
       ],
       "beforeEventId": "R5-FIRST:B3#TEACH",
       "budgetSlotId": "R5:DAY:01:REPAIR",
-      "branchCondition": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用",
+      "branchCondition": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导固定另一量）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用",
       "actions": [
         {
           "actionId": "inspect",
@@ -100,7 +100,10 @@
       "actualExecutionVerified": false,
       "figureDisplays": [],
       "paidInspectCarryover": null,
-      "sameDayGeneralWaitMinutesAdditional": 5
+      "sameDayGeneralWaitMinutesAdditional": 5,
+      "R12HistoricalBeforeRewrite": {
+        "branchCondition": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用"
+      }
     },
     {
       "taskId": "R11-DEPTH-B3",
@@ -120,7 +123,7 @@
       ],
       "beforeEventId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
       "budgetSlotId": "R5:DAY:01:REPAIR",
-      "branchCondition": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作",
+      "branchCondition": "B2已核清，原B3完整稿最早失于三商品边际效用化简、由每元边际效用相等解出支出比例、需求数量还原或代回求题给原刻度V；保完整五输出单独复作，不回改首次稿或预授独立、保持、迁移",
       "actions": [
         {
           "actionId": "inspect",
@@ -201,7 +204,10 @@
       "actualExecutionVerified": false,
       "figureDisplays": [],
       "paidInspectCarryover": null,
-      "sameDayGeneralWaitMinutesAdditional": 5
+      "sameDayGeneralWaitMinutesAdditional": 5,
+      "R12HistoricalBeforeRewrite": {
+        "branchCondition": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作"
+      }
     },
     {
       "taskId": "R11-DEPTH-T03-CHAIN",
@@ -905,7 +911,7 @@
       "audience": "teacher",
       "role": "recovery-inspect",
       "contentType": "teaching",
-      "payload": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "payload": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导时把另一量也求导）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -920,10 +926,20 @@
       ],
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
-          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/0/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+            "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B2:bridge",
@@ -932,7 +948,7 @@
       "audience": "teacher",
       "role": "recovery-bridge",
       "contentType": "teaching",
-      "payload": "# 首课 B2｜从已知预算重建比较式\n\n候选教师材料。只处理实际首次稿在「支出归一、规则条件、两个等号」的最早断点。若原稿更早就把商品数量当钱，先核本轮 B1 的支出、还原及预算证据。仅当通过下列金额短桥能回到 B2，才适用本包；完整 B1 重教另审。\n\n## 查原稿和教师表达\n\n读当前 B2 正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。已付的原核答照常做，追加的定位时间用于比对教师实际话语与原稿并选桥。教师若先报份额或没讲清「输入」是什么，记教师表达缺口。稿中有预算但直接写份额，须从实际推导或一句具体澄清核是否卡在构造输入。仅漏写条件、仅把两处等号混成一个和构造完全空白，各按真实最早断点选下面的讲法。\n\n## 带做桥\n\n拿三种连续商品的支出 9、6、3 元，预算上限 20 元。权重取 1/2、1/3、1/6。我们已经知道总支出 18≤20，目标是让规则右边的三项刚好是 9、6、3 元。先看第一项，规则给某个金额乘 1/2。要拿到 9 元，问「哪个金额的一半是 9 元」，从 1/2×A=9 解得 A=18 元。请学生给第二、第三项的方程和输入，听到 1/3×B=6、1/6×C=3，对应都为 18 元。把三个金额分别乘回各自权重，核对能还原 9、6、3 元；三个输入相等但三笔支出各不相同。若第一种单价 3 元，9 元能买 3 单位；9 元除 1/2 得 18 元，两个运算单位不同。\n\n规则的输入是非负金额。权重都正才能倒除，三权重加为 1 才能用这条加权平均规则。于是 18^(1/2)·18^(1/3)·18^(1/6)=18，等于三笔支出的总和。再比较 18≤20，此处为严格小于。这个例子第一处等号成立但没花完钱。反过来，把支出改成 8、8、4 元时，花完 20 元而输入为 16、24、24 元，所以第一处严格小于、第二处取等号。让学生指出是哪一个条件改变了。用实际错误选取这两个例子中的相关段落；保留必要的两个等号核验。\n\n原稿若单位出错，先让学生说出「9 元是金额、3 元/单位是单价、9÷3 是数量」，再到权重倒除；若 B1 三笔均不能建立或无法判断预算方向，保存最早未完 B1，当前 B2 方案不签通过。若只记规则却说权重可为零，先展示权重为零时 0×A 无法还原正支出。若权重和不是 1，取三个输入都为 4 作验算，代入原式会发现不能沿用这里的等号结论。按题给条件使用一般正实权重规则，实例只验证构造和等号，实例自身不证明一般规则。\n\n## 撤提示和返回\n\n收起上面例子、表格及教师答卷，只发对应净题文件的 B2 段。学生重新写完整 B2 比较段；原正确稿、第一次失败与帮助记录均保留。本回做稿另冻，与原 CHECK 绑同一原任务但各有独立尝试和精确内容。全部 B2 子项通过后接既定 B3 讲解，再按原 7 分钟独立完整净题及 3.5 分钟核答，原动作均计在既定固定时间内。B2 复作证明本轮能自己重建该段，受前桥影响，留「撤提示复作」及已给帮助。B3 实际无提示稿单列并保留曝光及相关帮助，不能凭 B2 通过给 B3 或 2018 原问独立、保持、迁移结论。\n\n",
+      "payload": "# 首课 B2｜从求导到每元边际效用相等的补桥\n\n候选教师材料。只处理实际首次B2接手稿在「求导、每元边际效用相等、钱花完与边界」的最早断点。若原稿更早就把商品数量当钱，先核本轮B1的支出、还原及预算证据；完整B1重教另审。\n\n## 查原稿和教师表达\n\n读当前B2正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。教师若一次引入多个新对象、例子放在目的之前，记教师表达缺口。按真实最早断点选下面一段讲。\n\n## 带做桥\n\n**求导断点。** 写出公式 \\(\\left(x^{n}\\right)'=n\\,x^{n-1}\\)。先做 \\(x^{\\frac13}\\)：指数 \\(\\frac13\\) 拿下来，指数变成 \\(\\frac13-1=-\\frac23\\)，得 \\(\\frac13x^{-\\frac23}\\)。再对 \\(U=x^{\\frac13}y^{\\frac23}\\) 求关于 \\(x\\) 的偏导：\\(y^{\\frac23}\\) 看成常数原样留下，得 \\(\\frac13x^{-\\frac23}y^{\\frac23}\\)。请学生自己写关于 \\(y\\) 的偏导，听到 \\(\\frac23x^{\\frac13}y^{-\\frac13}\\) 再往下。\n\n**每元边际效用断点。** 用 \\(p_x=1\\)、\\(p_y=2\\)：多花1元，\\(x\\) 多买1件，\\(y\\) 多买 \\(\\frac12\\) 件，所以每元换来的效用是 \\(\\frac{MU_x}{1}\\) 和 \\(\\frac{MU_y}{2}\\)。两者不等就能挪钱改进，最优时相等。写成 \\(\\frac{MU_x}{MU_y}=\\frac{p_x}{p_y}\\) 后化简：系数 \\(\\frac13\\div\\frac23=\\frac12\\)，\\(x^{-\\frac23}\\div x^{\\frac13}=x^{-1}\\)，\\(y^{\\frac23}\\div y^{-\\frac13}=y\\)，得 \\(\\frac{y}{2x}\\)。\n\n**钱花完与边界断点。** 只列等式只得到候选。补三句：边际效用为正，剩钱还能多买，所以钱花完；某种商品买0时 \\(U=0\\)，不是最优；满足条件的点只有一个，所以它是最优。\n\n## 撤提示和返回\n\n收起上面例子和教师答卷，只发本包净题。学生重新写完整B2接手题；原稿、第一次失败与帮助记录均保留。本回做稿另冻，与原CHECK绑同一原任务但各有独立尝试和精确内容。全部子项通过后接B3讲解，再按原7分钟独立完整净题及3.5分钟核答。B2复作受前桥影响，留「撤提示复作」及已给帮助；不能凭B2通过给B3或2018原问独立、保持、迁移结论。\n",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -949,8 +965,9 @@
       "releasePolicy": "plannedTeachingBeforeIndependent",
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
-          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/1/payload"
         }
       ],
       "teachingDeliverySourceRefs": [
@@ -960,7 +977,16 @@
           "jsonPointer": "/materials/1/payload",
           "valueSHA256": "c5abe14d0919599be21e2ddd3977270678f06c5376e72f0643bac047e4ff0428"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "# 首课 B2｜从已知预算重建比较式\n\n候选教师材料。只处理实际首次稿在「支出归一、规则条件、两个等号」的最早断点。若原稿更早就把商品数量当钱，先核本轮 B1 的支出、还原及预算证据。仅当通过下列金额短桥能回到 B2，才适用本包；完整 B1 重教另审。\n\n## 查原稿和教师表达\n\n读当前 B2 正式讲、写、核及冻结稿。先分清最终稿、半稿、求助、对讲法的批评。已付的原核答照常做，追加的定位时间用于比对教师实际话语与原稿并选桥。教师若先报份额或没讲清「输入」是什么，记教师表达缺口。稿中有预算但直接写份额，须从实际推导或一句具体澄清核是否卡在构造输入。仅漏写条件、仅把两处等号混成一个和构造完全空白，各按真实最早断点选下面的讲法。\n\n## 带做桥\n\n拿三种连续商品的支出 9、6、3 元，预算上限 20 元。权重取 1/2、1/3、1/6。我们已经知道总支出 18≤20，目标是让规则右边的三项刚好是 9、6、3 元。先看第一项，规则给某个金额乘 1/2。要拿到 9 元，问「哪个金额的一半是 9 元」，从 1/2×A=9 解得 A=18 元。请学生给第二、第三项的方程和输入，听到 1/3×B=6、1/6×C=3，对应都为 18 元。把三个金额分别乘回各自权重，核对能还原 9、6、3 元；三个输入相等但三笔支出各不相同。若第一种单价 3 元，9 元能买 3 单位；9 元除 1/2 得 18 元，两个运算单位不同。\n\n规则的输入是非负金额。权重都正才能倒除，三权重加为 1 才能用这条加权平均规则。于是 18^(1/2)·18^(1/3)·18^(1/6)=18，等于三笔支出的总和。再比较 18≤20，此处为严格小于。这个例子第一处等号成立但没花完钱。反过来，把支出改成 8、8、4 元时，花完 20 元而输入为 16、24、24 元，所以第一处严格小于、第二处取等号。让学生指出是哪一个条件改变了。用实际错误选取这两个例子中的相关段落；保留必要的两个等号核验。\n\n原稿若单位出错，先让学生说出「9 元是金额、3 元/单位是单价、9÷3 是数量」，再到权重倒除；若 B1 三笔均不能建立或无法判断预算方向，保存最早未完 B1，当前 B2 方案不签通过。若只记规则却说权重可为零，先展示权重为零时 0×A 无法还原正支出。若权重和不是 1，取三个输入都为 4 作验算，代入原式会发现不能沿用这里的等号结论。按题给条件使用一般正实权重规则，实例只验证构造和等号，实例自身不证明一般规则。\n\n## 撤提示和返回\n\n收起上面例子、表格及教师答卷，只发对应净题文件的 B2 段。学生重新写完整 B2 比较段；原正确稿、第一次失败与帮助记录均保留。本回做稿另冻，与原 CHECK 绑同一原任务但各有独立尝试和精确内容。全部 B2 子项通过后接既定 B3 讲解，再按原 7 分钟独立完整净题及 3.5 分钟核答，原动作均计在既定固定时间内。B2 复作证明本轮能自己重建该段，受前桥影响，留「撤提示复作」及已给帮助。B3 实际无提示稿单列并保留曝光及相关帮助，不能凭 B2 通过给 B3 或 2018 原问独立、保持、迁移结论。\n\n",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+            "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B2:write",
@@ -970,7 +996,7 @@
       "role": "recovery-local-task",
       "contentType": "netQuestion",
       "payload": {
-        "studentPrompt": "三笔支出 \\(s_x,s_y,s_z\\) 都非负，总支出不超过收入 \\(m>0\\)。权重 \\(\\beta,\\gamma,\\eta\\) 都大于 0，且 \\(\\beta+\\gamma+\\eta=1\\)。\n\n写出三项用于比较的输入、使用规则的条件，以及把三项的加权乘积和预算 \\(m\\) 联系起来的完整不等式链。逐一说明两处等号在什么情况下成立。说明三项输入和原商品数量的单位有何区别。\n\n",
+        "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
         "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
       },
       "reviewEvidence": null,
@@ -994,10 +1020,23 @@
       },
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/B2-学生净题.md",
-          "sha256": "bd73371abc8b984d44daadaa72ce76e85778d9e82e62d02c0ee60ed250519808"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/2/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": {
+          "studentPrompt": "三笔支出 \\(s_x,s_y,s_z\\) 都非负，总支出不超过收入 \\(m>0\\)。权重 \\(\\beta,\\gamma,\\eta\\) 都大于 0，且 \\(\\beta+\\gamma+\\eta=1\\)。\n\n写出三项用于比较的输入、使用规则的条件，以及把三项的加权乘积和预算 \\(m\\) 联系起来的完整不等式链。逐一说明两处等号在什么情况下成立。说明三项输入和原商品数量的单位有何区别。\n\n",
+          "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+        },
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/B2-学生净题.md",
+            "sha256": "bd73371abc8b984d44daadaa72ce76e85778d9e82e62d02c0ee60ed250519808"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B2:freeze",
@@ -1033,7 +1072,7 @@
       "audience": "teacher",
       "role": "recovery-local-answer-return",
       "contentType": "answer",
-      "payload": "## B2\n\n三项输入为 \\(A=s_x/\\beta,B=s_y/\\gamma,C=s_z/\\eta\\)。正权重可相除、各输入因支出非负而非负、权重和为 1，故\n\\[\n(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le \\beta A+\\gamma B+\\eta C=s_x+s_y+s_z\\le m。\n\\]\n比较乘积和总支出的等号当且仅当 \\(s_x/\\beta=s_y/\\gamma=s_z/\\eta\\)；总支出和收入的等号当且仅当花完预算。除权重后仍是金额；原数量分别须用支出除商品单价。逐项核输入、适用条件、链、两等号、单位。操作框架是「拿右边已知的金额倒推每项输入，再分开检查比较式和预算」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n\n",
+      "payload": "## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -1058,10 +1097,20 @@
       "requiresFrozenDraft": "R11:LOCAL:B2:FROZEN",
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
-          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/4/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "## B2\n\n三项输入为 \\(A=s_x/\\beta,B=s_y/\\gamma,C=s_z/\\eta\\)。正权重可相除、各输入因支出非负而非负、权重和为 1，故\n\\[\n(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le \\beta A+\\gamma B+\\eta C=s_x+s_y+s_z\\le m。\n\\]\n比较乘积和总支出的等号当且仅当 \\(s_x/\\beta=s_y/\\gamma=s_z/\\eta\\)；总支出和收入的等号当且仅当花完预算。除权重后仍是金额；原数量分别须用支出除商品单价。逐项核输入、适用条件、链、两等号、单位。操作框架是「拿右边已知的金额倒推每项输入，再分开检查比较式和预算」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n\n",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+            "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B2:return",
@@ -1070,7 +1119,7 @@
       "audience": "teacher",
       "role": "recovery-local-answer-return",
       "contentType": "answer",
-      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n三项输入为 \\(A=s_x/\\beta,B=s_y/\\gamma,C=s_z/\\eta\\)。正权重可相除、各输入因支出非负而非负、权重和为 1，故\n\\[\n(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le \\beta A+\\gamma B+\\eta C=s_x+s_y+s_z\\le m。\n\\]\n比较乘积和总支出的等号当且仅当 \\(s_x/\\beta=s_y/\\gamma=s_z/\\eta\\)；总支出和收入的等号当且仅当花完预算。除权重后仍是金额；原数量分别须用支出除商品单价。逐项核输入、适用条件、链、两等号、单位。操作框架是「拿右边已知的金额倒推每项输入，再分开检查比较式和预算」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n\n",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n**规范答案**\n\n（1）\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac13x^{-\\frac23}y^{\\frac23}，\\qquad\nMU_y=\\frac{\\partial U}{\\partial y}=\\frac23x^{\\frac13}y^{-\\frac13}\n\\]\n\n（2）当 \\(x=0\\) 或 \\(y=0\\) 时 \\(U=0\\)；\\(x,y>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y>0\\)。此时 \\(MU_x>0\\)、\\(MU_y>0\\)，最优时预算用尽：\n\\[\nx+2y=12\n\\]\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}，\\quad\\text{即}\\quad\n\\frac{MU_x}{MU_y}=\\frac{y}{2x}=\\frac{p_x}{p_y}=\\frac12，\n\\]\n得 \\(y=x\\)。代入预算得 \\(3x=12\\)，故\n\\[\nx^*=4，\\qquad y^*=4\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\((4,4)\\) 为最优消费。\n\n（3）\n\\[\nU_{\\max}=4^{\\frac13}\\times4^{\\frac23}=4\n\\]\n\n逐项核：两个边际效用、每元边际效用相等、钱花完与边界理由、最优消费量、最大效用。操作框架是「求边际效用→每元边际效用相等→钱花完联立预算→核边界→代回」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -1095,10 +1144,20 @@
       "requiresFrozenDraft": "R11:LOCAL:B2:FROZEN",
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
-          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/5/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B2\n\n三项输入为 \\(A=s_x/\\beta,B=s_y/\\gamma,C=s_z/\\eta\\)。正权重可相除、各输入因支出非负而非负、权重和为 1，故\n\\[\n(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le \\beta A+\\gamma B+\\eta C=s_x+s_y+s_z\\le m。\n\\]\n比较乘积和总支出的等号当且仅当 \\(s_x/\\beta=s_y/\\gamma=s_z/\\eta\\)；总支出和收入的等号当且仅当花完预算。除权重后仍是金额；原数量分别须用支出除商品单价。逐项核输入、适用条件、链、两等号、单位。操作框架是「拿右边已知的金额倒推每项输入，再分开检查比较式和预算」。任何一项缺失保持真实未完。核全后回 B3 既定讲解和完整独立作答。\n\n",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+            "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B3:inspect",
@@ -1107,7 +1166,7 @@
       "audience": "teacher",
       "role": "recovery-inspect",
       "contentType": "teaching",
-      "payload": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+      "payload": "B2已核清，原B3完整稿失于三商品边际效用化简（x^(β−1)=x^β/x）、由条件解出支出比例或代回求V；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -1122,10 +1181,20 @@
       ],
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
-          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/6/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作\n读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+            "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B3:bridge",
@@ -1134,7 +1203,7 @@
       "audience": "teacher",
       "role": "recovery-bridge",
       "contentType": "teaching",
-      "payload": "若首次正确 B2 而 B3 完整稿失在「原效用系数/等号解/还原」，使用同包 B3 单独返回。此时先确认 B2 正确、能给一般不等式链。用不同数字给出下面一条连续示范，然后收起。对某商品，价格 2，指数 1/2，已得构造输入 \\(s/(1/2)=2s\\)。原数量 \\(s/2=(1/4)(2s)\\)。一般三项逐个对照。$x=s_x/p_x=(\\beta/p_x)(s_x/\\beta)$，$y=s_y/p_y=(\\gamma/p_y)(s_y/\\gamma)$，$z=s_z/p_z=(\\eta/p_z)(s_z/\\eta)$。把它们分别带回 $x^\\beta$、$y^\\gamma$、$z^\\eta$，得到 $U=KQ$，其中 $Q=(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta$ 是已经界定的比较乘积，三个固定因子 $(\\beta/p_x)^\\beta$、$(\\gamma/p_y)^\\gamma$、$(\\eta/p_z)^\\eta$ 相乘形成 \\(K\\)，不随选择变化。正数 \\(K\\) 乘上界保持方向：把 B2 已核清的 \\(Q\\le s_x+s_y+s_z\\le m\\) 逐段乘 \\(K>0\\)，得到 \\(U=KQ\\le K(s_x+s_y+s_z)\\le Km\\)。设三个输入共同为 \\(d\\)，第一处取等号给三笔支出为 \\(\\beta d,\\gamma d,\\eta d\\)；第二处取等号给和为收入，故 \\(d=m\\)。要找原效用值，代回原 \\(U\\) 或已精确等价的 \\(Km\\)，不可将 \\(m\\) 当效用分数。原完整稿已存在时，另发 B3 原净题完整复作，另冻并核五项。B3 复作不会回改首次独立稿，也不占用或抵扣后续正式 2018 教学及完整练习。\n\n\n",
+      "payload": "若首次正确B2而B3完整稿失在「边际效用化简、解共同值、代回求最大效用」，使用同包B3单独返回。先确认B2正确。用不同数字示范一条，然后收起。\n\n例：\\(U=x^{\\frac12}y^{\\frac14}z^{\\frac14}\\)，\\(p_x=2\\)、\\(p_y=1\\)、\\(p_z=4\\)，\\(m=16\\)。\n\n① 边际效用：\\(MU_x=\\frac12x^{-\\frac12}y^{\\frac14}z^{\\frac14}=\\frac{U}{2x}\\)（因为 \\(x^{-\\frac12}=\\frac{x^{\\frac12}}{x}\\)）；同理 \\(MU_y=\\frac{U}{4y}\\)，\\(MU_z=\\frac{U}{4z}\\)。\n\n② 每元边际效用相等：\\(\\frac{U}{2\\times2x}=\\frac{U}{4\\times1\\times y}=\\frac{U}{4\\times4z}\\)，约去 \\(U\\) 取倒数得 \\(\\frac{2x}{\\frac12}=\\frac{y}{\\frac14}=\\frac{4z}{\\frac14}=k\\)。\n\n③ 钱花完：\\(2x+y+4z=16\\)，即 \\(\\frac12k+\\frac14k+\\frac14k=k=16\\)，所以 \\(2x=8\\)、\\(y=4\\)、\\(4z=4\\)，得 \\(x=4\\)、\\(y=4\\)、\\(z=1\\)。\n\n④ 最大效用：\\(U=4^{\\frac12}\\times4^{\\frac14}\\times1^{\\frac14}=2\\sqrt2\\)。\n\n一般情形逐项对照：\\(p_xx=\\beta k\\) 等，三式相加 \\((\\beta+\\gamma+\\eta)k=m\\) 得 \\(k=m\\)；代回 \\(V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}m\\)，其中 \\(m^{\\beta+\\gamma+\\eta}=m\\)。不可把 \\(m\\) 当效用值。原完整稿已存在时，另发B3原净题完整复作，另冻并核五项。B3复作不回改首次独立稿，也不占用或抵扣后续正式2018教学及完整练习。\n",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -1151,8 +1220,9 @@
       "releasePolicy": "plannedTeachingBeforeIndependent",
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
-          "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/7/payload"
         }
       ],
       "teachingDeliverySourceRefs": [
@@ -1162,7 +1232,16 @@
           "jsonPointer": "/materials/7/payload",
           "valueSHA256": "26bce717567524504886b070286a7c960ccc19cd158379e72711797d893de88c"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "若首次正确 B2 而 B3 完整稿失在「原效用系数/等号解/还原」，使用同包 B3 单独返回。此时先确认 B2 正确、能给一般不等式链。用不同数字给出下面一条连续示范，然后收起。对某商品，价格 2，指数 1/2，已得构造输入 \\(s/(1/2)=2s\\)。原数量 \\(s/2=(1/4)(2s)\\)。一般三项逐个对照。$x=s_x/p_x=(\\beta/p_x)(s_x/\\beta)$，$y=s_y/p_y=(\\gamma/p_y)(s_y/\\gamma)$，$z=s_z/p_z=(\\eta/p_z)(s_z/\\eta)$。把它们分别带回 $x^\\beta$、$y^\\gamma$、$z^\\eta$，得到 $U=KQ$，其中 $Q=(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta$ 是已经界定的比较乘积，三个固定因子 $(\\beta/p_x)^\\beta$、$(\\gamma/p_y)^\\gamma$、$(\\eta/p_z)^\\eta$ 相乘形成 \\(K\\)，不随选择变化。正数 \\(K\\) 乘上界保持方向：把 B2 已核清的 \\(Q\\le s_x+s_y+s_z\\le m\\) 逐段乘 \\(K>0\\)，得到 \\(U=KQ\\le K(s_x+s_y+s_z)\\le Km\\)。设三个输入共同为 \\(d\\)，第一处取等号给三笔支出为 \\(\\beta d,\\gamma d,\\eta d\\)；第二处取等号给和为收入，故 \\(d=m\\)。要找原效用值，代回原 \\(U\\) 或已精确等价的 \\(Km\\)，不可将 \\(m\\) 当效用分数。原完整稿已存在时，另发 B3 原净题完整复作，另冻并核五项。B3 复作不会回改首次独立稿，也不占用或抵扣后续正式 2018 教学及完整练习。\n\n\n",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/01-首课B2教师稿.md",
+            "sha256": "7b74b1df987213dbdc0f6c82e4faf5f41d5e4e5111df86cc18394bf2ddf26d82"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B3:write",
@@ -1172,7 +1251,7 @@
       "role": "recovery-local-task",
       "contentType": "netQuestion",
       "payload": {
-        "studentPrompt": "消费者可连续选择非负数量 \\(x,y,z\\)。三种单价 \\(p_x,p_y,p_z\\) 均为正，收入 \\(m>0\\)，总支出不超过收入。偏好评分为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad\n\\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1。\n\\]\n求全部最优购买量和题给评分的最高值，并证明其对全部可行选择最优，检验所得购买量满足原条件。\n\n",
+        "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad \\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1，\n\\]\n三种商品价格 \\(p_x,p_y,p_z>0\\)，收入 \\(m>0\\)，购买量可取非负实数。\n\n（1）求三种商品的需求函数；\n\n（2）求最大效用（间接效用函数）；\n\n（3）说明所求消费为最优，并检验它满足预算。\n\n",
         "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
       },
       "reviewEvidence": null,
@@ -1200,10 +1279,23 @@
       },
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/B3-学生净题.md",
-          "sha256": "b880b003d14ba4a481f595e70fa7466955d24c4810cc250f2de8b362c58b4fc3"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/8/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": {
+          "studentPrompt": "消费者可连续选择非负数量 \\(x,y,z\\)。三种单价 \\(p_x,p_y,p_z\\) 均为正，收入 \\(m>0\\)，总支出不超过收入。偏好评分为\n\\[\nU(x,y,z)=x^\\beta y^\\gamma z^\\eta，\\qquad\n\\beta,\\gamma,\\eta>0，\\quad\\beta+\\gamma+\\eta=1。\n\\]\n求全部最优购买量和题给评分的最高值，并证明其对全部可行选择最优，检验所得购买量满足原条件。\n\n",
+          "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+        },
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/B3-学生净题.md",
+            "sha256": "b880b003d14ba4a481f595e70fa7466955d24c4810cc250f2de8b362c58b4fc3"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B3:freeze",
@@ -1239,7 +1331,7 @@
       "audience": "teacher",
       "role": "recovery-local-answer-return",
       "contentType": "answer",
-      "payload": "## B3\n\n令 \\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过 \\(m\\)。取\n\\[\nK=(\\beta/p_x)^\\beta(\\gamma/p_y)^\\gamma(\\eta/p_z)^\\eta>0。\n\\]\n将原 \\(U\\) 逐项拆回构造输入，可得\n\\[\nU=K(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n上界覆盖全部可行束，包括零消费与未花完的预算。达到上界要求三比值共同为 \\(d\\) 且三笔支出和为 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，得 \\(d=m\\)。支出分别为 \\(\\beta m,\\gamma m,\\eta m\\)，数量唯一为 \\((\\beta m/p_x,\\gamma m/p_y,\\eta m/p_z)\\)，全正且总支出确为 \\(m\\)。原效用代回是 \\(V=Km\\)。逐核金额转换、全域上界、等号/唯一性、全部数量/可行性及原效用。操作框架是「在原目标中提出常数，用全域上界，再找达到者并按原刻度报告」。回既定后续，保本轮复作单独证据，保 2018 全原问另做。\n\n",
+      "payload": "## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -1268,10 +1360,20 @@
       "requiresFrozenDraft": "R11:LOCAL:B3:FROZEN",
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
-          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/10/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "## B3\n\n令 \\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过 \\(m\\)。取\n\\[\nK=(\\beta/p_x)^\\beta(\\gamma/p_y)^\\gamma(\\eta/p_z)^\\eta>0。\n\\]\n将原 \\(U\\) 逐项拆回构造输入，可得\n\\[\nU=K(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n上界覆盖全部可行束，包括零消费与未花完的预算。达到上界要求三比值共同为 \\(d\\) 且三笔支出和为 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，得 \\(d=m\\)。支出分别为 \\(\\beta m,\\gamma m,\\eta m\\)，数量唯一为 \\((\\beta m/p_x,\\gamma m/p_y,\\eta m/p_z)\\)，全正且总支出确为 \\(m\\)。原效用代回是 \\(V=Km\\)。逐核金额转换、全域上界、等号/唯一性、全部数量/可行性及原效用。操作框架是「在原目标中提出常数，用全域上界，再找达到者并按原刻度报告」。回既定后续，保本轮复作单独证据，保 2018 全原问另做。\n\n",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+            "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:B3:return",
@@ -1280,7 +1382,7 @@
       "audience": "teacher",
       "role": "recovery-local-answer-return",
       "contentType": "answer",
-      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n令 \\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过 \\(m\\)。取\n\\[\nK=(\\beta/p_x)^\\beta(\\gamma/p_y)^\\gamma(\\eta/p_z)^\\eta>0。\n\\]\n将原 \\(U\\) 逐项拆回构造输入，可得\n\\[\nU=K(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n上界覆盖全部可行束，包括零消费与未花完的预算。达到上界要求三比值共同为 \\(d\\) 且三笔支出和为 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，得 \\(d=m\\)。支出分别为 \\(\\beta m,\\gamma m,\\eta m\\)，数量唯一为 \\((\\beta m/p_x,\\gamma m/p_y,\\eta m/p_z)\\)，全正且总支出确为 \\(m\\)。原效用代回是 \\(V=Km\\)。逐核金额转换、全域上界、等号/唯一性、全部数量/可行性及原效用。操作框架是「在原目标中提出常数，用全域上界，再找达到者并按原刻度报告」。回既定后续，保本轮复作单独证据，保 2018 全原问另做。\n\n",
+      "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n**规范答案**\n\n（1）当 \\(x,y,z\\) 中有一个为0时 \\(U=0\\)；\\(x,y,z>0\\) 时 \\(U>0\\)，故最优点满足 \\(x,y,z>0\\)。此时\n\\[\nMU_x=\\beta x^{\\beta-1}y^\\gamma z^\\eta=\\frac{\\beta U}{x}，\\quad\nMU_y=\\frac{\\gamma U}{y}，\\quad\nMU_z=\\frac{\\eta U}{z}，\n\\]\n均为正，最优时预算用尽：\\(p_xx+p_yy+p_zz=m\\)。最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_xx}{\\beta}=\\frac{p_yy}{\\gamma}=\\frac{p_zz}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=m\\)，\\(k=m\\)，故需求函数为\n\\[\nx^*=\\frac{\\beta m}{p_x}，\\qquad y^*=\\frac{\\gamma m}{p_y}，\\qquad z^*=\\frac{\\eta m}{p_z}。\n\\]\n\n（2）\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta m}{p_x}\\right)^\\beta\\left(\\frac{\\gamma m}{p_y}\\right)^\\gamma\\left(\\frac{\\eta m}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\,m。\n\\]\n\n（3）预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\((x^*,y^*,z^*)\\) 为最优消费。检验：\\(x^*,y^*,z^*>0\\)，且\n\\[\np_xx^*+p_yy^*+p_zz^*=(\\beta+\\gamma+\\eta)m=m，\n\\]\n满足预算。\n\n逐项核：三个边际效用及化简、每元边际效用相等、钱花完与边界、三条需求函数、V及预算回验。操作框架是「求边际效用→每元边际效用相等→设共同值k代预算→核边界与唯一→代回」。回既定后续，保本轮复作单独证据，保2018全原问另做。\n",
       "reviewEvidence": null,
       "reviewState": "pending-independent-not-admitted",
       "conditionalRecoveryOnly": true,
@@ -1309,10 +1411,20 @@
       "requiresFrozenDraft": "R11:LOCAL:B3:FROZEN",
       "provenanceTextRefs": [
         {
-          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
-          "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "44a3e5ced0a0046d5664bbe01543abe1e24a039be929272c00c6fe0a37e6d714",
+          "jsonPointer": "/materials/11/payload"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "payload": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断\n## B3\n\n令 \\(s_x=p_xx,s_y=p_yy,s_z=p_zz\\)，各非负且和不超过 \\(m\\)。取\n\\[\nK=(\\beta/p_x)^\\beta(\\gamma/p_y)^\\gamma(\\eta/p_z)^\\eta>0。\n\\]\n将原 \\(U\\) 逐项拆回构造输入，可得\n\\[\nU=K(s_x/\\beta)^\\beta(s_y/\\gamma)^\\gamma(s_z/\\eta)^\\eta\n\\le K(s_x+s_y+s_z)\\le Km。\n\\]\n上界覆盖全部可行束，包括零消费与未花完的预算。达到上界要求三比值共同为 \\(d\\) 且三笔支出和为 \\(m\\)，所以 \\((\\beta+\\gamma+\\eta)d=m\\)，得 \\(d=m\\)。支出分别为 \\(\\beta m,\\gamma m,\\eta m\\)，数量唯一为 \\((\\beta m/p_x,\\gamma m/p_y,\\eta m/p_z)\\)，全正且总支出确为 \\(m\\)。原效用代回是 \\(V=Km\\)。逐核金额转换、全域上界、等号/唯一性、全部数量/可行性及原效用。操作框架是「在原目标中提出常数，用全域上界，再找达到者并按原刻度报告」。回既定后续，保本轮复作单独证据，保 2018 全原问另做。\n\n",
+        "provenanceTextRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/04-冻结后核答与返回.md",
+            "sha256": "18c33db9c13e2779eecdd416f7b44f4a8a5c10b623f59cfac985b9ec689b5e5e"
+          }
+        ]
+      }
     },
     {
       "materialId": "R11:DEPTH:T03-CHAIN:inspect",

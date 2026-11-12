@@ -64,14 +64,15 @@ def fmt_of(raw):
     for kw in VARIANTS:
         s = json.dumps(obj, **kw)
         for tail in ('\n', ''):
-            if s + tail == txt:
-                return obj, (kw, tail, bom)
+            for newline in ('\n', '\r\n'):
+                if (s + tail).replace('\n', newline) == txt:
+                    return obj, (kw, tail, bom, newline)
     raise SystemExit('无法确定原序列化格式，拒绝改写以免整文件重排')
 
 
 def dump(obj, fmt):
-    kw, tail, bom = fmt
-    b = (json.dumps(obj, **kw) + tail).encode('utf-8')
+    kw, tail, bom, newline = fmt
+    b = (json.dumps(obj, **kw) + tail).replace('\n', newline).encode('utf-8')
     return (b'\xef\xbb\xbf' + b) if bom else b
 
 
@@ -205,6 +206,21 @@ def cmd_apply(patch_path):
 
 
 # ---------------- rebind ----------------
+_TARGET_JSON_CACHE = {}
+
+
+def current_target_json(rel):
+    """同一目标字节只解析一次；每次仍读实际字节并核SHA，写回后自动失效。"""
+    raw = (ROOT / rel).read_bytes()
+    digest = sha_bytes(raw)
+    cached = _TARGET_JSON_CACHE.get(rel)
+    if cached is not None and cached[0] == digest:
+        return cached[1]
+    obj = json.loads(raw.decode('utf-8-sig'))
+    _TARGET_JSON_CACHE[rel] = (digest, obj)
+    return obj
+
+
 def is_hist(path):
     return any('histor' in str(p).lower() for p in path)
 
@@ -226,7 +242,7 @@ def rebind_json(obj, mapping, changed_now, path=()):
         if (not hist and isinstance(f, str) and f in changed_now and isinstance(obj.get('jsonPointer'), str)
                 and isinstance(obj.get('valueSHA256'), str) and obj.get('sha256') == changed_now[f]):
             try:
-                target = json.loads((ROOT / f).read_text(encoding='utf-8-sig'))
+                target = current_target_json(f)
                 nv = value_hash(walk_pointer(target, obj['jsonPointer']))
                 if nv != obj['valueSHA256']:
                     obj['valueSHA256'] = nv
@@ -483,7 +499,7 @@ def derive_once():
     return total
 
 
-def cmd_attest_r11cond(report_rel):
+def cmd_attest_r11cond(report_rel, reviewer='执行端自审（实际身份见本轮交付与证据）'):
     """条件深化目录：正文/费用与R11非作者审查版逐字相同，只因上游哈希重绑而字节变化时，出具第12轮重绑核验并改指向。"""
     reg, rfmt = load_json(REGISTRY)
     b = reg['R11ConditionalDepthBinding']
@@ -503,7 +519,7 @@ def cmd_attest_r11cond(report_rel):
     figs = [x for x in old_rep['constructedPublicationBindings'] if x['file'] != CATALOG]
     for f in figs:
         demand(sha(f['file']) == f['sha256'], '教师桥图已变：' + f['file'])
-    rep = {'schemaVersion': 'r12-rebind-attestation-v1', 'reviewer': 'Claude 自审（用户授权自审自改，2026-11-11 22:58；2026-11-12 04:03）',
+    rep = {'schemaVersion': 'r12-rebind-attestation-v1', 'reviewer': reviewer,
            'reviewDate': datetime.now(BJ).date().isoformat(), 'passed': True, 'contentApproved': True, 'staticFeesApproved': True,
            'runtimeApproved': False, 'wholeSystemAdmissionApproved': False, 'formalClassAuthorized': False, 'requiredFixes': [],
            'scope': '只核第12轮哈希重绑：十单元条件深化目录正文、22轮66角色、费用与分钟与R11非作者审查版逐字相同（去掉哈希与契约摘要字段后全等），仅上游文件哈希与由登记导出的阶段契约摘要重算。内容批准仍以R11非作者审查为依据。',
