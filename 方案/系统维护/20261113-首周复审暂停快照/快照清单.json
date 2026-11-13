@@ -1,0 +1,2320 @@
+{
+  "format": "831-unadmitted-maintenance-checkpoint-v1",
+  "baseCommit": "86667fba8e7fcf456b25300139326336c0afe35c",
+  "adopted": false,
+  "fullAdmissionPassed": false,
+  "createdAt": "2026-11-13T23:55:52+08:00",
+  "reason": "用户明确先收口暂停；本轮最后全图重绑未收敛，cmd_rebind反复经repair_against_head递归，最终phone/3546/整体验收未完成。已审内容不代准入；不继续修改。",
+  "files": [
+    {
+      "file": "831-base-manifest.json",
+      "before": {
+        "bytes": 307617,
+        "sha256": "aef0a0ec52dc6f343c0d5e7b496ca0231cf29c24820cad8c162942639f0994ca"
+      },
+      "after": {
+        "bytes": 348080,
+        "sha256": "4ecc82474d647f4c8bf90952692016d5c983fb23608d85925f7d30954628695a"
+      }
+    },
+    {
+      "file": "交接状态.md",
+      "before": {
+        "bytes": 25266,
+        "sha256": "7631c9f5e70a5f9e3a2123a7fa20ebc179567a1493473904748044506f679402"
+      },
+      "after": {
+        "bytes": 27594,
+        "sha256": "58faf524981803963ab5e57bc2ebab5160483d24b3924a21f2b0aa224f8b4673"
+      }
+    },
+    {
+      "file": "协作入口.md",
+      "before": {
+        "bytes": 16509,
+        "sha256": "13026d695ad463db595222721fa10a3a4ebcf64aa79e207417a7d0946bfebe85"
+      },
+      "after": {
+        "bytes": 17855,
+        "sha256": "215be85db79f92b47a2db2421c8e42c51525d39a7f27d6344ad9794464531f52"
+      }
+    },
+    {
+      "file": "手机删除记录.json",
+      "before": {
+        "bytes": 5975,
+        "sha256": "2793d4c2e225a35344f0cea1a64ab7f32df5026ad2e210710d499dbab4cd9363"
+      },
+      "after": {
+        "bytes": 6827,
+        "sha256": "e067d5b911619e1bebe03d7d19dc1022036e138ffccb9d75c6041f34c62fc934"
+      }
+    },
+    {
+      "file": "手机课堂记录/831讲课框架.md",
+      "before": {
+        "bytes": 13134,
+        "sha256": "19f5fd9185dcfcdd9ea62d265fdea7e9f19474b8c06ea7c4e6122f779aeef813"
+      },
+      "after": {
+        "bytes": 14480,
+        "sha256": "c3cfd049d67ad32d8f96f0033666357b2017ba961a6b82996a129da70108471f"
+      }
+    },
+    {
+      "file": "手机课堂记录/方法调整/第12轮接手说明.md",
+      "before": {
+        "bytes": 11599,
+        "sha256": "e1cc99a1ac1fe661aa6864b12eafb7a1766684b24dd5f254d1ed45cc9ab78ecb"
+      },
+      "after": {
+        "bytes": 13927,
+        "sha256": "a97f1681b42e6edc485b28b7bc288f307fa30d357dedb7078faedce4dac06b48"
+      }
+    },
+    {
+      "file": "手机课堂记录/方法调整/第12轮进度.md",
+      "before": {
+        "bytes": 13205,
+        "sha256": "2ee17b85b17ec5f4bdaa588a2d39ff55c98461982badfcbbab21d6d0eedeb6ea"
+      },
+      "after": {
+        "bytes": 15533,
+        "sha256": "faca41f0221b92abfe9c1ebfcd9c2d72a21681a07c98918c3654bc474be1451c"
+      }
+    },
+    {
+      "file": "手机课堂记录/系统修改记录.md",
+      "before": {
+        "bytes": 7698,
+        "sha256": "ee00c89742426d69945a65bc18a2b1cf0581d575349421243a50d0246cd422cb"
+      },
+      "after": {
+        "bytes": 10027,
+        "sha256": "ae7d9ece234d983c73393002ac120f8ccd00a99a6ba753f39b8f3bbddb53faf3"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+      "before": {
+        "bytes": 2288,
+        "sha256": "b5463c90c073f580e05b6cf3cdb73c66afd7c962c6f6e75628e71e2e11474cbb"
+      },
+      "after": {
+        "bytes": 4157,
+        "sha256": "99f15949ad7c502334e099c3059689a0bd775c8ee64fb592d6c0bfb5439c67a5"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+      "before": {
+        "bytes": 58141,
+        "sha256": "ab4559f734c62337dab821106e51860b8e3db4b5518b2bf80b51e43d9a2b69b0"
+      },
+      "after": {
+        "bytes": 73315,
+        "sha256": "fdbbb08f0b13288d06d9eba9bf14aa2043ca474d242e3083c907aa31952b7e6d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "before": {
+        "bytes": 39516,
+        "sha256": "b6168f80de6f3b4b315efd51256116a0aeb644ee5e2dc03f44dbab40789c5493"
+      },
+      "after": {
+        "bytes": 45598,
+        "sha256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/本轮交付与证据.md",
+      "before": {
+        "bytes": 18722,
+        "sha256": "60df9330c4e54c9b7c5f88027b6d3b60222cf223151c3fbdfd0b68591b2ba2e2"
+      },
+      "after": {
+        "bytes": 21051,
+        "sha256": "b717452667697b15771bb90ab0d98293c4a40e18447dc7e43f74e84fc19ead95"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段2/准入回放-段2改前.json",
+      "before": {
+        "bytes": 1382176,
+        "sha256": "64233826270b3ebc6a74ca61efc4d7455a36924aecaa55bf90b19f9efd9d80c8"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段3/准入回放-段3改前.json",
+      "before": {
+        "bytes": 1382176,
+        "sha256": "64233826270b3ebc6a74ca61efc4d7455a36924aecaa55bf90b19f9efd9d80c8"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段4/保真改前摘要.json",
+      "before": {
+        "bytes": 190571,
+        "sha256": "df21e5fe026134bbfee3b9f029c9a68a602538720e89e8063addff4d3aff2f59"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段4/准入回放-段4改前.json",
+      "before": {
+        "bytes": 1382176,
+        "sha256": "64233826270b3ebc6a74ca61efc4d7455a36924aecaa55bf90b19f9efd9d80c8"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段4/配置误重绑拦截回执.json",
+      "before": {
+        "bytes": 3158414,
+        "sha256": "7cd66ca0a368cb9b5ff857d140c0c3b89680c4c6f1e39d62960e1715b7c0500c"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段5/保真改前摘要.json",
+      "before": {
+        "bytes": 190571,
+        "sha256": "97e9b5023cb0b5745b7933626a9a94522d6044259ea6e6b12f4113d0552e785c"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段5/准入回放-段5改前.json",
+      "before": {
+        "bytes": 1382176,
+        "sha256": "64233826270b3ebc6a74ca61efc4d7455a36924aecaa55bf90b19f9efd9d80c8"
+      },
+      "after": null
+    },
+    {
+      "file": "方案/课堂执行/182范围自适应复验执行.json",
+      "before": {
+        "bytes": 11593940,
+        "sha256": "429e8357ccc1ea585ff86a4037d074c75995fb0d8782403453fa4c86ebdc2b88"
+      },
+      "after": {
+        "bytes": 11593940,
+        "sha256": "01bf581be563f144c977d9dc7d698dd171d0055e51f7e22cba1e686c301efc02"
+      }
+    },
+    {
+      "file": "方案/课堂执行/R5当前升级准入.json",
+      "before": {
+        "bytes": 194546,
+        "sha256": "07749e46a1cb8655b388590a97301147532cf42611514f61217cfaa1145d0596"
+      },
+      "after": {
+        "bytes": 223320,
+        "sha256": "ad8eaa46768bf54caede4a5315e33bfc8d3e0d7870bd3549b93a04965bbc2c9a"
+      }
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "before": {
+        "bytes": 18604562,
+        "sha256": "84cd36ae5d706ee89ef44e9d76dc821a9d60556dc28b49e403db6b1332a2ac29"
+      },
+      "after": {
+        "bytes": 18893516,
+        "sha256": "30854516e09880370dd271d5261f79e1b9fb0beec3a9530a4e8bb0281bb26a2c"
+      }
+    },
+    {
+      "file": "方案/课堂执行/第12轮教师优先级/分值优先级表.json",
+      "before": {
+        "bytes": 385109,
+        "sha256": "fd34fc6471ceb3df49985f008c9b40de3815389bc30e44645032790f3bd64888"
+      },
+      "after": {
+        "bytes": 385109,
+        "sha256": "04b39a755e09cb315b56965b8d16ba7be00a5fae864ff63753bee34fb9e5f862"
+      }
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/教师问题与预防表.json",
+      "before": {
+        "bytes": 969105,
+        "sha256": "f7bcd1f75b65f2e5b5bae1dd39e2d704d47c8f4be63538e36915e1c7d76b2138"
+      },
+      "after": {
+        "bytes": 969105,
+        "sha256": "070ff4d17fde98300f2c3a30893c5316e42a785452e00ebdaf10c448c76cc029"
+      }
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/用户卡点逐条关联与预防.json",
+      "before": {
+        "bytes": 181158,
+        "sha256": "3b1863ed09dd883f500932cbf1e516acd3cf02e84d88eb310a6284b06f98c65b"
+      },
+      "after": {
+        "bytes": 181158,
+        "sha256": "701113109659f2e6caf9e8d4e72e02766f55c8e31b531947dd320b4529d8d827"
+      }
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/系统问题与预防表.json",
+      "before": {
+        "bytes": 794680,
+        "sha256": "0674afb6cc83342415a9bc51f23ae681735ed17059439708b430630fb574f1ac"
+      },
+      "after": {
+        "bytes": 794680,
+        "sha256": "b477e90da128ce4ce9aa991901dbf56bf86ed0733b35d6b5189617411b8200ad"
+      }
+    },
+    {
+      "file": "资料/教学备课/R10教学接续/CES与嵌套成本.json",
+      "before": {
+        "bytes": 45449,
+        "sha256": "a035e0005cc2ce10b845d3910a7fef407c34a2f1a45d4f8cf28755e582ffc11e"
+      },
+      "after": {
+        "bytes": 63235,
+        "sha256": "55ca24887768b0a19f75f8e10b2d7ab70d9e8232b2f60cd7d573eb93713c0167"
+      }
+    },
+    {
+      "file": "资料/教学备课/R10教学接续/共同最早原因补救.json",
+      "before": {
+        "bytes": 59574,
+        "sha256": "7587e260a69dbca8c418a83ab32308d127585b57a3482b085f1dcca03dddef05"
+      },
+      "after": {
+        "bytes": 63294,
+        "sha256": "8be439a4260d9249bf5ed763250ce18efa634d7d55961e0dcb8ec9cef51e2838"
+      }
+    },
+    {
+      "file": "资料/教学备课/R11条件深化/十单元条件深化.json",
+      "before": {
+        "bytes": 351896,
+        "sha256": "5d0e1b8c765b97ad133c78178017f962955ced0190bf00ab3b8b8333e9886def"
+      },
+      "after": {
+        "bytes": 351896,
+        "sha256": "b79ad23dbc3cb13f514c1718baf495799ecc16c67984bb8595e3c62b7c2ed4a0"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+      "before": {
+        "bytes": 105593,
+        "sha256": "fa91bacd368c1d7788888a8a435380df018d66aabe9a1b4c303b9f2f2a4db1c7"
+      },
+      "after": {
+        "bytes": 106361,
+        "sha256": "fdb12aa4d07991012ac394b52107597b234638512a17a4c959582fe27242d3af"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "before": {
+        "bytes": 74365,
+        "sha256": "f343c0671d9c185958a2ffb9f49c68c8ab279f33ef5affdb751418fab964b457"
+      },
+      "after": {
+        "bytes": 81191,
+        "sha256": "262addfe74c89de2c5fb81aae1e12ddef5148d88cb355d3d4f984751b1b67cb1"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "before": {
+        "bytes": 215262,
+        "sha256": "727fbe1f1469205c995db17e12045b1b1b797038d36a5f21b5cfc8bd4cc79279"
+      },
+      "after": {
+        "bytes": 219559,
+        "sha256": "eb4d7e26eb1b97b66f2fa327461b4013c20927d15b56c86fc9f1a51952a024bf"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/155范围候选执行路由.json",
+      "before": {
+        "bytes": 2890979,
+        "sha256": "858b32dd2654fbbc4cd2d7ec70aa8c92df08f4e4eaa04187536bc66a9cee547d"
+      },
+      "after": {
+        "bytes": 2890979,
+        "sha256": "ae9137d5c0a5167650ef3f71e77d3ea347254e46672935101c57af17a7913105"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/182范围执行路由.json",
+      "before": {
+        "bytes": 1598833,
+        "sha256": "a9b37cde2c2246af2c95e7f8778f19953c89ed3c8b2fb6434ac00395904546c2"
+      },
+      "after": {
+        "bytes": 1598833,
+        "sha256": "83a5005b3b5b0998f886bc215dce65fa7a30061d8ce4872bb909a4c1644da44e"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/七项未直接二测输出的代表关系R5.json",
+      "before": {
+        "bytes": 10445,
+        "sha256": "bbafae4a91cf88b163d6d4a538034291ff5dd29ab4dc91b9c54d33a673b666bc"
+      },
+      "after": {
+        "bytes": 10445,
+        "sha256": "32b7fb42e76ccdeb37696f0218595937619ba9533b884a7906ef46c78dac501b"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+      "before": {
+        "bytes": 123152,
+        "sha256": "60af6a51872c98d5617c697783cb9fa089b4ca9ed744a086a594c94568a42288"
+      },
+      "after": {
+        "bytes": 124615,
+        "sha256": "c37dce3b765eb19f28a1d0503b371c5e7d2d13cf8466ab7f3c159bc0b5f078d4"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/具体回补/D30-IS-TAX-WHOLE.json",
+      "before": {
+        "bytes": 8319,
+        "sha256": "423cd0bc1a9bed6ba0ea33543806de305b2c777998d522a896e7eebfd985b111"
+      },
+      "after": {
+        "bytes": 8319,
+        "sha256": "a17b4f08b5f97429e51326d9eb849e182ca855fbb16d245a9cb841833a77fa6e"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/具体回补/W-M02-L06-hx.json",
+      "before": {
+        "bytes": 6375,
+        "sha256": "960d95bb528e156f08f4dc1bba8f280f543a3e3fbe9aa02faa006aec8f6861e5"
+      },
+      "after": {
+        "bytes": 7977,
+        "sha256": "47f5340a081efe5bd20d0a59ec56916c53684a6e3d6ac6b8127a1411c4e5a1e4"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/具体回补/W-M03-L04-insurance-cashflow.json",
+      "before": {
+        "bytes": 4304,
+        "sha256": "dece1259fea7f4dc0e67cd7cf5156c5d7f505ff4ccf8174544fc66285ffa057c"
+      },
+      "after": {
+        "bytes": 5984,
+        "sha256": "8789c4e018d6bbf2e4eada76206634d4d17ea296ec41d884fa1ae6392e038cc6"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/分层复验任务与逐问路由.json",
+      "before": {
+        "bytes": 2788458,
+        "sha256": "4494d6d8dd1e724bc3301a5ccadee76425ee2da2761a70e9283c0ae6669bdac7"
+      },
+      "after": {
+        "bytes": 2788458,
+        "sha256": "81cfb5e6e97543bf2c8260c8056763ca6704b7dd9c1f9993a57563fbc4839ea9"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+      "before": {
+        "bytes": 52493,
+        "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17"
+      },
+      "after": {
+        "bytes": 111082,
+        "sha256": "f7b3065402ce1db9b3d90c47602698d8c8ebd3867cb91bd84cc60e14adf8dd0c"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "before": {
+        "bytes": 189328,
+        "sha256": "a18e0bdd40d48cafdd70cc0dc65efe6278c5aa28f19c9e9b903b2b23032e2566"
+      },
+      "after": {
+        "bytes": 192765,
+        "sha256": "47e9773de018dbfdce9d21f9fa89cb50c6c9adabd8b09a84221e721b19dca972"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+      "before": {
+        "bytes": 681355,
+        "sha256": "8c9446ad7f60f6e7caf6c6559bc97651deeb1060b4155df7e0bef2b028f4a3ca"
+      },
+      "after": {
+        "bytes": 711410,
+        "sha256": "a0a7cfd8e2ac784dd6c1312c3377a0c2a15e937d99351288abdc6deeebc80c9f"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "before": {
+        "bytes": 18604562,
+        "sha256": "84cd36ae5d706ee89ef44e9d76dc821a9d60556dc28b49e403db6b1332a2ac29"
+      },
+      "after": {
+        "bytes": 18893516,
+        "sha256": "30854516e09880370dd271d5261f79e1b9fb0beec3a9530a4e8bb0281bb26a2c"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/逐日学生净题分组.json",
+      "before": {
+        "bytes": 936714,
+        "sha256": "fafabe7c30a89d3364b08f98296e89e3884dfe05fc5bf57399e3712eeedb5abc"
+      },
+      "after": {
+        "bytes": 1017025,
+        "sha256": "66aa576604dcab87be0ff5507322e666c1ce8c2e11ca372850338f640349a69a"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "before": {
+        "bytes": 2272441,
+        "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083"
+      },
+      "after": {
+        "bytes": 2372490,
+        "sha256": "68c49a93597af77cb7295455bf81a5cb41099a17688f7ca42b9da32e043f23ff"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+      "before": {
+        "bytes": 74389,
+        "sha256": "63fae4b1ebd0f56d86fd9965c619391571962fd88c06e64ccf0d2c2a40122f4d"
+      },
+      "after": {
+        "bytes": 83114,
+        "sha256": "bc9dd1bbe759f1225c6e3dea1dc81728e6d253397318cdff3648466745003133"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5必要共同课/宏观基础逐轮产物与核验.json",
+      "before": {
+        "bytes": 37528,
+        "sha256": "21a0fb0db00ece91f51111cd3a4e5d6aa8d435d556e02c2a3642bdaafc68db36"
+      },
+      "after": {
+        "bytes": 37528,
+        "sha256": "a0b686cf6fd5539c69b7bc4ee1ad0e5f29a13c803ef672b77f99ee6ab89e0d78"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5必要共同课/微观宏观逐轮产物与核验.json",
+      "before": {
+        "bytes": 95057,
+        "sha256": "558c1e4adf43242f4fee6e40e768a14911a66728ed073c12aeacd18c2180590e"
+      },
+      "after": {
+        "bytes": 95057,
+        "sha256": "220bc077e2a44f9015882257a17ab5bb0a0529b99ee6f18cee6445d82bff212a"
+      }
+    },
+    {
+      "file": "资料/教学备课/R6完整复验/48范围完整任务.json",
+      "before": {
+        "bytes": 441867,
+        "sha256": "6a48a4b084004435439f3d3be7dabeee1f03d9691b0eacc680ffbbe25eeddb82"
+      },
+      "after": {
+        "bytes": 475941,
+        "sha256": "bd67f075153704b7207809ea232fe9b8ca0e164cd1910d7d66cc312465496fc9"
+      }
+    },
+    {
+      "file": "资料/教学备课/R8能力复验/宏观政策闭合完整报告.json",
+      "before": {
+        "bytes": 121804,
+        "sha256": "3edfb6defaaf2c9ebcfffe9814f7e3420e082475d5d5d1b60684a4cc3b730474"
+      },
+      "after": {
+        "bytes": 121804,
+        "sha256": "49faf72e7080b5dfaac85e686f3edb581aee5c36570620c466f0ac6a88285504"
+      }
+    },
+    {
+      "file": "资料/教学备课/任务类型与条件选法R5.json",
+      "before": {
+        "bytes": 977352,
+        "sha256": "800c81c231d100eb4180ffa1c6002e32b37a1f0bb0301f4610966d3b89fc9e1d"
+      },
+      "after": {
+        "bytes": 977352,
+        "sha256": "48e8d38ff52ca79927565a28e4efeb3d9d59608303484170a161d4d2f10b05ca"
+      }
+    },
+    {
+      "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+      "before": {
+        "bytes": 15152,
+        "sha256": "91adecf1a1bc4368e178bfd6d1774a62c9837915d2704e39335ef9628b44e26e"
+      },
+      "after": {
+        "bytes": 15152,
+        "sha256": "ddbfd3cb2239e05be8fcc5897a889820ab947a40d5b9de27197e35355e355439"
+      }
+    },
+    {
+      "file": "资料/教学备课/增补原问/2024宏观第一题/教师实施与核答.json",
+      "before": {
+        "bytes": 10877,
+        "sha256": "bdbb59068924b637d64da5d73f29cea00731306aa6b1583e92f0bc0db694fd7b"
+      },
+      "after": {
+        "bytes": 16209,
+        "sha256": "3dedb5437bbf12ce982b72e1e6497dafaca4e34af19e12ae087895bf9b75e10e"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观目标题源注册.json",
+      "before": {
+        "bytes": 198330,
+        "sha256": "2e4af4836adbd6eeb089f9a55eb70bd520404712db68fb282880bfe0b33e8fef"
+      },
+      "after": {
+        "bytes": 198330,
+        "sha256": "6f10642d3f5141d18dda7021cf267746d40162ef1ab4b2390181f3cf463b973d"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观课内净题面/A0-GUIDE.json",
+      "before": {
+        "bytes": 1385,
+        "sha256": "1e8f66f10c3a13f71ed878c613165ba27521aee21816e18596af0cb60f97c275"
+      },
+      "after": {
+        "bytes": 1419,
+        "sha256": "fa469c1942863608bdfea7385a87b4de2e3f65fcd3ea90bca63ff3ece024544f"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观课内净题面/A0-PRICE.json",
+      "before": {
+        "bytes": 1374,
+        "sha256": "b7619adbb1cd2ca9bb4d28fe71df65422cd6ed6865e4e56ad27e8b71c1beabb4"
+      },
+      "after": {
+        "bytes": 1408,
+        "sha256": "a68063c4a388b3adc6d32857e9426e9662433a1a22e599608adef9b8239cf901"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观课内净题面/A0-T4.json",
+      "before": {
+        "bytes": 1521,
+        "sha256": "a184a7a05beaacb9dd687599c7437db9bbab61a038335fa885c2a8318165a983"
+      },
+      "after": {
+        "bytes": 1777,
+        "sha256": "c5a476b2a8638ee5c5f1e2e2994d6bccc5c486a6de623bb76b61cc24b445017d"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观课内净题面/索引.json",
+      "before": {
+        "bytes": 5298,
+        "sha256": "6856e5abc0ffdf0b61c47dc84c4868ad18655be532fa09714fae814d9d9de628"
+      },
+      "after": {
+        "bytes": 5298,
+        "sha256": "2abc84478c0c909549e106d4ac4a17192f6c2ae7339987113077c210335961bc"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观课程实施候选.json",
+      "before": {
+        "bytes": 3166342,
+        "sha256": "1e49950f05d82017db0a202625eafc0ca2bd61c516858eacdd385246561d4cfb"
+      },
+      "after": {
+        "bytes": 3228861,
+        "sha256": "afd7f430ed22016844d17a531c335eda6da01e5ec4c5d8f0bafe810cf46b7f7d"
+      }
+    },
+    {
+      "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
+      "before": {
+        "bytes": 34426,
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec"
+      },
+      "after": {
+        "bytes": 34460,
+        "sha256": "487c7da214a5d5cf18a099c5d3450f4b4b5de2399c9543ffcf475d029e464515"
+      }
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "before": {
+        "bytes": 5911805,
+        "sha256": "834dbdf48c84d9dea4fa086d469e881b95029252a7ab805a9dbbc2a5e06e4e57"
+      },
+      "after": {
+        "bytes": 5977246,
+        "sha256": "8387bd324a66f5c892a3cb4abb551203911197a744f3768f15cf6e0babb6669c"
+      }
+    },
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "before": {
+        "bytes": 5336622,
+        "sha256": "d82dd2feb1a580f0535ab5b5eff7a97cd9d02bcc88d5ffe390518f2ab63cdf7a"
+      },
+      "after": {
+        "bytes": 5336622,
+        "sha256": "43d26568633dd5c01a0b90e83ec9c7764fbbe0b565bf46ed6571be1ad688cb96"
+      }
+    },
+    {
+      "file": "资料/教学备课/教材目录当前教学边界R5.json",
+      "before": {
+        "bytes": 2134387,
+        "sha256": "0922ecfd4eae2637a8afa5ba5e9fcdde195a9654a6ef252f682be2158905e8a2"
+      },
+      "after": {
+        "bytes": 2134387,
+        "sha256": "8e7a12e6951c69695be6b0772633e3f3772bc60df8a682ebcd6e8c475831fb7d"
+      }
+    },
+    {
+      "file": "资料/教学备课/本期教学覆盖与资源边界R5.json",
+      "before": {
+        "bytes": 746082,
+        "sha256": "624830a8a31bd283215beb8a14451fcf74ab5be3437450209444c42ecb3e8d17"
+      },
+      "after": {
+        "bytes": 746815,
+        "sha256": "7f391e7193ed6758c3ccfd414cbf37849157d33a5bd13a03a85ad74379623b1d"
+      }
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "before": {
+        "bytes": 1361781,
+        "sha256": "b4c32643ba5852474a188f50a19c900358c0e62964a4afd94ca03fa63d592bd9"
+      },
+      "after": {
+        "bytes": 1567605,
+        "sha256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第01天.md",
+      "before": {
+        "bytes": 80346,
+        "sha256": "07d3757ff71bf42cb568b5b9a43e599ae3105a706287b5f7970517cc591edca9"
+      },
+      "after": {
+        "bytes": 84765,
+        "sha256": "081d9fd6799cce29f2d48a887ec99ccd72241ebfceb12c3f5e1a8339301fd340"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第02天.md",
+      "before": {
+        "bytes": 82577,
+        "sha256": "6d04ecc33f8948832c778748bd274bcb580544e2401a684f1ad9bc8c1244c869"
+      },
+      "after": {
+        "bytes": 86669,
+        "sha256": "08c124ef5ea8e0b0f47518fe02c816e1dd435ec269ef8afb96ee22a2d84ed8bb"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第03天.md",
+      "before": {
+        "bytes": 98793,
+        "sha256": "0fa765f7d9ca19b2a6b5e581aa5f86f5d4eb963c2ee871b28f35ab57623a4705"
+      },
+      "after": {
+        "bytes": 105706,
+        "sha256": "bd2324958cdcb7419573c858c1923f2094b09eb109fc874b1f9ffe45173fa346"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第04天.md",
+      "before": {
+        "bytes": 83612,
+        "sha256": "99614b30df7859e41d636230ae20237aee5899c6f8dd8cc18b07f7bdf98e5b4f"
+      },
+      "after": {
+        "bytes": 93951,
+        "sha256": "fccc4246543efca2880914a30166213639cd2eff8098ddaef20ee87f45fddaa6"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第05天.md",
+      "before": {
+        "bytes": 70226,
+        "sha256": "e333cadc5bd6fd0dbe89e4aaab75efdf32300fb90d6cd21ff0b274331941eaa0"
+      },
+      "after": {
+        "bytes": 87431,
+        "sha256": "9225481f5d0d78b4acef214d584dc17fdaa72728fb95f9955ee2abd339c9cf00"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第06天.md",
+      "before": {
+        "bytes": 89412,
+        "sha256": "23a20bf818339f40324649a5e66af9e3f8255360abbece2612542d86d2d6865d"
+      },
+      "after": {
+        "bytes": 100228,
+        "sha256": "eb9d2feddc10b02ac568e2a82ae7aa14f10b43eb8dc3b75e2cc90cecb5f773e8"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第07天.md",
+      "before": {
+        "bytes": 83853,
+        "sha256": "2af3c893b49116e58deb981b96e60a1e9aa16e16a55588729b3ba51b21195364"
+      },
+      "after": {
+        "bytes": 88528,
+        "sha256": "80b355b165a10adf2fa2b2f97b26a4c85ee4717488d4e0c64501e33a722cc50a"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第09天.md",
+      "before": {
+        "bytes": 63486,
+        "sha256": "5d7251271cd96232a19209f738303552538f3096a4bfeefc2286235f65f5d0e8"
+      },
+      "after": {
+        "bytes": 63821,
+        "sha256": "60a475128e52787d418ce1c5ee8ef9c2e4e34ca3627a88b344df7d25618c8e9f"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第16天.md",
+      "before": {
+        "bytes": 56212,
+        "sha256": "316834b5cd993a253d521c3e68ff08a44a82da641b31f5520c16db8b6b06160f"
+      },
+      "after": {
+        "bytes": 56352,
+        "sha256": "ce722ccaa8a5dd390a9365f1e487edabcbb11721dc804c7646713e1be4b15a6c"
+      }
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第18天.md",
+      "before": {
+        "bytes": 61228,
+        "sha256": "87bcd990406b7e9380fee19f9273901fc2fee4770d6af3fce85a336049bd651c"
+      },
+      "after": {
+        "bytes": 61306,
+        "sha256": "8b69047bd8fd9bd6cb20131b9ec240b63d4a424d70467171ceb71de0a1ef4165"
+      }
+    },
+    {
+      "file": "逐日正文精确来源与段落映射.json",
+      "before": {
+        "bytes": 3363475,
+        "sha256": "6d29832c45fb07887850b25e58c09e5c29700c778a9044a15b70bbdc1390b227"
+      },
+      "after": {
+        "bytes": 3363225,
+        "sha256": "e56e605afd2682db1bd8e56a97a928d1d8910a85b13b6bc0872bd2820287ce07"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段2/准入回放-段2改前.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 36894,
+        "sha256": "6d8a4d563f9916d0ef3f9a6cb88bd99d681f7f2a82f0e72550a8ee1c567815a4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段3/准入回放-段3改前.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 36894,
+        "sha256": "6d8a4d563f9916d0ef3f9a6cb88bd99d681f7f2a82f0e72550a8ee1c567815a4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段4/保真改前摘要.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 22349,
+        "sha256": "13495347ba23b8ad78f28eb5416529a44d244d5e3ecc271c45f875d2e6c12f40"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段4/准入回放-段4改前.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 36894,
+        "sha256": "6d8a4d563f9916d0ef3f9a6cb88bd99d681f7f2a82f0e72550a8ee1c567815a4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段4/配置误重绑拦截回执.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 57148,
+        "sha256": "05a7ed9fa32043df3e76303b8227b76478a6558e9a056e3e787538c5eeb55535"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段5/保真改前摘要.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 22351,
+        "sha256": "0ecba126b73f0accc2759458a71c80d3bf35d36ea1c11c42f83af6de339f4461"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段5/准入回放-段5改前.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 36894,
+        "sha256": "6d8a4d563f9916d0ef3f9a6cb88bd99d681f7f2a82f0e72550a8ee1c567815a4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/README.md",
+      "before": null,
+      "after": {
+        "bytes": 4785,
+        "sha256": "7eadefb683bad8e1596dd3a6a134ca7eca88bf3f07d518ab6562d2697e46c44b"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/内容非作者审查汇总.json",
+      "before": null,
+      "after": {
+        "bytes": 20444,
+        "sha256": "008f7a041aa9074236ad24066eee9e0acfff888131865461438841169de9ec24"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/冷档案实际迁移.json",
+      "before": null,
+      "after": {
+        "bytes": 3470,
+        "sha256": "227690c8572c9915cd0120ff9285c3667485e568e2cb50f1abc9184e54a4c695"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/冷档案索引.json",
+      "before": null,
+      "after": {
+        "bytes": 8827,
+        "sha256": "1e2edb2b2293df31a22ec3ce46403e1bfbd0249d79be201f170f350de07fedc6"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-01/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 2214,
+        "sha256": "ee207a95c0c366250da1672a1d5bad86957e23b7f7d6ae8494b13d8b927f32e2"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-02/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 946,
+        "sha256": "f4c9757b6938580c84451f1cd8020991b9308c25702ead87ccd49da13290a6fe"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-03/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 782,
+        "sha256": "48dddd326ca67e6819d0875dc94f08a8cf8b686fc6a0d7b8e7be96522fa750a0"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-04a/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 6888,
+        "sha256": "4f2bd7b50acd89f6f1a770b630512c16f0e626e55f1797e41e069704efa007c0"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-04b/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 4545,
+        "sha256": "9429b1beccde1d74dfc993385e327bfe0f76cb365c57d33d2063c2c090558032"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-04c/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 4399,
+        "sha256": "160223fa802225298077e4f6fd5b4d0530fab369556d1d5c624f0c5097dc1a87"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-05/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 2497,
+        "sha256": "0c4aeeca1fec45f532c6de6c0a7be8124a56e2fe2878dccd3fb8280c3ede6ade"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-06/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 1093,
+        "sha256": "89bed580135f94158970901be225baaed799de26b1a7c913bdd61b0507da71e5"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/实施读回/live-install-07/actual-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 1182,
+        "sha256": "457622f70b5257daa071c1b931e4b856ff1b902cd7ee0557a25163a28d7d61ea"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/bounded55-final-v2-non-author-review.json",
+      "before": null,
+      "after": {
+        "bytes": 33522,
+        "sha256": "5e487ea001520c5be6f5ccb56efecd260a4bdf7233e23f6dc05a5b7c352a639c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/exit13-non-author-review.json",
+      "before": null,
+      "after": {
+        "bytes": 12169,
+        "sha256": "abe75fe8432eef5d65ec6e650b1532bb001ddc5a4c218e0086eaf33a35ab7c69"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/format56-exact-false-positive-allowlist.json",
+      "before": null,
+      "after": {
+        "bytes": 7698,
+        "sha256": "2c0cff1e435da2deb15641d51df21fcd59348810b507661440cc1deebb8a8949"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/format56-semantic-dispositions.json",
+      "before": null,
+      "after": {
+        "bytes": 432398,
+        "sha256": "ec1ecaf3af7e8d16594e0987c9ac06a49cc7ccfb044fab5114330f0b4e58c205"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/independent-fixture-result.json",
+      "before": null,
+      "after": {
+        "bytes": 28052,
+        "sha256": "0ea08f304fc48ea333209652fa53602f6c48bb4d75cac08bee168a6f63b76d01"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/named11-non-author-review.json",
+      "before": null,
+      "after": {
+        "bytes": 9062,
+        "sha256": "b376c7b7e956b620114e63f5bf607565ba4c85884b863c17563e6f7401b9fd43"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/named20-non-author-review.json",
+      "before": null,
+      "after": {
+        "bytes": 15201,
+        "sha256": "da9e38d76a45f8680b7f5d31b5c561a875f28e86d7bd2b75b12becbfb2300ad4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/non-author-content-review.json",
+      "before": null,
+      "after": {
+        "bytes": 67229,
+        "sha256": "5cbb958d9a40579b098943c670165f0cb9caee4d8d3ceb5f90285e883638f441"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/review-freeze.json",
+      "before": null,
+      "after": {
+        "bytes": 815,
+        "sha256": "86f8ea54d08c8e6e68f0a6b2d842fc1226b4c58b55224c446758d8249830d835"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-checkpoint-answers/twelve-dormant-branches.json",
+      "before": null,
+      "after": {
+        "bytes": 3553,
+        "sha256": "029c3f0fabefa03b02c709a0df021d416a110edc548ec79c5cd86f02bbb94f99"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/baseline-snapshot-note-review.json",
+      "before": null,
+      "after": {
+        "bytes": 2308,
+        "sha256": "dc7145fdf8713be24b260a3f1c1359de59754f47b85726b0d3f8f7a56bb707d2"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/canonical35-final-v3-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 601,
+        "sha256": "8691fccd65c41d4e4741911b7fb857d8b3154382d15d56018c492a1710acaddf"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/canonical35-final-v3-review.json",
+      "before": null,
+      "after": {
+        "bytes": 40968,
+        "sha256": "9ca592bf59646af2ad849241b69be8d8ac93f7b0cb903ec55dfd9ee92cb93c36"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/cold-seven-independent-identity.json",
+      "before": null,
+      "after": {
+        "bytes": 4149,
+        "sha256": "44c44cb696cbc001376210653b885be83743507d6fc898f58251d5434eaf99d9"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-final-own-fixture.json",
+      "before": null,
+      "after": {
+        "bytes": 1191,
+        "sha256": "3c93aa72bc354e958800122fc5922096d559bbf20e3b68efaf16ac722e0d3865"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-generator-code-review.json",
+      "before": null,
+      "after": {
+        "bytes": 1210,
+        "sha256": "d00834e45d4d30a257528ff45c90a4ab17704f93bf232608e34bc643d798aed0"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-generator-final-v2-mechanism-review.json",
+      "before": null,
+      "after": {
+        "bytes": 2411,
+        "sha256": "b0b5bdd122d40b36eab3a86573f73c9df109ffafe0aaf8d0d650b162a7c4ae85"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-generator-final-v3-mechanism-review.json",
+      "before": null,
+      "after": {
+        "bytes": 2928,
+        "sha256": "a47a26e7d377e7f5eafab3404770011c523156420ce200376b95d6606bd7cb73"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-stable-own-fixture.json",
+      "before": null,
+      "after": {
+        "bytes": 1191,
+        "sha256": "029edb1c97f764198f5b516c04c639a35fd3b16075f1dc6fd889d29135c4a0bd"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-v2-own-fixture.json",
+      "before": null,
+      "after": {
+        "bytes": 1191,
+        "sha256": "60aa015dacbf55864dd34591caebfd49162f95ab4fcfe9889aa006ed3e076469"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-binding-v3-own-fixture.json",
+      "before": null,
+      "after": {
+        "bytes": 1191,
+        "sha256": "c64eb64c05be5343a37889559faa192f6ff6349173b114ef4ded031fa8cd22be"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-bindings-final-plan-review.json",
+      "before": null,
+      "after": {
+        "bytes": 3362,
+        "sha256": "9c13a01a8bc49b13a3cd962b3ba520c5b43c0bc528cb16802bcb6125e5d7be2d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-bindings-final-vs-stable-delta-proof.json",
+      "before": null,
+      "after": {
+        "bytes": 399349,
+        "sha256": "ae93a6b8a3cf27695d00014eca85a2676c42744add83016c1e74549ecc51eefd"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/current-bindings-stable-final-review.json",
+      "before": null,
+      "after": {
+        "bytes": 9607,
+        "sha256": "3418f120990adabce3cdb2f3b9e089aa56417789a3c3b608523ba72386c89de9"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-approved-stage-mount-review.json",
+      "before": null,
+      "after": {
+        "bytes": 10453,
+        "sha256": "505f22962a15b113285b9eaf4fa3ca5e652e1a4c1bf6e2a46dad98c700553579"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-batch-a.final-v4.review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 560,
+        "sha256": "d8b5d62eaf8e1ac3c6e5f248cbbfd18c4ca4768531167dc0b29db65bde4e4f75"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-batch-a.final-v4.review.json",
+      "before": null,
+      "after": {
+        "bytes": 7656,
+        "sha256": "02763b83616c00c23b1ec377d43fb79fd3a4f5aabac8221b915db53d3dda1a91"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-batch-b.final-v3.review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 672,
+        "sha256": "ca8ff51742ef5ed5eae0666a8f06410cb5a6812e2c2a04fe3b6b2b9dd7c82122"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-batch-b.final-v3.review.json",
+      "before": null,
+      "after": {
+        "bytes": 2329,
+        "sha256": "0a7cf6e8028d2dd0e9e5c6d7d5dc323ebb1a5c7110089d4ba3f3368e19bf786d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-batch-c.final-v2.review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 560,
+        "sha256": "c12432b299618e772257874f380d4f72ba1f733f210a11b341f27611a54cd2c8"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-batch-c.final-v2.review.json",
+      "before": null,
+      "after": {
+        "bytes": 5728,
+        "sha256": "096f09f1e468228de8031b354a18683dba7c23c44003581d8bc82ca6de7adc89"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/d8-root-adopted-input-identity-review.json",
+      "before": null,
+      "after": {
+        "bytes": 10394,
+        "sha256": "df2fe75dbeb6160f40e2ecb469ae46d5542aa62412ee4d9d48df9e9b99fae190"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/firstweek-pure-current-projection-review.json",
+      "before": null,
+      "after": {
+        "bytes": 139025,
+        "sha256": "9b5a287ade150d7909d6853c0cab3b6f73cef2678e4d3eec448362d292e91a75"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/fraction-groups-json39-final-v3-review.json",
+      "before": null,
+      "after": {
+        "bytes": 42555,
+        "sha256": "cbccc3f92e173a919b0b912222a93b48726fe7caa5eaef752a865228d9dd28bf"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/fraction-tool-final-v2-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 563,
+        "sha256": "9ce84512181e7526a876f9a672b058fc671a79f6bfa0018a38d3ca25890ae00c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/fraction-tool-final-v2-review.json",
+      "before": null,
+      "after": {
+        "bytes": 3631,
+        "sha256": "dccac8e2e0df73aa1454133ebc65db94d1ff881e7b05c1b3770cd2603595fc99"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/framework-content-mount-projection-final-review.json",
+      "before": null,
+      "after": {
+        "bytes": 6482,
+        "sha256": "51e3059cc5a1e0ff0a12ab1e6e70f412fbda8869347712ee242a9d049b45ef2c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/framework-final-own-fixture.json",
+      "before": null,
+      "after": {
+        "bytes": 20641,
+        "sha256": "aa2473182f26493c660673b38cabf9c56972e343649fccdd197960307260c302"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/framework-student-actual-projection-failures.json",
+      "before": null,
+      "after": {
+        "bytes": 218,
+        "sha256": "58457f537238e88ea523984b6105d256dbaf03d58cfc9bf80cf254340bf117a4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/framework-student-display-final-v3-review.json",
+      "before": null,
+      "after": {
+        "bytes": 27585,
+        "sha256": "065ba18e45fe1510ca33178399c66b7742c77932c0b2a98bfd2658ee9a984f1c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/framework-student-display-final-v4-review.json",
+      "before": null,
+      "after": {
+        "bytes": 29537,
+        "sha256": "1b766d50e3af797b7ac54c01dbcc767ba64a76de0ae7a187b17e31f05a7a8012"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/guide-final-v3-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 595,
+        "sha256": "43b3e096b9d5db0a79a0eb9aa15bf73a090dbaf629f6dbec8bb0974d88ea4fbf"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/guide-final-v3-review.json",
+      "before": null,
+      "after": {
+        "bytes": 364116,
+        "sha256": "32eb71f6111aa2adc479c800c398fc0f0971bce6d88f8fd92a9c6e0360484c2d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/last-week1-two-sources-final-v3-review.json",
+      "before": null,
+      "after": {
+        "bytes": 12340,
+        "sha256": "e809ea82a8a0e57c8befe3fb9a1327053489d52c8a2dd7c444b9fedb1ef9b850"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/math-final-v2-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 666,
+        "sha256": "95436272d8667ac53e275a7ae66f32035e28453c6b8c68468affdb395bba69be"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/math-final-v2-review.json",
+      "before": null,
+      "after": {
+        "bytes": 42761,
+        "sha256": "debb1989055b825fc9246668b1532c50ba675d50f05a3b927641a2e6dda65ace"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/math-private-mount-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 559,
+        "sha256": "8d68bb0e080c8d81e4a938280cbc6e825994e5548911e1b89dd333e899f7b2f8"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/math-private-mount-review.json",
+      "before": null,
+      "after": {
+        "bytes": 11710,
+        "sha256": "bddebfd82fff23e9fa8e5677560ebc6f8adbd9d19b39445e65dfbcc59e15ed40"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/method-71-final-v2-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 559,
+        "sha256": "01ba24577c4ec55595534216c5cae47c715979fc4a227725473e473fd3e11e56"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/method-71-final-v2-review.json",
+      "before": null,
+      "after": {
+        "bytes": 60233,
+        "sha256": "500bbf0cfe9abd03a17bb090e6cf11f9017acf8b7a699bb3ca7564894d68e6b8"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/method-71-ref-readback.json",
+      "before": null,
+      "after": {
+        "bytes": 115080,
+        "sha256": "868f00760314d1b9f8a5261019be06c08ec7194aa222179717339270b45d0305"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/oneclick-bundle-independent.json",
+      "before": null,
+      "after": {
+        "bytes": 2872,
+        "sha256": "ea226c455d7d5ac4a977c6c5cdf4db9e542bb4dbda687aff6f736af600a72a97"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/oneclick-cold-seven-final-review.json",
+      "before": null,
+      "after": {
+        "bytes": 5307,
+        "sha256": "fb05f42ec75c58990bd269b7693d54a4117eb00dcc81c170b6f45c920f0ebd90"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/oneclick-own-unit-fixtures.json",
+      "before": null,
+      "after": {
+        "bytes": 939,
+        "sha256": "d81b188c6904a40031b974062caa2a8b9f6933c7384ed9c5ba4fba6b278c05b1"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/retired-five-af-restore-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 564,
+        "sha256": "5878de72e0297ddf9fc042b6ba636676400017e178ded9f301162762cf7209f3"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/retired-five-af-restore-review.json",
+      "before": null,
+      "after": {
+        "bytes": 47646,
+        "sha256": "853e901009b6320e78959951461da20ec5d6ba2c5a29d4552bdc3bcff1c54b36"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/strict-scanner-draft-own-fixtures.json",
+      "before": null,
+      "after": {
+        "bytes": 23532,
+        "sha256": "d9cb2a804dbb56d2175db91f476e53d65a138a06cae7b8fea6da45ef54180192"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/strict-scanner-final-five-artifacts-review.json",
+      "before": null,
+      "after": {
+        "bytes": 4633,
+        "sha256": "89f237fab9880d5d97d60cc3ff576151ad58c686b2c79e49553862b44c8b85f3"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/strict-scanner-final-v2-five-artifacts-review.json",
+      "before": null,
+      "after": {
+        "bytes": 8420,
+        "sha256": "f9caa4c7a2f32cc3597daa6de5d3bcc7062115734263b3350f40824daf80cf97"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/strict-scanner-v3-wrapper-mechanism-review.json",
+      "before": null,
+      "after": {
+        "bytes": 4708,
+        "sha256": "319f26a576c92ac2a97d1d22dcb8e7104e9701ae74bf35870855b43e416b44dc"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/tool-v6-v4-own-fixtures.json",
+      "before": null,
+      "after": {
+        "bytes": 2407,
+        "sha256": "8fd4200f0125f7735b8b70a72de8483060dfb848a5e937e3adc79719e9795997"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/tool-v6-v4-review.compatibility-envelope.json",
+      "before": null,
+      "after": {
+        "bytes": 551,
+        "sha256": "3594efde907209cacf1406451fd3255a2616636f21017d9893149bfe5ed7e4c1"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/审查/sol-review/tool-v6-v4-review.json",
+      "before": null,
+      "after": {
+        "bytes": 5733,
+        "sha256": "8711372fe9197498fc59c42a657cfa9c4387351273acb53b88dfe03f1bffc63a"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/一键复现.py",
+      "before": null,
+      "after": {
+        "bytes": 13011,
+        "sha256": "cb00379b04e847838ca1999a9caf8c13c98c0f266e180352fa71655b9e37ae21"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/一键验收.py",
+      "before": null,
+      "after": {
+        "bytes": 9156,
+        "sha256": "945009e272b6e757438af805e0442493f0e11e811e770d3d517c13723b874af4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/严格学生显示核验.py",
+      "before": null,
+      "after": {
+        "bytes": 3734,
+        "sha256": "ffe833e363c2f6d671a9248487f7b19137ea61c962f1b9c95b3b26f39aad6d9f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/冻结复现预像.zip",
+      "before": null,
+      "after": {
+        "bytes": 2026272,
+        "sha256": "547d627f5d8bb3a722e02f14519987d24e30407cb356c04ec2fdb32d9dc74e05"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/复现组件清单.json",
+      "before": null,
+      "after": {
+        "bytes": 2183,
+        "sha256": "0943060ca77f95958ed67ba912b2e10dac8dec9db7948939d1e3f6363eadbb8c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/学生扫描组件.json",
+      "before": null,
+      "after": {
+        "bytes": 295,
+        "sha256": "d5bb4ab221f8a05b6c6a6005891b72b2039be85805f3e35bbfabf2df569c422f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/学生扫描逐项处置.json",
+      "before": null,
+      "after": {
+        "bytes": 217,
+        "sha256": "b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "before": null,
+      "after": {
+        "bytes": 16341,
+        "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/引用核对.py",
+      "before": null,
+      "after": {
+        "bytes": 7016,
+        "sha256": "bbab9d38c66e29db42edee0ad916af2c6fcf1e9bb3ed0ae162f8bed2738c3105"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/暂停未准入交接.md",
+      "before": null,
+      "after": {
+        "bytes": 4034,
+        "sha256": "3ef84bb3948d4247e104137a03ebbc8cc1dd4565e16b6738de48a54b1a4e8fdc"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/未采用后段/候选档案.zip",
+      "before": null,
+      "after": {
+        "bytes": 621162,
+        "sha256": "e8814b6ae9f04d4ed0a236feb05abf427b981603669e3e6ebf556f6b49e8c28b"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/未采用后段/候选档案索引.json",
+      "before": null,
+      "after": {
+        "bytes": 12284,
+        "sha256": "0623803afbba3b24acc7a4d3fbb006ea0c392c5ce4d3dcfa90a53b5259a4385f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/baseline.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 36894,
+        "sha256": "d79242f8e48c787604f9946482dea25209cd501b11c4de8f46b4db7f5e47bc36"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/invariants.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 22349,
+        "sha256": "75a1349af10a0ab18e8c252842c77a685fede35329e6128bc0b5627638e7168d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/protected-evidence.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 2414197,
+        "sha256": "222f7ddc8b00918d8647b670156047c98a4fb89f7a0a2a013cf82f7f3d770b4e"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/tracked-before.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 88329,
+        "sha256": "8872cc24df814def916bc7731597e3d036aec768592d550187b20423ba4130fc"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/framework-firstweek-md-final-readback.delta.patch.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 323599,
+        "sha256": "b65cfd15f2878c67465d4dd2f544ba3647f970cdbcb9005492c5323070c83b11"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/refs-生成当前绑定补丁.final-v2.py.gz",
+      "before": null,
+      "after": {
+        "bytes": 4141,
+        "sha256": "8003960c5e85a831dc5190470682d583b0c6046bd95156f47b5f655d281cd02c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/sol-checkpoint-answers-format56-semantic-dispositions.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 44295,
+        "sha256": "bdcbda1de445fc603cc3c8e5c25271c661458a3ca4660ae6d31567eecc97b2a2"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/sol-review-current-binding-generator-final-v2-followup-failed-review.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 1216,
+        "sha256": "902f9e57e713a821307435cb75cd1fb9b445e304118a9219c3f50b3935321ad4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/sol-review-firstweek-md-final-readback-failed-review.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 3653,
+        "sha256": "f33ae71450b1571eecae88634b5546741dde95d8305093387baf464da00de448"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/sol-review-valid-review-index.before-final-readback.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 1794,
+        "sha256": "462a5727341fb4dd86aff213dbf75e49130b18c4d1a82129c3d8734cf27d682c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/追溯/未采用失败稿/索引.json",
+      "before": null,
+      "after": {
+        "bytes": 2508,
+        "sha256": "92f9efbc91dcea33e9c35b8c1526445b5f066f485d4d62c6cee79ca90b77d3a8"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/canonical/batch-01/six-item-audit.json",
+      "before": null,
+      "after": {
+        "bytes": 597136,
+        "sha256": "dcea62563046cb497b16233a07571afd215336cc2480b0a0b8acc41692c43c2f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/checkpoint-canonical/exact-subset-origin.json",
+      "before": null,
+      "after": {
+        "bytes": 43923,
+        "sha256": "d74f56fad738a31569f06ffbc3bdb5f1524019685f64fe88852581422005e64c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/fraction-final/fraction-groups-json39-preimages.json",
+      "before": null,
+      "after": {
+        "bytes": 33503,
+        "sha256": "6e2fc79c7535421790c6e9adeccca926529f3d0ff4c7529221f454c58c0dd001"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/fraction-final/fraction-groups-json39.final-v3-proof.json",
+      "before": null,
+      "after": {
+        "bytes": 37498,
+        "sha256": "d5709955049662285d248f2a004eefef7b2aab4e4ce6593c0785a2a389e3821c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/firstweek-format56-bounded.evidence.json",
+      "before": null,
+      "after": {
+        "bytes": 270978,
+        "sha256": "83f000f54e8f73b7fbe65beb720d639081671842ce7c557519fd0abf7e676584"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/firstweek-pure-current-projection.evidence.json.gz",
+      "before": null,
+      "after": {
+        "bytes": 291187,
+        "sha256": "88a37c954d06192b65e2df37318ce80c4cc90906cea8a3e01280a8572334c84a"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/firstweek-pure-current-projection.lexical.json",
+      "before": null,
+      "after": {
+        "bytes": 372,
+        "sha256": "942ef254737a4f81588fb47a1556e74e4e10501b3a03401214cc02179c623201"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/firstweek-six-methods.current-mirrors.final-v2.trace.json",
+      "before": null,
+      "after": {
+        "bytes": 106079,
+        "sha256": "c3220c15ddeee862b911fc9292a6e4f9c930bbea18debdbddc526e61e88bd67a"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/firstweek-six-methods.mount.trace.json",
+      "before": null,
+      "after": {
+        "bytes": 180619,
+        "sha256": "29b61559f6a41f403515113f5bebd1f36afdd7ac9c5c36986541ae613d7cfc3f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/firstweek-six-methods.review-fixes.final-v4.mount.trace.json",
+      "before": null,
+      "after": {
+        "bytes": 40507,
+        "sha256": "bce76c3c382fbd9b0317824bb2eac90ee7a179fb34c7e6420c988fc40e506631"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/framework/last-week1-two-sources.final-v3.evidence.json",
+      "before": null,
+      "after": {
+        "bytes": 83447,
+        "sha256": "9f735930fca9ddd0bbea366473b54898a8a04a742a6aab652379d4235ebb77d2"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/late/d8-batch-a.final-v2.six-checks.json",
+      "before": null,
+      "after": {
+        "bytes": 24498,
+        "sha256": "3a9b78ec5b6dfa24e72c25dad953db000674592d8e372435b4e3ae6f0f3dc292"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/late/d8-batch-b.six-checks.json",
+      "before": null,
+      "after": {
+        "bytes": 25522,
+        "sha256": "63a05e2e170c10b5be52bdb5cb26ed782ca464ebe920c8f33a57e514a3594f1e"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/late/d8-batch-c.six-checks.json",
+      "before": null,
+      "after": {
+        "bytes": 14166,
+        "sha256": "e55a416c64c335cea9d9a1f4655836b4316e6164cccdb2a505e3d37b5f20c839"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/math/investment-six-rounds-preservation.final-v2.json",
+      "before": null,
+      "after": {
+        "bytes": 4050,
+        "sha256": "ec120918d8180f58eb09eba4b4677730c5f35140c89ba05595fadcaa0c89a201"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/math/math-evidence.final-v2.json",
+      "before": null,
+      "after": {
+        "bytes": 193098,
+        "sha256": "a0f8ef3cc654af7f6ed2de694a8aff517fad3c24988df09a5e871908856c1423"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/math/six-checks-by-material.final-v2.json",
+      "before": null,
+      "after": {
+        "bytes": 163203,
+        "sha256": "7358dd25c9842b6ab134c85b0e64258006c21e4815afe7f748e6d3d2cedfd731"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/named-backend-final/named-phrases.final-v2-proof.json",
+      "before": null,
+      "after": {
+        "bytes": 56010,
+        "sha256": "e5193d9ade4a0672a21fee44268029a43267ea559e28bbc361a0fd2cabd6d107"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/分工六项证据索引.json",
+      "before": null,
+      "after": {
+        "bytes": 4262,
+        "sha256": "acc4a63e2f6b6b928184df929eb45400947c3331a1bf2ca648ea70da004fc3e9"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/逐段证据/首周与六方法逐段六项最终闭合.json",
+      "before": null,
+      "after": {
+        "bytes": 2381022,
+        "sha256": "1815a706d39255337e52277a70dfc4985ce4fdafad0b27baff1becfb8f8f560d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/answer-exit-mount/current-image-summary-exits.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 14910,
+        "sha256": "9c265ab5d280cdf593cb41b282f086cbeca2db6b18d420369448ed10d3e8cb34"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/canonical/batch-01/patch.final-v3.json",
+      "before": null,
+      "after": {
+        "bytes": 91011,
+        "sha256": "608c352bf9b2beb08308da44d6dac39250e0d75f4678937b6d3218ee4d4b1aaf"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/canonical/legacy-display/patch.json",
+      "before": null,
+      "after": {
+        "bytes": 17546,
+        "sha256": "cecce7e887cf4fbeca72ee2170e344a584a2837426c50944a62271ff3987ecf0"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/canonical/legacy-fork-init.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 93514,
+        "sha256": "ac75193db7fbd5a4b2283eea992f455abe8bb99fef35778ba4c7ce8ef5fcbac9"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/canonical/priority-27/patch.json",
+      "before": null,
+      "after": {
+        "bytes": 74755,
+        "sha256": "52a720a0ff7afe213464a88c0594c0b33f741447738c380f6ab390c2ad4aa122"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/checkpoint-canonical/40scopes-current-copies.exact-subset.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 131518,
+        "sha256": "a3f959fd54954286cbfe853cff49a2ceadd113ab729a9d2cf6f05059e55224e1"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/d8-mount/approved-stage-only-mount.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 28451,
+        "sha256": "7053b1de543b0b03e1d92ea90d40f2f3fc0756281752a44b51ace692af501b5e"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/fraction-final/fraction-groups-json39.final-v3.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 32051,
+        "sha256": "5e7e8573c5e370780b746b65c06d053c6b7f6364711860227100bed66c2ad4ac"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-current-student-display.final-v4.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 114783,
+        "sha256": "90ca7e9d9a4e3cba1e220e36b10eb2b059c290a85d452520ded43e921108baca"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-current-student-display.mirrors.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 187538,
+        "sha256": "a6b1ff9328d9bca2c5763a4dbb7afec65ce80b93cb635cfb43a0a1ff8d07b3b0"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-format56-bounded.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 141449,
+        "sha256": "017b513176a411f380c4f7855acbfcc090f6fbe5a40c5d83aad04e68c104a7cd"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-pure-current-projection.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 353317,
+        "sha256": "98c55fca76b10f8345133df51fb9dde7a3e7548dd9ea0093ba781350da1b1170"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-six-methods.content.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 559963,
+        "sha256": "758c2ad9985693694fbe53ff425a1d1c9de526efe5fec5cd5140a1d1b3ad44c2"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-six-methods.current-mirrors.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 794468,
+        "sha256": "ede3008a8eb85aac7fd537de1587fa5421723124a23cbb6520f85aaa67a111cc"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-six-methods.mount.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 70894,
+        "sha256": "7d92226b20b1d2edfe26a321613c540d3dc93ae02846be6723ec7a3c5360488e"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-six-methods.review-fixes.final-v2.delta.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 60684,
+        "sha256": "dea23920bd948549d4e70e9fc414b90aa1323f8e6aacc35ef289cda2feaecdd1"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-six-methods.review-fixes.final-v4.mount.delta.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 36973,
+        "sha256": "0512114d9cee01d0b8494070f2ceab3acd1e8f34332db3dfdcb7947e241a48dd"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/firstweek-six-methods.student-projection.delta.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 11700,
+        "sha256": "2f510f4c2b801875f813cc0809f9b9e9014c8cc03ddf8ecc77cad260f25468c6"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/last-week1-two-sources.final-v3.delta.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 70452,
+        "sha256": "2b546b72f5eae621691ce24b84b985a6552c064cacf04d833c3d879e7917ff85"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/scan_published_fields.final-v3.py",
+      "before": null,
+      "after": {
+        "bytes": 16341,
+        "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/framework/teacher-preparation-read-contract.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 4880,
+        "sha256": "f6e32e97eea13ce2dbc78671597fedfe70837b3dd50c5c1af7e8e3a6edae1034"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/guides/all-120.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 146249,
+        "sha256": "3c007eb67ed5a246274cfefa1d9cbd98c1fb3c170ae2f99fbe55bc3bfb0a57ac"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/guides/existing-invalid-fields.final-v3.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 34545,
+        "sha256": "c5d14ac970ff146805439edef989898c0358e885e0aef89ff98fe24ddd8da54a"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/late/d8-batch-a.final-v4.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 37988,
+        "sha256": "322873b21db37b5d50f5f0674aaea2ca1e3c086f0468044ae0e483a622758993"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/late/d8-batch-b.final-v3.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 57103,
+        "sha256": "48675767c226e75aeb348fbd2122e277751b65c66bdf07bfae69147011fcd14b"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/late/d8-batch-c.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 30575,
+        "sha256": "f7323acb21136f1027fa8019308cbebc4495158938b26130a6b3aeccf2e67935"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/late/method-evidence-71.final-v2.json",
+      "before": null,
+      "after": {
+        "bytes": 357187,
+        "sha256": "8b11f6f9fd5adc6df07e1642bab6b2ef5091651f2ac719fb6df73472a757959c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/live-install-04a/adopted-relative.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 26076,
+        "sha256": "589a798644c437f2d5361a4ef1ad1d253c498da3294865801d1ddb418c8c525a"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/live-install-04b/adopted-relative.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 482178,
+        "sha256": "409b870d5bcff700598e79c4da76ec9b91a33c4e9c790a0c6a9859475e01bcf6"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/live-install-04c/adopted-relative.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 19814,
+        "sha256": "340ae3f69dbf6306a7cb7143140dbefd8ddba70a5b65da49dcc48ab0d3cabdb8"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/math-mount/math-private-current-mount.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 41698,
+        "sha256": "6b3d7e02888969bebfb85998069374dd85d2bb9488ac772f6d491c4c9d9b6c8a"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/math/math.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 117727,
+        "sha256": "d645130b017127b06e1c68c4dc7e5cc97b7d167f3f4a1d364ea88ea11af2c8af"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/math/post-freeze-2021-supplement.final-v2.json",
+      "before": null,
+      "after": {
+        "bytes": 6348,
+        "sha256": "2e9eaebe3b232e5e2df9d248d25f2e6e3ee1cd34d8ed39168e1337bdf6b8e83d"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/math/teacher-private-note.final-v2.json",
+      "before": null,
+      "after": {
+        "bytes": 13857,
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/named-backend-final/named-phrases.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 422077,
+        "sha256": "531c89e5a39dae49f1cfe731c66a056649efdd0098c4032f9ea880b8eee5aa57"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/normalise_fraction_tokens.final-v2.py",
+      "before": null,
+      "after": {
+        "bytes": 3805,
+        "sha256": "7a42aae7d812a78469876d17f9da846e5063447a7c29e067908fa92a1eb06047"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/R12装入.py.candidate-v6-v4",
+      "before": null,
+      "after": {
+        "bytes": 45598,
+        "sha256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/current-bindings.final.plan.json",
+      "before": null,
+      "after": {
+        "bytes": 2125151,
+        "sha256": "ade83e28a849ea9b26fa31eef5d84ef40170994846afad5f42699ea96fbcf740"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/retired-five-endpoints-af74.restore.final-v2.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 203858,
+        "sha256": "2e18477fcc2fcad62a55c8e6ac125c6279b4a7d6289af8e9ad44fb1d3cc9caa3"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/一键复现.py",
+      "before": null,
+      "after": {
+        "bytes": 13011,
+        "sha256": "cb00379b04e847838ca1999a9caf8c13c98c0f266e180352fa71655b9e37ae21"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/一键验收.py",
+      "before": null,
+      "after": {
+        "bytes": 9156,
+        "sha256": "945009e272b6e757438af805e0442493f0e11e811e770d3d517c13723b874af4"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/冷档案索引.final-v3.json",
+      "before": null,
+      "after": {
+        "bytes": 8827,
+        "sha256": "1e2edb2b2293df31a22ec3ce46403e1bfbd0249d79be201f170f350de07fedc6"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/冻结复现预像.zip",
+      "before": null,
+      "after": {
+        "bytes": 2026272,
+        "sha256": "547d627f5d8bb3a722e02f14519987d24e30407cb356c04ec2fdb32d9dc74e05"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/引用核对.py.candidate-v4",
+      "before": null,
+      "after": {
+        "bytes": 7016,
+        "sha256": "bbab9d38c66e29db42edee0ad916af2c6fcf1e9bb3ed0ae162f8bed2738c3105"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/refs/生成当前绑定补丁.final-v3.py",
+      "before": null,
+      "after": {
+        "bytes": 10826,
+        "sha256": "5fb261b9feefdcce8f33e727c7773e8367dcfec638f25948a70e3a613f7707c8"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/repo/方案/系统维护/20261112-第12轮方法主干/段7/工具/复现组件清单.json",
+      "before": null,
+      "after": {
+        "bytes": 2183,
+        "sha256": "0943060ca77f95958ed67ba912b2e10dac8dec9db7948939d1e3f6363eadbb8c"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/repo/方案/系统维护/20261112-第12轮方法主干/段7/工具/学生扫描组件.json",
+      "before": null,
+      "after": {
+        "bytes": 295,
+        "sha256": "d5bb4ab221f8a05b6c6a6005891b72b2039be85805f3e35bbfabf2df569c422f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/repo/方案/系统维护/20261112-第12轮方法主干/段7/工具/学生扫描逐项处置.json",
+      "before": null,
+      "after": {
+        "bytes": 217,
+        "sha256": "b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/self-source-note/baseline-snapshot-note.patch.json",
+      "before": null,
+      "after": {
+        "bytes": 1345,
+        "sha256": "1e60b5f2fadd70b53174274d7c72daa67249aad033ff8cff2adbda94055e3001"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用/strict_student_scan.final-v2.py",
+      "before": null,
+      "after": {
+        "bytes": 3734,
+        "sha256": "ffe833e363c2f6d671a9248487f7b19137ea61c962f1b9c95b3b26f39aad6d9f"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/采用补丁清单.json",
+      "before": null,
+      "after": {
+        "bytes": 13956,
+        "sha256": "0bc7583842e5953b2f9ef444711c22dd4bd38933971b45e6403a40a0139d9f1e"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12学生显示/2022微观2核后完整框架.json",
+      "before": null,
+      "after": {
+        "bytes": 6459,
+        "sha256": "4767de1e96e6be0c21397c7618d554fa98f503b0fc7a76ddc6ae45b7d958aff1"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12学生显示/第一周其余原问核后完整框架.json",
+      "before": null,
+      "after": {
+        "bytes": 16794,
+        "sha256": "81ef306559f3c2a49fe21a96f57e362f84e0bfdcb84128723b7b1c052e842410"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+      "before": null,
+      "after": {
+        "bytes": 66202,
+        "sha256": "0e78b7d9e3f91c6e09c15f204d86d8c75699ceb12b36ff67aa99626aa092c50d"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12教师备注/2021保障原题核答补充.json",
+      "before": null,
+      "after": {
+        "bytes": 6348,
+        "sha256": "2e9eaebe3b232e5e2df9d248d25f2e6e3ee1cd34d8ed39168e1337bdf6b8e83d"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+      "before": null,
+      "after": {
+        "bytes": 13857,
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12教师备注/第8天已装段备课说明.json",
+      "before": null,
+      "after": {
+        "bytes": 13738,
+        "sha256": "8c86855db98415ec65d8a2c8327b153f129da575615a94b0ccc59c40633e2c76"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+      "before": null,
+      "after": {
+        "bytes": 446361,
+        "sha256": "1795184d75441588272a29f7f036fff70e04e4ee8f342463309a112b221894ec"
+      }
+    },
+    {
+      "file": "资料/教学备课/R12现行核答/保护卷后18范围完整保持.json",
+      "before": null,
+      "after": {
+        "bytes": 88413,
+        "sha256": "92d1a995c63f19fa5f93816a4bad7d3d4a182f27b7093bf18a78dce32b6bad49"
+      }
+    }
+  ],
+  "unchangedRuntimeSHA256": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+  "unchangedConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+  "learningRecordsUnchanged": true,
+  "restoreRule": "before是领取基准；after是停止时未准入实物，包含中间封签。不得整包覆盖在用系统或运行旧安装器；必须先修维护工具的来源迁移/HEAD回修交互，再核当前CAS和独审范围。"
+}
