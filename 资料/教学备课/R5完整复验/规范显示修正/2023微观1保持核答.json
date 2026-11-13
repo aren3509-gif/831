@@ -11,16 +11,24 @@
         }
       ],
       "orderedSteps": [
-        "先列0<α<1、三价正、m≥0，令t=min(y,z)；实现t最低费用为(P_y+P_z)t，最优不浪费配方投入。",
-        "设两用途支出s=P_xx、q=(P_y+P_z)t，明确K=α^α(1−α)^(1−α)/[P_x^α(P_y+P_z)^(1−α)]；将原U写成K(s/α)^α(q/(1−α))^(1−α)。",
-        "加权AM—GM给U≤K(s+q)≤Km，等号要求s=αm、q=(1−α)m；还原x*,y*=z*。",
-        "代原U给V=α^α(1−α)^(1−α)m/[P_x^α(P_y+P_z)^(1−α)]；核预算、配方相等及m=0全零，不另引导数/对数法作必学。"
+        "写正价、指数域、收入域与配套最低费用，压成两用途预算。",
+        "正收入时核最大值存在、零数量边界非优及预算用尽，写每元边际条件。",
+        "联预算求x*、配套量，按配方还原y*=z*；必要条件唯一并候选可行，说明全域最大。",
+        "代回原U给V，核预算和m=0边界。原不等式稿作验算，不作为主法。"
       ],
-      "answerMarkdown": "先列 $0<\\alpha<1$、$P_x,P_y,P_z>0$、$m\\ge0$，消费量非负且可以分割。令 $t=\\min\\{y,z\\}$。实现给定 $t$ 至少需要 $y,z$ 都不小于 $t$，最小开支为 $(P_y+P_z)t$，在 $y=z=t$ 达到；过量的配方投入不增加效用且价格为正，因此可先删掉。原问题等价于\n$$\\max_{x,t\\ge0}\\ x^\\alpha t^{1-\\alpha},\\qquad P_xx+(P_y+P_z)t\\le m.$$\n\n$m>0$ 时，设两用途开支 $s=P_xx$、$q=(P_y+P_z)t$，令\n$$K=\\left(\\frac{\\alpha}{P_x}\\right)^\\alpha\\left(\\frac{1-\\alpha}{P_y+P_z}\\right)^{1-\\alpha}>0.$$\n原效用写为\n$$U=K\\left(\\frac{s}{\\alpha}\\right)^\\alpha\\left(\\frac{q}{1-\\alpha}\\right)^{1-\\alpha}.$$\n由加权算术—几何平均不等式，\n$$U\\le K\\left[\\alpha\\frac{s}{\\alpha}+(1-\\alpha)\\frac{q}{1-\\alpha}\\right]=K(s+q)\\le Km.$$\n第一步等号需 $\\frac{s}{\\alpha}=\\frac{q}{1-\\alpha}$，第二步需 $s+q=m$，故唯一正开支解为\n$$s^*=\\alpha m,\\qquad q^*=(1-\\alpha)m.$$\n\n还原三种原数量：\n$$x^*=\\frac{\\alpha m}{P_x},\\qquad y^*=z^*=\\frac{(1-\\alpha)m}{P_y+P_z}.$$\n代回题给原效用得到\n$$V(P_x,P_y,P_z,m)=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}m}{P_x^\\alpha(P_y+P_z)^{1-\\alpha}}.$$\n\n回验：三项开支合为 $m$，两配方量相等，候选达到已证全域上界。$m=0$ 时正价预算只允许全零，$V=0$。全过程保持题给 $U$ 的原效用刻度。",
+      "answerMarkdown": "采用\\(0<\\alpha<1\\)、\\(P_x,P_y,P_z>0\\)、\\(m\\ge0\\)及连续非负消费。令\\(t=\\min\\{y,z\\}\\)，给定\\(t\\)时有\n\\[\nP_yy+P_zz\\ge(P_y+P_z)t,\n\\]\n且\\(y=z=t\\)实现最低费用，故原问题等价于\n\\[\n\\max_{x,t\\ge0}x^\\alpha t^{1-\\alpha},\\qquad\nP_xx+(P_y+P_z)t\\le m。\n\\]\n\\(m>0\\)时预算集闭且有界，连续目标有最大值。零数量边界效用为0，而正数量束可行且效用为正，故最优为正数量；效用对两数量递增，最优预算用尽。记\\(P_t=P_y+P_z\\)，内点必要条件为\n\\[\n\\frac{MU_x}{P_x}=\\frac{MU_t}{P_t},\\qquad\nMU_x=\\frac{\\alpha U}{x},\\qquad MU_t=\\frac{(1-\\alpha)U}{t}。\n\\]\n于是\n\\[\n\\frac{P_xx}{\\alpha}=\\frac{P_tt}{1-\\alpha},\\qquad\nP_xx+P_tt=m,\n\\]\n唯一解为\n\\[\nx^*=\\frac{\\alpha m}{P_x},\\qquad\ny^*=z^*=t^*=\\frac{(1-\\alpha)m}{P_y+P_z}。\n\\]\n最大值必满足上述必要条件，且唯一候选正、可行，故其为全域最优。代回题给效用：\n\\[\nV(P_x,P_y,P_z,m)\n=\\left(\\frac{\\alpha m}{P_x}\\right)^\\alpha\n\\left(\\frac{(1-\\alpha)m}{P_y+P_z}\\right)^{1-\\alpha}\n=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}m}{P_x^\\alpha(P_y+P_z)^{1-\\alpha}}。\n\\]\n回验\\(P_xx^*+P_yy^*+P_zz^*=\\alpha m+(1-\\alpha)m=m\\)，配方相等。\\(m=0\\)时只有全零消费，\\(V=0\\)。\n\n得分要点（非官方）：最低配套费用、正域与预算用尽、每元边际条件、代回原效用刻度及零收入边界。",
       "normativeRef": {
         "path": "资料/教学备课/规范答卷逐问审定R3.json",
         "jsonPointer": "/answers/index-2023-micro-1:scope-1",
         "sourceSHA256": "bb7d724ee9b11addd1326c9d0b8822c1150c5299db827bad06e3feccf1fd56a9"
+      },
+      "R12HistoricalBeforeRewrite": {
+        "orderedSteps": [
+          "先列0<α<1、三价正、m≥0，令t=min(y,z)；实现t最低费用为(P_y+P_z)t，最优不浪费配方投入。",
+          "设两用途支出s=P_xx、q=(P_y+P_z)t，明确K=α^α(1−α)^(1−α)/[P_x^α(P_y+P_z)^(1−α)]；将原U写成K(s/α)^α(q/(1−α))^(1−α)。",
+          "加权AM—GM给U≤K(s+q)≤Km，等号要求s=αm、q=(1−α)m；还原x*,y*=z*。",
+          "代原U给V=α^α(1−α)^(1−α)m/[P_x^α(P_y+P_z)^(1−α)]；核预算、配方相等及m=0全零，不另引导数/对数法作必学。"
+        ]
       }
     }
   ],

@@ -41,7 +41,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/0/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "0d3cadeda2291f454e08475dfe1741386a2b50e9177697dc8ab2442804c0fb5b",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -225,7 +225,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/6/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "c6f858b163f3868179c1441865692eb7be38275d7d6916a2809bc1977e884ecd",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -430,7 +430,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/11/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "3a07c787ac36ebe8e0f80253d0dd255dc3efb85e9296ea06577ab6f9e069e957",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -475,7 +475,7 @@
         {
           "file": "资料/教学备课/教师全量训练任务索引.json",
           "jsonPointer": "/members/156",
-          "sha256": "09d9fa8e30d8dc693a18b3d30940ea3558767d3a736d2f718abd948b83137535",
+          "sha256": "a2e89d75f0011e6aa0e1c8892ecac2fc32cd7b157ace6fe2950e9e9a93bad5f4",
           "valueSHA256": "98394dba721837403a6f231e0eec5b972c1c6a24d15b7b08d084910b7e87812c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -523,7 +523,7 @@
         {
           "file": "资料/教学备课/教师全量训练任务索引.json",
           "jsonPointer": "/members/156",
-          "sha256": "09d9fa8e30d8dc693a18b3d30940ea3558767d3a736d2f718abd948b83137535",
+          "sha256": "a2e89d75f0011e6aa0e1c8892ecac2fc32cd7b157ace6fe2950e9e9a93bad5f4",
           "valueSHA256": "98394dba721837403a6f231e0eec5b972c1c6a24d15b7b08d084910b7e87812c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -571,7 +571,7 @@
         {
           "file": "资料/教学备课/教师全量训练任务索引.json",
           "jsonPointer": "/members/156",
-          "sha256": "09d9fa8e30d8dc693a18b3d30940ea3558767d3a736d2f718abd948b83137535",
+          "sha256": "a2e89d75f0011e6aa0e1c8892ecac2fc32cd7b157ace6fe2950e9e9a93bad5f4",
           "valueSHA256": "98394dba721837403a6f231e0eec5b972c1c6a24d15b7b08d084910b7e87812c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -586,7 +586,7 @@
       "goalIndex": 0,
       "goalId": "W-M03-L01-S01",
       "title": "先算钱，再算分数",
-      "teacherText": "本轮把前课已核的关系用到另一对完整彩票。A确定给4，B以各二分之一概率给1或9，财富都正。先算每种状态的效用，再乘对应概率并加总。\n用 \\(u(w)=w\\)，A为4，B为 \\(\\frac{1+9}{2}=5\\)，所以选B。换 \\(v(w)=2u(w)+3\\)，A为11，B为 \\(\\frac{(2+3)+(18+3)}2=13\\)，仍选B。这与前课已证的 \\(E[au+b]=aE[u]+b\\)、\\(a>0\\)相符。\n再换 \\(z(w)=\\ln u(w)\\)。三个财富都为正，取对数合法。A的期望效用为 \\(\\ln4\\)，B为 \\(\\frac{\\ln1+\\ln9}{2}=\\ln3\\)，因此改选A。对数保持确定财富的排序，但逐态取对数再平均，与对平均钱数取对数会有不同结果。B的平均钱数5不能直接拿来代替逐态计算。\n接下来完整交两彩票在三种效用下的数值、选择与理由，并说明哪些变换保证全部彩票保序。",
+      "teacherText": "## 对每个状态算效用，再平均\n这一段比较彩票，说明确定钱数的递增变换不能随意搬到期望效用上。承接前课正仿射变换的线性期望关系。\n\n### 自编题\n彩票A确定给4；彩票B以各 \\(\\frac{1}{2}\\) 概率给1或9。分别用 \\(u(w)=w\\)、\\(v(w)=2u(w)+3\\)、\\(z(w)=\\ln u(w)\\) 求两彩票期望效用、选择并说明理由，再说明哪类变换保证全部彩票保序。\n\n财富都正，故本题对数有定义。“期望效用”是逐状态的效用乘对应概率再相加，不是先平均钱再套函数。\n\n### 思路\n彩票包含不同状态和概率\n↓\n每状态先得到对应评分\n↓\n概率加权成为评价整张彩票的分数\n↓\n比较变换能否穿过加权求和\n\n### 第1步 先核原表示与正仿射变换\n原效用下，\\(EU(A)=4\\)，\\(EU(B)=\\frac{1+9}{2}=5\\)，故选B。\n\n换 \\(v=2u+3\\)：A得11；B得\n\\[\n\\frac{(2+3)+(18+3)}{2}=13，\n\\]\n仍选B。一般地，概率总和为1时，\\(E[au+b]=aE[u]+b\\)，\\(a>0\\)，所以正仿射变换保留所有彩票的期望效用排序。\n\n### 第2步 对数须重新逐状态计算\n\\[\nEZ(A)=\\ln4，\\qquad\nEZ(B)=\\frac{\\ln1+\\ln9}{2}=\\ln3。\n\\]\n于是改选A。对数保留确定财富的先后，但逐状态取对数再平均，与对平均钱数取对数不是同一操作。\n\nB的平均钱数5不能直接代替逐状态效用；本例没有声称原效用下B与A无差异。讲清后发原登记接手题，收全三种表示的结果再核答。",
       "guidedPrompt": {
         "context": [
           "自编：A确定给4，B以各二分之一概率给1或9。分别用u(w)=w、v(w)=2u(w)+3、z(w)=ln u(w)求两彩票EU并比较；说明哪类变换保证所有彩票保序，一般递增变换是否足够。"
@@ -594,14 +594,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "u下A=4、B=5；v下A=11、B=13；z下A=ln4、B=ln3。前两者选B、最后选A。正仿射au+b保序靠线性期望及概率和1，a>0；一般递增变换不保证彩票EU排序。",
+      "teacherAnswer": "原表示下 \\(EU(A)=4,EU(B)=5\\)，选B。正仿射表示下分别为11、13，仍选B。\n\\[\nE[\\ln u(A)]=\\ln4，\\quad\nE[\\ln u(B)]=\\frac{\\ln1+\\ln9}{2}=\\ln3，\n\\]\n故对数表示改选A。\\(E[au+b]=aE[u]+b\\)、\\(a>0\\)，保证全部彩票保序；一般递增变换只保证确定数值保序，不保证期望效用排序。\n\n得分要点（非官方）：逐状态加权、三种数值与选择、正仿射条件。\n\n小总结：\n- 经济含义：对随机结果，取效用和取平均的顺序重要。\n- 认出它：对比同一彩票的不同效用表示。\n- 骨架：状态评分→加权→比较→核变换类别。\n- 边界：正仿射系数须正、概率和为1。\n- 易错：把 \\(E[\\ln W]\\) 写成 \\(\\ln E[W]\\)。",
       "returnIfBlocked": "用教师1/9各半，平均ln与ln平均钱两栏实际算。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "5825ac2b175acd809fb5a01d9eefbf2b72fea250f966105b1692304c79b451df",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "b934c2322c11162b90073fcf0ae43ff6b0ea27c267de96846412c85882338270",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -609,7 +609,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "cc3e8eba16369de711dde6861ba7951c1bcd816d7d89412b7186237f1e8d987d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -667,7 +667,11 @@
           "say": "E(W²)=Var(W)+[E(W)]²；不是把E(W²)写成[E(W)]²。",
           "studentHandoff": "在R1-T4彩票逐状态核两边，核R1-A4。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "本轮把前课已核的关系用到另一对完整彩票。A确定给4，B以各二分之一概率给1或9，财富都正。先算每种状态的效用，再乘对应概率并加总。\n用 \\(u(w)=w\\)，A为4，B为 \\(\\frac{1+9}{2}=5\\)，所以选B。换 \\(v(w)=2u(w)+3\\)，A为11，B为 \\(\\frac{(2+3)+(18+3)}2=13\\)，仍选B。这与前课已证的 \\(E[au+b]=aE[u]+b\\)、\\(a>0\\)相符。\n再换 \\(z(w)=\\ln u(w)\\)。三个财富都为正，取对数合法。A的期望效用为 \\(\\ln4\\)，B为 \\(\\frac{\\ln1+\\ln9}{2}=\\ln3\\)，因此改选A。对数保持确定财富的排序，但逐态取对数再平均，与对平均钱数取对数会有不同结果。B的平均钱数5不能直接拿来代替逐态计算。\n接下来完整交两彩票在三种效用下的数值、选择与理由，并说明哪些变换保证全部彩票保序。",
+        "teacherAnswer": "u下A=4、B=5；v下A=11、B=13；z下A=ln4、B=ln3。前两者选B、最后选A。正仿射au+b保序靠线性期望及概率和1，a>0；一般递增变换不保证彩票EU排序。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L01",
@@ -675,7 +679,7 @@
       "goalIndex": 1,
       "goalId": "W-M03-L01-S02",
       "title": "风险厌恶要连着财富域说",
-      "teacherText": "现在给工资W服从 $N(\\mu,\\sigma^2)$、σ>0，效用 $u(W)=a+bW+cW^2$，a>0、b>0、c<0。绝对风险厌恶系数使用 $A(W)=-\\frac{u″(W)}{u′(W)}$，先要财富所在处u′>0，不能先除未知符号的分母。\n逐次求导 $u′=b+2cW$、u″=2c<0。解b+2cW>0时除以负2c须反向，所以 $W<-\\frac b{2c}$。在这段\n$$A(W)=-\\frac{2c}{b+2cW}>0,\\qquad A′(W)=\\frac{4c^2}{(b+2cW)^2}>0.$$\n财富越高且仍留在该递增域，绝对风险厌恶系数越大。临界点u′=0，系数无定义；右侧效用不再递增，不能继续作通常风险厌恶解释。\n非退化正态分布的支撑为整个实数轴，必有财富落在这条递增区间之外。均值在好区间不代表全部状态都在好区间。这是给定模型的适用疑点，保留原分布，不悄悄改成截断正态。",
+      "teacherText": "## 先核递增域，再算绝对风险厌恶\n这一段处理二次效用，明确风险系数能解释的财富范围。承接求导及负分母不等式反向。\n\n### 原题与条件\n某人工资 \\(w\\sim N(\\mu,\\sigma^2)\\)，工资效用\n\\[\nu(w)=a+bw+cw^2，\\qquad a>0，b>0，c<0。\n\\]\n原第1问：求绝对风险厌恶系数，并讨论随着 \\(w\\) 增大如何变化。\n\n要交清单：系数、增减方向、有效财富域与失效点。为避免与均值混淆，讲解中用 \\(W\\) 代表同一个随机工资；原题参数不变。系数定义 \\(A(W)=-\\frac{u''(W)}{u'(W)}\\)，通常风险厌恶解释先要求 \\(u'>0\\)。\n\n### 思路\n财富增加先要使效用提高\n↓\n核出边际效用为正的范围\n↓\n在该范围用曲率相对边际效用衡量风险厌恶\n↓\n再讨论财富变化及分布是否全在范围内\n\n### 第1步 求导并先定域\n幂函数求导 \\(\\frac{dW^k}{dW}=kW^{k-1}\\)，给\n\\[\nu'=b+2cW，\\qquad u''=2c<0。\n\\]\n解 \\(b+2cW>0\\)，除以负数 \\(2c\\) 必须反向，得 \\(W<-\\frac{b}{2c}\\)。经济含义是本模型只在这段认为更多工资更好。\n\n### 第2步 在合法域计算系数与方向\n\\[\nA(W)=-\\frac{2c}{b+2cW}>0。\n\\]\n用倒数的链式求导 \\(\\frac{d}{dW}(b+2cW)^{-1}=-2c(b+2cW)^{-2}\\)，得到\n\\[\nA'(W)=\\frac{4c^2}{(b+2cW)^2}>0。\n\\]\n所以留在递增域内时，财富越高，绝对风险厌恶系数越大。不能沿参考解误写为下降。\n\n### 第3步 核失效点与正态支撑\n在 \\(W=-\\frac{b}{2c}\\)，\\(u'=0\\)，系数无定义；右侧效用递减，不再作通常解释。\n\n若 \\(\\sigma>0\\)，正态分布支持整个实数轴，必有状态越过递增域。均值在好区间不代表每个状态都在；应保留这个模型适用疑点，不能擅自改成截断正态。讲清后发本轮完整接手题。",
       "guidedPrompt": {
         "context": [
           "给W服从N(μ,σ²)，σ>0，u(W)=a+bW+cW²，a>0、b>0、c<0。求绝对风险厌恶系数和随W变化，说明其有效财富域，并解释非退化正态全支持造成的边界。"
@@ -683,14 +687,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "递增域 $W<-\\frac b{2c}$；$A=-\\frac{2c}{b+2cW}$、$A′=\\frac{4c^2}{(b+2cW)^2}>0$。临界不可除；σ>0正态全支持不包含于此域，不能仅核μ。形式求值与全财富风险厌恶解释分开。",
+      "teacherAnswer": "由 \\(u'=b+2cW\\)、\\(u''=2c<0\\)，递增域为 \\(W<-\\frac{b}{2c}\\)。在此域\n\\[\nA(W)=-\\frac{2c}{b+2cW}>0，\\qquad\nA'(W)=\\frac{4c^2}{(b+2cW)^2}>0。\n\\]\n临界点边际效用为0，系数无定义；右侧效用递减。\\(\\sigma>0\\) 的正态全支持不包含于该域，不能只核均值或改成截断正态。\n\n得分要点（非官方）：递增域、负数除法反向、系数增而非减、正态适用限制。\n\n小总结：\n- 经济含义：风险系数解释先要求财富增加会提高效用。\n- 认出它：二次效用求绝对风险厌恶随财富变化。\n- 骨架：求导→定递增域→比曲率→核支撑。\n- 边界：临界及右侧不作通常递增风险厌恶解释。\n- 易错：均值合法不代表所有正态状态都合法。",
       "returnIfBlocked": "财富轴画效用递增区间再盖整支撑，均值仅一点。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "b2849867b1c1793ee3d0855aeb4ef73b3467f32417b0020b0e4ac878810a5a9d",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "683d96a58fb0c6026c2d2de7107ccbcefbc05c63827a93cda487928d291964fa",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -698,7 +702,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "135cda215597cdf933c6f70e272ef1e9ee5b2b3e95bdd942f94a116083ca226c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -719,7 +723,11 @@
           "say": "先在财富合法递增域算−u″/u′；分母不能0，不把二次效用无界正态都当递增。",
           "studentHandoff": "按R1-QUAD/EXP/RHO各自域重算。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "现在给工资W服从 $N(\\mu,\\sigma^2)$、σ>0，效用 $u(W)=a+bW+cW^2$，a>0、b>0、c<0。绝对风险厌恶系数使用 $A(W)=-\\frac{u″(W)}{u′(W)}$，先要财富所在处u′>0，不能先除未知符号的分母。\n逐次求导 $u′=b+2cW$、u″=2c<0。解b+2cW>0时除以负2c须反向，所以 $W<-\\frac b{2c}$。在这段\n$$A(W)=-\\frac{2c}{b+2cW}>0,\\qquad A′(W)=\\frac{4c^2}{(b+2cW)^2}>0.$$\n财富越高且仍留在该递增域，绝对风险厌恶系数越大。临界点u′=0，系数无定义；右侧效用不再递增，不能继续作通常风险厌恶解释。\n非退化正态分布的支撑为整个实数轴，必有财富落在这条递增区间之外。均值在好区间不代表全部状态都在好区间。这是给定模型的适用疑点，保留原分布，不悄悄改成截断正态。",
+        "teacherAnswer": "递增域 $W<-\\frac b{2c}$；$A=-\\frac{2c}{b+2cW}$、$A′=\\frac{4c^2}{(b+2cW)^2}>0$。临界不可除；σ>0正态全支持不包含于此域，不能仅核μ。形式求值与全财富风险厌恶解释分开。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L01",
@@ -727,7 +735,7 @@
       "goalIndex": 2,
       "goalId": "W-M03-L01-S03",
       "title": "利用给定均值方差但不偷换矩",
-      "teacherText": "仍令 \\(W\\sim N(\\mu,\\sigma^2)\\)。二次效用先取平均，\n\\[\nEU=a+bE[W]+cE[W^2]。\n\\]\n由方差定义 \\(E[(W-\\mu)^2]=E[W^2]-\\mu^2=\\sigma^2\\)，得到\n\\[\nEU=a+b\\mu+c(\\mu^2+\\sigma^2)。\n\\]\n这是期望的代数值。二次效用的递增域仍按上一轮已核条件判断，均值在域内不能保证正态的全部状态都在域内。\n换成 \\(u(W)=-e^{-\\rho W}\\)，\\(\\rho>0\\)。两次求导得\n\\[\nu'=\\rho e^{-\\rho W}>0,\\qquad u''=-\\rho^2e^{-\\rho W}<0,\n\\qquad A=-\\frac{u''}{u'}=\\rho。\n\\]\n\\(\\rho\\)是在固定货币单位下不随财富改变的绝对风险厌恶系数。\n现在使用前课正态工具的精确关系\n\\[\nE[e^{tX}]=e^{t\\mu+t^2\\sigma^2/2},\\qquad X\\sim N(\\mu,\\sigma^2)。\n\\]\n前课已用合并指数、配方、保留密度常数及积分为1完成证明。本题对应 \\(X=W,t=-\\rho\\)，故\n\\[\nEU=-E[e^{-\\rho W}]=-e^{-\\rho\\mu+\\rho^2\\sigma^2/2}。\n\\]\n原效用前的负号须保留。这是精确期望，未截去任何高阶项。\\(\\sigma=0\\)时 \\(W\\)恒等于 \\(\\mu\\)，直接算 \\(u(\\mu)\\)，与公式一致。接手仍完整交二次与指数效用的全部输出，并核递增域和零方差。",
+      "teacherText": "## 二阶矩与正态指数期望\n这一段把给定分布用于期望，区分二次效用的代数求值与指数效用的风险解释。承接已证正态指数矩与上一轮定义域限制。\n\n### 原题本轮所问\n仍有 \\(W\\sim N(\\mu,\\sigma^2)\\)、\\(u(W)=a+bW+cW^2\\)，\\(a>0,b>0,c<0\\)。原第2问：求期望效用。原第3问：当 \\(u(W)=-e^{-\\rho W}\\) 时，重新回答前两问。\n\n要交清单：原二次效用期望；新效用的风险系数、随财富的变化及期望。采用 \\(\\rho>0\\) 作通常递增风险厌恶解释；这是采用条件，不冒题面另写的限制。\n\n### 思路\n期望按分布逐状态加权\n↓\n先用已知矩或指数矩求精确平均\n↓\n再核风险系数的参数与定义域\n↓\n用零方差和符号检查结果\n\n### 第1步 先从方差还原二阶矩\n由 \\(E[(W-\\mu)^2]=E[W^2]-\\mu^2=\\sigma^2\\)，\n\\[\nE[W^2]=\\mu^2+\\sigma^2。\n\\]\n于是期望线性性给\n\\[\nE[u(W)]=a+b\\mu+c(\\mu^2+\\sigma^2)。\n\\]\n常数 \\(a\\) 属于原评分，不能漏；方差不是均值平方。计算代数期望不消除前轮正态全支持与效用递增域的冲突。\n\n### 第2步 对指数效用求导\n链式法则给 \\(\\frac{d e^{-\\rho W}}{dW}=-\\rho e^{-\\rho W}\\)。保留效用前负号后，\n\\[\nu'=\\rho e^{-\\rho W}>0，\\quad\nu''=-\\rho^2e^{-\\rho W}<0，\\quad\nA=-\\frac{u''}{u'}=\\rho，\\quad A'=0。\n\\]\n在固定货币单位下，\\(\\rho\\) 是不随财富变化的绝对风险厌恶系数。\\(\\rho=0\\) 效用恒定、系数无定义；\\(\\rho<0\\) 效用递减，不能作通常解释。\n\n### 第3步 用已证精确指数矩\n前课已通过合并指数、配方、保留归一化密度并积分为1证明\n\\[\nE[e^{tW}]=e^{t\\mu+\\frac{t^2\\sigma^2}{2}}。\n\\]\n本题取 \\(t=-\\rho\\)，恢复效用负号：\n\\[\nE[u(W)]=-e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\n\\]\n这是精确式，不是低阶近似。期望公式对实数 \\(\\rho\\) 都有意义，风险解释另按前述参数域。\\(\\sigma=0\\) 时直接取 \\(W=\\mu\\)，两种期望均回到 \\(u(\\mu)\\)。讲清后收齐本轮全部输出再核答。",
       "guidedPrompt": {
         "context": [
           "W服从N(μ,σ²)，σ≥0。分别对u₁(W)=a+bW+cW²（a>0、b>0、c<0）和u₂(W)=−exp(−ρW)（ρ>0）求期望效用；给u₂的绝对风险厌恶系数，并说明σ=0及二次效用递增域的处理。"
@@ -735,14 +743,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "$EU_1=a+b\\mu+c(\\mu^2+\\sigma^2)$，不可漏方差。$EU_2=-\\exp(-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2})$、$A_2=\\rho$；精确性由正态指数配方及平移密度积分1。σ0直接u(μ)。二次效用只在 $W<-\\frac b{2c}$ 递增，不改原正态分布。",
+      "teacherAnswer": "\\[\nE[u_1(W)]=a+b\\mu+c(\\mu^2+\\sigma^2)。\n\\]\n采用 \\(\\rho>0\\) 时，\\(u_2'=\\rho e^{-\\rho W}>0\\)、\\(u_2''=-\\rho^2e^{-\\rho W}<0\\)，故 \\(A_2=\\rho,A_2'=0\\)。正态指数矩给\n\\[\nE[u_2(W)]=-e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\n\\]\n\\(\\sigma=0\\) 时回 \\(u(\\mu)\\)。二次效用仍限前轮递增域作风险解释；\\(\\rho=0\\) 系数无定义，\\(\\rho<0\\) 不能作递增风险厌恶解释，期望公式仍成立。\n\n得分要点（非官方）：保常数与方差、链式负号、正态精确期望、参数与零方差。\n\n小总结：\n- 经济含义：精确平均效用需要分布，而风险解释还需要效用域。\n- 认出它：正态工资搭二次或指数效用。\n- 骨架：定矩→取期望→核风险系数→回零方差。\n- 边界：正态指数矩不能不经核实用于任意分布。\n- 易错：漏效用前负号或把二阶矩写成均值平方。",
       "returnIfBlocked": "展开(W−μ)²取平均，重得EW²=μ²+VarW。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "cc8b5054c00368fe0c39e2b8eaecc7f6fc3af7efd69a094dff9a67304c196b5d",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "6b4f085b50f2c00b6f3e9d481d790cf2452d8084bc3ce25156d15d3e153356da",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -750,7 +758,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "ddb96327b2b05be702b1b196c80ec4c586ca40112b432f3199ffbf2e7af20a42",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -765,7 +773,11 @@
         "valueSHA256": "62136185a6d54041a202bc36f8aae85b4cc95990b46963c3192fd329efd6047c",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "仍令 \\(W\\sim N(\\mu,\\sigma^2)\\)。二次效用先取平均，\n\\[\nEU=a+bE[W]+cE[W^2]。\n\\]\n由方差定义 \\(E[(W-\\mu)^2]=E[W^2]-\\mu^2=\\sigma^2\\)，得到\n\\[\nEU=a+b\\mu+c(\\mu^2+\\sigma^2)。\n\\]\n这是期望的代数值。二次效用的递增域仍按上一轮已核条件判断，均值在域内不能保证正态的全部状态都在域内。\n换成 \\(u(W)=-e^{-\\rho W}\\)，\\(\\rho>0\\)。两次求导得\n\\[\nu'=\\rho e^{-\\rho W}>0,\\qquad u''=-\\rho^2e^{-\\rho W}<0,\n\\qquad A=-\\frac{u''}{u'}=\\rho。\n\\]\n\\(\\rho\\)是在固定货币单位下不随财富改变的绝对风险厌恶系数。\n现在使用前课正态工具的精确关系\n\\[\nE[e^{tX}]=e^{t\\mu+t^2\\sigma^2/2},\\qquad X\\sim N(\\mu,\\sigma^2)。\n\\]\n前课已用合并指数、配方、保留密度常数及积分为1完成证明。本题对应 \\(X=W,t=-\\rho\\)，故\n\\[\nEU=-E[e^{-\\rho W}]=-e^{-\\rho\\mu+\\rho^2\\sigma^2/2}。\n\\]\n原效用前的负号须保留。这是精确期望，未截去任何高阶项。\\(\\sigma=0\\)时 \\(W\\)恒等于 \\(\\mu\\)，直接算 \\(u(\\mu)\\)，与公式一致。接手仍完整交二次与指数效用的全部输出，并核递增域和零方差。",
+        "teacherAnswer": "$EU_1=a+b\\mu+c(\\mu^2+\\sigma^2)$，不可漏方差。$EU_2=-\\exp(-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2})$、$A_2=\\rho$；精确性由正态指数配方及平移密度积分1。σ0直接u(μ)。二次效用只在 $W<-\\frac b{2c}$ 递增，不改原正态分布。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L01",
@@ -773,7 +785,7 @@
       "goalIndex": 3,
       "goalId": "W-M03-L01-S04",
       "title": "无穷多状态逐项检查是否能加",
-      "teacherText": "本轮仍是独立公平抛硬币，首次正面便停，但这次第 \\(n\\) 次停得奖金 \\(n2^n\\)，\\(n=1,2,\\ldots\\)。前 \\(n-1\\) 次反面、本次正面的概率为 \\(2^{-n}\\)，概率总和为1。概率乘奖金得 \\(n\\)，前 \\(N\\) 项之和为 \\(\\frac{N(N+1)}2\\)，趋于无穷，故平均奖金发散。\n现在用对数效用评价。奖金为正，\n\\[\n\\ln(n2^n)=\\ln n+n\\ln2。\n\\]\n这次新增了 \\(\\ln n\\)，需要重新比较。对每个有限 \\(N\\)，由 \\(0\\le\\ln n\\le n\\) 得\n\\[\n0\\le\\sum_{n=1}^N\\frac{\\ln n+n\\ln2}{2^n}\n\\le(1+\\ln2)\\sum_{n=1}^N\\frac n{2^n}。\n\\]\n右侧的和正是前课级数工具已经完整证明的\n\\[\nS_N=2-\\frac{N+2}{2^N},\\qquad \\frac{N+2}{2^N}\\longrightarrow0。\n\\]\n左侧部分和每次加非负项，递增且被有限数 \\(2(1+\\ln2)\\) 压住，因此有有限极限。平均奖金与平均效用加权的对象不同，前者无穷、后者有限可以同时成立。本题只判断是否有限。接手须完整写新奖金、新对数项、有限部分和比较和结论。",
+      "teacherText": "## 区分无穷平均奖金与有限平均效用\n这一段对新奖金重新求和，说明钱的平均与效用的平均可以有不同的有限性。承接公平独立抛硬币与前课有限和。\n\n### 自编题\n独立公平抛硬币，首次正面即停；第 \\(n\\) 次才停时得奖金 \\(n2^n\\)，\\(n=1,2,\\ldots\\)。判断期望奖金和对数期望效用是否有限。\n\n本轮是自编新奖金，不是保护卷原题；只判断有限性，不要求编出对数级数的闭式。奖金均正，可以取对数。\n\n### 思路\n停止时点决定状态概率\n↓\n分别把钱和效用与概率相乘\n↓\n先看有限部分和再判断无穷和\n↓\n用已证有限和给对数期望找有限上界\n\n### 第1步 求概率与平均奖金\n先 \\(n-1\\) 次反面再一次正面，概率为 \\(2^{-n}\\)，总和为1。概率乘奖金是 \\(n\\)，故前 \\(N\\) 项奖金期望为\n\\[\n\\sum_{n=1}^N n=\\frac{N(N+1)}{2}\\longrightarrow+\\infty。\n\\]\n所以平均奖金无穷，不能拿它再直接取对数代替平均效用。\n\n### 第2步 对效用部分和作比较\n由 \\(\\ln(n2^n)=\\ln n+n\\ln2\\)，且 \\(0\\le\\ln n\\le n\\)，对每个有限 \\(N\\)：\n\\[\n0\\le\\sum_{n=1}^N\\frac{\\ln n+n\\ln2}{2^n}\n\\le(1+\\ln2)\\sum_{n=1}^N\\frac{n}{2^n}。\n\\]\n右侧有限和已在前课证明：\n\\[\nS_N=2-\\frac{N+2}{2^N}，\\qquad\n\\frac{N+2}{2^N}\\longrightarrow0。\n\\]\n左侧每次增加非负项，递增且被 \\(2(1+\\ln2)\\) 压住，因此收敛到有限值。经济含义是对数效用对大奖金增长较慢，平均效用可有限，平均钱数却无穷。\n\n讲清后发原登记自编接手，逐项核新奖金、对数新增项、有限和比较与结论，不释放2019/2023保护卷题目或核答。",
       "guidedPrompt": {
         "context": [
           "自编：公平硬币首次正面在第n次时支付n·2ⁿ元，n=1,2,…。分别判断期望奖金与对数效用期望是否有限，给每态概率、相应和及合法依据。"
@@ -781,14 +793,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "概率2⁻ⁿ。EW=Σn发散；EU=Σ(ln n+n ln2)/2ⁿ有限，由0≤ln n≤n和有限和 $S_N=2-\\frac{N+2}{2^N}\\to2$ 比较。不是ln(EW)，不发2019/2023保护题或核答。",
+      "teacherAnswer": "首次第 \\(n\\) 次正面的概率为 \\(2^{-n}\\)。奖金 \\(n2^n\\) 的期望部分和为 \\(\\sum_{n=1}^N n=\\frac{N(N+1)}{2}\\)，故期望奖金无穷。\n\n对数效用部分和满足\n\\[\n0\\le\\sum_{n=1}^N\\frac{\\ln n+n\\ln2}{2^n}\n\\le(1+\\ln2)\\left(2-\\frac{N+2}{2^N}\\right)\n\\le2(1+\\ln2)。\n\\]\n左侧递增有界，故期望效用有限。不是对无穷期望奖金取对数。\n\n得分要点（非官方）：概率、新奖金、新对数项、有限部分和比较及递增有界。\n\n小总结：\n- 经济含义：平均钱与平均效用评价不同对象。\n- 认出它：奖金随停止时点快速增加、效用增长较慢。\n- 骨架：概率→两种加权→有限和→比较收敛。\n- 边界：对数须正奖金，不能先交换无穷求和与非线性变换。\n- 易错：把原 \\(2^n\\) 奖金的结果直接搬给新 \\(n2^n\\)。",
       "returnIfBlocked": "各状态钱与效用分列，各乘概率看两串和。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "36d0c80d90c545231474c3a3c7b01a44757205b8a832835bbabb94d51749a173",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "9a07ccc155e66f35780da0be2db9dea636e43736cbd566652890c04de3b43600",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -796,7 +808,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/12/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "dd2d1df7362c77e23a885c43294d55e8871cc57a00a268824f58dc47ec0ee5c4",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -811,7 +823,11 @@
         "valueSHA256": "a80869b796ac04e6ed7e472858d405379d7af692b01294e24a53bbd3f5576804",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "本轮仍是独立公平抛硬币，首次正面便停，但这次第 \\(n\\) 次停得奖金 \\(n2^n\\)，\\(n=1,2,\\ldots\\)。前 \\(n-1\\) 次反面、本次正面的概率为 \\(2^{-n}\\)，概率总和为1。概率乘奖金得 \\(n\\)，前 \\(N\\) 项之和为 \\(\\frac{N(N+1)}2\\)，趋于无穷，故平均奖金发散。\n现在用对数效用评价。奖金为正，\n\\[\n\\ln(n2^n)=\\ln n+n\\ln2。\n\\]\n这次新增了 \\(\\ln n\\)，需要重新比较。对每个有限 \\(N\\)，由 \\(0\\le\\ln n\\le n\\) 得\n\\[\n0\\le\\sum_{n=1}^N\\frac{\\ln n+n\\ln2}{2^n}\n\\le(1+\\ln2)\\sum_{n=1}^N\\frac n{2^n}。\n\\]\n右侧的和正是前课级数工具已经完整证明的\n\\[\nS_N=2-\\frac{N+2}{2^N},\\qquad \\frac{N+2}{2^N}\\longrightarrow0。\n\\]\n左侧部分和每次加非负项，递增且被有限数 \\(2(1+\\ln2)\\) 压住，因此有有限极限。平均奖金与平均效用加权的对象不同，前者无穷、后者有限可以同时成立。本题只判断是否有限。接手须完整写新奖金、新对数项、有限部分和比较和结论。",
+        "teacherAnswer": "概率2⁻ⁿ。EW=Σn发散；EU=Σ(ln n+n ln2)/2ⁿ有限，由0≤ln n≤n和有限和 $S_N=2-\\frac{N+2}{2^N}\\to2$ 比较。不是ln(EW)，不发2019/2023保护题或核答。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L06",
@@ -833,7 +849,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "13e07c3983442a0a2807745f3fb60d9331adfec1f221ede8cb21b1c79df19516",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -842,7 +858,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "802b9c56f8ecdf6bd51fa154e5dbb75b884f50d0dac0e6994a9afc02863973b9",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -893,7 +909,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "229be16693ae97b7acfc37130e48d57dddc46db2dc6b48c6367897938495ad19",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -902,7 +918,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "406fbb5aa14963f96f010ea1a69cb8bfe929e8b40fc681e022c3d9839a0847bc",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -954,7 +970,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "861c99190bfde95d15c77eb827b611432f277ff6f44a41d35de9ac08cc4b2211",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -963,7 +979,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "4f23026757b1f70725f266e2883d56d8b0470d33fd1b7498eca04c8571a09c9c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1009,7 +1025,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "5b1e3e5efefbf9095483a5c9a49753c87944d93c202818d9fbe1df975e4d0ac6",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1018,7 +1034,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/17/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "aeb9242f86ed26be883c3b037c5783a6790506a80a00dee7c10e2ca90e2e8f0a",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1060,7 +1076,7 @@
       "goalIndex": 0,
       "goalId": "W-M03-L07-S01",
       "title": "先用一笔彩票懂CE是什么",
-      "teacherText": "本轮要把“效用分数”反解为同样好的钱数。效用是 $u(w)=-e^{-w}$。先看等概率得到8或12的收入 $X$：均值是10，方差是 $\\frac{(8-10)^2+(12-10)^2}{2}=4$。期望效用要分别代入再加权：\n$$E[u(X)]=-\\frac{e^{-8}+e^{-12}}2=-e^{-10}\\frac{e^2+e^{-2}}2.$$\n确定性等值 $CE_X$ 要满足 $-e^{-CE_X}=E[u(X)]$。先将等式两边除以共同的负号，得到正数指数的等式；再取对数，得\n$$CE_X=10-\\ln\\!\\left(\\frac{e^2+e^{-2}}2\\right).$$\n这才是钱数，不是负的效用分数。它低于10，因为括号内大于1；它又高于8，因为括号内小于 $e^2$。下一轮比较同均值同方差的正态收入，不能先假定两个CE相同。",
+      "teacherText": "## 把风险效用反解为同样好的钱数\n这一段求确定性等值：用一个确定的钱数，得到与随机收入相同的期望效用。承接逐状态算效用再平均的规则。\n\n### 自编题\n效用 \\(u(w)=-e^{-w}\\)。随机收入 \\(X\\) 以各 \\(\\frac{1}{2}\\) 概率取8或12。\n（1）求均值、方差与期望效用。\n（2）求确定性等值 \\(CE_X\\)，并判断它与8、10的大小。\n\n要交清单是两问全部数值、反解与大小依据。\\(CE_X\\) 用钱计量；\\(E[u(X)]\\) 是效用分数，不能混作同一个量。\n\n### 思路\n不同状态给出不同收入\n↓\n逐状态效用加权得到平均评分\n↓\n找一个确定收入给出同样评分\n↓\n用均值和状态边界核钱数是否合理\n\n### 第1步 算状态收入的期望\n\\[\nE[X]=\\frac{8+12}{2}=10，\\qquad\n\\operatorname{Var}(X)=\\frac{(8-10)^2+(12-10)^2}{2}=4。\n\\]\n两状态偏离平均收入的幅度相同，但不能用平均钱数直接代替效用平均。分别代入得\n\\[\nE[u(X)]=-\\frac{e^{-8}+e^{-12}}{2}\n=-e^{-10}\\frac{e^2+e^{-2}}{2}。\n\\]\n这仍是负的评分，不是愿意用来替代彩票的确定钱数。\n\n### 第2步 从效用等式反解钱\n确定性等值的定义为 \\(-e^{-CE_X}=E[u(X)]\\)。先约去两边共同负号，再对正数取对数：\n\\[\ne^{-CE_X}=e^{-10}\\frac{e^2+e^{-2}}{2}，\n\\qquad CE_X=10-\\ln\\left(\\frac{e^2+e^{-2}}{2}\\right)。\n\\]\n取对数用 \\(\\ln(ab)=\\ln a+\\ln b\\)、\\(\\ln(e^t)=t\\)。经济上，这个确定钱数与风险收入带来相同效用。\n\n### 第3步 核界限\n括号内大于1、小于 \\(e^2\\)，所以 \\(8<CE_X<10\\)。风险厌恶使确定性等值低于平均收入，但仍高于最低状态。讲清后发原登记接手题；下一轮才比较同均值同方差的另一分布。",
       "guidedPrompt": {
         "context": [
           "自编u(w)=−e^(−w)，X以各二分之一概率为8或12。求均值、方差、EU和确定性等值CE，给CE的定义及货币单位；不要先把X当正态。"
@@ -1068,14 +1084,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "EX=10、VarX=4，$EU=-e^{-10}\\frac{e^2+e^{-2}}2$；$CE_X=10-\\ln\\frac{e^2+e^{-2}}2$。先约负号再取ln，8<CE_X<10；CE是钱，不是负EU。",
+      "teacherAnswer": "\\[\nE[X]=10，\\quad \\operatorname{Var}(X)=4，\\quad\nE[u(X)]=-e^{-10}\\frac{e^2+e^{-2}}{2}。\n\\]\n由 \\(-e^{-CE_X}=E[u(X)]\\)，约负号并取对数，得\n\\[\nCE_X=10-\\ln\\left(\\frac{e^2+e^{-2}}{2}\\right)。\n\\]\n因为 \\(1<\\frac{e^2+e^{-2}}{2}<e^2\\)，所以 \\(8<CE_X<10\\)。\n\n得分要点（非官方）：逐状态期望、先约负号、反解货币、上下界。\n\n小总结：\n- 经济含义：确定性等值是同样好的确定钱数。\n- 认出它：题目给 \\(u(CE)=E[u(X)]\\)。\n- 骨架：状态效用→加权→反函数→货币核界。\n- 边界：反解要在递增效用的合法域内。\n- 易错：把负的期望效用直接当钱。",
       "returnIfBlocked": "u(CE)=EU两栏，反解CE才能进货币栏。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "852f73e86f160f94c0f634a3dd14a161ed0addf4f6c825bd2b9591ae6383e052",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "d017ec7268883c044b793ac673d2c440e4acd00644cddea96c1988e4dd2b6205",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -1083,7 +1099,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "3493ee6edfeb6328d45f854054b1877369b62b7df2c3dd8a75870829dd0a7037",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1120,7 +1136,11 @@
           "kind": "陌生术语就地解释；已会则不重复",
           "say": "确定性等值CE：一笔确定的钱，使效用恰等于原随机收入的平均效用；单位仍是货币。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "本轮要把“效用分数”反解为同样好的钱数。效用是 $u(w)=-e^{-w}$。先看等概率得到8或12的收入 $X$：均值是10，方差是 $\\frac{(8-10)^2+(12-10)^2}{2}=4$。期望效用要分别代入再加权：\n$$E[u(X)]=-\\frac{e^{-8}+e^{-12}}2=-e^{-10}\\frac{e^2+e^{-2}}2.$$\n确定性等值 $CE_X$ 要满足 $-e^{-CE_X}=E[u(X)]$。先将等式两边除以共同的负号，得到正数指数的等式；再取对数，得\n$$CE_X=10-\\ln\\!\\left(\\frac{e^2+e^{-2}}2\\right).$$\n这才是钱数，不是负的效用分数。它低于10，因为括号内大于1；它又高于8，因为括号内小于 $e^2$。下一轮比较同均值同方差的正态收入，不能先假定两个CE相同。",
+        "teacherAnswer": "EX=10、VarX=4，$EU=-e^{-10}\\frac{e^2+e^{-2}}2$；$CE_X=10-\\ln\\frac{e^2+e^{-2}}2$。先约负号再取ln，8<CE_X<10；CE是钱，不是负EU。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L07",
@@ -1128,7 +1148,7 @@
       "goalIndex": 1,
       "goalId": "W-M03-L07-S02",
       "title": "正态CARA怎样实际代",
-      "teacherText": "另一个收入 $Y$ 明确服从均值10、方差4的正态分布；两收入的均值和方差相同，但分布不同。前置工具已推过：若 $Y$ 正态且效用为 $-e^{-\\rho Y}$，$\\rho>0$，则\n$$E[-e^{-\\rho Y}]=-\\exp\\!\\left(-\\rho\\mu+\\frac{\\rho^2\\sigma_Y^2}{2}\\right).$$\n这是正态指数矩的精确式。把它与 $-e^{-\\rho CE_Y}$ 相等，先约去负号，再比较指数并除以 $-\\rho$，得到\n$$CE_Y=\\mu-\\frac{\\rho\\sigma_Y^2}{2}.$$\n本题 $\\rho=1,\\mu=10,\\sigma_Y^2=4$，故 $CE_Y=8$。而上一轮已证 $CE_X>8$，所以同均值、同方差不能保证相同CE。两点分布的 $X$ 必须用上一轮的精确期望，不能直接套正态式。本轮接手要交两者CE、比较及正态条件用在何处；若前置指数矩推导尚未完成，先回已排工具段，不以记住公式替代。",
+      "teacherText": "## 同均值同方差，仍须核分布\n这一段把正态收入反解为确定性等值，再与上一轮两点收入比较。要用前置正态指数矩，不把公式搬给所有分布。\n\n### 自编题与条件\n\\(Y\\) 服从均值10、方差4的正态分布，效用仍为 \\(u(w)=-e^{-w}\\)。比较 \\(Y\\) 与上一轮两点收入 \\(X\\) 的确定性等值，指出所用公式条件。\n\n### 思路\n效用对每个状态的反应是非线性的\n↓\n均值方差相同仍未指定所有状态概率\n↓\n按各自分布算精确期望\n↓\n反解确定钱数再比较\n\n### 第1步 在正态条件下反解\n前置工具已证明：若 \\(Y\\sim N(\\mu,\\sigma_Y^2)\\)、\\(u(Y)=-e^{-\\rho Y}\\)、\\(\\rho>0\\)，则\n\\[\nE[u(Y)]=-\\exp\\left(-\\rho\\mu+\\frac{\\rho^2\\sigma_Y^2}{2}\\right)。\n\\]\n这是精确正态指数矩，未作近似。令它等于 \\(-e^{-\\rho CE_Y}\\)，约负号、比较指数并除以非零 \\(-\\rho\\)，得\n\\[\nCE_Y=\\mu-\\frac{\\rho\\sigma_Y^2}{2}。\n\\]\n前置推导若未完成，要回已排工具段，不能用记公式顶替。\n\n### 第2步 代本题并比较\n\\(\\rho=1,\\mu=10,\\sigma_Y^2=4\\)，故 \\(CE_Y=8\\)。上一轮已核 \\(CE_X>8\\)，所以两者不相等。\n\n经济含义是分布影响非线性效用的平均；同均值同方差不足以保证同样好的钱数。\\(X\\) 只有两个取值，不服从正态，必须保它上一轮的精确期望，不能直接套本轮公式。退化正态允许用同式，非正态则需另算。讲清后按登记交两者比较与条件说明。",
       "guidedPrompt": {
         "context": [
           "仍用u=−e^(−w)，Y服从N(10,4)。上轮X的均值10、方差4及精确CE保留为已经求出的结果。求Y的CE并比较X、Y；说明为何同均值同方差不够，以及正态条件在哪一步使用。"
@@ -1136,14 +1156,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "正态指数矩给 $CE_Y=\\mu-\\frac{\\rho\\sigma^2}{2}=8$；上一轮CE_X>8，所以不相等。两点X不能套正态CE式；不是重新抄X完整推导。ρ>0、正态或退化正态是公式条件。",
+      "teacherAnswer": "正态收入且 \\(u=-e^{-\\rho Y}\\)、\\(\\rho>0\\) 时，\n\\[\nCE_Y=\\mu-\\frac{\\rho\\sigma_Y^2}{2}=10-2=8。\n\\]\n上一轮两点分布的精确结果 \\(CE_X>8\\)，故同均值、同方差不保证相同确定性等值。两点 \\(X\\) 不能套正态公式。\n\n得分要点（非官方）：正态条件、精确代入、两分布比较。\n\n小总结：\n- 经济含义：非线性效用的平均取决于分布。\n- 认出它：比较同均值方差的不同分布。\n- 骨架：查分布→算期望→反解→比较。\n- 边界：均值减半风险项公式限正态CARA或退化正态。\n- 易错：把两点分布也当作正态。",
       "returnIfBlocked": "只看bθ离均差平方，F只移均值。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "94b4a76568601e040019826154c816d6e923e0b19e030721de5c023490a1c8dd",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "65c75ee494e034fadbf737f535239648bb02516ede208d5da5abec510ecbbd60",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -1151,7 +1171,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "39d384bf6d83ba3fd72f30cb2e3248ddae5b48ba9fd9eaf9b347631f62661a91",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1193,7 +1213,11 @@
           "say": "X正态、u=−e^(−ρX)时CE=E X−ρVar(X)/2；均值和方差要先对净收入X算。",
           "studentHandoff": "按R7-T3两收入及确定成本2分别算；核R7-A3。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "另一个收入 $Y$ 明确服从均值10、方差4的正态分布；两收入的均值和方差相同，但分布不同。前置工具已推过：若 $Y$ 正态且效用为 $-e^{-\\rho Y}$，$\\rho>0$，则\n$$E[-e^{-\\rho Y}]=-\\exp\\!\\left(-\\rho\\mu+\\frac{\\rho^2\\sigma_Y^2}{2}\\right).$$\n这是正态指数矩的精确式。把它与 $-e^{-\\rho CE_Y}$ 相等，先约去负号，再比较指数并除以 $-\\rho$，得到\n$$CE_Y=\\mu-\\frac{\\rho\\sigma_Y^2}{2}.$$\n本题 $\\rho=1,\\mu=10,\\sigma_Y^2=4$，故 $CE_Y=8$。而上一轮已证 $CE_X>8$，所以同均值、同方差不能保证相同CE。两点分布的 $X$ 必须用上一轮的精确期望，不能直接套正态式。本轮接手要交两者CE、比较及正态条件用在何处；若前置指数矩推导尚未完成，先回已排工具段，不以记住公式替代。",
+        "teacherAnswer": "正态指数矩给 $CE_Y=\\mu-\\frac{\\rho\\sigma^2}{2}=8$；上一轮CE_X>8，所以不相等。两点X不能套正态CE式；不是重新抄X完整推导。ρ>0、正态或退化正态是公式条件。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L07",
@@ -1201,7 +1225,7 @@
       "goalIndex": 2,
       "goalId": "W-M03-L07-S03",
       "title": "确定努力成本扣在哪",
-      "teacherText": "另给的确定收入10、确定货币成本2，净收入每个状态都等于8，所以 $CE=8$。这是先从钱里扣真实成本，再计算效用；不能从负指数效用分数中直接减2。对本课CARA效用，若随机收入也扣确定的 $k$，则\n$$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]=-e^{-\\rho(CE_X-k)},$$\n因此 $CE(X-k)=CE(X)-k$。这里 $k$ 确定，故只减均值，不改方差。接回经理原问时，给定所选努力 $a$，$\\frac{a^2}{2}$ 才是这笔确定成本；它不是随噪声起伏的随机损失。",
+      "teacherText": "## 先从收入扣确定成本\n这一段区分钱数与效用分数，说明确定成本怎样改变CARA的确定性等值。承接前轮同效用反解钱数。\n\n### 自编题\n确定收入10，确定货币成本2，先求净收入与其确定性等值。再对 \\(u(w)=-e^{-\\rho w}\\)、\\(\\rho>0\\) 的随机收入 \\(X\\)，说明扣除确定成本 \\(k\\) 后的 \\(CE\\) 怎样变。\n\n要交清单：净收入、确定性等值和一般平移关系。\\(k\\) 是每状态相同的钱数，不是随机损失。\n\n### 思路\n实际可用的钱先扣真实成本\n↓\n每个状态收入作同样平移\n↓\n按效用定义重算期望\n↓\n反解同样好的确定钱数\n\n### 第1步 在钱的层面扣成本\n本例每个状态净收入都是 \\(10-2=8\\)，因此 \\(CE=8\\)。不能从负的效用分数里直接减2，因为评分与货币单位不同。\n\n### 第2步 核一般平移\n由指数运算 \\(e^{a+b}=e^ae^b\\)，\n\\[\nE[-e^{-\\rho(X-k)}]\n=e^{\\rho k}E[-e^{-\\rho X}]\n=-e^{-\\rho(CE_X-k)}。\n\\]\n故 \\(CE(X-k)=CE(X)-k\\)。确定成本只把均值减 \\(k\\)，不改方差。\n\n经理题中，给定已选努力 \\(a\\) 后，\\(\\frac{a^2}{2}\\) 才是这样的确定货币成本；它不随噪声起伏。讲清后发本轮原登记接手题，再接经理原问。",
       "guidedPrompt": {
         "context": [
           "另给确定收入10、确定货币成本2，仍采用CARA效用−exp(−ρw)，ρ>0。求净CE；再说明确定成本k怎样改变随机收入X的CE、均值与方差，并给理由。"
@@ -1209,14 +1233,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "确定净收入8，CE8。$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]$，所以CE(X−k)=CE(X)−k；均值减k，方差不变。不能从EU效用分数中直接减货币2。",
+      "teacherAnswer": "确定净收入 \\(10-2=8\\)，故 \\(CE=8\\)。对确定 \\(k\\)，\n\\[\nE[-e^{-\\rho(X-k)}]\n=e^{\\rho k}E[-e^{-\\rho X}]\n=-e^{-\\rho(CE_X-k)}，\n\\]\n故 \\(CE(X-k)=CE(X)-k\\)。均值减 \\(k\\)，方差不变。\n\n得分要点（非官方）：成本先扣货币、确定性平移、期望效用不直接减钱。\n\n小总结：\n- 经济含义：每状态同减的钱也从CE同减。\n- 认出它：随机收入扣固定货币成本。\n- 骨架：列净收入→指数拆项→反解CE。\n- 边界：成本须确定；随机损失不能套同一平移。\n- 易错：从效用分数直接减货币成本。",
       "returnIfBlocked": "每态与均值同减2，离均差没变。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "f23e31c81f3e979e879f3fb3177b2bae2b6b2dd203d510fbfd8a1eec8563954e",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "8f6bce439ecfd0a67d616a3fb51890a6ae504cfb57f2e624542e2ca451009f57",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -1224,7 +1248,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "12d17ef77819e257bfcff69ad9f5d606acb1a38214072695bb6c4bdcf01cb65e",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1256,7 +1280,11 @@
         "valueSHA256": "effd63c8a8b35fbafc9d6a736194102f57bcbbba2cec4b6bfae0a125590fc55e",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "另给的确定收入10、确定货币成本2，净收入每个状态都等于8，所以 $CE=8$。这是先从钱里扣真实成本，再计算效用；不能从负指数效用分数中直接减2。对本课CARA效用，若随机收入也扣确定的 $k$，则\n$$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]=-e^{-\\rho(CE_X-k)},$$\n因此 $CE(X-k)=CE(X)-k$。这里 $k$ 确定，故只减均值，不改方差。接回经理原问时，给定所选努力 $a$，$\\frac{a^2}{2}$ 才是这笔确定成本；它不是随噪声起伏的随机损失。",
+        "teacherAnswer": "确定净收入8，CE8。$E[-e^{-\\rho(X-k)}]=e^{\\rho k}E[-e^{-\\rho X}]$，所以CE(X−k)=CE(X)−k；均值减k，方差不变。不能从EU效用分数中直接减货币2。"
+      }
     },
     {
       "activityId": "TEACH:W-M03-L07",
@@ -1264,7 +1292,7 @@
       "goalIndex": 3,
       "goalId": "W-M03-L07-S04",
       "title": "股东为什么换成期望钱",
-      "teacherText": "接回已释放的2018经理原问，先重列原条件：产出 $\\pi=a+\\theta$，$\\theta\\sim N(0,\\sigma^2)$；合同 $S=b\\pi+F$，努力成本 $\\frac{a^2}{2}$，经理效用 $-e^{-\\rho X}$、$\\rho>0$。给定努力和合同，经理净收入为\n$$X=S-\\frac{a^2}{2}=ba+F-\\frac{a^2}{2}+b\\theta.$$\n固定项只改均值，随机项系数进入方差要平方，所以 $\\mu_X=ba+F-\\frac{a^2}{2}$、$\\sigma_X^2=b^2\\sigma^2$。正态CARA公式给\n$$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}.$$\n股东风险中性，效用就是其钱数，故其确定性等值直接等于期望净收入：\n$$CE_P=E[\\pi-S]=(1-b)a-F.$$\n不对股东扣经理的风险项，也不把经理自己承担的努力成本再从股东收入扣一次。两式都以钱计量，后续参与约束才可写 $CE_A\\ge x_0$。本轮只交两人的CE、随机与确定项身份；原题严格 $F>0$ 及风险乘积限制继续保留，最优合同在后课另求。",
+      "teacherText": "## 分别求经理与股东的确定性等值\n这一段先分清谁收什么钱、谁承担成本和风险，再各自反解确定性等值。承接前轮“先扣货币成本”和正态CARA公式。\n\n### 已释放原题条件\n产出 \\(\\pi=a+\\theta\\)，\\(\\theta\\sim N(0,\\sigma^2)\\)；合同 \\(S=b\\pi+F\\)，努力成本 \\(\\frac{a^2}{2}\\)。经理风险规避，效用 \\(-e^{-\\rho X}\\)；股东风险中性，\\(v(Y)=Y\\)。原题限制 \\(\\rho\\sigma^2<1\\)、\\(F>0\\) 保留。采用 \\(\\rho>0\\)、\\(\\sigma^2\\ge0\\) 及努力成本为货币扣减的解释。\n\n原第2问：求A的确定性等值CE，提示：\\(u(CE)=E[u(x)]\\)。原第3问：求p的确定性等值。\n\n要交清单：经理净收入的随机变量、均值、方差、经理CE，以及股东CE。合同与努力此时给定；最优合同在后课另求，不在此处提前解。\n\n### 思路\n同一产出先按合同分给双方\n↓\n经理再从工资扣自己的确定成本\n↓\n固定项进均值，噪声系数平方进方差\n↓\n按各自风险偏好换成确定钱数\n\n### 第1步 列经理净收入\n\\[\nX=S-\\frac{a^2}{2}\n=ba+F-\\frac{a^2}{2}+b\\theta。\n\\]\n固定项只改均值，故\n\\[\nM=E[X]=ba+F-\\frac{a^2}{2}，\\qquad\nV=\\operatorname{Var}(X)=b^2\\sigma^2。\n\\]\n风险系数必须平方；\\(b<0\\) 也不产生负方差。\\(X\\) 为正态，\\(V=0\\) 时退化。\n\n### 第2步 反解经理的钱数\n正态CARA给 \\(E[u(X)]=-e^{-\\rho M+\\frac{\\rho^2V}{2}}\\)。与 \\(-e^{-\\rho CE_A}\\) 相等，约负号、比较指数，得到\n\\[\nCE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}。\n\\]\n最后一项是经理承担风险而扣除的货币风险补偿，不是效用分数。\n\n### 第3步 分别列股东的钱\n\\[\nY=\\pi-S=(1-b)(a+\\theta)-F。\n\\]\n股东风险中性，\\(v(CE_P)=E[v(Y)]\\)，故\n\\[\nCE_P=(1-b)a-F。\n\\]\n经理成本已由经理承担，不能再从股东收入扣一次；也不能替股东扣经理的风险项。两式都用钱计量，后续经理参与约束才能写 \\(CE_A\\ge x_0\\)。讲清后按登记交两人的全部输出，冻结核答后给规范答案。",
       "guidedPrompt": {
         "context": [
           "2018经理题当前两问：π=a+θ，θ服从N(0,σ²)，S(π)=bπ+F；经理效用−exp(−ρX)，努力成本a²/2按货币扣减，股东风险中性。保原ρσ²<1、F>0并采用ρ>0，当前合同/努力给定。分别求经理与股东的CE，给随机/确定项及单位，不求后续最优合同。"
@@ -1272,14 +1300,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "$X=ba+F-\\frac{a^2}{2}+b\\theta$，均值ba+F−a²/2、方差b²σ²，$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}$。股东净收入(1−b)(a+θ)−F，$CE_P=(1-b)a-F$；不能再扣经理成本/风险项，二者均货币。",
+      "teacherAnswer": "采用 \\(\\rho>0\\)、正态噪声与努力成本为货币扣减的解释。经理净收入\n\\[\nX=ba+F-\\frac{a^2}{2}+b\\theta，\\quad\nE[X]=ba+F-\\frac{a^2}{2}，\\quad\n\\operatorname{Var}(X)=b^2\\sigma^2。\n\\]\n由正态CARA反解，\n\\[\nCE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}。\n\\]\n股东净收入 \\(Y=(1-b)(a+\\theta)-F\\)。因 \\(v(Y)=Y\\)，\n\\[\nCE_P=E[Y]=(1-b)a-F。\n\\]\n原题 \\(F>0\\)、\\(\\rho\\sigma^2<1\\) 保留，不在此问求最优合同。\n\n得分要点（非官方）：双方净收入口径、方差系数平方、经理风险项及股东不重复扣成本。\n\n小总结：\n- 经济含义：同一合同下双方承担的成本与风险不同。\n- 认出它：线性合同、正态噪声、经理指数效用与股东风险中性。\n- 骨架：分钱→列各自净收入→均值方差→按偏好取CE。\n- 边界：指数正态公式须满足分布条件，努力与合同当前给定。\n- 易错：股东再次扣经理已承担的成本或风险项。",
       "returnIfBlocked": "两人效用各标线性/指数，各自反解不共用ρ。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "92d6ae501ac0e4696957a1aa0e5bc9d565044d7f32e5d5da7480da6f74d37ef7",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "ae88f5decac3083d7b52aa81d8b1f450707e80f1ea817c6e367cf58031852f7b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -1287,7 +1315,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/18/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "abdebf1fb18233e77f6393f3c0ac3d02979e2be92b172992ad48770a5bc60df4",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1319,7 +1347,11 @@
         "valueSHA256": "effd63c8a8b35fbafc9d6a736194102f57bcbbba2cec4b6bfae0a125590fc55e",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "接回已释放的2018经理原问，先重列原条件：产出 $\\pi=a+\\theta$，$\\theta\\sim N(0,\\sigma^2)$；合同 $S=b\\pi+F$，努力成本 $\\frac{a^2}{2}$，经理效用 $-e^{-\\rho X}$、$\\rho>0$。给定努力和合同，经理净收入为\n$$X=S-\\frac{a^2}{2}=ba+F-\\frac{a^2}{2}+b\\theta.$$\n固定项只改均值，随机项系数进入方差要平方，所以 $\\mu_X=ba+F-\\frac{a^2}{2}$、$\\sigma_X^2=b^2\\sigma^2$。正态CARA公式给\n$$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}.$$\n股东风险中性，效用就是其钱数，故其确定性等值直接等于期望净收入：\n$$CE_P=E[\\pi-S]=(1-b)a-F.$$\n不对股东扣经理的风险项，也不把经理自己承担的努力成本再从股东收入扣一次。两式都以钱计量，后续参与约束才可写 $CE_A\\ge x_0$。本轮只交两人的CE、随机与确定项身份；原题严格 $F>0$ 及风险乘积限制继续保留，最优合同在后课另求。",
+        "teacherAnswer": "$X=ba+F-\\frac{a^2}{2}+b\\theta$，均值ba+F−a²/2、方差b²σ²，$CE_A=ba+F-\\frac{a^2}{2}-\\frac{\\rho b^2\\sigma^2}{2}$。股东净收入(1−b)(a+θ)−F，$CE_P=(1-b)a-F$；不能再扣经理成本/风险项，二者均货币。"
+      }
     },
     {
       "activityId": "TEACH:W-A05-L01",
@@ -1366,7 +1398,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/29/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "193c22c7d0540b1d51fbdd87966e49829059cceecd15427609828861b2f44b80",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1417,7 +1449,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/29/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "193c22c7d0540b1d51fbdd87966e49829059cceecd15427609828861b2f44b80",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1459,7 +1491,7 @@
         {
           "file": "资料/教学备课/教师全量训练任务索引.json",
           "jsonPointer": "/members/99",
-          "sha256": "09d9fa8e30d8dc693a18b3d30940ea3558767d3a736d2f718abd948b83137535",
+          "sha256": "a2e89d75f0011e6aa0e1c8892ecac2fc32cd7b157ace6fe2950e9e9a93bad5f4",
           "valueSHA256": "21526311e77d1d2f9f46ac4e3bded0d67895c8566986709e87f7d0f5c4e637e3",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1512,14 +1544,14 @@
         {
           "file": "资料/教学备课/教师全量训练任务索引.json",
           "jsonPointer": "/members/98",
-          "sha256": "09d9fa8e30d8dc693a18b3d30940ea3558767d3a736d2f718abd948b83137535",
+          "sha256": "a2e89d75f0011e6aa0e1c8892ecac2fc32cd7b157ace6fe2950e9e9a93bad5f4",
           "valueSHA256": "e06fb732aa6a37ef0ad2c87245148cdd982845d8f96de635f9c6ab185a982657",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         },
         {
           "file": "资料/教学备课/教师全量训练任务索引.json",
           "jsonPointer": "/members/99",
-          "sha256": "09d9fa8e30d8dc693a18b3d30940ea3558767d3a736d2f718abd948b83137535",
+          "sha256": "a2e89d75f0011e6aa0e1c8892ecac2fc32cd7b157ace6fe2950e9e9a93bad5f4",
           "valueSHA256": "21526311e77d1d2f9f46ac4e3bded0d67895c8566986709e87f7d0f5c4e637e3",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1584,7 +1616,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/33/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "d36f26d83d916f6da0863e3f0f72292d18226c0260390149ad9ff203ef57dabb",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1646,7 +1678,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/33/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "d36f26d83d916f6da0863e3f0f72292d18226c0260390149ad9ff203ef57dabb",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -1742,7 +1774,7 @@
       "goalIndex": 0,
       "goalId": "W-A01-L07:goal-1",
       "title": "完全预见仍可能耗真实资源",
-      "teacherText": "即使大家知道会涨价，少持现金的管理、取款、交易及企业改价仍可能花时间人工和系统费用。这些资源本可做别的事，所以不是把所有名义涨价都叫损失。 本次自编A餐馆重印菜单耗纸与人工，B多跑银行耗时；先交这两个实际动作，再给菜单成本与鞋底成本名称。",
+      "teacherText": "## 先指出通胀中实际耗掉的资源\n这一段从具体动作认识菜单成本与鞋底成本，不把所有名义涨价都说成损失。从两个自编情境开始。\n\n### 题目\nA：餐馆因持续涨价重复印菜单，实际占用纸张和工时。\nB：居民为少持现金而多次往返银行，实际耗时。\n分别说明两种实际动作耗掉什么、怎样形成成本。答卷先交机制，再给名称。\n\n### 思路\n涨价使原来的标价或持币安排需要调整\n↓\n调整实际占用时间、人工或材料\n↓\n这些资源不能同时用于其他事，才形成资源成本\n\n### 第1步　解释改价动作\n餐馆反复标价、印菜单或修改系统，占用纸张、工时和系统资源，称菜单成本。它们本可用于其他生产或服务，所以是实际机会成本，不是只因菜单上的数字变大。\n\n### 第2步　解释管理现金动作\n为少持受通胀侵蚀的现金，居民增加取款、账户管理和银行往返，损失时间和便利，称鞋底成本。即使涨价已被预见，这些调整动作仍可能发生；预见不等于无成本。",
       "guidedPrompt": {
         "context": [
           [
@@ -1755,7 +1787,7 @@
         "currentGuidedTask": "完成自编A/B，分别说实际耗掉什么及机制。",
         "identity": "本轮有前文讲解的当前所求，不按父题全部问重复收费，不冒独立首次。"
       },
-      "teacherAnswer": "A反复改价、印菜单，占用纸张、工时或系统等实际资源，资源原可用于别处；B为少持现金多次管理资金、往返银行，耗掉时间与便利。前者称菜单成本，后者称鞋底成本。即使涨价已经被预见，这些具体资源动作仍可能发生；仅报名称不交机制不算完整。",
+      "teacherAnswer": "### 规范答案\nA反复改价、印菜单占用纸张、工时或系统等实际资源，资源原可用于别处，形成菜单成本。B为少持现金而增加管理资金、取款和银行往返，耗费时间与便利，形成鞋底成本。预见通胀也可能产生这些资源动作；仅报名称不说明机制不完整。\n\n得分要点（非官方）：具体动作、所耗资源、机会成本与可预见性。\n\n### 小总结\n- 经济含义：通胀使人们为调整安排付出真实资源。\n- 认出它：题目出现改价、取款或管理现金的实际动作。\n- 骨架：找动作→找资源→说替代用途→给成本名称。\n- 边界：不能仅凭名义金额变大认定真实资源损失。\n- 易错：只背“菜单、鞋底”两个名称而不讲机制。",
       "returnIfBlocked": "回A7-MECHANISM，先说为了躲哪笔代价而做什么，再说明耗掉何种资源。",
       "sourceRefs": [
         {
@@ -1770,7 +1802,7 @@
         {
           "file": "资料/教学备课/宏观首教净题面/W-A01-L07.json",
           "jsonPointer": "/studentPrompt",
-          "sha256": "1f567219653514af6e1ca56a30ed0dc20805d7a3bfeea3be157187059611a3c8",
+          "sha256": "2bf7509625154717acbab44e45b4a1f0b3d61a351b8afa8c6a9eeb60f09b02b7",
           "valueSHA256": "6cfd0278fe874b842d009095668c4be1d33e5dcb3f6d2457d9b8281a48eeb333",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1781,11 +1813,15 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/7/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "54a412755aa059b6b828bd4c572f0b82577d4380f15d59f7dad922282fd19705",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "即使大家知道会涨价，少持现金的管理、取款、交易及企业改价仍可能花时间人工和系统费用。这些资源本可做别的事，所以不是把所有名义涨价都叫损失。 本次自编A餐馆重印菜单耗纸与人工，B多跑银行耗时；先交这两个实际动作，再给菜单成本与鞋底成本名称。",
+        "teacherAnswer": "A反复改价、印菜单，占用纸张、工时或系统等实际资源，资源原可用于别处；B为少持现金多次管理资金、往返银行，耗掉时间与便利。前者称菜单成本，后者称鞋底成本。即使涨价已经被预见，这些具体资源动作仍可能发生；仅报名称不交机制不算完整。"
+      }
     },
     {
       "activityId": "TEACH:W-A01-L07",
@@ -1793,7 +1829,7 @@
       "goalIndex": 1,
       "goalId": "W-A01-L07:goal-2",
       "title": "名义计税怎样改变实际收益",
-      "teacherText": "若税法按名义利息计税，通胀补偿也可能进税基；因此名义税率不变时实际税后回报仍可变。判断是否扭曲要先看税制有没有按物价调整，不能只看纸面利息高了。\n\n本轮净题给实际利率2%、通胀10%，按名义利息征25%税。先用1元本金看两个倍率：税前期末购买力应为1.02倍，物价变为1.10倍，因此名义本息必须是 $1.02\\times1.10=1.122$，名义利率为12.2%；不能把精确倍率只相加成12%。税只收利息，税后本金仍是1元，所以税后名义利息为 $0.122(1-0.25)=0.0915$。把税后本息除物价倍率，得精确实际收益率 $\\frac{1.0915}{1.10}-1=-\\frac{17}{2200}\\approx-0.7727\\%$。若通胀为0，同样实际税前率2%给名义利率2%，税后实际率为1.5%。差别来自名义税基也把通胀补偿当利息纳税，不是税率变了。",
+      "teacherText": "## 核名义利息计税后的真实收益\n这一段用同一笔本金分开利息、税基与购买力，接上名义涨价本身不是全部实际结果。\n\n### 题目与条件\n自编：税前实际利率2%、通胀10%，采用费雪精确倍率关系；名义利息按25%计税，本金税后仍归还。求名义利率、税后名义收益率及精确税后实际收益率，并与相同税率下零通胀比较。\n\n### 思路\n税前真实收益先配上物价倍率，才成为名义利息\n↓\n税法只从名义利息收税，不重复征本金\n↓\n税后名义本息除以物价，才知道实际购买力\n\n### 第1步　用本金1核名义倍率\n\\[\n1+i=(1+0.02)(1+0.10)=1.122，\\qquad i=12.2\\%。\n\\]\n经济含义：名义利息含真实报酬和通胀补偿；精确倍率不能只把2%与10%相加。\n\n### 第2步　只对利息计税\n\\[\ni_{\\text{税后}}=(1-0.25)\\times0.122=0.0915=9.15\\%。\n\\]\n本金仍是1，没有再当利息征税。\n\n### 第3步　换回同一购买力口径\n\\[\nr_{\\text{税后}}=\\frac{1.0915}{1.10}-1\n=-\\frac{17}{2200}\\approx-0.7727\\%。\n\\]\n零通胀时名义利率2%，税后真实率1.5%。税率没变而实际税后回报变了，是因为名义税基连通胀补偿也计税；若税制完全指数化，就不能直接沿此扭曲机制。",
       "guidedPrompt": {
         "context": [
           "自编，实际利率2%、通胀10%，用Fisher精确式，名义利息按税率25%计税，本金税后仍归还。求名义利率、税后名义收益率与精确税后实际收益率；同税率在零通胀下比较。"
@@ -1801,7 +1837,7 @@
         "currentGuidedTask": "依据A7-TAX接手原已审例并说明采用哪种税基，不额外编新评分分值。",
         "identity": "本轮有前文讲解的当前所求，不按父题全部问重复收费，不冒独立首次。"
       },
-      "teacherAnswer": "税前名义本息倍率 $(1+0.02)(1+0.10)=1.122$，故i=12.2%；税后名义收益率 $(1-0.25)i=9.15\\%$。精确税后实际率 $\\frac{1+0.0915}{1+0.10}-1=-\\frac{17}{2200}\\approx-0.7727\\%$。零通胀时i=2%、税后实际率1.5%。本金没有被当利息再征税；固定名义税率不保证实际税负不变。",
+      "teacherAnswer": "### 规范答案\n\\[\n1+i=1.02\\times1.10=1.122，\\qquad i=12.2\\%。\n\\]\n按名义利息计税而保本金，税后名义收益率为\n\\[\n(1-0.25)i=9.15\\%。\n\\]\n精确税后实际收益率为\n\\[\n\\frac{1+0.0915}{1+0.10}-1=-\\frac{17}{2200}\\approx-0.7727\\%。\n\\]\n零通胀下名义利率2%、税后实际率1.5%。名义税基把通胀补偿也纳税，故固定名义税率不保证实际税负不变。\n\n得分要点（非官方）：精确倍率、利息税基、本金、实际购买力及零通胀对照。\n\n### 小总结\n- 经济含义：税法按名义利息收税时，通胀补偿也可能被扣税。\n- 认出它：给通胀与利息税，问税后真实回报。\n- 骨架：税前名义倍率→利息计税→换回购买力→对照税制。\n- 边界：实际税基或完全指数化条件不同，须重算。\n- 易错：对本金也征利息税，或将精确费雪倍率直接相加。",
       "returnIfBlocked": "回A7-TAX贴着名义税基/实际购买力各写一行，不把税术语放解释之后。",
       "sourceRefs": [
         {
@@ -1831,7 +1867,11 @@
         "valueSHA256": "d5b53881a933c5337bbee040abf2ce2df23ecd5c2bf169f85fed16ccc76736b1",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "若税法按名义利息计税，通胀补偿也可能进税基；因此名义税率不变时实际税后回报仍可变。判断是否扭曲要先看税制有没有按物价调整，不能只看纸面利息高了。\n\n本轮净题给实际利率2%、通胀10%，按名义利息征25%税。先用1元本金看两个倍率：税前期末购买力应为1.02倍，物价变为1.10倍，因此名义本息必须是 $1.02\\times1.10=1.122$，名义利率为12.2%；不能把精确倍率只相加成12%。税只收利息，税后本金仍是1元，所以税后名义利息为 $0.122(1-0.25)=0.0915$。把税后本息除物价倍率，得精确实际收益率 $\\frac{1.0915}{1.10}-1=-\\frac{17}{2200}\\approx-0.7727\\%$。若通胀为0，同样实际税前率2%给名义利率2%，税后实际率为1.5%。差别来自名义税基也把通胀补偿当利息纳税，不是税率变了。",
+        "teacherAnswer": "税前名义本息倍率 $(1+0.02)(1+0.10)=1.122$，故i=12.2%；税后名义收益率 $(1-0.25)i=9.15\\%$。精确税后实际率 $\\frac{1+0.0915}{1+0.10}-1=-\\frac{17}{2200}\\approx-0.7727\\%$。零通胀时i=2%、税后实际率1.5%。本金没有被当利息再征税；固定名义税率不保证实际税负不变。"
+      }
     },
     {
       "activityId": "TEACH:W-A01-L07",
@@ -1839,7 +1879,7 @@
       "goalIndex": 2,
       "goalId": "W-A01-L07:goal-3",
       "title": "非预期通胀怎样重分债权债务",
-      "teacherText": "固定名义债务约好还同一金额，实现涨价超出预期时这笔钱购买力低，债务人实际负担减、债权人实际收回少。若实现通胀恰与合约已预见并计入的相同，不能把同一预期内变化又算一笔意外损失。 自编C约定还105、预计P1而实现1.1，实际还105/1.1=1050/11篮；比预期105少105/11篮，先区分一方损失与新增社会资源消耗。",
+      "teacherText": "## 把意外通胀的债务转移算清\n这一段分清一方购买力损失和社会新增资源耗费，接上名义金额要换回同一购买力口径。\n\n### 题目\n自编C：名义借款100，约定期末还105；预计期末物价为1，实际为1.1。算实际偿还的基期商品数量、相对预期的差额，说明双方转移是否自动等于新增社会资源损失。\n采用固定名义债务、未指数化，实际通胀超过合约已计入的预期。\n\n### 思路\n合同先固定了未来要还的名义金额\n↓\n实际物价决定这笔钱能换多少商品\n↓\n与签约预期相比，辨认债务双方的购买力转移\n\n### 第1步　算实际偿还\n\\[\n\\frac{105}{1.1}=\\frac{1050}{11}\\approx95.4545\\text{篮}。\n\\]\n预期物价为1，原预期105篮，实际少\n\\[\n105-\\frac{1050}{11}=\\frac{105}{11}\\approx9.5455\\text{篮}。\n\\]\n经济含义：债务人以较少实际商品价值清偿，债权人实际收回较少。\n\n### 第2步　核转移与资源消耗的区别\n这笔变化是双方之间未预见的购买力转移，不自动等于社会新消耗的纸张、人工或时间。若涨价恰与签约已预见并计入的相同，不能再把同一预期内变化算一笔意外损失。",
       "guidedPrompt": {
         "context": [
           [
@@ -1852,7 +1892,7 @@
         "currentGuidedTask": "完成自编C：算实际偿还、与预期差、双方转移及是否自动社会净耗费。",
         "identity": "本轮有前文讲解的当前所求，不按父题全部问重复收费，不冒独立首次。"
       },
-      "teacherAnswer": "实际偿还为 $\\frac{105}{1.1}=\\frac{1050}{11}\\approx95.4545$ 篮，预期为105篮，实际少 $\\frac{105}{11}\\approx9.5455$ 篮。债务人实际负担减、债权人实际收回少。这里是固定名义债务未指数化且实现通胀超出预期的转移，不自动等于新增社会资源耗费。",
+      "teacherAnswer": "### 规范答案\n实际偿还为 \\(\\frac{105}{1.1}=\\frac{1050}{11}\\approx95.4545\\) 篮；原预期105篮，实际少 \\(\\frac{105}{11}\\approx9.5455\\) 篮。\n固定名义债务未指数化且通胀高于预期，债务人实际负担减、债权人实际收回少。这是购买力转移，不自动等于新增社会净资源耗费；预期内已计入合约的变化不能重复算为意外损失。\n\n得分要点（非官方）：实际偿还、预期差额、双方方向及社会损失区分。\n\n### 小总结\n- 经济含义：固定名义合同面对意外物价变化会重新分配购买力。\n- 认出它：约定金额不变，实现通胀不同于签约预期。\n- 骨架：算实际值→比预期→分双方→核是否净资源耗费。\n- 边界：指数化或完全预见的合同不直接沿用意外转移。\n- 易错：把债权人损失直接等同全社会新损失。",
       "returnIfBlocked": "回本目标明确签约时间、约定名义额和实现物价，避免预期值与实现值混用。",
       "sourceRefs": [
         {
@@ -1867,7 +1907,7 @@
         {
           "file": "资料/教学备课/宏观首教净题面/W-A01-L07.json",
           "jsonPointer": "/studentPrompt",
-          "sha256": "1f567219653514af6e1ca56a30ed0dc20805d7a3bfeea3be157187059611a3c8",
+          "sha256": "2bf7509625154717acbab44e45b4a1f0b3d61a351b8afa8c6a9eeb60f09b02b7",
           "valueSHA256": "6cfd0278fe874b842d009095668c4be1d33e5dcb3f6d2457d9b8281a48eeb333",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1878,11 +1918,15 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/7/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "54a412755aa059b6b828bd4c572f0b82577d4380f15d59f7dad922282fd19705",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "固定名义债务约好还同一金额，实现涨价超出预期时这笔钱购买力低，债务人实际负担减、债权人实际收回少。若实现通胀恰与合约已预见并计入的相同，不能把同一预期内变化又算一笔意外损失。 自编C约定还105、预计P1而实现1.1，实际还105/1.1=1050/11篮；比预期105少105/11篮，先区分一方损失与新增社会资源消耗。",
+        "teacherAnswer": "实际偿还为 $\\frac{105}{1.1}=\\frac{1050}{11}\\approx95.4545$ 篮，预期为105篮，实际少 $\\frac{105}{11}\\approx9.5455$ 篮。债务人实际负担减、债权人实际收回少。这里是固定名义债务未指数化且实现通胀超出预期的转移，不自动等于新增社会资源耗费。"
+      }
     },
     {
       "activityId": "TEACH:W-A01-L07",
@@ -1890,7 +1934,7 @@
       "goalIndex": 3,
       "goalId": "W-A01-L07:goal-4",
       "title": "完全指数化情景核对并回收必要成本知识",
-      "teacherText": "自编D工资和价格同涨10%，实际工资比1.1/1.1=1。完全指数化且无调整成本是本情景严格条件，不推广为任何通胀无成本。\n\n必要完整知识仍教：资源管理、改价；非同步调价的相对价格信号噪声；非指数化名义税基扭曲；意外通胀的非指数化债务再分配。各项写条件—行动或购买力—实际结果。\n\n还有两项机制必须说具体：各商品改价时点不同，会使相对价格的暂时变化混入一般涨价，干扰比较和配置；会计、合同中的不同年份名义金额若不换到同一购买力口径，也会增加核算和比较的困难。这些效率或核算问题与一笔固定名义债务的双方转移分开。",
+      "teacherText": "## 按机制收拢通胀成本与反例\n这一段把必要成本分清，接上资源耗费、名义税制和债务转移；不把不同性质都装进同一损失。\n\n### 讲解任务\n自编D：工资与商品价格同步上涨10%，所有合同和税收完全指数化且没有调整成本。判断实际工资，再说明这个特定情景能否证明一般通胀没有成本。完整成本短答在后续已付费净题单独作答，本轮不重复交一份。\n\n### 思路\n名义涨价对各项活动的影响条件不同\n↓\n逐项看资源动作、价格信息、税基或合同购买力\n↓\n再判断特定指数化情景排除了哪些机制，而非推出一般无成本\n\n### 第1步　核这个特例的真实工资\n\\[\n\\frac{1.10W}{1.10P}=\\frac{W}{P}。\n\\]\n工资与价格同步同比上涨，实际工资不变。完全指数化、无调整成本是本情景严格假设，不能外推全部通胀。\n\n### 第2步　按必要机制列成本\n管理现金耗时间便利、反复改价耗真实资源；不同商品改价不同步，会让相对价格暂时混入一般涨价，干扰价格比较与资源配置；名义利息计税可把通胀补偿也纳税，扭曲实际税后回报。\n不同年份名义金额若不先换到同一购买力口径，会增加会计、合同核算和比较困难。意外通胀还改变未指数化债权债务的实际价值，但纯转移不能自动算成社会净资源耗费。\n\n### 第3步　回到可预见与适用条件\n预见通胀也可能有现金管理、调价和名义税制成本；意外性另带来再分配与不确定性。核每项都写条件—动作或购买力—结果，不只报术语。",
       "guidedPrompt": {
         "context": [
           [
@@ -1903,7 +1947,7 @@
         "currentGuidedTask": "本轮教师讲解后，直接进入已单独付费的INFLATION-COSTS完整净题：用同一份稿交各成本的条件/机制和指数化情景判断，不再先复述一份同样完整清单。",
         "identity": "本轮有前文讲解的当前所求，不按父题全部问重复收费，不冒独立首次。"
       },
-      "teacherAnswer": "频繁管理现金耗费时间便利，重复改价耗用真实资源；不同步价格使相对价格信号失真、配置受扰；名义计税把通胀补偿纳税，扭曲实际税后回报；计价尺度变化增加核算比较困难；意外通胀改变未指数化债权债务的实际价值，债权人受损、债务人得益，但纯转移不自动等于新增社会净资源耗费。\n\n工资和价格同步同比例上升时实际工资不变；完全指数化和无调整成本只是该反例的明确假设，不能外推一般通胀没有前列成本。预见通胀也可有管理现金/调价/税制扭曲，意外性另外产生再分配与不确定性。",
+      "teacherAnswer": "①现金管理与改价：为减少持币而增加取款、管理资金，耗时间便利；反复标价或修改菜单、系统，耗真实资源。\n②相对价格与核算：改价不同步使相对价格信号受扰，影响配置；不同年份名义金额未统一购买力，增加核算比较困难。\n③名义税制：未指数化的名义利息税基可能将通胀补偿也纳税，扭曲实际税后收益。\n④意外再分配：意外通胀降低未指数化名义债务的实际价值，使债务人得益、债权人受损；纯转移不自动等于新增社会净资源耗费。\n\n若工资和价格同步同比上涨，\\(\\frac{1.10W}{1.10P}=\\frac{W}{P}\\)，实际工资不变。完全指数化与无调整成本只是特定情景，不能证明一般通胀无成本；预见通胀也可有管理现金、调价和税制扭曲，意外性另生再分配与不确定性。\n\n得分要点（非官方）：必要类别逐项机制、条件、资源效率与转移区分、特例不外推。\n\n### 小总结\n- 经济含义：实际代价来自具体调整和制度，不是名义数字上涨本身。\n- 认出它：题目问通胀成本或用指数化情景反驳成本。\n- 骨架：列机制→核成立条件→分损失性质→限制反例范围。\n- 边界：完全指数化与无调整成本不能默默推广到一般经济。\n- 易错：把“实际工资未变”推成所有通胀都没有成本。",
       "returnIfBlocked": "漏机制回对应A7-MECHANISM/TAX/DEBT；补后重写该项，不让用户再抄整份清单。",
       "sourceRefs": [
         {
@@ -1918,7 +1962,7 @@
         {
           "file": "资料/教学备课/宏观首教净题面/W-A01-L07.json",
           "jsonPointer": "/studentPrompt",
-          "sha256": "1f567219653514af6e1ca56a30ed0dc20805d7a3bfeea3be157187059611a3c8",
+          "sha256": "2bf7509625154717acbab44e45b4a1f0b3d61a351b8afa8c6a9eeb60f09b02b7",
           "valueSHA256": "6cfd0278fe874b842d009095668c4be1d33e5dcb3f6d2457d9b8281a48eeb333",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1929,11 +1973,15 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/7/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "54a412755aa059b6b828bd4c572f0b82577d4380f15d59f7dad922282fd19705",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "自编D工资和价格同涨10%，实际工资比1.1/1.1=1。完全指数化且无调整成本是本情景严格条件，不推广为任何通胀无成本。\n\n必要完整知识仍教：资源管理、改价；非同步调价的相对价格信号噪声；非指数化名义税基扭曲；意外通胀的非指数化债务再分配。各项写条件—行动或购买力—实际结果。\n\n还有两项机制必须说具体：各商品改价时点不同，会使相对价格的暂时变化混入一般涨价，干扰比较和配置；会计、合同中的不同年份名义金额若不换到同一购买力口径，也会增加核算和比较的困难。这些效率或核算问题与一笔固定名义债务的双方转移分开。",
+        "teacherAnswer": "频繁管理现金耗费时间便利，重复改价耗用真实资源；不同步价格使相对价格信号失真、配置受扰；名义计税把通胀补偿纳税，扭曲实际税后回报；计价尺度变化增加核算比较困难；意外通胀改变未指数化债权债务的实际价值，债权人受损、债务人得益，但纯转移不自动等于新增社会净资源耗费。\n\n工资和价格同步同比例上升时实际工资不变；完全指数化和无调整成本只是该反例的明确假设，不能外推一般通胀没有前列成本。预见通胀也可有管理现金/调价/税制扭曲，意外性另外产生再分配与不确定性。"
+      }
     },
     {
       "activityId": "TEACH:W-M02-L06",
@@ -1955,7 +2003,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "1dd08ea3b9a73ca0adf3caf4aebbcb31af23284392adad46ccac9383d7bc22c2",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -1964,7 +2012,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "95f12658015e99eba35a7c2ae413cf1d24e74805656b84c7218084693f044d2c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2027,7 +2075,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "b4ec5e64defdc985ed0d8695800d8a3d187c5a269bbc66c92f588b1dc0be13fb",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2036,7 +2084,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "80fa74296e3650c20c3b1e774cc9b5e6fd00d490a4ca8638f2df05d66babc7ce",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2096,7 +2144,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "4ea1a9798db41837c72821db9381c2e251d4ad79dceaef1fd7a87445df4d9a23",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2105,7 +2153,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "49bf6b1f28399712bc7f678e34715330afd07256611591da78a574cad2852518",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2159,7 +2207,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "75b9a5493c77debbe2778da28b91a5c3d54b416bc1b598cf08ac3e456233fbd7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2168,7 +2216,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/19/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "b6c4d2d2ccbf315cc2fa3496d64eebf027605c8a81bc0f785adbda0c722919cb",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2225,7 +2273,7 @@
         {
           "file": "资料/教学备课/宏观首教净题面/W-A05-L03.json",
           "jsonPointer": "/studentPrompt",
-          "sha256": "63209363232315d30e674df51084ad6d74d4f8710832b66a1608d6cc9ec92c96",
+          "sha256": "8a4ae3361991fb9d364396acada71a82ae848d2c1d6ed65638254850e3c5c119",
           "valueSHA256": "3594ddf0fab3bff79e01e5b4cac04872980e710d6a60d446e3267d5b206b9b22",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2236,7 +2284,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/31/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "103ba984c18dca5d5c12ecb8b84565f43d95c7b1dee79e3e6dc44c5274dc36b1",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -2276,7 +2324,7 @@
         {
           "file": "资料/教学备课/宏观首教净题面/W-A05-L03.json",
           "jsonPointer": "/studentPrompt",
-          "sha256": "63209363232315d30e674df51084ad6d74d4f8710832b66a1608d6cc9ec92c96",
+          "sha256": "8a4ae3361991fb9d364396acada71a82ae848d2c1d6ed65638254850e3c5c119",
           "valueSHA256": "3594ddf0fab3bff79e01e5b4cac04872980e710d6a60d446e3267d5b206b9b22",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2287,7 +2335,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/31/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "103ba984c18dca5d5c12ecb8b84565f43d95c7b1dee79e3e6dc44c5274dc36b1",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -2459,7 +2507,7 @@
       "goalIndex": 0,
       "goalId": "W-M01-L02-S01",
       "title": "比较“喜欢谁”和“分数多少”",
-      "teacherText": "当前自编 $U=(x-1)^2(y-1)^3z$，x≥1、y≥1、z≥0，只问归一化表示和束(3,3,2)的两种数值。三个指数和6，因此把整个U取六次方根，得到 $\\widetilde U=(x-1)^{1/3}(y-1)^{1/2}z^{1/6}$，指数和1。\n为什么这样可以？U≥0且函数t↦t^{1/6}在非负数上严格递增，所以任意两束U大小关系与新分数大小关系完全相同；这只保排序，不保数字。给定束原值 $2^2\\times2^3\\times2=64$，新值 $64^{1/6}=2$。只给了这一束，不虚构三束；原其他消费选择问未在本轮完成。",
+      "teacherText": "## 改效用分数而不改喜欢的先后\n这一段比较同一消费束的两种评分，弄清“等价”保留什么。承接效用用来表示偏好排序的含义。\n\n### 自编题\n\\(U=(x-1)^2(y-1)^3z\\)，\\(x\\ge1\\)、\\(y\\ge1\\)、\\(z\\ge0\\)。\n（1）给出指数和为1、对所有允许消费束排序相同的表示，并说明理由。\n（2）求消费束 \\((3,3,2)\\) 在原表示与新表示下的值。\n\n要交清单：新函数、全域保序理由、同一给定束的两个数值。“等价”在这里指喜欢的先后与无差异关系相同，不是分数相等。\n\n### 思路\n效用分数用来排列消费束\n↓\n所有分数使用同一递增规则就不颠倒顺序\n↓\n选择能统一缩小指数的正幂\n↓\n另核新旧数值是否相同\n\n### 第1步 把整个效用取六次方根\n三个指数和为 \\(2+3+1=6\\)。为让新指数和为1，对整个效用作\n\\[\n\\widetilde U=U^{\\frac{1}{6}}\n=(x-1)^{\\frac{1}{3}}(y-1)^{\\frac{1}{2}}z^{\\frac{1}{6}}。\n\\]\n这里用 \\((a^r)^s=a^{rs}\\)，定义域保证各底数非负。新指数和为 \\(\\frac{1}{3}+\\frac{1}{2}+\\frac{1}{6}=1\\)。这改变评分刻度，尚未改变允许消费。\n\n### 第2步 核对先后与数值\n\\(t^{\\frac{1}{6}}\\) 在非负域严格递增：较大非负数取同样的六次方根仍较大，等值仍相等。因此任意允许束的偏好排序相同。\n\n给定束只是一束，不另造未给消费。代入原式：\n\\[\nU(3,3,2)=2^2\\times2^3\\times2=64，\\qquad\n\\widetilde U(3,3,2)=64^{\\frac{1}{6}}=2。\n\\]\n64和2说明同一消费可以用不同数值评分；两者没有数值相等的要求。讲清后发登记中的自足接手题，收稿后再给核答。",
       "guidedPrompt": {
         "context": [
           "自编U=(x−1)²(y−1)³z，x≥1、y≥1、z≥0。（1）给指数和为1且对所有束排序相同的表示并说明理由。（2）求(3,3,2)在原表示与新表示下的值。"
@@ -2467,14 +2515,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "$\\widetilde U=(x-1)^{1/3}(y-1)^{1/2}z^{1/6}=U^{1/6}$，非负域严格增保序；原64、新2，不声称同数值。",
+      "teacherAnswer": "由 \\(U\\ge0\\)，取\n\\[\n\\widetilde U=U^{\\frac{1}{6}}\n=(x-1)^{\\frac{1}{3}}(y-1)^{\\frac{1}{2}}z^{\\frac{1}{6}}。\n\\]\n新指数和为1，且 \\(t^{\\frac{1}{6}}\\) 在 \\([0,\\infty)\\) 严格递增，故任意两允许消费束的严格排序和无差异关系均保持。\n\\[\nU(3,3,2)=2^2\\times2^3\\times2=64，\\qquad\n\\widetilde U(3,3,2)=2。\n\\]\n\n得分要点（非官方）：整个函数变换、闭非负域保序、原64与新2分开。\n\n小总结：\n- 经济含义：效用表示偏好排序，不要求不同刻度分数相等。\n- 认出它：问“等价效用表示”“指数和归一化”。\n- 骨架：定域→整体正幂→核递增→分开数值。\n- 边界：本段为确定消费束排序，未讨论彩票期望效用。\n- 易错：新值2不能当原值64。",
       "returnIfBlocked": "只排当前两束先后箭头，不要求两刻度数值相等。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "4dc8fe635e0a6b7ad97e945f860b54f7f83fa2cc715c6c77294efdbdadce2aab",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "c8ea0858d9f657c0eaf19030c0cfa9d0db6efd71b715e27d672edff2cf20c130",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -2482,7 +2530,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "7add13efb94ad126b70d94e6eccedd16494ebaac000db4dc56f08c62f1aae115",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2521,7 +2569,11 @@
           "kind": "陌生术语就地解释；已会则不重复",
           "say": "单调变换：把所有效用分数按同一种递增规则改写，先后排序不变，原评分的数值不一定相同。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "当前自编 $U=(x-1)^2(y-1)^3z$，x≥1、y≥1、z≥0，只问归一化表示和束(3,3,2)的两种数值。三个指数和6，因此把整个U取六次方根，得到 $\\widetilde U=(x-1)^{1/3}(y-1)^{1/2}z^{1/6}$，指数和1。\n为什么这样可以？U≥0且函数t↦t^{1/6}在非负数上严格递增，所以任意两束U大小关系与新分数大小关系完全相同；这只保排序，不保数字。给定束原值 $2^2\\times2^3\\times2=64$，新值 $64^{1/6}=2$。只给了这一束，不虚构三束；原其他消费选择问未在本轮完成。",
+        "teacherAnswer": "$\\widetilde U=(x-1)^{1/3}(y-1)^{1/2}z^{1/6}=U^{1/6}$，非负域严格增保序；原64、新2，不声称同数值。"
+      }
     },
     {
       "activityId": "TEACH:W-M01-L02",
@@ -2529,7 +2581,7 @@
       "goalIndex": 1,
       "goalId": "W-M01-L02-S02",
       "title": "归一指数而不换题",
-      "teacherText": "现在回2018第(2)问，说明为什么可把指数和设为1。原效用为\n\\[\nU=(x-a)^\\beta(y-b)^\\gamma(z-c)^\\eta。\n\\]\n仍保原价格、收入超过最低组合支出，采用正指数及非负剩余消费域。\n上一轮把总指数为6的整个效用取六次根，已经核明它在非负域上严格递增。这里总指数为 \\(S=\\beta+\\gamma+\\eta>0\\)，同一操作是\n\\[\n\\widetilde U=U^{1/S}\n=(x-a)^{\\beta/S}(y-b)^{\\gamma/S}(z-c)^{\\eta/S}。\n\\]\n三个新指数和为1。取根作用于整个 \\(U\\)，原预算、价格、最低量和消费域都保留。因为 \\(t^{1/S}\\) 在非负域严格递增，任意两束排序不变，表示同一确定消费偏好。\n分数数值会改变。若题目求原刻度，用 \\(U=\\widetilde U^S\\) 换回。本轮接手仍需完整说明一般参数下的依据，最优购买量由其对应原问另求。",
+      "teacherText": "## 用一般指数说明归一化\n这一段把上一轮整体取根推广到一般正指数，说明研究选择时能换表示，但不改原题给定参数。\n\n### 原题与采用条件\n一人购买 \\(x,y,z\\) 三种商品，价格分别为 \\(p_x,p_y,p_z\\)。\n\\[\nU=(x-a)^\\beta(y-b)^\\gamma(z-c)^\\eta，\\qquad\nm>p_xa+p_yb+p_zc。\n\\]\n原问：为何可以假设 \\(\\beta+\\gamma+\\eta=1\\)？\n\n采用 \\(\\beta,\\gamma,\\eta>0\\) 与 \\(x\\ge a,y\\ge b,z\\ge c\\)，使 \\(U\\ge0\\)。要交清单：变换式、严格递增及保序依据、结论范围；本问不另求最优购买量。\n\n### 思路\n同一偏好可以有不同评分\n↓\n整体递增变换保留每对束的先后\n↓\n用总指数决定正幂\n↓\n核新指数和与原数值的区别\n\n### 第1步 定义总指数并整体取幂\n设 \\(S=\\beta+\\gamma+\\eta>0\\)。按上一轮的做法，定义\n\\[\n\\widetilde U=U^{\\frac{1}{S}}\n=(x-a)^{\\frac{\\beta}{S}}(y-b)^{\\frac{\\gamma}{S}}(z-c)^{\\frac{\\eta}{S}}。\n\\]\n三个新指数之和是 \\(\\frac{\\beta+\\gamma+\\eta}{S}=1\\)。经济含义是换评分单位，原价格、收入、最低量和预算集合都没有改变。\n\n### 第2步 在整个允许域核保序\n若 \\(0\\le u<v\\)，当 \\(u=0\\) 时，\\(u^{\\frac{1}{S}}=0<v^{\\frac{1}{S}}\\)；当 \\(u>0\\) 时，\\(\\frac{v}{u}>1\\)，正幂 \\(\\left(\\frac{v}{u}\\right)^{\\frac{1}{S}}>1\\)。因此 \\(t^{\\frac{1}{S}}\\) 在非负域严格递增，包含零边界。\n\n所以每对消费束的严格排序和无差异关系都保持，同一预算集合上的最优束也相同。并不是说原指数事实上相加为1。\n\n### 第3步 保留原评分刻度\n新旧评分满足 \\(U=\\widetilde U^S\\)。若求原最大效用 \\(V\\)，就要从新刻度换回；不能把新最大值当原最大值。\\(S=0\\) 时本变换无定义，\\(S<0\\) 在正域递减，都不能沿用此证明。\n\n讲清后发本轮原登记接手题；核答后再释放规范答案和总结。",
       "guidedPrompt": {
         "context": [
           "2018原第(2)问：购买x、y、z，价格pₓ,pᵧ,p_z，$U=(x-a)^\\beta(y-b)^\\gamma(z-c)^\\eta$，收入m>pₓa+pᵧb+p_zc。为何可以假设β+γ+η=1？说明采用的指数/剩余消费域并给理由。"
@@ -2537,14 +2589,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "S=β+γ+η>0，正指数且剩余非负域，$\\widetilde U=U^{1/S}$严格增；新指数β/S等之和1，任意束排序同。原U与新U数值通常不同且U=新U的S次幂；未改题给预算。",
+      "teacherAnswer": "采用 \\(\\beta,\\gamma,\\eta>0\\) 及 \\(x\\ge a,y\\ge b,z\\ge c\\)，故 \\(U\\ge0\\)。令 \\(S=\\beta+\\gamma+\\eta>0\\)，定义\n\\[\n\\widetilde U=U^{\\frac{1}{S}}\n=(x-a)^{\\frac{\\beta}{S}}(y-b)^{\\frac{\\gamma}{S}}(z-c)^{\\frac{\\eta}{S}}。\n\\]\n新指数之和为 \\(\\frac{\\beta+\\gamma+\\eta}{S}=1\\)。\n\n对 \\(0\\le u<v\\)，若 \\(u=0\\)，则 \\(u^{\\frac{1}{S}}=0<v^{\\frac{1}{S}}\\)；若 \\(u>0\\)，则 \\(\\frac{v}{u}>1\\)，从而 \\(\\left(\\frac{v}{u}\\right)^{\\frac{1}{S}}>1\\)，亦有 \\(u^{\\frac{1}{S}}<v^{\\frac{1}{S}}\\)。故变换在整个非负域严格递增，保持每对消费束的严格排序和无差异关系。\n\n原预算集合不变，故最优消费束集合保持。研究选择时可用指数和为1的新表示，并非原指数实际上相加为1。原评分与新评分一般不同：\\(U=\\widetilde U^S\\)，若原最大效用为 \\(V\\)，则新最大效用为 \\(\\widetilde V=V^{\\frac{1}{S}}\\)。\\(S=0\\) 时变换无定义，\\(S<0\\) 在正域递减，不适用本证明。\n\n得分要点（非官方）：采用条件、整体正幂、包含零边界的严格递增、保选择但不保数值。\n\n小总结：\n- 经济含义：归一化换的是评分，不是预算与选择。\n- 认出它：乘积效用正指数之和未规范化。\n- 骨架：总指数→整体正幂→保序证明→换回原刻度。\n- 边界：正总指数与非负效用域是本证明前提。\n- 易错：把“可以采用和为1的表示”写成原指数天然相加为1。",
       "returnIfBlocked": "在原U整体外写1/S次幂，再读三个新指数，结尾用S次幂返原值。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "2c14ad59414c786074739cd6560f4dbaab668652a231ca69a27c91de39e4962a",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "52922a31137b4a642fa8e88a182841aec785ffc059782e47a3bad093302c2c84",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -2552,7 +2604,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "58fd976ff2644aa5092e98d20c9fca38e77c702a7b62d99e4ce2c64ab3ee8a47",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2565,7 +2617,11 @@
           "say": "对正效用作正次幂会保持大小；指数和S给正权重时，U^(1/S)和U排序相同而值不同。",
           "studentHandoff": "只用本题给定的消费束(3,3,2)，比较原表示和新表示的数值；再用非负效用分数上的严格递增性说明一般保序，不另加消费束。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "现在回2018第(2)问，说明为什么可把指数和设为1。原效用为\n\\[\nU=(x-a)^\\beta(y-b)^\\gamma(z-c)^\\eta。\n\\]\n仍保原价格、收入超过最低组合支出，采用正指数及非负剩余消费域。\n上一轮把总指数为6的整个效用取六次根，已经核明它在非负域上严格递增。这里总指数为 \\(S=\\beta+\\gamma+\\eta>0\\)，同一操作是\n\\[\n\\widetilde U=U^{1/S}\n=(x-a)^{\\beta/S}(y-b)^{\\gamma/S}(z-c)^{\\eta/S}。\n\\]\n三个新指数和为1。取根作用于整个 \\(U\\)，原预算、价格、最低量和消费域都保留。因为 \\(t^{1/S}\\) 在非负域严格递增，任意两束排序不变，表示同一确定消费偏好。\n分数数值会改变。若题目求原刻度，用 \\(U=\\widetilde U^S\\) 换回。本轮接手仍需完整说明一般参数下的依据，最优购买量由其对应原问另求。",
+        "teacherAnswer": "S=β+γ+η>0，正指数且剩余非负域，$\\widetilde U=U^{1/S}$严格增；新指数β/S等之和1，任意束排序同。原U与新U数值通常不同且U=新U的S次幂；未改题给预算。"
+      }
     },
     {
       "activityId": "TEACH:W-M01-L02",
@@ -2573,7 +2629,7 @@
       "goalIndex": 2,
       "goalId": "W-M01-L02-S03",
       "title": "把共同项去掉再看趋近",
-      "teacherText": "2022原式 $u_\\delta=\\frac{a x^\\delta+b y^\\delta}{\\delta}$，a,b>0，题面δ≥0，并问δ=0时与 $v=x^ay^b$ 等价。原式在0除0，不能直接代；要解释的是固定x,y>0时δ从正侧趋0的极限偏好。\n先减一个与选择束无关的数：\n$$u_\\delta-\\frac{a+b}{\\delta}=a\\frac{x^\\delta-1}{\\delta}+b\\frac{y^\\delta-1}{\\delta}.$$\n减同一常数不改任意两束排序。固定正x时，$x^\\delta=e^{\\delta\\ln x}$，由指数函数在0的导数，$\\frac{x^\\delta-1}{\\delta}\\to\\ln x$；y同样。于是归一后的极限为a ln x+b ln y=ln(xᵃyᵇ)。ln在正数上严格递增，所以这个极限表示与xᵃyᵇ等价。\n结论是归一后的极限偏好有CD表示；不是原来含1/δ的函数在0有定义，也不是原效用数值直接趋xᵃyᵇ。零消费不在本次对数差商的正域，不能写ln0。",
+      "teacherText": "## 先消去共同项，再解释参数趋零\n这一段处理题面写到未定义点的情形，区分原函数取值与采用的极限解释。承接“同一束无关常数不改排序”。\n\n### 原题与采用解释\n某消费者效用函数\n\\[\nu_\\delta(x,y)=\\frac{a x^\\delta}{\\delta}+\\frac{b y^\\delta}{\\delta}，\n\\qquad a>0，b>0，\\delta\\ge0。\n\\]\n原问：证明 \\(\\delta=0\\) 时，\\(u(x,y)\\) 等价于 \\(v(x,y)=x^ay^b\\)。\n\n原式分母为 \\(\\delta\\)，在0无定义。本题采用的合法解释是：固定 \\(x,y>0\\)，从 \\(\\delta>0\\) 一侧考察规范化后的极限偏好。要交清单：未定义点说明、规范化变换、极限与保序理由。\n\n### 思路\n比较偏好不需要全束共同的评分部分\n↓\n先去共同项留下能比较的差异\n↓\n只让参数变化，消费束固定\n↓\n用极限函数的递增变换认出等价表示\n\n### 第1步 消去与消费束无关的项\n对固定 \\(\\delta>0\\)，减去同一个常数 \\(\\frac{a+b}{\\delta}\\)：\n\\[\nh_\\delta=u_\\delta-\\frac{a+b}{\\delta}\n=a\\frac{x^\\delta-1}{\\delta}+b\\frac{y^\\delta-1}{\\delta}。\n\\]\n所有束都减同一个数，排序保持。这是同一 \\(\\delta\\) 下的表示变换，不是直接给原式补上0点取值。\n\n### 第2步 算固定消费束的极限\n固定 \\(z>0\\) 时，\\(z^\\delta=e^{\\delta\\ln z}\\)。用指数函数在0的导数 \\(\\left.\\frac{d e^t}{dt}\\right|_{t=0}=1\\)，得到\n\\[\n\\lim_{\\delta\\to0^+}\\frac{z^\\delta-1}{\\delta}=\\ln z。\n\\]\n分别取 \\(z=x,y\\)，故\n\\[\nh_\\delta\\longrightarrow h_0=a\\ln x+b\\ln y=\\ln(x^ay^b)。\n\\]\n极限分数是对数形式，经济含义是规范化后的偏好有稳定表示。\n\n### 第3步 核等价的含义\n指数函数严格递增，\\(e^{h_0}=x^ay^b=v\\)，所以规范化极限偏好可用 \\(v\\) 表示。不是原 \\(u_\\delta\\) 直接趋向 \\(v\\)，也不是任意有限 \\(\\delta\\) 都与 \\(v\\) 等价。原式在0仍无定义。\n\n本推导用到 \\(x,y>0\\)，不能写 \\(\\ln0\\)。若讨论零消费，只能另用连续乘积表示延伸偏好。讲清后发登记净题，核答前不发送答案。",
       "guidedPrompt": {
         "context": [
           "2022原第(3)问：uδ(x,y)=a x^δ/δ+b y^δ/δ，a,b>0、δ≥0，题面要求说明δ=0时与v(x,y)=xᵃyᵇ等价。请保原式未定义点的身份，在正消费域给合法解释和完整理由。"
@@ -2581,14 +2637,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "对δ>0减束无关常数(a+b)/δ，得到 $a\\frac{x^\\delta-1}{\\delta}+b\\frac{y^\\delta-1}{\\delta}\\to a\\ln x+b\\ln y=\\ln v$。减常数保序、ln严格增；结论是归一极限偏好，不是原0点有定义或原值等于v。",
+      "teacherAnswer": "原式在 \\(\\delta=0\\) 无定义。固定 \\(\\delta>0\\)，减去与消费束无关的常数 \\(\\frac{a+b}{\\delta}\\)，不改变偏好排序，得到\n\\[\nh_\\delta=a\\frac{x^\\delta-1}{\\delta}+b\\frac{y^\\delta-1}{\\delta}。\n\\]\n对固定 \\(z>0\\)，由 \\(z^\\delta=e^{\\delta\\ln z}\\) 和指数函数在0的导数，\n\\[\n\\lim_{\\delta\\to0^+}\\frac{z^\\delta-1}{\\delta}=\\ln z。\n\\]\n因此在 \\(x,y>0\\) 上，\n\\[\nh_\\delta\\longrightarrow h_0=a\\ln x+b\\ln y=\\ln(x^ay^b)。\n\\]\n指数函数严格递增，且 \\(e^{h_0}=x^ay^b=v(x,y)\\)，故规范化极限偏好与 \\(v\\) 等价。\n\n这一结论不赋予原式0点取值，不表示原 \\(u_\\delta\\) 直接趋向 \\(v\\)，也不表示任意有限 \\(\\delta\\) 下两者等价。零消费处可另用连续乘积表示延伸偏好，但不能写 \\(\\ln0\\)。\n\n得分要点（非官方）：原式未定义、共同常数、固定正消费的极限、严格递增变换及结论身份。\n\n小总结：\n- 经济含义：极限偏好要先去掉不影响比较的共同评分部分。\n- 认出它：参数趋零而原效用含同一参数作分母。\n- 骨架：查定义→去共同项→固定消费算极限→核等价。\n- 边界：对数差商要求正消费，原0点不会自动有定义。\n- 易错：把极限表示等价写成原函数直接等于乘积效用。",
       "returnIfBlocked": "固定一正x，将趋近差商与在0取值分两栏，先查分母。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "ba4468a116e1feb3352961e5185e27e46a2e71692e8cd741a9b702658483d3bf",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "22ced39011486feac4887409139f9699c697ecab52ad30b44ffe2e9c9c33aa7b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -2596,7 +2652,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "28b5aeb806da1f0bd08cacccda0a5489400f0890fa31c6f22e3cb82aea12fbda",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2613,7 +2669,11 @@
           "say": "固定正x，(x^δ−1)/δ在δ→0趋ln x；必须先减共同常数，再除同一正量，不能原式直接报CD。",
           "studentHandoff": "指出原式δ0是否有定义；用M2-LIMIT已审具体推导。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "2022原式 $u_\\delta=\\frac{a x^\\delta+b y^\\delta}{\\delta}$，a,b>0，题面δ≥0，并问δ=0时与 $v=x^ay^b$ 等价。原式在0除0，不能直接代；要解释的是固定x,y>0时δ从正侧趋0的极限偏好。\n先减一个与选择束无关的数：\n$$u_\\delta-\\frac{a+b}{\\delta}=a\\frac{x^\\delta-1}{\\delta}+b\\frac{y^\\delta-1}{\\delta}.$$\n减同一常数不改任意两束排序。固定正x时，$x^\\delta=e^{\\delta\\ln x}$，由指数函数在0的导数，$\\frac{x^\\delta-1}{\\delta}\\to\\ln x$；y同样。于是归一后的极限为a ln x+b ln y=ln(xᵃyᵇ)。ln在正数上严格递增，所以这个极限表示与xᵃyᵇ等价。\n结论是归一后的极限偏好有CD表示；不是原来含1/δ的函数在0有定义，也不是原效用数值直接趋xᵃyᵇ。零消费不在本次对数差商的正域，不能写ln0。",
+        "teacherAnswer": "对δ>0减束无关常数(a+b)/δ，得到 $a\\frac{x^\\delta-1}{\\delta}+b\\frac{y^\\delta-1}{\\delta}\\to a\\ln x+b\\ln y=\\ln v$。减常数保序、ln严格增；结论是归一极限偏好，不是原0点有定义或原值等于v。"
+      }
     },
     {
       "activityId": "TEACH:W-M01-L02",
@@ -2621,7 +2681,7 @@
       "goalIndex": 3,
       "goalId": "W-M01-L02-S04",
       "title": "撤提示区分允许的结论",
-      "teacherText": "把刚才两种处理按对象分开。2018是同一非负效用整体取正幂，所以每个允许束的排序立即保持；2022先在δ>0减束无关常数，再讨论固定正消费束的极限，原0点仍不定义。\n两题都允许改变“表示偏好的分数”，但不能改原题要求的原数值。它们也都不授权把一般递增变换搬到彩票的期望效用排序上。两份完整原问已经在各自上一轮交稿，这里只检查这三种结论身份，不再重复交同一整稿。",
+      "teacherText": "## 分清保序、保数值与极限解释\n这一段只整理前两份完整作答中的结论身份，不重做它们，也不增加另一道消费选择题。\n\n### 本轮任务\n依据已完成的2018归一化和2022极限题，分别判断：是否保确定消费束排序、是否保原效用数值、原式 \\(\\delta=0\\) 是否因此有定义。这里只是已学结论的短答核对。\n\n### 思路\n先看处理的是同一函数还是一族参数函数\n↓\n再看每次变换是否严格递增\n↓\n最后把排序、数值与定义域分开作结论\n\n### 第1步 归一化只换同一偏好的评分\n2018对整个非负效用取正幂，故任意允许束立即保序；数值一般改变，必须通过 \\(U=\\widetilde U^S\\) 换回。\n\n### 第2步 极限解释另有参数条件\n2022在每个固定 \\(\\delta>0\\) 下减共同常数，保留该参数下的排序；再考察固定正消费束的规范化极限，才得到与乘积效用等价的极限表示。原式在 \\(\\delta=0\\) 仍无定义。\n\n两题都针对确定消费束。这里没有证明一般递增变换保持彩票期望效用的排序，不能把本结论直接搬过去。讲清后只发原登记的三身份短答，不重复整份原稿。",
       "guidedPrompt": {
         "context": [
           "依据本课已分别完成的2018归一化和2022极限题，用短答区分：是否保确定束排序、是否保原效用数值、原式δ=0是否因此有定义。不要把参数边界写到只给单束归一化的自编题中。"
@@ -2629,14 +2689,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "2018正幂及2022先减常数的各有限δ变换保序，原数值不保；2022归一极限可用CD表示，但原δ0仍无定义。两种题身份分开，不冒彩票EU保序。",
+      "teacherAnswer": "2018：整体正幂保留确定消费束排序，一般不保原评分数值。\n\n2022：固定正 \\(\\delta\\) 下减全束共同常数保序，规范化极限有乘积表示；原式0点仍无定义，也不能把任意有限参数的偏好都说成极限偏好。\n\n两者均不授权把一般递增变换搬到彩票的期望效用比较。\n\n得分要点（非官方）：排序、数值、原式定义域三种身份分开。\n\n小总结：\n- 经济含义：偏好排序相同，不要求所有评分或参数函数相同。\n- 认出它：归一化和参数极限出现在同组问题里。\n- 骨架：定对象→核变换→分三种结论。\n- 边界：本课是确定束偏好，未得彩票保序结论。\n- 易错：用“等价”一词一并代替数值相等和原式有定义。",
       "returnIfBlocked": "先限定当前是确定束排序；随机平均位置变了，暂不外推彩票结论。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "0b8daa4e9b34e194a62e141543453a938084ba56d90c1b34a50730ce6882b0a2",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "a0a25068e65ffe29abfca2fbd09a993b9f9dc5b4fb0549aa5a72b26fd57094fd",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -2644,7 +2704,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/1/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "f548f7caba4417b16880f63b6692e4816cef22a9b7a2118b17c22384708afa8b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2678,7 +2738,11 @@
         "valueSHA256": "17dff49209d66c0c9fb5ee29de1feba8cc5384bd371d4bcc61ed6f22fa831d1e",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "把刚才两种处理按对象分开。2018是同一非负效用整体取正幂，所以每个允许束的排序立即保持；2022先在δ>0减束无关常数，再讨论固定正消费束的极限，原0点仍不定义。\n两题都允许改变“表示偏好的分数”，但不能改原题要求的原数值。它们也都不授权把一般递增变换搬到彩票的期望效用排序上。两份完整原问已经在各自上一轮交稿，这里只检查这三种结论身份，不再重复交同一整稿。",
+        "teacherAnswer": "2018正幂及2022先减常数的各有限δ变换保序，原数值不保；2022归一极限可用CD表示，但原δ0仍无定义。两种题身份分开，不冒彩票EU保序。"
+      }
     },
     {
       "activityId": "TEACH:W-M01-L03",
@@ -2700,7 +2764,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "18ed289d2246b7fbe614d785ca257f7ce3a72ecd695a0ce66e61bbd30ce94514",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2709,7 +2773,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "f3e82e3da09bd339a2fd38a172941f1aa96a499c67a4cd74c1a2c7d8ad1b707a",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2783,7 +2847,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "cba36f6f380e78aa87621757c86b87b715f5923f4e0f65f4c396748120048d99",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2792,7 +2856,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "79e3ad348c0d0220c40a353150a919bfd765a26c5d19d7e6ec4b4f44e3b5f99d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2831,7 +2895,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "3528e4195af10afd376a46bc9bd59b660751a49fee4c7e3411abbe421cce0b2b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2840,7 +2904,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "1f648d3203e2e8d1ed39f57c31c4c60b0666359c2f2b66b44bc925b990619b6b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2869,7 +2933,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "8428adfff30c89366b67b21bb05e618fb7ce39efd74aa5023180970d17a775c7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2878,7 +2942,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/2/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "d9dd2ff6e8d1cbdb55f5be4858a16346a9052fbcef24ace174c2b518f514a3b6",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2907,7 +2971,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "d4275c488fd7de63cd496bb3ca69670de362eca93f0bf23c8943a6a2ef11531d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -2916,7 +2980,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "070d8abaad09972102eaf143a6eac29b396877453f850eb847cfd484cd5030e2",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3021,7 +3085,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "9a4aa3d3d32749978afc916ebc37bb894d1ed8eecf820dc663b634c7e650ff25",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3030,7 +3094,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "c4d394fad0af34e376f5500349cbbffdce6b33c565598858e5f68c8f83038777",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3059,7 +3123,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "f36012f9015c694530b6a76eb41874b6f4ba0746a1b26e3a96101268954a4449",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3068,7 +3132,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "38e9456d0794a913f91b6b11929517c9375a3f9d754927e5c04978d4a744477b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3165,7 +3229,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "d94e0ad77f38b2a0e6e8393a5712c405d35408603ff034ec4464333ed915ed15",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3174,7 +3238,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/3/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "155861d40c420a04788cc8406bc5f78ff6b71eedae6d74d2e0f038db46a3c7c0",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3265,7 +3329,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "d52d9f1000ddac4b3ac1de885ec966a2ba5c93c073f525431b65d4e6af9d1f37",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3274,7 +3338,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "5c5f0fbede81a8d219caab8ea5d96147c0dcf980efa637a784792378f7bc08b7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3329,7 +3393,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "972a864a98fa17f0051f09bf440fe0e82ee7e0f7bb1ff5b03b6fc945af9cfb49",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3338,7 +3402,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "87b1d39754119ef985bdd67b2a5a506492a080e5da6153d7ec82069d9764fb46",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3384,7 +3448,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "e8aee248a432a7ddc72b06d4073085dc5954e9d1c49002626be575140af25b4d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3393,7 +3457,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "1881c3d05d9eee5c0379d8c9bbfc4c57010656604dbfce01f128e41619dc1b03",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3436,7 +3500,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "aa32cfead3685ce12a9573f58c0600f51e55a19c8784a81b1150e1517bcf226b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3445,7 +3509,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/8/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "3f3df8e3ac750eef0de2ede3764dde498cc44df028b8a626b7ef9851e4878482",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3482,7 +3546,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "0857a60f031e4679fc19029c067bec43d1e23e9a033b9ff46a5af38e941dc68d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3491,7 +3555,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "376ec8b8a8863dc048b4f1222d86bc005fcb03f00d3cb433213b7c7beee06277",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3526,7 +3590,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "11960ef8629aa01a69edc9aada1d93c4d412e8953960e0851581e40dc5fbd953",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3535,7 +3599,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "ba081c149671ce863a474922f2a6933a69a819827a8e19bfdca68f59ff41468b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3578,7 +3642,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "bd016ebb389acac21c7585618dcc52e1facc7b966f3935e0df0be0e928dc6302",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3587,7 +3651,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "76aee7d5609501a28a3997719bd8c6d32fd024f2988a2d2327dbc8e3fd4f5ceb",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3624,7 +3688,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "261f4006f7c17f18efdda7b371bb4d758dece9de0499ca78ea37123b2cb8dd49",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3633,7 +3697,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/24/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "0c9e605480f18834b0b283f1e18ae3ea7e80f390d03ecd2e7a3c9ac29951ce6d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3662,7 +3726,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "cd203981fc78b33b3037279130fe96a9965ebbc0c9a96759f1fdc84869153597",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3671,7 +3735,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "2affb9b4c41ab62908b779fdcc69921a0c022b82862efacf416868775b2f2ffd",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3710,7 +3774,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "8bbc46b12cf4ce2eb8dff62134c6fff38e5661bd5171ce10c1768b01ac7520f7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3719,7 +3783,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "5f998f5571c24bb4e140f3337ee394a173e4fd0b83e5227137444a842b4c03b8",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3754,7 +3818,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "de4fa18a8e0699b2e6a0de74d5096bf02d6c379f363cb5dc91fecb380d306fa7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3763,7 +3827,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "21415a4e27f9b8c696271d46aaac1d7348a240b08b4753a4a510c667aef869b8",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3792,7 +3856,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "e9dbab9184e66bf22fdbbc5b311e1eec6cabffe339d2f29592ec63b2f6bcea71",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3801,7 +3865,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/31/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "c58dd500653c26dc6431524bbd5414ab1d4f9803c445729939193f8f1ab7bef0",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3835,7 +3899,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "8b1ba0f0e819ec77a72cf0b25bddeb70448e1569cc926d07afd1c29a7e839382",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3844,7 +3908,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "17fa1abee6e7bf6f12d18e713f209184c8848677c96c6a2ed11c924abb749dfc",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3878,7 +3942,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "6ae12e90b903dbc7f2601047b1364ca5ae7e48b7dd4e11734e007158c9b004c0",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3887,7 +3951,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "bfab5f9d4ee6fc430582f1f2c88d4af6b311270542ccf79ae432851f9563c131",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3927,7 +3991,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "5e8d21d54cafe435b420b60332c35740790f86c84d3c4c87350edc3e3f78ca11",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3936,7 +4000,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "6770197ab2bb0287d5a96a8bac4adfc1a0416279a52bffdbfd16a856a7d60d59",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3978,7 +4042,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "78f9aa62c400b68af7da17b9899e51a838afb055dbc1ac60541db9804737f860",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -3987,7 +4051,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "6f504667a131689f3859328239b9f8417def6b8c37d2383c016ee698174e705e",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4016,7 +4080,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/4",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "fd9bf6c24883da51c6b94c0262fb71821ecf263504a2ac8d2d2c911d126099ae",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4025,7 +4089,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/4/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "fbf8d7090777205c2497f43ae3df17de5923aa5d053bf45924c1f68fb33e95a3",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4054,7 +4118,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/5",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "9ad6b50dc7caf3961d16ab8197ab0cccb692b61c5cd18241b067ab26689408cc",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4063,7 +4127,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/36/segments/5/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "1bf83e13b8efbce4fb2bff3d2abc3a4e7403bdd48f9ac1dbf1b87b0786ce8606",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4092,8 +4156,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "7ad78f7dfebdf9c9818c070dfeb9cf6ada500b38cb7c71ce9ad9d0525da1d3e6",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "c4316ee6f2a869d1d85701bdf6fbc329ced864365c2e55641b0ca19f799e598e",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4101,7 +4165,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "97c6b323659961ccc500da4b4273ac06cabc17f50bfd6d3e10da74959c238d28",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4116,7 +4180,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/3/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "8cb73a283174a1f9f4ad35fb010daa0af7fa6459dc73561691fc0b4768031862",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4151,8 +4215,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "0fd10424e6477c269d55022d8a6b965e19cdf63c4e60aeb6467c3c29e8b806ea",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "c1bbdba8c30672183e6b1c9d99cd75d4795ee42a8bb1f194c7be44cc44368cc8",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4160,7 +4224,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "ae4f8b1e52b82177618f81c6b243bd5b7fd71ecdff16cb47f1486a68171eec84",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4175,7 +4239,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/3/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "8cb73a283174a1f9f4ad35fb010daa0af7fa6459dc73561691fc0b4768031862",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4207,8 +4271,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "400fac024ebe71f92bec44e75fc8a81aad2593c8dbb52f0c637c8f653b235469",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "d9dd48abbb7b79d725abcd0e24cc112b462be52b6b64988219064db970d420f7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4216,7 +4280,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "8a9d8a4fb5dfe0a488aa3c2f6926bdce76537070baaed733c4d4f571229147f5",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4231,7 +4295,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/3/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "8cb73a283174a1f9f4ad35fb010daa0af7fa6459dc73561691fc0b4768031862",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4263,8 +4327,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "a9c0fabd901ffa2113014c650a87eac4d4301ce02d7edf86fe8dfeacb0a8b7f8",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "719b3807f91c79c210d1058aebc1995e89b9f29743bdc578ef3af239ed44674e",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4272,7 +4336,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/39/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "105edf4ba8f81d453f38f59a06059e3ac06a37a7a9b818c55407d06d01b2a7bd",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4287,7 +4351,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/3/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "8cb73a283174a1f9f4ad35fb010daa0af7fa6459dc73561691fc0b4768031862",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4313,7 +4377,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "c9d34acae732250011b97682eef73a0f486a2a7af46487f67d2cf879deda6fa0",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4322,7 +4386,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "b7e31c14ab036ac06a887f37aa5565f8533d1c410e86d552185a9f0bd60523db",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4351,7 +4415,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "2a27c09251afdd6ff789f3e1778343fed587fe6b77b129e94966832ec7b2dba8",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4360,7 +4424,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "4df75e62ff3a720efb22436689b99545a185f2eb00a5a0475319d8bb3dbcbf03",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4412,7 +4476,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "68f669d8569c1f5aae5e92fa140888fbc5d800f08ab201ac85dc58413e7e6b0d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4421,7 +4485,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "64d0c49832fbbad798f38ea828c85de2c8af1a31b1c297d5c3f3909a753d73dc",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4463,7 +4527,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "5705cdfe439ad31cbe60a57961a3207f9f480d1db0b63a8c12f0041667583d5d",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4472,7 +4536,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/26/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "71c090f96539cacc314d4a53fd7b9b5ce9a16df82c1a233cdee9f62b8d471b0a",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4487,7 +4551,7 @@
       "goalIndex": 0,
       "goalId": "W-M01-L05-S01",
       "title": "从当前完整条件提取套价和上限",
-      "teacherText": "本例效用U=√[x·min(y,z)]，0≤x≤1、y,z≥0，单价依次1、1、3元，预算8元。令t=min(y,z)，它表示能配出的有效套数；每套至少各用1单位y和z，至少花4元。给定x、t，买y=z=t就达标，买多一边不增效用，所以先把所有可行买法压到x+4t≤8。",
+      "teacherText": "### 把配方压成一套\n这一段把“买三种商品”改写成“买一种商品和若干套配方”，套数和钱分开写。接着前面的预算与效用。\n\n本段沿用自编题：\\(U=\\sqrt{x\\min\\{y,z\\}}\\)，\\(0\\le x\\le1\\)、\\(y,z\\ge0\\)，三种商品单价依次为1、1、3元，预算8元。求有效配套量的含义及其最低费用，写出压缩后的可行约束。\n\n要交清单：①套数及套价；②压缩预算及不浪费配方的依据。这不是解题顺序。\n\n两种投入共同决定配齐多少套\n↓\n多买无法配齐的一边不增加效用\n↓\n用每套最低费用核算能负担的套数\n\n#### 第1步　认清有效套数\n\\(t=\\min\\{y,z\\}\\) 表示能配出的套数。一套同时需要1单位\\(y\\)和1单位\\(z\\)；只多买一边，另一边仍卡住套数。\n\n#### 第2步　按一套的实物组成算钱\n因为\\(y\\ge t,z\\ge t\\)，任何实现\\(t\\)套的购买都满足\n\\[\ny+3z\\ge t+3t=4t。\n\\]\n买\\(y=z=t\\)能实现该最低费用，套价是4元，不是\\(t\\)元。于是原问题可用\n\\[\nx+4t\\le8,\\qquad 0\\le x\\le1,\\qquad t\\ge0,\\qquad U=\\sqrt{xt}\n\\]\n研究最优值；求出候选后仍要还原\\(y,z\\)。经济上，这是把无效多买删去，没有添加原题限制。",
       "guidedPrompt": {
         "context": [
           "安全自编U=√[x min(y,z)]，0≤x≤1、y,z≥0，价格1、1、3，预算8。令有效配套量t=min(y,z)，说明t的含义、买到t套的最低费用与压缩后的可行约束，并说明额外买单边为何不增效用。"
@@ -4495,14 +4559,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "任意y,z≥t，故y+3z≥4t，等号恰y=z=t。每套费用4，约束x+4t≤8；t是有效套数不是支出。买单边多余量不增min，正价下会浪费预算。",
+      "teacherAnswer": "令\\(t=\\min\\{y,z\\}\\)。由于\\(y,z\\ge t\\)，有\\(y+3z\\ge4t\\)，且\\(y=z=t\\)实现最低费用。故套价为4，压缩预算为\\(x+4t\\le8\\)、\\(0\\le x\\le1\\)、\\(t\\ge0\\)。单边多买不改变\\(\\min\\{y,z\\}\\)，正价下会占用预算而不增效用。\n\n经济含义：只为配得齐的套数付最低费用。\n认出它：效用中有取小值的固定配方。\n骨架：认套数→算套价→写压缩预算。\n边界：配比不是一比一时，按真实组成重算套价。\n易错：套数不是钱，套数乘套价才是支出。",
       "returnIfBlocked": "一套用1单位y和1单位z，费用1+3=4元；4t才是元。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "c8a0d55f5a14e4ca3c4e5c7b2d50f7da95be5737e0cc31a3a5306c3fdd6bac62",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "7434643e52fa5f6ddd9534bec4a8956d516052e91f403804eb3cd33c0caf006e",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4510,23 +4574,19 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "ed207d55ed88eeabe1fc6d56f37b17bdaced5b8820cef3de8872cff039b1924c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
       "sequenceOnlyWithinPaidStage": true,
       "boundary": "教师先发当前目标实际讲解，再收当前接手。不是把整课当一条消息；局部核对不冒整份长解已全讲。",
-      "teacherReferenceActualAnswer": [
-        "令t=min(y,z)，任何给定t至少要花x+4t，因此U²=xt≤x(8−x)/4。因0≤x≤1，有7−(8x−x²)=(1−x)(7−x)≥0，所以U²≤7/4。",
-        "等号要求x=1、t=7/4，同时最低成本配比y=z=t。该束(1,7/4,7/4)恰花8，原U=√7/2；不存在其他最优束，因为等号及预算把三量锁定。",
-        "原无上限时x=4的内点方案已不合法；先看新约束，不按之前份额机械分钱。"
-      ],
+      "teacherReferenceActualAnswer": "令\\(t=\\min\\{y,z\\}\\)，则\\(x+4t\\le8\\)。因此\n\\[\nU^2=xt\\le f(x)=\\frac{x(8-x)}{4},\\qquad\nf'(x)=\\frac{8-2x}{4}>0\\quad(0\\le x\\le1)。\n\\]\n\\(f\\)严格增加，最大位置唯一为\\(x=1\\)。达到\\(f(1)\\)还须\\(t=\\frac{7}{4}\\)；正价格及预算要求\\(y=z=t\\)。故\n\\[\n(x^*,y^*,z^*)=\\left(1,\\frac{7}{4},\\frac{7}{4}\\right),\\qquad U^*=\\frac{\\sqrt7}{2}。\n\\]\n支出\\(1+\\frac{7}{4}+3\\times\\frac{7}{4}=8\\)，候选达到全域最大值。\n\n经济含义：本域内增加\\(x\\)始终有利，最优被上限挡住。\n认出它：降维后的一维函数有明确可行区间。\n骨架：求导判方向→核端点→还原原数量。\n边界：导数变号时须查内部候选与端点。\n易错：\\(\\frac{7}{4}\\)是最大效用平方，原效用要开平方。",
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/4/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
-        "valueSHA256": "c6c88ff3c4032474fed970a74cecc5b8a68f1249767b8f9a048ccd87786cd4f0",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
+        "valueSHA256": "2a9810a62b7f4444e80eafc9533fceafaf75db81256f16449328dfb3c0b733c5",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "beforeFirstUseTeacherReference": [
@@ -4543,7 +4603,16 @@
           "say": "t=min(y,z)时最少费用4t；U²≤x(8−x)/4，7−(8x−x²)=(1−x)(7−x)在[0,1]非负。",
           "studentHandoff": "独立重建两重不等式和等号；原U=√7/2。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "本例效用U=√[x·min(y,z)]，0≤x≤1、y,z≥0，单价依次1、1、3元，预算8元。令t=min(y,z)，它表示能配出的有效套数；每套至少各用1单位y和z，至少花4元。给定x、t，买y=z=t就达标，买多一边不增效用，所以先把所有可行买法压到x+4t≤8。",
+        "teacherAnswer": "任意y,z≥t，故y+3z≥4t，等号恰y=z=t。每套费用4，约束x+4t≤8；t是有效套数不是支出。买单边多余量不增min，正价下会浪费预算。",
+        "teacherReferenceActualAnswer": [
+          "令t=min(y,z)，任何给定t至少要花x+4t，因此U²=xt≤x(8−x)/4。因0≤x≤1，有7−(8x−x²)=(1−x)(7−x)≥0，所以U²≤7/4。",
+          "等号要求x=1、t=7/4，同时最低成本配比y=z=t。该束(1,7/4,7/4)恰花8，原U=√7/2；不存在其他最优束，因为等号及预算把三量锁定。",
+          "原无上限时x=4的内点方案已不合法；先看新约束，不按之前份额机械分钱。"
+        ]
+      }
     },
     {
       "activityId": "TEACH:W-M01-L05",
@@ -4551,7 +4620,7 @@
       "goalIndex": 1,
       "goalId": "W-M01-L05-S02",
       "title": "新约束改变了哪一步",
-      "teacherText": "为了找所有买法的最高分，把t≤(8−x)/4代入U²=xt，得到U²≤x(8−x)/4。这里原无上限时的平均分钱方案x=4已经不合法，因为现在x至多1。我们要在0≤x≤1内比较，不把旧份额当当前答案。",
+      "teacherText": "### 用可行区间定位候选\n这一段确认可买范围，再把套数交给单一选择量\\(x\\)表示。沿用上一段的套价4和预算8。\n\n本段条件：\\(U=\\sqrt{xt}\\)、\\(x+4t\\le8\\)、\\(0\\le x\\le1\\)、\\(t\\ge0\\)。写出给定\\(x\\)能买的最大套数，并检查没有上限时的旧候选是否可行。\n\n要交清单：①套数与效用的比较式；②旧候选的合法性判断。\n\n先看数量上限允许买到哪里\n↓\n固定一种数量后看还能配多少套\n↓\n把候选留在真实可行区间内比较\n\n#### 第1步　把余款换成套数\n买\\(x\\)花\\(x\\)元，剩余钱至多买\n\\[\nt\\le\\frac{8-x}{4}。\n\\]\n由于\\(x\\ge0\\)，乘以\\(x\\)不改变不等号方向，故\n\\[\nU^2=xt\\le\\frac{x(8-x)}{4}=:f(x)。\n\\]\n\\(f(x)\\)是给定\\(x\\)时可达到的效用平方，不是收入；买足相应套数就达到它。比较\\(U^2\\)和比较非负的\\(U\\)有相同排序。\n\n#### 第2步　按本题区间筛候选\n没有上限时的\\(x=4\\)不满足\\(x\\le1\\)，不能拿来作当前答案。接下来只在\\([0,1]\\)上找\\(f\\)最大的位置。",
       "guidedPrompt": {
         "context": [
           "沿同一完整安全题，给出支出到t上界、再到原效用平方上界的两步；检查无x上限时的x=4方案为何不能用于当前题。"
@@ -4559,14 +4628,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "$t\\le\\frac{8-x}{4}$，x≥0使 $U^2=xt\\le\\frac{x(8-x)}4$。当前x∈[0,1]，x4不合法；上界还须在本域取最高，不能以旧比例直接答。",
+      "teacherAnswer": "由预算得\\(t\\le\\frac{8-x}{4}\\)。因\\(x\\ge0\\)，\n\\[\nU^2=xt\\le\\frac{x(8-x)}{4},\\qquad 0\\le x\\le1。\n\\]\n无上限问题的候选\\(x=4\\)违反本题\\(x\\le1\\)，不可采用。\n\n经济含义：数量上限改变了能选择的买法。\n认出它：原题在预算之外另加购买上限。\n骨架：余款换数量→保留真实区间→筛旧候选。\n边界：无上限公式只有候选合法时才可继续核用。\n易错：预算够不代表数量上限也允许。",
       "returnIfBlocked": "把x=4代本题x≤1这一行，先圈出不满足的地方，再回区间比较。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "d4ea30dfeead76b11005551864a7a29cbc236aa16227a977529515f1de0287a5",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "a9259ad06ff5dbb21ded4c87654ca0becda5b9c507538ed7ced0570c20ea735e",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4574,26 +4643,31 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "79e021b0452213b28d531a38a4229b00e4fd8e17d9f5ee3650de2072559b942b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
       "sequenceOnlyWithinPaidStage": true,
       "boundary": "教师先发当前目标实际讲解，再收当前接手。不是把整课当一条消息；局部核对不冒整份长解已全讲。",
-      "teacherReferenceActualAnswer": [
-        "令t=min(y,z)，任何给定t至少要花x+4t，因此U²=xt≤x(8−x)/4。因0≤x≤1，有7−(8x−x²)=(1−x)(7−x)≥0，所以U²≤7/4。",
-        "等号要求x=1、t=7/4，同时最低成本配比y=z=t。该束(1,7/4,7/4)恰花8，原U=√7/2；不存在其他最优束，因为等号及预算把三量锁定。",
-        "原无上限时x=4的内点方案已不合法；先看新约束，不按之前份额机械分钱。"
-      ],
+      "teacherReferenceActualAnswer": "令\\(t=\\min\\{y,z\\}\\)，则\\(x+4t\\le8\\)。因此\n\\[\nU^2=xt\\le f(x)=\\frac{x(8-x)}{4},\\qquad\nf'(x)=\\frac{8-2x}{4}>0\\quad(0\\le x\\le1)。\n\\]\n\\(f\\)严格增加，最大位置唯一为\\(x=1\\)。达到\\(f(1)\\)还须\\(t=\\frac{7}{4}\\)；正价格及预算要求\\(y=z=t\\)。故\n\\[\n(x^*,y^*,z^*)=\\left(1,\\frac{7}{4},\\frac{7}{4}\\right),\\qquad U^*=\\frac{\\sqrt7}{2}。\n\\]\n支出\\(1+\\frac{7}{4}+3\\times\\frac{7}{4}=8\\)，候选达到全域最大值。\n\n经济含义：本域内增加\\(x\\)始终有利，最优被上限挡住。\n认出它：降维后的一维函数有明确可行区间。\n骨架：求导判方向→核端点→还原原数量。\n边界：导数变号时须查内部候选与端点。\n易错：\\(\\frac{7}{4}\\)是最大效用平方，原效用要开平方。",
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/4/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
-        "valueSHA256": "c6c88ff3c4032474fed970a74cecc5b8a68f1249767b8f9a048ccd87786cd4f0",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
+        "valueSHA256": "2a9810a62b7f4444e80eafc9533fceafaf75db81256f16449328dfb3c0b733c5",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "为了找所有买法的最高分，把t≤(8−x)/4代入U²=xt，得到U²≤x(8−x)/4。这里原无上限时的平均分钱方案x=4已经不合法，因为现在x至多1。我们要在0≤x≤1内比较，不把旧份额当当前答案。",
+        "teacherAnswer": "$t\\le\\frac{8-x}{4}$，x≥0使 $U^2=xt\\le\\frac{x(8-x)}4$。当前x∈[0,1]，x4不合法；上界还须在本域取最高，不能以旧比例直接答。",
+        "teacherReferenceActualAnswer": [
+          "令t=min(y,z)，任何给定t至少要花x+4t，因此U²=xt≤x(8−x)/4。因0≤x≤1，有7−(8x−x²)=(1−x)(7−x)≥0，所以U²≤7/4。",
+          "等号要求x=1、t=7/4，同时最低成本配比y=z=t。该束(1,7/4,7/4)恰花8，原U=√7/2；不存在其他最优束，因为等号及预算把三量锁定。",
+          "原无上限时x=4的内点方案已不合法；先看新约束，不按之前份额机械分钱。"
+        ]
+      }
     },
     {
       "activityId": "TEACH:W-M01-L05",
@@ -4601,7 +4675,7 @@
       "goalIndex": 2,
       "goalId": "W-M01-L05-S03",
       "title": "上界、达到与唯一性一起核",
-      "teacherText": "不用新微积分：在0≤x≤1有7−(8x−x²)=(1−x)(7−x)≥0，故U²≤7/4。想取等，先要x=1，再要t=(8−1)/4=7/4，且正价格下y=z=t才能用8元预算实现。所以唯一最好买法为(1,7/4,7/4)，原效用是√7/2，不是7/4。",
+      "teacherText": "### 用导数判断上限内的最佳消费\n这一段求唯一最好买法，并把效用平方还原成题目所问的效用。沿用\\(f(x)=\\frac{x(8-x)}{4}\\)、\\(0\\le x\\le1\\)。\n\n本段仍用\\(U=\\sqrt{x\\min\\{y,z\\}}\\)、单价1、1、3、预算8及\\(x\\le1\\)。求全部最优束和最大原效用，给出全域理由与预算核验。\n\n要交清单：①最优\\(x,y,z\\)及原\\(U\\)；②全域依据和可行性。\n\n看区间内多买一点带来什么变化\n↓\n用变化方向确定最佳位置\n↓\n把套数拆回原商品并核预算\n\n#### 第1步　求变化方向\n用幂函数求导公式\\(\\frac{d}{dx}x^n=nx^{n-1}\\)，得到\n\\[\nf'(x)=\\frac{8-2x}{4}>0\\qquad(0\\le x\\le1)。\n\\]\n所以\\(f\\)在整个允许区间严格增加，唯一最大位置为\\(x=1\\)。经济上，即使多买一点\\(x\\)要少配几套，在本区间内它仍提高效用；数量上限先挡住了继续增加。\n\n#### 第2步　还原数量并核最高效用\n在\\(x=1\\)下，效用随\\(t\\)严格增加，因此买足\\(t=\\frac{8-1}{4}=\\frac{7}{4}\\)套；正价格下若多买无法配齐的一边就超出剩余预算，所以\\(y=z=t\\)。\n\\[\n(x^*,y^*,z^*)=\\left(1,\\frac{7}{4},\\frac{7}{4}\\right),\\qquad\nU^*=\\sqrt{\\frac{7}{4}}=\\frac{\\sqrt7}{2}。\n\\]\n预算为\\(1+\\frac{7}{4}+3\\times\\frac{7}{4}=8\\)，原条件全满足。任意束先受\\(U^2\\le f(x)\\)限制，而\\(f(x)\\le f(1)\\)，候选把两层都达到，故是唯一全域最优。旧恒等式\\(7-(8x-x^2)=(1-x)(7-x)\\ge0\\)只作验算。",
       "guidedPrompt": {
         "context": [
           "只按本安全题条件：U=√[x min(y,z)]，0≤x≤1、y,z≥0，价格1、1、3，预算8。求全部最优束和最高原U，给全域最大理由、全部等号及预算核验。"
@@ -4609,14 +4683,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "$(1-x)(7-x)\\ge0$给 $8x-x^2\\le7$；故 $U^2\\le\\frac74$。等号须x1、t7/4且y=z=t；唯一 $(1,\\frac74,\\frac74)$、$U=\\frac{\\sqrt7}{2}$，支出1+7=8。U²与原U区别保留。",
+      "teacherAnswer": "令\\(t=\\min\\{y,z\\}\\)，则\\(x+4t\\le8\\)。因此\n\\[\nU^2=xt\\le f(x)=\\frac{x(8-x)}{4},\\qquad\nf'(x)=\\frac{8-2x}{4}>0\\quad(0\\le x\\le1)。\n\\]\n\\(f\\)严格增加，最大位置唯一为\\(x=1\\)。达到\\(f(1)\\)还须\\(t=\\frac{7}{4}\\)；正价格及预算要求\\(y=z=t\\)。故\n\\[\n(x^*,y^*,z^*)=\\left(1,\\frac{7}{4},\\frac{7}{4}\\right),\\qquad U^*=\\frac{\\sqrt7}{2}。\n\\]\n支出\\(1+\\frac{7}{4}+3\\times\\frac{7}{4}=8\\)，候选达到全域最大值。\n\n经济含义：本域内增加\\(x\\)始终有利，最优被上限挡住。\n认出它：降维后的一维函数有明确可行区间。\n骨架：求导判方向→核端点→还原原数量。\n边界：导数变号时须查内部候选与端点。\n易错：\\(\\frac{7}{4}\\)是最大效用平方，原效用要开平方。",
       "returnIfBlocked": "在答案旁保留U²=7/4再取非负平方根，回原√[x min(y,z)]核。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "5f367276936c765afd5f4b741b936152259e8689169dbe623e721f1872f3f864",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "df7422e67728d6c500f9eda58899ea94acc16e26df0bab0600dd23fe2d5b31b6",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4624,26 +4698,31 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "b596adb0d6d8da8518202986f8056d2f8a801b99c4ea223232d19fffa095bc18",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
       "sequenceOnlyWithinPaidStage": true,
       "boundary": "教师先发当前目标实际讲解，再收当前接手。不是把整课当一条消息；局部核对不冒整份长解已全讲。",
-      "teacherReferenceActualAnswer": [
-        "令t=min(y,z)，任何给定t至少要花x+4t，因此U²=xt≤x(8−x)/4。因0≤x≤1，有7−(8x−x²)=(1−x)(7−x)≥0，所以U²≤7/4。",
-        "等号要求x=1、t=7/4，同时最低成本配比y=z=t。该束(1,7/4,7/4)恰花8，原U=√7/2；不存在其他最优束，因为等号及预算把三量锁定。",
-        "原无上限时x=4的内点方案已不合法；先看新约束，不按之前份额机械分钱。"
-      ],
+      "teacherReferenceActualAnswer": "令\\(t=\\min\\{y,z\\}\\)，则\\(x+4t\\le8\\)。因此\n\\[\nU^2=xt\\le f(x)=\\frac{x(8-x)}{4},\\qquad\nf'(x)=\\frac{8-2x}{4}>0\\quad(0\\le x\\le1)。\n\\]\n\\(f\\)严格增加，最大位置唯一为\\(x=1\\)。达到\\(f(1)\\)还须\\(t=\\frac{7}{4}\\)；正价格及预算要求\\(y=z=t\\)。故\n\\[\n(x^*,y^*,z^*)=\\left(1,\\frac{7}{4},\\frac{7}{4}\\right),\\qquad U^*=\\frac{\\sqrt7}{2}。\n\\]\n支出\\(1+\\frac{7}{4}+3\\times\\frac{7}{4}=8\\)，候选达到全域最大值。\n\n经济含义：本域内增加\\(x\\)始终有利，最优被上限挡住。\n认出它：降维后的一维函数有明确可行区间。\n骨架：求导判方向→核端点→还原原数量。\n边界：导数变号时须查内部候选与端点。\n易错：\\(\\frac{7}{4}\\)是最大效用平方，原效用要开平方。",
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/4/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
-        "valueSHA256": "c6c88ff3c4032474fed970a74cecc5b8a68f1249767b8f9a048ccd87786cd4f0",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
+        "valueSHA256": "2a9810a62b7f4444e80eafc9533fceafaf75db81256f16449328dfb3c0b733c5",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
-      "beforeFirstUseTeacherReference": []
+      "beforeFirstUseTeacherReference": [],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "不用新微积分：在0≤x≤1有7−(8x−x²)=(1−x)(7−x)≥0，故U²≤7/4。想取等，先要x=1，再要t=(8−1)/4=7/4，且正价格下y=z=t才能用8元预算实现。所以唯一最好买法为(1,7/4,7/4)，原效用是√7/2，不是7/4。",
+        "teacherAnswer": "$(1-x)(7-x)\\ge0$给 $8x-x^2\\le7$；故 $U^2\\le\\frac74$。等号须x1、t7/4且y=z=t；唯一 $(1,\\frac74,\\frac74)$、$U=\\frac{\\sqrt7}{2}$，支出1+7=8。U²与原U区别保留。",
+        "teacherReferenceActualAnswer": [
+          "令t=min(y,z)，任何给定t至少要花x+4t，因此U²=xt≤x(8−x)/4。因0≤x≤1，有7−(8x−x²)=(1−x)(7−x)≥0，所以U²≤7/4。",
+          "等号要求x=1、t=7/4，同时最低成本配比y=z=t。该束(1,7/4,7/4)恰花8，原U=√7/2；不存在其他最优束，因为等号及预算把三量锁定。",
+          "原无上限时x=4的内点方案已不合法；先看新约束，不按之前份额机械分钱。"
+        ]
+      }
     },
     {
       "activityId": "TEACH:W-M01-L05",
@@ -4651,7 +4730,7 @@
       "goalIndex": 3,
       "goalId": "W-M01-L05-S04",
       "title": "把必要一般方法和当前边界分清",
-      "teacherText": "现在另给没有x上限的必要一般配套题：t,z≥0，支出kt+pz≤m，m,k,p,α,β>0，原效用U=tᵅzᵝ。S=α+β，权重A=α/S、B=β/S都正且和1。所用加权平均—几何平均规则是：对非负X,Y，$X^AY^B\\le AX+BY$，等号当且仅当X=Y。\n为让右边正好成为总支出，取 $X=\\frac{kt}{A},Y=\\frac{pz}{B}$，于是 $X^AY^B\\le kt+pz\\le m$。把常数移回得 $t^Az^B\\le(\\frac Ak)^A(\\frac Bp)^B m$；两边再取S次幂，就得到U的全域上界。\n要达到上界，需预算用满且kt/A=pz/B，联立给kt=Am、pz=Bm，即 $t^*=\\frac{\\alpha m}{Sk},z^*=\\frac{\\beta m}{Sp}$。它们正且合法，故唯一最优；原 $V=(\\frac{\\alpha m}{Sk})^\\alpha(\\frac{\\beta m}{Sp})^\\beta$。金额除各自价格才是数量。若另加前题x≤1，必须重新核候选，不把本无上限结论越界套用。",
+      "teacherText": "### 无上限时按每元边际效用分钱\n这一段把固定配方后的两用途问题接回已学的边际主干，并说明数量上限何时要另查。换到一个明确自编的一般题，不搬前题的8元与上限。\n\n已知\\(m,k,p,\\alpha,\\beta>0\\)，选择\\(t,z\\ge0\\)，满足\\(kt+pz\\le m\\)，效用\\(U=t^\\alpha z^\\beta\\)。求最优两数量和最大原效用，说明若加数量上限应核什么。\n\n要交清单：①最优数量和原效用；②全域理由及加上限后的适用边界。\n\n先核剩余的钱怎样增加效用\n↓\n把钱分到每元边际效用不再有差别\n↓\n联立预算并回到原数量与原效用\n\n#### 第1步　先核最优点的位置\n正收入与正价格使预算集闭且有界，连续效用有最大值；可以买到两种数量均正的束，其效用为正，而任一数量为0时效用为0。因此最优点两数量都正。增加任一数量都增加效用，故最优时\\(kt+pz=m\\)。\n\n#### 第2步　写每元边际效用相等\n在正数量处，把另一数量当常数，用\\(\\frac{d}{dx}x^r=rx^{r-1}\\)求偏导：\n\\[\nMU_t=\\frac{\\alpha U}{t},\\qquad MU_z=\\frac{\\beta U}{z}。\n\\]\n若每元回报不同，可以把少量支出移到回报高的一边提高效用，故内点最优必满足\n\\[\n\\frac{MU_t}{k}=\\frac{MU_z}{p},\\qquad\n\\frac{kt}{\\alpha}=\\frac{pz}{\\beta}。\n\\]\n与预算联立，记\\(S=\\alpha+\\beta\\)，得\n\\[\nt^*=\\frac{\\alpha m}{Sk},\\qquad z^*=\\frac{\\beta m}{Sp}。\n\\]\n经济上，钱按指数在总指数中的占比分给两用途，支出还需除价格才是数量。\n\n#### 第3步　说明是最大并回原效用\n最大值已存在且必在正数量、用尽预算处；必要条件只有上述一个可行解，所以它就是唯一最大值。代回原\\(U\\)：\n\\[\nV=\\left(\\frac{\\alpha m}{Sk}\\right)^\\alpha\n\\left(\\frac{\\beta m}{Sp}\\right)^\\beta。\n\\]\n不能无依据假设\\(\\alpha+\\beta=1\\)。加上数量上限时，先核这个候选是否合法；非法就回实际区间，用一维导数与端点比较。旧加权均值不等式只作验算，不再作为首笔选法。",
       "guidedPrompt": {
         "context": [
           "自编一般配套题：m,k,p,α,β>0，t,z≥0、kt+pz≤m，U=tᵅzᵝ。求全部最优t,z、最高原效用并给全域依据；说明新增数量上限时应重新核什么。"
@@ -4659,14 +4738,14 @@
         "currentGuidedTask": "按这份净题完成本轮全部要求。",
         "identity": "有当前讲解支持的本轮真实接手；不冒完整原问独立或未见。"
       },
-      "teacherAnswer": "令S=α+β，权重α/S、β/S；加权上界配合预算给唯一 $t=\\frac{\\alpha m}{Sk},z=\\frac{\\beta m}{Sp}$，$V=(\\frac{\\alpha m}{Sk})^\\alpha(\\frac{\\beta m}{Sp})^\\beta$。等号与正域保证达到；上限可能排除该点，不能硬用。",
+      "teacherAnswer": "对\\(m,k,p,\\alpha,\\beta>0\\)，最大值存在，零数量边界的效用为0而正数量可行束效用为正，最优必为正数量并满足\\(kt+pz=m\\)。内点必要条件为\n\\[\n\\frac{\\alpha U}{kt}=\\frac{\\beta U}{pz},\\qquad\nkt+pz=m。\n\\]\n记\\(S=\\alpha+\\beta\\)，唯一解为\n\\[\nt^*=\\frac{\\alpha m}{Sk},\\qquad z^*=\\frac{\\beta m}{Sp},\\qquad\nV=\\left(\\frac{\\alpha m}{Sk}\\right)^\\alpha\\left(\\frac{\\beta m}{Sp}\\right)^\\beta。\n\\]\n此解正且用尽预算；最大值必须满足必要条件而该解唯一，故为唯一全域最优。新增上限时须先核候选合法性，不合法则回实际区间重新优化。\n\n经济含义：两用途每元边际回报相等时不再能靠挪钱提高效用。\n认出它：正指数乘积效用、正价、无额外上限。\n骨架：核边界→每元边际条件→联预算→代回原效用。\n边界：一般指数和不一定为1；上限可能排除内点候选。\n易错：支出份额除以相应价格才是数量。",
       "returnIfBlocked": "先把一般候选放上限框里核，非法就回S02—S03；不额外猜一份份额。",
       "sourceRefs": [
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "cfb5d8e59e39a3a7f37429f21fba8a911adf4e15bb6a50521b03acb72fea113a",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "ac4db3a079de307a19da2025f564ebf6732a5a6a1bb00ef0c262a8060a139c9c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4674,28 +4753,33 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/4/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "c3b3c7b8c7935d4dcb82ea696ed5bf6d4049426ca0d9c02637ff22fcdcc2a35b",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
       "sequenceOnlyWithinPaidStage": true,
       "boundary": "教师先发当前目标实际讲解，再收当前接手。不是把整课当一条消息；局部核对不冒整份长解已全讲。",
-      "teacherReferenceActualAnswer": "令S=α+β、权重α/S、β/S，对支出kt、pz使用加权AM-GM；等号kt=αm/S、pz=βm/S。t*=αm/(Sk)，z*=βm/(Sp)，V=[αm/(Sk)]^α[βm/(Sp)]^β；预算用尽与等号唯一。",
+      "teacherReferenceActualAnswer": "对\\(m,k,p,\\alpha,\\beta>0\\)，最大值存在，零数量边界的效用为0而正数量可行束效用为正，最优必为正数量并满足\\(kt+pz=m\\)。内点必要条件为\n\\[\n\\frac{\\alpha U}{kt}=\\frac{\\beta U}{pz},\\qquad\nkt+pz=m。\n\\]\n记\\(S=\\alpha+\\beta\\)，唯一解为\n\\[\nt^*=\\frac{\\alpha m}{Sk},\\qquad z^*=\\frac{\\beta m}{Sp},\\qquad\nV=\\left(\\frac{\\alpha m}{Sk}\\right)^\\alpha\\left(\\frac{\\beta m}{Sp}\\right)^\\beta。\n\\]\n此解正且用尽预算；最大值必须满足必要条件而该解唯一，故为唯一全域最优。新增上限时须先核候选合法性，不合法则回实际区间重新优化。\n\n经济含义：两用途每元边际回报相等时不再能靠挪钱提高效用。\n认出它：正指数乘积效用、正价、无额外上限。\n骨架：核边界→每元边际条件→联预算→代回原效用。\n边界：一般指数和不一定为1；上限可能排除内点候选。\n易错：支出份额除以相应价格才是数量。",
       "teacherReferenceSource": {
         "file": "资料/教学备课/微观课内净题面/BUNDLE-GENERAL.json",
         "jsonPointer": "/teacherAnswer",
-        "sha256": "82a0ea9dc013c380219b9dcfa543fc8c4d4d4b213617ea63fb93cfc00c3ff041",
-        "valueSHA256": "9bf541ae2728099c122cdb807c3c694b2398fa6b399db0be2f7cc3796e0a30cd",
+        "sha256": "8335c9c0951c6dcbd2a48b6154d7ceb30196f94628084a73e0a0d6590a122ef2",
+        "valueSHA256": "0950b9c6b3e1d361d0c5e36d78d2d54b50575af3823df75fcac11fdc57fda6cb",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "beforeFirstUseTeacherReference": [
         {
           "kind": "必要新操作在使用前；按真实接手确认，不默认会",
-          "say": "α、β和为S，先用α/S、β/S作权重，AMGM右边约回两笔预算；不得假设一般原指数和1。",
+          "say": "α、β和为S；正域下求MU并除相应价格，以每元边际条件联立预算；支出比例为α/S、β/S，不假设S=1。",
           "studentHandoff": "先核有无上限，再还原套数与原数量，原效用按原刻度代回。"
         }
-      ]
+      ],
+      "R12HistoricalBeforeRewrite": {
+        "teacherText": "现在另给没有x上限的必要一般配套题：t,z≥0，支出kt+pz≤m，m,k,p,α,β>0，原效用U=tᵅzᵝ。S=α+β，权重A=α/S、B=β/S都正且和1。所用加权平均—几何平均规则是：对非负X,Y，$X^AY^B\\le AX+BY$，等号当且仅当X=Y。\n为让右边正好成为总支出，取 $X=\\frac{kt}{A},Y=\\frac{pz}{B}$，于是 $X^AY^B\\le kt+pz\\le m$。把常数移回得 $t^Az^B\\le(\\frac Ak)^A(\\frac Bp)^B m$；两边再取S次幂，就得到U的全域上界。\n要达到上界，需预算用满且kt/A=pz/B，联立给kt=Am、pz=Bm，即 $t^*=\\frac{\\alpha m}{Sk},z^*=\\frac{\\beta m}{Sp}$。它们正且合法，故唯一最优；原 $V=(\\frac{\\alpha m}{Sk})^\\alpha(\\frac{\\beta m}{Sp})^\\beta$。金额除各自价格才是数量。若另加前题x≤1，必须重新核候选，不把本无上限结论越界套用。",
+        "teacherAnswer": "令S=α+β，权重α/S、β/S；加权上界配合预算给唯一 $t=\\frac{\\alpha m}{Sk},z=\\frac{\\beta m}{Sp}$，$V=(\\frac{\\alpha m}{Sk})^\\alpha(\\frac{\\beta m}{Sp})^\\beta$。等号与正域保证达到；上限可能排除该点，不能硬用。",
+        "teacherReferenceActualAnswer": "令S=α+β、权重α/S、β/S，对支出kt、pz使用加权AM-GM；等号kt=αm/S、pz=βm/S。t*=αm/(Sk)，z*=βm/(Sp)，V=[αm/(Sk)]^α[βm/(Sp)]^β；预算用尽与等号唯一。"
+      }
     },
     {
       "activityId": "TEACH:W-M07-L01",
@@ -4717,8 +4801,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/0",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "4668ae65213114d2f931c72d38c393f5c33c8630074db4e5a19071fc36eafd34",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "f971cbeba1c0cf85a4c9bbfe92c0fb753b1f69c6bfd0fdcd2c2fe49d1e26e5e2",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4726,7 +4810,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/0/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "e9696938427233b84201e4bbe7baf537e6ea09635212ff292282c0d59a72d2a4",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4741,7 +4825,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/0/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "e44aad4fc2418891a87fc3bb83f1545501986f5638cd46284c0a74605cd096f7",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4776,8 +4860,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/1",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "d030ae7b8e895ad26a9a6c8376a43ff60c590169da184d9a43f0380b2ad67a42",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "2484ae6e660ba3080047ffc0b7d25b40128c61f11bd022c99493de2170ad21b4",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4785,7 +4869,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/1/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "362e7c7588cef6f53babf61aa7fbe544ec7d1cc93de591d6b27b8c07cc9e3c48",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4800,7 +4884,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/0/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "e44aad4fc2418891a87fc3bb83f1545501986f5638cd46284c0a74605cd096f7",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4832,8 +4916,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/2",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "35002d71d7d0af5c195e84b3dd7e7d9e92e8004aa1c3a93feac0aeaac2afe6e7",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "ad92d20a95cd906a48fc5a76d97b277e0dce13c9321b2c6dc906d04504dd6a7a",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4841,7 +4925,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/2/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "92bc10546b67b3b5c96a0a48582f88e7ce99eef6c947f5c1b1b9db62007644c7",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4856,7 +4940,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/0/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "e44aad4fc2418891a87fc3bb83f1545501986f5638cd46284c0a74605cd096f7",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4888,8 +4972,8 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/3",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
-          "valueSHA256": "46a70a0f09b6a0e9dc9a1c9d1576e6e4e6c41e449a3a3838c1f9308faede6558",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
+          "valueSHA256": "475170a23dbb44d1c20f476639f2c8c3cbf846684cbeae8c42708d3ca0358d4c",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
       ],
@@ -4897,7 +4981,7 @@
         {
           "file": "资料/教学备课/微观课程实施候选.json",
           "jsonPointer": "/lessons/34/segments/3/currentGoalStudentPrompt",
-          "sha256": "b171cd518653c53dbeb21a613d6b12d950bc12cad07add8bbaac2835e1331178",
+          "sha256": "62fc40f11160eced9b674faec112ec1adfe480ecb84fe9a982d471d9f68c7ee4",
           "valueSHA256": "5b9ce0f4dd310ec8740682dca98513cc977f0ef16d001b58975fb07c8dcc0be5",
           "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
         }
@@ -4912,7 +4996,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/首教替代库候选.json",
         "jsonPointer": "/items/0/teacherAnswer",
-        "sha256": "98b8da6cfe7fb418c5bb284b2fc519ebe29c6401cb9b2572e6ebc9229715f91f",
+        "sha256": "94c95b7b298443b0f86ff499a250064b11a01be5911b89ef02dc558344254371",
         "valueSHA256": "e44aad4fc2418891a87fc3bb83f1545501986f5638cd46284c0a74605cd096f7",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -4963,7 +5047,7 @@
       "teacherReferenceSource": {
         "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
         "jsonPointer": "/entries/26/teacherAnswer",
-        "sha256": "9a8fa820f841078d7445f5b249599cdd6bdc7b9fdb2effc11c24db6c8f17564d",
+        "sha256": "a247fba121610e1f4e6c51fbc544d6b0ad860a990e4edbc99663aefbc875f7ec",
         "valueSHA256": "238b64af7ab280ada5d40df979f3a6d87190b7bcc41e0a9e5629453c5e4fda0c",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },

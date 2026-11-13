@@ -1,0 +1,67 @@
+{
+  "base": "16be6d8e6d231e64e1f57a0b74caa2034140d11e",
+  "patches": {
+    "method_a/patch.json": {
+      "sha256": "261bd236e105e58792913f006599baea3ef0fbf989e81145113c543bd37d822f",
+      "ops": 196
+    },
+    "method_b/patch.json": {
+      "sha256": "5e4590db9715e0aac2a7aa662719208ac65a9ac4b265d09b0271d6d770a2840f",
+      "ops": 65
+    },
+    "pending/patch.fixed.json": {
+      "sha256": "c00653d5e7ee7de12e0b1c83ba2ab8a8da2f8535e1974ed357cc241a14cb4872",
+      "ops": 73
+    },
+    "macro/day2.patch.json": {
+      "sha256": "551e210de89037e6840b1e907241ca5d5ca029f2842d349cae08d7ff5dc69222",
+      "ops": 41
+    },
+    "macro/day3a.patch.fixed.json": {
+      "sha256": "d241d28f78962ee59a0da1e7fa1799ba7e4a202d801c6f3f2110258988636ccd",
+      "ops": 44
+    },
+    "macro/day3b.patch.fixed.json": {
+      "sha256": "3af49f28e545c511057c49c3adae76313135890b583061c625280af6f55da7a7",
+      "ops": 60
+    },
+    "macro/day4.patch.json": {
+      "sha256": "2228afdaea19b1f50d90e7193afcea098d4210dd02b02651ca9f26e85fa7d8c1",
+      "ops": 42
+    },
+    "micro/patch.json": {
+      "sha256": "9e67c8bf359f8176d9a232f7b1edd844fcf7435511992ca3e374eb56bd59587a",
+      "ops": 37
+    },
+    "micro/day6-labor/patch.json": {
+      "sha256": "708cbd3f0dd587e4833ef1254d44275f4b2a19a16e6df1aa59540c5be72d9633",
+      "ops": 17
+    },
+    "micro/day6-ce/patch.json": {
+      "sha256": "59aed8c44422fc8ba2c7bb8ee163cabf4d889ebf94b39380203763a15daf3486",
+      "ops": 20
+    },
+    "micro/day6-risk/patch.json": {
+      "sha256": "81e4a04dbaf2d0520a6cbcf26b3e9e2ecbb15ba1f0e40f7a03f5a7e724f15e74",
+      "ops": 28
+    },
+    "tools/patch.fixed.json": {
+      "sha256": "79736e1a626f4c1fb57569378c143d8e613d955aa6d44c3c02f601d68361b3b9",
+      "ops": 52,
+      "source": "本轮补审修正版，不使用旧tools/patch.json"
+    }
+  },
+  "boundary": "只记录本批实际采用补丁，安装、回放与事实保真另核；不授全79课/182问完成",
+  "corrections": {
+    "linkage_review/patch.fixed.json": {
+      "sha256": "265129c7a280f7dd5b1b452322431b15b11c500cbd19ae3536332f1f36a388b3",
+      "ops": 61,
+      "scope": "当前核答、rubric、复验、收口及任务范围；替换未采用的原58项联动草稿"
+    },
+    "formatting/patch.json": {
+      "sha256": "1834067d5c540db3000b79643c4cdd7a8828a53bf7baae8c159ee63798f65ac9",
+      "ops": 21,
+      "scope": "仅本批实际字段TeX参数显式分组及可忽略空白，数学token不变"
+    }
+  }
+}

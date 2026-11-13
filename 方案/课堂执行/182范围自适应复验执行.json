@@ -33809,7 +33809,7 @@
         "sourceFile": "资料/教学备课/跨日保持与条件变化复验R3.json",
         "pointer": "/tasks/24",
         "studentPrompt": "这是教师自编条件变化题，不是新发现真题。先给基础条件：\n某消费者效用函数U(x,y,z)=x^α(min{y,z})^(1−α)，α∈(0,1)。\nx、y、z为三种商品，价格分别为P_x、P_y、P_z；该消费者收入为m。\n\n本次明确替换/新增条件（与基础冲突处以本段为准）：\n效用改为x^α[min(2y,z)]^(1−α)，三价正、m≥0，0<α<1，求原刻度V及全局依据。\n\n本次只按替换后条件交出以下所求，原条件只用于题中明确要求的比较，不自动再做一套原题：\n消费者的间接效用函数V(P_x,P_y,P_z,m)，保持题给U的原效用刻度",
-        "teacherKeyAfterFrozenDraft": "令t=min(2y,z)，满足t的最低配方为y=t/2、z=t，复合单价k_p=P_y/2+P_z>0；多花在无效配套上不会增效用。设s=P_xx、v=k_p t，则s+v≤m。令K=α^α(1−α)^(1−α)/(P_x^α k_p^(1−α))，原效用=K(s/α)^α(v/(1−α))^(1−α)≤K(s+v)≤Km。\n加权AM—GM取等需s=αm、v=(1−α)m，所以x*=αm/P_x、t*=(1−α)m/k_p、y*=t*/2、z*=t*，V=Km。核原刻度系数、配方、完整预算与m0全零；不另引导数或对数作为必经工具。",
+        "teacherKeyAfterFrozenDraft": "令 \\(t=\\min\\{2y,z\\}\\)，实现给定套数的最低配置为 \\(y=\\frac{t}{2},z=t\\)，复合价格 \\(k_p=\\frac{P_y}{2}+P_z>0\\)。因此等价问题为\n\\[\\max_{x,t\\ge0}x^\\alpha t^{1-\\alpha}，\\qquad P_xx+k_pt\\le m。\\]\n\\(m>0\\) 时连续目标在闭有界预算集上有最大值；正数量可行点效用正，零数量边界效用0，故最优为正数量并用尽预算。\n\\[MU_x=\\frac{\\alpha U}{x}，\\quad MU_t=\\frac{(1-\\alpha)U}{t}，\\quad\\frac{MU_x}{P_x}=\\frac{MU_t}{k_p}。\\]\n与预算联立得唯一正可行候选\n\\[x^*=\\frac{\\alpha m}{P_x}，\\quad t^*=\\frac{(1-\\alpha)m}{k_p}，\\quad y^*=\\frac{t^*}{2}，\\quad z^*=t^*。\\]\n最大值须满足该必要条件，候选唯一且可行，故全域最优。代回原效用得\n\\[V=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}m}{P_x^\\alpha k_p^{1-\\alpha}}。\\]\n回核 \\(2y^*=z^*=t^*\\)、完整预算和原效用刻度。\\(m=0\\) 时正价只容全零，\\(V=0\\)。旧AMGM证明保留为验算，不作为必须使用的工具。",
         "allSharedScopeIds": [
           "index-2023-micro-1:scope-1"
         ],
@@ -33860,7 +33860,10 @@
         },
         "requiredCurrentOriginalCheckStageIds": [
           "CHECK:index-2023-micro-1#CURRENT-COMPLETE"
-        ]
+        ],
+        "R12HistoricalBeforeRewrite": {
+          "teacherKeyAfterFrozenDraft": "令t=min(2y,z)，满足t的最低配方为y=t/2、z=t，复合单价k_p=P_y/2+P_z>0；多花在无效配套上不会增效用。设s=P_xx、v=k_p t，则s+v≤m。令K=α^α(1−α)^(1−α)/(P_x^α k_p^(1−α))，原效用=K(s/α)^α(v/(1−α))^(1−α)≤K(s+v)≤Km。\n加权AM—GM取等需s=αm、v=(1−α)m，所以x*=αm/P_x、t*=(1−α)m/k_p、y*=t*/2、z*=t*，V=Km。核原刻度系数、配方、完整预算与m0全零；不另引导数或对数作为必经工具。"
+        }
       },
       "R5CurrentExecution": {
         "scopeId": "index-2023-micro-1:scope-1",
@@ -140798,7 +140801,7 @@
         "sourceFile": "资料/教学备课/跨日保持与条件变化复验R3.json",
         "pointer": "/tasks/24",
         "studentPrompt": "这是教师自编条件变化题，不是新发现真题。先给基础条件：\n某消费者效用函数U(x,y,z)=x^α(min{y,z})^(1−α)，α∈(0,1)。\nx、y、z为三种商品，价格分别为P_x、P_y、P_z；该消费者收入为m。\n\n本次明确替换/新增条件（与基础冲突处以本段为准）：\n效用改为x^α[min(2y,z)]^(1−α)，三价正、m≥0，0<α<1，求原刻度V及全局依据。\n\n本次只按替换后条件交出以下所求，原条件只用于题中明确要求的比较，不自动再做一套原题：\n消费者的间接效用函数V(P_x,P_y,P_z,m)，保持题给U的原效用刻度",
-        "teacherKeyAfterFrozenDraft": "令t=min(2y,z)，满足t的最低配方为y=t/2、z=t，复合单价k_p=P_y/2+P_z>0；多花在无效配套上不会增效用。设s=P_xx、v=k_p t，则s+v≤m。令K=α^α(1−α)^(1−α)/(P_x^α k_p^(1−α))，原效用=K(s/α)^α(v/(1−α))^(1−α)≤K(s+v)≤Km。\n加权AM—GM取等需s=αm、v=(1−α)m，所以x*=αm/P_x、t*=(1−α)m/k_p、y*=t*/2、z*=t*，V=Km。核原刻度系数、配方、完整预算与m0全零；不另引导数或对数作为必经工具。",
+        "teacherKeyAfterFrozenDraft": "令 \\(t=\\min\\{2y,z\\}\\)，实现给定套数的最低配置为 \\(y=\\frac{t}{2},z=t\\)，复合价格 \\(k_p=\\frac{P_y}{2}+P_z>0\\)。因此等价问题为\n\\[\\max_{x,t\\ge0}x^\\alpha t^{1-\\alpha}，\\qquad P_xx+k_pt\\le m。\\]\n\\(m>0\\) 时连续目标在闭有界预算集上有最大值；正数量可行点效用正，零数量边界效用0，故最优为正数量并用尽预算。\n\\[MU_x=\\frac{\\alpha U}{x}，\\quad MU_t=\\frac{(1-\\alpha)U}{t}，\\quad\\frac{MU_x}{P_x}=\\frac{MU_t}{k_p}。\\]\n与预算联立得唯一正可行候选\n\\[x^*=\\frac{\\alpha m}{P_x}，\\quad t^*=\\frac{(1-\\alpha)m}{k_p}，\\quad y^*=\\frac{t^*}{2}，\\quad z^*=t^*。\\]\n最大值须满足该必要条件，候选唯一且可行，故全域最优。代回原效用得\n\\[V=\\frac{\\alpha^\\alpha(1-\\alpha)^{1-\\alpha}m}{P_x^\\alpha k_p^{1-\\alpha}}。\\]\n回核 \\(2y^*=z^*=t^*\\)、完整预算和原效用刻度。\\(m=0\\) 时正价只容全零，\\(V=0\\)。旧AMGM证明保留为验算，不作为必须使用的工具。",
         "allSharedScopeIds": [
           "index-2023-micro-1:scope-1"
         ],
@@ -140849,7 +140852,10 @@
         },
         "requiredCurrentOriginalCheckStageIds": [
           "CHECK:index-2023-micro-1#CURRENT-COMPLETE"
-        ]
+        ],
+        "R12HistoricalBeforeRewrite": {
+          "teacherKeyAfterFrozenDraft": "令t=min(2y,z)，满足t的最低配方为y=t/2、z=t，复合单价k_p=P_y/2+P_z>0；多花在无效配套上不会增效用。设s=P_xx、v=k_p t，则s+v≤m。令K=α^α(1−α)^(1−α)/(P_x^α k_p^(1−α))，原效用=K(s/α)^α(v/(1−α))^(1−α)≤K(s+v)≤Km。\n加权AM—GM取等需s=αm、v=(1−α)m，所以x*=αm/P_x、t*=(1−α)m/k_p、y*=t*/2、z*=t*，V=Km。核原刻度系数、配方、完整预算与m0全零；不另引导数或对数作为必经工具。"
+        }
       },
       "R5CurrentExecution": {
         "scopeId": "index-2023-micro-1:scope-1",

@@ -14,9 +14,9 @@
   "outputCount": 368,
   "sourceHashes": {
     "非保护107范围完整基线与延迟原问候选.json": "f985aa3f0599e732c8220ba6e84c5b7b7f3604fb35e4f5caaa45464d05a25a23",
-    "保护20范围安全完整基线候选.json": "543f5c57f26a8d7bd62de6d0eda63978b4620e7cc2cd65bef9507dc5ffdd2e09",
+    "保护20范围安全完整基线候选.json": "60af6a51872c98d5617c697783cb9fa089b4ca9ed744a086a594c94568a42288",
     "首批KEEP完整范围合并候选.json": "17a90a8f8e66dbf69342155e74f95e724ac10db8ad9ad424b2c001cf2b405d89",
-    "保护卷后18范围完整保持候选.json": "fa88960d14894865b06e8b8d0e3631f64b7f584b70799251ab5bdee562e908e8"
+    "保护卷后18范围完整保持候选.json": "37d38e3bcc88a3b63afe6f42b2391e08da340f526838beafe6c7542bff35f54b"
   },
   "rows": [
     {
@@ -1616,10 +1616,10 @@
         "sha256": "bb7d724ee9b11addd1326c9d0b8822c1150c5299db827bad06e3feccf1fd56a9"
       },
       "specificExecutableFramework": [
-        "列y≥0、y1+y2=y与非负域，写y1²+2(y−y1)²。",
-        "按已认可配方法写成本=3(y1−2y/3)²+2y²/3≥2y²/3，平方非负直接给全域下界。",
-        "等号须y1=2y/3、y2=y/3，均非负且合计y，故C(y)=2y²/3且分配唯一。",
-        "把分配代回原成本和总量，y=0也给两厂0；无需把求导作为此问新前置，边际成本相等仅可作额外核验。"
+        "写两厂边际成本与总量约束。",
+        "联立共同边际成本，得两厂产量比例。",
+        "以消元后二阶导正及候选可行证明唯一最低。",
+        "代回原成本、总量与零产量。"
       ],
       "oldOriginalActivity": {
         "first": "ORIGINAL:index-2018-micro-2",
@@ -1990,6 +1990,14 @@
             "valueSHA256": "291c5cbe47e172f5ed3234581ef7b27d034626227e6142808bef899d4e20b122",
             "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
           }
+        ]
+      },
+      "R12HistoricalBeforeRewrite": {
+        "specificExecutableFramework": [
+          "列y≥0、y1+y2=y与非负域，写y1²+2(y−y1)²。",
+          "按已认可配方法写成本=3(y1−2y/3)²+2y²/3≥2y²/3，平方非负直接给全域下界。",
+          "等号须y1=2y/3、y2=y/3，均非负且合计y，故C(y)=2y²/3且分配唯一。",
+          "把分配代回原成本和总量，y=0也给两厂0；无需把求导作为此问新前置，边际成本相等仅可作额外核验。"
         ]
       }
     },
@@ -4673,8 +4681,8 @@
       },
       "specificExecutableFramework": [
         "先列q,m非负及原需求/成本有效域，写同一利润π(q,m)，说明质量同时影响愿付价格和成本。",
-        "先固定q对m配方或求严格凹的条件最优m(q)，把边界m=0一起核查。",
-        "代回成为单变量q问题，用平方或导数符号证明全局最大，再还原qM,mM。",
+        "先固定q对m求导并用严格凹性给条件最优m(q)，把边界m=0一起核查。",
+        "代回成为单变量q问题，用导数符号证明全局最大，再还原qM,mM。",
         "代两条原一阶条件与边界利润，检价格、数量、质量可行；分别单独最大化两个变量不能代替联合最优。"
       ],
       "oldOriginalActivity": {
@@ -4929,6 +4937,14 @@
             "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
           }
         ]
+      },
+      "R12HistoricalBeforeRewrite": {
+        "specificExecutableFramework": [
+          "先列q,m非负及原需求/成本有效域，写同一利润π(q,m)，说明质量同时影响愿付价格和成本。",
+          "先固定q对m配方或求严格凹的条件最优m(q)，把边界m=0一起核查。",
+          "代回成为单变量q问题，用平方或导数符号证明全局最大，再还原qM,mM。",
+          "代两条原一阶条件与边界利润，检价格、数量、质量可行；分别单独最大化两个变量不能代替联合最优。"
+        ]
       }
     },
     {
@@ -4961,7 +4977,7 @@
       },
       "specificExecutableFramework": [
         "用原逆需求对数量积分写总支付意愿，再扣完整生产/质量成本；消费者支付不是社会成本。",
-        "固定q先优化m，以配方给条件最优m(q)与全局上界，检查非负边界。",
+        "固定q先优化m，以边际条件和严格凹性给条件最优m(q)与全局上界，检查非负边界。",
         "代回优化q，给qS,mS，并由约化目标的最大化证明确为联合全局解。",
         "把候选代回原社会边际条件，检查总剩余优于边界；不要直接套垄断MR=MC替代社会MB=MC。"
       ],
@@ -5216,6 +5232,14 @@
             "valueSHA256": "bcf8cf922b4d1c50c8d7f8235abb525a2fb3ddc5cba8e566df6679231832b9e5",
             "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
           }
+        ]
+      },
+      "R12HistoricalBeforeRewrite": {
+        "specificExecutableFramework": [
+          "用原逆需求对数量积分写总支付意愿，再扣完整生产/质量成本；消费者支付不是社会成本。",
+          "固定q先优化m，以配方给条件最优m(q)与全局上界，检查非负边界。",
+          "代回优化q，给qS,mS，并由约化目标的最大化证明确为联合全局解。",
+          "把候选代回原社会边际条件，检查总剩余优于边界；不要直接套垄断MR=MC替代社会MB=MC。"
         ]
       }
     },
@@ -11895,10 +11919,10 @@
         "sha256": "bb7d724ee9b11addd1326c9d0b8822c1150c5299db827bad06e3feccf1fd56a9"
       },
       "specificExecutableFramework": [
-        "先列原总量q≥0、q_k≥0、Σq_k=q且每个b_k>0，保留原q<a/max|b_k|；共同线性项aq固定。",
-        "对Σb_k q_k²用柯西：其与Σ1/b_k之积至少q²。",
-        "按等号√b_k q_k与1/√b_k成比例，得q_k=q(1/b_k)/Σ(1/b_j)，最小总成本aq+q²/Σ(1/b_j)。",
-        "核Σq_k=q、各边际成本a+2b_k q_k相同且下界达到；q=0全部0，不漏等号条件的具体比例。"
+        "AC乘产量还原TC，再求MC。",
+        "正总量时排除零产厂，联立共同MC与总量。",
+        "解倒数权重分配，并以严格凸性核唯一全局最低。",
+        "代回最低成本，保留原上界与零总量。"
       ],
       "oldOriginalActivity": {
         "first": "ORIGINAL:index-2022-micro-4",
@@ -12104,6 +12128,14 @@
             "valueSHA256": "9232430b18c90809b7bb33e7c9d8db514b2f7074a9c9d3bce813ef89a43f14d8",
             "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
           }
+        ]
+      },
+      "R12HistoricalBeforeRewrite": {
+        "specificExecutableFramework": [
+          "先列原总量q≥0、q_k≥0、Σq_k=q且每个b_k>0，保留原q<a/max|b_k|；共同线性项aq固定。",
+          "对Σb_k q_k²用柯西：其与Σ1/b_k之积至少q²。",
+          "按等号√b_k q_k与1/√b_k成比例，得q_k=q(1/b_k)/Σ(1/b_j)，最小总成本aq+q²/Σ(1/b_j)。",
+          "核Σq_k=q、各边际成本a+2b_k q_k相同且下界达到；q=0全部0，不漏等号条件的具体比例。"
         ]
       }
     },
@@ -12855,10 +12887,10 @@
         "sha256": "bb7d724ee9b11addd1326c9d0b8822c1150c5299db827bad06e3feccf1fd56a9"
       },
       "specificExecutableFramework": [
-        "先列0<α<1、三价正、m≥0，令t=min(y,z)；实现t最低费用为(P_y+P_z)t，最优不浪费配方投入。",
-        "设两用途支出s=P_xx、q=(P_y+P_z)t，明确K=α^α(1−α)^(1−α)/[P_x^α(P_y+P_z)^(1−α)]；将原U写成K(s/α)^α(q/(1−α))^(1−α)。",
-        "加权AM—GM给U≤K(s+q)≤Km，等号要求s=αm、q=(1−α)m；还原x*,y*=z*。",
-        "代原U给V=α^α(1−α)^(1−α)m/[P_x^α(P_y+P_z)^(1−α)]；核预算、配方相等及m=0全零，不另引导数/对数法作必学。"
+        "写正价、指数域、收入域与配套最低费用，压成两用途预算。",
+        "正收入时核最大值存在、零数量边界非优及预算用尽，写每元边际条件。",
+        "联预算求x*、配套量，按配方还原y*=z*；必要条件唯一并候选可行，说明全域最大。",
+        "代回原U给V，核预算和m=0边界。原不等式稿作验算，不作为主法。"
       ],
       "oldOriginalActivity": {
         "first": "ORIGINAL:index-2023-micro-1",
@@ -13109,6 +13141,14 @@
             "valueSHA256": "eb55750f3bb4e930b203290005357c16da98dfddba21731378cf9d2bc6532ed2",
             "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
           }
+        ]
+      },
+      "R12HistoricalBeforeRewrite": {
+        "specificExecutableFramework": [
+          "先列0<α<1、三价正、m≥0，令t=min(y,z)；实现t最低费用为(P_y+P_z)t，最优不浪费配方投入。",
+          "设两用途支出s=P_xx、q=(P_y+P_z)t，明确K=α^α(1−α)^(1−α)/[P_x^α(P_y+P_z)^(1−α)]；将原U写成K(s/α)^α(q/(1−α))^(1−α)。",
+          "加权AM—GM给U≤K(s+q)≤Km，等号要求s=αm、q=(1−α)m；还原x*,y*=z*。",
+          "代原U给V=α^α(1−α)^(1−α)m/[P_x^α(P_y+P_z)^(1−α)]；核预算、配方相等及m=0全零，不另引导数/对数法作必学。"
         ]
       }
     },
@@ -15274,10 +15314,10 @@
         "sha256": "bb7d724ee9b11addd1326c9d0b8822c1150c5299db827bad06e3feccf1fd56a9"
       },
       "specificExecutableFramework": [
-        "先列x,y,z≥0、预算x+2y+4z≤16，原U=x²+3y²+8z²为凸目标，驻点不保证最大。",
-        "逐步写U≤x²+(2y)²+(4z)²≤(x+2y+4z)²≤256，说明每步来自非负平方或预算。",
-        "第一步取等需y=z=0，末步取等需x=16，因此唯一最优(16,0,0)。",
-        "代回原预算与原U得256；若用顶点作交叉核验可列四点，但主线保持平方上界，不新增凸组合证明作为前置。"
+        "保留完整非负预算域，核平方目标凸性。",
+        "列含原点的四顶点，用非负权重写任意可行束的凸组合。",
+        "比较四个原效用值，并用唯一最高值排除其余混合束。",
+        "交三数量，代回预算与原效用。"
       ],
       "oldOriginalActivity": {
         "first": "ORIGINAL:index-2024-micro-1",
@@ -15750,6 +15790,14 @@
             "valueSHA256": "85e6ac6158d07b201f7afe174418e54c43f3aa1792f0077418ec804000a1d01e",
             "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
           }
+        ]
+      },
+      "R12HistoricalBeforeRewrite": {
+        "specificExecutableFramework": [
+          "先列x,y,z≥0、预算x+2y+4z≤16，原U=x²+3y²+8z²为凸目标，驻点不保证最大。",
+          "逐步写U≤x²+(2y)²+(4z)²≤(x+2y+4z)²≤256，说明每步来自非负平方或预算。",
+          "第一步取等需y=z=0，末步取等需x=16，因此唯一最优(16,0,0)。",
+          "代回原预算与原U得256；若用顶点作交叉核验可列四点，但主线保持平方上界，不新增凸组合证明作为前置。"
         ]
       }
     },

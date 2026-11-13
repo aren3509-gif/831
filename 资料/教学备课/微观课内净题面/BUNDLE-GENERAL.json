@@ -2,8 +2,11 @@
   "caseId": "BUNDLE-GENERAL",
   "identity": "教师自编或指定已审资料的课内短重建；不冒未见真题",
   "studentPrompt": "自编。m>0，p,k,α,β均正；t,z≥0，支出kt+pz≤m，效用U=t^αz^β。求全部最优t、z、原刻度最大效用并证明全局性。",
-  "teacherAnswer": "令S=α+β、权重α/S、β/S，对支出kt、pz使用加权AM-GM；等号kt=αm/S、pz=βm/S。t*=αm/(Sk)，z*=βm/(Sp)，V=[αm/(Sk)]^α[βm/(Sp)]^β；预算用尽与等号唯一。",
+  "teacherAnswer": "对\\(m,k,p,\\alpha,\\beta>0\\)，最大值存在，零数量边界的效用为0而正数量可行束效用为正，最优必为正数量并满足\\(kt+pz=m\\)。内点必要条件为\n\\[\n\\frac{\\alpha U}{kt}=\\frac{\\beta U}{pz},\\qquad\nkt+pz=m。\n\\]\n记\\(S=\\alpha+\\beta\\)，唯一解为\n\\[\nt^*=\\frac{\\alpha m}{Sk},\\qquad z^*=\\frac{\\beta m}{Sp},\\qquad\nV=\\left(\\frac{\\alpha m}{Sk}\\right)^\\alpha\\left(\\frac{\\beta m}{Sp}\\right)^\\beta。\n\\]\n此解正且用尽预算；最大值必须满足必要条件而该解唯一，故为唯一全域最优。新增上限时须先核候选合法性，不合法则回实际区间重新优化。\n\n经济含义：两用途每元边际回报相等时不再能靠挪钱提高效用。\n认出它：正指数乘积效用、正价、无额外上限。\n骨架：核边界→每元边际条件→联预算→代回原效用。\n边界：一般指数和不一定为1；上限可能排除内点候选。\n易错：支出份额除以相应价格才是数量。",
   "teacherOnly": "只发布studentPrompt，答案和当前目标标题保留教师侧；有来源书题按对应身份和范围使用。",
   "budget": "替换该目标现有接手/短重建，不额外自动加整题。",
-  "status": "作者候选待主控独立审查，未改变学习事实"
+  "status": "作者候选待主控独立审查，未改变学习事实",
+  "R12HistoricalBeforeRewrite": {
+    "teacherAnswer": "令S=α+β、权重α/S、β/S，对支出kt、pz使用加权AM-GM；等号kt=αm/S、pz=βm/S。t*=αm/(Sk)，z*=βm/(Sp)，V=[αm/(Sk)]^α[βm/(Sp)]^β；预算用尽与等号唯一。"
+  }
 }
