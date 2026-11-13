@@ -1,0 +1,22 @@
+{
+  "nonAuthor": true,
+  "reviewer": "/root/r13_independent_review",
+  "passed": true,
+  "errors": [],
+  "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+  "pointer": "/goals/64/teacherAnswer",
+  "oldValueSHA256": "db374b7f5c59666644286c35545438b4ecb1e161e01ef2070bc63f971ec53f5d",
+  "valueSHA256": "0e10ba01bcdad06cee24f364ded38567f1b958f20ea8e4ba3daf90b07e81cc90",
+  "old": "$\\pi=\\frac2P-\\frac{2c}{P^2}$，$\\pi^{\\prime}=\\frac{-2P+4c}{P^3}$。唯一 $P^*=2c,Q^*=\\frac1{2c^2},\\pi^*=\\frac1{2c}$；正价格域导数先正后负。不得把系数2漏掉，也不用保护卷参数或核答。",
+  "value": "$\\pi=\\frac2P-\\frac{2c}{P^2}$，$\\pi^{\\prime}=\\frac{-2P+4c}{P^3}$。唯一 $P^*=2c,Q^*=\\frac1{2c^2},\\pi^*=\\frac1{2c}$；正价格域导数先正后负。不得把系数2漏掉。",
+  "resultConsistent": true,
+  "change": "Delete exact backend protection clause only; all mathematical bytes remain identical.",
+  "independentCalculation": {
+    "demand": "Q=2/P^2",
+    "profit": "2/P-2c/P^2",
+    "profitDerivative": "(-2P+4c)/P^3",
+    "domain": "P>0,c>0",
+    "uniqueGlobalOptimum": "P*=2c, Q*=1/(2c^2), profit*=1/(2c)",
+    "justification": "denominator positive; derivative positive before2c and negative after; direct substitution confirms quantity coefficient2 and profit"
+  }
+}

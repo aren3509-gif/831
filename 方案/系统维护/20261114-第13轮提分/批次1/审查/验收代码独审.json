@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "831-r13-batch1-acceptance-code-review-v1",
+  "at": "2026-11-13T17:41:49+00:00",
+  "nonAuthor": true,
+  "reviewer": "/root/r13_acceptance_review",
+  "author": "/root/r13_acceptance_engineering",
+  "passed": true,
+  "errors": [],
+  "codeSHA256": "7114416a3cd1d9c29e2d5e557e7aeb5927b6552b311e049e49cbe8f978bc319a",
+  "reviewedCode": {
+    "file": "/tmp/831-r13-acceptance-code/批次1验收.py",
+    "sha256": "7114416a3cd1d9c29e2d5e557e7aeb5927b6552b311e049e49cbe8f978bc319a",
+    "frozenReviewCopy": "/tmp/831-r13-acceptance-review/candidate-final.py"
+  },
+  "reviewedDocumentation": {
+    "file": "/tmp/831-r13-acceptance-code/说明.md",
+    "sha256": "d99c9c114fd066cf1f9029740229cf2f62b60d8b142ec6a7efaa7bf0ed90f3ab",
+    "frozenReviewCopy": "/tmp/831-r13-acceptance-review/说明-final.md"
+  },
+  "scope": "第13轮批次1只读验收辅助候选代码的独立实审及有限隔离测试；不是当前施工整批验收",
+  "reviewedRequirements": [
+    "用户新版指令第一、二节及第十节",
+    "主控给出的只读、精确绑定、全30发布扫描、历史原始字节及不自签边界"
+  ],
+  "constraintsRead": [
+    {
+      "file": "/workspace/831/AGENTS.md",
+      "sha256": "0384dd2c1a5aa0f2652759cdf6328b77b37d5d34d2143c45e882c3b504bfcc75",
+      "bytes": 11438
+    },
+    {
+      "file": "/workspace/831/AGENTS.override.md",
+      "sha256": "caad24885aa25a8c273650510bae21c778426abac303e4cb661ae2442d16ab7a",
+      "bytes": 2067
+    },
+    {
+      "file": "/workspace/831/CLAUDE.md",
+      "sha256": "a3513925472dea75242a036e2b83acfc8e2553f2cd0f258746e489f234cb279f",
+      "bytes": 5587
+    },
+    {
+      "file": "/tmp/codex-remote-attachments/6af39d53-1058-8191-9e89-60b20c24b02b/e712d496-9acb-4ad7-b2d8-409131c4d795/1-给GPT的831第13轮修改指令-1-.md",
+      "sha256": "8a8a9cc822eeaacd891393ce5faa96e40bd51fcbf0578386499bfeb148eb0348",
+      "bytes": 21059
+    }
+  ],
+  "actualCodeReviewItems": [
+    {
+      "item": "只读及输出边界",
+      "passed": true,
+      "evidence": "逐函数/调用点实读；写入仅Output新外置目录和既有提取器的同外置publication子目录；命令无授课权、Git写操作、apply/rebind/admit/fixrt；源Reader拒绝绝对/越界/逃逸symlink；真实执行脚本及approved Python源SHA预观察并报告。"
+    },
+    {
+      "item": "3546精确键与errors比较",
+      "passed": true,
+      "evidence": "compare_results强校验1773当前登记材料各student/teacher、3546请求、排序去重的非None字符串errors列表及无EXC；正式项原argv调用已审R12 verify，要求union键集逐列表比较的完整differences={}、requests3546和原检查全部通过；据此证明实际keys/errors完全相同。没有额外回放或raw-after采集主张。"
+    },
+    {
+      "item": "引用完整位置",
+      "passed": true,
+      "evidence": "current与HEAD独立同语义遍历保留完整owner/path/kind/target/pointer；计数须与命令一致、当前不多于HEAD且新增位置为空；histor/retired跳过与md空pointer整文件语义已核。"
+    },
+    {
+      "item": "全30天实际发布扫描",
+      "passed": true,
+      "evidence": "实读提取器实际发布优先级与容器处理；候选固定--days1:30，提取错误/未知容器失败；当前字符串及valueSHA复核后扫必查后台词、Unicode、D2/D3模板、空小节；链接目的地单列且可见文字仍扫。"
+    },
+    {
+      "item": "斜线精确非作者人审绑定",
+      "passed": true,
+      "evidence": "不默认豁免IS/LM/单位；仅file/pointer/完整当前valueSHA/字符offset/token=/完全匹配且division=false、reason非空条目可使用；缺失、重复、陈旧或未使用条目均失败。"
+    },
+    {
+      "item": "数值逐字段审单",
+      "passed": true,
+      "evidence": "所有已变实际primary:teaching/answer字符串按当前值SHA绑定，不再按audience排除student bridge；审单须nonAuthor、passed、errors=[]、依据及一致/更正说明；没有把代码或抽样充当数学证明。"
+    },
+    {
+      "item": "保护frontier与历史原始片段",
+      "passed": true,
+      "evidence": "histor/retired及指定签字字段按最外层frontier比较原值及原始JSON值片段字节，含baseIdHistory；新增保护字段单列；仅两份登记retiredMonolithicToolBindings的明确例外无条件与af74c9c恰23条逐值/逐raw比较。"
+    },
+    {
+      "item": "学习/runtime/config/活动合同",
+      "passed": true,
+      "evidence": "实读全部学习记录集合和字节比较、运行账/配置快照SHA、课堂准入工具原字节、登记副本、343活动及阶段编号/分钟/关联、任务和范围输出键、30日300及总9000检查；隔离夹具含9学习文件。此为代码和夹具证据，未对当前正式数据执行整批保真结论。"
+    },
+    {
+      "item": "失败关闭与第8项边界",
+      "passed": true,
+      "evidence": "各check异常与任一不通过均导致总passed=false；不生成非作者审单、不自签、不更新准入或课堂事实；明确第8项必须外层另一个fresh checkout真实执行，不能由布尔标志冒充。"
+    }
+  ],
+  "reviewedDependencyCodeSHA256": {
+    "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+    "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py": "43964faf0764ed1977960462e461c8b9adb9afd8a48c446f377ef380f40c627c",
+    "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+    "手机仓库核验.py": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124",
+    "方案/课堂执行/核验R12当前接续.py": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba",
+    "方案/课堂执行/课堂准入核验R5.py": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8"
+  },
+  "strictReplayProofBoundary": "本次还独立实读当前R12装入.py的replay/cmd_verify：当前res每材料双aud且errors为sorted(set(e))；verify在set(before)|set(res)逐key比list。正式运行时必须仍是这些已审语义；若依赖代码发生语义变化须重新实审，不可只改哈希。",
+  "isolatedTests": {
+    "passed": true,
+    "testsRun": 59,
+    "reports": [
+      {
+        "file": "/tmp/831-r13-acceptance-review/final-tests/test-results.json",
+        "sha256": "ab26b2bc5510789d4d4b911e1da34948ec071e758b7ba433d97fd749799853b4",
+        "testsRun": 38,
+        "passed": true
+      },
+      {
+        "file": "/tmp/831-r13-acceptance-review/final-reference-tests/test-results.json",
+        "sha256": "6b95e96af4f9abd3982bcdbaffe8a64c8d543e9b7c4600efc394c75390671ee4",
+        "testsRun": 6,
+        "passed": true
+      },
+      {
+        "file": "/tmp/831-r13-acceptance-review/final-replay-tests/test-results.json",
+        "sha256": "4e19a28c47233e64587e09b0fc5fd94ffdbb9ee7e98cd58fec20b37a06c01bc7",
+        "testsRun": 15,
+        "passed": true
+      }
+    ],
+    "helpExitCode": 0,
+    "syntaxASTParsePassed": true,
+    "formalRepositoryUsedAsTestFixture": false
+  },
+  "initialFindingsAndResolution": [
+    {
+      "id": "AR-1",
+      "initialFinding": "Unchanged registries can skip the required two af74c9c 23-entry retire restoration checks",
+      "initialCodeSHA256": "7dfe3fcab0b839c9cc30c7513aac4852889aeac5017fe843d8aa018032bb7cfd",
+      "initialEvidence": "/tmp/831-r13-acceptance-review/initial-tests/test-results.json",
+      "status": "resolved",
+      "finalEvidence": "final-tests: unchanged-but-unrestored, missing, 22-entry and exact-two-23 restoration cases"
+    },
+    {
+      "id": "AR-2",
+      "initialFinding": "Changed student-audience teaching body omitted from exact numeric review coverage",
+      "initialCodeSHA256": "7dfe3fcab0b839c9cc30c7513aac4852889aeac5017fe843d8aa018032bb7cfd",
+      "initialEvidence": "/tmp/831-r13-acceptance-review/initial-tests/test-results.json",
+      "status": "resolved",
+      "finalEvidence": "final-tests: modified student teaching needs review now fails without exact review"
+    }
+  ],
+  "formalRepositoryFilesWritten": false,
+  "gitMutated": false,
+  "teachingAuthorityChanged": false,
+  "runtimeOrLearningFactsWritten": false,
+  "fullBatchAcceptanceRun": false,
+  "currentConstructionBatchApprovedByThisReview": false,
+  "freshCheckoutExecutionPerformed": false,
+  "eighthItemRequiresSeparateFreshCheckoutExecution": true,
+  "actualFormalPreservationApprovedByThisCodeReview": false,
+  "limitations": [
+    "仅所绑SHA的候选代码及59项有限隔离测试；不证明施工中的仓库已准入或批次通过。",
+    "人审真实性、数学正确性与具体教学内容仍需非作者实际阅读和主控亲核；脚本只核精确值绑定和覆盖。",
+    "第十节1—7正式实测及第8项新检出执行由外层在准入后另跑；本报告不能代替。"
+  ],
+  "requiredAncillaryReadOnlyPolicyCheck": {
+    "command": "python3 -I -B 方案/会话交接/20261110-模型切换规则补充/核验模型策略接续.py",
+    "requiredBy": "AGENTS.override.md item 2",
+    "exitCode": 1,
+    "passed": false,
+    "scope": "Original model-policy/legacy continuity check only; not a batch acceptance run",
+    "reportedToRoot": true
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewedPatchSHA256": "7a42aae7d812a78469876d17f9da846e5063447a7c29e067908fa92a1eb06047",
+  "scope": "窄标准TeX token加括号工具代码及独立23cases，不是最终发布字段delta、渲染/数学或全部格式批准",
+  "actualVerification": [
+    {
+      "before": "\\frac1{100}",
+      "after": "\\frac{1}{100}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac q2",
+      "after": "\\frac{q}{2}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\tfrac95",
+      "after": "\\tfrac{9}{5}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\dfrac{a+b}q",
+      "after": "\\dfrac{a+b}{q}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac\\theta x",
+      "after": "\\frac{\\theta}{x}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac{1-\\alpha}{2\\sigma}",
+      "after": "\\frac{1-\\alpha}{2\\sigma}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac{1+\\frac12}{x}",
+      "after": "\\frac{1+\\frac{1}{2}}{x}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac\\mu\\sigma",
+      "after": "\\frac{\\mu}{\\sigma}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\fraction12 a/b",
+      "after": "\\fraction12 a/b",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\\\frac12",
+      "after": "\\\\frac12",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\\\\\frac12",
+      "after": "\\\\\\frac{1}{2}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac12+\\frac34",
+      "after": "\\frac{1}{2}+\\frac{3}{4}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac12\\%",
+      "after": "\\frac{1}{2}\\%",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac{a\\{b\\}}{c}",
+      "after": "\\frac{a\\{b\\}}{c}",
+      "expectedExact": true,
+      "idempotent": true
+    },
+    {
+      "before": "\\frac{a% }\nb}{c}",
+      "rejected": true
+    },
+    {
+      "before": "\\frac12%comment",
+      "rejected": true
+    },
+    {
+      "before": "\\frac12\\\\% comment",
+      "rejected": true
+    },
+    {
+      "before": "\\frac\\sqrt{x}y",
+      "rejected": true
+    },
+    {
+      "before": "\\frac12\\def\\x#1{#1}",
+      "rejected": true
+    },
+    {
+      "before": "\\verb|\\frac12|",
+      "rejected": true
+    },
+    {
+      "before": "\\frac-12",
+      "rejected": true
+    },
+    {
+      "before": "\\frac{x",
+      "rejected": true
+    },
+    {
+      "before": "\\frac",
+      "rejected": true
+    }
+  ],
+  "codeReasons": [
+    "原两个既有TeX参数token/group分别加花括号，已分组者递归处理内部frac，不将并列变量误作商。",
+    "不支持的未分组取参命令/负号/缺参失败；奇偶反斜杠保护文本中escaped frac。",
+    "先扫未转义百分号并失败，独立跨行comment反例不再吞换行；转义百分号保留。",
+    "限定无verbatim/宏定义等特殊TeX上下文，实际候选字段仍必须逐项before/after/token等价审。"
+  ],
+  "limits": [
+    "本工具不解析任意TeX宏语言，不可把此批准用于宏重定义/特殊catcode环境。",
+    "format v1因跨行%反例未通过且未用于源；实际normalization补丁尚未审。"
+  ],
+  "sharedRepositoryMutated": false
+}

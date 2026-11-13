@@ -11,6 +11,7 @@
 JSON 内路径含 histor 的字段视为历史，不改其中的哈希；运行账除 sourceConfigSHA256 外逐字节不动。
 """
 import hashlib
+import copy
 import importlib.util
 import json
 import os
@@ -196,68 +197,171 @@ def binding_set():
     return sorted(keep)
 
 
+def typed_pointer_path(obj, pointer):
+    """按实际父对象区分list索引和dict字符串键，保持旧walk_pointer的root兼容。"""
+    if pointer in ('', '/'):
+        return ()
+    current, parts = obj, []
+    for raw in pointer.lstrip('/').split('/'):
+        key = unesc(raw)
+        if isinstance(current, list):
+            index = int(key)
+            if index < 0:
+                index += len(current)
+            if index < 0 or index >= len(current):
+                raise IndexError(key)
+            parts.append(index)
+            current = current[index]
+        else:
+            parts.append(key)
+            current = current[key]
+    return tuple(parts)
+
+
+def protected_frontiers(obj, path=()):
+    """只收最外层旧史/退役/签字容器；原字符串与整个子树都要逐值保留。"""
+    found = {}
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            child = path + (key,)
+            if is_hist(child):
+                found[child] = value
+            else:
+                found.update(protected_frontiers(value, child))
+    elif isinstance(obj, list):
+        for i, value in enumerate(obj):
+            found.update(protected_frontiers(value, path + (i,)))
+    return found
+
+
+def demand_protected_unchanged(before, after, allowed_archives=None):
+    """before/after为frontier快照。仅真实rewrite记录的R12归档新键可增加。"""
+    allowed_archives = allowed_archives or {}
+    for path, old in before.items():
+        demand(path in after, f'补丁删除旧历史/退役/签字：{path}')
+        new = after[path]
+        if path and path[-1] == 'R12HistoricalBeforeRewrite' and isinstance(old, dict) and isinstance(new, dict):
+            demand(all(k in new and new[k] == v for k, v in old.items()), f'补丁改变既有R12历史：{path}')
+            extra = set(new) - set(old)
+            allowed = allowed_archives.get(path, {})
+            demand(all(k in allowed and new[k] == allowed[k] for k in extra), f'补丁伪造R12归档新增键：{path}')
+        else:
+            demand(new == old, f'补丁改变旧历史/退役/签字：{path}')
+    for path in set(after) - set(before):
+        new = after[path]
+        allowed = allowed_archives.get(path, {})
+        demand(path and path[-1] == 'R12HistoricalBeforeRewrite' and isinstance(new, dict)
+               and set(new) == set(allowed) and all(new[k] == v for k, v in allowed.items()),
+               f'普通补丁新增未经核定历史/签字：{path}')
+
+
 # ---------------- apply ----------------
 def cmd_apply(patch_path):
     demand_frozen_config()
     frozen = {(ROOT / f).resolve() for f in frozen_source_files()}
     patch = json.loads(Path(patch_path).read_text(encoding='utf-8'))
     ops = patch['ops']
-    cache = {}
-    touched = []
-    rewrites = []
-    for op in ops:
-        rel = op['file']
+    # 全部操作先预演；不能先写MD，再发现后续父对象补丁损坏历史。
+    staged, originals, cache, physicals, archives = {}, {}, {}, {}, {}
+    touched, rewrites = [], []
+
+    def select(rel):
         physical = (ROOT / rel).resolve()
         demand(physical.is_relative_to(ROOT), f'补丁路径越界：{rel}')
-        canonical_rel = physical.relative_to(ROOT).as_posix()
-        demand(not canonical_rel.startswith(('学习记录/',)) and canonical_rel not in {RUNTIME, CONFIG}
+        key = physical.relative_to(ROOT).as_posix()
+        demand(not key.startswith('学习记录/') and key not in {RUNTIME, CONFIG}
                and physical not in frozen, f'补丁不得改学习记录、运行账、冻结课表或构造源：{rel}')
+        if key not in originals:
+            originals[key] = physical.read_bytes() if physical.is_file() else None
+            staged[key] = originals[key]
+            physicals[key] = physical
+        return key
+
+    def flush(key):
+        if key in cache:
+            obj, fmt = cache.pop(key)
+            staged[key] = dump(obj, fmt)
+
+    def json_target(key):
+        if key not in cache:
+            demand(staged[key] is not None, '补丁JSON目标不存在：' + key)
+            cache[key] = list(fmt_of(staged[key]))
+        return cache[key][0]
+
+    for op in ops:
+        key = select(op['file'])
         kind = op['op']
         if kind in ('set', 'set-new', 'append', 'rewrite'):
-            if rel not in cache:
-                cache[rel] = list(load_json(rel))
-            obj, fmt = cache[rel]
+            target_path = tuple(unesc(p) for p in op['pointer'].lstrip('/').split('/'))
+            demand(not is_hist(target_path), '普通补丁不得改历史、退役或旧签字字段：' + op['pointer'])
+            obj = json_target(key)
             if kind == 'rewrite':
-                # 改写已有字段并把原值存进父对象 R12HistoricalBeforeRewrite（父须为对象；已存过的不覆盖，保最早原值）
                 parent_ptr, last = op['pointer'].rsplit('/', 1)
                 parent = walk_pointer(obj, parent_ptr)
                 last = unesc(last)
-                demand(isinstance(parent, dict) and last in parent, f'rewrite 目标须为对象中已有字段：{op["pointer"]}')
-                demand(not last.startswith('R12Historical'), 'rewrite 不得改历史字段')
+                demand(isinstance(parent, dict) and last in parent, f'rewrite目标须为对象中已有字段：{op["pointer"]}')
                 hist = parent.setdefault('R12HistoricalBeforeRewrite', {})
-                hist.setdefault(last, parent[last])
+                demand(isinstance(hist, dict), '既有R12历史结构异常')
+                if last not in hist:
+                    old = copy.deepcopy(parent[last])
+                    hist[last] = old
+                    hp = typed_pointer_path(obj, parent_ptr)
+                    archives.setdefault(key, {}).setdefault(hp + ('R12HistoricalBeforeRewrite',), {})[last] = copy.deepcopy(old)
                 rewrites.append({'old': parent[last], 'new': op['value']})
-                parent[last] = op['value']
+                parent[last] = copy.deepcopy(op['value'])
             elif kind == 'set':
-                walk_pointer(obj, op['pointer'])  # 必须已存在
-                set_pointer(obj, op['pointer'], op['value'], create=False)
+                walk_pointer(obj, op['pointer'])
+                set_pointer(obj, op['pointer'], copy.deepcopy(op['value']), create=False)
             elif kind == 'set-new':
-                parts = op['pointer'].rsplit('/', 1)
-                parent = walk_pointer(obj, parts[0])
-                demand(isinstance(parent, dict) and unesc(parts[1]) not in parent, f'set-new 目标已存在：{op["pointer"]}')
-                parent[unesc(parts[1])] = op['value']
+                parent_ptr, last = op['pointer'].rsplit('/', 1)
+                parent = walk_pointer(obj, parent_ptr)
+                last = unesc(last)
+                demand(isinstance(parent, dict) and last not in parent, f'set-new目标已存在：{op["pointer"]}')
+                parent[last] = copy.deepcopy(op['value'])
             else:
-                walk_pointer(obj, op['pointer']).append(op['value'])
+                walk_pointer(obj, op['pointer']).append(copy.deepcopy(op['value']))
         elif kind == 'md_replace':
-            p = ROOT / rel
-            t = p.read_text(encoding='utf-8')
-            demand(t.count(op['old']) == op.get('count', 1), f'{rel} 原文片段出现次数不符：{op["old"][:40]}')
-            p.write_text(t.replace(op['old'], op['new']), encoding='utf-8')
+            flush(key)
+            demand(staged[key] is not None, '文本目标不存在：' + key)
+            text = staged[key].decode('utf-8')
+            demand(text.count(op['old']) == op.get('count', 1), f'{key}原文出现次数不符')
+            staged[key] = text.replace(op['old'], op['new']).encode('utf-8')
         elif kind == 'write':
-            p = ROOT / rel
-            demand(op.get('overwrite') or not p.exists(), f'write 目标已存在：{rel}')
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(op['content'], encoding='utf-8')
+            flush(key)
+            demand(op.get('overwrite') or staged[key] is None, f'write目标已存在：{key}')
+            staged[key] = op['content'].encode('utf-8')
         else:
             raise SystemExit('未知操作：' + kind)
-        touched.append(rel)
-    for rel, (obj, fmt) in cache.items():
-        save_json(rel, obj, fmt)
-    if rewrites:
-        # 供 propagate 同步其他文件中的同文副本
-        pp = Path(patch_path).with_suffix('.pairs.json')
-        pp.write_text(json.dumps([r for r in rewrites if isinstance(r['old'], str) and isinstance(r['new'], str)],
-                                 ensure_ascii=False, indent=1), encoding='utf-8')
+        touched.append(key)
+    for key in list(cache):
+        flush(key)
+    for key, raw in staged.items():
+        if key.endswith('.json'):
+            after = json.loads(raw.decode('utf-8-sig'))
+            if originals[key] is not None:
+                before = json.loads(originals[key].decode('utf-8-sig'))
+                demand_protected_unchanged(protected_frontiers(before), protected_frontiers(after), archives.get(key))
+    # 所有目标读取版本一起比较后才发生源文件写入；预演失败不产生MD或其他前项副作用。
+    pairs_fd = None
+    pairs_path = Path(patch_path).with_suffix('.pairs.json') if rewrites else None
+    try:
+        if pairs_path is not None:
+            # 补丁伴随产物同样不得经既存symlink/hardlink覆盖运行账或旧证据。
+            pairs_fd = os.open(pairs_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        for key, original in originals.items():
+            physical = physicals[key]
+            demand((physical.read_bytes() if physical.is_file() else None) == original, '补丁预演期间目标已变：' + key)
+        for key, raw in staged.items():
+            physicals[key].parent.mkdir(parents=True, exist_ok=True)
+            physicals[key].write_bytes(raw)
+        if pairs_fd is not None:
+            with os.fdopen(pairs_fd, 'w', encoding='utf-8') as output:
+                pairs_fd = None
+                output.write(json.dumps([r for r in rewrites if isinstance(r['old'], str) and isinstance(r['new'], str)],
+                                        ensure_ascii=False, indent=1))
+    finally:
+        if pairs_fd is not None:
+            os.close(pairs_fd)
     print(json.dumps({'applied': len(ops), 'files': sorted(set(touched)), 'rewrites': len(rewrites)}, ensure_ascii=False))
 
 
@@ -277,8 +381,22 @@ def current_target_json(rel):
     return obj
 
 
+def current_target_value(rel, pointer):
+    """JSON取指针值；非JSON空/root指针取UTF8原文，保持既有文本来源封签语义。"""
+    if rel.endswith('.json'):
+        return walk_pointer(current_target_json(rel), pointer)
+    demand(pointer in ('', '/'), '非JSON来源只允许空/root指针：' + rel)
+    key = (rel, 'UTF8-text')
+    cached = _TARGET_JSON_CACHE.get(key)
+    if cached is None:
+        raw = (ROOT / rel).read_bytes()
+        cached = (sha_bytes(raw), raw.decode('utf-8-sig'))
+        _TARGET_JSON_CACHE[key] = cached
+    return cached[1]
+
+
 def is_hist(path):
-    return any('histor' in str(p).lower() or str(p) in {'authorLineChecks', 'R2NormativeAnswerRefs', 'sourceNormativeRefs'} for p in path)
+    return any('histor' in str(p).lower() or 'retired' in str(p).lower() or str(p) in {'authorLineChecks', 'R2NormativeAnswerRefs', 'sourceNormativeRefs'} for p in path)
 
 
 def current_ref_pointer(obj, path=()):
@@ -312,6 +430,7 @@ def validate_current_ref_aliases(obj, path=()):
 
 def rebind_json(obj, mapping, changed_now, path=()):
     """返回替换次数。mapping: 旧哈希->新哈希；changed_now: 当前树已变文件->新哈希"""
+    protected_before = copy.deepcopy(protected_frontiers(obj)) if not path else None
     if not path:
         # 同一owner内仅解析一次实际目标快照；本owner落盘后下一个owner重新读取。
         _TARGET_JSON_CACHE.clear()
@@ -338,8 +457,7 @@ def rebind_json(obj, mapping, changed_now, path=()):
             if isinstance(obj.get('valueSHA256'), str):
                 demand(pointer is not None, f'当前来源值封签缺指针：{f} {path}')
                 try:
-                    target = current_target_json(f)
-                    nv = value_hash(walk_pointer(target, pointer))
+                    nv = value_hash(current_target_value(f, pointer))
                     if nv != obj['valueSHA256']:
                         obj['valueSHA256'] = nv
                         n += 1
@@ -353,10 +471,12 @@ def rebind_json(obj, mapping, changed_now, path=()):
                 n += 1
             else:
                 n += rebind_json(v, mapping, changed_now, path + (i,))
+    if not path:
+        demand_protected_unchanged(protected_before, protected_frontiers(obj))
     return n
 
 
-def cmd_rebind():
+def cmd_rebind(_depth=0):
     files = binding_set()
     # 当前JSON统一先解析并预检所有别名；格式不能保真者拒绝，不做绕过历史保护的文本替换。
     for rel in files:
@@ -429,7 +549,8 @@ def cmd_rebind():
     fixed = repair_against_head(files)
     if fixed:
         log.append(('repair', fixed))
-        return cmd_rebind() if fixed else None
+        demand(_depth < 3, f'回修后重绑3次仍未收敛：{fixed}')
+        return cmd_rebind(_depth + 1)
     print(json.dumps({'rounds': rnd + 1, 'updates': log}, ensure_ascii=False, indent=1))
 
 
@@ -446,18 +567,29 @@ def repair_against_head(files):
             cur_hash[r] = sha(r)
     total = {}
 
+    def owner(d):
+        for key in ('file', 'path'):
+            v = d.get(key)
+            if isinstance(v, str):
+                return v
+        return None
+
     def par(h, c, path):
         n = 0
         if isinstance(h, dict) and isinstance(c, dict):
             if is_hist(path):
                 return 0
+            cur_owner = owner(c)
             for k in c:
                 if is_hist(path + (k,)):
                     continue
                 if k in h:
                     hv, cv = h[k], c[k]
                     if isinstance(hv, str) and hv in head_hash and isinstance(cv, str) and HEX.match(cv) and cv != cur_hash[head_hash[hv]]:
-                        c[k] = cur_hash[head_hash[hv]]
+                        src = head_hash[hv]
+                        if cur_owner is not None and cur_owner != src:
+                            continue  # 引用已迁到别的来源，不能按 HEAD 旧位置回修
+                        c[k] = cur_hash[src]
                         n += 1
                     else:
                         n += par(hv, cv, path + (k,))
@@ -483,7 +615,9 @@ def repair_against_head(files):
             cur, fmt = fmt_of(raw)
         except SystemExit:
             continue
+        protected_before = copy.deepcopy(protected_frontiers(cur))
         n = par(json.loads(hb.decode('utf-8-sig')), cur, ())
+        demand_protected_unchanged(protected_before, protected_frontiers(cur))
         if n:
             (ROOT / rel).write_bytes(dump(cur, fmt))
             total[rel] = n
@@ -538,7 +672,9 @@ def cmd_propagate(pairs_path):
                         n[0] += 1
                     else:
                         walk(o[i], path + (i,))
+        protected_before = copy.deepcopy(protected_frontiers(obj))
         walk(obj, ())
+        demand_protected_unchanged(protected_before, protected_frontiers(obj))
         if n[0]:
             (ROOT / rel).write_bytes(dump(obj, fmt))
             hits[rel] = n[0]
@@ -554,7 +690,10 @@ def obj_digest(v):
     return sha_bytes(json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8'))
 
 
-def derive_walk(o, reg, counter):
+def derive_walk(o, reg, counter, path=()):
+    if is_hist(path):
+        return
+    protected_before = copy.deepcopy(protected_frontiers(o)) if not path else None
     if isinstance(o, dict):
         if isinstance(o.get('stageContractSHA256'), str) and isinstance(o.get('stageRegistryPointer'), str):
             t = walk_pointer(reg, o['stageRegistryPointer'])
@@ -571,11 +710,14 @@ def derive_walk(o, reg, counter):
                 if nv != o[key]:
                     o[key] = nv
                     counter[0] += 1
-        for v in o.values():
-            derive_walk(v, reg, counter)
+        for key, value in o.items():
+            derive_walk(value, reg, counter, path + (key,))
     elif isinstance(o, list):
-        for v in o:
-            derive_walk(v, reg, counter)
+        for i, value in enumerate(o):
+            derive_walk(value, reg, counter, path + (i,))
+
+    if not path:
+        demand_protected_unchanged(protected_before, protected_frontiers(o))
 
 
 def derive_once():

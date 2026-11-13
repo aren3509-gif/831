@@ -1,0 +1,163 @@
+{
+  "studentFacing": false,
+  "stageBindings": [
+    "R5-W-M03-L04-TEACH-01#EXPLAIN",
+    "TEACH:W-M03-L04#UNIQUE-SOCIAL-INSURANCE#EXPLAIN",
+    "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN",
+    "TEACH:W-M06-L04#R5-FULL-CHECK",
+    "R5-W-M06-L04-TEACH-01#EXPLAIN",
+    "R5-W-M06-L04-TEACH-02#EXPLAIN",
+    "R5-W-M06-L04-TEACH-03#EXPLAIN"
+  ],
+  "identityAndQuestionProtection": "首教自编虽换对象/参数，仍属于同类方法受助。原2021/2024原问讲解与接手的真实帮助/曝光史全部保留；按原先写冻结后核答的净题护题接口，不能因改例宣称未见或独立通过。原文中的规则、formalStarted和真实记录不改。",
+  "clockAndCapacity": "保所有原分钟/日表/成本分配与阶段。公共投资反例六轮7.5+8+12+6+11.25+8=52.75，未删/压/并轮。教师按真实时钟停点，未完成照实欠项，不把既有点估说成实测。",
+  "publicInvestmentOriginalExpandedProof": "政府目标按社会总剩余解释，企业在第二阶段对给定投资I选择真实全域最优产量q_M(I)。记\nW(q,I)=∫₀^q p(z)dz−c(I)q−I，G(I)=W(q_M(I),I)。\n在可微内点、MR′<0等条件下，企业满足MR(q_M)=c(I)，所以q_M′=c′/MR′，政府的全导数是\nG′(I)=[p(q_M)−c(I)]q_M′(I)−q_M c′(I)−1。\n第一项来自投资改变后企业产量也改变，不能漏掉。社会内点满足−q_S c′(I_S)=1，故G′(I_S)=[p(q_M)−c]q_M′+q_M/q_S−1，符号不能由原条件单独确定。原题只给企业目标分别关于q和I凹，不给联合凹或G全局凹，不能仅凭一个局部导数判两个全局最优投资的大小。\n\n下面给两个满足原条件的完整反例，证明政府投资既可高于也可低于社会投资。它们是用于检验一般命题的构造函数，不是原题给定的数值。两例共同令q,I≥0，J=1/100，E(I)=exp[10(J−I)]，成本均为常数加E/20。因此c′=−E/2<0、c″=5E>0，企业关于I的二阶导−q c″≤0；还将分别核收入关于q严格凹。\n\n第一例取p(q)=2−61q/120+q²/3−q³/12，c(I)=8/5+E/20。p′<0全域（其二次式判别式为负），MR′=−(q−1)²−1/60<0，所以符合原分别凹条件。对所有I≥0，MR严格递减、MR(0)=2>c(I)，企业存在唯一正最优产量；所有相关最优点的价格与成本为正。\n\n先求社会全局解。q=0时W(0,I)=−I，唯一最优I*=0，不写ln0。q>0时，给定q的社会目标对I严格凹，由投资边际条件及I≥0给\nI*(q)=max{0,J+ln(q/2)/10}，切换点q₀=2e^(−1/10)。\n由e^(−1/10)>9/10得9/5<q₀<2。q≤q₀时最优I=0，社会约化导数为p(q)−c(0)。q≥q₀时导数为H(q)=p(q)−8/5−1/(10q)，H(2)=0。对q≥q₀>9/5，p′递减，且\nH′(q)=p′(q)+1/(10q²)≤−71/600+5/162=−1417/16200<0。\n所以H在q₀处为正，在2过零后为负；前一段p(q)−c(0)也严格递减且其终点等于正的H(q₀)，故前段始终正。社会目标全程先增后减，唯一全局解(q_S,I_S)=(2,J)。\n\n再证政府所有全局最优投资均大于J。对0≤I≤J，1≤E≤e^0.1<10/9，c(I)<149/90；MR(4/5)=207/125=149/90+1/2250，而MR(1)=c(J)。由MR递减，q=q_M(I)∈(4/5,1]。令D=(q−1)²+1/60，则D≤17/300，q_M′=E/(2D)≥150/17。又p−c=p−MR=61q/120−2q²/3+q³/4，其导数是凸二次式，在4/5和1两端分别为−47/600、−3/40，区间内也为负，故p−c≥11/120。并且−q c′=qE/2≥2/5。因此整个[0,J]都有\nG′≥(11/120)(150/17)+2/5−1=71/340>0。\n这排除了全部低于或等于J的最优投资，而不是只检查J一点。I趋∞时q_M趋有限、其余收益有界而投资支出I无界，所以G→−∞；连续G存在全局最大，且所有I_G>J=I_S。作局部交叉核验，I=J时q_M=1、q_M′=30，G′(J)=9/4，与全段结论一致。\n\n第二例取p(q)=4−q，c(I)=39/20+E/20。收入二阶导为−2，成本仍满足前述条件。社会对I的最优反应和切换点q₀相同：低量段约化导数为4−q−c(0)，高量段为H₂(q)=41/20−q−1/(10q)。高量段H₂′=−1+1/(10q²)<0，H₂(2)=0；q₀<2使切换处导数正，低量段也全为正。因此社会唯一全局解仍是(2,J)。\n\n企业反应为q_M=(41−E)/40，代政府全导数得G′=123E/160−3E²/160−1。所有I≥0有0<E≤e^0.1<10/9；此二次式在该E区间递增，其在10/9处为−73/432<0，所以G在全部I≥0严格下降，政府唯一全局最优I_G=0<J=I_S。\n\n两例分别给出“高于”和“低于”，所以原条件下没有必然排序，不能把参考结论的必低简单改成必高。若额外给G全局严格凹且最优存在、比较点内在同一可行区间，才可用G′(I_S)的符号辅助比较；原题未给的更强条件不能擅加。回验两例应依次核函数合法、企业真实反应、社会全局最优和政府全域比较，不能只列一阶条件或一个局部数值。",
+  "optionalConditionalComparison": "以下仅为教师扩展，不是原题条件或新增学生必交：若另给线性反需求p=a-bq（b>0）、各相关I企业与社会产量均为可行正内点、相同凸投资区间、两类最优存在，且政府约化G全域凹、社会最优投资I_S为内点，则q_M=(a-c)/(2b)、q_S=(a-c)/b=2q_M。社会约化目标F'(I)=-q_Sc'-1；在I_S有-q_Sc'=1。政府G'=-(3/2)q_Mc'-1，所以G'(I_S)=3/4-1=-1/4<0。全域凹使所有I≥I_S均不能最大，且向左小移可提高G，故I_G<I_S。一个可核的凹性充分条件为全相关域(a-c)c''≥(c')²，因为G''=3[(c')²-(a-c)c'']/(4b)≤0；此条件正是企业利润在其内点反应处的联合凹Hessian条件。单写“通常联合凹”而无上述需求/域/存在性/凹性依据不足以拿来替换原题主答。",
+  "conditionalCashflowPreservedTeacherProtocol": {
+    "1": "先把钱按发生时点排好。例：投保前100，事故损失40，公平费率 $p=\\pi=\\frac{1}{4}$，赔款保额 $q=20$。买合同时已交保费 $pq=5$，此时剩95；不出事故就停在95，出事故再减40、收20，剩75。因此一般式中两状态都从 $W_0-pq$ 起步，只有事故再减m、加q。不能把“只有事故赔款”误读成“只有事故交保费”。这里的数值只解释原题同一现金流，不增加独立练习或改原参数。",
+    "2": "局部回做：仍用原题 $W_0$、事故损失m、概率π、公平单位费率 $p=\\pi$，令q为事故赔款保额。无事故财富记为 $W_g$，事故财富记为 $W_b$。写这两种财富，解释保费在哪个时点付；计算 $\\pi W_b+(1-\\pi)W_g$ 以及 $W_b-W_g$。明确哪个给定条件使均值与q无关。只交这些当前缺口，原稿其他已经正确的证明和边界不重抄。",
+    "4": "核本次新稿：$W_g=W_0-pq$；$W_b=W_0-m-pq+q$。pq在合同时已付，所以两行都扣；仅事故行有 $-m+q$。加权得 $W_0-\\pi m+(\\pi-p)q$，公平 $p=\\pi$ 才化为 $W_0-\\pi m$；两行相减 $q-m$。三关系及条件须与实际原稿相符；不能因最终 $q=m$ 碰巧正确就略过现金流错误。",
+    "5": "让学生在本次返回消息中指出原稿已正确的 $EU\\le U(W_0-\\pi m)$ 及其严格凹/两正概率条件；用刚写的 $W_b-W_g=q-m$ 接出 $q=m$，并指明原稿已检查合同允许、共同财富在U域。教师按原稿与这次返回合看。若不能独立接上这一步，记录未恢复，不用本局部稿冒整问通过。"
+  },
+  "conditionalCashflowLimits": "此包仍仅真实旧完整稿除两状态保费时点外其余证明/边界已正确时可激活；任何未恢复不冒整问通过；全部原fee/funding/eligibility不改。",
+  "safeExampleGuideIsolation": {
+    "stages": [
+      "R5-W-M03-L04-TEACH-01#EXPLAIN",
+      "R5-W-M03-L04-TEACH-01#GUIDED-WRITE",
+      "R5-W-M03-L04-TEACH-02#GUIDED-WRITE"
+    ],
+    "rule": "全部原2021WRITE前的SOCIAL-INSURANCE/边界/同轮guided/key只用合作社自身题意与清单，不读原2021Guide给学生；原Guide教师可私读，原题真实冻结后CHECK才可发。整个前教对象是有歉收原消费20的合作社，不出现原失业零资源模型及三问答案。",
+    "ownGuide": {
+      "asks": "在合作社两状态既有资源下求互助政策、一般歉收概率比较静态和换严格凹幂效用的结论。",
+      "terms": [
+        "b为歉收已有20之外的额外转移",
+        "tau为丰收原消费100的上缴比例",
+        "p为歉收概率，事故概率另用pi不能混用"
+      ],
+      "submitList": [
+        "本轮数例政策与预算",
+        "一般p的政策及固定20/100的比较静态",
+        "幂效用判断与理由，端点实际消费及不唯一性"
+      ]
+    },
+    "identity": "同类方法受助，按实际帮助与曝光保留；不授原题独立或完全陌生身份，不新增任何真实曝光事件。"
+  },
+  "publicIntroPreservedTeacherProtocols": [
+    {
+      "old": "下一轮在原接手稿交反应、范围及依据，熟悉求导不重复抄写。",
+      "studentFacing": false
+    },
+    {
+      "old": "接手稿保完整代入、导数、域检验及还原，不把配方当主法；原配方仅作验算。",
+      "studentFacing": false
+    },
+    {
+      "old": "原题分别凹不保证政府约化目标全局凹；下一段六轮仍完整保留：合法高于例的社会全域与政府整段证明、低于例对照。",
+      "studentFacing": false
+    }
+  ],
+  "safeGeneralProbabilityProof": "0<p<1时预算pb=(1-p)100tau，均值100-80p。导数100(1-p)[uprime(Cb)-uprime(Cg)]；严格凹给等消费，tau=4p/5,b=80(1-p)。p0预算tau0且实际消费100；p1预算b0且实际消费20，另一政策量不由有效目标唯一确定。不发生状态是否须可评价按原合同口径核，不能0乘未定义。",
+  "original2021SupplementMount": "post-freeze-2021-supplement.final-v2.json仅挂原2021 CHECK teacher-only sourceRef；前教当前ref不挂该补充。",
+  "mathFinalV2ChangedEndpoints": [
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/teachingRounds/1/actualTeachingText"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/teachingRounds/1/teacherKey"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/teachingRounds/1/actualGuidedTask"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/1/say"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/1/expectedResponse"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/1/handoffOneBatch"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/teachingRounds/3/actualTeachingText"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/teachingRounds/3/teacherKey"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/teachingRounds/3/actualGuidedTask"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/3/say"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/3/expectedResponse"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/3/handoffOneBatch"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/uniqueOriginalDelivery/teacherSections/0/text"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/uniqueOriginalDelivery/teacherSections/1/text"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/1/keyRelation"
+    },
+    {
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/15/segments/3/keyRelation"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-micro-5:scope-3/answerMarkdown"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/21/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/summaryAfterExchange"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/formalCompleteBaseline/teacherChecks/0/orderedActions"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/formalCompleteBaseline/teacherChecks/2/orderedActions"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/formalCompleteBaseline/teacherChecks/3/orderedActions"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/uniqueOriginalDelivery/originalParts/0/teacherChecks/0/orderedActions"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/uniqueOriginalDelivery/originalParts/0/teacherChecks/2/orderedActions"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/9/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/orderedActions"
+    }
+  ]
+}

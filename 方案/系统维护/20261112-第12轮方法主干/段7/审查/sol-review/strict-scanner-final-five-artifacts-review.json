@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewedPatchSHA256s": [
+    "dcfdf8453245b7030db1bc409364e8b0597fe9fd6588a2d40f5bded07d426d97",
+    "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+    "b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084",
+    "d5bb4ab221f8a05b6c6a6005891b72b2039be85805f3e35bbfabf2df569c422f",
+    "56ed413f3a5eb2134b7f9d975983b9160bc21b64caad72d30ac21ceec6657628"
+  ],
+  "reviewedArtifactDetails": {
+    "严格学生显示核验.py": "dcfdf8453245b7030db1bc409364e8b0597fe9fd6588a2d40f5bded07d426d97",
+    "实际发布字段抽取.py": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+    "学生扫描逐项处置.json": "b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084",
+    "学生扫描组件.json": "d5bb4ab221f8a05b6c6a6005891b72b2039be85805f3e35bbfabf2df569c422f",
+    "复现组件清单.json": "56ed413f3a5eb2134b7f9d975983b9160bc21b64caad72d30ac21ceec6657628"
+  },
+  "scope": "段7最终5artifacts逐字身份/依赖封签与空名单边界；不批准当前源最终扫描结果。",
+  "mechanismReviewReuse": {
+    "file": "strict-scanner-v3-wrapper-mechanism-review.json",
+    "sha256": "319f26a576c92ac2a97d1d22dcb8e7104e9701ae74bf35870855b43e416b44dc",
+    "scope": "同wrapper/extractor原字节完整码审+21独立真实进程夹具"
+  },
+  "wrapperAndExtractorExactReviewedBytes": true,
+  "allowlistEntries": 0,
+  "allComponentCurrentFilenameAndHashBindingsExact": true,
+  "manifestOnlyAddedStudentScanner": true,
+  "actualInstalledWrapperDependencyFixtureRuns": [
+    {
+      "fixture": "valid_projection",
+      "returncode": 0,
+      "stdout": "{\"passed\": true, \"scope\": \"actual first-week primary and after-feedback publication; no approval of unmodified later days\", \"readOnly\": true, \"materialsVisited\": 1, \"publishedFields\": 2, \"undisposedHits\": 0, \"unknownContainers\": 0, \"projectionErrors\": 0, \"exactReviewedNonDivisionHits\": 0, \"scannerSHA256\": \"a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133\", \"allowlistSHA256\": \"b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084\"}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "real_bare_formula",
+      "returncode": 1,
+      "stdout": "{\"passed\": false, \"scope\": \"actual first-week primary and after-feedback publication; no approval of unmodified later days\", \"readOnly\": true, \"materialsVisited\": 1, \"publishedFields\": 2, \"undisposedHits\": 1, \"unknownContainers\": 0, \"projectionErrors\": 0, \"exactReviewedNonDivisionHits\": 0, \"scannerSHA256\": \"a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133\", \"allowlistSHA256\": \"b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084\"}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "unknown_container",
+      "returncode": 1,
+      "stdout": "{\"passed\": false, \"scope\": \"actual first-week primary and after-feedback publication; no approval of unmodified later days\", \"readOnly\": true, \"materialsVisited\": 1, \"publishedFields\": 1, \"undisposedHits\": 0, \"unknownContainers\": 1, \"projectionErrors\": 0, \"exactReviewedNonDivisionHits\": 0, \"scannerSHA256\": \"a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133\", \"allowlistSHA256\": \"b792e5cd12caa8ccc9ad52c903ae271dcb98f8f1658cf9b5545b4d69d91fb084\"}\n",
+      "stderr": ""
+    },
+    {
+      "fixture": "partial_projection_missing",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "extractor failed: \n"
+    }
+  ],
+  "contentReasons": [
+    "学生扫描逐项处置entries为空，不采用任何word/curve名单、正则类型或误报豁免；nonAuthor/passed标记仅此空配置已由本审核实，不是实际当前扫描passed。",
+    "组件仅相对文件名及精确scanner/allow SHA；实际段7 wrapper/extractor逐字同已码审版本。",
+    "复现组件清单对原928740…内容逐对象精确保留，只新增studentScanner wrapper精确SHA与--root {ROOT} argv；范围由wrapper固定1:7，无全30放行声明。",
+    "实际调用共享段7已装wrapper但root指定scratch最小夹具，验证该真实组件依赖组合能通过净文本、拒真finding/unknown/漏projection；未在共享源写任何输出。"
+  ],
+  "sharedRepositoryMutated": false,
+  "installationAdmission": false,
+  "limits": [
+    "当前首周源最终扫描须55+MD+frac等稿采用并重绑后根与独审实际运行；本报告不冒其已通过。",
+    "未宣称全30格式完成、数学正确性或图已真实向学生展示；原工具与历史复现语义沿原已审范围。"
+  ]
+}

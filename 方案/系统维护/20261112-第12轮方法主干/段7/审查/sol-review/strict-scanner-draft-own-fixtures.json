@@ -1,0 +1,635 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "wrapperDraftSHA256": "dcfdf8453245b7030db1bc409364e8b0597fe9fd6588a2d40f5bded07d426d97",
+  "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+  "independentCases": [
+    {
+      "name": "valid_projection",
+      "returncode": 0,
+      "expectedPass": true,
+      "actualResult": {
+        "passed": true,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 0,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "real_unicode_finding",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "646e75ca7f427ee05ea5febdd4d09ece2d7411078fb6739f91886681d5a37b61",
+            "valueSHA256": "12b4f2543f96d9f120bbe6d595d931107b2f81ed6588502db4ded22e2bd5fb28",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "unicode-super-or-subscript",
+            "token": "²",
+            "context": "财富x²。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "real_bare_formula",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "d96ac45c647cfe304cfc4bdd7d18662ec0704af17e33713ab3c438c28833eaf7",
+            "valueSHA256": "d2f5d6e2b59152b100a46ccfe1a00d4c3146a7600ef200360c2eb6ab90ea01da",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "naked-math-or-formula",
+            "token": "x=2",
+            "context": "已知x=2。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "unknown_container",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 1,
+        "undisposedHits": 0,
+        "unknownContainers": 1,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [],
+        "unknown": [
+          {
+            "materialId": "M",
+            "file": "body.json",
+            "pointer": "/payload/mystery",
+            "keys": [
+              "text"
+            ],
+            "reason": "unknown container; needs projection/schema review"
+          }
+        ],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "partial_projection_missing",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "extractor failed: \n"
+    },
+    {
+      "name": "all_projection_missing",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "extractor failed: \n"
+    },
+    {
+      "name": "partial_projection_with_send_rule_still_reject",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "extractor failed: \n"
+    },
+    {
+      "name": "unsupported_scalar_projection",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "extractor failed: \n"
+    },
+    {
+      "name": "explicit_false_child",
+      "returncode": 0,
+      "expectedPass": true,
+      "actualResult": {
+        "passed": true,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 1,
+        "undisposedHits": 0,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "string_false_not_private",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 1,
+        "undisposedHits": 0,
+        "unknownContainers": 1,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [],
+        "unknown": [
+          {
+            "materialId": "M",
+            "file": "body.json",
+            "pointer": "/payload/private",
+            "keys": [
+              "sendToStudent",
+              "teacherOnly",
+              "text"
+            ],
+            "reason": "unknown container; needs projection/schema review"
+          }
+        ],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "zero_not_false_private",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 1,
+        "undisposedHits": 0,
+        "unknownContainers": 1,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [],
+        "unknown": [
+          {
+            "materialId": "M",
+            "file": "body.json",
+            "pointer": "/payload/private",
+            "keys": [
+              "sendToStudent",
+              "teacherOnly",
+              "text"
+            ],
+            "reason": "unknown container; needs projection/schema review"
+          }
+        ],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "direct_selected_scalar",
+      "returncode": 0,
+      "expectedPass": true,
+      "actualResult": {
+        "passed": true,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 1,
+        "undisposedHits": 0,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "slash_requires_disposition",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "18cf81c652e06248a2f584bfeb4194395acedc063fa9a07ddea51de92c0a5788",
+            "valueSHA256": "aff9081661d8f9b605a8a44ef2a29e497920dc8416e02b6a1be7dd09280f94be",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "slash-in-prose-needs-division-unit-or-list-review",
+            "token": "/",
+            "context": "比较IS/LM两条曲线。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "1e508689f6923cbd46e1a31f26834cc07c4520b0f6ddab818363d8099f044d93"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "exact_six_key_nondivision_allow",
+      "returncode": 0,
+      "expectedPass": true,
+      "actualResult": {
+        "passed": true,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 0,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 1,
+        "bad": [],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "91cb4ba01e8f45ec20972e0c824ad8b0c204607a0094943b4a5e6bc8ab854066"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "allow_mutated_file",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "18cf81c652e06248a2f584bfeb4194395acedc063fa9a07ddea51de92c0a5788",
+            "valueSHA256": "aff9081661d8f9b605a8a44ef2a29e497920dc8416e02b6a1be7dd09280f94be",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "slash-in-prose-needs-division-unit-or-list-review",
+            "token": "/",
+            "context": "比较IS/LM两条曲线。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "57e089a72c0f808a68dc5289ec6779a2bf133fc29eba86a6c8e292f7a1a1fa9f"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "allow_mutated_pointer",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "18cf81c652e06248a2f584bfeb4194395acedc063fa9a07ddea51de92c0a5788",
+            "valueSHA256": "aff9081661d8f9b605a8a44ef2a29e497920dc8416e02b6a1be7dd09280f94be",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "slash-in-prose-needs-division-unit-or-list-review",
+            "token": "/",
+            "context": "比较IS/LM两条曲线。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "8338a311f10ca1baece7a384087aff68107bb5e61ec4b79d5cdf47d8de5a1a01"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "allow_mutated_valueSHA256",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "18cf81c652e06248a2f584bfeb4194395acedc063fa9a07ddea51de92c0a5788",
+            "valueSHA256": "aff9081661d8f9b605a8a44ef2a29e497920dc8416e02b6a1be7dd09280f94be",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "slash-in-prose-needs-division-unit-or-list-review",
+            "token": "/",
+            "context": "比较IS/LM两条曲线。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "2b13f67da8520bf7d6e78d715f04315217c6367fb845a88ae1241434a0ac52d7"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "allow_mutated_context",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": {
+        "passed": false,
+        "scope": "actual first-week primary and after-feedback publication; no approval of unmodified later days",
+        "readOnly": true,
+        "materialsVisited": 1,
+        "publishedFields": 2,
+        "undisposedHits": 1,
+        "unknownContainers": 0,
+        "projectionErrors": 0,
+        "exactReviewedNonDivisionHits": 0,
+        "bad": [
+          {
+            "file": "body.json",
+            "pointer": "/payload/context",
+            "sourceSHA256": "18cf81c652e06248a2f584bfeb4194395acedc063fa9a07ddea51de92c0a5788",
+            "valueSHA256": "aff9081661d8f9b605a8a44ef2a29e497920dc8416e02b6a1be7dd09280f94be",
+            "sourceClass": "current-source",
+            "materials": [
+              {
+                "materialId": "M",
+                "activityId": "A",
+                "stageId": "S",
+                "audience": "student",
+                "role": "actual-question",
+                "requiresFrozenDraft": null,
+                "requiresAllFrozenDrafts": null,
+                "day": 1,
+                "sourceProjection": [
+                  "context",
+                  "currentGuidedTask"
+                ],
+                "explicitTeachingDeliveryRefs": false,
+                "explicitAnswerDeliveryRefs": false,
+                "publicationChannel": "primary:question"
+              }
+            ],
+            "kind": "slash-in-prose-needs-division-unit-or-list-review",
+            "token": "/",
+            "context": "比较IS/LM两条曲线。",
+            "region": "prose",
+            "status": "requires-semantic-review",
+            "automaticApproval": false
+          }
+        ],
+        "unknown": [],
+        "errors": [],
+        "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+        "allowlistSHA256": "8f7126e6aa86a291a07aebe196ad458f262fca1547b8beff1e52ccacfbf902d1"
+      },
+      "stderrTail": ""
+    },
+    {
+      "name": "allow_mutated_kind",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "r in rows);allowed={key(r)for r in rows};assert len(allowed)==len(rows)\n                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "name": "allow_mutated_token",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "r in rows);allowed={key(r)for r in rows};assert len(allowed)==len(rows)\n                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "name": "allow_division_true_reject",
+      "returncode": 1,
+      "expectedPass": false,
+      "actualResult": null,
+      "stderrTail": "r in rows);allowed={key(r)for r in rows};assert len(allowed)==len(rows)\n                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "sharedRepositoryMutated": false,
+  "limits": [
+    "仅wrapper机制和v3 extractor真实夹具；最终allowlist、组件manifest、实际首周源读回未在本夹具批准。",
+    "抽取器正则候选不能代语义或数学正确性；非0保证未知、缺投影、未处置候选拦截，并非全30内容或图真实发送完成。"
+  ]
+}

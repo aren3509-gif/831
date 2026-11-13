@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewedPatchSHA256s": [
+    "dcfdf8453245b7030db1bc409364e8b0597fe9fd6588a2d40f5bded07d426d97",
+    "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+  ],
+  "scope": "strict_student_scan.py草稿代码机制+scan_published_fields.final-v3.py已识别首周实际priority/afterFeedback字段抽取机制；最终manifest/allowlist/当前源通过另验。",
+  "actualReading": [
+    "完整实读wrapper源码；完整v3 scanner源码与v2/v3差分，R6 material_refs key-existence教学/核答优先顺序及after-feedback单独channel相符。",
+    "v3所有selector逐键存在才collect，partial missing立即errors并exit2；字面sendToStudent is False子值作为私注，并记录该对象真实value seal；0/字符串false不算False。",
+    "wrapper以file/pointer/valueSHA256/kind/token/context六字段精确匹配allow，kind只能prose slash/token只能斜线/division必须False/nonAuthor与passed必须True；无数学除法/类型模式/unknown/error泛豁免。",
+    "scanner/allow文件SHA依赖组件合同，未知/错误/未逐值处置finding任一存在strict结果passed false且非0；subprocess非0同样拒绝。"
+  ],
+  "independentFixtureReport": "/workspace/scratch/r17/sol-review/strict-scanner-draft-own-fixtures.json",
+  "independentFixtureReportSHA256": "d9cb2a804dbb56d2175db91f476e53d65a138a06cae7b8fea6da45ef54180192",
+  "actualIndependentCases": 21,
+  "actualCaseResults": [
+    {
+      "name": "valid_projection",
+      "returncode": 0,
+      "expectedPass": true
+    },
+    {
+      "name": "real_unicode_finding",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "real_bare_formula",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "unknown_container",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "partial_projection_missing",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "all_projection_missing",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "partial_projection_with_send_rule_still_reject",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "unsupported_scalar_projection",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "explicit_false_child",
+      "returncode": 0,
+      "expectedPass": true
+    },
+    {
+      "name": "string_false_not_private",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "zero_not_false_private",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "direct_selected_scalar",
+      "returncode": 0,
+      "expectedPass": true
+    },
+    {
+      "name": "slash_requires_disposition",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "exact_six_key_nondivision_allow",
+      "returncode": 0,
+      "expectedPass": true
+    },
+    {
+      "name": "allow_mutated_file",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "allow_mutated_pointer",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "allow_mutated_valueSHA256",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "allow_mutated_context",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "allow_mutated_kind",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "allow_mutated_token",
+      "returncode": 1,
+      "expectedPass": false
+    },
+    {
+      "name": "allow_division_true_reject",
+      "returncode": 1,
+      "expectedPass": false
+    }
+  ],
+  "fixtureResultsReasons": [
+    "真实Unicode与裸公式findings均非0；unknown container非0；单项缺失/全部缺失/partial伴sendRule仍非0，不得静默漏题。",
+    "相同显式False子对象排除且通过，字符串false及数字0不被排除，unknown非0。",
+    "普通slash无处置即非0；精确六键+division False名单通过；逐个变更六键任一字段均非0；division True拒绝。",
+    "全部夹具使用真实wrapper调用真实v3 scanner进程，未模拟其结果文件。"
+  ],
+  "sharedRepositoryMutated": false,
+  "installationAdmission": false,
+  "limits": [
+    "未审最终allowlist每条语义及最终学生扫描组件.json/一键manifest字节；本报告不授该未冻结依赖采纳。",
+    "范围只第一周当前schema实际priority正文与核答后framework；不宣称全30完成。",
+    "regex候选与schema抽取不代数学正确性、分式token全括号规范检查、图实际展示或真实课堂事实；最终wholeReadback另核。"
+  ]
+}

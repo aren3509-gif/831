@@ -1,0 +1,131 @@
+{
+  "schema": "831-r13-batch1-fresh-checkout-execution-v1",
+  "passed": true,
+  "executedAt": "2026-11-14T03:39:53+08:00",
+  "base": "827be4166865a2d29a380ccd58db52b5c11d9af0",
+  "checkoutMethod": "全新本地Git检出同一基准，再复制本批显式变更；未复制.git，未使用worktree；本批变更逐文件同字节后实际运行。",
+  "copiedChangedPaths": 451,
+  "commandFromRepositoryRoot": "python3 -I -B 方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py --numeric-review 方案/系统维护/20261114-第13轮提分/批次1/数值逐字段审查-后台补正.json --out <新的仓库外目录>",
+  "exitCode": 0,
+  "entry": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+    "insideRepository": true,
+    "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+  },
+  "actualAcceptanceRef": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/acceptance.json",
+    "sha256": "4bd07f96e68004513f6e61171d3d55c33ace2c590127efadec6f1fdcffb53c02"
+  },
+  "inputRef": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/检出输入.json",
+    "sha256": "95c4d933a66eeacd3a723e9c51d92613efe24eab9ccf3b04ff651bbc4b33faff"
+  },
+  "actualPublicationSHA256": "59020c3192d2c142d0df4f698d42094da5b9e714009ab3d7f0a6ec9254a7f41c",
+  "checks": {
+    "01-phone": true,
+    "02-continuity": true,
+    "03-strict-replay": true,
+    "04-references": true,
+    "05-student-display": true,
+    "06-numerics": true,
+    "07-preservation": true,
+    "readOnlyObservedInputs": true
+  },
+  "coversTenthItems": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "archivedOutputs": [
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/01-phone-command.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/01-phone-command.stdout.txt",
+      "sha256": "672372bc63af458f77b5a7b52d975f9fcba32d950340cc17075cab86dc368f15"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/01-phone.json",
+      "sha256": "f22fd55b8a1195a4c0644c8d3c6a3b9694e621ffaac8a69c7c219eb790498162"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/02-continuity-command.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/02-continuity-command.stdout.txt",
+      "sha256": "cc82712acebb3b14a620d20ba2f9979db0f81be368c426065306852915672411"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/02-continuity.json",
+      "sha256": "c8691880328fb919b5b3eb5fbb673cbf6d1c2da0cacbd3315ce91b9d79ffea44"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/03-original-verify.json",
+      "sha256": "93b30d5910873d0a8c186faea6770df1c0c7e5b99c1f10344f3c348fe3319215"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/03-strict-replay.json",
+      "sha256": "5a9426ca27089a65df02e4e0a5f35a4c38a6074524dda6471772c59b4cba1374"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/03-verify-command.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/03-verify-command.stdout.txt",
+      "sha256": "267cc363e8720ad94f7bcc48a7518a029aa5ba7db7376792f9fb5eab1307da77"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/04-current-command.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/04-current-command.stdout.txt",
+      "sha256": "c361fa3baf261441cd232fcee204680d7dfd37d6fab661d7fd841500c3abfeee"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/04-head-command.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/04-head-command.stdout.txt",
+      "sha256": "fe72f7cf2050a00a838d027c6ab99db322d8660c0ab054376954006fed639d53"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/04-references.json",
+      "sha256": "16ea3f2a4809e32cf1f8d32cd3d051380373651af702ef0fcd14b2c4ec0cf0a7"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/05-extractor-command.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/05-extractor-command.stdout.txt",
+      "sha256": "519a89404fe8f76309ee6abbb96211798b5de3cd215dfc1ffdb67b695cae58c6"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/05-student-display.json",
+      "sha256": "45322b50e8882c51146cf1d164ce237daee2264a431f4f0ebf3048d4223319e5"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/06-numerics.json",
+      "sha256": "432230e2faf0a9c09c7d49b0546e200ccd73e41450a092a7ebff2a682b748aed"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/07-preservation.json",
+      "sha256": "e798967a032c592eb9473d6c28f2635b711c45bf0449d1428a32d6b269c43d0a"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/新检出验收/acceptance.json",
+      "sha256": "4bd07f96e68004513f6e61171d3d55c33ace2c590127efadec6f1fdcffb53c02"
+    }
+  ],
+  "boundary": "本文件只记录已发生的新检出运行。它及所附原始输出是补充验收凭据，不是课堂来源、补丁或新的学习事实；当前课堂准入仍读取原六项已封签实物证据。"
+}

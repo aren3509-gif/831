@@ -1,0 +1,663 @@
+{
+  "scope": "Minimal differential cache review on isolated synthetic data; no formal full acceptance or repository reference scan",
+  "passed": true,
+  "testsRun": 17,
+  "tests": [
+    {
+      "name": "reference-command current complete semantic equivalence",
+      "passed": true
+    },
+    {
+      "name": "reference-command current repeated valid JSON parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference-command current markdown JSON pointers still parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference-command current JSON null is a valid cached result",
+      "passed": true
+    },
+    {
+      "name": "reference_positions current complete semantic equivalence",
+      "passed": true
+    },
+    {
+      "name": "reference_positions current repeated valid JSON parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference_positions current markdown JSON pointers still parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference_positions current JSON null is a valid cached result",
+      "passed": true
+    },
+    {
+      "name": "reference-command HEAD complete semantic equivalence",
+      "passed": true
+    },
+    {
+      "name": "reference-command HEAD repeated valid JSON parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference-command HEAD markdown JSON pointers still parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference-command HEAD JSON null is a valid cached result",
+      "passed": true
+    },
+    {
+      "name": "reference_positions HEAD complete semantic equivalence",
+      "passed": true
+    },
+    {
+      "name": "reference_positions HEAD repeated valid JSON parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference_positions HEAD markdown JSON pointers still parsed once",
+      "passed": true
+    },
+    {
+      "name": "reference_positions HEAD JSON null is a valid cached result",
+      "passed": true
+    },
+    {
+      "name": "current then HEAD in same module does not leak target cache across calls",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "kind": "reference-command",
+      "head": false,
+      "beforeParseCounts": {
+        "good.json": 38,
+        "bad.json": 3,
+        "text.md": 1,
+        "json.md": 2,
+        "null.json": 3
+      },
+      "afterParseCounts": {
+        "good.json": 1,
+        "bad.json": 1,
+        "text.md": 1,
+        "json.md": 1,
+        "null.json": 1
+      },
+      "beforeSeconds": 0.007580295001389459,
+      "afterSeconds": 0.0021558940006798366,
+      "before": {
+        "tree": "worktree",
+        "mismatchedRefs": 10,
+        "byFile": {
+          "owner.json": 10
+        },
+        "sample": {
+          "owner.json": [
+            [
+              "pointer",
+              "good.json",
+              "/missing",
+              "missingKey"
+            ],
+            [
+              "pointer",
+              "good.json",
+              "/items/99999",
+              "wrongIndex"
+            ],
+            [
+              "file",
+              "good.json",
+              "/items/0",
+              "wrongHash"
+            ]
+          ]
+        }
+      },
+      "after": {
+        "tree": "worktree",
+        "mismatchedRefs": 10,
+        "byFile": {
+          "owner.json": 10
+        },
+        "sample": {
+          "owner.json": [
+            [
+              "pointer",
+              "good.json",
+              "/missing",
+              "missingKey"
+            ],
+            [
+              "pointer",
+              "good.json",
+              "/items/99999",
+              "wrongIndex"
+            ],
+            [
+              "file",
+              "good.json",
+              "/items/0",
+              "wrongHash"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "reference_positions",
+      "head": false,
+      "beforeParseCounts": {
+        "good.json": 38,
+        "bad.json": 3,
+        "text.md": 1,
+        "json.md": 2,
+        "null.json": 3
+      },
+      "afterParseCounts": {
+        "good.json": 1,
+        "bad.json": 1,
+        "text.md": 1,
+        "json.md": 1,
+        "null.json": 1
+      },
+      "beforeSeconds": 0.008492307999404147,
+      "afterSeconds": 0.0030959680007072166,
+      "before": [
+        {
+          "owner": "owner.json",
+          "path": [
+            "missingKey"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongIndex"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/items/99999"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongHash"
+          ],
+          "kind": "file",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongValue"
+          ],
+          "kind": "value",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            0
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            1
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            2
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidUtf8"
+          ],
+          "kind": "pointer",
+          "target": "bad-utf8.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "mdBadPointer"
+          ],
+          "kind": "pointer",
+          "target": "text.md",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "position"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        }
+      ],
+      "after": [
+        {
+          "owner": "owner.json",
+          "path": [
+            "missingKey"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongIndex"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/items/99999"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongHash"
+          ],
+          "kind": "file",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongValue"
+          ],
+          "kind": "value",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            0
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            1
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            2
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidUtf8"
+          ],
+          "kind": "pointer",
+          "target": "bad-utf8.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "mdBadPointer"
+          ],
+          "kind": "pointer",
+          "target": "text.md",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "position"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        }
+      ]
+    },
+    {
+      "kind": "reference-command",
+      "head": true,
+      "beforeParseCounts": {
+        "good.json": 38,
+        "bad.json": 3,
+        "text.md": 1,
+        "json.md": 2,
+        "null.json": 3
+      },
+      "afterParseCounts": {
+        "good.json": 1,
+        "bad.json": 1,
+        "text.md": 1,
+        "json.md": 1,
+        "null.json": 1
+      },
+      "beforeSeconds": 0.008238846001404454,
+      "afterSeconds": 0.002012777998970705,
+      "before": {
+        "tree": "HEAD",
+        "mismatchedRefs": 10,
+        "byFile": {
+          "owner.json": 10
+        },
+        "sample": {
+          "owner.json": [
+            [
+              "pointer",
+              "good.json",
+              "/missing",
+              "missingKey"
+            ],
+            [
+              "pointer",
+              "good.json",
+              "/items/99999",
+              "wrongIndex"
+            ],
+            [
+              "file",
+              "good.json",
+              "/items/0",
+              "wrongHash"
+            ]
+          ]
+        }
+      },
+      "after": {
+        "tree": "HEAD",
+        "mismatchedRefs": 10,
+        "byFile": {
+          "owner.json": 10
+        },
+        "sample": {
+          "owner.json": [
+            [
+              "pointer",
+              "good.json",
+              "/missing",
+              "missingKey"
+            ],
+            [
+              "pointer",
+              "good.json",
+              "/items/99999",
+              "wrongIndex"
+            ],
+            [
+              "file",
+              "good.json",
+              "/items/0",
+              "wrongHash"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "reference_positions",
+      "head": true,
+      "beforeParseCounts": {
+        "good.json": 38,
+        "bad.json": 3,
+        "text.md": 1,
+        "json.md": 2,
+        "null.json": 3
+      },
+      "afterParseCounts": {
+        "good.json": 1,
+        "bad.json": 1,
+        "text.md": 1,
+        "json.md": 1,
+        "null.json": 1
+      },
+      "beforeSeconds": 0.0067974980011058506,
+      "afterSeconds": 0.0008056930000748252,
+      "before": [
+        {
+          "owner": "owner.json",
+          "path": [
+            "missingKey"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongIndex"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/items/99999"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongHash"
+          ],
+          "kind": "file",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongValue"
+          ],
+          "kind": "value",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            0
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            1
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            2
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidUtf8"
+          ],
+          "kind": "pointer",
+          "target": "bad-utf8.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "mdBadPointer"
+          ],
+          "kind": "pointer",
+          "target": "text.md",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "position"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        }
+      ],
+      "after": [
+        {
+          "owner": "owner.json",
+          "path": [
+            "missingKey"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongIndex"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/items/99999"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongHash"
+          ],
+          "kind": "file",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "wrongValue"
+          ],
+          "kind": "value",
+          "target": "good.json",
+          "pointer": "/items/0"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            0
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            1
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidJson",
+            2
+          ],
+          "kind": "pointer",
+          "target": "bad.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "invalidUtf8"
+          ],
+          "kind": "pointer",
+          "target": "bad-utf8.json",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "mdBadPointer"
+          ],
+          "kind": "pointer",
+          "target": "text.md",
+          "pointer": "/x"
+        },
+        {
+          "owner": "owner.json",
+          "path": [
+            "long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "position"
+          ],
+          "kind": "pointer",
+          "target": "good.json",
+          "pointer": "/missing"
+        }
+      ]
+    }
+  ],
+  "sourceSHA256": {
+    "/tmp/831-r13-acceptance-review/cache-review/reference-before.py": "43964faf0764ed1977960462e461c8b9adb9afd8a48c446f377ef380f40c627c",
+    "/tmp/831-r13-cache-optimization/candidate/引用核对.py": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129",
+    "/tmp/831-r13-acceptance-review/cache-review/acceptance-before.py": "7114416a3cd1d9c29e2d5e557e7aeb5927b6552b311e049e49cbe8f978bc319a",
+    "/tmp/831-r13-cache-optimization/candidate/只读验收.py": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+  }
+}

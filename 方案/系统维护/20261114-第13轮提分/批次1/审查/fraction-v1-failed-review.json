@@ -1,0 +1,94 @@
+{
+  "nonAuthor": true,
+  "passed": false,
+  "reviewedPatchSHA256": "3c2980944abe4be46fe78d9abd02d8238b89af367cb71597460472cadbc27f3b",
+  "operations": 221,
+  "fractionChangeFamiliesRead": 252,
+  "scope": "真分式的分子/分母分组以及新数学域内符号、题号语义；独立逐类阅读并抽原题上下文核",
+  "confirmedIssues": [
+    {
+      "ops": [
+        26
+      ],
+      "problem": "a0作为具名系数a_0进入TeX后仍写a0",
+      "repair": "新数学域a0排a_0"
+    },
+    {
+      "ops": [
+        27,
+        66,
+        69,
+        70
+      ],
+      "problem": "初值k0=K0/(A0L0)转为TeX后数字0变普通因子",
+      "repair": "k_0=K_0/(A_0L_0)"
+    },
+    {
+      "ops": [
+        27,
+        28,
+        70,
+        147
+      ],
+      "problem": "k_GR,s_GR未按GR整体下标排版",
+      "repair": "k_{GR},s_{GR}"
+    },
+    {
+      "ops": [
+        89,
+        90,
+        207,
+        208
+      ],
+      "problem": "θπ,θY是政策反馈参数，TeXαθπ误成因子乘积",
+      "repair": "α θ_π / (1+α θ_Y)"
+    },
+    {
+      "ops": [
+        92,
+        201
+      ],
+      "problem": "c_qa,c_qq为二阶偏导下标，却只把q作TeX下标",
+      "repair": "c_{qa},c_{qq}"
+    },
+    {
+      "ops": [
+        91,
+        122
+      ],
+      "problem": "混合均衡参数a1,a2/F1,F2等进入TeX却未保下标身份",
+      "repair": "按原题a_1,a_2,b_1,b_2,F_1,F_2,F_i,a_i,b_i,u_i逐义排版"
+    },
+    {
+      "ops": [
+        99,
+        115
+      ],
+      "problem": "高低类型cH,cL,cbar与q1H,q1L,q2等变成相邻因子；厂2编号被装进公式，像2乘q2",
+      "repair": "c_H,c_L,\\bar c,q_{1H},q_{1L},q_2等；厂商2的q_2=...，厂商编号留数学域外"
+    },
+    {
+      "ops": [
+        117,
+        118
+      ],
+      "problem": "w1,x1进入分式数学域却未排原要素下标",
+      "repair": "w_1,x_1及同域相关下标变量"
+    },
+    {
+      "ops": [
+        134,
+        136
+      ],
+      "problem": "A2/A1是TFP跨期比且op136小问b标签被装成公式系数",
+      "repair": "A_2/A_1；b小问标签留数学域外"
+    }
+  ],
+  "additionalNewMathRisks": [
+    "C_Yd等多字母下标必须按定义保整体；不是下标Y后另乘d",
+    "新数学域0数字标签、H/L类型标记、GR标签、bar等需要逐题语义识别，不能靠原字符token相等判保真",
+    "纯fraction分子/分母替换的252去重变换未另见分组方向改变，但这不消除新域符号和题号误读风险"
+  ],
+  "retainedNonDivisionReview": "181条并列/端点/曲线/路径候选中，重点I/Y和P/Y据原句确为变量并列，A/L、e/n等亦为并列；不能把所有斜线当除法。",
+  "requiredBeforeAccepting": "从原old生成修订候选，冻结失败版不覆盖；对所有新数学域逐题读回并保持Unicode修订组合。"
+}

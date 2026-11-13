@@ -1,0 +1,40 @@
+--- 方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py (before)
++++ 方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py (cached)
+@@ -185,6 +185,7 @@
+     files = sorted(f for f in set(base['files']) | set(gate['approvedSourceHashes'])
+                    if f.endswith('.json') and not f.startswith(HISTORY_PREFIXES))
+     cache, bad = {}, []
++    text_cache, json_cache = {}, {}
+     def target(f):
+         if f not in cache:
+             try:
+@@ -193,6 +194,19 @@
+                 raw = None
+             cache[f] = (sha(raw), raw) if raw is not None else (None, None)
+         return cache[f]
++    def decoded_target(rel, as_json=False):
++        # 与target使用同一份已缓存字节；按文件分别缓存解码/JSON解析，异常仍由原调用处分为pointer。
++        memo = json_cache if as_json else text_cache
++        if rel not in memo:
++            try:
++                value = json.loads(decoded_target(rel)) if as_json else target(rel)[1].decode('utf-8-sig')
++                memo[rel] = (True, value)
++            except Exception as exc:
++                memo[rel] = (False, exc)
++        ok, value = memo[rel]
++        if not ok:
++            raise value
++        return value
+     def walk(value, path, owner):
+         if isinstance(value, dict):
+             if any('histor' in str(k).lower() or 'retired' in str(k).lower() for k in path):
+@@ -206,8 +220,7 @@
+                         error = 'file'
+                     elif isinstance(value.get('jsonPointer'), str) and isinstance(value.get('valueSHA256'), str):
+                         try:
+-                            text = raw.decode('utf-8-sig')
+-                            observed = text if f.endswith('.md') and value['jsonPointer'] == '' else (json.loads(text) if value['jsonPointer'] in ('', '/') else at(json.loads(text), value['jsonPointer']))
++                            observed = decoded_target(f) if f.endswith('.md') and value['jsonPointer'] == '' else (decoded_target(f, True) if value['jsonPointer'] in ('', '/') else at(decoded_target(f, True), value['jsonPointer']))
+                             if value_sha(observed) != value['valueSHA256']:
+                                 error = 'value'
+                         except (ValueError, KeyError, IndexError, TypeError):

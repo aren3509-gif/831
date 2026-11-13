@@ -1,0 +1,48 @@
+{
+  "stage": "真实分批装入1，尚未整体准入，不教学",
+  "baseCommit": "86667fba8e7fcf456b25300139326336c0afe35c",
+  "helperSHA256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3",
+  "restrictedAFRestorationEndpoints": 5,
+  "restoredSources": [
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "beforeSHA256": "84cd36ae5d706ee89ef44e9d76dc821a9d60556dc28b49e403db6b1332a2ac29",
+      "afterSHA256": "36fd855769f6b23f59da1731d079504bfbd2ee5c08009550b81c63130efcdd75"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "beforeSHA256": "84cd36ae5d706ee89ef44e9d76dc821a9d60556dc28b49e403db6b1332a2ac29",
+      "afterSHA256": "36fd855769f6b23f59da1731d079504bfbd2ee5c08009550b81c63130efcdd75"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/分层复验任务与逐问路由.json",
+      "beforeSHA256": "4494d6d8dd1e724bc3301a5ccadee76425ee2da2761a70e9283c0ae6669bdac7",
+      "afterSHA256": "aa6852903a4489b3f3e1c7fc538162517ad3a5cb256cba75ab2b712fa6fc2f87"
+    }
+  ],
+  "patches": [
+    {
+      "candidate": "guides/all-120.patch.json",
+      "sha256": "3c007eb67ed5a246274cfefa1d9cbd98c1fb3c170ae2f99fbe55bc3bfb0a57ac",
+      "ops": 120,
+      "actualValuesReadbackEqual": true
+    },
+    {
+      "candidate": "guides/existing-invalid-fields.final-v3.patch.json",
+      "sha256": "c5d14ac970ff146805439edef989898c0358e885e0aef89ff98fe24ddd8da54a",
+      "ops": 85,
+      "actualValuesReadbackEqual": true
+    },
+    {
+      "candidate": "math/math.final-v2.patch.json",
+      "sha256": "d645130b017127b06e1c68c4dc7e5cc97b7d167f3f4a1d364ea88ea11af2c8af",
+      "ops": 84,
+      "actualValuesReadbackEqual": true
+    }
+  ],
+  "runtimeConfigurationUnchanged": {
+    "方案/课堂执行/正式课堂运行证据R5.json": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+    "方案/30天任务配置.json": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2"
+  },
+  "remaining": "math私注/2021CHECK补包挂载、其余正文/图/净题显示/规范/派生/引用/证据/全量验收未完成；现行准入应阻断未经整体重绑的新源。"
+}

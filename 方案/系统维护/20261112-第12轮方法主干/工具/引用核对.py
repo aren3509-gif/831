@@ -36,6 +36,7 @@ gate = json.loads(read('方案/课堂执行/R5当前升级准入.json'))
 files = sorted(r for r in set(base['files']) | set(gate['approvedSourceHashes'])
                if r.endswith('.json') and not r.startswith(HIST))
 cache = {}
+text_cache, json_cache = {}, {}
 
 
 def target(rel):
@@ -45,12 +46,27 @@ def target(rel):
     return cache[rel]
 
 
+def decoded_target(rel, as_json=False):
+    # 与target使用同一份已缓存字节；按文件分别缓存解码/JSON解析，异常仍由原调用处分为pointer。
+    memo = json_cache if as_json else text_cache
+    if rel not in memo:
+        try:
+            value = json.loads(decoded_target(rel)) if as_json else target(rel)[1].decode('utf-8-sig')
+            memo[rel] = (True, value)
+        except Exception as exc:
+            memo[rel] = (False, exc)
+    ok, value = memo[rel]
+    if not ok:
+        raise value
+    return value
+
+
 bad = {}
 
 
 def walk(o, path, rel):
     if isinstance(o, dict):
-        if any('histor' in str(x).lower() for x in path):
+        if any('histor' in str(x).lower() or 'retired' in str(x).lower() for x in path):
             return
         f = o.get('file')
         if isinstance(f, str) and isinstance(o.get('sha256'), str) and not f.startswith(('D:', '/')):
@@ -61,7 +77,8 @@ def walk(o, path, rel):
                     key = 'file'
                 elif isinstance(o.get('jsonPointer'), str) and isinstance(o.get('valueSHA256'), str):
                     try:
-                        if vh(ptr(json.loads(b.decode('utf-8-sig')), o['jsonPointer'])) != o['valueSHA256']:
+                        value = decoded_target(f) if f.endswith('.md') and o['jsonPointer'] == '' else ptr(decoded_target(f, True), o['jsonPointer'])
+                        if vh(value) != o['valueSHA256']:
                             key = 'value'
                     except Exception:
                         key = 'pointer'

@@ -1,0 +1,114 @@
+{
+  "nonAuthor": true,
+  "passed": false,
+  "patchSHA256": "c4fb3c17c16cb638dfb452cf199ea28c703455d68173cacabdef4f8b06f0d1dc",
+  "scope": {
+    "opStartInclusive": 320,
+    "opEndExclusive": 635,
+    "operations": 315,
+    "distinctOldNewPairs": 283
+  },
+  "reviewMethod": "全部315个操作逐原文/新稿差分阅读；重复的完全相同值对按精确匹配复用，非用token检查代数学保真。",
+  "confirmedIssues": [
+    {
+      "ops": [
+        349,
+        562
+      ],
+      "kind": "parameter-family-index",
+      "problem": "hδ/uδ是参数化效用族，进入TeX后误排乘积",
+      "required": "h_δ/u_δ"
+    },
+    {
+      "ops": [
+        375,
+        376,
+        444
+      ],
+      "kind": "summation-scope",
+      "problem": "Σn/2^n被排为(Σn)/2^n，分母依赖求和指标却在求和外",
+      "required": "\\sum_n \\frac{n}{2^n}；起点沿原题"
+    },
+    {
+      "ops": [
+        445
+      ],
+      "kind": "log-argument",
+      "problem": "常数ln2被排ln_2，错成底数/脚标",
+      "required": "\\ln 2或\\ln(2)"
+    },
+    {
+      "ops": [
+        492
+      ],
+      "kind": "native-tex-token-boundary",
+      "problem": "原\\sum_jp_jq_j误吞变量成\\sum_{jp}_{jq}_{j}",
+      "required": "\\sum_j p_j q_j"
+    },
+    {
+      "ops": [
+        493
+      ],
+      "kind": "implicit-result-assignment",
+      "problem": "原中文e−4/3表示e=-4/3，进入数学域保省略等号却成为e减4/3",
+      "required": "e=-\\frac43；-120×40/3600=-4/3"
+    },
+    {
+      "ops": [
+        511
+      ],
+      "kind": "nondivision-conditions",
+      "problem": "k0/s/d>0是三参数并列正性，被排成非法连除",
+      "required": "k_0>0,s>0,d>0"
+    },
+    {
+      "ops": [
+        539
+      ],
+      "kind": "nondivision-assignments",
+      "problem": "π=1.25/u=5/L=5.3125等三个结果并列被排成分式链",
+      "required": "π=1.25,u=5,L=5.3125 与 π=0,u=5,L=5"
+    },
+    {
+      "ops": [
+        540
+      ],
+      "kind": "nondivision-parameter-domain",
+      "problem": "常规β/γ正是两参数均正，不是只断言比值正",
+      "required": "β>0,γ>0"
+    },
+    {
+      "ops": [
+        542
+      ],
+      "kind": "visible-whole-power-base",
+      "problem": "原可见整体底数大括号进入TeX后变不可见分组，外层幂底数边界不清",
+      "required": "保可见\\left\\{...\\right\\}或可见圆括号，再取整体幂"
+    },
+    {
+      "ops": [
+        599
+      ],
+      "kind": "denominator-function-brackets",
+      "problem": "原1/E[E]为期望汇率倒数，被排成(1/E)[E]",
+      "required": "\\frac{1}{E[E]}"
+    },
+    {
+      "ops": [
+        616
+      ],
+      "kind": "native-tex-product-token-boundary",
+      "problem": "原s_ie_{i,I}为s_i乘e_{i,I}，被排s_{ie}_{i,I}多重下标",
+      "required": "s_i e_{i,I}及求和加权预算式保持"
+    }
+  ],
+  "remainingDivisionExamples": [
+    {
+      "op": 512,
+      "source": "k点/k",
+      "classification": "真实比例增长率，需排\\dot k/k，不可在slash-review里签成非除法"
+    }
+  ],
+  "currentlyReviewedCleanSections": "除列明错误及其同类重复，已读后半未见分子/分母方向、原数值和经济结论其它有意更改；最终仍须修订精确SHA和组合值读回。",
+  "notes": "前320操作由另一非作者独审，本报告不代其范围。"
+}

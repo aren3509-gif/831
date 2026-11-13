@@ -1,0 +1,411 @@
+{
+  "scope": "原2021补充仅冻结后CHECK；其它教师私注按原stage细指针挂载，发出数组固定原真实正文，不加ID/阶段/分钟或学习事实",
+  "ops": [
+    {
+      "op": "write",
+      "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+      "content": "{\n  \"studentFacing\": false,\n  \"stageBindings\": [\n    \"R5-W-M03-L04-TEACH-01#EXPLAIN\",\n    \"TEACH:W-M03-L04#UNIQUE-SOCIAL-INSURANCE#EXPLAIN\",\n    \"TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN\",\n    \"TEACH:W-M06-L04#R5-FULL-CHECK\",\n    \"R5-W-M06-L04-TEACH-01#EXPLAIN\",\n    \"R5-W-M06-L04-TEACH-02#EXPLAIN\",\n    \"R5-W-M06-L04-TEACH-03#EXPLAIN\"\n  ],\n  \"identityAndQuestionProtection\": \"首教自编虽换对象/参数，仍属于同类方法受助。原2021/2024原问讲解与接手的真实帮助/曝光史全部保留；按原先写冻结后核答的净题护题接口，不能因改例宣称未见或独立通过。原文中的规则、formalStarted和真实记录不改。\",\n  \"clockAndCapacity\": \"保所有原分钟/日表/成本分配与阶段。公共投资反例六轮7.5+8+12+6+11.25+8=52.75，未删/压/并轮。教师按真实时钟停点，未完成照实欠项，不把既有点估说成实测。\",\n  \"publicInvestmentOriginalExpandedProof\": \"政府目标按社会总剩余解释，企业在第二阶段对给定投资I选择真实全域最优产量q_M(I)。记\\nW(q,I)=∫₀^q p(z)dz−c(I)q−I，G(I)=W(q_M(I),I)。\\n在可微内点、MR′<0等条件下，企业满足MR(q_M)=c(I)，所以q_M′=c′/MR′，政府的全导数是\\nG′(I)=[p(q_M)−c(I)]q_M′(I)−q_M c′(I)−1。\\n第一项来自投资改变后企业产量也改变，不能漏掉。社会内点满足−q_S c′(I_S)=1，故G′(I_S)=[p(q_M)−c]q_M′+q_M/q_S−1，符号不能由原条件单独确定。原题只给企业目标分别关于q和I凹，不给联合凹或G全局凹，不能仅凭一个局部导数判两个全局最优投资的大小。\\n\\n下面给两个满足原条件的完整反例，证明政府投资既可高于也可低于社会投资。它们是用于检验一般命题的构造函数，不是原题给定的数值。两例共同令q,I≥0，J=1/100，E(I)=exp[10(J−I)]，成本均为常数加E/20。因此c′=−E/2<0、c″=5E>0，企业关于I的二阶导−q c″≤0；还将分别核收入关于q严格凹。\\n\\n第一例取p(q)=2−61q/120+q²/3−q³/12，c(I)=8/5+E/20。p′<0全域（其二次式判别式为负），MR′=−(q−1)²−1/60<0，所以符合原分别凹条件。对所有I≥0，MR严格递减、MR(0)=2>c(I)，企业存在唯一正最优产量；所有相关最优点的价格与成本为正。\\n\\n先求社会全局解。q=0时W(0,I)=−I，唯一最优I*=0，不写ln0。q>0时，给定q的社会目标对I严格凹，由投资边际条件及I≥0给\\nI*(q)=max{0,J+ln(q/2)/10}，切换点q₀=2e^(−1/10)。\\n由e^(−1/10)>9/10得9/5<q₀<2。q≤q₀时最优I=0，社会约化导数为p(q)−c(0)。q≥q₀时导数为H(q)=p(q)−8/5−1/(10q)，H(2)=0。对q≥q₀>9/5，p′递减，且\\nH′(q)=p′(q)+1/(10q²)≤−71/600+5/162=−1417/16200<0。\\n所以H在q₀处为正，在2过零后为负；前一段p(q)−c(0)也严格递减且其终点等于正的H(q₀)，故前段始终正。社会目标全程先增后减，唯一全局解(q_S,I_S)=(2,J)。\\n\\n再证政府所有全局最优投资均大于J。对0≤I≤J，1≤E≤e^0.1<10/9，c(I)<149/90；MR(4/5)=207/125=149/90+1/2250，而MR(1)=c(J)。由MR递减，q=q_M(I)∈(4/5,1]。令D=(q−1)²+1/60，则D≤17/300，q_M′=E/(2D)≥150/17。又p−c=p−MR=61q/120−2q²/3+q³/4，其导数是凸二次式，在4/5和1两端分别为−47/600、−3/40，区间内也为负，故p−c≥11/120。并且−q c′=qE/2≥2/5。因此整个[0,J]都有\\nG′≥(11/120)(150/17)+2/5−1=71/340>0。\\n这排除了全部低于或等于J的最优投资，而不是只检查J一点。I趋∞时q_M趋有限、其余收益有界而投资支出I无界，所以G→−∞；连续G存在全局最大，且所有I_G>J=I_S。作局部交叉核验，I=J时q_M=1、q_M′=30，G′(J)=9/4，与全段结论一致。\\n\\n第二例取p(q)=4−q，c(I)=39/20+E/20。收入二阶导为−2，成本仍满足前述条件。社会对I的最优反应和切换点q₀相同：低量段约化导数为4−q−c(0)，高量段为H₂(q)=41/20−q−1/(10q)。高量段H₂′=−1+1/(10q²)<0，H₂(2)=0；q₀<2使切换处导数正，低量段也全为正。因此社会唯一全局解仍是(2,J)。\\n\\n企业反应为q_M=(41−E)/40，代政府全导数得G′=123E/160−3E²/160−1。所有I≥0有0<E≤e^0.1<10/9；此二次式在该E区间递增，其在10/9处为−73/432<0，所以G在全部I≥0严格下降，政府唯一全局最优I_G=0<J=I_S。\\n\\n两例分别给出“高于”和“低于”，所以原条件下没有必然排序，不能把参考结论的必低简单改成必高。若额外给G全局严格凹且最优存在、比较点内在同一可行区间，才可用G′(I_S)的符号辅助比较；原题未给的更强条件不能擅加。回验两例应依次核函数合法、企业真实反应、社会全局最优和政府全域比较，不能只列一阶条件或一个局部数值。\",\n  \"optionalConditionalComparison\": \"以下仅为教师扩展，不是原题条件或新增学生必交：若另给线性反需求p=a-bq（b>0）、各相关I企业与社会产量均为可行正内点、相同凸投资区间、两类最优存在，且政府约化G全域凹、社会最优投资I_S为内点，则q_M=(a-c)/(2b)、q_S=(a-c)/b=2q_M。社会约化目标F'(I)=-q_Sc'-1；在I_S有-q_Sc'=1。政府G'=-(3/2)q_Mc'-1，所以G'(I_S)=3/4-1=-1/4<0。全域凹使所有I≥I_S均不能最大，且向左小移可提高G，故I_G<I_S。一个可核的凹性充分条件为全相关域(a-c)c''≥(c')²，因为G''=3[(c')²-(a-c)c'']/(4b)≤0；此条件正是企业利润在其内点反应处的联合凹Hessian条件。单写“通常联合凹”而无上述需求/域/存在性/凹性依据不足以拿来替换原题主答。\",\n  \"conditionalCashflowPreservedTeacherProtocol\": {\n    \"1\": \"先把钱按发生时点排好。例：投保前100，事故损失40，公平费率 $p=\\\\pi=\\\\frac{1}{4}$，赔款保额 $q=20$。买合同时已交保费 $pq=5$，此时剩95；不出事故就停在95，出事故再减40、收20，剩75。因此一般式中两状态都从 $W_0-pq$ 起步，只有事故再减m、加q。不能把“只有事故赔款”误读成“只有事故交保费”。这里的数值只解释原题同一现金流，不增加独立练习或改原参数。\",\n    \"2\": \"局部回做：仍用原题 $W_0$、事故损失m、概率π、公平单位费率 $p=\\\\pi$，令q为事故赔款保额。无事故财富记为 $W_g$，事故财富记为 $W_b$。写这两种财富，解释保费在哪个时点付；计算 $\\\\pi W_b+(1-\\\\pi)W_g$ 以及 $W_b-W_g$。明确哪个给定条件使均值与q无关。只交这些当前缺口，原稿其他已经正确的证明和边界不重抄。\",\n    \"4\": \"核本次新稿：$W_g=W_0-pq$；$W_b=W_0-m-pq+q$。pq在合同时已付，所以两行都扣；仅事故行有 $-m+q$。加权得 $W_0-\\\\pi m+(\\\\pi-p)q$，公平 $p=\\\\pi$ 才化为 $W_0-\\\\pi m$；两行相减 $q-m$。三关系及条件须与实际原稿相符；不能因最终 $q=m$ 碰巧正确就略过现金流错误。\",\n    \"5\": \"让学生在本次返回消息中指出原稿已正确的 $EU\\\\le U(W_0-\\\\pi m)$ 及其严格凹/两正概率条件；用刚写的 $W_b-W_g=q-m$ 接出 $q=m$，并指明原稿已检查合同允许、共同财富在U域。教师按原稿与这次返回合看。若不能独立接上这一步，记录未恢复，不用本局部稿冒整问通过。\"\n  },\n  \"conditionalCashflowLimits\": \"此包仍仅真实旧完整稿除两状态保费时点外其余证明/边界已正确时可激活；任何未恢复不冒整问通过；全部原fee/funding/eligibility不改。\",\n  \"safeExampleGuideIsolation\": {\n    \"stages\": [\n      \"R5-W-M03-L04-TEACH-01#EXPLAIN\",\n      \"R5-W-M03-L04-TEACH-01#GUIDED-WRITE\",\n      \"R5-W-M03-L04-TEACH-02#GUIDED-WRITE\"\n    ],\n    \"rule\": \"全部原2021WRITE前的SOCIAL-INSURANCE/边界/同轮guided/key只用合作社自身题意与清单，不读原2021Guide给学生；原Guide教师可私读，原题真实冻结后CHECK才可发。整个前教对象是有歉收原消费20的合作社，不出现原失业零资源模型及三问答案。\",\n    \"ownGuide\": {\n      \"asks\": \"在合作社两状态既有资源下求互助政策、一般歉收概率比较静态和换严格凹幂效用的结论。\",\n      \"terms\": [\n        \"b为歉收已有20之外的额外转移\",\n        \"tau为丰收原消费100的上缴比例\",\n        \"p为歉收概率，事故概率另用pi不能混用\"\n      ],\n      \"submitList\": [\n        \"本轮数例政策与预算\",\n        \"一般p的政策及固定20/100的比较静态\",\n        \"幂效用判断与理由，端点实际消费及不唯一性\"\n      ]\n    },\n    \"identity\": \"同类方法受助，按实际帮助与曝光保留；不授原题独立或完全陌生身份，不新增任何真实曝光事件。\"\n  },\n  \"publicIntroPreservedTeacherProtocols\": [\n    {\n      \"old\": \"下一轮在原接手稿交反应、范围及依据，熟悉求导不重复抄写。\",\n      \"studentFacing\": false\n    },\n    {\n      \"old\": \"接手稿保完整代入、导数、域检验及还原，不把配方当主法；原配方仅作验算。\",\n      \"studentFacing\": false\n    },\n    {\n      \"old\": \"原题分别凹不保证政府约化目标全局凹；下一段六轮仍完整保留：合法高于例的社会全域与政府整段证明、低于例对照。\",\n      \"studentFacing\": false\n    }\n  ],\n  \"safeGeneralProbabilityProof\": \"0<p<1时预算pb=(1-p)100tau，均值100-80p。导数100(1-p)[uprime(Cb)-uprime(Cg)]；严格凹给等消费，tau=4p/5,b=80(1-p)。p0预算tau0且实际消费100；p1预算b0且实际消费20，另一政策量不由有效目标唯一确定。不发生状态是否须可评价按原合同口径核，不能0乘未定义。\",\n  \"original2021SupplementMount\": \"post-freeze-2021-supplement.final-v2.json仅挂原2021 CHECK teacher-only sourceRef；前教当前ref不挂该补充。\",\n  \"mathFinalV2ChangedEndpoints\": [\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/teachingRounds/1/actualTeachingText\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/teachingRounds/1/teacherKey\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/teachingRounds/1/actualGuidedTask\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/1/say\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/1/expectedResponse\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/1/handoffOneBatch\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/teachingRounds/3/actualTeachingText\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/teachingRounds/3/teacherKey\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/teachingRounds/3/actualGuidedTask\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/3/say\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/3/expectedResponse\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/3/handoffOneBatch\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/uniqueOriginalDelivery/teacherSections/0/text\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/uniqueOriginalDelivery/teacherSections/1/text\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/1/keyRelation\"\n    },\n    {\n      \"file\": \"资料/教学备课/微观课程实施候选.json\",\n      \"pointer\": \"/lessons/15/segments/3/keyRelation\"\n    },\n    {\n      \"file\": \"资料/教学备课/规范答卷逐问审定R3.json\",\n      \"pointer\": \"/answers/index-2025-micro-5:scope-3/answerMarkdown\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/21/formalCompleteBaseline/teacherChecks/0/answerMarkdown\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/summaryAfterExchange\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/formalCompleteBaseline/teacherChecks/0/orderedActions\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/formalCompleteBaseline/teacherChecks/2/orderedActions\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/formalCompleteBaseline/teacherChecks/3/orderedActions\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/uniqueOriginalDelivery/originalParts/0/teacherChecks/0/orderedActions\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/uniqueOriginalDelivery/originalParts/0/teacherChecks/2/orderedActions\"\n    },\n    {\n      \"file\": \"资料/教学备课/R5完整复验/非保护完整基线.json\",\n      \"pointer\": \"/plans/9/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/orderedActions\"\n    }\n  ]\n}\n"
+    },
+    {
+      "op": "write",
+      "file": "资料/教学备课/R12教师备注/2021保障原题核答补充.json",
+      "content": "{\n  \"studentFacing\": false,\n  \"stageBindings\": [\n    \"TEACH:W-M03-L04#R5-FULL-2021-CHECK\"\n  ],\n  \"releaseRule\": \"只在原2021题真实WRITE/冻结后，通过该CHECK的teacher-only附属sourceRef读取；不得挂SOCIAL-INSURANCE或其他前教EXPLAIN，不拿它作安全例前置Guide。\",\n  \"original2021MainDomainFramework\": \"## 政府保障：代预算求导，再核全域\\n本段把同一类状态平滑方法用于2021原题；对象和条件按原题重新列，不能把自编题的转移额套过来。\\n\\n### 原题与条件\\n失业概率为 \\\\(\\\\theta\\\\)，失业者消费 \\\\(\\\\alpha\\\\)，就业者消费 \\\\(C_e=(1-t)w\\\\)，财政预算 \\\\(\\\\theta\\\\alpha=(1-\\\\theta)tw\\\\)，原效用 \\\\(\\\\ln c\\\\)。求两政策量，判断 \\\\(\\\\theta\\\\) 上升的影响，再换 \\\\(c^\\\\delta\\\\)、\\\\(0<\\\\delta<1\\\\)。主域采用 \\\\(0<\\\\theta<1,w>0\\\\)，税率 \\\\(0\\\\le t\\\\le1\\\\)，对数要求两消费正。\\n\\n### 思路\\n提高税率把就业收入转给失业者\\n↓ 预算把两政策变量联为一个选择\\n↓ 期望效用求导比较两状态的边际效用\\n↓ 解候选后核预算、定义域和凹性，再作比较静态\\n\\n### 第1步　预算代入期望效用\\n\\\\[\\n\\\\alpha(t)=\\\\frac{(1-\\\\theta)w}{\\\\theta}t,\\\\qquad\\nH(t)=\\\\theta\\\\ln\\\\alpha(t)+(1-\\\\theta)\\\\ln[(1-t)w],\\\\quad0<t<1。\\n\\\\]\\n对 \\\\(t\\\\) 求导时两个消费都变：\\n\\\\[\\nH'(t)=(1-\\\\theta)w\\\\left[\\\\frac1{\\\\alpha(t)}-\\\\frac1{(1-t)w}\\\\right]。\\n\\\\]\\n内点一阶条件给 \\\\(\\\\alpha=(1-t)w\\\\)，联立预算得\\n\\\\[\\nt^*=\\\\theta,\\\\qquad \\\\alpha^*=(1-\\\\theta)w。\\n\\\\]\\n对数和两条非恒定仿射消费使 \\\\(H\\\\) 严格凹，候选在正域内、预算两侧均 \\\\(\\\\theta(1-\\\\theta)w\\\\)，所以是唯一全域最优。也可用预算先算固定平均消费 \\\\((1-\\\\theta)w\\\\)，再以严格凹性验证该等消费政策达到共同上界。\\n\\n### 第2步　固定工资比较概率\\n\\\\[\\n\\\\frac{dt^*}{d\\\\theta}=1>0,\\\\qquad \\\\frac{d\\\\alpha^*}{d\\\\theta}=-w<0。\\n\\\\]\\n失业者增多、筹资者减少，可平滑资源下降，故税率升而每位失业者保障金降。若 \\\\(w\\\\) 也变，应改用 \\\\(d\\\\alpha=-w\\\\,d\\\\theta+(1-\\\\theta)\\\\,dw\\\\) 另判。\\n\\n### 第3步　更换效用不更换资源账\\n\\\\(u(c)=c^\\\\delta\\\\)、\\\\(0<\\\\delta<1\\\\)在正域可微且严格凹。预算代入后\\n\\\\[\\nH'(t)=(1-\\\\theta)w\\\\{u'[\\\\alpha(t)]-u'[(1-t)w]\\\\}。\\n\\\\]\\n严格凹的可微效用边际严格递减，故一阶条件仍给两消费相等，得到同一政策与主域比较静态；固定均值下的凹性证明再核全域。不能把任意单调变换都说成保持彩票的期望排序。概率端点与零消费另按下一段处理。\\n\\n### 接手\\n请完成原题三问的政策、固定量与理由；按实际接手题逐项提交后再核答。\",\n  \"original2021Endpoints\": \"## 概率到端点时，回实际发生的状态\\n承接政府保障主域解；本段只核原边界，不把含零分母的公式代到端点。\\n\\\\(\\\\theta=0\\\\) 时预算使 \\\\(t=0\\\\)，失业状态不发生，\\\\(\\\\alpha\\\\) 不被有效目标唯一确定。\\\\(\\\\theta=1\\\\) 时预算使 \\\\(\\\\alpha=0\\\\)：对数不能评价实际发生的零消费，故没有有限对数效用最优政策；幂效用允许0，实际效用0，可行 \\\\(t\\\\) 不影响结果，政策不唯一。\",\n  \"originalNormativeAnswerBeforeRewrite\": {\n    \"index-2021-micro-4:scope-1\": \"采用\\\\(0<\\\\theta<1\\\\)、\\\\(w>0\\\\)、\\\\(0\\\\le t\\\\le1\\\\)及两状态正消费。期望效用为\\n\\\\[\\n\\\\theta\\\\ln\\\\alpha+(1-\\\\theta)\\\\ln[(1-t)w]。\\n\\\\]\\n财政预算\\\\(\\\\theta\\\\alpha=(1-\\\\theta)tw\\\\)给\\n\\\\[\\n\\\\theta\\\\alpha+(1-\\\\theta)(1-t)w=(1-\\\\theta)w。\\n\\\\]\\n对数严格凹，故\\n\\\\[\\n\\\\theta\\\\ln\\\\alpha+(1-\\\\theta)\\\\ln[(1-t)w]\\\\le\\\\ln[(1-\\\\theta)w]。\\n\\\\]\\n当且仅当\\\\(\\\\alpha=(1-t)w\\\\)时，等号成立。联立预算得\\n\\\\[\\n\\\\theta(1-t)w=(1-\\\\theta)tw,\\\\qquad\\nt^*=\\\\theta,\\\\qquad\\\\alpha^*=(1-\\\\theta)w。\\n\\\\]\\n此时两消费严格正、\\\\(0<t^*<1\\\\)，预算两侧均为\\\\(\\\\theta(1-\\\\theta)w\\\\)，故该唯一政策可行并达到全域上界。\\n\\n\\\\(\\\\theta=0\\\\)时预算使\\\\(t=0\\\\)，不发生的失业状态不使\\\\(\\\\alpha\\\\)唯一；\\\\(\\\\theta=1\\\\)时预算使\\\\(\\\\alpha=0\\\\)，实际消费不在对数定义域，无有限对数效用最优政策。\\n\\n得分要点（非官方）：固定平均消费、严格凹及取等、联立预算、可行性与概率端点。\",\n    \"index-2021-micro-4:scope-2\": \"在\\\\(0<\\\\theta<1\\\\)、\\\\(w>0\\\\)且\\\\(w\\\\)固定时，\\n\\\\[\\nt^*(\\\\theta)=\\\\theta,\\\\qquad\\\\alpha^*(\\\\theta)=(1-\\\\theta)w,\\n\\\\]\\n所以\\n\\\\[\\n\\\\frac{dt^*}{d\\\\theta}=1>0,\\\\qquad\\n\\\\frac{d\\\\alpha^*}{d\\\\theta}=-w<0。\\n\\\\]\\n因此失业概率提高使最优税率上升、每位失业者的保障金下降。失业者增多、纳税者减少，使可平滑的平均消费\\\\((1-\\\\theta)w\\\\)下降。\\n\\n有限变化满足\\\\(\\\\Delta t^*=\\\\Delta\\\\theta\\\\)、\\\\(\\\\Delta\\\\alpha^*=-w\\\\Delta\\\\theta\\\\)，前提是两端概率均在主域；若\\\\(w\\\\)也变，则\\\\(d\\\\alpha^*=-w\\\\,d\\\\theta+(1-\\\\theta)\\\\,dw\\\\)，方向须另判。\\n\\n得分要点（非官方）：固定工资、两个导数与方向、保障金不是税率或税额。\",\n    \"index-2021-micro-4:scope-3\": \"对\\\\(u(x)=x^\\\\delta\\\\)、\\\\(0<\\\\delta<1\\\\)，在\\\\(x>0\\\\)上有\\n\\\\[\\nu'(x)=\\\\delta x^{\\\\delta-1}>0,\\\\qquad\\nu''(x)=\\\\delta(\\\\delta-1)x^{\\\\delta-2}<0。\\n\\\\]\\n连续延伸到0后仍严格凹。财政预算保持平均消费为\\\\((1-\\\\theta)w\\\\)，故在\\\\(0<\\\\theta<1,w>0\\\\)下，\\n\\\\[\\n\\\\theta\\\\alpha^\\\\delta+(1-\\\\theta)[(1-t)w]^\\\\delta\\n\\\\le[(1-\\\\theta)w]^\\\\delta。\\n\\\\]\\n当且仅当\\\\(\\\\alpha=(1-t)w\\\\)时，等号成立。与预算联立仍得\\\\(t^*=\\\\theta\\\\)、\\\\(\\\\alpha^*=(1-\\\\theta)w\\\\)，所以第(1)问政策与第(2)问比较静态均不改变。\\n\\n原因是严格凹、平均消费固定且等消费可行；不能用“任意单调变换不改变彩票期望效用排序”作理由。\\\\(\\\\theta=0\\\\)仍为\\\\(t=0\\\\)、\\\\(\\\\alpha\\\\)不唯一；\\\\(\\\\theta=1\\\\)时幂效用允许\\\\(\\\\alpha=0\\\\)，实际效用0，任意可行\\\\(t\\\\)不影响结果，与对数端点的定义域不同。\\n\\n得分要点（非官方）：严格凹的依据、同一固定均值、政策与比较静态两项均答、概率端点区别。\"\n  },\n  \"questionAndEvidenceRule\": \"原题净题/题库/原页/真实记录不改，旧已有帮助和曝光如实保留；改例不授完全陌生或原题独立。\"\n}\n"
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/195/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/21/formalCompleteBaseline/teacherChecks",
+          "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
+          "valueSHA256": "c4d45913ecda124475c41b00ca7d575db5bb60446f5d6ac9915b45260d701915",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/21/summaryAfterExchange",
+          "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
+          "valueSHA256": "ca2831cfbff5655a62adb52f9a5352e327137e25dba35dcce7c6972727b66701",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/195/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/publicInvestmentOriginalExpandedProof",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4c3ef537cbf8a3fb8c4718514125f332db35f240577d7c805ccc4c04f6087d26",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/195/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/optionalConditionalComparison",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "a717e11a9491497b9f07773a607a5c7bad1f428368e091111d94dd70627ea9ba",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/195/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/clockAndCapacity",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "a1db0382f9c4ab45d764a654aac7acf9847487b266fc13cb09f15cb52ada3eb1",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/732/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/safeExampleGuideIsolation",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4a9095f07aabc9b79dfe48d3d058e556e465a1384b32b1ca5cecbe49a8b7c346",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/732/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/identityAndQuestionProtection",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "cc76716175a1af6a38abf75ceef322c7d2c91636ac5474225fc389c4d17ed17d",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/825/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/publicIntroPreservedTeacherProtocols/0",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "30305bbc379d62c34a400c33eac1df260dab9fd6c11a0407163f639bbe94cbd4",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/825/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/clockAndCapacity",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "a1db0382f9c4ab45d764a654aac7acf9847487b266fc13cb09f15cb52ada3eb1",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/828/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/publicIntroPreservedTeacherProtocols/1",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "90977c2a8ea41fa5a00ffe2c733ab18511a494459bc9e933638f525a995451ee",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/828/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/clockAndCapacity",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "a1db0382f9c4ab45d764a654aac7acf9847487b266fc13cb09f15cb52ada3eb1",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/831/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/publicIntroPreservedTeacherProtocols/2",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "2e3c71c2ffee23b77699bd8c0f5072a077ff0ead0d198303d3dff4bbd02d241b",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/831/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/clockAndCapacity",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "a1db0382f9c4ab45d764a654aac7acf9847487b266fc13cb09f15cb52ada3eb1",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1130/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/2021保障原题核答补充.json",
+        "jsonPointer": "/original2021MainDomainFramework",
+        "sha256": "2e9eaebe3b232e5e2df9d248d25f2e6e3ee1cd34d8ed39168e1337bdf6b8e83d",
+        "valueSHA256": "ed5705a685a207dbfa055ba1ab7c93e2e3a35156f95a6e6e5efda17327ace0f2",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1130/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/2021保障原题核答补充.json",
+        "jsonPointer": "/original2021Endpoints",
+        "sha256": "2e9eaebe3b232e5e2df9d248d25f2e6e3ee1cd34d8ed39168e1337bdf6b8e83d",
+        "valueSHA256": "983eac25e3211e68a1c8b80e9b43458509fea85c4ea0d22a87142a6427f7d3ff",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1130/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/2021保障原题核答补充.json",
+        "jsonPointer": "/questionAndEvidenceRule",
+        "sha256": "2e9eaebe3b232e5e2df9d248d25f2e6e3ee1cd34d8ed39168e1337bdf6b8e83d",
+        "valueSHA256": "5cad4cd9dce43c5cda92625b2c8c601ac75e52e0dad536f51f718107e8364319",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1133/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowPreservedTeacherProtocol",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4906780012a35fe0b76f4f74806b91495e0eea71d5e751ac31ef594dffcba06c",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1133/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowLimits",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "8e4683fe2e2fa839b73a79b53981955a0476d7f915f129048fe16c2b3ef152e3",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1135/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/safeExampleGuideIsolation",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4a9095f07aabc9b79dfe48d3d058e556e465a1384b32b1ca5cecbe49a8b7c346",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1135/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/safeGeneralProbabilityProof",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "c61ee6bbc4fcfb86984fb22f28675aefc973189b1fbee903b53efbf38b9b7ae4",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1135/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/identityAndQuestionProtection",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "cc76716175a1af6a38abf75ceef322c7d2c91636ac5474225fc389c4d17ed17d",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1544/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowPreservedTeacherProtocol",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4906780012a35fe0b76f4f74806b91495e0eea71d5e751ac31ef594dffcba06c",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1544/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowLimits",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "8e4683fe2e2fa839b73a79b53981955a0476d7f915f129048fe16c2b3ef152e3",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1545/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowPreservedTeacherProtocol",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4906780012a35fe0b76f4f74806b91495e0eea71d5e751ac31ef594dffcba06c",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1545/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowLimits",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "8e4683fe2e2fa839b73a79b53981955a0476d7f915f129048fe16c2b3ef152e3",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1548/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowPreservedTeacherProtocol",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "4906780012a35fe0b76f4f74806b91495e0eea71d5e751ac31ef594dffcba06c",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1548/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R12教师备注/保险与公共投资备课.json",
+        "jsonPointer": "/conditionalCashflowLimits",
+        "sha256": "9acf0d1c03543ed32a46a5c6c235dc1c58e4e422e0f75211cce0f147325caed0",
+        "valueSHA256": "8e4683fe2e2fa839b73a79b53981955a0476d7f915f129048fe16c2b3ef152e3",
+        "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "identity": "同阶段备课私注；须教师读取，禁止整包发给学生"
+      }
+    }
+  ]
+}

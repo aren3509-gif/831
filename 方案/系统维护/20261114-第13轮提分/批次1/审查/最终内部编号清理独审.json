@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "831-r13-final-backend-phrase-independent-review-v1",
+  "reviewer": "/root/r13_independent_review",
+  "author": "/root supplied the two exact replacements before this independent review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "contentApproved": true,
+  "reviewedPatchSHA256s": [
+    "3284067f7f6081e89c077097d6ef5d89b00d31e17784a3c478ead319431ea516"
+  ],
+  "patchFile": "/tmp/831-r13-review/backend-final/patch.json",
+  "scope": "仅一个answerMarkdown内两处旧课号/授课状态措辞。原19条内容批准、原1187数值签单及第一次新检出失败记录均不改写。此为候选内容实审，未宣称安装/重绑/整体验收已完成。",
+  "file": "资料/教学备课/规范答卷逐问审定R3.json",
+  "pointer": "/answers/index-2021-micro-2:scope-2/answerMarkdown",
+  "oldValueSHA256": "be0041c9943d60b295fffad7d4c1882d4bae81285ee67e1654254443a5fd2056",
+  "valueSHA256": "7df475da91d44b69c23b129739dd04abb85ef81202ef00cfec933ebca11b5c38",
+  "replacementReviews": [
+    {
+      "before": "指数求导已在R1-EXP教过：",
+      "after": "对指数函数求导可得：",
+      "reason": "删除旧课堂编号及已教过的状态断言，改成眼前可验证的求导动作；后接两条原导数不动。"
+    },
+    {
+      "before": "才可接R7-CORE中的正态指数期望得到",
+      "after": "才可用正态分布的指数期望公式得到",
+      "reason": "保留前句正态公平风险条件及才可使用精确期望公式的限定；删除后台课号，不增加分布假设或结论。"
+    }
+  ],
+  "mathematics": {
+    "allFormulaSegmentsByteIdentical": true,
+    "formulaSegments": 22,
+    "formulaSequenceSHA256": "4871dc53c5e2d29e8c5156d8b88fe58a65dbbe628c36c1f269ac035e0c5eb7ec",
+    "bothEditsOutsideAllFormulaSegments": true,
+    "onlyTwoLiteralReplacementsInWholeString": true,
+    "resultConsistent": true,
+    "actualReadingReason": "完整读取原/新答案：CARA导数、正指数期望的有限性、先约负因子再取正数对数、p=(1/a)ln Eexp(-ah)及其不含W的条件全部保；±1风险反例与正态公平风险的精确边界不变。",
+    "independentSpotCalculation": {
+      "symmetricRiskAtA1": "ln((e+exp(-1))/2)",
+      "value": 0.4337808304830271,
+      "originalRoundedValue": 0.4338,
+      "varianceApproximation": 0.5,
+      "normalFairRiskIdentity": "For mean-zero normal h with variance sigma², Eexp(-ah)=exp(a²sigma²/2), hence p=a sigma²/2."
+    }
+  },
+  "firstFailedAcceptancePreserved": {
+    "file": "/tmp/831-r13-review/backend-final/acceptance-before-fix.json",
+    "sha256": "d6bc887bfd090c243d761534e9b883f1a7e396d7df70bbf52d11685f9a165308",
+    "passed": false,
+    "failedChecks": [
+      "05-student-display"
+    ],
+    "failure": [
+      {
+        "kind": "后台用语",
+        "file": "资料/教学备课/规范答卷逐问审定R3.json",
+        "pointer": "/answers/index-2021-micro-2:scope-2/answerMarkdown",
+        "offset": 694,
+        "token": "R7",
+        "valueSHA256": "be0041c9943d60b295fffad7d4c1882d4bae81285ee67e1654254443a5fd2056"
+      }
+    ],
+    "meaning": "保留原失败，不用补正后通过结果覆盖第一次新检出结果。"
+  },
+  "originalNumericReviewPreserved": {
+    "file": "/tmp/831-r13-review/backend-final/original-numeric-review-sealed.json",
+    "sha256": "b845b31a09059e7672adfada775cbf1d75f2f52ff7d48ce864a1653b06a837c2",
+    "expectedOriginalSHA256": "b845b31a09059e7672adfada775cbf1d75f2f52ff7d48ce864a1653b06a837c2"
+  },
+  "candidatePublication": {
+    "file": "/tmp/831-r13-review/backend-final/publication-candidate.json",
+    "sha256": "66396e6f386d094e2fca40c7bd2ba734e3d18bb8fb3834f15c063cd3abd79ddf",
+    "fields": 5508,
+    "onlyChangedTextField": "/answers/index-2021-micro-2:scope-2/answerMarkdown",
+    "sourceHashMetadataMustBeRefreshedAfterActualRebind": true
+  },
+  "approvalBoundary": "只批准此精确补丁的两处等义措辞，不替旧脚本、课堂授权、运行或整体验收签字。后续数值报告1186未变项复用原签，仅本字段换新SHA与本次真实依据。"
+}

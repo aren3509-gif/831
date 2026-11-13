@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "baselineSHA256": "255e4b0c2976b8e77d22f26d5930df32a01ee6e5015e9bc3edf57506700e9dc7",
+  "originalVerifierSHA256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+  "baselineSchemaValidation": {
+    "passed": true,
+    "requests": 3546,
+    "materialCount": 1773,
+    "schemaErrors": [],
+    "definition": "1773登记材料各student/teacher；3546键；errors为排序去重字符串列表且无EXC。"
+  },
+  "originalVerifyRequests": 3546,
+  "originalVerifyDifferences": {},
+  "actualResultsIdentityByZeroDifferenceProof": true,
+  "rawAfterResultsCollected": false,
+  "originalCheckResults": {
+    "冻结课表及构造来源": true,
+    "手机仓库核验": true,
+    "课堂准入当前": true,
+    "第1天日结回执": true,
+    "全部材料准入回放": true,
+    "只读定位": true
+  },
+  "strictDefinition": "基线强schema＋已审verify对union键集逐错误列表比较得到完整零差分，证明实际keys/errors完全一致；不是仅不丢放行，不宣称保存raw after。"
+}

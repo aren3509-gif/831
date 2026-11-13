@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "831-r13-reference-cache-code-review-v1",
+  "at": "2026-11-13T19:27:28+00:00",
+  "nonAuthor": true,
+  "reviewer": "/root/r13_acceptance_review",
+  "author": "/root/r13_acceptance_engineering",
+  "passed": true,
+  "errors": [],
+  "scope": "只读引用目标解码/JSON解析缓存的最小差分代码实审与隔离等价回归；不证明整批验收通过",
+  "reviewedFiles": [
+    {
+      "repositoryFile": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "beforeSHA256": "43964faf0764ed1977960462e461c8b9adb9afd8a48c446f377ef380f40c627c",
+      "candidateFile": "/tmp/831-r13-cache-optimization/candidate/引用核对.py",
+      "candidateSHA256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129",
+      "reviewCopy": "/tmp/831-r13-acceptance-review/cache-review/reference-candidate.py"
+    },
+    {
+      "repositoryFile": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+      "beforeSHA256": "7114416a3cd1d9c29e2d5e557e7aeb5927b6552b311e049e49cbe8f978bc319a",
+      "candidateFile": "/tmp/831-r13-cache-optimization/candidate/只读验收.py",
+      "candidateSHA256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7",
+      "reviewCopy": "/tmp/831-r13-acceptance-review/cache-review/acceptance-candidate.py"
+    }
+  ],
+  "reviewedDiffs": [
+    {
+      "file": "/tmp/831-r13-cache-optimization/引用核对.py.diff",
+      "sha256": "a731dd777e6b8387f146eada5f5a46e4d529a58e98b84e48d73d5c857284a9dc"
+    },
+    {
+      "file": "/tmp/831-r13-cache-optimization/只读验收.py.diff",
+      "sha256": "f35356ab77a520bda49468d514e8de41179785b820fd9e26756ef2cef79c3011"
+    }
+  ],
+  "actualReviewChecks": [
+    {
+      "item": "缓存仅复用原target已经冻结的raw字节",
+      "passed": true,
+      "detail": "按原file字面值分别保存UTF-8-sig文本和JSON解析结果；不重读来源、不改SHA、指针、值哈希或引用选择条件。"
+    },
+    {
+      "item": "异常分类与空值",
+      "passed": true,
+      "detail": "成功/异常以(True,value)/(False,exc)区分，合法null可缓存；缓存原异常后重新抛出，原调用处except范围及pointer分类原字节未变；坏JSON和坏UTF-8输出等价。"
+    },
+    {
+      "item": "Markdown空pointer误报修复保留",
+      "passed": true,
+      "detail": ".md空pointer仍只读取整文件原文本；同一.md若另有JSON指针使用独立json缓存，双方互不污染；MD空指针和JSON根/子指针混用夹具等价。"
+    },
+    {
+      "item": "历史/退役误报修复保留",
+      "passed": true,
+      "detail": "histor/retired路径过滤无修改，原6项引用回归再次通过。"
+    },
+    {
+      "item": "current/HEAD隔离及引用完整位置",
+      "passed": true,
+      "detail": "正式引用命令每进程独立缓存，reference_positions每调用本地缓存；current/HEAD各完整输出和bad位置与改前相同；同module先current再HEAD未泄漏。"
+    },
+    {
+      "item": "其他已审代码未改",
+      "passed": true,
+      "detail": "验收.py移除reference_positions函数后，其余文本逐字节相同；正式引用脚本只有缓存字典、新decoded_target及原解码表达式替换。"
+    }
+  ],
+  "unaffectedAcceptanceCodeOutsideReferencePositionsByteIdentical": true,
+  "independentTests": {
+    "passed": true,
+    "testsRun": 23,
+    "reports": [
+      {
+        "file": "/tmp/831-r13-acceptance-review/cache-review/independent-equivalence/cache-equivalence-results.json",
+        "sha256": "587d3be852b6bbc3a1cd815d6e2b547c510fb6be42d6ef49749bb85fa6babd45",
+        "testsRun": 17,
+        "passed": true
+      },
+      {
+        "file": "/tmp/831-r13-acceptance-review/cache-review/independent-reference-regression/test-results.json",
+        "sha256": "4f47cc249692833c989f29fd61f2350d9d7c19e7d16bba907048bd827309181c",
+        "testsRun": 6,
+        "passed": true
+      }
+    ],
+    "fixtureBranches": [
+      "重复目标多pointer",
+      "JSON根空/斜线指针",
+      "转义键",
+      "负索引",
+      "不存在键/越界索引",
+      "文件SHA失配",
+      "valueSHA失配",
+      "坏JSON",
+      "坏UTF-8",
+      "JSON null",
+      "Markdown整文本与JSON指针混用",
+      "缺文件",
+      "histor/retired跳过",
+      "超过120字符的完整位置",
+      "current和HEAD",
+      "跨调用缓存隔离"
+    ],
+    "parseCountEvidence": "两工具×current/HEAD四路径：同一good.json由38次解析降为1；坏JSON由3降1；json.md和null分别一次。该计数仅为合成夹具，不声称真实整仓速度。"
+  },
+  "reusedUnchangedEvidence": {
+    "file": "/tmp/831-r13-acceptance-review/code-review.json",
+    "sha256": "cb43a7f1bba01be414f602d83fd17cb565a5df083579281418e3b8af38231678",
+    "originalCodeSHA256": "7114416a3cd1d9c29e2d5e557e7aeb5927b6552b311e049e49cbe8f978bc319a",
+    "reusedScope": "缓存差分之外全部既审未变代码及其原范围；未重跑未受影响53项隔离测试。"
+  },
+  "formalSourceFilesWritten": false,
+  "gitMutated": false,
+  "runtimeOrLearningFactsWritten": false,
+  "formalRepositoryReferenceScanPerformed": false,
+  "fullBatchAcceptanceRun": false,
+  "freshCheckoutAcceptanceRun": false,
+  "limitations": [
+    "只批准上述两个精确候选SHA的缓存差分；不得把报告当施工整批通过。",
+    "真实装入、更新引用/准入绑定及新检出完整验收仍由主控实际执行；本审查没有改正式源。"
+  ]
+}

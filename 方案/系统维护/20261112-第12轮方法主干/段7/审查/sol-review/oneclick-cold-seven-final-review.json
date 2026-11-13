@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewRole": "Sol High最终非作者代码/离线历史重放/7冷档案逐字身份审；不冒当前系统通过",
+  "reviewedPatchSHA256s": [
+    "cb00379b04e847838ca1999a9caf8c13c98c0f266e180352fa71655b9e37ae21",
+    "945009e272b6e757438af805e0442493f0e11e811e770d3d517c13723b874af4",
+    "9287400eb0c4ffeb94a39aeeebd86790ebc7f7644ddce2a2d5c25b4cc24eb9d6",
+    "547d627f5d8bb3a722e02f14519987d24e30407cb356c04ec2fdb32d9dc74e05",
+    "bbab9d38c66e29db42edee0ad916af2c6fcf1e9bb3ed0ae162f8bed2738c3105",
+    "1e2edb2b2293df31a22ec3ce46403e1bfbd0249d79be201f170f350de07fedc6"
+  ],
+  "reviewedArtifactDetails": {
+    "一键复现.py": "cb00379b04e847838ca1999a9caf8c13c98c0f266e180352fa71655b9e37ae21",
+    "一键验收.py": "945009e272b6e757438af805e0442493f0e11e811e770d3d517c13723b874af4",
+    "复现组件清单.json": "9287400eb0c4ffeb94a39aeeebd86790ebc7f7644ddce2a2d5c25b4cc24eb9d6",
+    "冻结复现预像.zip": "547d627f5d8bb3a722e02f14519987d24e30407cb356c04ec2fdb32d9dc74e05",
+    "引用核对.py.candidate-v4": "bbab9d38c66e29db42edee0ad916af2c6fcf1e9bb3ed0ae162f8bed2738c3105",
+    "冷档案索引.final-v3.json": "1e2edb2b2293df31a22ec3ce46403e1bfbd0249d79be201f170f350de07fedc6"
+  },
+  "perItemReasons": [
+    {
+      "artifact": "一键复现.py",
+      "reason": "全部143行实读；exact component/helper/bundle seals，旧施工失败留stderr，历史65/29/旧工具与当前53/ref四路由/history比较分区；Reader路径限根、gzip有界解压和逐raw身份；当前文件/值ref与pointer aliases实际读，历史/retired不要求刷原签。",
+      "actual": "自身用--historical-only真实重放3项全通过；旧当前3施工检查真实失败仍显示。"
+    },
+    {
+      "artifact": "一键验收.py",
+      "reason": "全部92行实读；全新外部out目录及dirfd/O_EXCL/O_NOFOLLOW；phone/当前准入/严格3546/组件/学生scanner合取，不写真实运行。3546要求完整键数与各error-list逐值==，未知scanner默认失败；core-only明确诊断。",
+      "actual": "自身当前施工源core-only实际生成3报告并return1；frozen53真，其余false，3546完整键数相同而差3546，忠实报告未冒过。8自建Reader/输出夹具含raw缺失fallback、坏gzip、路径越根、既有文件/符链不覆盖、源内out预拒。"
+    },
+    {
+      "artifact": "复现组件清单.json + 冻结复现预像.zip",
+      "reason": "固定5旧组件、v6-v4期望及v5仅legacy前置许可、11离线预像可重放不需网络/AF对象在用户环境可见。",
+      "actual": "11ZIP成员逐bytecount/SHA精确，7 AF原文件+1 d73旧工具逐git show原revision字节==，3历史slice逐原AF对象==；历史真实重放通过。"
+    },
+    {
+      "artifact": "引用核对.py.candidate-v4",
+      "reason": "v3全71行和v4仅gzip/baseline类型差分已读；file/path/value-only/missing/双pointeralias均读实际字节，lexical历史分类与当前真实发布另分，不以名称删掉问题造零。",
+      "actual": "v3 --baseline.gz独立复现NameError未批准；v4 gz裸数组baseline真实调用通过，441 JSON owners/53 frozen refs实枚举，施工态当前24446差异真实保留，未宣称当前0差。"
+    },
+    {
+      "artifact": "冷档案索引.final-v3.json + 7 gzip",
+      "reason": "7项仅维护大回执/改前回放与摘要，非7policy/教材/运行/学习事实；Base/Gate当前pin迁gzip+索引，原raw旧历史引用/签字不刷。原手机removed两ZIP记录不能新增7条冒删除语义。",
+      "actual": "每个gzip SHA/bytes与解压raw SHA/bytes完全==当前原7件；全路径rg引用只有Base、Gate及历史R12装入记录字面定位。缺raw的独立Reader逐7fallback==真实raw，坏gzip先拒。"
+    }
+  ],
+  "actualVerification": {
+    "historicalReplayAll3": true,
+    "legacyCurrent3FailuresPreserved": true,
+    "bundle11GitComparisonsExact": true,
+    "cold7RawByteIdentitiesExact": true,
+    "ownReaderAndOutputFixturesPassed": true,
+    "actualCoreDiagnosticReturnedFailure": true,
+    "actualCoreDiagnosticRuntimeAndConfigUntouched": true,
+    "auditorV4GzipArrayBaselineActuallyParsed": true
+  },
+  "evidence": [
+    "oneclick-own-historical-replay.json",
+    "oneclick-bundle-independent.json",
+    "oneclick-own-unit-fixtures.json",
+    "cold-seven-independent-identity.json",
+    "acceptance-own-core-diagnostic/acceptance.json",
+    "ref-audit-v4-baseline.stdout.json"
+  ],
+  "adoptionBoundary": [
+    "准许根采用上述精确工具字节及7项无损冷档案方案；删除/迁pin仍由根逐原SHA CAS、更新Base/Gate和最终手机/3546验收，非本agent改共享源。",
+    "manifest目前未注册学生scanner，默认完整一键应fail。最终绑定的精确审定组件必须对finding/unknown/缺projection非零退出；纯统计提取器return0不能冒实际验收通过。",
+    "当前施工源的core-only失败不是工具失败；本通过是代码/夹具及原档身份审，不是源码、phone、当前准入、完整3546或全30已通过。",
+    "最终global rebind/新out默认完整验收及运行/Git checkpoint由根做；本agent不写授课、运行账、学习事实或Git。"
+  ],
+  "sharedRepositoryMutated": false,
+  "installationAdmission": false
+}

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewedPatchSHA256s": [
+    "1e60b5f2fadd70b53174274d7c72daa67249aad033ff8cff2adbda94055e3001"
+  ],
+  "scope": "仅本轮新增私注的baseline历史身份表示修正，不改工具/学生答案/旧历史。",
+  "actualGitBaseReadback": {
+    "commit": "86667fba8e7fcf456b25300139326336c0afe35c",
+    "file": "资料/教学备课/R6完整复验/48范围完整任务.json",
+    "fileSHA256": "6a48a4b084004435439f3d3be7dabeee1f03d9691b0eacc680ffbbe25eeddb82",
+    "originalAnswerValueSHA256": "2ff88750370539dc417d2d19e94f86b0493083d76088ff01ee7a67126a6fd812",
+    "currentNoteDidNotExistInBase": true
+  },
+  "actualToolApply": {
+    "returncode": 0,
+    "stdout": "{\"applied\": 1, \"files\": [\"资料/教学备课/R6完整复验/48范围完整任务.json\"], \"rewrites\": 1}\n",
+    "stderr": ""
+  },
+  "allOtherCurrentNoteFieldsAndFalseFlagsExact": true,
+  "oldIntermediateNoteArchivedByActualRewrite": true,
+  "baselineTextUnaffectedByRealRebindJSONHashMapping": true,
+  "realCurrentFileAndValueSealStillUpdated": true,
+  "realHistoricalRefStillProtected": true,
+  "helperExactSHA256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3",
+  "contentReasons": [
+    "原sourceSHA256被generic mapping误当当前自身file指纹，本补丁不改rebind规则，仅把本轮新note的改写前版本身份明确成带base提交及原文件SHA的文本。",
+    "base86667真实git show原字节SHA及原answer字符串valueSHA均独立核等；sourceValueSHA256确为原基准答案，不伪称当前新正文seal。",
+    "去一个裸sourceSHA字段、增baselineSnapshotIdentity文本，其余私注/false标记逐值相等；真实rewrite自动保当前误刷中间态到既有历史，旧基准事实仍在Git/原候选。",
+    "普通v6实际apply通过；真实rebind_json不会改整段baseline文本或新存旧史，且真实current file/value seal仍正常更新，历史ref原值仍精确保护。"
+  ],
+  "sharedRepositoryMutated": false,
+  "installationAdmission": false,
+  "limits": [
+    "不宣称共享全图两次rebind已收敛；根待实际采用后须跑两次rebind并实证第二次零变化。",
+    "不扩大数学/教学批准；本note只教师私读，不改变任务、时点、分钟或运行事实。"
+  ]
+}

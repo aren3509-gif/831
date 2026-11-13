@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "boundary": "仅精确9记录误报；非文件/类型通配；其余151原命中必须修复或新显示取代。",
+  "findingsSHA256": "316ba47c0230b6b0ce1e4f500fe1be7bc0b295d6d244534c27f9a455e4c01688",
+  "entries": [
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "pointer": "/members/0/framework/courseMainLine",
+      "valueSHA256": "dcc6a0e273163430c98a99c7a7e0c4f08f3deac6d01afaef17ac9da26dd6b8bb",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "数的含义：先逐项读(x−a)、(y−b)、(z−c)，说明x,y,z是总消费而括号是超过最低量的消费 → 分别解释a、b、c为对应商品的最低/习惯消费基准 → 写最低开支p_x a+p_y b+p_z c，说明收入须覆盖它才有非负剩余预算 → 用x=a时x剩余量为0检查单位和对象",
+      "findingIndex": 2,
+      "disposition": "accepted-false-positive",
+      "reason": "最低/习惯在此并列最低消费与习惯消费两种基准称谓，未表示数量相除；此字段另有真裸式应由新显示框架取代。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "pointer": "/members/0/framework/writtenAnswerOrder/1",
+      "valueSHA256": "bd32c9ea653e30ff2008687cc4c573b89adcfd013a90799603345b36c7c9225e",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "分别解释a、b、c为对应商品的最低/习惯消费基准；正指数有效域要求各剩余量非负，严格正效用要求均为正。",
+      "findingIndex": 3,
+      "disposition": "accepted-false-positive",
+      "reason": "最低/习惯是两种经济称谓的词语并列，不是除法或单位商。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/32/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer/0",
+      "valueSHA256": "940a83e175a39e5f974a64ee94a867b5492745ef442a277bb53a45f1bcac36ff",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "\\frac{1}{1-c}$，$k_T=-\\frac {c}{1-c}$，两者之和为1；当 $dG=dT$ 时 $dY=dG$。必须声明投资/利率闭合，不能混入同时固定实际货币的LM反馈。",
+      "findingIndex": 55,
+      "disposition": "accepted-false-positive",
+      "reason": "投资/利率闭合并列说明须明确投资如何随利率处理，没有计算两者的商。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks/0/requiredProducts/0",
+      "valueSHA256": "172eb6d6d0dc3df650e8ff9c94e0e19b76d66d1206a17996c645958696e3c09e",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "同一利率处世界G增加使S下降；沿新S/I得世界r*上升",
+      "findingIndex": 57,
+      "disposition": "accepted-false-positive",
+      "reason": "沿新S/I在此指世界储蓄供给与投资需求两条曲线共同清算，不是在计算储蓄除投资；其他同组真公式仍须TeX。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "pointer": "/members/114/framework/courseMainLine",
+      "valueSHA256": "3a91046e4c17b9c4bfaf2ea8c9d181c6ecb2736a0567f9c21a6ce4c4281cbee1",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "交叉模型中意愿储蓄与实现储蓄：先列固定I、固定G/T或题给简化的收入均衡，明确私人储蓄、国民储蓄的口径 → 同一收入下提高意愿储蓄使消费下降，计划支出减少，收入随乘数下调 → 用均衡S=I（或相应政府调整后的恒等式）证明实现储蓄不变，而非把储蓄曲线",
+      "findingIndex": 61,
+      "disposition": "accepted-false-positive",
+      "reason": "固定G/T在本节财政固定的叙述中并列政府购买与净税，不是在给出G除T；该字段另有真裸S=I。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "pointer": "/members/114/framework/mustDeliverInThisScope/1",
+      "valueSHA256": "3a1965a12b18708f966fa1eea26591acdf70c13cf4e8be3c207be3aa4f01266f",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "均衡收入调整与意愿/实现储蓄区分",
+      "findingIndex": 62,
+      "disposition": "accepted-false-positive",
+      "reason": "意愿/实现储蓄是两种储蓄口径的词语并列，没有运算。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/教师全量训练任务索引.json",
+      "pointer": "/members/114/framework/writtenAnswerOrder/0",
+      "valueSHA256": "9914c167d1014b401caefec80ef3f7d3471ad9b085f452d33433f091970be5ab",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "先列固定I、固定G/T或题给简化的收入均衡，明确私人储蓄、国民储蓄的口径。",
+      "findingIndex": 63,
+      "disposition": "accepted-false-positive",
+      "reason": "固定G/T并列固定财政参数G与T，没有商运算；将随索引新显示投影替代，不改原件。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/宏观课程实施候选.json",
+      "pointer": "/lessons/0/goals/0/teacherLanguage",
+      "valueSHA256": "d63c2c0753febe792fa24d67da3b97d11a712c64ead197ed3618b709313182ce",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": " 万元，年末有 \\(20+4=24\\) 万元。24是在年末这个时点数出的余额，叫存量；4是这一整年积累的净额，是期间流量。存量要写清“哪一天/哪一刻”，流量要写清“哪一月/哪一年”。因此某日货币余额和年末财富按时点说，工资与消费按一段时间累计说；一年储蓄只是财富的增加，不能漏掉期初已有的钱。\n\n### 接手\n\n讲完后只发当前登记的完整接手",
+      "findingIndex": 131,
+      "disposition": "accepted-false-positive",
+      "reason": "哪一天/哪一刻并列两种时点提问，不是数值除法或单位商。",
+      "mayWhitelistExactFinding": true
+    },
+    {
+      "file": "资料/教学备课/宏观课程实施候选.json",
+      "pointer": "/lessons/0/goals/0/teacherLanguage",
+      "valueSHA256": "d63c2c0753febe792fa24d67da3b97d11a712c64ead197ed3618b709313182ce",
+      "kind": "slash-in-prose-needs-division-unit-or-list-review",
+      "token": "/",
+      "context": "24\\) 万元。24是在年末这个时点数出的余额，叫存量；4是这一整年积累的净额，是期间流量。存量要写清“哪一天/哪一刻”，流量要写清“哪一月/哪一年”。因此某日货币余额和年末财富按时点说，工资与消费按一段时间累计说；一年储蓄只是财富的增加，不能漏掉期初已有的钱。\n\n### 接手\n\n讲完后只发当前登记的完整接手净题，收齐这一轮要求的稿，再按",
+      "findingIndex": 132,
+      "disposition": "accepted-false-positive",
+      "reason": "哪一月/哪一年并列两种期间长度提问，不是数值除法或单位商。",
+      "mayWhitelistExactFinding": true
+    }
+  ]
+}

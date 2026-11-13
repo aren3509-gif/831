@@ -1,0 +1,1493 @@
+{
+  "status": "作者候选；待C非作者内容/预算审，待S实际日期与成本来源绑定；未安装、未教学",
+  "scopeCount": 18,
+  "outputCount": 40,
+  "minutes": 97,
+  "trialPolicy": "试课只用于改教学并保留已见史，不抵扣正式教学、正式预算或建立正式基线。所有actual结果为空。",
+  "tasks": [
+    {
+      "id": "R5-PAPER-KEEP-2019-micro-1",
+      "parentId": "index-2019-micro-1",
+      "scopeIds": [
+        "index-2019-micro-1:scope-1",
+        "index-2019-micro-1:scope-2"
+      ],
+      "outputKeys": [
+        "index-2019-micro-1:scope-1:o1",
+        "index-2019-micro-1:scope-1:o2",
+        "index-2019-micro-1:scope-2:o1",
+        "index-2019-micro-1:scope-2:o2"
+      ],
+      "minutes": 9,
+      "budgetBreakdown": [
+        {
+          "action": "共同条件阅读",
+          "minutes": 1
+        },
+        {
+          "action": "两种技术分别重建成本下界与可达投入、相等价格分支",
+          "minutes": 5
+        },
+        {
+          "action": "逐输出核答",
+          "minutes": 2
+        },
+        {
+          "action": "必要订正及分层回收",
+          "minutes": 1
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "原首教只有单层 min 技术；本题必须分别判断先拼配方再替代、先替代再配方，不能以会一种单位成本授两问完整保持。",
+      "studentPrompt": "企业使用非负投入 $x_1,x_2,x_3$ 生产，价格为 $w_1,w_2,w_3$。分别求下列两种技术的成本函数，并说明相对价格相等与不等时的处理。① $y=\\min(x_1,2x_2)+x_3$；② $y=\\min(x_1+2x_2,x_3)$。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2019-micro-1:scope-1",
+          "givenConditions": [
+            "企业使用三种投入\\(x_{1}\\)、\\(x_{2}\\)、\\(x_{3}\\)生产，三种要素价格分别为\\(w_{1}\\)、\\(w_{2}\\)、\\(w_{3}\\)。两个分问为不同技术。"
+          ],
+          "scopeConditions": [
+            "y=min(x₁,2x₂)+x₃"
+          ],
+          "completeTask": "若该商品的生产函数为y=f(\\(x_{1}\\),\\(x_{2}\\),\\(x_{3}\\))=min(\\(x_{1}\\),\\(2x_{2}\\))+\\(x_{3}\\)，该企业的成本函数是多少",
+          "outputs": [
+            {
+              "key": "index-2019-micro-1:scope-1:o1",
+              "required": "技术min(x₁,2x₂)+x₃的成本函数"
+            },
+            {
+              "key": "index-2019-micro-1:scope-1:o2",
+              "required": "不同相对要素价格含相等情形的完整成本关系"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2019-micro-1:scope-2",
+          "givenConditions": [
+            "企业使用三种投入\\(x_{1}\\)、\\(x_{2}\\)、\\(x_{3}\\)生产，三种要素价格分别为\\(w_{1}\\)、\\(w_{2}\\)、\\(w_{3}\\)。两个分问为不同技术。"
+          ],
+          "scopeConditions": [
+            "y=min(x₁+2x₂,x₃)"
+          ],
+          "completeTask": "若该商品的生产函数为y=f(\\(x_{1}\\),\\(x_{2}\\),\\(x_{3}\\))=min(\\(x_{1}\\)+\\(2x_{2}\\),\\(x_{3}\\))，该企业的成本函数是多少",
+          "outputs": [
+            {
+              "key": "index-2019-micro-1:scope-2:o1",
+              "required": "技术min(x₁+2x₂,x₃)的成本函数"
+            },
+            {
+              "key": "index-2019-micro-1:scope-2:o2",
+              "required": "内层替代价格相等与不等时完整成本关系"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2019-micro-1:scope-1",
+          "outputs": [
+            {
+              "key": "index-2019-micro-1:scope-1:o1",
+              "required": "技术min(x₁,2x₂)+x₃的成本函数"
+            },
+            {
+              "key": "index-2019-micro-1:scope-1:o2",
+              "required": "不同相对要素价格含相等情形的完整成本关系"
+            }
+          ],
+          "orderedSteps": [
+            "先列正要素价格、y≥0；把min(x1,2x2)当一条固定配方工艺，生产1单位需x1=1、\\(x_{2}=\\frac{1}{2}\\)。",
+            "算该工艺单位成本\\(w_{1}+\\frac{w_{2}}{2}\\)，另一工艺x3单位成本w3，二者产出可相加。",
+            "取较便宜工艺得到\\(C=y \\min(w_{1}+\\frac{w_{2}}{2},w_{3})\\)；相等时任何两工艺产量组合都可。",
+            "从任意可行投入的成本给此下界，并构造达到它的投入；核固定配方不能只买其中一种投入。"
+          ],
+          "answerMarkdown": "采用条件：w1,w2,w3>0、y≥0、各投入非负（采用经济域）；生产至少目标y，自由处置允许，正价最优实际产量恰为y。\n\n先令t=min(x1,2x2)为配套通道产量，最便宜投入x1=t、\\(x_{2}=\\frac{t}{2}\\)、成本at；外层是t+x3≥y的两条线性替代通道。\n\n比较单位产量成本a与w3；同价时任意分配满足t+x3=y，不能断言只能角点。\n\n\\(C(w,y)=y \\min(w_{1}+\\frac{w_{2}}{2},w_{3})\\)。\n\n令\\(a=w_{1}+\\frac{w_{2}}{2}\\)。a<w3时\\((x_{1},x_{2},x_{3})=(y,\\frac{y}{2},0)\\)；a>w3时(0,0,y)；a=w3时所有\\((t,\\frac{t}{2},y−t)\\)，0≤t≤y，均最优。y0为全零。\n\n把每支配置代原min式；同价可混产但不得两通道各产y导致总产2y。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-1:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2019-micro-1:scope-2",
+          "outputs": [
+            {
+              "key": "index-2019-micro-1:scope-2:o1",
+              "required": "技术min(x₁+2x₂,x₃)的成本函数"
+            },
+            {
+              "key": "index-2019-micro-1:scope-2:o2",
+              "required": "内层替代价格相等与不等时完整成本关系"
+            }
+          ],
+          "orderedSteps": [
+            "先读min(x1+2x2,x3)：每单位产出同时要1单位复合投入与1单位x3，不能将x3当替代工艺。",
+            "比较复合投入单位成本w1和\\(\\frac{w_{2}}{2}\\)，选便宜者；等价时可混用满足x1+2x2=y。",
+            "加必需x3=y的成本，得\\(C=y[\\min(w_{1},\\frac{w_{2}}{2})+w_{3}]\\)。",
+            "检查两个min分量都达到y、过量投入可删；区分与上一问“固定配方后再替代”的不同括号位置。"
+          ],
+          "answerMarkdown": "采用条件：w1,w2,w3>0、y≥0、各投入非负（采用经济域）；生产至少目标y，自由处置允许，正价最优实际产量恰为y。\n\n外层min要求x3≥y且x1+2x2≥y；正价下最便宜x3=y。\n\n内层x1与2x2为替代产出，单位有效产出价格w1与\\(\\frac{w_{2}}{2}\\)，故比较后加上每单位必需x3成本w3。\n\n\\(C(w,y)=y[w_{3}+\\min(w_{1},\\frac{w_{2}}{2})]\\)。\n\n\\(w_{1}<\\frac{w_{2}}{2}\\)时(y,0,y)；\\(w_{1}>\\frac{w_{2}}{2}\\)时\\((0,\\frac{y}{2},y)\\)；相等时所有\\((x_{1},x_{2},x_{3})=(t,\\frac{y−t}{2},y)\\)，0≤t≤y。\n\n每种配置min(x1+2x2,x3)=y；相等时所有混配均最优。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-1:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2019-micro-2",
+      "parentId": "index-2019-micro-2",
+      "scopeIds": [
+        "index-2019-micro-2:scope-1"
+      ],
+      "outputKeys": [
+        "index-2019-micro-2:scope-1:o1",
+        "index-2019-micro-2:scope-1:o2",
+        "index-2019-micro-2:scope-1:o3"
+      ],
+      "minutes": 8,
+      "budgetBreakdown": [
+        {
+          "action": "读对象与采用条件",
+          "minutes": 0.5
+        },
+        {
+          "action": "定义乘子并完成一般效用下证明、边际含义及条件",
+          "minutes": 4.5
+        },
+        {
+          "action": "核等式依据与全部输出",
+          "minutes": 2
+        },
+        {
+          "action": "必要订正及回收",
+          "minutes": 1
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "课内具体 xy 消费例能核一例的乘子，不能代替一般效用下包络/预算链式证明；本次保一般证明完整。",
+      "studentPrompt": "消费者效用为可微的 $u(x)$，其中 $x$ 是 $n$ 维商品向量，预算为 $px=m$，$p$ 为价格向量、$m$ 为收入。原题忽略角点解。什么是货币的影子价格？结合效用最大化问题证明，并说明乘子、边际收入效用和最优值导数的关系及成立条件。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2019-micro-2:scope-1",
+          "givenConditions": [
+            "消费者效用u(x)，x是n维商品向量；u(x)可微。预算px=m，p为n商品价格向量，m为收入。题干明确忽略角点解的特殊情况。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "什么是货币的影子价格？……结合效用最大化问题，忽略角点解的特殊情况，给出影子价格的证明",
+          "outputs": [
+            {
+              "key": "index-2019-micro-2:scope-1:o1",
+              "required": "货币影子价格的含义"
+            },
+            {
+              "key": "index-2019-micro-2:scope-1:o2",
+              "required": "结合效用最大化的影子价格证明"
+            },
+            {
+              "key": "index-2019-micro-2:scope-1:o3",
+              "required": "乘子与边际收入效用/最优值导数关系及成立条件"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2019-micro-2:scope-1",
+          "outputs": [
+            {
+              "key": "index-2019-micro-2:scope-1:o1",
+              "required": "货币影子价格的含义"
+            },
+            {
+              "key": "index-2019-micro-2:scope-1:o2",
+              "required": "结合效用最大化的影子价格证明"
+            },
+            {
+              "key": "index-2019-micro-2:scope-1:o3",
+              "required": "乘子与边际收入效用/最优值导数关系及成立条件"
+            }
+          ],
+          "orderedSteps": [
+            "先列价格正、内点光滑最优、预算有效及最优值可微等条件，说明影子价格以\\(\\frac{\\text{效用}}{\\text{货币}}\\)计。",
+            "写L=u(x)+λ(m−p·x)，由FOC得u_xi=λp_i，预算p·x=m。",
+            "对V(m)=u(x*(m))求导，再用FOC和预算导数p·x_m=1，得到V_m=λ。",
+            "解释收入增加一小量时最优效用的边际变化率，ΔV≈λΔm；不把λ当任意增加1元的精确有限差。核λ依赖效用刻度，不是商品货币价格，不在未满足光滑条件时滥用导数。"
+          ],
+          "answerMarkdown": "货币影子价格是在价格和原效用刻度固定时，额外收入对最高效用的边际贡献V_m，单位为\\(\\frac{\\text{效用}}{\\text{货币}}\\)。采用正价格，在收入邻域存在对m可微的真正内点最优选择x*(p,m)；仅u可微并不自动保证需求可微。\n\n取L=u(x)+λ[m−Σp_i x_i]。内点最优的一阶必要条件u_i(x*)=λp_i与Σp_i x_i*=m。这里只沿真正最优解求导，不把任意驻点当全域最优。\n\n固定p对V=u(x*)用链式法则，\\(V_m=\\sum_i u_i(x^{*})\\frac{∂x_i^{*}}{∂m}\\)。又在邻域内预算成立，对m求导\\(\\sum_i p_i\\frac{∂x_i^{*}}{∂m}=1\\)。因此\\(V_m=λ\\sum_i p_i\\frac{∂x_i^{*}}{∂m}=λ\\)。\n\n这证明采用“收入减全部支出”的残差时乘子就是收入的边际效用，ΔV=λΔm+o(Δm)。此处是代入已有u_i的值，并未对λ再求导；效用变换或残差反号会改变乘子的数值或符号。仅原题等式预算与可微u不足以保证λ正，正值另需适当单调偏好条件。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-2:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2019-micro-3",
+      "parentId": "index-2019-micro-3",
+      "scopeIds": [
+        "index-2019-micro-3:scope-1",
+        "index-2019-micro-3:scope-2",
+        "index-2019-micro-3:scope-3"
+      ],
+      "outputKeys": [
+        "index-2019-micro-3:scope-1:o1",
+        "index-2019-micro-3:scope-1:o2",
+        "index-2019-micro-3:scope-2:o1",
+        "index-2019-micro-3:scope-2:o2",
+        "index-2019-micro-3:scope-2:o3",
+        "index-2019-micro-3:scope-2:o4",
+        "index-2019-micro-3:scope-3:o1",
+        "index-2019-micro-3:scope-3:o2"
+      ],
+      "minutes": 16,
+      "budgetBreakdown": [
+        {
+          "action": "读完整模型",
+          "minutes": 1
+        },
+        {
+          "action": "由常弹性与归一化重建需求",
+          "minutes": 3
+        },
+        {
+          "action": "价格产量与利润全局最大",
+          "minutes": 3
+        },
+        {
+          "action": "效率基准与无谓损失积分",
+          "minutes": 3
+        },
+        {
+          "action": "核三问全部输出及无穷积分边界",
+          "minutes": 4
+        },
+        {
+          "action": "必要订正与回收",
+          "minutes": 2
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "线性需求下的垄断例没有常弹性微分关系的积分/归一化及相应福利积分；原卷首作可验组合适配，完整保持需在原卷反馈后。",
+      "studentPrompt": "商品市场只有一个垄断者，成本 $C(q)=cq$，$c>0$。需求价格弹性恒为 $-\\varepsilon$，$\\varepsilon>1$；$P=1$ 时 $Q=1$。① 求需求函数并确定常数。② 求最优价格、最优产量和利润最大化决策，并给最大化依据。③ 求垄断造成的无谓损失，交代效率基准和福利差额的计算。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2019-micro-3:scope-1",
+          "givenConditions": [
+            "商品市场有一个垄断者，产出q时成本C(q)=cq，c>0。需求价格弹性为常数−ε，ε>1；价格P=1时需求Q=1。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "计算该垄断者的需求函数",
+          "outputs": [
+            {
+              "key": "index-2019-micro-3:scope-1:o1",
+              "required": "需求函数Q(P)"
+            },
+            {
+              "key": "index-2019-micro-3:scope-1:o2",
+              "required": "由P=1、Q=1确定积分常数"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2019-micro-3:scope-2",
+          "givenConditions": [
+            "商品市场有一个垄断者，产出q时成本C(q)=cq，c>0。需求价格弹性为常数−ε，ε>1；价格P=1时需求Q=1。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "计算该垄断者的最优价格和最优产量，并求垄断者利润最大化决策",
+          "outputs": [
+            {
+              "key": "index-2019-micro-3:scope-2:o1",
+              "required": "最优价格P*"
+            },
+            {
+              "key": "index-2019-micro-3:scope-2:o2",
+              "required": "最优产量Q*"
+            },
+            {
+              "key": "index-2019-micro-3:scope-2:o3",
+              "required": "利润最大化决策"
+            },
+            {
+              "key": "index-2019-micro-3:scope-2:o4",
+              "required": "证明所给决策确为最大而非仅驻点"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2019-micro-3:scope-3",
+          "givenConditions": [
+            "商品市场有一个垄断者，产出q时成本C(q)=cq，c>0。需求价格弹性为常数−ε，ε>1；价格P=1时需求Q=1。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "请计算垄断形成的额外损失（无谓损失）",
+          "outputs": [
+            {
+              "key": "index-2019-micro-3:scope-3:o1",
+              "required": "垄断造成的无谓损失"
+            },
+            {
+              "key": "index-2019-micro-3:scope-3:o2",
+              "required": "效率基准与福利差额的计算依据"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2019-micro-3:scope-1",
+          "outputs": [
+            {
+              "key": "index-2019-micro-3:scope-1:o1",
+              "required": "需求函数Q(P)"
+            },
+            {
+              "key": "index-2019-micro-3:scope-1:o2",
+              "required": "由P=1、Q=1确定积分常数"
+            }
+          ],
+          "orderedSteps": [
+            "原题ε>1是需求弹性的绝对值参数，带符号点弹性为\\((\\frac{dQ}{dP})(\\frac{P}{Q})=−ε\\)；先列P,Q>0，不把ε本身写成负导数比。",
+            "由\\((\\frac{dQ}{dP})(\\frac{P}{Q})=−ε\\)写\\(\\frac{dQ}{Q}=−ε \\frac{dP}{P}\\)，积分lnQ=−εlnP+C，保留常数。",
+            "代P=1、Q=1得C=0，所以Q=P^(−ε)，P>0且Q>0；ε>1为原给。",
+            "重新求导代回原弹性，同时核通过(1,1)且需求向下；不从一个弹性值擅定整条线性需求。"
+          ],
+          "answerMarkdown": "采用域与解释：P>0、Q≥0、c>0、ε>1；弹性原文−ε，正数ε是绝对值参数。令\\(k=\\frac{ε−1}{ε}∈(0,1)\\)。\n\n在P,Q>0，弹性定义\\((\\frac{P}{Q})\\frac{dQ}{dP}=−ε\\)给\\(\\frac{dQ}{Q}=−\\frac{εdP}{P}\\)。积分lnQ=−εlnP+C；P=Q=1使C=0。因此Q=P^(−ε)，反需求\\(P=Q^{−\\frac{1}{ε}}\\)。回代弹性与锚点均满足。\n\n边界与核验：P1对应Q1；\\(\\frac{d\\ln Q}{d\\ln P}=−ε\\)。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-3:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2019-micro-3:scope-2",
+          "outputs": [
+            {
+              "key": "index-2019-micro-3:scope-2:o1",
+              "required": "最优价格P*"
+            },
+            {
+              "key": "index-2019-micro-3:scope-2:o2",
+              "required": "最优产量Q*"
+            },
+            {
+              "key": "index-2019-micro-3:scope-2:o3",
+              "required": "利润最大化决策"
+            },
+            {
+              "key": "index-2019-micro-3:scope-2:o4",
+              "required": "证明所给决策确为最大而非仅驻点"
+            }
+          ],
+          "orderedSteps": [
+            "先用上一问已核Q(P)或P(Q)，列原成本与非负数量的有效域。",
+            "写π(Q)=P(Q)Q−C(Q)，求MR−MC=0的内点候选，交代为何可选择数量而非把P,Q独立选。",
+            "用二阶导/导数符号及边界比较确认全局最优，给Q*、对应P*及最大利润。",
+            "把P*,Q*回代原需求与成本；检查停产及远端利润，不能只报驻点即称利润最大决策。"
+          ],
+          "answerMarkdown": "采用域与解释：P>0、Q≥0、c>0、ε>1；弹性原文−ε，正数ε是绝对值参数。令\\(k=\\frac{ε−1}{ε}∈(0,1)\\)。\n\n令\\(k=\\frac{ε−1}{ε}∈(0,1)\\)。反需求给利润π(Q)=Q^k−cQ。π′=kQ^(k−1)−c，π″=k(k−1)Q^(k−2)<0。解π′=0得\\(Q^{*}=(\\frac{k}{c})^ε\\)，\\(P^{*}=\\frac{c}{k}\\)。\n\nπ(0)=0，Q→∞时π→−∞，唯一正驻点是全局最大。利润\\(π^{*}=c^{1−ε}k^{ε−1}(1−k)=c^{1−ε}\\frac{k^{ε−1}}{ε}>0\\)。P*>c，Qc=c^(−ε)>Q*，数量方向一致。\n\n边界与核验：P*>c且Q*<Qc=c^(−ε)；利润按(P*−c)Q*复算。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-3:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2019-micro-3:scope-3",
+          "outputs": [
+            {
+              "key": "index-2019-micro-3:scope-3:o1",
+              "required": "垄断造成的无谓损失"
+            },
+            {
+              "key": "index-2019-micro-3:scope-3:o2",
+              "required": "效率基准与福利差额的计算依据"
+            }
+          ],
+          "orderedSteps": [
+            "先列同一需求、边际成本及垄断Qm，社会效率数量Qc由P(Qc)=MC(Qc)确定并核可行。",
+            "按边际支付意愿减社会边际成本写∫[Qm,Qc](P(Q)−MC(Q))dQ。",
+            "代原函数逐步计算无谓损失；若用总剩余差，消费者与生产者剩余保持同一基准。",
+            "核积分区间方向和非负性；利润转移不是全部社会损失，固定成本不在边际面积里重复扣。"
+          ],
+          "answerMarkdown": "采用域与解释：P>0、Q≥0、c>0、ε>1；弹性原文−ε，正数ε是绝对值参数。令\\(k=\\frac{ε−1}{ε}∈(0,1)\\)。\n\n效率条件P(Qc)=c给Qc=c^(−ε)，垄断\\(Q^{*}=[\\frac{ε−1}{εc}]^ε\\)。令\\(k=\\frac{ε−1}{ε}\\)，无谓损失\\(\\mathrm{DWL}=\\int_{Q^{*}}^{Q_c}(Q^{−\\frac{1}{ε}}−c)dQ=[\\frac{Q^k}{k}−cQ]_{Q^{*}}^{Q_c}\\)。\n\n分别代上下限：Qc^k=c^(1−ε)，Q*^k=k^(ε−1)c^(1−ε)，cQ*=k^εc^(1−ε)。故\\(\\mathrm{DWL}=c^{1−ε}(\\frac{1−k^{ε−1}}{k}−1+k^ε)>0\\)。被积函数区间内非负且非恒零；ε=2,c=1时为\\(\\frac{1}{4}\\)。需求非线性不能用三角形代替积分；消费者与厂商间转移不属于无谓损失。\n\n边界与核验：被积函数在[Q*,Qc]非负且非零，DWL>0；ε2,c1给Qc1、Q*.25、DWL.25。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-3:scope-3",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2019-micro-4",
+      "parentId": "index-2019-micro-4",
+      "scopeIds": [
+        "index-2019-micro-4:scope-1",
+        "index-2019-micro-4:scope-2"
+      ],
+      "outputKeys": [
+        "index-2019-micro-4:scope-1:o1",
+        "index-2019-micro-4:scope-1:o2",
+        "index-2019-micro-4:scope-1:o3",
+        "index-2019-micro-4:scope-2:o1",
+        "index-2019-micro-4:scope-2:o2",
+        "index-2019-micro-4:scope-2:o3"
+      ],
+      "minutes": 13,
+      "budgetBreakdown": [
+        {
+          "action": "共同条件阅读",
+          "minutes": 1
+        },
+        {
+          "action": "私人联合最优及可行域",
+          "minutes": 3
+        },
+        {
+          "action": "社会目标与联合最优",
+          "minutes": 3
+        },
+        {
+          "action": "全局最优与边界依据",
+          "minutes": 2
+        },
+        {
+          "action": "核全部产量质量及目标差异",
+          "minutes": 3
+        },
+        {
+          "action": "必要订正与回收",
+          "minutes": 1
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "广告提高需求的私人例未独立交社会质量目标；不能凭同为二维选择当已具两问完整基线。",
+      "studentPrompt": "垄断市场反需求为 $p(q,m)=(2-q)m$，$q$ 为需求量，$m$ 为质量，成本 $c(q,m)=m^2$。① 求垄断者的最优产量和最优质量。② 求社会最优产量和最优质量。两问均说明目标、联合最优和可行边界的依据。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2019-micro-4:scope-1",
+          "givenConditions": [
+            "垄断市场的反需求p(q,m)=(2−q)m；q为需求量，m为质量。成本c(q,m)=\\(m^{2}\\)。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "请计算该垄断者提供的最优产量和最优质量",
+          "outputs": [
+            {
+              "key": "index-2019-micro-4:scope-1:o1",
+              "required": "垄断最优产量q"
+            },
+            {
+              "key": "index-2019-micro-4:scope-1:o2",
+              "required": "垄断最优质量m"
+            },
+            {
+              "key": "index-2019-micro-4:scope-1:o3",
+              "required": "联合最大化及可行边界依据"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2019-micro-4:scope-2",
+          "givenConditions": [
+            "垄断市场的反需求p(q,m)=(2−q)m；q为需求量，m为质量。成本c(q,m)=\\(m^{2}\\)。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "求社会最优产量和最优质量",
+          "outputs": [
+            {
+              "key": "index-2019-micro-4:scope-2:o1",
+              "required": "社会最优产量q"
+            },
+            {
+              "key": "index-2019-micro-4:scope-2:o2",
+              "required": "社会最优质量m"
+            },
+            {
+              "key": "index-2019-micro-4:scope-2:o3",
+              "required": "社会目标及联合最优依据"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2019-micro-4:scope-1",
+          "outputs": [
+            {
+              "key": "index-2019-micro-4:scope-1:o1",
+              "required": "垄断最优产量q"
+            },
+            {
+              "key": "index-2019-micro-4:scope-1:o2",
+              "required": "垄断最优质量m"
+            },
+            {
+              "key": "index-2019-micro-4:scope-1:o3",
+              "required": "联合最大化及可行边界依据"
+            }
+          ],
+          "orderedSteps": [
+            "按原非负数量和质量域写企业完整利润，不能以收入替社会总收益。",
+            "固定q对m求导，核二阶导为负及m=0边界，得到条件最优质量。",
+            "代回约化一维目标，用导数符号与合法边界核全域最优，再还原产量和质量。",
+            "回代原目标与可行域；分别凹或两个驻点本身不代替联合最优证明。"
+          ],
+          "answerMarkdown": "采用经济域 \\(q,m\\ge0\\)；若要求质量为正时价格非负，则 \\(0\\le q\\le2\\)，所得解相同。企业利润为\n\\[\n\\pi(q,m)=q(2-q)m-m^2。\n\\]\n固定 \\(q\\)，\\(\\pi_m=q(2-q)-2m\\)、\\(\\pi_{mm}=-2<0\\)。故在 \\(m\\ge0\\) 上最佳质量为 \\(m(q)=\\frac{[q(2-q)]_+}{2}\\)，其中 \\([v]_+=\\max\\{v,0\\}\\)。\\(0\\le q\\le2\\) 时约化利润及导数为\n\\[\n\\widehat\\pi(q)=\\frac{[q(2-q)]^2}{4}，\\qquad \\widehat\\pi'(q)=q(2-q)(1-q)。\n\\]\n它在 \\((0,1)\\) 正、\\((1,2)\\) 负，两端利润0；\\(q>2\\) 时最佳质量为0、利润0。因此全经济域唯一正最大值在\n\\[\nq_M=1，\\qquad m_M=\\frac{1}{2}，\\qquad\\pi_M=\\frac{1}{4}。\n\\]\n每个 \\(q\\) 已求全部非负质量的最大，再对所有 \\(q\\) 比较，故为联合全域最优。回验 \\(p=\\frac{1}{2}\\)，收入 \\(\\frac{1}{2}\\)、成本 \\(\\frac{1}{4}\\)，利润 \\(\\frac{1}{4}\\)。\n\n得分要点（非官方）：质量与数量共同选择、条件质量最优、约化导数符号、边界、两最优值。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-4:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56",
+            "R12HistoricalBeforeRewrite": {
+              "sourceSHA256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+            }
+          },
+          "R12HistoricalBeforeRewrite": {
+            "answerMarkdown": "采用域与解释：q≥0、m≥0（采用经济域）；m>0时若要求非负反需求则q≤2，最优恰在此域，结果不变。没有额外质量下限。\n\n先按质量m配方消元，再在一维产量找最大，避免只查联合FOC。\n\nqM=1。\n\nmM=1/2，利润1/4。\n\n令h(q)=q(2−q)。π=mh−m²；对固定q，最优m=max(h,0)/2，最大利润[h_+]²/4。h≤1且唯一在q1取1，故联合全域唯一正最优为(1,1/2)，所有m0边界仅0利润。\n\n配方π=−[m−h(q)/2]²+h(q)²/4；h(q)=1−(q−1)²≤1。若h≤0且m≥0则最大为0；若h>0最大为h²/4≤1/4，仅q=1,m=1/2取等。\n\n边界与核验：代p=(2−1)/2=1/2、收入1/2、质量成本1/4；q0与m0无更高利润。",
+            "orderedSteps": [
+              "先列q,m非负及原需求/成本有效域，写同一利润π(q,m)，说明质量同时影响愿付价格和成本。",
+              "先固定q对m配方或求严格凹的条件最优m(q)，把边界m=0一起核查。",
+              "代回成为单变量q问题，用平方或导数符号证明全局最大，再还原qM,mM。",
+              "代两条原一阶条件与边界利润，检价格、数量、质量可行；分别单独最大化两个变量不能代替联合最优。"
+            ]
+          }
+        },
+        {
+          "scopeId": "index-2019-micro-4:scope-2",
+          "outputs": [
+            {
+              "key": "index-2019-micro-4:scope-2:o1",
+              "required": "社会最优产量q"
+            },
+            {
+              "key": "index-2019-micro-4:scope-2:o2",
+              "required": "社会最优质量m"
+            },
+            {
+              "key": "index-2019-micro-4:scope-2:o3",
+              "required": "社会目标及联合最优依据"
+            }
+          ],
+          "orderedSteps": [
+            "按原非负数量和质量域写社会总愿付积分减完整成本，不能用企业销售收入代替。",
+            "固定q对m求导，核二阶导为负及m=0边界，得到条件最优质量。",
+            "代回约化一维目标，用导数符号与合法边界核全域最优，再还原产量和质量。",
+            "回代原目标与可行域；分别凹或两个驻点本身不代替联合最优证明。"
+          ],
+          "answerMarkdown": "采用经济域 \\(q,m\\ge0\\)。社会总剩余为\n\\[\nW(q,m)=\\int_0^q(2-z)m\\,dz-m^2\n=\\left(2q-\\frac{q^2}{2}\\right)m-m^2。\n\\]\n记 \\(h(q)=2q-\\frac{q^2}{2}\\)。固定 \\(q\\)，\\(W_m=h(q)-2m\\)、\\(W_{mm}=-2<0\\)，故最佳质量为 \\(m(q)=\\frac{[h(q)]_+}{2}\\)。\\(0\\le q\\le4\\) 时 \\(h\\ge0\\)，约化目标及导数为\n\\[\n\\widehat W(q)=\\frac{h(q)^2}{4}，\\qquad\\widehat W'(q)=\\frac{h(q)}{2}(2-q)。\n\\]\n它在 \\((0,2)\\) 正、\\((2,4)\\) 负；\\(q=0,4\\) 和 \\(q>4\\) 的最高值为0。因此联合全域唯一正最优为\n\\[\nq_S=2，\\qquad m_S=1，\\qquad W_S=1。\n\\]\n若采用非负价格域 \\(q\\le2\\)，目标在该域递增至同一个端点解。回验 \\(p(2,1)=0\\)，总愿付为2，质量成本1，总剩余1；末单位价格为0不表示总剩余为0。\n\n得分要点（非官方）：总愿付积分、质量条件最优、产量全域比较、两最优值及经济域。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-micro-4:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56",
+            "R12HistoricalBeforeRewrite": {
+              "sourceSHA256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+            }
+          },
+          "R12HistoricalBeforeRewrite": {
+            "answerMarkdown": "采用域与解释：q≥0、m≥0（采用经济域）；m>0时若要求非负反需求则q≤2，最优恰在此域，结果不变。没有额外质量下限。\n\n社会总受益先积分，不能套企业收入(2−q)mq；随后按与第(1)问相同配方法给联合全局证明。\n\nqS=2。\n\nmS=1，社会总剩余1。\n\nW=∫0^q(2−z)m dz−m²=m(2q−q²/2)−m²。令hS=2q−q²/2≤2，固定q最优m=max(hS,0)/2，故最大W=hS_+²/4≤1，唯一正最大在q2,m1。\n\n社会总受益∫₀^q(2−z)m dz=m(2q−q²/2)。h_S=2−(q−2)²/2≤2；同样对m配方，正部上界h_S+²/4≤1，仅q=2,m=1取等。\n\n边界与核验：最优末单位愿付p(2,1)=0，与不随q增加的总质量成本m²的边际生产成本0一致；不把末单位价格0误判社会效用0。",
+            "orderedSteps": [
+              "用原逆需求对数量积分写总支付意愿，再扣完整生产/质量成本；消费者支付不是社会成本。",
+              "固定q先优化m，以配方给条件最优m(q)与全局上界，检查非负边界。",
+              "代回优化q，给qS,mS，并由约化目标的最大化证明确为联合全局解。",
+              "把候选代回原社会边际条件，检查总剩余优于边界；不要直接套垄断MR=MC替代社会MB=MC。"
+            ]
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2019-macro-2",
+      "parentId": "index-2019-macro-2",
+      "scopeIds": [
+        "index-2019-macro-2:scope-2",
+        "index-2019-macro-2:scope-3"
+      ],
+      "outputKeys": [
+        "index-2019-macro-2:scope-2:o1",
+        "index-2019-macro-2:scope-2:o2",
+        "index-2019-macro-2:scope-2:o3",
+        "index-2019-macro-2:scope-2:o4",
+        "index-2019-macro-2:scope-3:o1",
+        "index-2019-macro-2:scope-3:o2",
+        "index-2019-macro-2:scope-3:o3",
+        "index-2019-macro-2:scope-3:o4"
+      ],
+      "minutes": 8,
+      "budgetBreakdown": [
+        {
+          "action": "读相同政策和两种供给设定",
+          "minutes": 1
+        },
+        {
+          "action": "共同需求移动依据",
+          "minutes": 1
+        },
+        {
+          "action": "古典制完整传导、Y/P/AD",
+          "minutes": 2
+        },
+        {
+          "action": "极端凯恩斯制完整传导、Y/P/AD",
+          "minutes": 2
+        },
+        {
+          "action": "核两模型闭合与全部输出",
+          "minutes": 1.5
+        },
+        {
+          "action": "局部订正",
+          "minutes": 0.5
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "交叉乘数或增M的IS-LM题不含两种供给闭合下等量财政的完整终局；两问可共享政策与需求移动，不能共享两种不同供给结论。",
+      "studentPrompt": "三部门封闭经济中，政府购买支出与税收等量增加。分别在古典情形和极端凯恩斯情形下，分析该政策对总需求、产出水平和价格的影响，并说明政策传导机制及采用的模型条件。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2019-macro-2:scope-2",
+          "givenConditions": [
+            "三部门封闭经济，政府购买支出和税收等量增加。"
+          ],
+          "scopeConditions": [
+            "古典情形；政府增支与增税等量"
+          ],
+          "completeTask": "在古典情况下，请分析该政策对总需求、产出水平和价格的影响",
+          "outputs": [
+            {
+              "key": "index-2019-macro-2:scope-2:o1",
+              "required": "古典情形总需求变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-2:o2",
+              "required": "古典情形产出变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-2:o3",
+              "required": "古典情形价格变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-2:o4",
+              "required": "政策到各结果的传导机制"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2019-macro-2:scope-3",
+          "givenConditions": [
+            "三部门封闭经济，政府购买支出和税收等量增加。"
+          ],
+          "scopeConditions": [
+            "极端凯恩斯情形；政府增支与增税等量"
+          ],
+          "completeTask": "在极端凯恩斯情形下，请分析该政策对总需求、产出水平和价格的影响",
+          "outputs": [
+            {
+              "key": "index-2019-macro-2:scope-3:o1",
+              "required": "极端凯恩斯情形总需求变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-3:o2",
+              "required": "极端凯恩斯情形产出变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-3:o3",
+              "required": "极端凯恩斯情形价格变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-3:o4",
+              "required": "政策到各结果的传导机制"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2019-macro-2:scope-2",
+          "outputs": [
+            {
+              "key": "index-2019-macro-2:scope-2:o1",
+              "required": "古典情形总需求变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-2:o2",
+              "required": "古典情形产出变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-2:o3",
+              "required": "古典情形价格变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-2:o4",
+              "required": "政策到各结果的传导机制"
+            }
+          ],
+          "orderedSteps": [
+            "先列原dG=dT=h>0，采用M固定、常规IS—LM与古典Y=Ybar；C′∈(0,1)、I_r<0、L_Y>0、L_r<0。",
+            "固定P先联立IS与LM，净财政支出(1−c)h使需求产出增加，故AD右移。",
+            "最终dY=0，IS给\\(dr=−(1−c)\\frac{h}{I_r}>0\\)；LM给\\(−M \\frac{dP}{P^{2}}=L_r dr<0\\)，故P上升。",
+            "交齐AD右移、Y不变、P升；核投资下降恰抵消净财政需求。不能另加固定V的MV=PY与固定M,Y同时钉死P。"
+          ],
+          "answerMarkdown": "采用古典垂直总供给Y=Ȳ，固定名义货币M、价格可调；需求侧为常规IS–LM，0<c<1，I_r<0，L_Y>0，L_r<0。令dG=dT=h>0。固定价格先联立(1−c)dY=I_r dr+(1−c)h与0=L_Y dY+L_r dr，得到\\(dY=(1−c)\\frac{h}{(1−c)+I_r \\frac{L_Y}{L_r}}>0\\)，故AD右移。\n\n最终古典供给固定dY=0，IS要求0=I_r dr+(1−c)h，所以\\(dr=−(1−c)\\frac{h}{I_r}>0\\)。货币出清微分为\\(−M \\frac{dP}{P^{2}}=L_r dr<0\\)，故dP>0。结果是总需求曲线右移、均衡产出不变、价格上升。\n\n经济过程：增购超过增税造成的消费减少，先推动需求；充分就业阻止产出持续增加，价格上涨降低实际余额并推高利率，投资下降(1−c)h，恰好抵消净财政需求。若另设V固定的MV=PY、同时固定M和Y，价格被钉死，不能兼用此处常规AD右移闭合。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-macro-2:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2019-macro-2:scope-3",
+          "outputs": [
+            {
+              "key": "index-2019-macro-2:scope-3:o1",
+              "required": "极端凯恩斯情形总需求变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-3:o2",
+              "required": "极端凯恩斯情形产出变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-3:o3",
+              "required": "极端凯恩斯情形价格变化"
+            },
+            {
+              "key": "index-2019-macro-2:scope-3:o4",
+              "required": "政策到各结果的传导机制"
+            }
+          ],
+          "orderedSteps": [
+            "先列dG=dT=h>0，采用极端凯恩斯水平AS、闲置产能及0<c<1；水平AS不自动意味着水平LM。",
+            "固定收入时净自主需求增(1−c)h，AD右移，沿水平AS得到Y上升、P不变。",
+            "固定利率时dY=h；若固定M且上倾LM，则\\(dY=(1−c)\\frac{h}{1−c+\\frac{I_r L_Y}{L_r}}\\)，严格介于0与h。",
+            "分别回代IS、LM检利率挤出和产能边界；共同定性结论保持，精确乘数1只在无挤出闭合成立。"
+          ],
+          "answerMarkdown": "采用极端凯恩斯水平总供给P=P̄，经济尚未触及充分就业上限，0<c<1。令dG=dT=h>0；固定收入时净自主需求增加h−ch=(1−c)h>0，因此AD右移，均衡沿水平AS移动，Y上升而P不变。\n\n若再采用固定利率或外生投资，则(1−c)dY=(1−c)h，得dY=h。若采用固定M与上倾LM，令I_r<0、L_Y>0、L_r<0：0=L_YdY+L_rdr，联立IS得\\(dY=(1−c)\\frac{h}{(1−c)+\\frac{I_r L_Y}{L_r}}\\)，故0<dY<h。\n\n两个闭合的共同结论为产出增加、价格不变；精确乘数1需要额外无利率挤出条件。水平AS并不自动意味着水平LM，也不证明AD垂直。净财政需求推动企业动用闲置产能，支出增加通过收入消费反馈扩大产量；达到供给上限后须改用相应AS段。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-macro-2:scope-3",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2023-micro-1",
+      "parentId": "index-2023-micro-1",
+      "scopeIds": [
+        "index-2023-micro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2023-micro-1:scope-1:o1"
+      ],
+      "minutes": 6,
+      "budgetBreakdown": [
+        {
+          "action": "读原效用和价格收入",
+          "minutes": 0.5
+        },
+        {
+          "action": "配方等效成本关系",
+          "minutes": 1
+        },
+        {
+          "action": "全局最优选择及原效用值",
+          "minutes": 2
+        },
+        {
+          "action": "写原刻度V及域",
+          "minutes": 0.5
+        },
+        {
+          "action": "核价格、收入与原刻度",
+          "minutes": 1.5
+        },
+        {
+          "action": "局部订正",
+          "minutes": 0.5
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "已教带上界且固定平方根权重的例题是必要模块；原问一般权重/无该上界的全局V是组合适配，反馈后才有本原问完整保持基线。",
+      "studentPrompt": "消费者效用为 $U(x,y,z)=x^\\alpha(\\min\\{y,z\\})^{1-\\alpha}$，$\\alpha\\in(0,1)$；三种商品价格分别为 $P_x,P_y,P_z$，收入为 $m$。求保持原效用刻度的间接效用函数 $V(P_x,P_y,P_z,m)$，交代采用的价格、收入和消费域。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2023-micro-1:scope-1",
+          "givenConditions": [
+            "某消费者效用函数U(x,y,z)=x^α(min{y,z})^(1−α)，α∈(0,1)。",
+            "x、y、z为三种商品，价格分别为P_x、P_y、P_z；该消费者收入为m。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "求该消费者的间接效用函数。",
+          "outputs": [
+            {
+              "key": "index-2023-micro-1:scope-1:o1",
+              "required": "消费者的间接效用函数V(P_x,P_y,P_z,m)，保持题给U的原效用刻度"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2023-micro-1:scope-1",
+          "outputs": [
+            {
+              "key": "index-2023-micro-1:scope-1:o1",
+              "required": "消费者的间接效用函数V(P_x,P_y,P_z,m)，保持题给U的原效用刻度"
+            }
+          ],
+          "orderedSteps": [
+            "先列0<α<1、三价正、m≥0，令t=min(y,z)；实现t最低费用为(P_y+P_z)t，最优不浪费配方投入。",
+            "设两用途支出s=P_xx、q=(P_y+P_z)t，明确K=α^α(1−α)^(1−α)/[P_x^α(P_y+P_z)^(1−α)]；将原U写成K(s/α)^α(q/(1−α))^(1−α)。",
+            "加权AM—GM给U≤K(s+q)≤Km，等号要求s=αm、q=(1−α)m；还原x*,y*=z*。",
+            "代原U给V=α^α(1−α)^(1−α)m/[P_x^α(P_y+P_z)^(1−α)]；核预算、配方相等及m=0全零，不另引导数/对数法作必学。"
+          ],
+          "answerMarkdown": "先列0<α<1、P_x,P_y,P_z>0、m≥0及非负可分消费。令t=min(y,z)。实现给定t至少需要y,z都不小于t，最小开支为(P_y+P_z)t，在y=z=t达到；过量的配方投入不增加效用且价格正，因此可先删掉。原问题等价于最大化x^α t^(1−α)，满足P_xx+(P_y+P_z)t≤m。\n\nm>0时设两用途开支s=P_xx、q=(P_y+P_z)t，令\nK=(α/P_x)^α[(1−α)/(P_y+P_z)]^(1−α)>0。\n原效用写为U=K(s/α)^α[q/(1−α)]^(1−α)。由加权AM—GM，\nU≤K[α(s/α)+(1−α)(q/(1−α))]=K(s+q)≤Km。\n第一步等号需s/α=q/(1−α)，第二步需s+q=m，故唯一正开支解为s*=αm、q*=(1−α)m。\n\n还原三种原数量：\nx*=αm/P_x，y*=z*=(1−α)m/(P_y+P_z)。\n代回题给原效用得到\nV(P_x,P_y,P_z,m)=α^α(1−α)^(1−α)m/[P_x^α(P_y+P_z)^(1−α)]。\n\n回验：三项开支合为m、两配方量相等、候选达到已证全域上界；因此不靠驻点猜最大。m=0时正价预算只允许全零，V=0。没有把U改成对数后忘记还原原刻度。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-1:scope-1",
+            "sourceSHA256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2023-micro-2",
+      "parentId": "index-2023-micro-2",
+      "scopeIds": [
+        "index-2023-micro-2:scope-1",
+        "index-2023-micro-2:scope-2"
+      ],
+      "outputKeys": [
+        "index-2023-micro-2:scope-1:o1",
+        "index-2023-micro-2:scope-2:o1",
+        "index-2023-micro-2:scope-2:o2"
+      ],
+      "minutes": 8,
+      "budgetBreakdown": [
+        {
+          "action": "读政府目标与补贴口径",
+          "minutes": 0.5
+        },
+        {
+          "action": "一般最优条件与弹性关系证明",
+          "minutes": 3
+        },
+        {
+          "action": "一次性补贴对完整argmax集合的作用",
+          "minutes": 1.5
+        },
+        {
+          "action": "核两问条件、符号和经济解释",
+          "minutes": 2
+        },
+        {
+          "action": "必要订正及回收",
+          "minutes": 1
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "数值工厂边际成本定价例不等于一般弹性等式证明；固定补贴需完整最优集合不变证明，不只口述不改MC。",
+      "studentPrompt": "政府希望用补贴改变垄断配置的不良影响，使消费者的商品总价值与总成本的差额最大化。企业享受每单位价格补贴 $s$，竞争价格为 $p$；$e$ 为需求对价格的弹性。① 证明 $\\frac{s}{p}=-\\frac{1}{e}$。② 一次性补贴能否达到题给政府目标，为什么？",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2023-micro-2:scope-1",
+          "givenConditions": [
+            "政府想通过补贴的方式改变垄断配置的不良影响。",
+            "假设企业享受每单位价格补贴s，竞争价格为p。",
+            "政府目标是通过补贴使得消费者的商品总价值与总成本的差额最大化。"
+          ],
+          "scopeConditions": [
+            "e为需求对价格的弹性。"
+          ],
+          "completeTask": "证明s/p=−1/e，e为需求对价格的弹性。",
+          "outputs": [
+            {
+              "key": "index-2023-micro-2:scope-1:o1",
+              "required": "证明s/p=−1/e"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2023-micro-2:scope-2",
+          "givenConditions": [
+            "政府想通过补贴的方式改变垄断配置的不良影响。",
+            "假设企业享受每单位价格补贴s，竞争价格为p。",
+            "政府目标是通过补贴使得消费者的商品总价值与总成本的差额最大化。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "一次性补贴是否能够达到政府的目标？为什么？",
+          "outputs": [
+            {
+              "key": "index-2023-micro-2:scope-2:o1",
+              "required": "判断一次性补贴是否能够达到题给政府目标"
+            },
+            {
+              "key": "index-2023-micro-2:scope-2:o2",
+              "required": "解释上述判断的原因"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2023-micro-2:scope-1",
+          "outputs": [
+            {
+              "key": "index-2023-micro-2:scope-1:o1",
+              "required": "证明s/p=−1/e"
+            }
+          ],
+          "orderedSteps": [
+            "先定义消费者支付价p、单位补贴s、带符号需求弹性e<0，采用正产量内点且需求可微。",
+            "企业利润一阶条件为MR+s=MC；政府目标产量满足p=MC。",
+            "在同一目标点相减得s=p−MR=−q p′，再用\\(e=(\\frac{dq}{dp})(\\frac{p}{q})\\)化为\\(\\frac{s}{p}=−\\frac{1}{e}\\)。",
+            "核e非零、符号使s>0；若边界或多峰仍须核实际全局最佳反应，不能把局部等式当所有模型充分条件。"
+          ],
+          "answerMarkdown": "设逆需求P(Q)，成本C(Q)。采用正、可微内点目标Q_e，P′(Q_e)<0且可局部反解需求。政府目标W=\\(\\int_{0}^Q\\) P(z)dz−C(Q)，内点条件P(Q_e)=C′(Q_e)=p。\n\n单位补贴s为常数时，企业利润Π=P(Q)Q−C(Q)+sQ；其内点条件P+QP′−C′+s=0。要求同一Q_e为最优候选，代入P=C′得s=−Q_eP′(Q_e)。\n\n有符号价格弹性\\(e=(\\frac{dQ}{dP})(\\frac{P}{Q})=\\frac{P}{QP′}<0\\)，所以\\(\\frac{1}{e}=\\frac{QP′}{P}\\)。除以目标价格p>0，得到\\(\\frac{s}{p}=−\\frac{Q_e P′}{p}=−\\frac{1}{e}>0\\)。若用正绝对值弹性ε=−e，则等价写\\(\\frac{s}{p}=\\frac{1}{ε}\\)。\n\n这是内点必要的纠偏补贴关系。要保证全域实施，还须政府目标与补贴后企业利润的全域最优条件，例如相应凹性和可达性；仅有题中一般函数不能把FOC自动升级为全球实现。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-2:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2023-micro-2:scope-2",
+          "outputs": [
+            {
+              "key": "index-2023-micro-2:scope-2:o1",
+              "required": "判断一次性补贴是否能够达到题给政府目标"
+            },
+            {
+              "key": "index-2023-micro-2:scope-2:o2",
+              "required": "解释上述判断的原因"
+            }
+          ],
+          "orderedSteps": [
+            "先定义补贴为与产量无关的固定金额，区分每单位补贴与按是否经营给付。",
+            "写Π_F(Q)=P(Q)Q−C(Q)+F；任意两可行产量的利润差Π_F(Q_a)−Π_F(Q_b)=Π_0(Q_a)−Π_0(Q_b)。",
+            "全部产量排序与整个最优产量集合保持不变，无须假设唯一或可微；原正产垄断的P−MR楔子仍在，一般不能靠此纠正限产。",
+            "核纯固定项没有改变可行集或是否给付的规则；进入、存续、融资约束或与产量挂钩是另机制，多重最优本身不能使纯固定项改变argmax集合。"
+          ],
+          "answerMarkdown": "设纯一次性补贴F与产量无关，企业经营利润变为Π_F(Q)=P(Q)Q−C(Q)+F。任意两个可行产量Q_a,Q_b满足Π_F(Q_a)−Π_F(Q_b)=\\(Π_{0}\\)(Q_a)−\\(Π_{0}\\)(Q_b)，所以全部产量排序及最优产量集合不变，这比仅检查FOC更强。\n\n已有正产垄断通常在MR=MC处选量，而效率要求P=MC；纯固定额F不改变边际收益，不能填补P−MR，因此一般不能纠正原有的限产扭曲。若原配置已有效，则无须它纠偏；若补贴改变进入或存续、受融资约束可行集，或与产量挂钩，则属于另一机制，不能说任何一次性补贴都没有政策效果。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-2:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2023-micro-3",
+      "parentId": "index-2023-micro-3",
+      "scopeIds": [
+        "index-2023-micro-3:scope-1",
+        "index-2023-micro-3:scope-2"
+      ],
+      "outputKeys": [
+        "index-2023-micro-3:scope-1:o1",
+        "index-2023-micro-3:scope-2:o1"
+      ],
+      "minutes": 6,
+      "budgetBreakdown": [
+        {
+          "action": "读停止规则和收益",
+          "minutes": 0.5
+        },
+        {
+          "action": "两项级数及有限性判断",
+          "minutes": 3
+        },
+        {
+          "action": "核概率、期望与原效用",
+          "minutes": 1.5
+        },
+        {
+          "action": "必要订正与回收",
+          "minutes": 1
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "有限彩票和级数工具只能给组成能力；原卷是首次把停止概率、无穷收益和对数效用合成，不能先授完整原问保持。",
+      "studentPrompt": "连续抛一枚正反面概率各为 $\\frac12$ 的硬币，第一次出现正面即结束。若第 $n$ 次才首次出现正面，获得 $2^n$ 元。① 求赌局的期望收益，说明是否有限。② 当 $u(x)=\\ln x$ 时，求赌局的期望效用。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2023-micro-3:scope-1",
+          "givenConditions": [
+            "赌局抛硬币，出现正面即结束；如果第n次才首次出现正面，则获得2^n元。",
+            "正反面概率均为0.5。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "求赌局的期望收益",
+          "outputs": [
+            {
+              "key": "index-2023-micro-3:scope-1:o1",
+              "required": "赌局的期望收益（包括是否有限的结论）"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2023-micro-3:scope-2",
+          "givenConditions": [
+            "赌局抛硬币，出现正面即结束；如果第n次才首次出现正面，则获得2^n元。",
+            "正反面概率均为0.5。"
+          ],
+          "scopeConditions": [
+            "效用函数u(x)=ln(x)。"
+          ],
+          "completeTask": "假设效用函数为u(x)=ln(x)，赌局的期望效用是多少？",
+          "outputs": [
+            {
+              "key": "index-2023-micro-3:scope-2:o1",
+              "required": "u(x)=ln(x)时赌局的期望效用"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2023-micro-3:scope-1",
+          "outputs": [
+            {
+              "key": "index-2023-micro-3:scope-1:o1",
+              "required": "赌局的期望收益（包括是否有限的结论）"
+            }
+          ],
+          "orderedSteps": [
+            "先按原规则明确第n次结束的概率和支付额，核从n=1还是0开始，不自行平移奖金。",
+            "逐项算概率乘奖金，写有限截断期望的部分和。",
+            "令截断N趋无穷，证明部分和发散，故期望货币收益为正无穷而非一个巨大有限数。",
+            "检查概率总和为1不代表期望必有限；保持支付是总收益还是净收益的题面口径。"
+          ],
+          "answerMarkdown": "采用独立公平抛掷的通常解释。首次第n次出现正面要求先n−1次反面再正面，概率2^(−n)。各状态收益2^n，故前N项期望和Σ_{n=1}^N2^(−n)2^n=N。非负项部分和无界，E[X]=+∞。不自行增添初始财富或截断次数。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-3:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2023-micro-3:scope-2",
+          "outputs": [
+            {
+              "key": "index-2023-micro-3:scope-2:o1",
+              "required": "u(x)=ln(x)时赌局的期望效用"
+            }
+          ],
+          "orderedSteps": [
+            "先用原奖金作为正财富/收益效用对象，说明若另有初始财富或入场费应另算，不擅加。",
+            "将奖金代ln，再按原概率加权，化成常数倍\\(\\sum_{n=1}^{\\infty}\\frac{n}{2^n}\\)等收敛级数。",
+            "用几何级数求导或分项相减计算精确期望效用，保留对数底数与奖金起点。",
+            "检查它与上一问无穷期望货币收益不矛盾：E ln X不等于ln EX；不把效用值作为货币金额。"
+          ],
+          "answerMarkdown": "采用独立公平抛掷，首次第n次正面概率2^(−n)，u(2^n)=n ln2。故\\(\\mathrm{EU}=\\ln 2 \\sum_{n=1}^{\\infty}\\frac{n}{2^n}\\)。令\\(S_N=\\sum _{n=1}^N \\frac{n}{2^n}\\)；有限移位相减给\\(\\frac{S_N}{2}=\\sum_{n=1}^{N}2^{−n}−\\frac{N}{2^{N+1}}\\)，所以\\(S_N=2−\\frac{N+2}{2^N}\\)。尾项相邻比\\(\\frac{N+3}{2N+4}≤\\frac{2}{3}\\)（N≥1），趋0，故EU=2ln2。这里先取各状态效用再平均，不是ln E[X]。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-3:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2023-micro-4",
+      "parentId": "index-2023-micro-4",
+      "scopeIds": [
+        "index-2023-micro-4:scope-1",
+        "index-2023-micro-4:scope-2"
+      ],
+      "outputKeys": [
+        "index-2023-micro-4:scope-1:o1",
+        "index-2023-micro-4:scope-1:o2",
+        "index-2023-micro-4:scope-2:o1",
+        "index-2023-micro-4:scope-2:o2"
+      ],
+      "minutes": 16,
+      "budgetBreakdown": [
+        {
+          "action": "读资源与策略",
+          "minutes": 1
+        },
+        {
+          "action": "完整纳什配置与最优回应依据",
+          "minutes": 3
+        },
+        {
+          "action": "原效用下排除非退化混合或必要唯一性核查",
+          "minutes": 2
+        },
+        {
+          "action": "全部效率配置族及全局上界/可达性",
+          "minutes": 5
+        },
+        {
+          "action": "核资源、全部配置和端点",
+          "minutes": 3
+        },
+        {
+          "action": "必要订正及回收",
+          "minutes": 2
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "线性公共品需求求社会量/私人量，不含此非线性贡献博弈和完整Pareto配置族；原卷的完整产物不能由同章标签替代。",
+      "studentPrompt": "两个人效用为 $u_i(x,y_i)=x^{\\frac{1}{2}}y_i^{\\frac{1}{2}}$，$i\\in\\{1,2\\}$，其中 $x=x_1+x_2$。两人收入各为 90，$P_x=5$，$P_y=1$。① 求纳什均衡，明确各人的 $x_i,y_i$ 和共享 $x$。② 求全部有效率的配置，明确共享 $x$ 与私人品 $y_1,y_2$ 的可行范围。给出必要最优性和完整性依据。",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2023-micro-4:scope-1",
+          "givenConditions": [
+            "两个人的效用函数分别为u_i(x,y_i)=x^0.5 y_i^0.5，i∈{1,2}。",
+            "x=x_1+x_2，表示两个人消费x的和。",
+            "两个人的收入均为90，P_x=5，P_y=1。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "求解纳什均衡",
+          "outputs": [
+            {
+              "key": "index-2023-micro-4:scope-1:o1",
+              "required": "该两人经济的纳什均衡"
+            },
+            {
+              "key": "index-2023-micro-4:scope-1:o2",
+              "required": "明确均衡配置中两人的x_i与y_i（及共享x=x_1+x_2），避免只给总量而未识别策略配置"
+            }
+          ]
+        },
+        {
+          "scopeId": "index-2023-micro-4:scope-2",
+          "givenConditions": [
+            "两个人的效用函数分别为u_i(x,y_i)=x^0.5 y_i^0.5，i∈{1,2}。",
+            "x=x_1+x_2，表示两个人消费x的和。",
+            "两个人的收入均为90，P_x=5，P_y=1。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "求解有效率的配置",
+          "outputs": [
+            {
+              "key": "index-2023-micro-4:scope-2:o1",
+              "required": "该两人经济的有效率配置"
+            },
+            {
+              "key": "index-2023-micro-4:scope-2:o2",
+              "required": "明确有效率的共享x与私人品y_1、y_2的可行配置范围，不无理由缩为一个对称点"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2023-micro-4:scope-1",
+          "outputs": [
+            {
+              "key": "index-2023-micro-4:scope-1:o1",
+              "required": "该两人经济的纳什均衡"
+            },
+            {
+              "key": "index-2023-micro-4:scope-1:o2",
+              "required": "明确均衡配置中两人的x_i与y_i（及共享x=x_1+x_2），避免只给总量而未识别策略配置"
+            }
+          ],
+          "orderedSteps": [
+            "先列共享x=x1+x2、个人5x_i+y_i≤90且非负，原“纳什”未限纯策略；用尽预算后原效用为√[(x_i+x_j)(90−5x_i)]。",
+            "对固定x_j，平方只是确定性递增变换，求得唯一纯反应\\(x_i=\\max(0,9−\\frac{x_j}{2})\\)；若一方0，另一方9又使前方反应4.5，故不能有零贡献均衡。",
+            "联立两内点反应得唯一x1=x2=6、y1=y2=60、共享x=12；逐项核个人预算及总资源5·12+120=180。",
+            "要排除非退化混合，回原效用：其自身贡献二阶导\\(−\\frac{(90+5x_j)^{2}}{4((x_i+x_j)(90−5x_i))^{\\frac{3}{2}}}<0\\)，面对任意对方分布期望仍严格凹，最佳反应唯一纯。",
+            "因此全部纳什仅上述纯配置；核不能将平方变换搬入期望，不能只给总x而漏四个个人量。"
+          ],
+          "answerMarkdown": "采用域与解释：公共共享x=x1+x2，各人贡献xi≥0、私人消费yi≥0、个人预算5xi+yi≤90；总资源5x+y1+y2≤180。原“纳什”未限定纯混；以下先给全部纯并证明无非退化混合。\n\n个人效用对自己贡献严格凹，最优会用尽预算。纯BR须带0截断，不只取对称猜测。\n\n对任何给定Xj≥0，u(xi)=sqrt((xi+Xj)(90−5xi))在可行区间严格凹；内点二阶导\\(=−\\frac{(90+5X_{j})^{2}}{4((x_{i}+X_{j})(90−5x_{i}))^{\\frac{3}{2}}}<0\\)。期望保留严格凹，面对任意对方分布的最佳反应唯一且为纯，因此混合均衡只能退化为上述纯解。\n\n唯一纳什为x1=x2=6，y1=y2=60，共享x=12；在本自愿贡献模型中无额外非退化混合均衡。\n\n给定xj∈[0,18]，平方效用=(xi+xj)(90−5xi)，唯一\\(\\mathrm{BR} x_{i}=\\max(0,9−\\frac{x_{j}}{2})\\)。两BR不能有一方0（另一方至多9，不足迫前者0），联立得6、6；个人yi=90−5xi=60。\n\n平方效用对xi导数为90−10xi−5xj；\\(\\mathrm{BR}=\\max(0,9−\\frac{x_{j}}{2})\\)。假设一方0，另一方BR为9，此时第一方BR为4.5，矛盾；故两方内点联立2xi+xj=18得xi=xj=6。对混合策略必须使用原效用严格凹性，不能把平方变换移进期望；原效用的二阶导数如上为负，故期望最佳反应唯一，排除非退化混合。\n\n边界与核验：共享x12而非各消费6；4个个人量齐交。；yi预算各90，合计资源5·12+120=180。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-4:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        },
+        {
+          "scopeId": "index-2023-micro-4:scope-2",
+          "outputs": [
+            {
+              "key": "index-2023-micro-4:scope-2:o1",
+              "required": "该两人经济的有效率配置"
+            },
+            {
+              "key": "index-2023-micro-4:scope-2:o2",
+              "required": "明确有效率的共享x与私人品y_1、y_2的可行配置范围，不无理由缩为一个对称点"
+            }
+          ],
+          "orderedSteps": [
+            "先保留公共品价格5：总资源5x+y1+y2≤180、各量非负，效率讨论完整私人品分配集合；记效用平方a_i=xy_i。",
+            "由资源得a1+a2=x(y1+y2)≤x(180−5x)=1620−5\\((x−18)^{2}\\)≤1620；等号须x=18、y1+y2=90。",
+            "当x=18且a和1620，任何严格帕累托改进都须使a和增加，与上界矛盾；当a和小于1620，取新x=18、\\(y_i′≥\\frac{a_i}{18}\\)并分剩余私人品，可严格改善至少一人。",
+            "故完整效率族为x=18、y1=t、y2=90−t，0≤t≤90；端点一人效用0仍有效。若记录各自融资，可取\\(x_{1}=\\frac{90−t}{5}\\)、\\(x_{2}=\\frac{t}{5}\\)。",
+            "代5·18+90=180核资源、核两个端点与融资非负；内点Samuelson式可作对照，平均分配只是族中一点，不是效率必要条件。"
+          ],
+          "answerMarkdown": "采用域与解释：公共共享x=x1+x2，各人贡献xi≥0、私人消费yi≥0、个人预算5xi+yi≤90；总资源5x+y1+y2≤180。原“纳什”未限定纯混；以下先给全部纯并证明无非退化混合。\n\n内点\\(\\mathrm{MRS}_{i,xy}=\\frac{y_{i}}{x}\\)，Samuelson和\\(\\frac{y_{1}+y_{2}}{x}=5\\)；与总资源5x+y1+y2=180联立得x18、总私人90。\n\n证明完整帕累托族含边界：固定效用平方ai=x yi；维持两人效用至少原水平所需资源\\(≥5x+\\frac{a_{1}+a_{2}}{x}≥2\\sqrt{5(a_{1}+a_{2})}\\)。在x18,Y90时a1+a2=1620，最小资源恰180且唯一资源最省x18，任一严格帕累托改进需a总增加而不可行。\n\n若可行配置x≠18，或资源有剩余，则a总=x(y1+y2)≤x(180−5x)<1620；令新x18、\\(y_{i}′≥\\frac{a_{i}}{18}\\)并把剩余私人品分给至少一人，可保持所有效用并严格改善一人。故其他配置均无效率。\n\n所有有效率配置为共享x=18，y1+y2=90，y1,y2≥0；私人品任意分配于[0,90]，不只对称(45,45)。\n\n可写(y1,y2)=(t,90−t)，0≤t≤90。若仍用各自预算来记录融资贡献，可取\\(x_{1}=\\frac{90−t}{5}\\)、\\(x_{2}=\\frac{t}{5}\\)，且x1+x2=18；融资分工不是额外公共品数量。\n\n用效用平方a_i=xy_i记目标。资源约束使\\(a_{1}\\)+\\(a_{2}\\)=x(\\(y_{1}\\)+\\(y_{2}\\))≤x(180−5x)=1620−5\\((x−18)^{2}\\)。任一严格帕累托改进会使至少一个a_i严格增加、另一个不减，与x=18、a和1620的上界矛盾。若原a和<1620，改为x=18并令新y_i至少\\(\\frac{a_i}{18}\\)，再分配剩余私人品，能严格改善一人。因此包含端点的完整有效族恰为x=18,\\(y_{1}\\)=t,\\(y_{2}\\)=90−t，0≤t≤90。\n\n边界与核验：端点t0/90时一人效用0，但另一人已达可行最大，不可在不损其效用下改善另一人，端点仍帕累托有效。；总资源5·18+90=180；不把y1+y2=90误写各90。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-micro-4:scope-2",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    },
+    {
+      "id": "R5-PAPER-KEEP-2023-macro-1",
+      "parentId": "index-2023-macro-1",
+      "scopeIds": [
+        "index-2023-macro-1:scope-1"
+      ],
+      "outputKeys": [
+        "index-2023-macro-1:scope-1:o1"
+      ],
+      "minutes": 7,
+      "budgetBreakdown": [
+        {
+          "action": "读不同货币需求自变量",
+          "minutes": 1
+        },
+        {
+          "action": "两市场全微分，保留税收渠道",
+          "minutes": 2
+        },
+        {
+          "action": "消元、非奇异与dY方向条件",
+          "minutes": 2
+        },
+        {
+          "action": "核符号、分母和所问范围",
+          "minutes": 1.5
+        },
+        {
+          "action": "局部订正",
+          "minutes": 0.5
+        }
+      ],
+      "identity": "已提交并核答后的原问完整闭卷保持；可处于无类型标签混合队列；不是新题迁移、不是未见题",
+      "whyPostPaperRequired": "标准L(i,Y)的增G例和开放经济固定世界利率的减税例都不等于本封闭两内生变量模型；需要本完整联立条件判断。",
+      "studentPrompt": "封闭经济商品市场为 $Y=C(Y-T)+I(i)+G$，$0<C^{\\prime}(Y-T)<1$，$I^{\\prime}(i)<0$；货币市场为 $\\frac{M}{P}=L(i,Y-T)$，$L_i<0$，$L_Y=\\frac{\\partial L}{\\partial(Y-T)}>0$。其他政策不变，政府减税 $dT<0$。要使 $dY>0$，需要满足什么条件？",
+      "originalSourceVerbatim": [
+        {
+          "scopeId": "index-2023-macro-1:scope-1",
+          "givenConditions": [
+            "考虑一个封闭经济。IS曲线为Y=C(Y−T)+I(i)+G，0<C′(Y−T)<1，I′(i)<0。",
+            "LM曲线为M/P=L(i,Y−T)，即实际货币余额需求取决于可支配收入。",
+            "\\(L_i=\\frac{∂L(i,Y−T)}{∂i}<0\\)；题页将另一偏导记为L_Y，所示分母为∂(Y−T)，且L_Y>0。",
+            "假设其他政策不发生变化，政府实施减税（即dT<0）。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "要使得产出Y增加（dY>0），需要满足什么条件？",
+          "outputs": [
+            {
+              "key": "index-2023-macro-1:scope-1:o1",
+              "required": "在题给模型与减税dT<0下使dY>0所需满足的条件"
+            }
+          ]
+        }
+      ],
+      "teacherOnlyChecks": [
+        {
+          "scopeId": "index-2023-macro-1:scope-1",
+          "outputs": [
+            {
+              "key": "index-2023-macro-1:scope-1:o1",
+              "required": "在题给模型与减税dT<0下使dY>0所需满足的条件"
+            }
+          ],
+          "orderedSteps": [
+            "先列c=C′∈(0,1)、b=I′<0、h=L_i<0、l=L_(Y−T)>0及M,P,G固定，dT<0。",
+            "LM微分h di+l(dY−dT)=0，IS微分(1−c)dY=b di−c dT，保留LM中的−dT。",
+            "令\\(q=\\frac{bl}{h}>0\\)，消去di得(1−c+q)dY=(q−c)dT；分母正而dT负，dY>0当且仅当q<c，等价bl>ch。",
+            "q=c零效应、q>c产出下降；代回两市场核符号，不能向原I(i)添税收自变量或沿普通L(i,Y)删掉税项。"
+          ],
+          "answerMarkdown": "采用域与解释：其他政策不变中固定M、P、G；题目明确可支配收入需求，必须保留-dT。\n\n固定\\(\\frac{M}{P},G\\)；c=C′∈(0,1)、b=I′<0、h=L_i<0、l=L_(Y−T)>0。LM全微分h di+l(dY−dT)=0，所以\\(di=−(\\frac{l}{h})dY+(\\frac{l}{h})dT\\)。IS给(1−c)dY=b di−c dT。\n\n令\\(q=\\frac{bl}{h}>0\\)，代入得(1−c+q)dY=(q−c)dT。分母正，dT<0，故dY>0当且仅当q<c，乘负h应反向，等价bl>ch。q=c为零效应，q>c时减税反使产出降。必须保留货币需求收入项中的−dT。\n\n边界与核验：代q=0退至交叉减税乘数；若错漏LM的-dT会失去条件。",
+          "normativeRef": {
+            "path": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-1:scope-1",
+            "sourceSHA256": "dd444d8919d4b686949a5065767b816cdc7cbd2961be72a7e04bf998254d0c56"
+          }
+        }
+      ],
+      "acceptance": "冻结一份不看例解/类型标题的完整答卷；逐个outputKey核条件、关键推理、结果、经济解释/图（原问要求时）；教师给的完整长解可核错和提炼框架，不强制全篇重抄。",
+      "failureAndTimeRule": "计划点估未经学生实测。到点先冻结已写原稿，不删未完成输出、不提示着写完后授独立。纯笔误可用列出的订正分钟；若需重讲或重建实质证明，使用当日尚未消费的真实修复槽并逐分钟记账；仍超出则此目标为未完，必须重排具体未开始活动及去向，不能挤入休息/第31日/无时长作业。",
+      "releaseGate": {
+        "requires": "该父题原卷完整独立稿已冻结、全输出核答反馈已完成；实际核答完成后至少2个自然日；完整先前基线仅由正式学习产物建立",
+        "protectedBeforeGate": true,
+        "requiresTrialCredit": false,
+        "actualPass": null
+      },
+      "rendering": "实际发送只用studentPrompt，数学分式采用LaTeX横线；原字面来源与教师核答不提前发送。核答/框架发送仍经横线分式渲染，不直接发送内部斜线串。",
+      "learnerResult": null,
+      "actualMinutes": null
+    }
+  ],
+  "packs": [
+    {
+      "id": "R5-PAPER-KEEP-2019",
+      "taskIds": [
+        "R5-PAPER-KEEP-2019-micro-1",
+        "R5-PAPER-KEEP-2019-micro-2",
+        "R5-PAPER-KEEP-2019-micro-3",
+        "R5-PAPER-KEEP-2019-micro-4",
+        "R5-PAPER-KEEP-2019-macro-2"
+      ],
+      "scopeIds": [
+        "index-2019-micro-1:scope-1",
+        "index-2019-micro-1:scope-2",
+        "index-2019-micro-2:scope-1",
+        "index-2019-micro-3:scope-1",
+        "index-2019-micro-3:scope-2",
+        "index-2019-micro-3:scope-3",
+        "index-2019-micro-4:scope-1",
+        "index-2019-micro-4:scope-2",
+        "index-2019-macro-2:scope-2",
+        "index-2019-macro-2:scope-3"
+      ],
+      "minutes": 54,
+      "minimumAfterPaperCheckDays": 2,
+      "requiresExactDayAssignmentBeforeInstall": true,
+      "scheduleHint": "2019卷候选D25/核26时不早于D28；2023卷候选D27/核28时不早于D30。候选日期不能冒实际学习。",
+      "delivery": "每次只发一个父题完整小目标组；不同父题混合顺序由教师隐藏类型标签后发题，不把全部教师答案或包名一起发学生。父题之间可拆排，单父题不随意切断推理。",
+      "paidMinutesIdentity": "新增显式复验分钟，不从旧KEEP/MIX自动减账；由S绑定真实机动/已独立审定的教学整合净节约。"
+    },
+    {
+      "id": "R5-PAPER-KEEP-2023",
+      "taskIds": [
+        "R5-PAPER-KEEP-2023-micro-1",
+        "R5-PAPER-KEEP-2023-micro-2",
+        "R5-PAPER-KEEP-2023-micro-3",
+        "R5-PAPER-KEEP-2023-micro-4",
+        "R5-PAPER-KEEP-2023-macro-1"
+      ],
+      "scopeIds": [
+        "index-2023-micro-1:scope-1",
+        "index-2023-micro-2:scope-1",
+        "index-2023-micro-2:scope-2",
+        "index-2023-micro-3:scope-1",
+        "index-2023-micro-3:scope-2",
+        "index-2023-micro-4:scope-1",
+        "index-2023-micro-4:scope-2",
+        "index-2023-macro-1:scope-1"
+      ],
+      "minutes": 43,
+      "minimumAfterPaperCheckDays": 2,
+      "requiresExactDayAssignmentBeforeInstall": true,
+      "scheduleHint": "2019卷候选D25/核26时不早于D28；2023卷候选D27/核28时不早于D30。候选日期不能冒实际学习。",
+      "delivery": "每次只发一个父题完整小目标组；不同父题混合顺序由教师隐藏类型标签后发题，不把全部教师答案或包名一起发学生。父题之间可拆排，单父题不随意切断推理。",
+      "paidMinutesIdentity": "新增显式复验分钟，不从旧KEEP/MIX自动减账；由S绑定真实机动/已独立审定的教学整合净节约。"
+    }
+  ],
+  "fundingProposal": {
+    "newMinutes": 97,
+    "existingOrdinaryFlex": 86,
+    "additionalAuditedSavingRequired": 11,
+    "actualFundingInstalled": false,
+    "note": "不据未审C节约冒已支付；不无故撤掉旧混合/限时练。"
+  },
+  "classificationBoundary": "本包证明已讲/已做完整原问能否延迟独立恢复；原卷第一次组合可单独审近条件适配。不授远迁移、不授考试稳定。无标签/限时只依据实际发送与冻结计时产物逐维登记。",
+  "R17CurrentDisplayBoundary": {
+    "studentFacing": false,
+    "sourceHistoricalFile": "方案/系统维护/20261107-复验整合R5/复验/保护卷后18范围完整保持候选.json",
+    "sourceHistoricalSHA256": "d2b36629e00dfe045642079f64f4c46fed3fdb44fd67c8ed02d7d090d3ce3540",
+    "meaning": "本文件为现行教师核答显示分支，完整复制原容器后仅按本轮独审采用的展示改动更新。原题净题、旧签字和旧证据按原值保留；旧签字不批准新显示字节，本分支只由当前精确内容审查和准入接线采用。学生净题仍读取旧源。"
+  }
+}

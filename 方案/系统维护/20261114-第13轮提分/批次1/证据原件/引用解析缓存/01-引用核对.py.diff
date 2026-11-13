@@ -1,0 +1,41 @@
+--- 方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py (before)
++++ 方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py (cached)
+@@ -36,6 +36,7 @@
+ files = sorted(r for r in set(base['files']) | set(gate['approvedSourceHashes'])
+                if r.endswith('.json') and not r.startswith(HIST))
+ cache = {}
++text_cache, json_cache = {}, {}
+ 
+ 
+ def target(rel):
+@@ -43,6 +44,21 @@
+         b = read(rel)
+         cache[rel] = (hashlib.sha256(b).hexdigest(), b) if b is not None else (None, None)
+     return cache[rel]
++
++
++def decoded_target(rel, as_json=False):
++    # 与target使用同一份已缓存字节；按文件分别缓存解码/JSON解析，异常仍由原调用处分为pointer。
++    memo = json_cache if as_json else text_cache
++    if rel not in memo:
++        try:
++            value = json.loads(decoded_target(rel)) if as_json else target(rel)[1].decode('utf-8-sig')
++            memo[rel] = (True, value)
++        except Exception as exc:
++            memo[rel] = (False, exc)
++    ok, value = memo[rel]
++    if not ok:
++        raise value
++    return value
+ 
+ 
+ bad = {}
+@@ -61,7 +77,7 @@
+                     key = 'file'
+                 elif isinstance(o.get('jsonPointer'), str) and isinstance(o.get('valueSHA256'), str):
+                     try:
+-                        value = b.decode('utf-8-sig') if f.endswith('.md') and o['jsonPointer'] == '' else ptr(json.loads(b.decode('utf-8-sig')), o['jsonPointer'])
++                        value = decoded_target(f) if f.endswith('.md') and o['jsonPointer'] == '' else ptr(decoded_target(f, True), o['jsonPointer'])
+                         if vh(value) != o['valueSHA256']:
+                             key = 'value'
+                     except Exception:

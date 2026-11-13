@@ -1,0 +1,97 @@
+"""合成夹具：对比优化前后两个入口的全部输出、错误位置与重复目标解析次数。"""
+import contextlib,hashlib,importlib.util,io,json,os,runpy,sys,tempfile
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+HERE=Path(__file__).resolve().parent
+ORIGINAL_LOADS=json.loads
+H=lambda b:hashlib.sha256(b).hexdigest()
+VH=lambda v:H((v if isinstance(v,str) else json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'))).encode())
+valid={'cacheFixture':True,'items':[7,8],'a/b':{'x~y':3}}
+raws={
+ 'target.json':('\ufeff'+json.dumps(valid,ensure_ascii=False)).encode(),
+ 'root-null.json':b'null',
+ 'bad-json.json':b'{cacheFixture-invalid',
+ 'bad-utf8.json':b'\xff\xfeinvalid',
+ 'notes.md':'整篇MD：缓存夹具。\n'.encode(),
+ 'upper.MD':b'not json uppercase MD',
+}
+refs=[]
+def ref(f,p,v=None,claimed=None):
+ return {'file':f,'sha256':claimed if claimed is not None else H(raws[f]),'jsonPointer':p,'valueSHA256':VH(v)}
+for i in range(200):refs.append(ref('target.json','/items/0',7))
+refs += [ref('target.json','',valid),ref('target.json','/',valid),ref('target.json','/a~1b/x~0y',3)]
+refs += [ref('target.json','/missing',None),ref('target.json','/items/9',None),ref('target.json','/items/0',999),ref('target.json','/items/0',7,'0'*64)]
+refs += [ref('root-null.json','',None) for _ in range(5)]
+refs += [ref('bad-json.json','/x',None) for _ in range(5)]
+refs += [ref('bad-utf8.json','/x',None) for _ in range(5)]
+refs += [ref('notes.md','','整篇MD：缓存夹具。\n') for _ in range(5)]
+refs += [ref('notes.md','/x',None) for _ in range(5)]
+refs += [ref('upper.MD','',None) for _ in range(5)]
+refs += [{'file':'missing.json','sha256':'0'*64,'jsonPointer':'/x','valueSHA256':'0'*64}]
+owner={'refs':refs,'historicalOld':[ref('bad-json.json','/x',None)],'retiredThing':[ref('bad-utf8.json','/x',None)],'long'*40:[ref('target.json','/missing',None)]}
+raws.update({'owner.json':json.dumps(owner,ensure_ascii=False).encode(),
+ '831-base-manifest.json':json.dumps({'files':{'owner.json':{}}}).encode(),
+ '方案/课堂执行/R5当前升级准入.json':json.dumps({'approvedSourceHashes':{}}).encode()})
+targets={k:bytes(v).decode('utf-8-sig',errors='replace') for k,v in raws.items() if k not in ('owner.json','831-base-manifest.json','方案/课堂执行/R5当前升级准入.json')}
+body_to_name={v:k for k,v in targets.items()}
+class Counted(bytes):
+ def __new__(cls,value,label,counter):
+  ob=super().__new__(cls,value);ob.label=label;ob.counter=counter;return ob
+ def decode(self,*args,**kw):
+  if self.label in targets:self.counter[self.label]+=1
+  return super().decode(*args,**kw)
+
+def trial(code,mode,use_head=False):
+ decodes,parses=Counter(),Counter()
+ def counted_loads(value,*args,**kw):
+  text=value if isinstance(value,str) else bytes(value).decode('utf-8-sig',errors='replace')
+  if text in body_to_name:parses[body_to_name[text]]+=1
+  return ORIGINAL_LOADS(value,*args,**kw)
+ def as_counted(rel):
+  if rel not in raws:raise FileNotFoundError(rel)
+  return Counted(raws[rel],rel,decodes)
+ with tempfile.TemporaryDirectory(prefix='831-cache-semantic-') as td:
+  root=Path(td)
+  for rel,raw in raws.items():p=root/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+  if mode=='cli':
+   original_read_bytes=Path.read_bytes
+   def read_bytes(path):
+    value=original_read_bytes(path)
+    try:rel=path.relative_to(root).as_posix()
+    except ValueError:return value
+    return Counted(value,rel,decodes)
+   def gitshow(argv,**kw):
+    assert argv[:2]==['git','show'],argv
+    rel=argv[2].removeprefix('HEAD:')
+    return SimpleNamespace(returncode=0 if rel in raws else 128,stdout=as_counted(rel) if rel in raws else b'')
+   cwd=Path.cwd();old_argv=sys.argv
+   try:
+    os.chdir(root);sys.argv=[str(code)]+(['--head']if use_head else []);buf=io.StringIO()
+    with mock.patch.object(json,'loads',side_effect=counted_loads),mock.patch.object(Path,'read_bytes',read_bytes),mock.patch('subprocess.run',side_effect=gitshow),contextlib.redirect_stdout(buf):
+     namespace=runpy.run_path(str(code),run_name='__main__')
+    observed={'summary':ORIGINAL_LOADS(buf.getvalue()),'bad':namespace['bad']}
+   finally:sys.argv=old_argv;os.chdir(cwd)
+  else:
+   spec=importlib.util.spec_from_file_location('candidate',code);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+   class RD:
+    def raw(self,rel):return as_counted(rel)
+    def git_raw(self,rel,ref='HEAD'):return as_counted(rel) if rel in raws else None
+   with mock.patch.object(json,'loads',side_effect=counted_loads):observed=module.reference_positions(RD(),use_head)
+ return {'observed':observed,'decodes':dict(decodes),'parses':dict(parses)}
+
+checks=[];runs={}
+for mode,name in [('cli','引用核对.py'),('positions','只读验收.py')]:
+ for head in (False,True):
+  label=mode+('-head'if head else '-current');a=trial(HERE/'before'/name,mode,head);b=trial(HERE/'candidate'/name,mode,head);runs[label]={'before':a,'after':b}
+  checks.append({'name':label+' all outputs/error positions equal','passed':a['observed']==b['observed']})
+  for f in ['target.json','root-null.json','bad-json.json','notes.md','upper.MD']:
+   checks.append({'name':label+' exactly one JSON parse for '+f,'passed':b['parses'].get(f)==1,'before':a['parses'].get(f),'after':b['parses'].get(f)})
+  for f in targets:
+   checks.append({'name':label+' exactly one UTF8 decode for '+f,'passed':b['decodes'].get(f)==1,'before':a['decodes'].get(f),'after':b['decodes'].get(f)})
+report={'passed':all(t['passed']for t in checks),'scope':'仅合成隔离数据；未对正式仓库运行完整验收','testsRun':len(checks),'tests':checks,'runs':runs,'candidateHashes':{n:H((HERE/'candidate'/n).read_bytes())for n in ['引用核对.py','只读验收.py']}}
+(HERE/'cache-equivalence-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:v for k,v in report.items()if k not in ['runs','tests']},ensure_ascii=False,indent=2))
+raise SystemExit(0 if report['passed']else 1)

@@ -1,0 +1,4146 @@
+{
+  "kind": "explicit-full-original-retired-history-restoration",
+  "originalRevision": "af74c9cb67f33c5b593308e2f5e61ed42e512f43",
+  "applyBeforeV6OrDedicatedCASRestoreOnly": true,
+  "note": "两登记retiredMonolithicToolBindings与retiredEmptyReserves完整恢复af74；23+4误刷新SHA及6文本每登记均原值复原。81错误版本继续Git可追溯；其它历史与活字段不变。 另将分层路由R16已有wrapper内的29退休事件整对象恢复af74，不恢复过时现行根字段名。",
+  "beforeSHA256": {
+    "方案/课堂执行/已审课堂活动登记R5.json": "84cd36ae5d706ee89ef44e9d76dc821a9d60556dc28b49e403db6b1332a2ac29",
+    "资料/教学备课/R5完整复验/活动与子阶段登记.json": "84cd36ae5d706ee89ef44e9d76dc821a9d60556dc28b49e403db6b1332a2ac29",
+    "资料/教学备课/R5完整复验/分层复验任务与逐问路由.json": "4494d6d8dd1e724bc3301a5ccadee76425ee2da2761a70e9283c0ae6669bdac7"
+  },
+  "ops": [
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/retiredMonolithicToolBindings",
+      "value": [
+        {
+          "activityId": "TOOL:T08.base:powers",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.base:powers",
+            "outputKeys": [
+              "R5-TOOL:T08.base:powers:o1",
+              "R5-TOOL:T08.base:powers:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.base:powers:o1",
+                "required": "负幂和分数幂两个数值"
+              },
+              {
+                "key": "R5-TOOL:T08.base:powers:o2",
+                "required": "0的负幂无定义"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.base:powers#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.base:powers",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/0",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.base:powers#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.base:powers#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.base:powers#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T02.base:parameter",
+          "oldTask": {
+            "taskId": "R5-TOOL:T02.base:parameter",
+            "outputKeys": [
+              "R5-TOOL:T02.base:parameter:o1"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T02.base:parameter:o1",
+                "required": "a正、负、零全部分支的解集及方向理由"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T02.base:parameter",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/1",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T03.base:rate-power-chain-second",
+          "oldTask": {
+            "taskId": "R5-TOOL:T03.base:rate-power-chain-second",
+            "outputKeys": [
+              "R5-TOOL:T03.base:rate-power-chain-second:o1",
+              "R5-TOOL:T03.base:rate-power-chain-second:o2",
+              "R5-TOOL:T03.base:rate-power-chain-second:o3",
+              "R5-TOOL:T03.base:rate-power-chain-second:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o1",
+                "required": "C的平均变化率及h条件"
+              },
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o2",
+                "required": "q=3处导数和整增1的费用区别"
+              },
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o3",
+                "required": "复合实幂合法域"
+              },
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o4",
+                "required": "一阶与二阶完整链式"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T03.base:rate-power-chain-second",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/2",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "requiredGoalChecks": [
+              "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+              "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-CHECKED"
+            ],
+            "deliveryRounds": [
+              {
+                "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-1",
+                "goal": "差商怎样给出局部变化率，并与整增1单位分开",
+                "sequenceWithinPaidStage": 0,
+                "teacherText": "这一轮只比较两种“增加”。总费用为 $C(q)=q^2$，从 $q$ 增加到 $q+h$，费用增加 $(q+h)^2-q^2=2qh+h^2$。把这笔增加额除以增加的数量 $h\\ne0$，得到平均每单位变化 $2q+h$。让 $h$ 从允许方向越来越接近 $0$，平均变化趋近 $2q$；这个在当前位置的局部变化率记为 $C'(q)$，撇号表示对 $q$ 求导。\n整整多做1单位则是把 $h=1$ 代回原差额，增加 $2q+1$，它与局部变化率 $2q$ 是不同问题。先把本轮净题的三项交齐并核清，再学复合函数和二阶；不要求先背后面的公式。",
+                "studentPrompt": "①C(q)=q²，写增加h的平均变化率、q=3处导数、整增1的费用；",
+                "teacherAnswer": "平均变化率 $2q+h$，须 $h\\ne0$；$C'(3)=6$；$C(4)-C(3)=7$。最后一项是原函数的有限差，不拿导数6代替。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:rate-power-chain-second:o1",
+                  "R5-TOOL:T03.base:rate-power-chain-second:o2"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "requiredPreviousGoalCheck": null,
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              },
+              {
+                "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-2",
+                "goal": "复合幂先看内外两层，再连续求两次导数",
+                "sequenceWithinPaidStage": 1,
+                "teacherText": "导函数给每个位置的斜率；再对这条斜率规则求导，才是二阶导数，不能把一阶平方。固定常数不随变量改变，所以导数是 $0$；变量 $w$ 自身增加 $h$ 时，平均变化为 $h/h=1$，所以它的导数是 $1$。和差的变化量就是各项变化量相加减，固定倍数也跟着保留，各项都可导时，可逐项求导。这里内层 $4-w$ 的导数就是 $0-1=-1$。\n正输入 $z>0$ 时，本轮采用幂求导规则 $\\frac{d}{dz}z^r=r z^{r-1}$，指数 $r$ 在求导时固定。\n对 $(4-w)^r$，外层是取 $r$ 次幂，内层是 $4-w$。先在本轮采用的正域 $4-w>0$ 操作，外层变化率为 $r(4-w)^{r-1}$，还要乘内层对 $w$ 的变化率 $-1$，所以一阶为 $-r(4-w)^{r-1}$。求第二次时，常数 $-r$ 保留，幂的指数由 $r-1$ 再减1，内层的 $-1$ 也必须再乘一次。现在只把原净题的指数代入这条操作，写域、一阶和二阶；交稿后再给本轮核答。",
+                "studentPrompt": "②w<4，u=(4−w)^(1/3)，写合法域并求一、二阶；",
+                "teacherAnswer": "保题给域 $w<4$；$u'(w)=-\\frac13(4-w)^{-2/3}$，$u''(w)=-\\frac29(4-w)^{-5/3}$。二阶的系数是 $(-1/3)(-2/3)(-1)=-2/9$，不是一阶导数的平方。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:rate-power-chain-second:o3",
+                  "R5-TOOL:T03.base:rate-power-chain-second:o4"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-CHECKED",
+                "requiredPreviousGoalCheck": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              }
+            ],
+            "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+            "plannedDay": 2
+          },
+          "oldMaterialIds": [
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::teacher-tool-goal:goal-1",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::clean-tool-task:goal-1",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::tool-answer:goal-1",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::teacher-tool-goal:goal-2",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::clean-tool-task:goal-2",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::tool-answer:goal-2"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T05.base:closed-candidates",
+          "oldTask": {
+            "taskId": "R5-TOOL:T05.base:closed-candidates",
+            "outputKeys": [
+              "R5-TOOL:T05.base:closed-candidates:o1",
+              "R5-TOOL:T05.base:closed-candidates:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T05.base:closed-candidates:o1",
+                "required": "闭区间全部候选与函数值"
+              },
+              {
+                "key": "R5-TOOL:T05.base:closed-candidates:o2",
+                "required": "最大最小及全部取得点"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T05.base:closed-candidates",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/3",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T04.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T04.base",
+            "outputKeys": [
+              "R5-TOOL:T04.base:o1",
+              "R5-TOOL:T04.base:o2",
+              "R5-TOOL:T04.base:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T04.base:o1",
+                "required": "两偏导与同点全微分"
+              },
+              {
+                "key": "R5-TOOL:T04.base:o2",
+                "required": "G变M固定下两内生变量变化"
+              },
+              {
+                "key": "R5-TOOL:T04.base:o3",
+                "required": "不相容线性方程无解依据"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T04.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T04.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T04.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T04.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/4",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 4
+          },
+          "oldMaterialIds": [
+            "TOOL:T04.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T04.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T04.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.base",
+            "outputKeys": [
+              "R5-TOOL:T07.base:o1",
+              "R5-TOOL:T07.base:o2",
+              "R5-TOOL:T07.base:o3",
+              "R5-TOOL:T07.base:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.base:o1",
+                "required": "两状态最终财富"
+              },
+              {
+                "key": "R5-TOOL:T07.base:o2",
+                "required": "期望财富"
+              },
+              {
+                "key": "R5-TOOL:T07.base:o3",
+                "required": "期望效用"
+              },
+              {
+                "key": "R5-TOOL:T07.base:o4",
+                "required": "确定拿期望财富的效用及二者区别"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/5",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 2
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T06.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T06.base",
+            "outputKeys": [
+              "R5-TOOL:T06.base:o1",
+              "R5-TOOL:T06.base:o2",
+              "R5-TOOL:T06.base:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T06.base:o1",
+                "required": "由MC与C0恢复完整C"
+              },
+              {
+                "key": "R5-TOOL:T06.base:o2",
+                "required": "从1到3的成本增量及定积分"
+              },
+              {
+                "key": "R5-TOOL:T06.base:o3",
+                "required": "另一幂函数定积分"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T06.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T06.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T06.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T06.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T06.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/6",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 5
+          },
+          "oldMaterialIds": [
+            "TOOL:T06.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T06.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T06.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T08.base:log-domain",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.base:log-domain",
+            "outputKeys": [
+              "R5-TOOL:T08.base:log-domain:o1",
+              "R5-TOOL:T08.base:log-domain:o2",
+              "R5-TOOL:T08.base:log-domain:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.base:log-domain:o1",
+                "required": "合法正域的对数乘积/幂化简"
+              },
+              {
+                "key": "R5-TOOL:T08.base:log-domain:o2",
+                "required": "加法不能照拆"
+              },
+              {
+                "key": "R5-TOOL:T08.base:log-domain:o3",
+                "required": "保序不等数值相等，原U刻度保留"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.base:log-domain",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/7",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T03.base:product-quotient",
+          "oldTask": {
+            "taskId": "R5-TOOL:T03.base:product-quotient",
+            "outputKeys": [
+              "R5-TOOL:T03.base:product-quotient:o1",
+              "R5-TOOL:T03.base:product-quotient:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T03.base:product-quotient:o1",
+                "required": "乘积导数及点1值、定义域"
+              },
+              {
+                "key": "R5-TOOL:T03.base:product-quotient:o2",
+                "required": "商导数及点1值、分母非零域"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T03.base:product-quotient",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/8",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "requiredGoalChecks": [
+              "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+              "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-CHECKED"
+            ],
+            "deliveryRounds": [
+              {
+                "roundId": "TOOL:T03.base:product-quotient#GOAL-1",
+                "goal": "两因子相乘时保留两条变化来源",
+                "sequenceWithinPaidStage": 0,
+                "teacherText": "这里的 $u(x),v(x)$ 都随 $x$ 变。乘积的求导规则是 $(uv)'=u'v+uv'$：第一项保留第二因子，第二项保留第一因子，两项相加；两因子都可导才这样用，不能把两导数直接相乘。\n本轮给的是多项式乘积，可以再把原式展开后逐项求导，作为同一结果的回验。先完成这个乘积函数的导数、点值和定义域，核清后再进入分母会变的情形。",
+                "studentPrompt": "求(3x²+2)(x−1)的导数及x=1点值/定义域。",
+                "teacherAnswer": "导数为 $6x(x-1)+(3x^2+2)=9x^2-6x+2$，在 $x=1$ 为 $5$，定义域为全体实数；展开原函数后再求导可核同一结果。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:product-quotient:o1"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "requiredPreviousGoalCheck": null,
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              },
+              {
+                "roundId": "TOOL:T03.base:product-quotient#GOAL-2",
+                "goal": "由乘积关系得到商的导数，并先排零分母",
+                "sequenceWithinPaidStage": 1,
+                "teacherText": "令 $z=u/v$，先要求 $v\\ne0$。把除法改写成 $zv=u$，用上一轮已经核过的乘积规则，得 $z'v+zv'=u'$。移项、除 $v$，再代回 $z=u/v$，得到 $z'=(u'v-uv')/v^2$。\n这说明分子是两项相减，分母要平方；同时原分母不能为0。现在按原题只完成这个商函数，并代入同一个 $x=1$ 求点值。末轮再回看原工具要求的两函数结果是否都已齐全，不另重做一张题卷。",
+                "studentPrompt": "求(x²+2)/(x+1)的导数及x=1点值/定义域。",
+                "teacherAnswer": "导数为 $\\frac{2x(x+1)-(x^2+2)}{(x+1)^2}=\\frac{x^2+2x-2}{(x+1)^2}$，在 $x=1$ 为 $1/4$；原函数和导数均要求 $x\\ne-1$。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:product-quotient:o2"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-CHECKED",
+                "requiredPreviousGoalCheck": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              }
+            ],
+            "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::teacher-tool-goal:goal-1",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::clean-tool-task:goal-1",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::tool-answer:goal-1",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::teacher-tool-goal:goal-2",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::clean-tool-task:goal-2",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::tool-answer:goal-2"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.series",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.series",
+            "outputKeys": [
+              "R5-TOOL:T07.series:o1",
+              "R5-TOOL:T07.series:o2",
+              "R5-TOOL:T07.series:o3",
+              "R5-TOOL:T07.series:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.series:o1",
+                "required": "有限N的概率和及极限"
+              },
+              {
+                "key": "R5-TOOL:T07.series:o2",
+                "required": "有限N的平均收益与发散"
+              },
+              {
+                "key": "R5-TOOL:T07.series:o3",
+                "required": "有限N的平均效用及极限"
+              },
+              {
+                "key": "R5-TOOL:T07.series:o4",
+                "required": "随机次数/具体取值/截断上限及三种加总区别"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.series#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.series#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.series#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.series#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.series",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/9",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 4
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.series#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.series#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.series#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.continuous",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.continuous",
+            "outputKeys": [
+              "R5-TOOL:T07.continuous:o1",
+              "R5-TOOL:T07.continuous:o2",
+              "R5-TOOL:T07.continuous:o3",
+              "R5-TOOL:T07.continuous:o4",
+              "R5-TOOL:T07.continuous:o5"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.continuous:o1",
+                "required": "指定区间概率"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o2",
+                "required": "期望"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o3",
+                "required": "二阶矩"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o4",
+                "required": "方差"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o5",
+                "required": "对数财富在全区间合法条件及边界口径"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.continuous#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.continuous",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/10",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 5
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.continuous#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.continuous#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.continuous#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.normal",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.normal",
+            "outputKeys": [
+              "R5-TOOL:T07.normal:o1",
+              "R5-TOOL:T07.normal:o2",
+              "R5-TOOL:T07.normal:o3",
+              "R5-TOOL:T07.normal:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.normal:o1",
+                "required": "变换后均值"
+              },
+              {
+                "key": "R5-TOOL:T07.normal:o2",
+                "required": "变换后方差"
+              },
+              {
+                "key": "R5-TOOL:T07.normal:o3",
+                "required": "指数期望"
+              },
+              {
+                "key": "R5-TOOL:T07.normal:o4",
+                "required": "合并密度指数的配方恒等式及归一理由"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.normal#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.normal",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/11",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 5
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.normal#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.normal#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.normal#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T02.base:root",
+          "oldTask": {
+            "taskId": "R5-TOOL:T02.base:root",
+            "outputKeys": [
+              "R5-TOOL:T02.base:root:o1",
+              "R5-TOOL:T02.base:root:o2",
+              "R5-TOOL:T02.base:root:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T02.base:root:o1",
+                "required": "原根号方程合法条件"
+              },
+              {
+                "key": "R5-TOOL:T02.base:root:o2",
+                "required": "全部平方候选"
+              },
+              {
+                "key": "R5-TOOL:T02.base:root:o3",
+                "required": "原式回代与唯一合法解"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T02.base:root#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T02.base:root",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/12",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T02.base:root#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T02.base:root#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T02.base:root#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T05.base:open-domain",
+          "oldTask": {
+            "taskId": "R5-TOOL:T05.base:open-domain",
+            "outputKeys": [
+              "R5-TOOL:T05.base:open-domain:o1",
+              "R5-TOOL:T05.base:open-domain:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T05.base:open-domain:o1",
+                "required": "半开域最大值不存在的可改善依据"
+              },
+              {
+                "key": "R5-TOOL:T05.base:open-domain:o2",
+                "required": "上确界2及未达到的区别"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T05.base:open-domain",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/13",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 8
+          },
+          "oldMaterialIds": [
+            "TOOL:T05.base:open-domain#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T05.base:open-domain#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T05.base:open-domain#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T03.logexp",
+          "oldTask": {
+            "taskId": "R5-TOOL:T03.logexp",
+            "outputKeys": [
+              "R5-TOOL:T03.logexp:o1",
+              "R5-TOOL:T03.logexp:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T03.logexp:o1",
+                "required": "第一对数函数合法域、一二阶"
+              },
+              {
+                "key": "R5-TOOL:T03.logexp:o2",
+                "required": "第二指数函数合法域、一二阶"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T03.logexp#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T03.logexp",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/14",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 2
+          },
+          "oldMaterialIds": [
+            "TOOL:T03.logexp#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T03.logexp#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T03.logexp#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T08.scaling",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.scaling",
+            "outputKeys": [
+              "R5-TOOL:T08.scaling:o1",
+              "R5-TOOL:T08.scaling:o2",
+              "R5-TOOL:T08.scaling:o3",
+              "R5-TOOL:T08.scaling:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.scaling:o1",
+                "required": "两投入同乘8的产出倍数"
+              },
+              {
+                "key": "R5-TOOL:T08.scaling:o2",
+                "required": "只一投入乘8的倍数"
+              },
+              {
+                "key": "R5-TOOL:T08.scaling:o3",
+                "required": "候选成本的价格齐次次数"
+              },
+              {
+                "key": "R5-TOOL:T08.scaling:o4",
+                "required": "固定技术产出费用同乘t的最小值依据与候选不合法判断"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.scaling#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.scaling",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/15",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.scaling#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.scaling#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.scaling#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T08.growth",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.growth",
+            "outputKeys": [
+              "R5-TOOL:T08.growth:o1",
+              "R5-TOOL:T08.growth:o2",
+              "R5-TOOL:T08.growth:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.growth:o1",
+                "required": "瞬时增长率"
+              },
+              {
+                "key": "R5-TOOL:T08.growth:o2",
+                "required": "一年有限增幅"
+              },
+              {
+                "key": "R5-TOOL:T08.growth:o3",
+                "required": "人均有效资本的瞬时率与初值边界"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.growth#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.growth",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/16",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.growth#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.growth#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.growth#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T09.history",
+          "oldTask": {
+            "taskId": "R5-TOOL:T09.history",
+            "outputKeys": [
+              "R5-TOOL:T09.history:o1",
+              "R5-TOOL:T09.history:o2",
+              "R5-TOOL:T09.history:o3",
+              "R5-TOOL:T09.history:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T09.history:o1",
+                "required": "x1含两历史初值的代入"
+              },
+              {
+                "key": "R5-TOOL:T09.history:o2",
+                "required": "x2代入"
+              },
+              {
+                "key": "R5-TOOL:T09.history:o3",
+                "required": "x3代入"
+              },
+              {
+                "key": "R5-TOOL:T09.history:o4",
+                "required": "缺x−1时x1不确定的原因"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T09.history#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T09.history#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T09.history#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T09.history#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T09.history",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/18",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 7
+          },
+          "oldMaterialIds": [
+            "TOOL:T09.history#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T09.history#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T09.history#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T10.ode",
+          "oldTask": {
+            "taskId": "R5-TOOL:T10.ode",
+            "outputKeys": [
+              "R5-TOOL:T10.ode:o1",
+              "R5-TOOL:T10.ode:o2",
+              "R5-TOOL:T10.ode:o3",
+              "R5-TOOL:T10.ode:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T10.ode:o1",
+                "required": "完整z路径"
+              },
+              {
+                "key": "R5-TOOL:T10.ode:o2",
+                "required": "求导回原方程"
+              },
+              {
+                "key": "R5-TOOL:T10.ode:o3",
+                "required": "初值回验"
+              },
+              {
+                "key": "R5-TOOL:T10.ode:o4",
+                "required": "k=z²路径"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T10.ode#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T10.ode",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/20",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 10
+          },
+          "oldMaterialIds": [
+            "TOOL:T10.ode#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T10.ode#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T10.ode#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T12.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T12.base",
+            "outputKeys": [
+              "R5-TOOL:T12.base:o1",
+              "R5-TOOL:T12.base:o2",
+              "R5-TOOL:T12.base:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T12.base:o1",
+                "required": "双方对每一对手行动的全部最佳反应"
+              },
+              {
+                "key": "R5-TOOL:T12.base:o2",
+                "required": "全部纯策略均衡"
+              },
+              {
+                "key": "R5-TOOL:T12.base:o3",
+                "required": "对零收益均衡及被排组合的偏离检验"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T12.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T12.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T12.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T12.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T12.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/21",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 6
+          },
+          "oldMaterialIds": [
+            "TOOL:T12.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T12.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T12.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T06.improper",
+          "oldTask": {
+            "taskId": "R5-TOOL:T06.improper",
+            "outputKeys": [
+              "R5-TOOL:T06.improper:o1",
+              "R5-TOOL:T06.improper:o2",
+              "R5-TOOL:T06.improper:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T06.improper:o1",
+                "required": "参数a正负零的收敛判断"
+              },
+              {
+                "key": "R5-TOOL:T06.improper:o2",
+                "required": "a正的积分值和极限过程"
+              },
+              {
+                "key": "R5-TOOL:T06.improper:o3",
+                "required": "a零的独立发散理由"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T06.improper#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T06.improper",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/22",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 13
+          },
+          "oldMaterialIds": [
+            "TOOL:T06.improper#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T06.improper#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T06.improper#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.conditional",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.conditional",
+            "outputKeys": [
+              "R5-TOOL:T07.conditional:o1",
+              "R5-TOOL:T07.conditional:o2",
+              "R5-TOOL:T07.conditional:o3",
+              "R5-TOOL:T07.conditional:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.conditional:o1",
+                "required": "P(B)"
+              },
+              {
+                "key": "R5-TOOL:T07.conditional:o2",
+                "required": "P(B|A)"
+              },
+              {
+                "key": "R5-TOOL:T07.conditional:o3",
+                "required": "交集概率"
+              },
+              {
+                "key": "R5-TOOL:T07.conditional:o4",
+                "required": "条件样本范围"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.conditional#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.conditional",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/23",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 4
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.conditional#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.conditional#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.conditional#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T12.bayes",
+          "oldTask": {
+            "taskId": "R5-TOOL:T12.bayes",
+            "outputKeys": [
+              "R5-TOOL:T12.bayes:o1",
+              "R5-TOOL:T12.bayes:o2",
+              "R5-TOOL:T12.bayes:o3",
+              "R5-TOOL:T12.bayes:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T12.bayes:o1",
+                "required": "三指定报价赢率"
+              },
+              {
+                "key": "R5-TOOL:T12.bayes:o2",
+                "required": "三期望净收益"
+              },
+              {
+                "key": "R5-TOOL:T12.bayes:o3",
+                "required": "三者内较优报价"
+              },
+              {
+                "key": "R5-TOOL:T12.bayes:o4",
+                "required": "有限比较不等全域策略及同价边界"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T12.bayes#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T12.bayes#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T12.bayes#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T12.bayes#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T12.bayes",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/24",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 11
+          },
+          "oldMaterialIds": [
+            "TOOL:T12.bayes#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T12.bayes#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T12.bayes#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/retiredEmptyReserves",
+      "value": [
+        {
+          "stage": {
+            "stageId": "TEACH:W-A01-L03#R5-HOST-RESERVE",
+            "kind": "reserve",
+            "minutes": 0.0,
+            "ownerActivityId": "TEACH:W-A01-L03",
+            "day": 22,
+            "activityOrder": 2,
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/28/budget",
+                "sha256": "5bd786267ea9f65dfd7a375e8125afe27eca36e8f06902cbd51510388a640316",
+                "valueSHA256": "c0befd115628b697c2fb4d0ac56640c1e5fa9871e21f8914d40fdc46b18f896e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "prerequisites": [],
+            "title": "宿主尚未指定用途的已付余量；不得预记已做或节约",
+            "actualEvidence": null,
+            "requiredForCompletion": false,
+            "occupiedMinuteRange": [
+              60.75,
+              60.75
+            ],
+            "relativeChargedMinuteRange": [
+              29.5,
+              29.5
+            ],
+            "timeBasis": "occupied-wall-clock-v1"
+          },
+          "event": {
+            "eventId": "TEACH:W-A01-L03#R5-HOST-RESERVE",
+            "stageId": "TEACH:W-A01-L03#R5-HOST-RESERVE",
+            "activityId": "TEACH:W-A01-L03",
+            "kind": "reserve",
+            "minutes": 0.0,
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/28/budget",
+                "sha256": "5bd786267ea9f65dfd7a375e8125afe27eca36e8f06902cbd51510388a640316",
+                "valueSHA256": "c0befd115628b697c2fb4d0ac56640c1e5fa9871e21f8914d40fdc46b18f896e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "occupiedMinuteRange": [
+              60.75,
+              60.75
+            ]
+          },
+          "reason": "原0.5分钟已明确支付本日投票框架核答增量，当前不再有预留资源；此项非教学/净题/核答，保历史后退出执行，不放宽阶段正分钟规则。"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/retiredMonolithicToolBindings",
+      "value": [
+        {
+          "activityId": "TOOL:T08.base:powers",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.base:powers",
+            "outputKeys": [
+              "R5-TOOL:T08.base:powers:o1",
+              "R5-TOOL:T08.base:powers:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.base:powers:o1",
+                "required": "负幂和分数幂两个数值"
+              },
+              {
+                "key": "R5-TOOL:T08.base:powers:o2",
+                "required": "0的负幂无定义"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.base:powers#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.base:powers",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/0",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.base:powers#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.base:powers#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.base:powers#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T02.base:parameter",
+          "oldTask": {
+            "taskId": "R5-TOOL:T02.base:parameter",
+            "outputKeys": [
+              "R5-TOOL:T02.base:parameter:o1"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T02.base:parameter:o1",
+                "required": "a正、负、零全部分支的解集及方向理由"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T02.base:parameter",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/1",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T03.base:rate-power-chain-second",
+          "oldTask": {
+            "taskId": "R5-TOOL:T03.base:rate-power-chain-second",
+            "outputKeys": [
+              "R5-TOOL:T03.base:rate-power-chain-second:o1",
+              "R5-TOOL:T03.base:rate-power-chain-second:o2",
+              "R5-TOOL:T03.base:rate-power-chain-second:o3",
+              "R5-TOOL:T03.base:rate-power-chain-second:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o1",
+                "required": "C的平均变化率及h条件"
+              },
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o2",
+                "required": "q=3处导数和整增1的费用区别"
+              },
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o3",
+                "required": "复合实幂合法域"
+              },
+              {
+                "key": "R5-TOOL:T03.base:rate-power-chain-second:o4",
+                "required": "一阶与二阶完整链式"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T03.base:rate-power-chain-second",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/2",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "requiredGoalChecks": [
+              "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+              "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-CHECKED"
+            ],
+            "deliveryRounds": [
+              {
+                "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-1",
+                "goal": "差商怎样给出局部变化率，并与整增1单位分开",
+                "sequenceWithinPaidStage": 0,
+                "teacherText": "这一轮只比较两种“增加”。总费用为 $C(q)=q^2$，从 $q$ 增加到 $q+h$，费用增加 $(q+h)^2-q^2=2qh+h^2$。把这笔增加额除以增加的数量 $h\\ne0$，得到平均每单位变化 $2q+h$。让 $h$ 从允许方向越来越接近 $0$，平均变化趋近 $2q$；这个在当前位置的局部变化率记为 $C'(q)$，撇号表示对 $q$ 求导。\n整整多做1单位则是把 $h=1$ 代回原差额，增加 $2q+1$，它与局部变化率 $2q$ 是不同问题。先把本轮净题的三项交齐并核清，再学复合函数和二阶；不要求先背后面的公式。",
+                "studentPrompt": "①C(q)=q²，写增加h的平均变化率、q=3处导数、整增1的费用；",
+                "teacherAnswer": "平均变化率 $2q+h$，须 $h\\ne0$；$C'(3)=6$；$C(4)-C(3)=7$。最后一项是原函数的有限差，不拿导数6代替。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:rate-power-chain-second:o1",
+                  "R5-TOOL:T03.base:rate-power-chain-second:o2"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "requiredPreviousGoalCheck": null,
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              },
+              {
+                "roundId": "TOOL:T03.base:rate-power-chain-second#GOAL-2",
+                "goal": "复合幂先看内外两层，再连续求两次导数",
+                "sequenceWithinPaidStage": 1,
+                "teacherText": "导函数给每个位置的斜率；再对这条斜率规则求导，才是二阶导数，不能把一阶平方。固定常数不随变量改变，所以导数是 $0$；变量 $w$ 自身增加 $h$ 时，平均变化为 $h/h=1$，所以它的导数是 $1$。和差的变化量就是各项变化量相加减，固定倍数也跟着保留，各项都可导时，可逐项求导。这里内层 $4-w$ 的导数就是 $0-1=-1$。\n正输入 $z>0$ 时，本轮采用幂求导规则 $\\frac{d}{dz}z^r=r z^{r-1}$，指数 $r$ 在求导时固定。\n对 $(4-w)^r$，外层是取 $r$ 次幂，内层是 $4-w$。先在本轮采用的正域 $4-w>0$ 操作，外层变化率为 $r(4-w)^{r-1}$，还要乘内层对 $w$ 的变化率 $-1$，所以一阶为 $-r(4-w)^{r-1}$。求第二次时，常数 $-r$ 保留，幂的指数由 $r-1$ 再减1，内层的 $-1$ 也必须再乘一次。现在只把原净题的指数代入这条操作，写域、一阶和二阶；交稿后再给本轮核答。",
+                "studentPrompt": "②w<4，u=(4−w)^(1/3)，写合法域并求一、二阶；",
+                "teacherAnswer": "保题给域 $w<4$；$u'(w)=-\\frac13(4-w)^{-2/3}$，$u''(w)=-\\frac29(4-w)^{-5/3}$。二阶的系数是 $(-1/3)(-2/3)(-1)=-2/9$，不是一阶导数的平方。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:rate-power-chain-second:o3",
+                  "R5-TOOL:T03.base:rate-power-chain-second:o4"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-CHECKED",
+                "requiredPreviousGoalCheck": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              }
+            ],
+            "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+            "plannedDay": 2
+          },
+          "oldMaterialIds": [
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::teacher-tool-goal:goal-1",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::clean-tool-task:goal-1",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::tool-answer:goal-1",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::teacher-tool-goal:goal-2",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::clean-tool-task:goal-2",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::tool-answer:goal-2"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T05.base:closed-candidates",
+          "oldTask": {
+            "taskId": "R5-TOOL:T05.base:closed-candidates",
+            "outputKeys": [
+              "R5-TOOL:T05.base:closed-candidates:o1",
+              "R5-TOOL:T05.base:closed-candidates:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T05.base:closed-candidates:o1",
+                "required": "闭区间全部候选与函数值"
+              },
+              {
+                "key": "R5-TOOL:T05.base:closed-candidates:o2",
+                "required": "最大最小及全部取得点"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T05.base:closed-candidates",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/3",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T04.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T04.base",
+            "outputKeys": [
+              "R5-TOOL:T04.base:o1",
+              "R5-TOOL:T04.base:o2",
+              "R5-TOOL:T04.base:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T04.base:o1",
+                "required": "两偏导与同点全微分"
+              },
+              {
+                "key": "R5-TOOL:T04.base:o2",
+                "required": "G变M固定下两内生变量变化"
+              },
+              {
+                "key": "R5-TOOL:T04.base:o3",
+                "required": "不相容线性方程无解依据"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T04.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T04.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T04.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T04.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/4",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 4
+          },
+          "oldMaterialIds": [
+            "TOOL:T04.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T04.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T04.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.base",
+            "outputKeys": [
+              "R5-TOOL:T07.base:o1",
+              "R5-TOOL:T07.base:o2",
+              "R5-TOOL:T07.base:o3",
+              "R5-TOOL:T07.base:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.base:o1",
+                "required": "两状态最终财富"
+              },
+              {
+                "key": "R5-TOOL:T07.base:o2",
+                "required": "期望财富"
+              },
+              {
+                "key": "R5-TOOL:T07.base:o3",
+                "required": "期望效用"
+              },
+              {
+                "key": "R5-TOOL:T07.base:o4",
+                "required": "确定拿期望财富的效用及二者区别"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/5",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 2
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T06.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T06.base",
+            "outputKeys": [
+              "R5-TOOL:T06.base:o1",
+              "R5-TOOL:T06.base:o2",
+              "R5-TOOL:T06.base:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T06.base:o1",
+                "required": "由MC与C0恢复完整C"
+              },
+              {
+                "key": "R5-TOOL:T06.base:o2",
+                "required": "从1到3的成本增量及定积分"
+              },
+              {
+                "key": "R5-TOOL:T06.base:o3",
+                "required": "另一幂函数定积分"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T06.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T06.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T06.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T06.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T06.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/6",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 5
+          },
+          "oldMaterialIds": [
+            "TOOL:T06.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T06.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T06.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T08.base:log-domain",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.base:log-domain",
+            "outputKeys": [
+              "R5-TOOL:T08.base:log-domain:o1",
+              "R5-TOOL:T08.base:log-domain:o2",
+              "R5-TOOL:T08.base:log-domain:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.base:log-domain:o1",
+                "required": "合法正域的对数乘积/幂化简"
+              },
+              {
+                "key": "R5-TOOL:T08.base:log-domain:o2",
+                "required": "加法不能照拆"
+              },
+              {
+                "key": "R5-TOOL:T08.base:log-domain:o3",
+                "required": "保序不等数值相等，原U刻度保留"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.base:log-domain",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/7",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T03.base:product-quotient",
+          "oldTask": {
+            "taskId": "R5-TOOL:T03.base:product-quotient",
+            "outputKeys": [
+              "R5-TOOL:T03.base:product-quotient:o1",
+              "R5-TOOL:T03.base:product-quotient:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T03.base:product-quotient:o1",
+                "required": "乘积导数及点1值、定义域"
+              },
+              {
+                "key": "R5-TOOL:T03.base:product-quotient:o2",
+                "required": "商导数及点1值、分母非零域"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T03.base:product-quotient",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/8",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "requiredGoalChecks": [
+              "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+              "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-CHECKED"
+            ],
+            "deliveryRounds": [
+              {
+                "roundId": "TOOL:T03.base:product-quotient#GOAL-1",
+                "goal": "两因子相乘时保留两条变化来源",
+                "sequenceWithinPaidStage": 0,
+                "teacherText": "这里的 $u(x),v(x)$ 都随 $x$ 变。乘积的求导规则是 $(uv)'=u'v+uv'$：第一项保留第二因子，第二项保留第一因子，两项相加；两因子都可导才这样用，不能把两导数直接相乘。\n本轮给的是多项式乘积，可以再把原式展开后逐项求导，作为同一结果的回验。先完成这个乘积函数的导数、点值和定义域，核清后再进入分母会变的情形。",
+                "studentPrompt": "求(3x²+2)(x−1)的导数及x=1点值/定义域。",
+                "teacherAnswer": "导数为 $6x(x-1)+(3x^2+2)=9x^2-6x+2$，在 $x=1$ 为 $5$，定义域为全体实数；展开原函数后再求导可核同一结果。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:product-quotient:o1"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "requiredPreviousGoalCheck": null,
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              },
+              {
+                "roundId": "TOOL:T03.base:product-quotient#GOAL-2",
+                "goal": "由乘积关系得到商的导数，并先排零分母",
+                "sequenceWithinPaidStage": 1,
+                "teacherText": "令 $z=u/v$，先要求 $v\\ne0$。把除法改写成 $zv=u$，用上一轮已经核过的乘积规则，得 $z'v+zv'=u'$。移项、除 $v$，再代回 $z=u/v$，得到 $z'=(u'v-uv')/v^2$。\n这说明分子是两项相减，分母要平方；同时原分母不能为0。现在按原题只完成这个商函数，并代入同一个 $x=1$ 求点值。末轮再回看原工具要求的两函数结果是否都已齐全，不另重做一张题卷。",
+                "studentPrompt": "求(x²+2)/(x+1)的导数及x=1点值/定义域。",
+                "teacherAnswer": "导数为 $\\frac{2x(x+1)-(x^2+2)}{(x+1)^2}=\\frac{x^2+2x-2}{(x+1)^2}$，在 $x=1$ 为 $1/4$；原函数和导数均要求 $x\\ne-1$。",
+                "originalOutputKeys": [
+                  "R5-TOOL:T03.base:product-quotient:o2"
+                ],
+                "writeFreezeMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+                "feedbackCompleteMilestoneId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-CHECKED",
+                "requiredPreviousGoalCheck": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+                "sendRule": "只发本轮讲解和本轮原题对应范围；收一次完整稿后才给本轮核答，查清实际断点再继续。不得把后轮teacherText、净题或核答一起发。",
+                "actualResult": null
+              }
+            ],
+            "wholeTaskEvidencePolicy": "末轮核齐原全部工具输出；各轮实际帮助和结果逐键保留。分轮完成不是未经中间反馈的一次整卷独立作答，不授任何经济原问保持。",
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::teacher-tool-goal:goal-1",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::clean-tool-task:goal-1",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::tool-answer:goal-1",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::teacher-tool-goal:goal-2",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::clean-tool-task:goal-2",
+            "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::tool-answer:goal-2"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.series",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.series",
+            "outputKeys": [
+              "R5-TOOL:T07.series:o1",
+              "R5-TOOL:T07.series:o2",
+              "R5-TOOL:T07.series:o3",
+              "R5-TOOL:T07.series:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.series:o1",
+                "required": "有限N的概率和及极限"
+              },
+              {
+                "key": "R5-TOOL:T07.series:o2",
+                "required": "有限N的平均收益与发散"
+              },
+              {
+                "key": "R5-TOOL:T07.series:o3",
+                "required": "有限N的平均效用及极限"
+              },
+              {
+                "key": "R5-TOOL:T07.series:o4",
+                "required": "随机次数/具体取值/截断上限及三种加总区别"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.series#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.series#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.series#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.series#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.series",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/9",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 4
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.series#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.series#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.series#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.continuous",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.continuous",
+            "outputKeys": [
+              "R5-TOOL:T07.continuous:o1",
+              "R5-TOOL:T07.continuous:o2",
+              "R5-TOOL:T07.continuous:o3",
+              "R5-TOOL:T07.continuous:o4",
+              "R5-TOOL:T07.continuous:o5"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.continuous:o1",
+                "required": "指定区间概率"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o2",
+                "required": "期望"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o3",
+                "required": "二阶矩"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o4",
+                "required": "方差"
+              },
+              {
+                "key": "R5-TOOL:T07.continuous:o5",
+                "required": "对数财富在全区间合法条件及边界口径"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.continuous#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.continuous",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/10",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 5
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.continuous#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.continuous#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.continuous#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.normal",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.normal",
+            "outputKeys": [
+              "R5-TOOL:T07.normal:o1",
+              "R5-TOOL:T07.normal:o2",
+              "R5-TOOL:T07.normal:o3",
+              "R5-TOOL:T07.normal:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.normal:o1",
+                "required": "变换后均值"
+              },
+              {
+                "key": "R5-TOOL:T07.normal:o2",
+                "required": "变换后方差"
+              },
+              {
+                "key": "R5-TOOL:T07.normal:o3",
+                "required": "指数期望"
+              },
+              {
+                "key": "R5-TOOL:T07.normal:o4",
+                "required": "合并密度指数的配方恒等式及归一理由"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.normal#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.normal",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/11",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 5
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.normal#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.normal#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.normal#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T02.base:root",
+          "oldTask": {
+            "taskId": "R5-TOOL:T02.base:root",
+            "outputKeys": [
+              "R5-TOOL:T02.base:root:o1",
+              "R5-TOOL:T02.base:root:o2",
+              "R5-TOOL:T02.base:root:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T02.base:root:o1",
+                "required": "原根号方程合法条件"
+              },
+              {
+                "key": "R5-TOOL:T02.base:root:o2",
+                "required": "全部平方候选"
+              },
+              {
+                "key": "R5-TOOL:T02.base:root:o3",
+                "required": "原式回代与唯一合法解"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T02.base:root#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T02.base:root",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/12",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T02.base:root#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T02.base:root#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T02.base:root#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T05.base:open-domain",
+          "oldTask": {
+            "taskId": "R5-TOOL:T05.base:open-domain",
+            "outputKeys": [
+              "R5-TOOL:T05.base:open-domain:o1",
+              "R5-TOOL:T05.base:open-domain:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T05.base:open-domain:o1",
+                "required": "半开域最大值不存在的可改善依据"
+              },
+              {
+                "key": "R5-TOOL:T05.base:open-domain:o2",
+                "required": "上确界2及未达到的区别"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T05.base:open-domain",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/13",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 8
+          },
+          "oldMaterialIds": [
+            "TOOL:T05.base:open-domain#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T05.base:open-domain#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T05.base:open-domain#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T03.logexp",
+          "oldTask": {
+            "taskId": "R5-TOOL:T03.logexp",
+            "outputKeys": [
+              "R5-TOOL:T03.logexp:o1",
+              "R5-TOOL:T03.logexp:o2"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T03.logexp:o1",
+                "required": "第一对数函数合法域、一二阶"
+              },
+              {
+                "key": "R5-TOOL:T03.logexp:o2",
+                "required": "第二指数函数合法域、一二阶"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T03.logexp#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T03.logexp",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/14",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 2
+          },
+          "oldMaterialIds": [
+            "TOOL:T03.logexp#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T03.logexp#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T03.logexp#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T08.scaling",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.scaling",
+            "outputKeys": [
+              "R5-TOOL:T08.scaling:o1",
+              "R5-TOOL:T08.scaling:o2",
+              "R5-TOOL:T08.scaling:o3",
+              "R5-TOOL:T08.scaling:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.scaling:o1",
+                "required": "两投入同乘8的产出倍数"
+              },
+              {
+                "key": "R5-TOOL:T08.scaling:o2",
+                "required": "只一投入乘8的倍数"
+              },
+              {
+                "key": "R5-TOOL:T08.scaling:o3",
+                "required": "候选成本的价格齐次次数"
+              },
+              {
+                "key": "R5-TOOL:T08.scaling:o4",
+                "required": "固定技术产出费用同乘t的最小值依据与候选不合法判断"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.scaling#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.scaling",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/15",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 1
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.scaling#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.scaling#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.scaling#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T08.growth",
+          "oldTask": {
+            "taskId": "R5-TOOL:T08.growth",
+            "outputKeys": [
+              "R5-TOOL:T08.growth:o1",
+              "R5-TOOL:T08.growth:o2",
+              "R5-TOOL:T08.growth:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T08.growth:o1",
+                "required": "瞬时增长率"
+              },
+              {
+                "key": "R5-TOOL:T08.growth:o2",
+                "required": "一年有限增幅"
+              },
+              {
+                "key": "R5-TOOL:T08.growth:o3",
+                "required": "人均有效资本的瞬时率与初值边界"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T08.growth#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T08.growth",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/16",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 3
+          },
+          "oldMaterialIds": [
+            "TOOL:T08.growth#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T08.growth#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T08.growth#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T09.history",
+          "oldTask": {
+            "taskId": "R5-TOOL:T09.history",
+            "outputKeys": [
+              "R5-TOOL:T09.history:o1",
+              "R5-TOOL:T09.history:o2",
+              "R5-TOOL:T09.history:o3",
+              "R5-TOOL:T09.history:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T09.history:o1",
+                "required": "x1含两历史初值的代入"
+              },
+              {
+                "key": "R5-TOOL:T09.history:o2",
+                "required": "x2代入"
+              },
+              {
+                "key": "R5-TOOL:T09.history:o3",
+                "required": "x3代入"
+              },
+              {
+                "key": "R5-TOOL:T09.history:o4",
+                "required": "缺x−1时x1不确定的原因"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T09.history#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T09.history#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T09.history#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T09.history#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T09.history",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/18",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 7
+          },
+          "oldMaterialIds": [
+            "TOOL:T09.history#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T09.history#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T09.history#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T10.ode",
+          "oldTask": {
+            "taskId": "R5-TOOL:T10.ode",
+            "outputKeys": [
+              "R5-TOOL:T10.ode:o1",
+              "R5-TOOL:T10.ode:o2",
+              "R5-TOOL:T10.ode:o3",
+              "R5-TOOL:T10.ode:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T10.ode:o1",
+                "required": "完整z路径"
+              },
+              {
+                "key": "R5-TOOL:T10.ode:o2",
+                "required": "求导回原方程"
+              },
+              {
+                "key": "R5-TOOL:T10.ode:o3",
+                "required": "初值回验"
+              },
+              {
+                "key": "R5-TOOL:T10.ode:o4",
+                "required": "k=z²路径"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T10.ode#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T10.ode",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/20",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 10
+          },
+          "oldMaterialIds": [
+            "TOOL:T10.ode#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T10.ode#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T10.ode#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T12.base",
+          "oldTask": {
+            "taskId": "R5-TOOL:T12.base",
+            "outputKeys": [
+              "R5-TOOL:T12.base:o1",
+              "R5-TOOL:T12.base:o2",
+              "R5-TOOL:T12.base:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T12.base:o1",
+                "required": "双方对每一对手行动的全部最佳反应"
+              },
+              {
+                "key": "R5-TOOL:T12.base:o2",
+                "required": "全部纯策略均衡"
+              },
+              {
+                "key": "R5-TOOL:T12.base:o3",
+                "required": "对零收益均衡及被排组合的偏离检验"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T12.base#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T12.base#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T12.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T12.base#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T12.base",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/21",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 6
+          },
+          "oldMaterialIds": [
+            "TOOL:T12.base#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T12.base#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T12.base#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T06.improper",
+          "oldTask": {
+            "taskId": "R5-TOOL:T06.improper",
+            "outputKeys": [
+              "R5-TOOL:T06.improper:o1",
+              "R5-TOOL:T06.improper:o2",
+              "R5-TOOL:T06.improper:o3"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T06.improper:o1",
+                "required": "参数a正负零的收敛判断"
+              },
+              {
+                "key": "R5-TOOL:T06.improper:o2",
+                "required": "a正的积分值和极限过程"
+              },
+              {
+                "key": "R5-TOOL:T06.improper:o3",
+                "required": "a零的独立发散理由"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T06.improper#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T06.improper",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/22",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 13
+          },
+          "oldMaterialIds": [
+            "TOOL:T06.improper#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T06.improper#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T06.improper#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T07.conditional",
+          "oldTask": {
+            "taskId": "R5-TOOL:T07.conditional",
+            "outputKeys": [
+              "R5-TOOL:T07.conditional:o1",
+              "R5-TOOL:T07.conditional:o2",
+              "R5-TOOL:T07.conditional:o3",
+              "R5-TOOL:T07.conditional:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T07.conditional:o1",
+                "required": "P(B)"
+              },
+              {
+                "key": "R5-TOOL:T07.conditional:o2",
+                "required": "P(B|A)"
+              },
+              {
+                "key": "R5-TOOL:T07.conditional:o3",
+                "required": "交集概率"
+              },
+              {
+                "key": "R5-TOOL:T07.conditional:o4",
+                "required": "条件样本范围"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T07.conditional#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T07.conditional",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/23",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 4
+          },
+          "oldMaterialIds": [
+            "TOOL:T07.conditional#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T07.conditional#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T07.conditional#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        },
+        {
+          "activityId": "TOOL:T12.bayes",
+          "oldTask": {
+            "taskId": "R5-TOOL:T12.bayes",
+            "outputKeys": [
+              "R5-TOOL:T12.bayes:o1",
+              "R5-TOOL:T12.bayes:o2",
+              "R5-TOOL:T12.bayes:o3",
+              "R5-TOOL:T12.bayes:o4"
+            ],
+            "outputs": [
+              {
+                "key": "R5-TOOL:T12.bayes:o1",
+                "required": "三指定报价赢率"
+              },
+              {
+                "key": "R5-TOOL:T12.bayes:o2",
+                "required": "三期望净收益"
+              },
+              {
+                "key": "R5-TOOL:T12.bayes:o3",
+                "required": "三者内较优报价"
+              },
+              {
+                "key": "R5-TOOL:T12.bayes:o4",
+                "required": "有限比较不等全域策略及同价边界"
+              }
+            ],
+            "comparisonTargetScopeIds": [],
+            "writeStageId": "TOOL:T12.bayes#CURRENT-COMPLETE",
+            "freezeStageId": "TOOL:T12.bayes#CURRENT-COMPLETE",
+            "freezeMilestoneId": "TOOL:T12.bayes#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+            "checkStageId": "TOOL:T12.bayes#CURRENT-COMPLETE",
+            "costOwner": "TOOL:T12.bayes",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+                "jsonPointer": "/tasks/24",
+                "sha256": "2245534056fe09f6c5bfb759654b6fa047f8d0abc6286aaa7fc96bf224857172",
+                "candidateFile": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-复验整合R5\\排程\\排程安装候选树\\资料\\教学备课\\R5完整复验\\工具逐段发送投影.json",
+                "publicationRequired": true
+              }
+            ],
+            "identity": "本工具part自身完整任务，不能用来宣称完整经济原问已会",
+            "actualResult": null,
+            "plannedDay": 11
+          },
+          "oldMaterialIds": [
+            "TOOL:T12.bayes#CURRENT-COMPLETE::teacher-tool-goal",
+            "TOOL:T12.bayes#CURRENT-COMPLETE::clean-tool-task",
+            "TOOL:T12.bayes#CURRENT-COMPLETE::tool-answer"
+          ],
+          "reason": "保历史原身份，实际课堂改用准确分轮；不复用旧整工具稿为局部稿"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/retiredEmptyReserves",
+      "value": [
+        {
+          "stage": {
+            "stageId": "TEACH:W-A01-L03#R5-HOST-RESERVE",
+            "kind": "reserve",
+            "minutes": 0.0,
+            "ownerActivityId": "TEACH:W-A01-L03",
+            "day": 22,
+            "activityOrder": 2,
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "comparisonTargetScopeIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/28/budget",
+                "sha256": "5bd786267ea9f65dfd7a375e8125afe27eca36e8f06902cbd51510388a640316",
+                "valueSHA256": "c0befd115628b697c2fb4d0ac56640c1e5fa9871e21f8914d40fdc46b18f896e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "prerequisites": [],
+            "title": "宿主尚未指定用途的已付余量；不得预记已做或节约",
+            "actualEvidence": null,
+            "requiredForCompletion": false,
+            "occupiedMinuteRange": [
+              60.75,
+              60.75
+            ],
+            "relativeChargedMinuteRange": [
+              29.5,
+              29.5
+            ],
+            "timeBasis": "occupied-wall-clock-v1"
+          },
+          "event": {
+            "eventId": "TEACH:W-A01-L03#R5-HOST-RESERVE",
+            "stageId": "TEACH:W-A01-L03#R5-HOST-RESERVE",
+            "activityId": "TEACH:W-A01-L03",
+            "kind": "reserve",
+            "minutes": 0.0,
+            "scopeIds": [],
+            "learningTaskIds": [],
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/28/budget",
+                "sha256": "5bd786267ea9f65dfd7a375e8125afe27eca36e8f06902cbd51510388a640316",
+                "valueSHA256": "c0befd115628b697c2fb4d0ac56640c1e5fa9871e21f8914d40fdc46b18f896e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "occupiedMinuteRange": [
+              60.75,
+              60.75
+            ]
+          },
+          "reason": "原0.5分钟已明确支付本日投票框架核答增量，当前不再有预留资源；此项非教学/净题/核答，保历史后退出执行，不放宽阶段正分钟规则。"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/分层复验任务与逐问路由.json",
+      "pointer": "/historicalR16BeforeRegistryAlignment/retiredEvents",
+      "value": [
+        {
+          "parentId": "index-2018-micro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2018-micro-2",
+            "originalMinutes": 25,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2018-micro-2",
+                "minutes": 10
+              }
+            ],
+            "totalActivityMinutes": 35,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2018-micro-2:scope-1",
+              "index-2018-micro-2:scope-2",
+              "index-2018-micro-2:scope-3"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2018-micro-2:scope-1",
+            "index-2018-micro-2:scope-2",
+            "index-2018-micro-2:scope-3"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2018-micro-2:scope-1:o1",
+            "index-2018-micro-2:scope-1:o2",
+            "index-2018-micro-2:scope-2:o1",
+            "index-2018-micro-2:scope-2:o2",
+            "index-2018-micro-2:scope-3:o1",
+            "index-2018-micro-2:scope-3:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-01",
+            "R5-ACTION-02"
+          ],
+          "oldRepeatedMinutes": 35,
+          "newProbeMinutes": 6,
+          "netReleasedMinutes": 29,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2018-micro-2",
+            "fullParentExecutionMinutes": 25,
+            "fullParentFeedbackMinutes": 10,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2018-micro-5",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2018-micro-5",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2018-micro-5",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2018-micro-5:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2018-micro-5:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2018-micro-5:scope-1:o1",
+            "index-2018-micro-5:scope-1:o2",
+            "index-2018-micro-5:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-03"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2018-micro-5",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2020-micro-1",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2020-micro-1",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2020-micro-1",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2020-micro-1:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2020-micro-1:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2020-micro-1:scope-1:o1",
+            "index-2020-micro-1:scope-1:o2",
+            "index-2020-micro-1:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-04"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2020-micro-1",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2024-micro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2024-micro-2",
+            "originalMinutes": 18,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2024-micro-2",
+                "minutes": 9
+              }
+            ],
+            "totalActivityMinutes": 27,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2024-micro-2:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2024-micro-2:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2024-micro-2:scope-1:o1",
+            "index-2024-micro-2:scope-1:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-05"
+          ],
+          "oldRepeatedMinutes": 27,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 24,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2024-micro-2",
+            "fullParentExecutionMinutes": 18,
+            "fullParentFeedbackMinutes": 9,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2025-micro-3",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2025-micro-3",
+            "originalMinutes": 22,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2025-micro-3",
+                "minutes": 10
+              }
+            ],
+            "totalActivityMinutes": 32,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2025-micro-3:scope-1",
+              "index-2025-micro-3:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2025-micro-3:scope-1",
+            "index-2025-micro-3:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2025-micro-3:scope-1:o1",
+            "index-2025-micro-3:scope-1:o2",
+            "index-2025-micro-3:scope-2:o1",
+            "index-2025-micro-3:scope-2:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-06"
+          ],
+          "oldRepeatedMinutes": 32,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 29,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2025-micro-3",
+            "fullParentExecutionMinutes": 22,
+            "fullParentFeedbackMinutes": 10,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2025-micro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2025-micro-4",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2025-micro-4",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2025-micro-4:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2025-micro-4:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2025-micro-4:scope-1:o1",
+            "index-2025-micro-4:scope-1:o2",
+            "index-2025-micro-4:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-07"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2025-micro-4",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-micro-1",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-micro-1",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-micro-1",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-micro-1:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-micro-1:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-micro-1:scope-1:o1",
+            "index-2026-micro-1:scope-1:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-08"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-micro-1",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-micro-3",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-micro-3",
+            "originalMinutes": 18,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-micro-3",
+                "minutes": 10
+              }
+            ],
+            "totalActivityMinutes": 28,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-micro-3:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-micro-3:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-micro-3:scope-1:o1",
+            "index-2026-micro-3:scope-1:o2",
+            "index-2026-micro-3:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-09"
+          ],
+          "oldRepeatedMinutes": 28,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 25,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-micro-3",
+            "fullParentExecutionMinutes": 18,
+            "fullParentFeedbackMinutes": 10,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-micro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-micro-4",
+            "originalMinutes": 25,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-micro-4",
+                "minutes": 12
+              }
+            ],
+            "totalActivityMinutes": 37,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-micro-4:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-micro-4:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-micro-4:scope-1:o1",
+            "index-2026-micro-4:scope-1:o2",
+            "index-2026-micro-4:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-10"
+          ],
+          "oldRepeatedMinutes": 37,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 34,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-micro-4",
+            "fullParentExecutionMinutes": 25,
+            "fullParentFeedbackMinutes": 12,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2018-macro-1",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2018-macro-1",
+            "originalMinutes": 12,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2018-macro-1",
+                "minutes": 7
+              }
+            ],
+            "totalActivityMinutes": 19,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2018-macro-1:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2018-macro-1:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2018-macro-1:scope-1:o1",
+            "index-2018-macro-1:scope-1:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-11"
+          ],
+          "oldRepeatedMinutes": 19,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 16,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2018-macro-1",
+            "fullParentExecutionMinutes": 12,
+            "fullParentFeedbackMinutes": 7,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2018-macro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2018-macro-2",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2018-macro-2",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2018-macro-2:scope-1",
+              "index-2018-macro-2:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2018-macro-2:scope-1",
+            "index-2018-macro-2:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2018-macro-2:scope-1:o1",
+            "index-2018-macro-2:scope-1:o2",
+            "index-2018-macro-2:scope-1:o3",
+            "index-2018-macro-2:scope-2:o1",
+            "index-2018-macro-2:scope-2:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-12"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2018-macro-2",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2018-macro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2018-macro-4",
+            "originalMinutes": 16,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2018-macro-4",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 24,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2018-macro-4:scope-1",
+              "index-2018-macro-4:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2018-macro-4:scope-1",
+            "index-2018-macro-4:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2018-macro-4:scope-1:o1",
+            "index-2018-macro-4:scope-1:o2",
+            "index-2018-macro-4:scope-1:o3",
+            "index-2018-macro-4:scope-2:o1",
+            "index-2018-macro-4:scope-2:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-13"
+          ],
+          "oldRepeatedMinutes": 24,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 21,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2018-macro-4",
+            "fullParentExecutionMinutes": 16,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2021-macro-1",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2021-macro-1",
+            "originalMinutes": 14,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2021-macro-1",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 22,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2021-macro-1:scope-1",
+              "index-2021-macro-1:scope-2",
+              "index-2021-macro-1:scope-3"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2021-macro-1:scope-1",
+            "index-2021-macro-1:scope-2",
+            "index-2021-macro-1:scope-3"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2021-macro-1:scope-1:o1",
+            "index-2021-macro-1:scope-1:o2",
+            "index-2021-macro-1:scope-2:o1",
+            "index-2021-macro-1:scope-3:o1",
+            "index-2021-macro-1:scope-3:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-14"
+          ],
+          "oldRepeatedMinutes": 22,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 19,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2021-macro-1",
+            "fullParentExecutionMinutes": 14,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2021-macro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2021-macro-4",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2021-macro-4",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2021-macro-4:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2021-macro-4:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2021-macro-4:scope-1:o1",
+            "index-2021-macro-4:scope-1:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-15"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2021-macro-4",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2022-macro-3",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2022-macro-3",
+            "originalMinutes": 22,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2022-macro-3",
+                "minutes": 12
+              }
+            ],
+            "totalActivityMinutes": 34,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2022-macro-3:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2022-macro-3:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2022-macro-3:scope-1:o1",
+            "index-2022-macro-3:scope-1:o2",
+            "index-2022-macro-3:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-16"
+          ],
+          "oldRepeatedMinutes": 34,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 31,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2022-macro-3",
+            "fullParentExecutionMinutes": 22,
+            "fullParentFeedbackMinutes": 12,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2024-macro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2024-macro-4",
+            "originalMinutes": 28,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2024-macro-4",
+                "minutes": 16
+              }
+            ],
+            "totalActivityMinutes": 44,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2024-macro-4:scope-1",
+              "index-2024-macro-4:scope-2",
+              "index-2024-macro-4:scope-3"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2024-macro-4:scope-1",
+            "index-2024-macro-4:scope-2",
+            "index-2024-macro-4:scope-3"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2024-macro-4:scope-1:o1",
+            "index-2024-macro-4:scope-1:o2",
+            "index-2024-macro-4:scope-1:o3",
+            "index-2024-macro-4:scope-1:o4",
+            "index-2024-macro-4:scope-2:o1",
+            "index-2024-macro-4:scope-2:o2",
+            "index-2024-macro-4:scope-3:o1",
+            "index-2024-macro-4:scope-3:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-17"
+          ],
+          "oldRepeatedMinutes": 44,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 41,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2024-macro-4",
+            "fullParentExecutionMinutes": 28,
+            "fullParentFeedbackMinutes": 16,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2025-macro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2025-macro-2",
+            "originalMinutes": 16,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2025-macro-2",
+                "minutes": 10
+              }
+            ],
+            "totalActivityMinutes": 26,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2025-macro-2:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2025-macro-2:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2025-macro-2:scope-1:o1",
+            "index-2025-macro-2:scope-1:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-18"
+          ],
+          "oldRepeatedMinutes": 26,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 23,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2025-macro-2",
+            "fullParentExecutionMinutes": 16,
+            "fullParentFeedbackMinutes": 10,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-macro-1",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-macro-1",
+            "originalMinutes": 12,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-macro-1",
+                "minutes": 7
+              }
+            ],
+            "totalActivityMinutes": 19,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-macro-1:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-macro-1:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-macro-1:scope-1:o1",
+            "index-2026-macro-1:scope-1:o2",
+            "index-2026-macro-1:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-19"
+          ],
+          "oldRepeatedMinutes": 19,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 16,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-macro-1",
+            "fullParentExecutionMinutes": 12,
+            "fullParentFeedbackMinutes": 7,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-macro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-macro-2",
+            "originalMinutes": 20,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-macro-2",
+                "minutes": 12
+              }
+            ],
+            "totalActivityMinutes": 32,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-macro-2:scope-1",
+              "index-2026-macro-2:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-macro-2:scope-1",
+            "index-2026-macro-2:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-macro-2:scope-1:o1",
+            "index-2026-macro-2:scope-1:o2",
+            "index-2026-macro-2:scope-2:o1",
+            "index-2026-macro-2:scope-2:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-20"
+          ],
+          "oldRepeatedMinutes": 32,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 29,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-macro-2",
+            "fullParentExecutionMinutes": 20,
+            "fullParentFeedbackMinutes": 12,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-macro-3",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-macro-3",
+            "originalMinutes": 18,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-macro-3",
+                "minutes": 10
+              }
+            ],
+            "totalActivityMinutes": 28,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-macro-3:scope-1",
+              "index-2026-macro-3:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-macro-3:scope-1",
+            "index-2026-macro-3:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-macro-3:scope-1:o1",
+            "index-2026-macro-3:scope-1:o2",
+            "index-2026-macro-3:scope-2:o1",
+            "index-2026-macro-3:scope-2:o2",
+            "index-2026-macro-3:scope-2:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-21"
+          ],
+          "oldRepeatedMinutes": 28,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 25,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-macro-3",
+            "fullParentExecutionMinutes": 18,
+            "fullParentFeedbackMinutes": 10,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-macro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-macro-4",
+            "originalMinutes": 20,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-macro-4",
+                "minutes": 12
+              }
+            ],
+            "totalActivityMinutes": 32,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-macro-4:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-macro-4:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-macro-4:scope-1:o1",
+            "index-2026-macro-4:scope-1:o2",
+            "index-2026-macro-4:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-22"
+          ],
+          "oldRepeatedMinutes": 32,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 29,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-macro-4",
+            "fullParentExecutionMinutes": 20,
+            "fullParentFeedbackMinutes": 12,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2026-macro-5",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2026-macro-5",
+            "originalMinutes": 22,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2026-macro-5",
+                "minutes": 14
+              }
+            ],
+            "totalActivityMinutes": 36,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2026-macro-5:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2026-macro-5:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2026-macro-5:scope-1:o1",
+            "index-2026-macro-5:scope-1:o2",
+            "index-2026-macro-5:scope-1:o3",
+            "index-2026-macro-5:scope-1:o4"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-23"
+          ],
+          "oldRepeatedMinutes": 36,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 33,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2026-macro-5",
+            "fullParentExecutionMinutes": 22,
+            "fullParentFeedbackMinutes": 14,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2025-micro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2025-micro-2",
+            "originalMinutes": 20,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2025-micro-2",
+                "minutes": 10
+              }
+            ],
+            "totalActivityMinutes": 30,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2025-micro-2:scope-1",
+              "index-2025-micro-2:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2025-micro-2:scope-1",
+            "index-2025-micro-2:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2025-micro-2:scope-1:o1",
+            "index-2025-micro-2:scope-2:o1"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-24",
+            "R5-ACTION-25"
+          ],
+          "oldRepeatedMinutes": 30,
+          "newProbeMinutes": 6,
+          "netReleasedMinutes": 24,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2025-micro-2",
+            "fullParentExecutionMinutes": 20,
+            "fullParentFeedbackMinutes": 10,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2024-micro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2024-micro-4",
+            "originalMinutes": 28,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2024-micro-4",
+                "minutes": 15
+              }
+            ],
+            "totalActivityMinutes": 43,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2024-micro-4:scope-1",
+              "index-2024-micro-4:scope-2",
+              "index-2024-micro-4:scope-3"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2024-micro-4:scope-1",
+            "index-2024-micro-4:scope-2",
+            "index-2024-micro-4:scope-3"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2024-micro-4:scope-1:o1",
+            "index-2024-micro-4:scope-2:o1",
+            "index-2024-micro-4:scope-3:o1",
+            "index-2024-micro-4:scope-3:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-26",
+            "R5-ACTION-27"
+          ],
+          "oldRepeatedMinutes": 43,
+          "newProbeMinutes": 6,
+          "netReleasedMinutes": 37,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2024-micro-4",
+            "fullParentExecutionMinutes": 28,
+            "fullParentFeedbackMinutes": 15,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2021-macro-5",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2021-macro-5",
+            "originalMinutes": 12,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2021-macro-5",
+                "minutes": 6
+              }
+            ],
+            "totalActivityMinutes": 18,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2021-macro-5:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2021-macro-5:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2021-macro-5:scope-1:o1",
+            "index-2021-macro-5:scope-1:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-28"
+          ],
+          "oldRepeatedMinutes": 18,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 15,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2021-macro-5",
+            "fullParentExecutionMinutes": 12,
+            "fullParentFeedbackMinutes": 6,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2020-macro-4",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2020-macro-4",
+            "originalMinutes": 30,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2020-macro-4",
+                "minutes": 20
+              }
+            ],
+            "totalActivityMinutes": 50,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2020-macro-4:scope-1",
+              "index-2020-macro-4:scope-2",
+              "index-2020-macro-4:scope-3"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2020-macro-4:scope-1",
+            "index-2020-macro-4:scope-2",
+            "index-2020-macro-4:scope-3"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2020-macro-4:scope-1:o1",
+            "index-2020-macro-4:scope-1:o2",
+            "index-2020-macro-4:scope-2:o1",
+            "index-2020-macro-4:scope-2:o2",
+            "index-2020-macro-4:scope-2:o3",
+            "index-2020-macro-4:scope-3:o1",
+            "index-2020-macro-4:scope-3:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-29",
+            "R5-ACTION-30"
+          ],
+          "oldRepeatedMinutes": 50,
+          "newProbeMinutes": 6,
+          "netReleasedMinutes": 44,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2020-macro-4",
+            "fullParentExecutionMinutes": 30,
+            "fullParentFeedbackMinutes": 20,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2022-micro-3",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2022-micro-3",
+            "originalMinutes": 30,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2022-micro-3",
+                "minutes": 15
+              }
+            ],
+            "totalActivityMinutes": 45,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2022-micro-3:scope-1",
+              "index-2022-micro-3:scope-2",
+              "index-2022-micro-3:scope-3"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2022-micro-3:scope-1",
+            "index-2022-micro-3:scope-2",
+            "index-2022-micro-3:scope-3"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2022-micro-3:scope-1:o1",
+            "index-2022-micro-3:scope-1:o2",
+            "index-2022-micro-3:scope-1:o3",
+            "index-2022-micro-3:scope-2:o1",
+            "index-2022-micro-3:scope-2:o2",
+            "index-2022-micro-3:scope-2:o3",
+            "index-2022-micro-3:scope-3:o1",
+            "index-2022-micro-3:scope-3:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-31",
+            "R5-ACTION-32"
+          ],
+          "oldRepeatedMinutes": 45,
+          "newProbeMinutes": 6,
+          "netReleasedMinutes": 39,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2022-micro-3",
+            "fullParentExecutionMinutes": 30,
+            "fullParentFeedbackMinutes": 15,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2024-micro-1",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2024-micro-1",
+            "originalMinutes": 15,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2024-micro-1",
+                "minutes": 8
+              }
+            ],
+            "totalActivityMinutes": 23,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2024-micro-1:scope-1"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2024-micro-1:scope-1"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2024-micro-1:scope-1:o1",
+            "index-2024-micro-1:scope-1:o2",
+            "index-2024-micro-1:scope-1:o3"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-33"
+          ],
+          "oldRepeatedMinutes": 23,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 20,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2024-micro-1",
+            "fullParentExecutionMinutes": 15,
+            "fullParentFeedbackMinutes": 8,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        },
+        {
+          "parentId": "index-2021-macro-2",
+          "oldOriginal": {
+            "originalActivityId": "ORIGINAL:index-2021-macro-2",
+            "originalMinutes": 16,
+            "checkActivities": [
+              {
+                "activityId": "CHECK:index-2021-macro-2",
+                "minutes": 12
+              }
+            ],
+            "totalActivityMinutes": 28,
+            "allScopesHavePaidFormalTEACHFirst": true,
+            "covered107Scopes": [
+              "index-2021-macro-2:scope-1",
+              "index-2021-macro-2:scope-2"
+            ],
+            "otherFirstScopes": [],
+            "canRetireWholeWithoutRepresentativeReview": false,
+            "reductionApprovedMinutes": 0
+          },
+          "scopeIds": [
+            "index-2021-macro-2:scope-1",
+            "index-2021-macro-2:scope-2"
+          ],
+          "allOriginalOutputKeys": [
+            "index-2021-macro-2:scope-1:o1",
+            "index-2021-macro-2:scope-1:o2",
+            "index-2021-macro-2:scope-2:o1",
+            "index-2021-macro-2:scope-2:o2"
+          ],
+          "replacementProbeTaskIds": [
+            "R5-ACTION-34"
+          ],
+          "oldRepeatedMinutes": 28,
+          "newProbeMinutes": 3,
+          "netReleasedMinutes": 25,
+          "reason": "本组所有原问完整首次已由已独审的TEACH内真实净题/独写/冻结/逐输出核答承担；本轮取消统一整问二做义务，保所列关键动作跨日接触。原首次与必要讲解一分不减。",
+          "conditionalReleaseGate": "各scope正式完整首次真实完成并反馈后才走本短检路线；若首次未完/受助，先如实保存身份并补最早缺口，不能靠将旧二做退役而把未完成首次删掉。",
+          "fallback": {
+            "sourceOriginalActivityId": "ORIGINAL:index-2021-macro-2",
+            "fullParentExecutionMinutes": 16,
+            "fullParentFeedbackMinutes": 12,
+            "booking": "出现实质错因才取原完整任务；按当前真实日表额外槽或所属宿主未花且用途相符容量足额预约，或逐任务审定30日内去向。不存在固定450补救通用池，不重复花已付新课的历史省时。",
+            "automaticLearningCredit": false
+          },
+          "teacherAnswerReference": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "pointer": "/answers",
+            "sha256": "8213aa67f44e0a1df196c34f28e92ac78bf91a12e1e7a7688b2eda424c7bc0b8"
+          },
+          "actualRetired": false
+        }
+      ]
+    }
+  ]
+}

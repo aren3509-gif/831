@@ -1,0 +1,22 @@
+{
+  "nonAuthor": true,
+  "reviewer": "/root/r13_independent_review",
+  "passed": true,
+  "errors": [],
+  "patchFile": "/tmp/831-r13-protection-note-patch.json",
+  "patchSHA256": "89694d819587f090b5b9a76bb63d015b0fbc166e67f593cfff70baeeffbfe20a",
+  "operations": 2,
+  "finding": "Only move exact editor protection boundary sentence into teacherOnlyDeliveryNote with sendToStudent=false; all economics, formulas, numeric values remain exact bytes in visible body. No role/gate logic change.",
+  "coveredFields": [
+    {
+      "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+      "pointer": "/goals/81/teacherAnswer",
+      "valueSHA256": "9283cb7c8023e460de74f46e4e31e03fc12753a2791c1982d5d2cfb8e4cd2bd3"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+      "pointer": "/goals/81/teacherOnlyDeliveryNote",
+      "valueSHA256": "df0987011fe59afc9f1972dc2caff388035a666632f0701d3b36eca64f44b554"
+    }
+  ]
+}

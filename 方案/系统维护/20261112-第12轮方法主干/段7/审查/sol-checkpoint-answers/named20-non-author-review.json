@@ -1,0 +1,318 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewedPatchSHA256s": [
+    "531c89e5a39dae49f1cfe731c66a056649efdd0098c4032f9ea880b8eee5aa57"
+  ],
+  "proofSHA256": "e5193d9ade4a0672a21fee44268029a43267ea559e28bbc361a0fd2cabd6d107",
+  "realV6ToolSHA256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3",
+  "realV6Apply": {
+    "applied": 20,
+    "files": [
+      "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "资料/教学备课/微观课程实施候选.json",
+      "资料/教学备课/逐日实施稿/第02天.md",
+      "资料/教学备课/逐日实施稿/第04天.md"
+    ],
+    "rewrites": 0
+  },
+  "sourceCASExact": {
+    "资料/教学备课/R5完整复验/非保护完整基线.json": "7ac0d11588b7e4de9e170da0b0d40795baacdb0371f327fcd10fd174d081b8bd",
+    "资料/教学备课/微观课程实施候选.json": "e1d3dc00ff9f4052e2ed58391f31ef3e6264efbcab96084a6d197fed273ef0c6",
+    "资料/教学备课/逐日实施稿/第02天.md": "39efb5924bd3d64e1f50b5bf7eacfc70f32208c929a33a4b9dd6af0c48822996",
+    "资料/教学备课/逐日实施稿/第04天.md": "678a9190e584c03f0b25cb78fe27e2eba08c138cd250b9899589c06a94682a76"
+  },
+  "elevenPhraseSemanticReviews": [
+    {
+      "old": "原平方差只作验算：",
+      "new": "还可用平方恒等式检查结果：",
+      "passed": true,
+      "reason": "平方差的原件指代改为平方恒等式检查；现有恒等式及边际导数唯一最小证明逐字不变。"
+    },
+    {
+      "old": "后，再进入原题唯一完整写稿；原配方与根号下界只留作验算。",
+      "new": "后，写出各自的完整成本函数及适用区间。",
+      "passed": true,
+      "reason": "去除原配方/原根号下界的后台版本指代，改明确交完整成本函数及区间；三个分支的导数、端点/严格凸凹证明、分段和零边界全部已在正文保留，没有删实际证明。"
+    },
+    {
+      "old": "原上界保留；",
+      "new": "给定的产量上界仍须满足；",
+      "passed": true,
+      "reason": "原上界改为给定产量上界须满足，保全部不等式和AC/MC区别。"
+    },
+    {
+      "old": "原加权平方与柯西下界留作验算。",
+      "new": "也可用加权平方恒等式或柯西不等式核对同一成本下界。",
+      "passed": true,
+      "reason": "原加权平方/柯西指代改学生可执行的同一下界核对；现有严格凸沿线证明及最低成本式逐字不变。"
+    },
+    {
+      "old": "原负系数下界链保留为验算。",
+      "new": "最后把所有并列的单厂全产方案代回成本式，核对最低成本相同。",
+      "passed": true,
+      "reason": "原负系数链指代改全部并列最优方案代回核对；非负排除、负厂严格凹排混产、集中成本比较和零域证明逐字不变，不以只验证候选替代全域依据。"
+    },
+    {
+      "old": "完整原问按后续既有净题入口单独发送，本段不另发短稿。",
+      "new": "这一解释需要分别交代短期、截面与长期采用的比较条件。",
+      "passed": true,
+      "reason": "原后续入口/本段不另短稿改短期、截面与长期条件语言；原问消费谜论证及已有各比较条件、最后同一完整答卷接手时点保持，无新净题/输出/练习。"
+    },
+    {
+      "old": "此清单不是解题顺序。",
+      "new": "",
+      "passed": true,
+      "reason": "只删交付清单不是解题顺序的元话语；四格效用、IR/IC、数量顺序与完整菜单目标及弱实施口径逐字不变。"
+    },
+    {
+      "old": "；清单不代替原题问句。",
+      "new": "。",
+      "passed": true,
+      "reason": "只删清单与题问的元说明，三值及最优依据仍明确。"
+    },
+    {
+      "old": "原配方法留在历史字段作验算，不再作主讲路线。",
+      "new": "",
+      "passed": true,
+      "reason": "只删历史配方法指代和主讲路线说明，正文逐层比较覆盖完整非负域及唯一全域证明仍在，未删公式或实际证明。"
+    },
+    {
+      "old": "；本题是安全自编，不是保护卷原题。",
+      "new": "。",
+      "passed": true,
+      "reason": "删除安全自编与保护卷身份的元说明，开头仍明确自编题，域/反需求/成本/企业社会目标和全域依据均保留。"
+    },
+    {
+      "old": "原配方保历史作验算。",
+      "new": "",
+      "passed": true,
+      "reason": "只删历史配方指代，原两层完整最优证明和社会销量端点边界保留。"
+    }
+  ],
+  "twentyActualOpReadbacks": [
+    {
+      "opIndex": 0,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/0/teachingRounds/0/actualTeachingText",
+      "beforeValueSHA256": "c1c8e7f2e0837b02dd859c3a6dfa429fb0c1c07c79fed4a95f38090c4dcc6933",
+      "afterValueSHA256": "7391800d65d67945b72af8848a5fa4a266601586c4581c37fd6796436f029a5a",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 1,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/0/teachingRounds/1/actualTeachingText",
+      "beforeValueSHA256": "af5d1c82fcbd6a435775488de96ac358b21d4a8cccfec62f5eaaaf9885e35b83",
+      "afterValueSHA256": "f56554563b36ecdd207c6b3ced9550c762150a8fcf7901cb9ceceb5579762f52",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 2,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/0/teachingRounds/2/actualTeachingText",
+      "beforeValueSHA256": "76a2643732e1d47766c696565fd2b438f266eecd1a6550c22c63204143f340fe",
+      "afterValueSHA256": "a59d2fdf79b8a4cf6e6fdeaf76f1be719d7b77f34f03f2ecdaf80933fcba7a12",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 3,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/0/teachingRounds/3/actualTeachingText",
+      "beforeValueSHA256": "0c65c73a850fa6560ccb0d497eb2e4bfdbae5e418b6dfec918b76a3c945e921c",
+      "afterValueSHA256": "b8665a6191b8dd9a1d9673c3fa02350130854337d59b5fb9f6cd2d2eb6333751",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 4,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/6/teachingRounds/0/actualTeachingText",
+      "beforeValueSHA256": "c07d2a1796d480b2578a98e4d4c25be056a0a1825f40a1852ab7e573f219f85c",
+      "afterValueSHA256": "cf78b7623f6af2a271fbd5b3fcced7ee3b7c5b7f1b3e5659ea5e5a58f9e8dfe2",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 5,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/6/teachingRounds/3/actualTeachingText",
+      "beforeValueSHA256": "3235863c09ae3b2df8cd410556697e97ceec4def76c86a487201e7a1a0740eb5",
+      "afterValueSHA256": "1038918e1a1c8fc8b28c95c9a36b699320d12e1fed4c85c07d140de1bb52eb62",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 6,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/6/uniqueOriginalDelivery/teacherSections/0/text",
+      "beforeValueSHA256": "d538d72548ac88a3189c22d6a945415fbaa6fdd3eae798ee25ac7fde727820ab",
+      "afterValueSHA256": "3cc1c0fc04a27a00b3b4c9f852896d2ba95a3d7fa9eb82c51358681b1f45baa1",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 7,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/20/teachingRounds/1/actualTeachingText",
+      "beforeValueSHA256": "3b67af3ab0e0f803c8a242e848796bbf9881ec82ebaecc3635fbd1bc5c989390",
+      "afterValueSHA256": "8ef07095cb56601b88594492bec2dbbaa573a01be649194a2e3f19eb253f9eeb",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 8,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/20/teachingRounds/2/actualTeachingText",
+      "beforeValueSHA256": "dacf81ae1b20886eba641f454728cc09a92982c985f5cab0c33671361633de22",
+      "afterValueSHA256": "fc205b248738bcb6f96fe32759565a04c8eb182f6d3fa2aedfd6815e55189614",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 9,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/3/actualTeachingText",
+      "beforeValueSHA256": "7534c0dae36ee58d1acea4571a9e295a51c15e9bce518316a8c57bcb153e6a13",
+      "afterValueSHA256": "1e819671c247558bec972620d98704cbc92c9c6c93b44d223eff563e098bd214",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 10,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/20/segments/0/say",
+      "beforeValueSHA256": "c1c8e7f2e0837b02dd859c3a6dfa429fb0c1c07c79fed4a95f38090c4dcc6933",
+      "afterValueSHA256": "7391800d65d67945b72af8848a5fa4a266601586c4581c37fd6796436f029a5a",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 11,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/20/segments/1/say",
+      "beforeValueSHA256": "af5d1c82fcbd6a435775488de96ac358b21d4a8cccfec62f5eaaaf9885e35b83",
+      "afterValueSHA256": "f56554563b36ecdd207c6b3ced9550c762150a8fcf7901cb9ceceb5579762f52",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 12,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/20/segments/2/say",
+      "beforeValueSHA256": "76a2643732e1d47766c696565fd2b438f266eecd1a6550c22c63204143f340fe",
+      "afterValueSHA256": "a59d2fdf79b8a4cf6e6fdeaf76f1be719d7b77f34f03f2ecdaf80933fcba7a12",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 13,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/20/segments/3/say",
+      "beforeValueSHA256": "0c65c73a850fa6560ccb0d497eb2e4bfdbae5e418b6dfec918b76a3c945e921c",
+      "afterValueSHA256": "b8665a6191b8dd9a1d9673c3fa02350130854337d59b5fb9f6cd2d2eb6333751",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 14,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/25/segments/1/say",
+      "beforeValueSHA256": "3b67af3ab0e0f803c8a242e848796bbf9881ec82ebaecc3635fbd1bc5c989390",
+      "afterValueSHA256": "8ef07095cb56601b88594492bec2dbbaa573a01be649194a2e3f19eb253f9eeb",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 15,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/25/segments/2/say",
+      "beforeValueSHA256": "dacf81ae1b20886eba641f454728cc09a92982c985f5cab0c33671361633de22",
+      "afterValueSHA256": "fc205b248738bcb6f96fe32759565a04c8eb182f6d3fa2aedfd6815e55189614",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 16,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/35/segments/0/say",
+      "beforeValueSHA256": "c07d2a1796d480b2578a98e4d4c25be056a0a1825f40a1852ab7e573f219f85c",
+      "afterValueSHA256": "cf78b7623f6af2a271fbd5b3fcced7ee3b7c5b7f1b3e5659ea5e5a58f9e8dfe2",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 17,
+      "file": "资料/教学备课/微观课程实施候选.json",
+      "pointer": "/lessons/35/segments/3/say",
+      "beforeValueSHA256": "d538d72548ac88a3189c22d6a945415fbaa6fdd3eae798ee25ac7fde727820ab",
+      "afterValueSHA256": "3cc1c0fc04a27a00b3b4c9f852896d2ba95a3d7fa9eb82c51358681b1f45baa1",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 18,
+      "file": "资料/教学备课/逐日实施稿/第02天.md",
+      "pointer": null,
+      "beforeValueSHA256": "39efb5924bd3d64e1f50b5bf7eacfc70f32208c929a33a4b9dd6af0c48822996",
+      "afterValueSHA256": "08c124ef5ea8e0b0f47518fe02c816e1dd435ec269ef8afb96ee22a2d84ed8bb",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    },
+    {
+      "opIndex": 19,
+      "file": "资料/教学备课/逐日实施稿/第04天.md",
+      "pointer": null,
+      "beforeValueSHA256": "678a9190e584c03f0b25cb78fe27e2eba08c138cd250b9899589c06a94682a76",
+      "afterValueSHA256": "fccc4246543efca2880914a30166213639cd2eff8098ddaef20ee87f45fddaa6",
+      "onlyElevenLiteralProseReplacements": true,
+      "allMathRegionsExact": true,
+      "headingTimingStageOrderExact": true
+    }
+  ],
+  "allNonTargetsExactNoHistoryInjectedBySet": true,
+  "allFormulasDomainsOutputAndTimeBindingsUnchanged": true,
+  "configuration53Refs7FilesRegistryAndRuntimeExact": true,
+  "eighteenSourceBeforeValuesArchivedInProofVerified": true,
+  "twoFullMDOnlyExactReviewedPhraseProjection": true,
+  "sharedFilesWritten": false,
+  "boundary": "只批准本精确20ops的十一处学生措辞替换及其镜像/MD投影；没有新数学、练习、输出或学习事实；根仍须实际装入和最终strict扫描/准入读回。",
+  "prior11ExactOpsReusableSHA256": "6eba50e27aaeab1ca00a8f86b4966e99548412c62cbcd771853fe6c5ab6c22aa",
+  "prior11AllOpsVerbatimInFinal20": true,
+  "additionalNineReviewedOpIndices": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    14,
+    15,
+    16,
+    17
+  ],
+  "newPairCount": 5,
+  "onlyAdoptionPatchSHA256": "531c89e5a39dae49f1cfe731c66a056649efdd0098c4032f9ea880b8eee5aa57",
+  "scopeLimit": "第一周+已实际改八方法课的点名后台词；未扩大未采用后段，不批准全30天。"
+}

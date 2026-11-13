@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewRole": "Sol High最终非作者工具差分实审，未参与候选编写",
+  "reviewedPatchSHA256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3",
+  "baselineFile": "/workspace/831/方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+  "baselineSHA256": "b6168f80de6f3b4b315efd51256116a0aeb644ee5e2dc03f44dbab40789c5493",
+  "actualReadingBoundary": "逐行读v5至v6-v4全部差分；并读受影响apply、指针、frozen门、binding_set、rebind、repair、propagate及derive现行上下文。未以作者24夹具或其他非作者15/8通过替代本审；本次实际自行构造隔离夹具。",
+  "contentReasons": [
+    {
+      "item": "typed_pointer_path",
+      "reason": "按实际list转换整数索引，按dict保字符串数字键；frontier与archive路径同型。负索引归一保旧walk兼容。实际数学84补丁含多数组父路径已走cmd_apply成功。"
+    },
+    {
+      "item": "protected_frontiers和demand_protected_unchanged",
+      "reason": "最外层history/retired/旧签字整体值精确保留；rewrite仅允许记录本次真实旧值的新archive键，保最早旧值，父级set/write删除旧树被拒。retained名称未列为历史，当前来源继续活跃。"
+    },
+    {
+      "item": "apply预演",
+      "reason": "同一physical路径归一成一个暂存目标，JSON/文本先预演全批，冻结课表、运行账和学习记录路径拒绝；所有原字节CAS核对后落盘。拒绝后前项MD未改，实际84写点及84最早归档值读回精确。不是任意磁盘故障下的全事务承诺。"
+    },
+    {
+      "item": "pairs伴随文件",
+      "reason": "O_EXCL及O_NOFOLLOW拒覆盖既存路径，普通patch路径与source写入前处理；不认证恶意并发目录重挂。"
+    },
+    {
+      "item": "current_target_value",
+      "reason": "JSON按指针取实际值；MD只允许空/root并按UTF8正文value_hash。下一owner清缓存后实读新值，非root MD指针实际拒绝。"
+    },
+    {
+      "item": "rebind/repair/propagate历史保护",
+      "reason": "扩大旧histor到retired并保原签字字段；当前retained实际更新而retired、history、authorLineChecks精确不变。保护快照在落盘前再次核对，不能从JSON格式失败退回整串替换。"
+    },
+    {
+      "item": "derive_walk",
+      "reason": "递归带路径且进入历史立即返回，现行契约按实际registry重算；已实际验证retired失效指针不读取、当前指针更新。"
+    }
+  ],
+  "actualValidation": {
+    "passed": true,
+    "nonAuthor": true,
+    "reviewedPatchSHA256": "d32a8c7c689a746d713404571a8b694a6d6ef0e3029eb5cc1656d813c60975f3",
+    "fixtureUsesActualCandidatePatchSHA256": "d645130b017127b06e1c68c4dc7e5cc97b7d167f3f4a1d364ea88ea11af2c8af",
+    "actualFrozenConfigurationSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "actualConfig53SourceRefs": 53,
+    "actualFrozenSourceCount": 7,
+    "checks": [
+      {
+        "name": "actual84mathPatchAppliesIncludingArrayParents",
+        "passed": true,
+        "detail": "{\"applied\": 84, \"files\": [\"资料/教学备课/R10教学接续/CES与嵌套成本.json\", \"资料/教学备课/R5完整复验/具体回补/W-M03-L04-insurance-cashflow.json\", \"资料/教学备课/R5完整复验/非保护完整基线.json\", \"资料/教学备课/微观课程实施候选.json\", \"资料/教学备课/规范答卷逐问审定R3.json\"], \"rewrites\": 84}\n"
+      },
+      {
+        "name": "all84CurrentValuesExact",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "all84ArchiveEarliestOriginalValuesExact",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "configuration53refsAnd7SourceFilesUnchanged",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "runtimeUnchanged",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "destructiveArrayParentRejectedBeforeEarlierMDWrite",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "arrayRewriteKeepsEarliestArchive",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "typedArrayAndNumericDictKeySeparate",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "retainedLiveWithTypedMDHash",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "oldRetiredHistorySignaturesExact",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "newOwnerRefreshesMDTargetSnapshot",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "nonrootMDPointerRejected",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "deriveUpdatesCurrentSkipsRetiredInvalidPointer",
+        "passed": true,
+        "detail": null
+      }
+    ],
+    "sharedRepositoryMutated": false,
+    "limits": "Fixture内git仅冻结真实配置以触发实际apply门；未用真实运行工具开课/登记。实际整库rebind/安装另审。"
+  },
+  "sharedRepositoryMutation": false,
+  "scopeLimits": [
+    "内容和工具增量通过仅绑此精确候选SHA；不批准未交付wrapper/一键复现/引用checker/冷档案整体。",
+    "普通apply保护已有历史并只允许真实rewrite归档，历史恢复应由另审受限路径处理。",
+    "本夹具复制真实53refs/7源/5源及原运行账，fixture git仅记录配置作门；共享Git/授课权/运行账未动。",
+    "实际全库rebind、安装与发布材料/引用读回仍须主控执行证据。"
+  ],
+  "installationAdmission": false
+}

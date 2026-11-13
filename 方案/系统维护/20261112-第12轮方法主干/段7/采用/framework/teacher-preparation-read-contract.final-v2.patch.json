@@ -1,0 +1,19 @@
+{
+  "scope": "只读索引发出字段与完整教师备课的边界；实际读false私注/figureReleaseInstructions，正文/图按原释放门，不改旧95py/课堂ID/时间/学习事实/开课授权",
+  "ops": [
+    {
+      "op": "md_replace",
+      "file": "协作入口.md",
+      "old": "每段授课按《手机课堂记录/831讲课框架.md》的“读题要点的实际使用”执行：按scope读取当前R12ReadingGuide，新讲解段用于题目释义；独立净题提交冻结前只供教师私用，核答交流时再讲问什么、术语含义、交付清单，接上同类再用。不得把后台字段、复核/安装说明或整包教师对象发给学生；规范答卷只取实际答卷正文，教师备注留在后台。原阶段、任务、输出与计时不变。",
+      "new": "每段授课按《手机课堂记录/831讲课框架.md》的“读题要点的实际使用”执行：按scope读取当前R12ReadingGuide，新讲解段用于题目释义；独立净题提交冻结前只供教师私用，核答交流时再讲问什么、术语含义、交付清单，接上同类再用。不得把后台字段、复核/安装说明或整包教师对象发给学生；规范答卷只取实际答卷正文，教师备注留在后台。原阶段、任务、输出与计时不变。\n\n教师实际备课须区分“准备读取”与“发给学生”：R6只读索引的 sourceLocations 列出本材料的发出正文，并不代表已经读完全部备课。每次讲解或核答前，还要逐项读取同一材料 sourceRefs 中的 teacherOnlyDeliveryNote 及其他标明 teacherOnly:true 或 sendToStudent:false 的教师私注，并检查 figureReleaseInstructions 的原释放时点与实际图像定位；这些协议、核稿记录和图元数据只供教师执行，不发给学生。发出正文分别取本材料的 teachingDeliverySourceRefs、answerDeliverySourceRefs 等实际发出字段；核答后的框架和小结按原 frameworkAfterFeedbackSourceRefs 顺序另读、另发，不提前到独立作答前。图在原允许时点真正展示并解释，学生只见图及看图说明，不发送仓库路径；看图说明或只读索引的定位结果都不等于已经展示。仍沿用原完整任务、冻结门、阶段、分钟和真实进度，不因备课读取新增学习判定或自动正式开课。 学生净题或接手对象须按同一材料的 sourceProjection 逐键取当前值，包括已明确指向的干净显示副本；不整包发送对象，不自动带出 history、identity、figureSources 或教师私注。sourceLocations 只提供定位，不能代替实际执行字段投影。",
+      "count": 1
+    },
+    {
+      "op": "md_replace",
+      "file": "手机课堂记录/831讲课框架.md",
+      "old": "学生可见正文只讲经济问题、题目和解题过程。内部版本、历史字段名、安装/复核状态、任务ID及程序操作留在教师备注，不随讲稿或规范答卷发送；配图须实际展示，不能把内部路径当作图。旧方法有用时，只说明它可作验算。历史凭据保留在后台，不改旧签字。",
+      "new": "学生可见正文只讲经济问题、题目和解题过程。内部版本、历史字段名、安装/复核状态、任务ID及程序操作留在教师备注，不随讲稿或规范答卷发送；配图须实际展示，不能把内部路径当作图。旧方法有用时，只说明它可作验算。历史凭据保留在后台，不改旧签字。\n\n教师实际备课须区分“准备读取”与“发给学生”：R6只读索引的 sourceLocations 列出本材料的发出正文，并不代表已经读完全部备课。每次讲解或核答前，还要逐项读取同一材料 sourceRefs 中的 teacherOnlyDeliveryNote 及其他标明 teacherOnly:true 或 sendToStudent:false 的教师私注，并检查 figureReleaseInstructions 的原释放时点与实际图像定位；这些协议、核稿记录和图元数据只供教师执行，不发给学生。发出正文分别取本材料的 teachingDeliverySourceRefs、answerDeliverySourceRefs 等实际发出字段；核答后的框架和小结按原 frameworkAfterFeedbackSourceRefs 顺序另读、另发，不提前到独立作答前。图在原允许时点真正展示并解释，学生只见图及看图说明，不发送仓库路径；看图说明或只读索引的定位结果都不等于已经展示。仍沿用原完整任务、冻结门、阶段、分钟和真实进度，不因备课读取新增学习判定或自动正式开课。 学生净题或接手对象须按同一材料的 sourceProjection 逐键取当前值，包括已明确指向的干净显示副本；不整包发送对象，不自动带出 history、identity、figureSources 或教师私注。sourceLocations 只提供定位，不能代替实际执行字段投影。",
+      "count": 1
+    }
+  ]
+}
