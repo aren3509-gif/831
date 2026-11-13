@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "toolSHA256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba",
+  "scope": "author isolated protocol fixtures; fake gate/history only for adapter mechanics, not real installation approval",
+  "cases": [
+    {
+      "name": "valid exact fixture",
+      "expectedPassed": true,
+      "actualPassed": true,
+      "error": null
+    },
+    {
+      "name": "future real day not pinned",
+      "expectedPassed": true,
+      "actualPassed": true,
+      "error": null
+    },
+    {
+      "name": "legitimate runtime bytes may change",
+      "expectedPassed": true,
+      "actualPassed": true,
+      "error": null
+    },
+    {
+      "name": "not-started original unique refusal accepted",
+      "expectedPassed": true,
+      "actualPassed": true,
+      "error": null
+    },
+    {
+      "name": "closed day uses sealed evidence",
+      "expectedPassed": true,
+      "actualPassed": true,
+      "error": null
+    },
+    {
+      "name": "closed day wrong seal blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "已封日本日按原时钟及封存指纹核，不重建开放日回执"
+    },
+    {
+      "name": "explicit failed reviewer rejected",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "实际独审JSON必须明确通过、非作者并绑定本项采用补丁SHA"
+    },
+    {
+      "name": "author review cannot stand as independent",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "实际独审JSON必须明确通过、非作者并绑定本项采用补丁SHA"
+    },
+    {
+      "name": "empty actual review cannot borrow summary approval",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "实际独审JSON必须明确通过、非作者并绑定本项采用补丁SHA"
+    },
+    {
+      "name": "actual review missing nonauthor identity blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "实际独审JSON必须明确通过、非作者并绑定本项采用补丁SHA"
+    },
+    {
+      "name": "actual review missing passed blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "实际独审JSON必须明确通过、非作者并绑定本项采用补丁SHA"
+    },
+    {
+      "name": "wrong actual patch hash blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "实际独审JSON必须明确通过、非作者并绑定本项采用补丁SHA"
+    },
+    {
+      "name": "explicit reviewed hash list accepted",
+      "expectedPassed": true,
+      "actualPassed": true,
+      "error": null
+    },
+    {
+      "name": "missing patch review rejected",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "非作者内容实审汇总身份明确且通过"
+    },
+    {
+      "name": "bad current registry seal in week1 blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "第一周静态材料证明绑定当前登记且无错误"
+    },
+    {
+      "name": "any failed extra readback check blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "全量装后具备全部强制检查且通过"
+    },
+    {
+      "name": "incomplete replay blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "全材料双角色回放完整且未丢放行/异常/请求"
+    },
+    {
+      "name": "frozen pointer value invalid blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "冻结构造原源的指针值不符"
+    },
+    {
+      "name": "missing evidence key blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "凭证引用必须恰为file/sha256"
+    },
+    {
+      "name": "source drift blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "当前批准来源漂移：lesson.json"
+    },
+    {
+      "name": "policy drift blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "原七文件模型政策身份、范围与实际字节"
+    },
+    {
+      "name": "evidence ref path escape blocked",
+      "expectedPassed": false,
+      "actualPassed": false,
+      "error": "凭证路径越过831根"
+    },
+    {
+      "name": "read-only input drift detected",
+      "expectedPassed": false,
+      "actualPassed": false
+    }
+  ],
+  "casesCount": 23,
+  "sourceRepositoryWritten": false
+}

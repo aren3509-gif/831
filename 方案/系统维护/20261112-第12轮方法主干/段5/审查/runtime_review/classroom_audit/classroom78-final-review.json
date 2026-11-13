@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "/root/feedback_runtime_review/classroom_audit",
+  "reviewedPatchSHA256s": [
+    "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+    "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb"
+  ],
+  "reviewedPatches": [
+    {
+      "path": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+      "sha256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+      "ops": 78
+    },
+    {
+      "path": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+      "sha256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+      "ops": 65
+    }
+  ],
+  "approvalScope": "仅80+2已审前置后，classroom78→finishing65的精确序列之内容、显示、框架、保护及原发布时点；78不能脱离65采用。旧finishing60不采用。",
+  "readyForInstallationOfReviewedSequence": true,
+  "inspection": {
+    "nonAuthorFacts": "未参与78或65作者构建；只读831；全部检查脚本/内存fixture/报告仅写本audit目录；没有修改源、Git、授课权或学习事实。",
+    "method": "独立实现内存应用80+2→78→65，完整读取78的全部差分和最终值、65全部差分与最终值；同文镜像逐字比较。未以作者脚本或检查条数代替内容实审。",
+    "readInputs": [
+      "AGENTS.md和AGENTS.override.md",
+      "831讲课框架、正式教学交接、模型政策及带学规则",
+      "作者框架/策略/清理说明",
+      "三课全部正文、接手稿、原问/净题、规范核答与小结",
+      "D5/6当前sourceRefs发布角色、同题R3答卷与读题指南",
+      "已审课堂活动登记中的实际阶段/来源/冻结/分钟及13个当前小结出口",
+      "image11.png实际配图"
+    ],
+    "applicationPredecessors": [
+      {
+        "path": "menu/patch.json",
+        "sha256": "8b4a967e330092bf9fa0865ccbe07ccfdbe2329f6f3d541e17228971a8e65701",
+        "ops": 80
+      },
+      {
+        "path": "menu/metadata-day.delta.patch.json",
+        "sha256": "3b17db7796956e168561aa32a5bf92b6c2b0fa6a03389c079bb595831b275466",
+        "ops": 2
+      }
+    ],
+    "evidence": [
+      "all-op-comparison.txt",
+      "finishing65-all-op-comparison.txt",
+      "finishing65-compact-diff.txt",
+      "lesson-context.txt",
+      "registrations.json",
+      "final65-verification.json",
+      "memory-fully-final65.json"
+    ]
+  },
+  "inspectionConclusions": [
+    "W-M04-L01：正系数各厂正产、共同边际及严格凸全域最优，负/混合系数排非负厂与凹性排混产、并列单厂端点的原一般证明保持；新增五行只提炼已讲内容。",
+    "W-M01-L06：平方凸性恒等式、原点权重覆盖未花完预算、严格最高顶点给唯一性与并列检查保持；原问仍交全部三数量。",
+    "W-M02-L06：两类需求约束、全域最优、原效用与金额身份、有限两段、谢泼德可行比较、缩束对应和同点链式均完整；预算绑定原两句证明逐字移入第1步，思路不提前报该结论。",
+    "原4个完整原题CHECK各在真实WRITE和冻结之后，新增五行位于实际引用teacherChecks内部；3个实际接手反馈均取teacherKey并受本轮冻结保护。第2/3讲共用一次完整核答，没有新增中间提交。四个W-M02-L06 EXPLAIN均有清楚思路分区。",
+    "已遍历三课13个当前核后小结出口，含原题CHECK列表与活动末summaryAfterExchange，全部易错各留一个核心误区；原数学依据、例外和证据身份在正文答卷保全。",
+    "D5/6横线分式为显示等义改写；18同题显示端点与对应指南无数学斜线余项。裸M/P加合法数学界定，分子分母均有花括号。原净题/givens不被改写。",
+    "后台操作句留sendToStudent=false备注；plans35当前teacherSections与rounds/course镜像同文清理，plans48当前正文改为统一提交动作。内部对象不整包发学生，规范答卷只发正文及其后的独立小结。",
+    "原问、学生净题、ID/输出键/分钟、实际记录字段、旧历史与签字不变。8个被加总结的teacherKey原完整答案前缀逐字保留；8个变化answerMarkdown反规范化横线显示后与原文全等。",
+    "新读题规则只接原TEACH或冻结后原CHECK；独立净题提交前asks/terms/submitList/commonMisreadings禁发，求助按原受助规则保真，不伪造复述成功/掌握/独立证据。",
+    "新标题短且不含数学式，没有吞掉公式；图示参数切换在展示前说明，实际图与轴、点、曲线说明相符。"
+  ],
+  "findings": [],
+  "resolvedEarlierFindings": [
+    "D6实际汇率及M/P显示余项（含同文镜像/指南）",
+    "D5/6两处后台行政句及其镜像",
+    "思路中提前给预算绑定结论",
+    "新增/既有各轮易错并列多项",
+    "原题CHECK与活动末小结的单项易错余项"
+  ],
+  "preservationVerification": "/workspace/scratch/r15/runtime_review/classroom_audit/final65-verification.json",
+  "priorFailedReviewTrace": "/workspace/scratch/r15/runtime_review/classroom_audit/review78.json",
+  "limits": "这是候选精确序列内容批准；实际安装、来源重绑和装后读回由主控另验。不代表正式开课、个人实测用时、掌握/保持/迁移、成绩或未知缺陷绝不存在。",
+  "patchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+  "reviewedPatchPath": "/workspace/scratch/r15/classroom.final-v2.patch.json"
+}

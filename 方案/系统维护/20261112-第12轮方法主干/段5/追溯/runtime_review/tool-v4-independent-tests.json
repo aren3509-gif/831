@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "candidateSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+  "patchSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+  "reviewer": "feedback_runtime_review",
+  "scope": "independent isolated Git mechanics with real 53/7 config, not real classroom admission",
+  "checks": [
+    "real 53 refs and 7 frozen source hashes/values validate",
+    "all 7 frozen identities excluded while active fork included",
+    "restored HEAD identity cannot corrupt active fork file SHA",
+    "value-only stale index is recomputed by target path",
+    "new-file intermediate SHA follows subsequent edit",
+    "new-file current pointer values recomputed",
+    "historical and signed scalar/list subtrees retain exact prior values",
+    "unseen stale current hash repairs from explicit target path",
+    "propagation changes current prose only, scalar history/signatures untouched",
+    "apply rejects physical alias of frozen source",
+    "apply rejects symlink alias of frozen source",
+    "dirty frozen source blocks rebind before write",
+    "dirty frozen source blocks propagate before write",
+    "dirty frozen source blocks admit before missing-spec read",
+    "all rejected operations leave exact source bytes",
+    "HEAD-equal config does not excuse invalid frozen value seal",
+    "real configuration and learner runtime bytes never change",
+    "every frozen source retains exact expected snapshot"
+  ],
+  "count": 18,
+  "sourceRepositoryWritten": false
+}

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "patchSHA256": "9acff0636fdbae9d9048a75c360782638f4dbd3b4776b2274a5d9eaab4ebda21",
+  "reviewedPatchSHA256s": [
+    "9acff0636fdbae9d9048a75c360782638f4dbd3b4776b2274a5d9eaab4ebda21"
+  ],
+  "toolSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+  "reviewer": "feedback_runtime_review",
+  "scope": "independent real-schema sparse isolated Git execution plus write-boundary negative tests; no source checkout writer",
+  "checks": [
+    {
+      "name": "normal-real-schema",
+      "passed": true,
+      "changedFiles": 19,
+      "directNewBindings": 2540,
+      "staleCurrentIndexes": 60,
+      "protectedSubtrees": 2847,
+      "configAndRuntimeRawUnchanged": true
+    },
+    {
+      "name": "late-existing-temp",
+      "passed": true,
+      "expectedRejection": "迁移临时文件已存在",
+      "zeroRepositoryWrites": true
+    },
+    {
+      "name": "escaping-new-directory-symlink",
+      "passed": true,
+      "expectedRejection": "迁移目标解析后越界",
+      "zeroRepositoryWrites": true
+    },
+    {
+      "name": "internal-learning-directory-alias",
+      "passed": true,
+      "expectedRejection": "迁移路径含符号链接别名",
+      "zeroRepositoryWrites": true
+    },
+    {
+      "name": "wrong-installed-tool-byte",
+      "passed": true,
+      "expectedRejection": "已安装工具不是本次精确审定",
+      "zeroRepositoryWrites": true
+    },
+    {
+      "name": "two-planned-owner-hardlink-aliases",
+      "passed": true,
+      "expectedRejection": "迁移目标存在硬链接别名",
+      "zeroRepositoryWrites": true
+    },
+    {
+      "name": "concurrent-runtime-prewrite-CAS",
+      "passed": true,
+      "newFactPreserved": true,
+      "migrationTargetsUnchanged": true
+    }
+  ],
+  "cases": 7,
+  "sourceRepositoryWritten": false
+}

@@ -133,10 +133,51 @@ def changed_vs_head():
     return rels
 
 
+def frozen_source_refs():
+    """课表定稿时的53单元构造来源；当前课堂来源另由活动登记封签。"""
+    try:
+        cfg = json.loads((ROOT / CONFIG).read_text(encoding='utf-8-sig'))
+        units = cfg['R5NecessaryUnits']
+        demand(isinstance(units, list) and bool(units), '冻结课表缺必要单元构造来源')
+        refs = []
+        for unit in units:
+            ref = unit['sourceRef']
+            demand(isinstance(ref, dict) and isinstance(ref.get('file'), str)
+                   and isinstance(ref.get('jsonPointer'), str)
+                   and isinstance(ref.get('sha256'), str) and HEX.fullmatch(ref['sha256'])
+                   and isinstance(ref.get('valueSHA256'), str) and HEX.fullmatch(ref['valueSHA256']),
+                   '冻结构造来源结构/指纹异常')
+            physical = (ROOT / ref['file']).resolve()
+            demand(physical.is_relative_to(ROOT) and ref['file'].endswith('.json'), '冻结构造来源越界或非JSON')
+            refs.append(ref)
+        return refs
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit('停止：无法读取冻结构造来源：' + str(exc))
+
+
+def frozen_source_files():
+    return {r['file'] for r in frozen_source_refs()}
+
+
 def demand_frozen_config():
     original = head_bytes(CONFIG)
     demand(original is not None and (ROOT / CONFIG).read_bytes() == original,
            "R12内容维护不得改变冻结课表；当前发布来源看活动登记，排程变更须另走审查")
+    cache = {}
+    refs = frozen_source_refs()
+    for ref in refs:
+        rel = ref['file']
+        try:
+            if rel not in cache:
+                raw = (ROOT / rel).read_bytes()
+                cache[rel] = (sha_bytes(raw), json.loads(raw.decode('utf-8-sig')))
+            digest, source = cache[rel]
+            demand(digest == ref['sha256'], '冻结构造源整文件已变：' + rel)
+            value = walk_pointer(source, ref['jsonPointer'])
+            demand(value_hash(value) == ref['valueSHA256'], '冻结构造源指针值已变：' + rel + ref['jsonPointer'])
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+            raise SystemExit('停止：冻结构造来源不可核验：' + rel + '：' + str(exc))
+    return {'configurationSHA256': sha(CONFIG), 'sourceRefs': len(refs), 'sourceFiles': len(cache)}
 
 
 def binding_set():
@@ -144,9 +185,11 @@ def binding_set():
     base = json.loads((ROOT / BASE).read_text(encoding='utf-8'))
     gate = json.loads((ROOT / GATE_FILE).read_text(encoding='utf-8'))
     rels = set(base['files']) | set(gate['approvedSourceHashes'])
+    frozen = {(ROOT / f).resolve() for f in frozen_source_files()}
     keep = set()
     for r in rels:
-        if r in SPECIAL or r.startswith(HISTORY_PREFIXES) or not (ROOT / r).is_file():
+        if (r in SPECIAL or (ROOT / r).resolve() in frozen
+                or r.startswith(HISTORY_PREFIXES) or not (ROOT / r).is_file()):
             continue
         if r.endswith(('.json', '.md')):
             keep.add(r)
@@ -155,6 +198,8 @@ def binding_set():
 
 # ---------------- apply ----------------
 def cmd_apply(patch_path):
+    demand_frozen_config()
+    frozen = {(ROOT / f).resolve() for f in frozen_source_files()}
     patch = json.loads(Path(patch_path).read_text(encoding='utf-8'))
     ops = patch['ops']
     cache = {}
@@ -162,7 +207,11 @@ def cmd_apply(patch_path):
     rewrites = []
     for op in ops:
         rel = op['file']
-        demand(not rel.startswith(('学习记录/',)) and rel not in {RUNTIME, CONFIG}, f'补丁不得改学习记录、运行账或冻结课表：{rel}')
+        physical = (ROOT / rel).resolve()
+        demand(physical.is_relative_to(ROOT), f'补丁路径越界：{rel}')
+        canonical_rel = physical.relative_to(ROOT).as_posix()
+        demand(not canonical_rel.startswith(('学习记录/',)) and canonical_rel not in {RUNTIME, CONFIG}
+               and physical not in frozen, f'补丁不得改学习记录、运行账、冻结课表或构造源：{rel}')
         kind = op['op']
         if kind in ('set', 'set-new', 'append', 'rewrite'):
             if rel not in cache:
@@ -229,7 +278,7 @@ def current_target_json(rel):
 
 
 def is_hist(path):
-    return any('histor' in str(p).lower() for p in path)
+    return any('histor' in str(p).lower() or str(p) in {'authorLineChecks', 'R2NormativeAnswerRefs', 'sourceNormativeRefs'} for p in path)
 
 
 def rebind_json(obj, mapping, changed_now, path=()):
@@ -238,6 +287,8 @@ def rebind_json(obj, mapping, changed_now, path=()):
     if isinstance(obj, dict):
         hist = is_hist(path)
         for k in list(obj):
+            if is_hist(path + (k,)):
+                continue
             v = obj[k]
             if isinstance(v, str) and not hist and v in mapping and HEX.match(v):
                 obj[k] = mapping[v]
@@ -246,16 +297,20 @@ def rebind_json(obj, mapping, changed_now, path=()):
                 n += rebind_json(v, mapping, changed_now, path + (k,))
         # 指针值哈希
         f = obj.get('file') or obj.get('path')
-        if (not hist and isinstance(f, str) and f in changed_now and isinstance(obj.get('jsonPointer'), str)
-                and isinstance(obj.get('valueSHA256'), str) and obj.get('sha256') == changed_now[f]):
-            try:
-                target = current_target_json(f)
-                nv = value_hash(walk_pointer(target, obj['jsonPointer']))
-                if nv != obj['valueSHA256']:
-                    obj['valueSHA256'] = nv
-                    n += 1
-            except (KeyError, IndexError, ValueError):
-                pass
+        if (not hist and isinstance(f, str) and f in changed_now and isinstance(obj.get('jsonPointer'), str)):
+            # 路径决定本对象的指纹；只有值封签的当前索引也须跟随实际指针值。
+            if isinstance(obj.get('sha256'), str) and HEX.fullmatch(obj['sha256']) and obj['sha256'] != changed_now[f]:
+                obj['sha256'] = changed_now[f]
+                n += 1
+            if isinstance(obj.get('valueSHA256'), str):
+                try:
+                    target = current_target_json(f)
+                    nv = value_hash(walk_pointer(target, obj['jsonPointer']))
+                    if nv != obj['valueSHA256']:
+                        obj['valueSHA256'] = nv
+                        n += 1
+                except (KeyError, IndexError, ValueError):
+                    pass
     elif isinstance(obj, list):
         hist = is_hist(path)
         for i, v in enumerate(obj):
@@ -269,6 +324,7 @@ def rebind_json(obj, mapping, changed_now, path=()):
 
 def cmd_rebind():
     files = binding_set()
+    frozen = frozen_source_files() | {CONFIG}
     log = []
     # 文件 -> 自 HEAD 以来出现过的全部哈希（HEAD 及各次中间态），全部映射到最新；跨次调用保存在 .git 内（不入库）
     seen_path = ROOT / '.git' / 'r12-rebind-seen.json'
@@ -276,13 +332,16 @@ def cmd_rebind():
     stored = json.loads(seen_path.read_text()) if seen_path.exists() else {}
     seen = {k: set(v) for k, v in stored.get(head, {}).items()}
     for rnd in range(30):
-        changed = [r for r in changed_vs_head() if (ROOT / r).is_file() and head_bytes(r) is not None]
+        changed = [r for r in changed_vs_head() if r not in frozen and (ROOT / r).is_file()]
         mapping, changed_now = {}, {}
         for r in changed:
-            old, new = sha_bytes(head_bytes(r)), sha(r)
+            before, new = head_bytes(r), sha(r)
+            old = sha_bytes(before) if before is not None else None
             hs = seen.setdefault(r, set())
-            hs.add(old)
-            if old != new:
+            if old is not None:
+                hs.add(old)
+            # 新文件同样进入目标与seen；已观察到的中间版本以后能跟随最新字节。
+            if old is None or old != new:
                 for o in hs:
                     if o != new:
                         demand(mapping.get(o, new) == new, f'哈希冲突：{o[:12]} 对应多个新文件')
@@ -331,7 +390,7 @@ def cmd_rebind():
             log.append((rnd, 'derived', d))
             total += d
         for r in changed_vs_head():
-            if (ROOT / r).is_file():
+            if r not in frozen and (ROOT / r).is_file():
                 seen.setdefault(r, set()).add(sha(r))
         seen_path.write_text(json.dumps({head: {k: sorted(v) for k, v in seen.items()}}))
         if total == 0:
@@ -348,7 +407,10 @@ def cmd_rebind():
 def repair_against_head(files):
     """与 HEAD 并行对照：HEAD 中某位置是“已变文件的 HEAD 哈希”，现在却既非该文件当前哈希的，改为当前哈希（修中间态残留）。"""
     head_hash, cur_hash = {}, {}
+    frozen = frozen_source_files() | {CONFIG}
     for r in changed_vs_head():
+        if r in frozen:
+            continue
         hb = head_bytes(r)
         if hb is not None and (ROOT / r).is_file():
             head_hash[sha_bytes(hb)] = r
@@ -361,6 +423,8 @@ def repair_against_head(files):
             if is_hist(path):
                 return 0
             for k in c:
+                if is_hist(path + (k,)):
+                    continue
                 if k in h:
                     hv, cv = h[k], c[k]
                     if isinstance(hv, str) and hv in head_hash and isinstance(cv, str) and HEX.match(cv) and cv != cur_hash[head_hash[hv]]:
@@ -378,7 +442,7 @@ def repair_against_head(files):
                     n += par(hv, cv, path + (i,))
         return n
     for rel in files:
-        if not rel.endswith('.json'):
+        if rel in frozen or not rel.endswith('.json'):
             continue
         hb = head_bytes(rel)
         if hb is None:
@@ -401,6 +465,7 @@ def repair_against_head(files):
 def cmd_propagate(pairs_path):
     """把同一段旧正文在全部当前文件里的副本一起换成新正文：JSON 只换完全相等的字符串值（histor 字段不动），md 换子串。
     pairs: [{"old":..., "new":...}]；只处理长度≥40的旧文，避免误伤短语。"""
+    demand_frozen_config()
     pairs = [p for p in json.loads(Path(pairs_path).read_text(encoding='utf-8')) if len(p['old']) >= 40 and p['old'] != p['new']]
     table = {p['old']: p['new'] for p in pairs}
     hits = {}
@@ -430,6 +495,8 @@ def cmd_propagate(pairs_path):
                 if is_hist(path):
                     return
                 for k in o:
+                    if is_hist(path + (k,)):
+                        continue
                     if isinstance(o[k], str) and o[k] in table:
                         o[k] = table[o[k]]
                         n[0] += 1
@@ -556,6 +623,7 @@ def load_gate_module():
 
 
 def cmd_fixrt(evidence_rel):
+    demand_frozen_config()
     gate = load_gate_module()
     rt_path = ROOT / RUNTIME
     handle = gate.recovery.acquire_process_runtime_lock(rt_path)
@@ -676,6 +744,11 @@ def replay(gate):
 
 def cmd_verify(out_rel, before_path=None):
     report = {'at': datetime.now(BJ).isoformat(timespec='seconds'), 'checks': {}}
+    try:
+        detail = demand_frozen_config()
+        report['checks']['冻结课表及构造来源'] = {'passed': True, **detail}
+    except (SystemExit, OSError, ValueError, KeyError, TypeError) as exc:
+        report['checks']['冻结课表及构造来源'] = {'passed': False, 'error': str(exc)}
     p = subprocess.run([sys.executable, '-I', '-B', '手机仓库核验.py', str(ROOT)], cwd=ROOT, capture_output=True, text=True)
     ok = p.returncode == 0 and json.loads(p.stdout).get('passed') is True
     report['checks']['手机仓库核验'] = {'passed': ok, 'detail': (json.loads(p.stdout) if ok else p.stderr[-800:])}

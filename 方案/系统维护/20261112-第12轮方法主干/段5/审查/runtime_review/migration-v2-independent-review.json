@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "patchSHA256": "9acff0636fdbae9d9048a75c360782638f4dbd3b4776b2274a5d9eaab4ebda21",
+  "reviewedPatchSHA256s": [
+    "9acff0636fdbae9d9048a75c360782638f4dbd3b4776b2274a5d9eaab4ebda21"
+  ],
+  "reviewer": "feedback_runtime_review（非迁移作者）",
+  "toolSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+  "inspection": [
+    "完整读773e初稿与9acff最终v2：构造来源按ad9068实际原字节恢复并以CFG预期file/value逐项核，不靠Git时间标签。",
+    "3份已审现用正文逐字节fork，新当前源路径迁移只改变当前身份元数据；历史/三签字/学生题面子树逐对象不变，原配置与真实运行账完全不在writeSet。",
+    "扫描tracked当前消费者与metadata owner，历史目录保留，代码若硬编码旧源则停止；19实际文件计划覆盖13现用owner+3fork+3旧源。",
+    "预先存在的60个当前索引value指纹，仅针对相同已审正文实际pointer机械重算，逐条记旧新值；不会改旧签字或以hash代替内容审查。",
+    "真实apply必须加载本次精确受审v4工具，随后全部目标resolve/普通文件/inode/别名和tmp预检；原子单文件写前全计划HEAD/CFG/runtime/tool和原文件CAS。",
+    "全部旧字节外部备份、写后每文件SHA回读、3clone/3恢复与53/7冻结guard实核；不授新Gate、不改Git/锁，后续常规rebind/admit/全量材料回放仍需根执行。"
+  ],
+  "independentTests": {
+    "file": "migration-v2-independent-tests.json",
+    "sha256": "63ccc5c3c0c18d801fd7d2a2c95731424768388fd127974c8599843c32b8a7cf",
+    "cases": 7,
+    "normal": {
+      "name": "normal-real-schema",
+      "passed": true,
+      "changedFiles": 19,
+      "directNewBindings": 2540,
+      "staleCurrentIndexes": 60,
+      "protectedSubtrees": 2847,
+      "configAndRuntimeRawUnchanged": true
+    },
+    "negativeCases": [
+      "最后一目标预有tmp零写停止",
+      "新目录逃逸symlink零写停止",
+      "内部学习目录symlink别名零写停止",
+      "已安装工具非受审字节在exec前停止",
+      "两个owner硬链接别名零写停止",
+      "初读后模拟runtime原字节变化，整批写前CAS拒绝并保留新原字节"
+    ]
+  },
+  "boundaries": [
+    "原子性是每文件替换与整批写前CAS，不宣称19文件跨文件事务；意外进程中断可能留下未提交部分源，备份/计划可定位，当前准入必须保持阻断直至修完。",
+    "本审批准精确脚本，不代替shared实装后来源/课堂准入/保真，也不新增任何学习事实。"
+  ],
+  "sourceRepositoryWritten": false
+}

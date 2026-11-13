@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "patchSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+  "reviewedPatchSHA256s": [
+    "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a"
+  ],
+  "reviewer": "feedback_runtime_review（非refs作者）",
+  "source": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+  "inspection": [
+    "完整读原工具与v4差分：冻结CFG原字节，逐原源文件SHA及pointer/valueSHA实核，53条实际引用可自足验证。",
+    "冻结源物理路径同时排扫描/传播与全局旧hash映射/HEAD并行修复；构造源HEAD等新fork当前SHA不再误映射。",
+    "新文件加入changed_now和seen，中间态跟随；带file或path的当前引用按目标身份校正文件SHA，只有valueSHA的当前索引也正确重算。",
+    "保护histor及三类旧签字子树，并在dict替换前按child key判断，直接scalar历史hash/正文也不会被先改。",
+    "apply路径解析在root内并拒冻结物理别名；dirty冻结源在apply/propagate/rebind/admit前停止，不改runtime。",
+    "原SOURCE/格式保持、安全冲突拒绝、准入与既有真实运行逻辑仍保；新verify多列冻结构造来源结果，不由它取代内容实审或真实课堂守卫。"
+  ],
+  "independentTests": {
+    "file": "tool-v4-independent-tests.json",
+    "sha256": "841a75a90c2e86d3a3e2953728f96104ab9988626e1745c5dda285b9ecd1c217",
+    "cases": 18,
+    "fixture": "独立临时Git检出，用真实CFG53/7源；derive stub只为隔离引用机制，不冒真实运行或安装审查"
+  },
+  "limits": [
+    "批准此精确工具字节；迁移脚本另审，根仍须实际迁移后53/7及全部发布引用读回/准入/保真。",
+    "工具对不合法当前指针沿原行为保留待最终实际材料核验拒绝；本审不宣称程序能证明数学或学习效果。"
+  ],
+  "sourceRepositoryWritten": false
+}

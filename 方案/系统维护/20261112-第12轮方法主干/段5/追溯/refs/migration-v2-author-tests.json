@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "role": "author fixture only; independent review required",
+  "migrationSHA256": "9acff0636fdbae9d9048a75c360782638f4dbd3b4776b2274a5d9eaab4ebda21",
+  "toolSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+  "checks": [
+    "normal actual 19-file migration: 53/7 frozen source checks; CFG/runtime unchanged",
+    "escaping-output-symlink: rejected before any migration repository write",
+    "internal-learning-alias: rejected before any migration repository write",
+    "late-existing-temp: rejected before any migration repository write",
+    "tool-mismatch: rejected before any migration repository write",
+    "head-drift: rejected before any migration repository write",
+    "runtime-drift: rejected before any migration repository write",
+    "tool-drift: rejected before any migration repository write"
+  ],
+  "sourceScope": "all apply tests use disposable sparse Git clones; original workspace only read"
+}
