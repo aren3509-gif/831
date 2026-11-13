@@ -1,0 +1,387 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "reviewedPatchSHA256s": [
+    "ed5e105e6a8bc43c72baed3c0d6b7f617b5caec4e8932db8396fa4097179eb42",
+    "4019b993003f7735daccabd0323974a85bb5d2a84f3177a60e71db5730435f26",
+    "2f8a330dd6999b67754260d20f6c2e8023271a5249f4b1f4b2410e7bc046760e"
+  ],
+  "reviewedPatches": [
+    "首周41答案逐字传播.json",
+    "当前条件深化见证接线.json",
+    "当前维护版本指针.json"
+  ],
+  "checks": [
+    {
+      "name": "已审来源补丁精确绑定：首周16微观考场版.json",
+      "passed": true,
+      "basis": {
+        "patchSHA256": "43b43e4a96129e9e573bdf1dffd23b503e93fc6821d7945f270a1883bac5f1f1",
+        "nonAuthorReviewSHA256": "2abb97297cdd2340ca94ecd03d7a15a8adba0fa34250951306f2c7c3c85a51e4",
+        "opCount": 16
+      }
+    },
+    {
+      "name": "已审来源补丁精确绑定：首周25宏观考场版.json",
+      "passed": true,
+      "basis": {
+        "patchSHA256": "36afd376ab79696d3325448cc935d12e93318a535e4506a35165a1aac34af300",
+        "nonAuthorReviewSHA256": "332dfe85363967ecaa1c8fb3f39cb15f6c2e27ae64f891a925b174b49c209d52",
+        "opCount": 25
+      }
+    },
+    {
+      "name": "41pairs旧ROOT与新已审值逐字一一对应",
+      "passed": true,
+      "basis": {
+        "rootR3SHA256": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "pairCount": 41,
+        "uniqueMatchedScopes": 41
+      }
+    },
+    {
+      "name": "41pairs无重复或匹配歧义",
+      "passed": true,
+      "basis": "全182原answer中每个old恰有1个匹配；41个new在两已审补丁中各恰1个匹配；old互不相同且不存在相互子串。"
+    },
+    {
+      "name": "新条件深化见证与实际prep目录精确同批",
+      "passed": true,
+      "basis": {
+        "reportSHA256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762",
+        "actualPrepCatalogSHA256": "8f251bc1a5be6e9d8bab7e44ea4639a64898e01077b58ec0d289271e0ddb533e",
+        "runtimeApproved": false,
+        "formalClassAuthorized": false
+      }
+    },
+    {
+      "name": "两份当前reportRef精确换到本批报告",
+      "passed": true,
+      "basis": "oldValue逐对象等ROOT现值；新file与实际新见证SHA完全一致。"
+    },
+    {
+      "name": "旧签字与historical及其它字段不变",
+      "passed": true,
+      "basis": "仅内存模拟set reportRef；遮去这一叶后完整登记对象相等，原R11和B1签字文件实际SHA仍等原引用，historicalR11ReportRef与prep一致。"
+    },
+    {
+      "name": "维护版本仅移动actualCheck指针",
+      "passed": true,
+      "basis": "executionVersion、其它policy、formalStarted/formalDates及整份版本快照除该叶外逐对象不变；不涉及运行/学习文件。"
+    }
+  ],
+  "approvedAnswerSources": [
+    {
+      "patch": "首周16微观考场版.json",
+      "patchSHA256": "43b43e4a96129e9e573bdf1dffd23b503e93fc6821d7945f270a1883bac5f1f1",
+      "review": "首周16微观非作者.json",
+      "reviewSHA256": "2abb97297cdd2340ca94ecd03d7a15a8adba0fa34250951306f2c7c3c85a51e4"
+    },
+    {
+      "patch": "首周25宏观考场版.json",
+      "patchSHA256": "36afd376ab79696d3325448cc935d12e93318a535e4506a35165a1aac34af300",
+      "review": "首周25宏观非作者.json",
+      "reviewSHA256": "332dfe85363967ecaa1c8fb3f39cb15f6c2e27ae64f891a925b174b49c209d52"
+    }
+  ],
+  "pairEvidence": [
+    {
+      "pairIndex": 0,
+      "scopeId": "index-2018-micro-1:scope-1",
+      "oldSHA256": "ad111c9756b05e1349d868ec39fd8d74310b120e43304c40d87f7b96165cbdae",
+      "newSHA256": "0c40d104789ea116ea86712533f098312803941e1ebbb4e82a0f5ff563e71cbb",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 1,
+      "scopeId": "index-2018-micro-1:scope-3",
+      "oldSHA256": "d7dcb1cb2d203e2830112d0e19f097d39a3961f259476fc88f4b40d24b79c149",
+      "newSHA256": "c1a698f86a2bf0e030d22d484f6bc0a7ce164e22327030353c3d47474d7ac83f",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 2,
+      "scopeId": "index-2018-micro-2:scope-1",
+      "oldSHA256": "b313d1061d8862902130d8c35249551e1ad2c0574c9b053878969241d964fbe3",
+      "newSHA256": "59750448b2b0b95b5b571a47becf7448dba4eb0acafba32db93bcf46b4e98cb8",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 3,
+      "scopeId": "index-2018-micro-2:scope-2",
+      "oldSHA256": "ea79639b28f3004f857bfe01552ea9c72579ab87bd285483977472d671732add",
+      "newSHA256": "53c1d9d883dc96291cbcc94cc1472126dbbcba5ecbca2cc3fcd93c17a63001e6",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 4,
+      "scopeId": "index-2018-micro-2:scope-3",
+      "oldSHA256": "76b9fd34ea87f260de4d30880c0c2cb87a2eb2ecfa23cb2f6af688c2aa752f98",
+      "newSHA256": "d2f36b207012a967329728685a3a17080e11e3febe01181f62b2f211f7cfa593",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 5,
+      "scopeId": "index-2018-micro-5:scope-1",
+      "oldSHA256": "d37f3d7d25e53ae2c8dc683b13e6b15e3efa774b109e8556e79219d3fde55e3a",
+      "newSHA256": "5136ea034940b08a1fd976ea56b8e572930b9d2405fdaa046e7043595c55c982",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 6,
+      "scopeId": "index-2021-micro-5:scope-1",
+      "oldSHA256": "5de40e11cc023ebd1bd0164ea638619e4bbfa68761d6789568e7215747ff1cd0",
+      "newSHA256": "e47c8dc11b9b3a29a19373b649de6fd3f3a5a35dee36e922f29efc3d81f916a5",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 7,
+      "scopeId": "index-2021-micro-5:scope-2",
+      "oldSHA256": "185261fbacd511b11a1003226fdf583e28bce224fce395933f694dc7f3cdd03d",
+      "newSHA256": "bbe8ca55a689aa665c2261502f469ad10a8d0c5f730f0e0d6ffdbf967cf94235",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 8,
+      "scopeId": "index-2021-micro-5:scope-3",
+      "oldSHA256": "4c2b5358dede81c299c02dc2a94f6c3213c17c204b7a02c8a93cb501547073fb",
+      "newSHA256": "f0c000e265439ed77dbdeb1827ca04aaad9eabdd18db0cbaa85332e555710b60",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 9,
+      "scopeId": "index-2022-micro-2:scope-1",
+      "oldSHA256": "22aec4b13e565c5ee4acbfa214981ca0d3d9897b8951ff82e57c31ca7acb3b5d",
+      "newSHA256": "548310c3e82a7b26f66869f04ee3f1431730ae5232badd5ad26a7e0b6081de5d",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 10,
+      "scopeId": "index-2022-micro-2:scope-2",
+      "oldSHA256": "701c8c6fc9441b3a73bb8ea435e9f0271723782a8f94fb658dcef06878aa6df5",
+      "newSHA256": "5e0aee173b892fb5f6f9cc202024aad2e2df1e1d3fb0c46df9b117406069822f",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 11,
+      "scopeId": "index-2022-micro-2:scope-3",
+      "oldSHA256": "a303b678bdcbd7d36d7a1f1e82d04e7e8dc0e4dbd2b86ec008d320e0c8b94706",
+      "newSHA256": "548f3e404c28602cc542b83086011dee7429ed06fbf9d5d2a4ba145cb9b108cc",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 12,
+      "scopeId": "index-2022-micro-4:scope-1",
+      "oldSHA256": "a2280a5e4d401ab33349b05b7ccef079ae6e5d3dccaf8a2fe86bca22cf67e03e",
+      "newSHA256": "307b22a69e2e413693475a945229a923e493b1463cd5a502d925fdfe27632dc3",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 13,
+      "scopeId": "index-2022-micro-4:scope-2",
+      "oldSHA256": "da87acdbdc8d5ca0d5a24d2cc0284191ee0c09dd0541f3d2e9039ec5d4313e9b",
+      "newSHA256": "1dbfd794ea1efa961c0655c7ee54a8546c9fd3ff2a5734cebcac6e746d11aeb6",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 14,
+      "scopeId": "index-2022-micro-4:scope-3",
+      "oldSHA256": "b178d5d59f3b702951d095c6fead1eb628500d3819ac4bb5889ed80a80d8d363",
+      "newSHA256": "4b0ff12053edf5e1974279f98d4e6af2261b3d799f73850e99589cf0b53691fd",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 15,
+      "scopeId": "index-2024-micro-1:scope-1",
+      "oldSHA256": "f25c20984c4f77f5c681a4651e044257c72410e39a32fec4b5128a3d92e1ce33",
+      "newSHA256": "b518eda82405ac562d0384535da1e52502188ab2e58b563d70dc223415b27b8f",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 16,
+      "scopeId": "index-2018-macro-4:scope-1",
+      "oldSHA256": "1664436e4bb3040b72fc7b0ee3a8b109199f65eed342074940234ae4aacbc23d",
+      "newSHA256": "d7e17def95a99d616567bc45cd868338646e7e21008a26241f28f8fb14d2d2c9",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 17,
+      "scopeId": "index-2018-macro-4:scope-2",
+      "oldSHA256": "d1a450b45d995b3c5c98e0f5a1856bc5f25fd18fb7475b4ddfe2f26e0340dc63",
+      "newSHA256": "f6c4a0e21913320319ae6ab7b0e0ec38686cea9d572f0f1cf72820edff0d1ec8",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 18,
+      "scopeId": "index-2020-macro-1:scope-1",
+      "oldSHA256": "ebd7c8790311c7b93eb35de03bf0941d91031c9dcd64956be1cdbd7a9e1b5390",
+      "newSHA256": "738df2b02ff3aabf093b1860e78e23a399ffb90d5b3814332f5f452a740036fb",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 19,
+      "scopeId": "index-2020-macro-1:scope-2",
+      "oldSHA256": "4c9f15367f84ea3b23d7b3cc3467316bdc59902f5cc81354abccd96754353173",
+      "newSHA256": "4618cb952b94555af4dcbfea58dd1f2914fc26600a6c49ee8de55b0aae3c4746",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 20,
+      "scopeId": "index-2020-macro-1:scope-3",
+      "oldSHA256": "77427f3e25265856792e33b614c7b6875b47f7ed1d3792a62669f44885994653",
+      "newSHA256": "615072c7af37df69f01ebbbc3a6a27ce1b6afe9a6777a39f463136d19e6c04c4",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 21,
+      "scopeId": "index-2020-macro-2:scope-1",
+      "oldSHA256": "2c477363c13e6197d0de5c5701a98c3469458b4f43abb5a1cf3fe8a65fef3b7e",
+      "newSHA256": "7e6f91b12d29972f3b5f2e307b8fa683e5e54a4e686174ea52019de5126a7971",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 22,
+      "scopeId": "index-2020-macro-2:scope-2",
+      "oldSHA256": "25062918408d2da95e19557bca480ef8c1a14730bf9bad5c801d2cb729b40479",
+      "newSHA256": "e8c56834b90ba1fd71ec58c08f8a81c54a1f05f678e9745cb1fcea654a909655",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 23,
+      "scopeId": "index-2020-macro-2:scope-3",
+      "oldSHA256": "f5f4e36a2e8affa48c9331ab489aabb9bdab014c293e567a114d132557e6a5be",
+      "newSHA256": "d7cc7e35439359e56b591a44872dc82145cf336aa8527d7686c1cf88da7ea0f8",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 24,
+      "scopeId": "index-2021-macro-1:scope-1",
+      "oldSHA256": "b7009d383c043453a8b5de0b7bb5756df047b62ed849787a4a94658a77034430",
+      "newSHA256": "9341196a499fbc411c62966a2e1e8a19a01abec5e29a8d601be41a7bcf8c4769",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 25,
+      "scopeId": "index-2021-macro-1:scope-2",
+      "oldSHA256": "5897b933a41ad1203aa105d767f0fe168a84372b4e850705e632b3e32ca38fc6",
+      "newSHA256": "9ecce63523bbb8892e401b00bbd4d2bbfd52394c10e34970f5b681ed131d7af1",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 26,
+      "scopeId": "index-2021-macro-1:scope-3",
+      "oldSHA256": "39044959b4d3a2f3903928f4e10c0b6e197eb7e737eba20f0e19609a1079c6cf",
+      "newSHA256": "f103c400008ce84723a24f1466394d8f630af65521d85be0682e88292dd57338",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 27,
+      "scopeId": "index-2021-macro-2:scope-1",
+      "oldSHA256": "8de44a02295fcf8ea6c45e79a6321f03cd69e1d943a8874d175a822fee99facf",
+      "newSHA256": "e0cac6014ce3420933293f561720722ef4fd32c45ac9a2436ea6458d2f68a545",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 28,
+      "scopeId": "index-2021-macro-2:scope-2",
+      "oldSHA256": "008579d3e40ea692aae7672baacc8555f584efe4aa247f06adcc631ed5d93866",
+      "newSHA256": "c958ec93dca7395aae04c7a1c1f6c158577dc14a9576da351ecef2bd464db290",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 29,
+      "scopeId": "index-2021-macro-3:scope-1",
+      "oldSHA256": "a037398dc4303a22d9b08bc3ccf506cadaf6324bbd4a1d873766786f9862997c",
+      "newSHA256": "6b742e565090b531f74b47357519aa498500567f7295a920b00c5dda846a06c0",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 30,
+      "scopeId": "index-2021-macro-4:scope-1",
+      "oldSHA256": "3a0ca35062953dda544084d784fe6e0b326abfee540adc1d605ad10315904df1",
+      "newSHA256": "df6a0d58acde9e844ac486506b502cf0bb61b11f405c2d4a94b82e2688200909",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 31,
+      "scopeId": "index-2021-macro-5:scope-1",
+      "oldSHA256": "22501209d12189a87cc16636bc2977b57c67b7a3e1981b45148dc9c032d50f16",
+      "newSHA256": "c3c933300e5bfc3bf5f3d8cf8b09cdf275e0f07c7a494fcebd214842cc3da93e",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 32,
+      "scopeId": "index-2022-macro-1:scope-1",
+      "oldSHA256": "3cf73698135d34e23dae0156235fae5b89ac6a014faab59331a91c75333570e8",
+      "newSHA256": "4116f1d719c71b9facf546cf49ee4b1e86c8fa8af795e90e5bfdc01d8800e451",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 33,
+      "scopeId": "index-2022-macro-4:scope-1",
+      "oldSHA256": "fedf5aa47adb04bcf1da9c1547e993cb517bd8b14719e9983864ec35ed32579c",
+      "newSHA256": "ca8efeca7c12af1e117bdc64a12065b8876051604f7276b15857a362b24665ea",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 34,
+      "scopeId": "index-2022-macro-4:scope-2",
+      "oldSHA256": "4e56dd1050f44efe3f92f0e6217ab0a41cae5f59e8554e5390eaaf97119779c5",
+      "newSHA256": "4be83a1e39b4785d5525746a6639376f2b05c8fac31226df9ffbb57b721a85e0",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 35,
+      "scopeId": "index-2022-macro-4:scope-3",
+      "oldSHA256": "25baa58e4b08f4bdc6e89c143d5060828e5627cc8f3e46045e8500d6829cd2a4",
+      "newSHA256": "60dd8bebb45ee39b6327ba49b9e5bee32b01a0ab64859b89c2c670da1c5923c3",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 36,
+      "scopeId": "index-2025-macro-2:scope-1",
+      "oldSHA256": "bb9c3830de7fd2ebc2a97fb400a3f5524044becbef2093cdd293c390ccb49cc2",
+      "newSHA256": "4d4b7f6393ee4471a69009e2b07866b2453177604d12c9ec5e68ebab91255219",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 37,
+      "scopeId": "index-2025-macro-3:scope-1",
+      "oldSHA256": "7a9bc28c8cf7e7d9b8107b1aebc121a3ef05f84b6f418963bb5df036f13579e2",
+      "newSHA256": "eade9a3593496c87e2b5765fcaa1bda9b35455d6b115365dc552dd92305569c8",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 38,
+      "scopeId": "index-2026-macro-2:scope-1",
+      "oldSHA256": "d1c6d2b7435f3cb397210114a2ff9fa38f9f45fc936ca5da5ae5ef4fd1becb13",
+      "newSHA256": "a15b703c90d05bbafc460d643ac123c6049df83fab16c7231fbb01e0eef81579",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 39,
+      "scopeId": "index-2026-macro-2:scope-2",
+      "oldSHA256": "65b95a4d418a388772f8e978e53486cdbf1100c2b7b981f3ca52279b09f692db",
+      "newSHA256": "0286d334c2b02a9a49459ef7b94c9e94ca80119103329b86d19eb01f6c907926",
+      "exactUniqueSourceAndApprovedValue": true
+    },
+    {
+      "pairIndex": 40,
+      "scopeId": "index-2026-macro-4:scope-1",
+      "oldSHA256": "b18c28e0438197ed733d473ac704e457f53af138162f3a021fdef3b33e65f787",
+      "newSHA256": "4461f15353472a3aa785db200893ecd0c898f0bbeb927440dda7f9b2978922c1",
+      "exactUniqueSourceAndApprovedValue": true
+    }
+  ],
+  "futurePointerApplicationCondition": {
+    "target": "方案/系统维护/20261114-第13轮提分/批次2/装后核验.json",
+    "existsAtReview": false,
+    "condition": "本检查只批准单叶接线。须先生成真实本批装后核验报告并核其通过及精确同批，才应用/发布该指针；当前不声称装后验收已经发生。"
+  },
+  "errors": [],
+  "scope": "只核41传播pairs及两项当前元数据接线/精确来源，不重审数学，不代整批安装读回。",
+  "sourceWrites": false,
+  "gitWrites": false,
+  "wholeRepositoryScanPerformed": false,
+  "ruleDigestApprovalPerformed": false
+}

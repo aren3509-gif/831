@@ -1,0 +1,45 @@
+{
+  "schema": "831-r13-oneclick-author-candidate-v1",
+  "candidate": {
+    "name": "一键改稿.py",
+    "sha256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305"
+  },
+  "documentation": {
+    "name": "说明.md",
+    "sha256": "ce3a9aa6b7092b8d63845f37760221773a1342c6b4196b19c6680b2c9eef3359"
+  },
+  "scope": "第七节顺序封装及隔离事务；原R12/课堂判断工具未改；候选仅在/tmp",
+  "formalRepositoryWritten": false,
+  "tests": {
+    "actualSyntheticCLI": "author-fixture-results.json",
+    "templateStems": "template-stem-results.json",
+    "ignoredOutputGuard": "ignored-guard-results.json"
+  },
+  "dependencies": {
+    "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+    "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129",
+    "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7",
+    "协作同步.py": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+  },
+  "testScope": "作者CLI测试逐case实际SHA另列；最终新增guards由独立增量实测，不冒整批真实验收。",
+  "testEvidenceHashes": {
+    "author-fixture-results.json": "066b414547a6bcf37d0cff566eb134d2e3da68c8cbfeaf0d27789097c24c513c",
+    "template-stem-results.json": "559592c3a45ffde3c9966e548049028b5ebe8f555e9f19284fe34a9635cf5d37",
+    "ignored-guard-results.json": "2e6577ab7c4916824312eb1eb1d39ab507b4d2a9d9b0ad74ce37fa482c5a97ef"
+  },
+  "revision": "final-v2-ignored-output-guard",
+  "incrementalChange": {
+    "fromRunnerSHA256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+    "diff": {
+      "name": "ignored-v2.diff",
+      "sha256": "85e237df5903a57a67599270f2913584ae3e152b4f2636113acecd94966a4e4d"
+    },
+    "scope": "仅worker隔离树ignored新增产物拒绝门与精确快照覆盖范围说明；不扫描复制真实Root ignored；原31/34/11项不重跑，未变范围复用。",
+    "tests": {
+      "file": "test_ignored_guard.py",
+      "sha256": "4cdf6d6b09cc6b96ccb9062caa2910378f3e0a2f98d0a2ddff6ec237a3932246",
+      "cases": 2,
+      "passed": true
+    }
+  }
+}

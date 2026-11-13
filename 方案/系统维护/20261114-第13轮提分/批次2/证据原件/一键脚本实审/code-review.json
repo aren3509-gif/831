@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "831-r13-b2-oneclick-non-author-code-review-v1",
+  "at": "2026-11-13T20:58:01+00:00",
+  "nonAuthor": true,
+  "reviewer": "/root/r13_acceptance_review",
+  "author": "/root/r13_acceptance_engineering",
+  "passed": true,
+  "errors": [],
+  "codeSHA256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+  "reviewedPatchSHA256s": [
+    "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+    "96ca863fc8c8d69672ca1694734929f5a569b021648fa435fd453c24de6a09cb",
+    "330b82e1c30411085aa867cb96086247e768003f7b5f36e79d0dad332e8e773a"
+  ],
+  "codeRef": {
+    "file": "/tmp/831-r13-b2-oneclick/一键改稿.py",
+    "sha256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+    "reviewCopy": "/tmp/831-r13-b2-oneclick-review/oneclick-final.py"
+  },
+  "manifestRef": {
+    "file": "/tmp/831-r13-b2-oneclick/candidate-manifest.json",
+    "sha256": "96ca863fc8c8d69672ca1694734929f5a569b021648fa435fd453c24de6a09cb"
+  },
+  "documentationRef": {
+    "file": "/tmp/831-r13-b2-oneclick/说明.md",
+    "sha256": "330b82e1c30411085aa867cb96086247e768003f7b5f36e79d0dad332e8e773a"
+  },
+  "scope": "仅第13轮批次2、第七节新增一键事务代码及有意义隔离回归；不含数学正文实审，不批准整批，不含批次3及以后。",
+  "constraintsReadRef": {
+    "file": "/tmp/831-r13-b2-oneclick-review/preparation.json",
+    "sha256": "d2ded097c00d5cc79ebde3225f325e455f7b6cf38a48f1c6a2da2bbc8a68d854"
+  },
+  "reviewedDependencyCodeSHA256": {
+    "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+    "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129",
+    "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7",
+    "协作同步.py": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+  },
+  "actualReviewItems": [
+    {
+      "item": "原工具顺序及精确输入",
+      "passed": true,
+      "detail": "补丁/传播→rebind→原admit→一次verify→全30提取/扫描/数值→current/HEAD完整引用→保真/接续；不调用fixrt、旧安装器、课堂授权写入或Claude摘要--复核通过；精确bundle/runner/全部工具及输入SHA、baseCommit、逐发布路径前置SHA均先核。"
+    },
+    {
+      "item": "GPT真实持权与新检出入口",
+      "passed": true,
+      "detail": "父入口以原sync.lock_at/mine核本提交及本检出GPT凭据；Claude及缺凭据失败。新clone不复制原index/token；父通过匿名一次性pipe启动clone中的相对入口。worker起步在创建输出前核parent PID、origin/clone inode与路径、origin remote、context/runner/bundle SHA、专用日志路径及无授课凭据。worker没有真实Root发布调用。"
+    },
+    {
+      "item": "隔离阶段失败保真",
+      "passed": true,
+      "detail": "所有原工具先在新独立clone执行；阶段失败不修改真实根，真实源的脏稿/未跟踪/索引/HEAD/凭据在合成回归逐字节保持。每修改阶段核输入工具不可变、允许产出、禁止文件和旧保护frontier值+raw片段。"
+    },
+    {
+      "item": "admit历史边界",
+      "passed": true,
+      "detail": "沿用B1已审方式，保命令前当前baseIdHistory值，原命令产新baseId；checkpoint逐raw验证，真实新基线过渡写新外置回执；没有以HEAD覆盖已有脏史。"
+    },
+    {
+      "item": "3546严格零差异",
+      "passed": true,
+      "detail": "复用已审compare_results强校验1773材料双角色、3546键、canonical非None字符串errors和无EXC，再要求原verify union键集逐list完整differences={}及全部检查通过；不只沿宽松passed、不重复replay、不虚称保存raw after。独立合成CLI验证passed=true但diff非空仍拒绝。"
+    },
+    {
+      "item": "实际出站与精确人审",
+      "passed": true,
+      "detail": "全30提取错误/未知容器或空发布列表均失败；复用B1 current值SHA、offset slash逐项非作者绑定及数值逐字段当前值绑定；新增套话语干只收紧标点，不改B1源文件/旧签字。"
+    },
+    {
+      "item": "父CAS与回写回滚",
+      "passed": true,
+      "detail": "worker仅返回绑定after，父再核clone产物、真实工作树/HEAD/index/token及原sync.mine，才按显式publishPaths逐文件CAS写入。发布后检查及成功回执落盘都留在journal回滚范围；写前/replace后/finish失败已测。未知并发内容保留并列conflicts，不能冒完全回滚；本事务成功草稿可撤为aborted-success再给失败入口。"
+    },
+    {
+      "item": "相对路径/源形态与只读真实根",
+      "passed": true,
+      "detail": "路径拒绝绝对、点段、反斜线、任意.git段及symlink；源须独立普通文件，硬链接源/互斥锁拒绝。worker错误out先失败且未在真实origin创建目录；回执不复制token或伪造课堂授权。"
+    }
+  ],
+  "independentFinalSHATests": {
+    "passed": true,
+    "testsRun": 11,
+    "reports": [
+      {
+        "file": "/tmp/831-r13-b2-oneclick-review/final-worker-delta/test-results.json",
+        "sha256": "ab57a528e3d3f1729f7b1cde9cf65a203dfcc9cca161794f7f28225739f21682",
+        "testsRun": 2,
+        "candidateSHA256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+        "passed": true
+      },
+      {
+        "file": "/tmp/831-r13-b2-oneclick-review/one-shot-regression/test-results.json",
+        "sha256": "bbcc607175e9d2d816d64e6213f7453e0433a5ae9434ff6f78effe7705ccc125",
+        "testsRun": 1,
+        "candidateSHA256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+        "passed": true
+      },
+      {
+        "file": "/tmp/831-r13-b2-oneclick-review/final-guard-results/test-results.json",
+        "sha256": "c3c6cc4ccaf420e80759c5cc73b3649eea578e2003281b2d9ec8c8fd82bb214b",
+        "testsRun": 8,
+        "candidateSHA256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7",
+        "passed": true
+      }
+    ],
+    "formalDependenciesExecuted": false,
+    "scope": "真实合成Git clone/实际相对CLI与worker子进程；R12/extractor/reference/continuity/auth为显式stand-in，B1检查函数实际复用，RETIRE_BASE只在合成依赖替换为其真实fixture初始commit。"
+  },
+  "reusedIndependentEvidence": [
+    {
+      "file": "/tmp/831-r13-b2-oneclick-review/draft-publish-binding-tests-4/test-results.json",
+      "sha256": "b921a9a322cafc7f86ac5f278e7eeee8ddad8ec7adb02b4d9c2eed5ec6ab6624",
+      "testsRunInOriginalReport": 34,
+      "originalCandidateSHA256": "9463b50d7fe253d3bba905e3f8876120edba01018b64e1fdec84dfd1a6910eed",
+      "reusedScope": "发布/原子写入/回滚/审单绑定/授权限定/禁止字段纯函数等原范围；保护guard现由新worker回归另覆盖",
+      "entireSuiteRerunAtFinalSHA": false
+    },
+    {
+      "file": "/tmp/831-r13-b2-oneclick-review/draft-worker-tests/test-results.json",
+      "sha256": "8ea322f3a27460a54a7088d6245b01cc4e9213bbcf93cbbb04236c6fea92f9a6",
+      "testsRunInOriginalReport": 31,
+      "originalCandidateSHA256": "016068358da39dc15af9ec3578e58d155b22d377d4db9bb04058a1eb88e957eb",
+      "reusedScope": "新worker编排、阶段失败、冻结保护、精确绑定和协议原范围；其后4个新增前置门已逐差分实读并补最终SHA测试",
+      "entireSuiteRerunAtFinalSHA": false
+    }
+  ],
+  "unchangedFunctionBytesSince9463b50Draft": [
+    "Products.__init__",
+    "Products.run",
+    "Products.withdraw_success",
+    "Products.write",
+    "atomic_write",
+    "auth_and_sentinels",
+    "changed",
+    "check_ref",
+    "digest",
+    "forbidden",
+    "git",
+    "guard_immutable",
+    "load_module",
+    "names",
+    "need",
+    "preserve_admit_history",
+    "publish",
+    "read_bundle",
+    "sentinel_values",
+    "snapshot",
+    "source"
+  ],
+  "reuseExplanation": "旧发布/绑定已审函数按相同函数源字节及原范围复用。01606835至最终只有.git路径/硬链接源/互斥锁和空发布前置门四处收紧；原31worker范围未重跑，新门及正常链、空发布、一次pipe消费均有最终SHA实测。",
+  "closedReviewFindings": [
+    {
+      "id": "B2-R1",
+      "finding": "发布后的最终sentinel检查曾在journal范围外",
+      "status": "closed",
+      "evidence": "publish finish内含最终验证和回执；既审失败回滚及新正常链。"
+    },
+    {
+      "id": "B2-R2",
+      "finding": "回执写完后失败可能留下passed:true入口",
+      "status": "closed",
+      "evidence": "Products原子temp+link及withdraw_success；独立旧flow receipt-created-then-failed测试通过，相关函数源未变。"
+    },
+    {
+      "id": "B2-R3",
+      "finding": "actor曾允许Claude维护",
+      "status": "closed",
+      "initialEvidence": "/tmp/831-r13-b2-oneclick-review/draft-authorization-regression/test-results.json",
+      "evidence": "强制GPT；新worker独立actor/holder Claude与缺凭据均失败关闭。"
+    },
+    {
+      "id": "B2-R4",
+      "finding": "worker错误out曾可能在校验前mkdir真实根",
+      "status": "closed",
+      "evidence": "全部worker_preflight先于Products创建；worker-out-in-real-origin协议回归不留目录。"
+    },
+    {
+      "id": "B2-R5",
+      "finding": "空发布列表曾导致扫描/数值空覆盖放行",
+      "status": "closed",
+      "initialEvidence": "/tmp/831-r13-b2-oneclick-review/empty-extraction-regression/test-results.json",
+      "evidence": "最终强制非空list，final-worker-delta中空发布CLI失败且真实origin未改。"
+    }
+  ],
+  "coverageBoundary": {
+    "filesystemSnapshot": "Git可见tracked/untracked加所有显式输入及publishPaths；不宣称通用snapshot覆盖全部未声明ignored缓存。",
+    "callerInputContract": "非作者审定的bundle必须完整列出本批实际新增/修改依赖及产出；未显式列入的ignored路径不属于已证明回写/CAS范围。",
+    "unknownConcurrentChanges": "保留未知内容并报告冲突；不保证任何并发条件下均可完全回滚。"
+  },
+  "formalRepositoryFilesWritten": false,
+  "formalGitMutated": false,
+  "realTeachingAuthorizationChanged": false,
+  "realRuntimeLearningConfigWritten": false,
+  "newRulesDigestApprovedByReviewer": false,
+  "mathContentReviewedByThisReport": false,
+  "fullBatchAcceptanceRun": false,
+  "currentBatchApprovedByThisCodeReview": false,
+  "freshCheckoutSyntheticExecutionPerformed": true,
+  "real831FreshCheckoutAcceptancePerformedByReviewer": false,
+  "limitations": [
+    "本报告仅所绑SHA代码、明确隔离测试及原范围复用；真实批次2完整原工具实测、主控亲核和发布仍由外层完成。",
+    "合成工具边界没有冒真实831准入通过；正常worker子进程执行属实际隔离CLI测试。",
+    "不修改旧签单，不自动批准Claude规则摘要，不延伸批次3及以后。"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "reviewedPatchSHA256s": [
+    "98e376bd6bedad27699f8daf645f8d6f798b645d49e1e0c746ddaf046e851cb4"
+  ],
+  "reviewedPatch": "方案/系统维护/20261114-第13轮提分/批次2/补丁/三问合并核答当前出口同步.json",
+  "checks": [
+    {
+      "name": "精确限两份登记同一材料的答案出口",
+      "passed": true,
+      "basis": "仅两个set，无其它字段/文件操作。"
+    },
+    {
+      "name": "原值CAS与材料身份：方案/课堂执行/已审课堂活动登记R5.json",
+      "passed": true,
+      "basis": {
+        "oldValueSHA256": "e69ed8123341688487e95a4dd06b28a7d987381c5974215d3a8d861b1d8a1387",
+        "materialId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer"
+      }
+    },
+    {
+      "name": "三逐叶ref+原小结顺序及精确保持：方案/课堂执行/已审课堂活动登记R5.json",
+      "passed": true,
+      "basis": "旧合并答案ref由三份scope顺序替换；原第2小结ref整对象保留为第4项。"
+    },
+    {
+      "name": "出口外所有结构精确不变：方案/课堂执行/已审课堂活动登记R5.json",
+      "passed": true,
+      "basis": "内存逐结构比较：sourceRefs、ID、角色、受众、directStudentRelease、requiredDraftBinding及全部活动/阶段/输出/分钟/预算未变；未写正式源。"
+    },
+    {
+      "name": "无新增释放身份：方案/课堂执行/已审课堂活动登记R5.json",
+      "passed": true,
+      "basis": "原材料original-answer/teacher身份及同一冻结稿绑定原样；仅选择来源变化。"
+    },
+    {
+      "name": "原值CAS与材料身份：资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "passed": true,
+      "basis": {
+        "oldValueSHA256": "e69ed8123341688487e95a4dd06b28a7d987381c5974215d3a8d861b1d8a1387",
+        "materialId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer"
+      }
+    },
+    {
+      "name": "三逐叶ref+原小结顺序及精确保持：资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "passed": true,
+      "basis": "旧合并答案ref由三份scope顺序替换；原第2小结ref整对象保留为第4项。"
+    },
+    {
+      "name": "出口外所有结构精确不变：资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "passed": true,
+      "basis": "内存逐结构比较：sourceRefs、ID、角色、受众、directStudentRelease、requiredDraftBinding及全部活动/阶段/输出/分钟/预算未变；未写正式源。"
+    },
+    {
+      "name": "无新增释放身份：资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "passed": true,
+      "basis": "原材料original-answer/teacher身份及同一冻结稿绑定原样；仅选择来源变化。"
+    },
+    {
+      "name": "两份登记的新出口逐字同文",
+      "passed": true,
+      "basis": "两数组对象精确相等。"
+    },
+    {
+      "name": "新ref匹配prep与已审字节：index-2018-micro-2:scope-1",
+      "passed": true,
+      "basis": {
+        "scopeId": "index-2018-micro-2:scope-1",
+        "fileSHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "valueSHA256": "59750448b2b0b95b5b571a47becf7448dba4eb0acafba32db93bcf46b4e98cb8",
+        "matchesPriorNonAuthorReview": true
+      }
+    },
+    {
+      "name": "新ref匹配prep与已审字节：index-2018-micro-2:scope-2",
+      "passed": true,
+      "basis": {
+        "scopeId": "index-2018-micro-2:scope-2",
+        "fileSHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "valueSHA256": "53c1d9d883dc96291cbcc94cc1472126dbbcba5ecbca2cc3fcd93c17a63001e6",
+        "matchesPriorNonAuthorReview": true
+      }
+    },
+    {
+      "name": "新ref匹配prep与已审字节：index-2018-micro-2:scope-3",
+      "passed": true,
+      "basis": {
+        "scopeId": "index-2018-micro-2:scope-3",
+        "fileSHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "valueSHA256": "d2f36b207012a967329728685a3a17080e11e3febe01181f62b2f211f7cfa593",
+        "matchesPriorNonAuthorReview": true
+      }
+    },
+    {
+      "name": "三teacherChecks与三R3新规范逐字一致",
+      "passed": true,
+      "basis": "3个answerMarkdown与outputKeys全部逐项相等；复用已审数学，不重算16题。"
+    },
+    {
+      "name": "三scope同CHECK和冻结绑定，六输出完整覆盖",
+      "passed": true,
+      "basis": {
+        "scopeIds": [
+          "index-2018-micro-2:scope-1",
+          "index-2018-micro-2:scope-2",
+          "index-2018-micro-2:scope-3"
+        ],
+        "checkStageId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK",
+        "freezeStageId": "TEACH:W-M04-L01#R5-FULL-2018-FREEZE",
+        "outputKeys": [
+          "index-2018-micro-2:scope-1:o1",
+          "index-2018-micro-2:scope-1:o2",
+          "index-2018-micro-2:scope-2:o1",
+          "index-2018-micro-2:scope-2:o2",
+          "index-2018-micro-2:scope-3:o1",
+          "index-2018-micro-2:scope-3:o2"
+        ]
+      }
+    },
+    {
+      "name": "原CHECK先决冻结且阶段计时不变",
+      "passed": true,
+      "basis": {
+        "CHECKminutes": 3,
+        "FREEZEminutes": 0.25,
+        "activityMinutes": 53.75,
+        "CHECKprerequisites": [
+          {
+            "stageId": "TEACH:W-M04-L01#R5-FULL-2018-FREEZE",
+            "minGapDays": 0,
+            "reason": "本完整目标真实前段"
+          }
+        ]
+      }
+    },
+    {
+      "name": "旧合并全文、小结及小结值封签保留",
+      "passed": true,
+      "basis": "合并正文仍在entries/23原位；小结值SHA与root/prep均一致，保留ref整文件SHA匹配root原值。"
+    }
+  ],
+  "newRefEvidence": [
+    {
+      "scopeId": "index-2018-micro-2:scope-1",
+      "fileSHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+      "valueSHA256": "59750448b2b0b95b5b571a47becf7448dba4eb0acafba32db93bcf46b4e98cb8",
+      "matchesPriorNonAuthorReview": true
+    },
+    {
+      "scopeId": "index-2018-micro-2:scope-2",
+      "fileSHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+      "valueSHA256": "53c1d9d883dc96291cbcc94cc1472126dbbcba5ecbca2cc3fcd93c17a63001e6",
+      "matchesPriorNonAuthorReview": true
+    },
+    {
+      "scopeId": "index-2018-micro-2:scope-3",
+      "fileSHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+      "valueSHA256": "d2f36b207012a967329728685a3a17080e11e3febe01181f62b2f211f7cfa593",
+      "matchesPriorNonAuthorReview": true
+    }
+  ],
+  "errors": [],
+  "rebindReadbackBoundary": {
+    "preservedSummaryRefFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+    "rootOriginalSummaryFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+    "prepSummaryFileSHA256": "428fbf7a13eb984451f39ab7b5db2e5cf897c4498709dad5ced3455658e1daad",
+    "summaryValueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e",
+    "meaning": "按任务要求原第2小结ref整对象保留，故仍绑定root原整文件SHA；prep同文件因本批其它答案传播已变，后续正常rebind须更新整文件封签并读回。本审查未声称现在prep整文件封签已全匹配。"
+  },
+  "scope": "仅2op出口接线精确差分与既有阶段/冻结/6输出归属；复用3scope已审新值，不代后续rebind/准入/实际出站读回。",
+  "sourceWrites": false,
+  "gitWrites": false,
+  "wholeRepositoryScanPerformed": false,
+  "ruleDigestApprovalPerformed": false
+}

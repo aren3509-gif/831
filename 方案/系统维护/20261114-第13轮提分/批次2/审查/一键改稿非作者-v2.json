@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "831-r13-b2-oneclick-non-author-code-review-v2",
+  "at": "2026-11-13T21:22:06+00:00",
+  "nonAuthor": true,
+  "reviewer": "/root/r13_acceptance_review",
+  "passed": true,
+  "errors": [],
+  "codeSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+  "reviewedPatchSHA256s": [
+    "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+    "90ca02ba0c5c386747a65eb0dc218b91edf504aba00adea2667935c89bcb6324",
+    "ce3a9aa6b7092b8d63845f37760221773a1342c6b4196b19c6680b2c9eef3359",
+    "85e237df5903a57a67599270f2913584ae3e152b4f2636113acecd94966a4e4d"
+  ],
+  "codeRef": {
+    "file": "/tmp/831-r13-b2-oneclick/一键改稿.py",
+    "sha256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+    "reviewCopy": "/tmp/831-r13-b2-oneclick-review/oneclick-final-v2.py"
+  },
+  "manifestRef": {
+    "file": "/tmp/831-r13-b2-oneclick/candidate-manifest-v2.json",
+    "sha256": "90ca02ba0c5c386747a65eb0dc218b91edf504aba00adea2667935c89bcb6324"
+  },
+  "documentationRef": {
+    "file": "/tmp/831-r13-b2-oneclick/说明.md",
+    "sha256": "ce3a9aa6b7092b8d63845f37760221773a1342c6b4196b19c6680b2c9eef3359"
+  },
+  "incrementalDiffRef": {
+    "file": "/tmp/831-r13-b2-oneclick/ignored-v2.diff",
+    "sha256": "85e237df5903a57a67599270f2913584ae3e152b4f2636113acecd94966a4e4d"
+  },
+  "reusedOriginalReviewRef": {
+    "file": "/tmp/831-r13-b2-oneclick-review/code-review.json",
+    "sha256": "09633c1f202d4490228b6f48cb78fd4dd73ebad4b5f6cf03a0840e94c551b561",
+    "codeSHA256": "caeade74e9c39dba07c323bd8a47b6c7711b003fe35bcdafc6f1bfac63837fa7"
+  },
+  "scope": "仅B2一键脚本最终ignored增量及精确说明范围；原34/31/11证据按未变源字节及原范围复用，不改旧签单、不重算数学。",
+  "actualDeltaReview": {
+    "passed": true,
+    "change": "新增ignored_names仅以Git列worker隔离树ignored未跟踪路径；run_chain记录初始集合，每检查点拒绝initial_ignored和publishPaths外的新ignored。",
+    "realOriginIgnoredScannedOrCopied": false,
+    "allPriorDefinitionsExceptRunChainByteIdentical": true,
+    "runChainRemainderAfterThreeGuardStatementsByteIdentical": true,
+    "addedDefinitions": [
+      "ignored_names"
+    ],
+    "documentedSnapshotBoundary": "真实Root仍只覆盖Git可见文件与精确输入/publishPaths，未声明ignored缓存不声称全量覆盖；新增隔离ignored依赖不能静默漏入发布。",
+    "authReplayScanNumericPublicationSemanticsChanged": false
+  },
+  "independentDeltaTests": {
+    "passed": true,
+    "testsRun": 2,
+    "reportRef": {
+      "file": "/tmp/831-r13-b2-oneclick-review/final-v2-ignored-tests/test-results.json",
+      "sha256": "784cef17094e59c087f1f7abad7fc3b182df056ea661f47b26d2a25be8701179"
+    },
+    "normalCase": "实际相对CLI→新clone worker→原B1检查函数的合成完整工具链正常通过；原工作树脏稿/未跟踪、索引和凭据保持。",
+    "rejectionCase": "原工具stand-in在隔离clone apply阶段创建git真实识别的new-worker-ignored.json，未列publishPaths；第一checkpoint准确拒绝并停止，真实origin完全未回写。",
+    "negativeReceiptRef": {
+      "file": "/tmp/831-r13-b2-oneclick-review/final-v2-ignored-tests/new-ignored-output-must-fail-closed-output/worker-logs/transaction.json",
+      "sha256": "8c4f9dcb664a31e0596f5ba0c87422036c898256b383dd5edca4f5a94de53d87"
+    },
+    "failureReason": "ValueError: 隔离工具新增未批准ignored产物：new-worker-ignored.json",
+    "formal831DependenciesExecuted": false,
+    "fixtures": "真实合成Git/相对Python子进程；外部原工具为明确Synthetic-only stand-in，B1检查函数实际复用，RETIRE_BASE仅替换为合成原始commit。"
+  },
+  "originalReviewAndTestsRewritten": false,
+  "prior343111SuitesRerun": false,
+  "formalSourceFilesWritten": false,
+  "formalGitMutated": false,
+  "teachingAuthorizationChanged": false,
+  "runtimeLearningConfigWritten": false,
+  "ClaudeDigestApprovalPerformed": false,
+  "mathematicsRecomputed": false,
+  "fullBatchAcceptancePerformed": false,
+  "batch3OrLaterPerformed": false,
+  "boundary": "通过只覆盖所绑代码SHA及有限隔离测试。真实B2bundle接线/源签完整性、完整原工具实测与主控发布另取实际证据。"
+}

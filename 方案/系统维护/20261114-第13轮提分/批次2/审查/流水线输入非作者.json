@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "831-r13-b2-oneclick-exact-bundle-review-v1",
+  "at": "2026-11-13T22:09:41+00:00",
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewer": "/root/r13_acceptance_review",
+  "bundleSHA256": "64ed4ed0ba98dd60d9ed562d818266c0d4d245325fa5bc3d9024c544e9fb8d21",
+  "runnerSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+  "reviewedPatchSHA256s": [
+    "64ed4ed0ba98dd60d9ed562d818266c0d4d245325fa5bc3d9024c544e9fb8d21"
+  ],
+  "bundleRef": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次2/流水线输入.json",
+    "sha256": "64ed4ed0ba98dd60d9ed562d818266c0d4d245325fa5bc3d9024c544e9fb8d21"
+  },
+  "runnerRef": {
+    "file": "方案/系统维护/20261114-第13轮提分/工具/一键改稿.py",
+    "sha256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305"
+  },
+  "baseCommit": "42f38cd5714d71d02f6b8122051c11d8123943c6",
+  "scope": "仅精确批次2流水线输入的接线及既有源签完整性审核；不重算41数学、不重跑整批，不批准课堂或Claude摘要。",
+  "checks": [
+    {
+      "name": "bundle与入口精确SHA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "实际基准与actor",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "全部流水线ref当前源SHA",
+      "passed": true,
+      "detail": [
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+          "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+          "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+          "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/课堂执行/核验R12当前接续.py",
+          "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "手机仓库核验.py",
+          "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "协作同步.py",
+          "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+          "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/首周16微观考场版.json",
+          "sha256": "43b43e4a96129e9e573bdf1dffd23b503e93fc6821d7945f270a1883bac5f1f1",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/首周25宏观考场版.json",
+          "sha256": "36afd376ab79696d3325448cc935d12e93318a535e4506a35165a1aac34af300",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/指定套话删除.json",
+          "sha256": "5a762f970f46a7b5b26eea7ddccb322d731ca2b3af25394392179703ccd1c520",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/三问合并核答当前出口同步.json",
+          "sha256": "98e376bd6bedad27699f8daf645f8d6f798b645d49e1e0c746ddaf046e851cb4",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/当前条件深化见证接线.json",
+          "sha256": "4019b993003f7735daccabd0323974a85bb5d2a84f3177a60e71db5730435f26",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/当前维护版本指针.json",
+          "sha256": "2f8a330dd6999b67754260d20f6c2e8023271a5249f4b1f4b2410e7bc046760e",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/补丁/首周41答案逐字传播.json",
+          "sha256": "ed5e105e6a8bc43c72baed3c0d6b7f617b5caec4e8932db8396fa4097179eb42",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/封签说明.json",
+          "sha256": "8047567e4b2409906ba850d2c4b7177bad670da359d411ae4cb9b471878945da",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/改前回放.json",
+          "sha256": "3910fb6c515b7f89393619dc8747dce451c1765aadb85adc0445a10d0e5602b8",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+          "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+          "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8",
+          "rootExact": true,
+          "prepExact": true
+        }
+      ]
+    },
+    {
+      "name": "准备树同一输入refSHA",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "48发布路径和前置集合",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "48当前前置值全部精确",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "发布无禁动路径且不自动摘要批准",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "current六项证据schema及精确ref",
+      "passed": true,
+      "detail": [
+        {
+          "kind": "adoptedPatches",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/采用补丁清单.json",
+          "sha256": "9fdaffebe1f0000b2e0cd74e251d00915efc05d7c084a2d264b38c70a7e64614",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "kind": "independentReviewSummary",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/内容非作者审查汇总.json",
+          "sha256": "e741ac244e74ab5528244a5a62293499d0cf2dc489935e99fe1c8d420faf6ba2",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "kind": "migration",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/引用迁移证明.json",
+          "sha256": "01f584602072bb18749557b8e832bb3e2b10b337c80fc8235c0b71397cb27b17",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "kind": "preservation",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/保真核验.json",
+          "sha256": "8b96312b2b9b43ffe81c68f1e25de7e8f87c1379f6f4310e302080ed01ba30c8",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "kind": "fullReadback",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/装后核验.json",
+          "sha256": "0ab3c14b53623757831ca6951309fae8ee296853b43584d03badd144fb14b010",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "kind": "week1Materials",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/第一周材料静态核验.json",
+          "sha256": "957686d2842fad77aa26397a6d8d703f46424b6590ca6f3e28716a2e1e76acf5",
+          "rootExact": true,
+          "prepExact": true
+        }
+      ]
+    },
+    {
+      "name": "9采用均实际源SHA且adopted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9采用完整非作者精确签链",
+      "passed": true,
+      "detail": [
+        {
+          "patchSHA256": "43b43e4a96129e9e573bdf1dffd23b503e93fc6821d7945f270a1883bac5f1f1",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/首周16微观非作者.json",
+          "reviewSHA256": "2abb97297cdd2340ca94ecd03d7a15a8adba0fa34250951306f2c7c3c85a51e4",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "36afd376ab79696d3325448cc935d12e93318a535e4506a35165a1aac34af300",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/首周25宏观非作者.json",
+          "reviewSHA256": "332dfe85363967ecaa1c8fb3f39cb15f6c2e27ae64f891a925b174b49c209d52",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "5a762f970f46a7b5b26eea7ddccb322d731ca2b3af25394392179703ccd1c520",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/指定套话与空模板非作者.json",
+          "reviewSHA256": "083f353ad372a526b21b5b3aeb542d948006261edb971c6caf515c0f18f88894",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "d660d78137b166422e59a846980729d685d404f93b760a9bec530c44f14e048a",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/指定套话与空模板非作者.json",
+          "reviewSHA256": "083f353ad372a526b21b5b3aeb542d948006261edb971c6caf515c0f18f88894",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "98e376bd6bedad27699f8daf645f8d6f798b645d49e1e0c746ddaf046e851cb4",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/三问合并核答当前出口非作者.json",
+          "reviewSHA256": "c6f7e80d57d1db09703f142231ec7eec3fa10ecde23eec96ddc05ba9ae9ea3b7",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "ed5e105e6a8bc43c72baed3c0d6b7f617b5caec4e8932db8396fa4097179eb42",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/派生同步与见证接线非作者.json",
+          "reviewSHA256": "83876961c5ba6cfaea49004587179e89fb02906e0073be218145504de898ceab",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "4019b993003f7735daccabd0323974a85bb5d2a84f3177a60e71db5730435f26",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/派生同步与见证接线非作者.json",
+          "reviewSHA256": "83876961c5ba6cfaea49004587179e89fb02906e0073be218145504de898ceab",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "2f8a330dd6999b67754260d20f6c2e8023271a5249f4b1f4b2410e7bc046760e",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/派生同步与见证接线非作者.json",
+          "reviewSHA256": "83876961c5ba6cfaea49004587179e89fb02906e0073be218145504de898ceab",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        },
+        {
+          "patchSHA256": "90ca02ba0c5c386747a65eb0dc218b91edf504aba00adea2667935c89bcb6324",
+          "reviewFile": "方案/系统维护/20261114-第13轮提分/批次2/审查/一键改稿非作者-v2.json",
+          "reviewSHA256": "550fc4db9fde6270c1f6f3d310656fddfe5f8498daa344e89832f42dfcc3f30e",
+          "refExact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "exactPatchBound": true
+        }
+      ]
+    },
+    {
+      "name": "6patch及41pairs属于9采用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "6补丁所有目标为允许且非保护字段",
+      "passed": true,
+      "detail": {
+        "ops": 47,
+        "bad": []
+      }
+    },
+    {
+      "name": "原值见证与真实Root对应",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "补丁最终值或已审原小结整文件重绑与prep对应",
+      "passed": true,
+      "detail": {
+        "unexpected": [],
+        "expectedSummaryRebinds": [
+          {
+            "patch": "方案/系统维护/20261114-第13轮提分/批次2/补丁/三问合并核答当前出口同步.json",
+            "op": "set",
+            "file": "方案/课堂执行/已审课堂活动登记R5.json",
+            "pointer": "/materials/1155/answerDeliverySourceRefs",
+            "changedOnly": "fourth summary ref sha256",
+            "oldFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+            "prepFileSHA256": "428fbf7a13eb984451f39ab7b5db2e5cf897c4498709dad5ced3455658e1daad",
+            "unchangedValueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e"
+          },
+          {
+            "patch": "方案/系统维护/20261114-第13轮提分/批次2/补丁/三问合并核答当前出口同步.json",
+            "op": "set",
+            "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+            "pointer": "/materials/1155/answerDeliverySourceRefs",
+            "changedOnly": "fourth summary ref sha256",
+            "oldFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+            "prepFileSHA256": "428fbf7a13eb984451f39ab7b5db2e5cf897c4498709dad5ced3455658e1daad",
+            "unchangedValueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e"
+          }
+        ]
+      }
+    },
+    {
+      "name": "两登记原小结仅重绑文件SHA且内容封签不变",
+      "passed": true,
+      "detail": [
+        {
+          "patch": "方案/系统维护/20261114-第13轮提分/批次2/补丁/三问合并核答当前出口同步.json",
+          "op": "set",
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/materials/1155/answerDeliverySourceRefs",
+          "changedOnly": "fourth summary ref sha256",
+          "oldFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+          "prepFileSHA256": "428fbf7a13eb984451f39ab7b5db2e5cf897c4498709dad5ced3455658e1daad",
+          "unchangedValueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e"
+        },
+        {
+          "patch": "方案/系统维护/20261114-第13轮提分/批次2/补丁/三问合并核答当前出口同步.json",
+          "op": "set",
+          "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+          "pointer": "/materials/1155/answerDeliverySourceRefs",
+          "changedOnly": "fourth summary ref sha256",
+          "oldFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+          "prepFileSHA256": "428fbf7a13eb984451f39ab7b5db2e5cf897c4498709dad5ced3455658e1daad",
+          "unchangedValueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e"
+        }
+      ]
+    },
+    {
+      "name": "41传播对精确复用已审答案",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "安装最新记录确指隔离准备非真实Root已采用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "安装110after与prep实物全部一致",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "安装自身SHA已钉48前置且不自循环",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "六证据与9清单在安装after覆盖",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "封签新增源全部存在且准备SHA与after对应",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current6接续入口与gate/version实际prep一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "当前版本B2指针仅由末patch待worker应用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "输入自身/审单/活记录不入静态封签",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "活摘要基准不入静态",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "两份初始空模板签与当前活文件原样对应",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "新规则摘要仍待Claude非作者复核",
+      "passed": true,
+      "detail": {
+        "pendingContainsR13Rule": true,
+        "oldReviewedContainsR13Rule": false
+      }
+    },
+    {
+      "name": "准备树现有工具输出差分均在48pub",
+      "passed": true,
+      "detail": {
+        "differentFiles": 47,
+        "outside": [],
+        "rootOnlyInputs": [
+          "方案/系统维护/20261114-第13轮提分/批次2/流水线输入.json"
+        ],
+        "prepOnlyArtifacts": []
+      }
+    },
+    {
+      "name": "48pub在Root/prep均存在且实际字段可CAS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "52数值审单仅精确源签对应",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "374非除法审单精确当前值/offset",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "5510出站独立读回签一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "已有准备回执3546强零差异且原检查全部通过",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "已有保真11/首周静态证据与prep源对应",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "准备源禁动字节与Root不变",
+      "passed": true,
+      "detail": {
+        "learningFiles": 9,
+        "bad": []
+      }
+    },
+    {
+      "name": "改前3546基线schema/双角色",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "只读观察输入起止未漂移",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "summary": {
+    "checksPassed": 37,
+    "observedFiles": 299,
+    "bundleDirectRefs": 18,
+    "applyPatches": 6,
+    "exactPropagationPairs": 41,
+    "publishPathsAndPreconditions": 48,
+    "actualRootToPreparationDifferences": 47,
+    "currentEvidenceRefs": 6,
+    "adoptedRecordsAndExactNonAuthorSignatures": 9,
+    "installationAfterFilesComparedWithPreparation": 110,
+    "numericCurrentValuesMatched": 52,
+    "nondivisionCurrentValueAndOffsetBindingsMatched": 374,
+    "actualPublicationFieldsExistingReview": 5510,
+    "canonicalAnswersExistingExactReview": 41,
+    "unchangedLearningFiles": 9
+  },
+  "expectedSourceRebind": {
+    "scope": "两份登记相同原第4小结ref的sha256正常重绑；其它三个新答案ref和小结元数据不变。",
+    "beforeFileSHA256": "db80d07d55a8c5b73d04da1be68ced7481d02f658a2f631b6d3fa250b51616c1",
+    "preparationFileSHA256": "428fbf7a13eb984451f39ab7b5db2e5cf897c4498709dad5ced3455658e1daad",
+    "unchangedSummaryValueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e",
+    "approvedByOriginalExactOutletReview": true,
+    "bodyRecomputed": false
+  },
+  "installationBoundary": "预制安装记录明确为隔离准备检出真实快照；INSTALL自身已由48前置SHA钉住，不放入自引用filemap。真实Root尚未装答案，一键父入口须现核mine(GPT)、源/索引/凭据CAS及实际worker回执后才采用。",
+  "nonStaticInputs": "本bundle及其审单不入静态GATE/安装filemap以免循环；活得分/周复盘/开课简报基准不静态钉。新R13规则仅pending，旧reviewed未覆盖，不予摘要免读或Claude批准。",
+  "evidenceRef": {
+    "file": "/tmp/831-r13-b2-oneclick-review/bundle-integrity-evidence.json",
+    "sha256": "23eb8db4126c4485509cb66c7a57f2dcf512d5f29e6476afaf4b4c44531a42ab"
+  },
+  "auditCodeRef": {
+    "file": "/tmp/831-r13-b2-oneclick-review/audit-final-bundle.py",
+    "sha256": "045521efa33808d65d076cb347b4da9f1679c3853e0661463fc9156b75c40ef5"
+  },
+  "sourceFilesWritten": false,
+  "gitMutated": false,
+  "teachingAuthorizationCreatedOrChanged": false,
+  "runtimeLearningConfigurationWritten": false,
+  "mathematicsRecomputed": false,
+  "fullAcceptanceRun": false,
+  "ruleDigestApprovalPerformed": false,
+  "classroomAuthorized": false,
+  "batch3OrLaterPerformed": false,
+  "boundary": "只证明本bundle/runner精确SHA及所列源签/接线。实际执行必须由原一键入口再核当前前置值与GPT授课权；任何字节改变需重新绑定本审单。"
+}

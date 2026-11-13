@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "fixtureOnly": true,
+  "testsRun": 2,
+  "tests": [
+    {
+      "name": "normal",
+      "passed": true,
+      "exit": 0,
+      "report": {
+        "passed": true,
+        "publishedFiles": [
+          "lesson.json",
+          "mirror.json",
+          "rebound.json",
+          "手机删除记录.json"
+        ],
+        "sourceCommit": "285c5a341bd53c6546c819a486547cf0bbd893ab",
+        "bundleSHA256": "0e0e2cdf819188379c13bec996e6f812f3045df819a6aea3c1d8f5a3ff9c4e7e",
+        "runnerSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+        "indexAndCredentialBytesUnchanged": true,
+        "formalFactsWritten": false,
+        "committed": false,
+        "pushed": false,
+        "sandboxChecksPassed": true,
+        "freshCheckoutRelativeEntryExecuted": "runner/一键改稿.py",
+        "workerCredentialCopied": false
+      }
+    },
+    {
+      "name": "new-unapproved-ignored",
+      "passed": true,
+      "exit": 1,
+      "report": {
+        "passed": false,
+        "failed": "ValueError: 隔离worker失败；见worker-logs及原始日志，真实根未回写",
+        "stepLog": [
+          {
+            "step": "isolated-worker",
+            "relativeEntry": "runner/一键改稿.py",
+            "returncode": 1
+          }
+        ],
+        "committed": false,
+        "pushed": false,
+        "meaning": "检查外置日志/rollback.json；未覆盖未知并发内容，不把未通过结果当准入。",
+        "oldSuccessDraftWithdrawn": true
+      }
+    }
+  ],
+  "runnerSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+  "scope": "只核ignored新增产物门；原31/34/11项按未变代码范围复用，不称本次重跑。"
+}

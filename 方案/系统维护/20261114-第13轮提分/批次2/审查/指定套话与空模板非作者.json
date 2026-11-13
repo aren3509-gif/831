@@ -1,0 +1,83 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "reviewedPatchSHA256s": [
+    "5a762f970f46a7b5b26eea7ddccb322d731ca2b3af25394392179703ccd1c520",
+    "d660d78137b166422e59a846980729d685d404f93b760a9bec530c44f14e048a"
+  ],
+  "reviewedPatches": [
+    "方案/系统维护/20261114-第13轮提分/批次2/补丁/指定套话删除.json",
+    "方案/系统维护/20261114-第13轮提分/批次2/补丁/第五节空记录模板清单.json"
+  ],
+  "checks": [
+    {
+      "name": "唯一精确指定叶改动",
+      "passed": true,
+      "basis": "清单仅该set操作，无其它目标。"
+    },
+    {
+      "name": "旧值哈希与原字段匹配",
+      "passed": true,
+      "basis": "HEAD原字段SHA=0dea317de29982fe40a63040589a5515317298c1d6ee217fd704edc1b7abece9"
+    },
+    {
+      "name": "只删指定套话且相邻句公式逐字保留",
+      "passed": true,
+      "basis": "严格字符串等式old.replace(指定套话,空串,1)==value；其余字符全部相同。"
+    },
+    {
+      "name": "空模板活文件与初始归档精确一致：手机课堂记录/得分估计.json",
+      "passed": true,
+      "basis": {
+        "targetSHA256": "8726a7a108eabaa55dc73ba6cd80fb8ddf604cdce0566b55ee297d4ef3495570",
+        "archiveSHA256": "8726a7a108eabaa55dc73ba6cd80fb8ddf604cdce0566b55ee297d4ef3495570"
+      }
+    },
+    {
+      "name": "空模板活文件与初始归档精确一致：手机课堂记录/每周复盘.md",
+      "passed": true,
+      "basis": {
+        "targetSHA256": "bc40db56cc0d3334dfbcc1d173b9c8791b25197ce2f4a89d3dda1a1159beb7b1",
+        "archiveSHA256": "bc40db56cc0d3334dfbcc1d173b9c8791b25197ce2f4a89d3dda1a1159beb7b1"
+      }
+    },
+    {
+      "name": "得分记录12字段齐全且记录为空",
+      "passed": true,
+      "basis": "12字段含对应原稿相对路径及SHA256，当前记录数组长度0。"
+    },
+    {
+      "name": "只追加与评分口径满足第五节",
+      "passed": true,
+      "basis": "保存真实记录，满分无已核分值填未核定；五种原因，周模板明确多原因保留。"
+    },
+    {
+      "name": "周模板粗估及声明和必需栏目齐全",
+      "passed": true,
+      "basis": "估计得分率r乘150，明确仅粗估与指定提示；仅待填行，无学习日期、原稿、成绩或周复盘事实。"
+    },
+    {
+      "name": "清单保空记录且未代Claude摘要复核",
+      "passed": true,
+      "basis": "初始计数0；摘要批准字段false；本审查未调用摘要批准。"
+    }
+  ],
+  "reviewedTemplateFiles": [
+    {
+      "target": "手机课堂记录/得分估计.json",
+      "sha256": "8726a7a108eabaa55dc73ba6cd80fb8ddf604cdce0566b55ee297d4ef3495570",
+      "archive": "方案/系统维护/20261114-第13轮提分/批次2/证据原件/初始空模板/得分估计.json"
+    },
+    {
+      "target": "手机课堂记录/每周复盘.md",
+      "sha256": "bc40db56cc0d3334dfbcc1d173b9c8791b25197ce2f4a89d3dda1a1159beb7b1",
+      "archive": "方案/系统维护/20261114-第13轮提分/批次2/证据原件/初始空模板/每周复盘.md"
+    }
+  ],
+  "errors": [],
+  "sourceWrites": false,
+  "gitWrites": false,
+  "wholeRepositoryScanPerformed": false,
+  "ruleDigestApprovalPerformed": false,
+  "scope": "只审指定套话删除与第五节初始空记录模板清单及其四个对应实物；不重复数学、不代整批验收。"
+}

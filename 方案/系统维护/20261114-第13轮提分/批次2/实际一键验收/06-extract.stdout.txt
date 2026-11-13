@@ -1,0 +1,30 @@
+{
+  "status": "read-only extraction and candidates, NOT content approval",
+  "days": [
+    1,
+    30
+  ],
+  "materialsVisited": 1773,
+  "publishedFields": 5510,
+  "sourceFilesLoaded": 53,
+  "findings": 4756,
+  "findingKinds": {
+    "naked-math-or-formula": 4310,
+    "slash-in-prose-needs-division-unit-or-list-review": 374,
+    "absolute-local-image-path": 17,
+    "review-hint-marker-needs-student-answer-separation": 55
+  },
+  "unknownContainers": 0,
+  "extractionErrors": 0,
+  "privateMetadataEntriesExcluded": 2632,
+  "explicitProjectionResolutions": 16,
+  "sourceProjectionPolicy": "exact declared property selection; direct scalar already selected; explicit sendRule field preferred over raw source record",
+  "teacherPolicy": "match R6 material_refs exact contentType precedence: teachingDeliverySourceRefs/answerDeliverySourceRefs with key-existence semantics; otherwise sourceRefs; separately include explicit frameworkAfterFeedbackSourceRefs as after-feedback-only channel; collect recognized outgoing fields; exclude private notes/history/teacher admin roles",
+  "limits": [
+    "Every hit needs semantic review; slash is never automatically a quotient.",
+    "Unknown containers and projection errors must be resolved before claiming all outgoing fields covered.",
+    "Raw original/frozen source findings require a current display projection/copy; never edit the original source just to make this scan clear.",
+    "Metadata exclusion is not proof that a custom sender obeys it; actual outgoing renderer/MD must be read back separately."
+  ],
+  "scannerSHA256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+}

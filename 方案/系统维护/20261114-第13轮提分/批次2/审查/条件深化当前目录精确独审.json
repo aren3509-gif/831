@@ -1,0 +1,3271 @@
+{
+  "schemaVersion": "r13-b2-conditional-catalog-exact-non-author-review-v1",
+  "reviewer": "/root/r13_independent_review",
+  "nonAuthor": true,
+  "reviewDate": "2026-11-13",
+  "passed": true,
+  "contentApproved": true,
+  "staticFeesApproved": true,
+  "runtimeApproved": false,
+  "wholeSystemAdmissionApproved": false,
+  "formalClassAuthorized": false,
+  "requiredFixes": [],
+  "scope": "仅将原R11非作者已批准的22轮66角色/输出/条件/静态费用与未变图精确绑定到当前CAT；批次2仅真实来源与完整登记对象的封签更新；41考场版/当前出口变化的内容批准另取其精确非作者报告。逐差分验证并逐正文与原签值核验，不以删除全部hash字段后的整体相等代替内容审查。",
+  "contentApprovalBasis": {
+    "file": "方案/系统维护/20261110-评价闭环R11/独立复核/350十单元内容与费用独立审查.json",
+    "sha256": "637eb582004db7c517be4f1ead640e0a4c264548b4e241eb2fbeb7148cd11f87"
+  },
+  "priorR12RebindReportRef": {
+    "file": "方案/系统维护/20261112-第12轮方法主干/段6/条件深化重绑核验.json",
+    "sha256": "d4ab00f561fc2931018a4666568db1eed304ffb75dba5563dc018451945bb055"
+  },
+  "priorCurrentCatalogReviewRef": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次1/审查/条件深化最终目录精确独审.json",
+    "sha256": "7d71c46937df35f9644905e1c370e81ed3b195035aaaa1e3993a35651c069c40"
+  },
+  "constructedPublicationBindings": [
+    {
+      "file": "资料/教学备课/R11条件深化/U05A-教师示范.svg",
+      "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+    },
+    {
+      "file": "资料/教学备课/R11条件深化/十单元条件深化.json",
+      "sha256": "8f251bc1a5be6e9d8bab7e44ea4639a64898e01077b58ec0d289271e0ddb533e"
+    }
+  ],
+  "exactPreservation": {
+    "catalogHEADSHA256": "1519d30603a138c04eebd23a31f5e87380ba030b2d67f397588b0b6533ab14dd",
+    "catalogCurrentSHA256": "8f251bc1a5be6e9d8bab7e44ea4639a64898e01077b58ec0d289271e0ddb533e",
+    "topLevelAndTenUnitsWholeObjectsEqualHEAD": true,
+    "all22RoundNonBindingFieldsComparedWithoutStripping": true,
+    "all66PayloadUTF8BytesEqualHEAD": true,
+    "all66PayloadsMatchActualOriginalNonAuthorUTF8AndCanonicalSignatures": true,
+    "all22OutputArraysOutputKeysConditionsActionMinutesCostOwnersAndIdentityFieldsExactHEAD": true,
+    "sourceFileOrPointerChanges": 0,
+    "historicalReportAndPriorR12ReportBytesExactHEAD": true,
+    "priorCurrentCatalogReviewExactOriginalBytes": true,
+    "unchangedFigureBindingsOriginalBytes": [
+      {
+        "file": "资料/教学备课/R11条件深化/U05A-教师示范.svg",
+        "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+      }
+    ]
+  },
+  "derivedBindingChanges": {
+    "count": 247,
+    "counts": {
+      "sha256": 130,
+      "sourceTaskViewSHA256": 55,
+      "stageContractSHA256": 22,
+      "valueSHA256": 6,
+      "sourceRouteViewSHA256": 34
+    },
+    "everyChangedValueIndependentlyRecomputedFromActualRootSourceOrRegistryObject": true,
+    "entries": [
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "38cb8aea353e7d68f88fe8c880460ea43e66ca77ab3fd7a5fc1796df88fdd0ae",
+        "after": "94776a5815dfda172aa76d2e614a36bfa501ed1c5fbb9831b90b8f64c50c5c0f",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "38cb8aea353e7d68f88fe8c880460ea43e66ca77ab3fd7a5fc1796df88fdd0ae",
+        "after": "94776a5815dfda172aa76d2e614a36bfa501ed1c5fbb9831b90b8f64c50c5c0f",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "3cfd6f409eef05324f8a776673486e0ca94e5185199361cc99924f42eaba521f",
+        "after": "2526fe7b946f395d93e96dac2e74268d749fee503697809f93f5a20919555699",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/102",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "2815ef5214dcc6d691fe07fe4c55cfdef26642ac09a1e86411c3330c6e9469f5",
+        "after": "630535238e564d36aa398a9b97cfbe9a3d90b87134ef24235da6e53af49682d4",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/2/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/1/sourceRefs/0/sha256",
+        "before": "38cb8aea353e7d68f88fe8c880460ea43e66ca77ab3fd7a5fc1796df88fdd0ae",
+        "after": "94776a5815dfda172aa76d2e614a36bfa501ed1c5fbb9831b90b8f64c50c5c0f",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "38cb8aea353e7d68f88fe8c880460ea43e66ca77ab3fd7a5fc1796df88fdd0ae",
+        "after": "94776a5815dfda172aa76d2e614a36bfa501ed1c5fbb9831b90b8f64c50c5c0f",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/1/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "991f70ed0a838f1a0a104f76673ca95de5d867e2d382c8a1e5ef51eebe27ea7f",
+        "after": "c6b0ed0e2e7ba3bf1f52fcfaca3bb4517ff56e2471753f7fe7d268ba51bcdc5f",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/101",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/0/sourceBaselineBindings/1/stageContractSHA256",
+        "before": "a8545c55150b84a97645879273ab57caaf4a57709a703734498af43501d8fee1",
+        "after": "52fb01dcebabb0178798364d0f03d9c2506b01fc98e34f636ef82cf22ce8aa6b",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/0/stages/2",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/1/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "38cb8aea353e7d68f88fe8c880460ea43e66ca77ab3fd7a5fc1796df88fdd0ae",
+        "after": "94776a5815dfda172aa76d2e614a36bfa501ed1c5fbb9831b90b8f64c50c5c0f",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/1/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "38cb8aea353e7d68f88fe8c880460ea43e66ca77ab3fd7a5fc1796df88fdd0ae",
+        "after": "94776a5815dfda172aa76d2e614a36bfa501ed1c5fbb9831b90b8f64c50c5c0f",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/1/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "991f70ed0a838f1a0a104f76673ca95de5d867e2d382c8a1e5ef51eebe27ea7f",
+        "after": "c6b0ed0e2e7ba3bf1f52fcfaca3bb4517ff56e2471753f7fe7d268ba51bcdc5f",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/101",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/1/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "a8545c55150b84a97645879273ab57caaf4a57709a703734498af43501d8fee1",
+        "after": "52fb01dcebabb0178798364d0f03d9c2506b01fc98e34f636ef82cf22ce8aa6b",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/0/stages/2",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/sourceRefs/0/valueSHA256",
+        "before": "c87d71017681758c05597921020f88d5b7f2dc5e4e30342b560d065f05f2f089",
+        "after": "ac41aa678c1d04afba9327129100a4f8e13baa4579aed1b5273927e0dba37564",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/29/formalCompleteBaseline",
+          "kind": "actual source selected value"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "b8e9670ec404119c0bc79b59cf1e6ea61bd0e8171df1a5a8a97704880dc060de",
+        "after": "04df62123167b5f5142758f9ffee8ac04fca4e748f337d9356523d8a4bddc7d3",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/217",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "80277fe09a5a704b97676aae57f525c99ae6e9e8fa82a97d92c05d9d7638538e",
+        "after": "52d1e63b7c4c903e75bdcfdd030f7aced8d027e913769e23c932707d1a68f7bb",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/218",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "eb24f836548366229b6e4fde3a8ad1bad52d995af6ca0b56a5e17b18419fcdda",
+        "after": "400201bf71d225fce98913d11f0dd50969bddef1e293472b034b31e56e68de18",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/219",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRouteViewSHA256",
+        "before": "c244cc27a4cee78eaa0ec5bf24003d144302b184c43320c08e8af71aadfa37e9",
+        "after": "8615b2a96e7f9cdfcf8e6c5db9d279dc853d189c7178918013f39039fce7a9fe",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/96",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "98c9b42de0d82ed27a1dde0469b32a02cbce3b6d76cef6d14f5c81cf9394a83a",
+        "after": "dccfb1c3863f744edb207fb197538bfcc14bbd60df94113df38858c021e083d6",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/97",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/2/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "4353a7080351c304dd149e2d54a33d950c72b5f49fd0eb6650d6de2c3f3aa94d",
+        "after": "4f1d91637a800fed5ca3fa6d5479deff61afbe27c4f9e156e079ad567384bd5a",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/19/stages/12",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/sourceRefs/0/valueSHA256",
+        "before": "b08bc5b25bbeaf3dbd318cc7b9c6d556cbec81b48d740509474db63683a0bdc4",
+        "after": "40d7b34196075c7ab8d40cd3cb91cad10f097f8130c9e7a8cf984fec5e71de0b",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/2/formalCompleteBaseline",
+          "kind": "actual source selected value"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "8f82e28c4ec2a215d5aed21789e2013bbb5a72e6df35cb694463795a9bcb488e",
+        "after": "bd2b6ec627805b52d5b2e25b052fb7a44e8fd5f7157e3fc0186d7264cb4a917d",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/145",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "0c0d0c6a639c54baf6c1ecce4afab33c69d888822cc6704eabf586b8efc7c720",
+        "after": "04b44609def913dd87aaaf8621246665c6c8c318ba380af8c28b343a63e136e7",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/146",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "9b727175213a998e02db595f791b98d015f165083a2973c6966b31c48df4917b",
+        "after": "f64cebaa9846745124056a673746fdbf6ac2678f45a5fc51c8b8421f5c5f38ef",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/147",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRouteViewSHA256",
+        "before": "990cc7ba2a078ad6932898dcbe543b86f4daf2812802ab20528c27de46ef2983",
+        "after": "ebe55c1ec3d8355cf4b9ad259520df21507bf2a5b6020d6a28d8eb86bec85d0b",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/15",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/7/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "8d4b1c19288bc9f274c741afb8d08f4acee283e7d94158bf955a0bfe75ada7b5",
+        "after": "c03cd6f0439bea4712396b03f9606cd43e99f31c5be6b2d19609366583f2a297",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/28/stages/12",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/sourceRefs/0/valueSHA256",
+        "before": "b08bc5b25bbeaf3dbd318cc7b9c6d556cbec81b48d740509474db63683a0bdc4",
+        "after": "40d7b34196075c7ab8d40cd3cb91cad10f097f8130c9e7a8cf984fec5e71de0b",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/2/formalCompleteBaseline",
+          "kind": "actual source selected value"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "8f82e28c4ec2a215d5aed21789e2013bbb5a72e6df35cb694463795a9bcb488e",
+        "after": "bd2b6ec627805b52d5b2e25b052fb7a44e8fd5f7157e3fc0186d7264cb4a917d",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/145",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "0c0d0c6a639c54baf6c1ecce4afab33c69d888822cc6704eabf586b8efc7c720",
+        "after": "04b44609def913dd87aaaf8621246665c6c8c318ba380af8c28b343a63e136e7",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/146",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "9b727175213a998e02db595f791b98d015f165083a2973c6966b31c48df4917b",
+        "after": "f64cebaa9846745124056a673746fdbf6ac2678f45a5fc51c8b8421f5c5f38ef",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/147",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRouteViewSHA256",
+        "before": "990cc7ba2a078ad6932898dcbe543b86f4daf2812802ab20528c27de46ef2983",
+        "after": "ebe55c1ec3d8355cf4b9ad259520df21507bf2a5b6020d6a28d8eb86bec85d0b",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/15",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/8/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "8d4b1c19288bc9f274c741afb8d08f4acee283e7d94158bf955a0bfe75ada7b5",
+        "after": "c03cd6f0439bea4712396b03f9606cd43e99f31c5be6b2d19609366583f2a297",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/28/stages/12",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "be6c78686edb93f9b749be330d8d60c924c0c6a57f706416229cac3084041074",
+        "after": "9c90ef7f6cf4233dd17bd5be0f7e5beb137edf571649faf030bb8ccb7e0737d0",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/224",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "4329c386e2e5826d6f75d3a9ee34dfb047a182fdb29bcb834ac6b2051b7fea3f",
+        "after": "4a160b548ec32967e0b84435f211483fe89b719d2037f6fb85570738ec6b6160",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/225",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "b1617dc962308d7d08265fc2af84ede1594c20c6e68ff6a48a485a6b9cdc6781",
+        "after": "fdbea6475c1370a01da7e3646cc5d1ed330bb9a12324e64efb246793503b32c7",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/226",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "52a96bdd31aea9806ce8037a930cfda688d570e72902ed9622e393fee8ba17a6",
+        "after": "62ca120ad4dd6602eb8d8dfbded77f6ebd0fcdccf3109acce0a13372ab92c876",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/114",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "786802388d2ff43d9fb9bc31a61eedadb9382769a0e7970e2b7cfc6496189301",
+        "after": "dc34dad21e37c70990f5c486a7232c6085eaf8ca46e151732157c849793fcff5",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/115",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/6/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/requiredFullBaselines/6/sourceRouteViewSHA256",
+        "before": "b350f91b910e17c9588d44057f51d03e8410a031673e2ea8c4047569abdc6f75",
+        "after": "4fefd55325c1577717550300027fffeb4d0282f0a3f2417c653410d52aeefbb9",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/174",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "671cd69c476a14f5f65ea3139bbd2a985d8e7ac03e7762f8e4eaf27d18c84307",
+        "after": "05114ad869f48fd857b78a68942e15d20dbe6440d7ea7f3b3f38dfdc41afe1d9",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/24/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/sourceRefs/0/valueSHA256",
+        "before": "84952b14d672822317f98a292eb49cf817cacd8e9dca37aaff168cbbe75814ab",
+        "after": "f7c4820142091128f022216f1aaae86d0944eb3142e0eac2cd2def3d7b56787b",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/48/formalCompleteBaseline",
+          "kind": "actual source selected value"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "21e1ad1f8af2bfac4385b4c6a83c980528859d73346ac97330f0dd4337fb0945",
+        "after": "fa418acf0a3f1e327ea08d108307badd59dae15f2aef74d10eec57ffe1552684",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/266",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "5d6b61f0ce1d0b3341f01c7b9798e04907163120049dc16566b8da42fcd8d0ed",
+        "after": "1d8959c9eb03fb6dc0f3d753d781b3420ef7767db63b2fc9fe84ab0462cc9c60",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/267",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "1ff89bb9100054c53e3a6bef15df40dce772c5c74b1da3002b8d43a9608af9d8",
+        "after": "26dad727b5a3d9da7399eac3dab85b9dcb938437404c167848fbc3045b04447f",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/268",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "65cb9ca5c78fe2b0a2db6d5f456f806feabf45398064c454bb1ca120afa78437",
+        "after": "883a80916cebe2e0950a1e9e6d102b4289ed7e0cb507668f663b0dcee514c1bd",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/269",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "7bdf1b231f3e9e098a6e2f0eca38f8710f5ecac2cbad673f08c0be215a6e58ff",
+        "after": "5d736a184d7f2759716818d51b24bc3365cafb463a753dc401d845534b8b4613",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/166",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "efa0e41e58af9ed2fa686abc597d0313c24b03f539d312411a63d912f5dad493",
+        "after": "9794dfde1a83718c49e0362455d17bcbf83f8231affa37b0d32d01426307e0a0",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/175",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/9/sourceBaselineBindings/1/stageContractSHA256",
+        "before": "55b8a645aa42b76b68a755a6adfd5c4c815a69bfa5e6c76cd825a554de348016",
+        "after": "85e055234d5f6a12e8414285cfba92ea19a490058ec55a3e1647c7dcfdef3781",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/44/stages/15",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "be6c78686edb93f9b749be330d8d60c924c0c6a57f706416229cac3084041074",
+        "after": "9c90ef7f6cf4233dd17bd5be0f7e5beb137edf571649faf030bb8ccb7e0737d0",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/224",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "4329c386e2e5826d6f75d3a9ee34dfb047a182fdb29bcb834ac6b2051b7fea3f",
+        "after": "4a160b548ec32967e0b84435f211483fe89b719d2037f6fb85570738ec6b6160",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/225",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "b1617dc962308d7d08265fc2af84ede1594c20c6e68ff6a48a485a6b9cdc6781",
+        "after": "fdbea6475c1370a01da7e3646cc5d1ed330bb9a12324e64efb246793503b32c7",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/226",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "52a96bdd31aea9806ce8037a930cfda688d570e72902ed9622e393fee8ba17a6",
+        "after": "62ca120ad4dd6602eb8d8dfbded77f6ebd0fcdccf3109acce0a13372ab92c876",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/114",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "786802388d2ff43d9fb9bc31a61eedadb9382769a0e7970e2b7cfc6496189301",
+        "after": "dc34dad21e37c70990f5c486a7232c6085eaf8ca46e151732157c849793fcff5",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/115",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/6/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/requiredFullBaselines/6/sourceRouteViewSHA256",
+        "before": "b350f91b910e17c9588d44057f51d03e8410a031673e2ea8c4047569abdc6f75",
+        "after": "4fefd55325c1577717550300027fffeb4d0282f0a3f2417c653410d52aeefbb9",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/174",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "671cd69c476a14f5f65ea3139bbd2a985d8e7ac03e7762f8e4eaf27d18c84307",
+        "after": "05114ad869f48fd857b78a68942e15d20dbe6440d7ea7f3b3f38dfdc41afe1d9",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/24/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/sourceRefs/0/valueSHA256",
+        "before": "84952b14d672822317f98a292eb49cf817cacd8e9dca37aaff168cbbe75814ab",
+        "after": "f7c4820142091128f022216f1aaae86d0944eb3142e0eac2cd2def3d7b56787b",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/48/formalCompleteBaseline",
+          "kind": "actual source selected value"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "21e1ad1f8af2bfac4385b4c6a83c980528859d73346ac97330f0dd4337fb0945",
+        "after": "fa418acf0a3f1e327ea08d108307badd59dae15f2aef74d10eec57ffe1552684",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/266",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "5d6b61f0ce1d0b3341f01c7b9798e04907163120049dc16566b8da42fcd8d0ed",
+        "after": "1d8959c9eb03fb6dc0f3d753d781b3420ef7767db63b2fc9fe84ab0462cc9c60",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/267",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "1ff89bb9100054c53e3a6bef15df40dce772c5c74b1da3002b8d43a9608af9d8",
+        "after": "26dad727b5a3d9da7399eac3dab85b9dcb938437404c167848fbc3045b04447f",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/268",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "65cb9ca5c78fe2b0a2db6d5f456f806feabf45398064c454bb1ca120afa78437",
+        "after": "883a80916cebe2e0950a1e9e6d102b4289ed7e0cb507668f663b0dcee514c1bd",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/269",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "7bdf1b231f3e9e098a6e2f0eca38f8710f5ecac2cbad673f08c0be215a6e58ff",
+        "after": "5d736a184d7f2759716818d51b24bc3365cafb463a753dc401d845534b8b4613",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/166",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "efa0e41e58af9ed2fa686abc597d0313c24b03f539d312411a63d912f5dad493",
+        "after": "9794dfde1a83718c49e0362455d17bcbf83f8231affa37b0d32d01426307e0a0",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/175",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/10/sourceBaselineBindings/1/stageContractSHA256",
+        "before": "55b8a645aa42b76b68a755a6adfd5c4c815a69bfa5e6c76cd825a554de348016",
+        "after": "85e055234d5f6a12e8414285cfba92ea19a490058ec55a3e1647c7dcfdef3781",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/44/stages/15",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "be6c78686edb93f9b749be330d8d60c924c0c6a57f706416229cac3084041074",
+        "after": "9c90ef7f6cf4233dd17bd5be0f7e5beb137edf571649faf030bb8ccb7e0737d0",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/224",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "4329c386e2e5826d6f75d3a9ee34dfb047a182fdb29bcb834ac6b2051b7fea3f",
+        "after": "4a160b548ec32967e0b84435f211483fe89b719d2037f6fb85570738ec6b6160",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/225",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "b1617dc962308d7d08265fc2af84ede1594c20c6e68ff6a48a485a6b9cdc6781",
+        "after": "fdbea6475c1370a01da7e3646cc5d1ed330bb9a12324e64efb246793503b32c7",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/226",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "52a96bdd31aea9806ce8037a930cfda688d570e72902ed9622e393fee8ba17a6",
+        "after": "62ca120ad4dd6602eb8d8dfbded77f6ebd0fcdccf3109acce0a13372ab92c876",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/114",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "786802388d2ff43d9fb9bc31a61eedadb9382769a0e7970e2b7cfc6496189301",
+        "after": "dc34dad21e37c70990f5c486a7232c6085eaf8ca46e151732157c849793fcff5",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/115",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/6/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/requiredFullBaselines/6/sourceRouteViewSHA256",
+        "before": "b350f91b910e17c9588d44057f51d03e8410a031673e2ea8c4047569abdc6f75",
+        "after": "4fefd55325c1577717550300027fffeb4d0282f0a3f2417c653410d52aeefbb9",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/174",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "671cd69c476a14f5f65ea3139bbd2a985d8e7ac03e7762f8e4eaf27d18c84307",
+        "after": "05114ad869f48fd857b78a68942e15d20dbe6440d7ea7f3b3f38dfdc41afe1d9",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/24/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/sourceRefs/0/valueSHA256",
+        "before": "84952b14d672822317f98a292eb49cf817cacd8e9dca37aaff168cbbe75814ab",
+        "after": "f7c4820142091128f022216f1aaae86d0944eb3142e0eac2cd2def3d7b56787b",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/48/formalCompleteBaseline",
+          "kind": "actual source selected value"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "21e1ad1f8af2bfac4385b4c6a83c980528859d73346ac97330f0dd4337fb0945",
+        "after": "fa418acf0a3f1e327ea08d108307badd59dae15f2aef74d10eec57ffe1552684",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/266",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "5d6b61f0ce1d0b3341f01c7b9798e04907163120049dc16566b8da42fcd8d0ed",
+        "after": "1d8959c9eb03fb6dc0f3d753d781b3420ef7767db63b2fc9fe84ab0462cc9c60",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/267",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "1ff89bb9100054c53e3a6bef15df40dce772c5c74b1da3002b8d43a9608af9d8",
+        "after": "26dad727b5a3d9da7399eac3dab85b9dcb938437404c167848fbc3045b04447f",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/268",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "65cb9ca5c78fe2b0a2db6d5f456f806feabf45398064c454bb1ca120afa78437",
+        "after": "883a80916cebe2e0950a1e9e6d102b4289ed7e0cb507668f663b0dcee514c1bd",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/269",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "7bdf1b231f3e9e098a6e2f0eca38f8710f5ecac2cbad673f08c0be215a6e58ff",
+        "after": "5d736a184d7f2759716818d51b24bc3365cafb463a753dc401d845534b8b4613",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/166",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "efa0e41e58af9ed2fa686abc597d0313c24b03f539d312411a63d912f5dad493",
+        "after": "9794dfde1a83718c49e0362455d17bcbf83f8231affa37b0d32d01426307e0a0",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/175",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/11/sourceBaselineBindings/1/stageContractSHA256",
+        "before": "55b8a645aa42b76b68a755a6adfd5c4c815a69bfa5e6c76cd825a554de348016",
+        "after": "85e055234d5f6a12e8414285cfba92ea19a490058ec55a3e1647c7dcfdef3781",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/44/stages/15",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "cb42744453ce58b23effefc9bddf6b6fcd454d401e08c0a175f5a23cdae64baa",
+        "after": "72b319078924429979adf6e13dcb73d709bcb42c9458ac50fe47b7785d44c26b",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/342",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "18f4b0b48e76501888538d2bfea682a0c8fb8fdedcd83a70d5c2dbac6b22bbba",
+        "after": "5f01f763722b12b3489ab4974278186bfc409641e00b9f863e28470862293d44",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/343",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "3ca1a6e714f0e0652847545cf3a642a4f72b9efe678b85a31b90b5d8cc9aff9b",
+        "after": "fa530da20da9190c29996b5fb07e22f36fef2b6978d8d9e0c288a79a3f1a5b02",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/344",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "e0b240c957e695907ce257f680afca8fce6167a724d30f6372472e19966ab47c",
+        "after": "3187f63c0c342f58a1ef2821c0df1aee0d00f65ace5e5830a748cf1b15f6d972",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/345",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/12/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "ee4d8fa782658de6c653d3587dd6706452c1c4be8b9fc3fc56c6ce0aebc6c848",
+        "after": "022862298052f9e9f20c96b839311e95345aaf02bb3ca9ca8436a20fea36bc16",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/68/stages/11",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "cb42744453ce58b23effefc9bddf6b6fcd454d401e08c0a175f5a23cdae64baa",
+        "after": "72b319078924429979adf6e13dcb73d709bcb42c9458ac50fe47b7785d44c26b",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/342",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "18f4b0b48e76501888538d2bfea682a0c8fb8fdedcd83a70d5c2dbac6b22bbba",
+        "after": "5f01f763722b12b3489ab4974278186bfc409641e00b9f863e28470862293d44",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/343",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "3ca1a6e714f0e0652847545cf3a642a4f72b9efe678b85a31b90b5d8cc9aff9b",
+        "after": "fa530da20da9190c29996b5fb07e22f36fef2b6978d8d9e0c288a79a3f1a5b02",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/344",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "e0b240c957e695907ce257f680afca8fce6167a724d30f6372472e19966ab47c",
+        "after": "3187f63c0c342f58a1ef2821c0df1aee0d00f65ace5e5830a748cf1b15f6d972",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/345",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/13/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "ee4d8fa782658de6c653d3587dd6706452c1c4be8b9fc3fc56c6ce0aebc6c848",
+        "after": "022862298052f9e9f20c96b839311e95345aaf02bb3ca9ca8436a20fea36bc16",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/68/stages/11",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "b3a9381f8c503146f85d4093ce074df61323d3086cf1c3b1c9b32f2fe4633865",
+        "after": "8146a43cd7b22c757dd15815f70291b6580829d9802f8c5465577c9f6295467d",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/162",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "558bedd5093e46f5c21b322aaeaaf7d91d18a0361c7f6a6cee63c67123afc708",
+        "after": "d1e6846796e2f8cabdf73af7643e70b1e8cb94b03f8616de0508a4694408b698",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/163",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRouteViewSHA256",
+        "before": "99e52b4b90b419dad6f4ac2f8985999303abfabfbb3954eed095d4f69210e95b",
+        "after": "acf4621f146097341fa01bae35fd852128223ed94f60841ce379b71e75ae2ed8",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/40",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRouteViewSHA256",
+        "before": "6fd3689eb260c035b7a5c2711ec9a543f8b5b4f36e8e8413d81e2e40227c468e",
+        "after": "997fc3d982d8a67a6f865471e9fbe69d350d46bd1df680340f296c147318c870",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/41",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "a0c481b478f16c46a58413a86422b198a5c295e56009060bbdcf21509cc8cadb",
+        "after": "6aa866f14f769d78a7ef2e0f44f4a5d4ec5897d73919154b653568980ddec1cb",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/42",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "b03cff90b1593e979c072781ed3bb96f1a32d6c01cd2ee64f7097e4e81c222e7",
+        "after": "a177be1401f8daa4afce3350615889cf00a82fd87c807c6c1cb5911dbc418709",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/68",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/16/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "30032b737842d1c350b0673692533f203ed65bf0619533deb5096cf2bc9e74e2",
+        "after": "7a658e5483543fa5a2a8b3c253bc54a13032088244524ee5a2d2660ade3b3970",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/95/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "b3a9381f8c503146f85d4093ce074df61323d3086cf1c3b1c9b32f2fe4633865",
+        "after": "8146a43cd7b22c757dd15815f70291b6580829d9802f8c5465577c9f6295467d",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/162",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "558bedd5093e46f5c21b322aaeaaf7d91d18a0361c7f6a6cee63c67123afc708",
+        "after": "d1e6846796e2f8cabdf73af7643e70b1e8cb94b03f8616de0508a4694408b698",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/163",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRouteViewSHA256",
+        "before": "99e52b4b90b419dad6f4ac2f8985999303abfabfbb3954eed095d4f69210e95b",
+        "after": "acf4621f146097341fa01bae35fd852128223ed94f60841ce379b71e75ae2ed8",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/40",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRouteViewSHA256",
+        "before": "6fd3689eb260c035b7a5c2711ec9a543f8b5b4f36e8e8413d81e2e40227c468e",
+        "after": "997fc3d982d8a67a6f865471e9fbe69d350d46bd1df680340f296c147318c870",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/41",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "a0c481b478f16c46a58413a86422b198a5c295e56009060bbdcf21509cc8cadb",
+        "after": "6aa866f14f769d78a7ef2e0f44f4a5d4ec5897d73919154b653568980ddec1cb",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/42",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "b03cff90b1593e979c072781ed3bb96f1a32d6c01cd2ee64f7097e4e81c222e7",
+        "after": "a177be1401f8daa4afce3350615889cf00a82fd87c807c6c1cb5911dbc418709",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/68",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "30032b737842d1c350b0673692533f203ed65bf0619533deb5096cf2bc9e74e2",
+        "after": "7a658e5483543fa5a2a8b3c253bc54a13032088244524ee5a2d2660ade3b3970",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/95/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "83c12fff272b6b2fbbdd10ce21eec8be47af96495ce200d2a209a5d5b5ee9806",
+        "after": "96663baba6c96c9bf72833529409fe8e248e9aea3d9dee1bbdd8a081b5b88455",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/346",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "a601ac0ba08e909f59c17954922843b218f4a2e0e51cabc7df1ab761eb4af236",
+        "after": "287a97fe997b27cab8ac6e55e69164f2eb0a1f1b72e59f2ac1daa1ba89d6a979",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/347",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "03890b65704b99ff08b51bb7b2216b02c3e10d6ed26e25c8f271980768695d82",
+        "after": "c0bdf5b67bebdecf82f7a65cfe0903faab5bb72deeacfc002e725fa1735d3992",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/348",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "cb90311d75585e6ffc61b09c6d36f6fd7b312685967e49d5a820813a17abd868",
+        "after": "06723accd925e5ac8774e02d1788fe0003921aa3ad766dc0f0de7714dfc15579",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/349",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/17/sourceBaselineBindings/1/stageContractSHA256",
+        "before": "21f755328a00b3de126e47490868f99fcc035b921cb0d0a1821e17747a737bc1",
+        "after": "74f6b4a6d7c7e958048e5ad263b02efa24c1994580b0bfe13dbb609783b5cbfa",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/59/stages/11",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "b3a9381f8c503146f85d4093ce074df61323d3086cf1c3b1c9b32f2fe4633865",
+        "after": "8146a43cd7b22c757dd15815f70291b6580829d9802f8c5465577c9f6295467d",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/162",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "0c04e6c62949f20af6922ae86aff38ba64f98359393fe600f12f4b3c1b56c838",
+        "after": "78ec99b8fc4cfedeb30ce78efe7210b15aff864e8b0baac6299b22b954c16aa6",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "558bedd5093e46f5c21b322aaeaaf7d91d18a0361c7f6a6cee63c67123afc708",
+        "after": "d1e6846796e2f8cabdf73af7643e70b1e8cb94b03f8616de0508a4694408b698",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/163",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/2/sourceRouteViewSHA256",
+        "before": "99e52b4b90b419dad6f4ac2f8985999303abfabfbb3954eed095d4f69210e95b",
+        "after": "acf4621f146097341fa01bae35fd852128223ed94f60841ce379b71e75ae2ed8",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/40",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/3/sourceRouteViewSHA256",
+        "before": "6fd3689eb260c035b7a5c2711ec9a543f8b5b4f36e8e8413d81e2e40227c468e",
+        "after": "997fc3d982d8a67a6f865471e9fbe69d350d46bd1df680340f296c147318c870",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/41",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/4/sourceRouteViewSHA256",
+        "before": "a0c481b478f16c46a58413a86422b198a5c295e56009060bbdcf21509cc8cadb",
+        "after": "6aa866f14f769d78a7ef2e0f44f4a5d4ec5897d73919154b653568980ddec1cb",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/42",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/requiredFullBaselines/5/sourceRouteViewSHA256",
+        "before": "b03cff90b1593e979c072781ed3bb96f1a32d6c01cd2ee64f7097e4e81c222e7",
+        "after": "a177be1401f8daa4afce3350615889cf00a82fd87c807c6c1cb5911dbc418709",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/68",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "30032b737842d1c350b0673692533f203ed65bf0619533deb5096cf2bc9e74e2",
+        "after": "7a658e5483543fa5a2a8b3c253bc54a13032088244524ee5a2d2660ade3b3970",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/95/stages/14",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/0/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/0/sourceTaskViewSHA256",
+        "before": "83c12fff272b6b2fbbdd10ce21eec8be47af96495ce200d2a209a5d5b5ee9806",
+        "after": "96663baba6c96c9bf72833529409fe8e248e9aea3d9dee1bbdd8a081b5b88455",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/346",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/1/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/1/sourceTaskViewSHA256",
+        "before": "a601ac0ba08e909f59c17954922843b218f4a2e0e51cabc7df1ab761eb4af236",
+        "after": "287a97fe997b27cab8ac6e55e69164f2eb0a1f1b72e59f2ac1daa1ba89d6a979",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/347",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/2/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/2/sourceTaskViewSHA256",
+        "before": "03890b65704b99ff08b51bb7b2216b02c3e10d6ed26e25c8f271980768695d82",
+        "after": "c0bdf5b67bebdecf82f7a65cfe0903faab5bb72deeacfc002e725fa1735d3992",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/348",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/0/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/3/sourceRefs/1/sha256",
+        "before": "b5e37763da33d2ba6824f83561f2cd0b7659d610045f5b6c758a5b509781c8d1",
+        "after": "b3fd3100da0cd2f8392d0898015d825d04bcff13ac307000b3e601c298c9ecf0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/requiredFullBaselines/3/sourceTaskViewSHA256",
+        "before": "cb90311d75585e6ffc61b09c6d36f6fd7b312685967e49d5a820813a17abd868",
+        "after": "06723accd925e5ac8774e02d1788fe0003921aa3ad766dc0f0de7714dfc15579",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/learningTasks/349",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/18/sourceBaselineBindings/1/stageContractSHA256",
+        "before": "21f755328a00b3de126e47490868f99fcc035b921cb0d0a1821e17747a737bc1",
+        "after": "74f6b4a6d7c7e958048e5ad263b02efa24c1994580b0bfe13dbb609783b5cbfa",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/59/stages/11",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/19/sourceBaselineBindings/0/sourceRefs/1/sha256",
+        "before": "08e0e4058eb02faedbe7928c494d5673575f65be8a7acacd5cc1a11d1923e68f",
+        "after": "b53d1abb00f6afa7da8bfb31d2c789f67b6238e939bd3c0cc42443d97d4a3dbe",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/19/sourceBaselineBindings/0/sourceRefs/2/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/19/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/19/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRouteViewSHA256",
+        "before": "dc4fcf0a071f45750a5713a7f706c457ed5972a10aa6deee7e77ae04364ad739",
+        "after": "f966db6521c45bd015c7ec42a9796337d0b2ca19c170e123952dfbbbceec7da6",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/156",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/19/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "c5297403ae7a2dbd3c13a983fceee78f4d1048537fd232feb178e3821a443612",
+        "after": "fb2206b76d457b0053a093f3e4ec14ed12bb8955622c3f3c2f4d5e96a02c465c",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/154/stages/0",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/20/sourceBaselineBindings/0/sourceRefs/1/sha256",
+        "before": "08e0e4058eb02faedbe7928c494d5673575f65be8a7acacd5cc1a11d1923e68f",
+        "after": "b53d1abb00f6afa7da8bfb31d2c789f67b6238e939bd3c0cc42443d97d4a3dbe",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/20/sourceBaselineBindings/0/sourceRefs/2/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/20/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/20/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRouteViewSHA256",
+        "before": "dc4fcf0a071f45750a5713a7f706c457ed5972a10aa6deee7e77ae04364ad739",
+        "after": "f966db6521c45bd015c7ec42a9796337d0b2ca19c170e123952dfbbbceec7da6",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/156",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/20/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "c5297403ae7a2dbd3c13a983fceee78f4d1048537fd232feb178e3821a443612",
+        "after": "fb2206b76d457b0053a093f3e4ec14ed12bb8955622c3f3c2f4d5e96a02c465c",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/154/stages/0",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/21/sourceBaselineBindings/0/sourceRefs/1/sha256",
+        "before": "08e0e4058eb02faedbe7928c494d5673575f65be8a7acacd5cc1a11d1923e68f",
+        "after": "b53d1abb00f6afa7da8bfb31d2c789f67b6238e939bd3c0cc42443d97d4a3dbe",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/21/sourceBaselineBindings/0/sourceRefs/2/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/21/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRefs/0/sha256",
+        "before": "70afe19d04c80bbfe87d659816a5e36ec280573e6a28350bdfa735248a451c49",
+        "after": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+        "actualSourceVerified": {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "kind": "actual source full-file bytes"
+        }
+      },
+      {
+        "pointer": "/rounds/21/sourceBaselineBindings/0/requiredFullBaselines/0/sourceRouteViewSHA256",
+        "before": "dc4fcf0a071f45750a5713a7f706c457ed5972a10aa6deee7e77ae04364ad739",
+        "after": "f966db6521c45bd015c7ec42a9796337d0b2ca19c170e123952dfbbbceec7da6",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/scopeRoutes/156",
+          "kind": "complete current task/route object canonical JSON digest"
+        }
+      },
+      {
+        "pointer": "/rounds/21/sourceBaselineBindings/0/stageContractSHA256",
+        "before": "c5297403ae7a2dbd3c13a983fceee78f4d1048537fd232feb178e3821a443612",
+        "after": "fb2206b76d457b0053a093f3e4ec14ed12bb8955622c3f3c2f4d5e96a02c465c",
+        "actualSourceVerified": {
+          "file": "方案/课堂执行/已审课堂活动登记R5.json",
+          "pointer": "/activities/154/stages/0",
+          "kind": "complete current stage object canonical JSON digest"
+        }
+      }
+    ]
+  },
+  "roundReviews": [
+    {
+      "taskId": "R11-D20-U01-A",
+      "roundPointer": "/rounds/0",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "6a1bbd51a5f83c5885df32a8f1de5850656c3045f6096fad9b9b04086cb741fe",
+      "outputKeysSHA256": "37b58762ca2efb01117b99ec8aa70168a3b96128af99060a2bc4a46e0e09bff4",
+      "actionAndFeeFieldsSHA256": "fb06c9fbcd681154d034e7422ec4b536c9035ccd78cd7709a242b463f70caf99",
+      "minutes": 20,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "全域AM–GM上界、零购买边界、两等号唯一(5,4)、原U=80^(1/3)及同时倍增名义量保持数量正确。已学B3权重规则足以承接，不重教一般定理。"
+    },
+    {
+      "taskId": "R11-D20-U02-A",
+      "roundPointer": "/rounds/1",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "b93b92365171279b9ff0e05ce1f273201bb347e9ef95f9afc06969ce948f0d9f",
+      "outputKeysSHA256": "336d30d2eb0a7f59b17634c52e4d69fb0f18666e3188f011cc72778b16ccb920",
+      "actionAndFeeFieldsSHA256": "05cabbd1924b25419edb73c2da73a5f49ebf9791f3832ad536f6b51d7545ad91",
+      "minutes": 8.5,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "明确任意非负实数量；元/分全部同换，12与11费用正确，可买与用尽区别清楚。"
+    },
+    {
+      "taskId": "R11-D20-U02-B",
+      "roundPointer": "/rounds/2",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "9cb9cc94385a59edc0e2063b595267ca61141b3210759a9ba3e86ec748250f55",
+      "outputKeysSHA256": "2248b46970e44798a693c8bf3e2986c134f79198c85bbd301d68d892cec4fc4d",
+      "actionAndFeeFieldsSHA256": "d0b04891b78ff20a6dbc7bd6af7830160d16580b6a2e2dbb1a4d63500b314f4d",
+      "minutes": 11.5,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "M/P=40、V=2，币制改变后不变，实际M翻倍且PY固定只要求V=1；单位及非因果边界完整。"
+    },
+    {
+      "taskId": "R11-D20-U03-A",
+      "roundPointer": "/rounds/3",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "645db9182b1c30b78a0c1264f8acbb0442da4f09a7d96cbb851010b4ba34e0f3",
+      "outputKeysSHA256": "bf73722d33c41cce589d72f48d643443158e4b142ae143e327003ecc8c66206a",
+      "actionAndFeeFieldsSHA256": "0916973f49ca8eed901b603c6cb7a55600f003dad5932a70f120968312b0c6b3",
+      "minutes": 8,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "一般正域倍率t与t²、8/16及64/256核对正确，单点不充全域证明。"
+    },
+    {
+      "taskId": "R11-D20-U03-B",
+      "roundPointer": "/rounds/4",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "e021bbf29440fb2d099d8ca0aa7389bc6dc0bdd73e9ef3bb73f3278e4498cbe0",
+      "outputKeysSHA256": "f5b416962ce9634579dad80203b0d803bcc3ef7521d94ad71416c6c2ca92d07c",
+      "actionAndFeeFieldsSHA256": "299305110e8d0bcee88f0cf686c762e0cb8aea3999126524bc50c6738749b94e",
+      "minutes": 12,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "H域xy>0含同负，J仅同正；共同域相等但函数域不同；合法反例否定对数拆和。原对数课实际正文已教正域乘积规则。"
+    },
+    {
+      "taskId": "R11-D20-U04-A",
+      "roundPointer": "/rounds/5",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "8d47701cb8b8047054c754adc5d5fb08f444cb3e51dc824948cc496105af820c",
+      "outputKeysSHA256": "70e1f888538f9ee113729232bc2b677d85b8ae8d171687c36a92d7f3bc55ea4b",
+      "actionAndFeeFieldsSHA256": "ccb059b43d12f09ca4f66ea6b40c9ce57846db0a65da469f319944a8b12639b9",
+      "minutes": 8.5,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "先代一元C(t)，瞬时率4与有限差5、单位及二次余项明确。"
+    },
+    {
+      "taskId": "R11-D20-U04-B",
+      "roundPointer": "/rounds/6",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "68dcb61f31911ad1f8c09f2f20ce5d48aa08573c589f5eaf59271b1f8511821a",
+      "outputKeysSHA256": "a2dcc3d1f1f4cce10c3da2772e51e425456ad79382cf43f69147f0d9d5dc04b2",
+      "actionAndFeeFieldsSHA256": "10bccc733f72d35f0127a8f5093c02640ead08d4ae54eefe5fab8e66725ee8b7",
+      "minutes": 11.5,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "固定另一变量和沿线先代入两一元式，4与6正确；陌生多元链式旁证已删除，不依赖D5乘积课。"
+    },
+    {
+      "taskId": "R11-D20-U05-A",
+      "roundPointer": "/rounds/7",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "12f5f753bbc052ec3e428c17154eaddcdbad8c760d540e757680fd9a6d96d1fd",
+      "outputKeysSHA256": "58fe4d08fe8d7b0486222a457c07b64f310a45db599d515d82b247fb48620b41",
+      "actionAndFeeFieldsSHA256": "5e3888f7fb6fc9adc5718180215528dd07d991a34f50ca8e93a6d2b3c120e834",
+      "minutes": 13,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "均衡(8,4)与(9,3)，固定p4供给8→11；三线两点新图真实附件要求完整。示范为另一组数字，不代学生新图。"
+    },
+    {
+      "taskId": "R11-D20-U05-B",
+      "roundPointer": "/rounds/8",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "c74151cde8422b1295aeef1157d9ae35d6715d9f3bb52280159029b470800247",
+      "outputKeysSHA256": "80d36b533df075488dd52f1537bf82ea3e5bfea3db5493f07627da83cc467aa7",
+      "actionAndFeeFieldsSHA256": "c67e01f092738799ed0e98f96f39bada76dcd9b544a20c8dd9748ea232d74450",
+      "minutes": 7,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "税楔pc=ps+2，7/5/5、无税6/6，三变化及卖方净价正确；不暗加完整图要求。"
+    },
+    {
+      "taskId": "R11-D20-U06-A",
+      "roundPointer": "/rounds/9",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "670aa0b07f7df11706d923dc305e524b6979742abd0357be6acb52ae04346177",
+      "outputKeysSHA256": "50e7a8bf25b576ae929e522ebc8a41d7bb26e82b8113930ef5def733b1229213",
+      "actionAndFeeFieldsSHA256": "418b1dc4abf4c4a527404727233473e294c12e89ad12e1c07e7fbfd1869352a7",
+      "minutes": 7.5,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "LM i=.25Y−10，Y80时10，ΔY2对应Δi.5为沿线移动。"
+    },
+    {
+      "taskId": "R11-D20-U06-B",
+      "roundPointer": "/rounds/10",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "cb7c701e6abefc46f9ef3d434b814a02789e01474148a7884d9bad892f2e8dca",
+      "outputKeysSHA256": "faf148fb5a57110c34579d2245e24dba84e366a9353a0c4719dc3c128502aa82",
+      "actionAndFeeFieldsSHA256": "e5bdf22657256ffb648e2923324195595d81f99cf07bf6bdc13e5a7c6574069e",
+      "minutes": 6.5,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "余额20→24，两截距−10/−12，同Y80时10→8为整线移动。"
+    },
+    {
+      "taskId": "R11-D20-U06-C",
+      "roundPointer": "/rounds/11",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "51fafb77e28512594c0f7ea0aa83b6739005bbd75c242701d3e05e101138dbc4",
+      "outputKeysSHA256": "335433a0252cfe6f22c686451bcdcf324df456e433c243eedbbe2ff0545862de",
+      "actionAndFeeFieldsSHA256": "1b52296f35ff0f3a998506b285793040b705a7b79b4c1723d5aeec027553042c",
+      "minutes": 6,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "M60固定但P3→4使实余额20→15，i10→12.5，仅固定题给条件。"
+    },
+    {
+      "taskId": "R11-D20-U07-A",
+      "roundPointer": "/rounds/12",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "4ad2aa05db2ac665f09ae890e9da545a220cefd48e79904db0906a3343619c0a",
+      "outputKeysSHA256": "4128ae2f381b65fc85e4667b5a89eea83ac7c4873b894b8db8b9cd3cc13e0d43",
+      "actionAndFeeFieldsSHA256": "6742b42b6734c23f62fe748fb7e2e01d6c7e61762a588882b1ab74a93198ec39",
+      "minutes": 13,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "目标u≥4的最省问题，两全域下界8与完整取等条件，分别唯一角点，不强套内点FOC。"
+    },
+    {
+      "taskId": "R11-D20-U07-B",
+      "roundPointer": "/rounds/13",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "9ab8fcc2e9b2bf36dd9279774e060f34a97033ebb3cced9f139b1877a000dd7c",
+      "outputKeysSHA256": "5abcae8c5693a972ef8cb56ad6ed193fbf3669c523f4256ab36c90a60394820e",
+      "actionAndFeeFieldsSHA256": "50f7d16e00083a3a509c488e7b687e1626768230b89a3adcc566c0846d5a60a5",
+      "minutes": 7,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "同价下全部非负x+y4皆最优，最小8；不漏内部点或误报唯一。"
+    },
+    {
+      "taskId": "R11-D20-U08-A",
+      "roundPointer": "/rounds/14",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "cc8d7d471eeab2ecc5e74721d0fc2992bd9b936851d1766f4d52cc614b1dcb31",
+      "outputKeysSHA256": "8df5212175c12ffb82adc55655bb63f11f2ee3279b4b40a87167be91a2470561",
+      "actionAndFeeFieldsSHA256": "ec78faef7973bfa01ebf8f4021d43e3069c3303fd312aa51b88711b5c1f23722",
+      "minutes": 10,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "互斥区域20/10/50、条件2/3和1/2，分母筛选正确，无独立假设。"
+    },
+    {
+      "taskId": "R11-D20-U08-B",
+      "roundPointer": "/rounds/15",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "590375f94199669df3e43d67f4c9df6c3d7f8726c2bdee79cedd339ba640e9c9",
+      "outputKeysSHA256": "ed1af9ddf9636924ff375fff08f0f349dba53c0b151b01449f57f8b224449005",
+      "actionAndFeeFieldsSHA256": "0f713a72ffa6817cee4182eb38e7ef9710f6e8b06fe7b70dafd17b5458683fc8",
+      "minutes": 10,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "精确频数20/15/35，后验4/7与正向80%区分，无题外应用推断。"
+    },
+    {
+      "taskId": "R11-D20-U09-A",
+      "roundPointer": "/rounds/16",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "1a861f98208acc352e341aa8ff574ea90d7a2ce5bf0c7d6e2401ad319f442ad0",
+      "outputKeysSHA256": "63bd7b621e41c5501caec0becb25c9d57776810d3bf7c776e454b4830bf45c1c",
+      "actionAndFeeFieldsSHA256": "e48c79228dd82058bcc53b946a8f039f614e822b17bebc57e33b933f46959f97",
+      "minutes": 8,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "保险财富94/74、EW89对不保90；均值不足确定风险厌恶者EU偏好。"
+    },
+    {
+      "taskId": "R11-D20-U09-B",
+      "roundPointer": "/rounds/17",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "a2adfeda9ceba8890e7631359fa39827fb6ab9ed75fa17e4c53f3d92b5c76208",
+      "outputKeysSHA256": "ace8917d1a70d8a6d55d939ed2db20fb465466bfee0b5480388370bd62ec1ae9",
+      "actionAndFeeFieldsSHA256": "b0997344c451f513fff57f0fcba46d102a8215cfd84997042f31286b84389abe",
+      "minutes": 8,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "不保100/64、EU9.5；全险91、sqrt91>9.5，比较只限两给定合同。"
+    },
+    {
+      "taskId": "R11-D20-U09-C",
+      "roundPointer": "/rounds/18",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "c64c19feb2633b8373495453f89620f136e7854f9cde2bba2235c03dd48030c9",
+      "outputKeysSHA256": "b8610831f9fefd98d7a3c6f9baf05b692c7c1a1d66b7f31f61f51b9372890721",
+      "actionAndFeeFieldsSHA256": "e086be03635bbbd50694f03fdd60ffecdcdf25801f8d25737d512dc5f9ba4958",
+      "minutes": 4,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "零事故概率及零公平保费，两方案唯一正概率状态财富100、效用10，严格偏好不成立；仅两短输出。"
+    },
+    {
+      "taskId": "R11-D20-U10-A",
+      "roundPointer": "/rounds/19",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "16824b43c85d3b12d907630bfbd384d024087e3d025e5c5943ac1caac7aa6076",
+      "outputKeysSHA256": "57fdcd99c8a3b339b4597373acad76d33619719fbdd2340c42ed7e7b33ecf3f2",
+      "actionAndFeeFieldsSHA256": "d6c87b39dab33ed647ed918d1643adc9161e234227037c25c37fa684794bfdf6",
+      "minutes": 8,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "共同局部C′=.6、I′=−2，必要两微分给斜率−.2/−.275；固定坐标和共同反应条件。"
+    },
+    {
+      "taskId": "R11-D20-U10-B",
+      "roundPointer": "/rounds/20",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "3c9155aaddee9dbe10389d639b612740471847ecd85e8c0248d03baaa9fc4234",
+      "outputKeysSHA256": "9cc029fe6de6d2e2c4379b15aa4f2f1bfe73762de529beab7a5b691a7bf31f0d",
+      "actionAndFeeFieldsSHA256": "a072d5ca999a7eeefd2bf1b72a984650db4844add59a7b5c3dbba5f7d37551c2",
+      "minutes": 8,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "非零局部斜率倒数−5/−40/11及绝对值排序翻转正确；独立坐标对照，不回填MIX原稿。"
+    },
+    {
+      "taskId": "R11-D20-U10-C",
+      "roundPointer": "/rounds/21",
+      "bodyOutputConditionsSemanticsAndIdentityWholeFieldsEqualHEAD": true,
+      "outputsSHA256": "c1207b74fe645ea2cacc70525bc019379e9593825e0f07c8e6c958bb5b61b06a",
+      "outputKeysSHA256": "3842d7425035745fce1cb76b9f8e9f4772a51a06f77865f753c308344b44bbd9",
+      "actionAndFeeFieldsSHA256": "8ecf975229b279487093bfcb51c98465c522637fcfb0253d4b9238ba15b7b7b5",
+      "minutes": 4,
+      "matchesOriginalNonAuthorFees": true,
+      "originalContentJudgment": "净题已定义c、b、T′；两局部斜率−.2/−.1375，b变化使只看税率结论失效；仅两短输出。"
+    }
+  ],
+  "roleBodyReviews": [
+    {
+      "taskId": "R11-D20-U01-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/0/roles/bridge/payload",
+      "utf8SHA256": "5e0b9e82800af1975f198b631e6163438e362a2c72da0df3898762f430534fc8",
+      "canonicalSHA256": "a8a75dbee83806df55a5371895d6451d886cad1ccf7f40153d5b560c657b30bf",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U01-A",
+      "role": "student",
+      "jsonPointer": "/rounds/0/roles/student/payload",
+      "utf8SHA256": "a2a1b3cd9fc8f3d4b0fd5eb89dd5a17076d474cc6390405072bff49ce1fc40a8",
+      "canonicalSHA256": "1844008c9e391f46c58b87c1a38ed5137e2a25cd0542d3378a0d2e780c534f9e",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U01-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/0/roles/answer/payload",
+      "utf8SHA256": "2e13dd9e2d7dded5fcc045b7148720a79496bdfa01eaeb9b01234132f4092639",
+      "canonicalSHA256": "ea2ae6198b8e763ccfe14d444e088f2a6a2f2d17130132d61f58427e850610c2",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U02-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/1/roles/bridge/payload",
+      "utf8SHA256": "a59f28fb2dfff4219705f4110850f11cb90a2a778c94cf0aacba59c17589fa00",
+      "canonicalSHA256": "2db0c68a746e05c99ba0cc25be8342c7042ef7bbd72410a477b65dbeb346b487",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U02-A",
+      "role": "student",
+      "jsonPointer": "/rounds/1/roles/student/payload",
+      "utf8SHA256": "8e35bdd7aca94c903ff0b81066c45966d432f539b26e2b27a314faa27ca94e99",
+      "canonicalSHA256": "2f8767b3fc6492c843cb2280882d0d1c53d64b362266520deb9624bf9b8f7ac2",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U02-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/1/roles/answer/payload",
+      "utf8SHA256": "dc37cc9630ef37a838e69e7097ef6841fc374e44e2b0969f37d8b0984522087c",
+      "canonicalSHA256": "b4db493dad1f5a2e3da8fd23bb64daa655896c6b17adf7dcd2a2670c69a920da",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U02-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/2/roles/bridge/payload",
+      "utf8SHA256": "a95dd13c367d3dc570a6aa305a95ea9c72ab80799a77e6d61b422dc4ef95bdd4",
+      "canonicalSHA256": "e8a2c31a56fd06953e82e3a8a7c1d252c69ffd858e11555bb22a5debc21f82f7",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U02-B",
+      "role": "student",
+      "jsonPointer": "/rounds/2/roles/student/payload",
+      "utf8SHA256": "7b80cd799be514b9b12d557d80f473d8a22159c03e414c9db10526f64c0eee2a",
+      "canonicalSHA256": "4a5c8fb17052bfc2cd717e897d08219d202133038c2072a6eeafbad05a32393e",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U02-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/2/roles/answer/payload",
+      "utf8SHA256": "ae011027d6e9cfeb1452243f89a0ca079f0a19448548aa42de01bb6ab25704a7",
+      "canonicalSHA256": "d8d82d2f73c7930786f3afa38a1149a962be4fff0b291822c393a14102bf8136",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U03-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/3/roles/bridge/payload",
+      "utf8SHA256": "55f096fbd4db2daa53d3ab066d2fc7f822531f954cb57728045f956e974ed42a",
+      "canonicalSHA256": "d541d9aeb67353bd648cce5fad43a029b754dd77ccb288d06462c2d80dc907b4",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U03-A",
+      "role": "student",
+      "jsonPointer": "/rounds/3/roles/student/payload",
+      "utf8SHA256": "580fbec3b04464eab181b4c8a4a67b484ca65f9b0c9a613a7a13fb5dc4f290be",
+      "canonicalSHA256": "3c02c98ef073b2d685a039cd6f1ee255f97ee2cc1d4af8249818b4b9b8f244f0",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U03-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/3/roles/answer/payload",
+      "utf8SHA256": "e85ceade3fbcce0e0f269d10e7fe73407390bcbb1e426c78f6e9d311a0eab6fb",
+      "canonicalSHA256": "4e06727952d1bf4627ce4e1878ad7e9b5efd0029e0e14cf74ecc856073ebc857",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U03-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/4/roles/bridge/payload",
+      "utf8SHA256": "362bbfda00b49d7c0c87a6e2b18a3f7c99a6bf8819d73864f5f3bb881aefa58b",
+      "canonicalSHA256": "736b5f5a3b564656ad30678f10ac27dc62fadf818a016cee06bd6ea2cfce3844",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U03-B",
+      "role": "student",
+      "jsonPointer": "/rounds/4/roles/student/payload",
+      "utf8SHA256": "4114014c1419bee0f6c54bb02b50fa753fe160a45740edde823cd1b92e81d1c6",
+      "canonicalSHA256": "27f6d28669b16243ba6a65be60068431903960439866de2186d7de281fae6300",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U03-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/4/roles/answer/payload",
+      "utf8SHA256": "e08ef2c54ea88f8e2736726c01924fe694a623bc4f51e5b03cf8f52791007c07",
+      "canonicalSHA256": "e87d7fb91947a2a7a273a812aa6404f4f258db22305cef926badafbeb0b015b3",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U04-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/5/roles/bridge/payload",
+      "utf8SHA256": "4baffe4f57d4d2bd67b11ebcd5f0eeedad7770482faa86a524d1706cc2c42e08",
+      "canonicalSHA256": "9ed9839e6cc22419814362ee072415e35e7e5da36d54fbd0f494f3c8c3fcb7b5",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U04-A",
+      "role": "student",
+      "jsonPointer": "/rounds/5/roles/student/payload",
+      "utf8SHA256": "a34fca7fb9e63d8181fc8974aef647c3deabfe37065760a230ee8b4c80161dc7",
+      "canonicalSHA256": "24be259db225c9190ba12eb67b9d385ad71c172b29de722a722158010a7219c6",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U04-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/5/roles/answer/payload",
+      "utf8SHA256": "f5e8d7a066ba2e50087552c3fc382d5acb6d37151c89c9440addfa3f98c35c2c",
+      "canonicalSHA256": "40ad925ebab8fa12911d71cb3f60bf7ebf7b7140a3d99ca40d1578dd4024f26f",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U04-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/6/roles/bridge/payload",
+      "utf8SHA256": "33c9c846f5fca7712fa971bddf3bb586728e9fa1c70f3d3790dc8bab28e192b1",
+      "canonicalSHA256": "05897c313b9f62caa89e263a299f7ef2eb869b9fd1cdb5d710588ca3f38f9e88",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U04-B",
+      "role": "student",
+      "jsonPointer": "/rounds/6/roles/student/payload",
+      "utf8SHA256": "321faf55dfca4871d2e50384bdf298085c37b2f4f8b7e2998c8e665b127ecf4d",
+      "canonicalSHA256": "4ea5735171a9cdeea942665537417413cf4445c7e56ddacf4ebc5a207fea6802",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U04-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/6/roles/answer/payload",
+      "utf8SHA256": "b6f19d9e26dfea425f380348771e66a90663eb9c881da10575e1264cf22e557a",
+      "canonicalSHA256": "741a33702c9d0160a73dd855d6b106a787919dcaf1e4d4a4f841ce10d8dbb759",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U05-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/7/roles/bridge/payload",
+      "utf8SHA256": "22fce0175f6be2108581fa88b9991cbba286ff5ba43c83e25e30ad5f403a0c5d",
+      "canonicalSHA256": "5bf85578b897492f0c8788a2f168c49e80472c7aea005b47afb81a5b3c2ae8d2",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U05-A",
+      "role": "student",
+      "jsonPointer": "/rounds/7/roles/student/payload",
+      "utf8SHA256": "d7c57c112ce0c6d0516764d9af00296fe797adc18e266a5ea25d0599797a9206",
+      "canonicalSHA256": "fb3f0e6cff6d233b36c5503180e5c486b58626e10f5744a7ef28b55183182149",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U05-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/7/roles/answer/payload",
+      "utf8SHA256": "c7089bf2a3f0d9aa21d71c1413c44ad83c24186641ce7a2adc2b53787ad69a56",
+      "canonicalSHA256": "3b4356af4a9216462e1379046d55b4ba22ad501e3778c6ff2bd8a5cd8d7812dc",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U05-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/8/roles/bridge/payload",
+      "utf8SHA256": "1a82fe74bab2b292cc76e39c22675ec83ed1cf213b8057bb6a3a4dbe48f541e4",
+      "canonicalSHA256": "ea200552697c8002495fede1ce23d1bd6e97d8c5917377af5c3b8ce259234bf6",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U05-B",
+      "role": "student",
+      "jsonPointer": "/rounds/8/roles/student/payload",
+      "utf8SHA256": "b29b574c2d895c14b9fdc8e0914d485001b1cb34eb7d233251a1f03fe1f987c5",
+      "canonicalSHA256": "9d25ddca4b6bf4bc880d09bfd4fe0ba7a67f1281220c77371888e0c186fdf4d1",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U05-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/8/roles/answer/payload",
+      "utf8SHA256": "7d5f6e7538523bcec35320aa4821fb567fa9b82e95fb1dc21b1f4fded77927e7",
+      "canonicalSHA256": "9ad7641d809f932203c0879fed54944335c4796050fdc30298169bf28ab30523",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/9/roles/bridge/payload",
+      "utf8SHA256": "825df4f0ee96cb2b5092a214c7451fb286bccd5d63dfc0cfe67276f9b2682d47",
+      "canonicalSHA256": "ad34c609e06f4852143b0a7753f98a01312175e8c0b658a78c4d21f9f20bf67a",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-A",
+      "role": "student",
+      "jsonPointer": "/rounds/9/roles/student/payload",
+      "utf8SHA256": "5dcfa0bacf7774ae1ca75ba840465dc057c1cd905ba2a79b09aa22c6ca6f701f",
+      "canonicalSHA256": "983b4e77aa0eb5f20a280bf18bb6f9659e030f39bff900d6fc21675afc84b05a",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/9/roles/answer/payload",
+      "utf8SHA256": "174d13f3e1a9bf3871e2519f513bba8d31490a57e28443c8354b540f9dab4484",
+      "canonicalSHA256": "e2f6150efac16467205519539d585409812d8fdeead5d946df58ca736af810b6",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/10/roles/bridge/payload",
+      "utf8SHA256": "2ed0ddcd5c06b48f4a0bb6a2cd72c871154059989c408ce1af570987ff817b80",
+      "canonicalSHA256": "4a7e98c8cb4da0fb8967794931704b2929d4002e8c46856a53e8cd61aa38ee69",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-B",
+      "role": "student",
+      "jsonPointer": "/rounds/10/roles/student/payload",
+      "utf8SHA256": "65848d3e04c9c29d7940097d130204e11fe8d15120dd788b7fa8c52dacc7871a",
+      "canonicalSHA256": "23438a61cffeb891c72d78031c34eb59cd7799c405521281244a2b237bc5c47c",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/10/roles/answer/payload",
+      "utf8SHA256": "42de4d65bdaa49c3c282311b90c58b7716468728cacef472c3f13773d432ba3a",
+      "canonicalSHA256": "5816a0f91f25eea13f7f58b8d8d7405d1e58df8f1cb55d95e488cef6fb6cbf3c",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-C",
+      "role": "bridge",
+      "jsonPointer": "/rounds/11/roles/bridge/payload",
+      "utf8SHA256": "132d51cd8ae23f437057402184529ad041da59eb6aa8fb853c821a4a3ef7f102",
+      "canonicalSHA256": "e418c3272969eaf7a799344b1f28d4eb8332645a502d0971b1c3cd60c65d913a",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-C",
+      "role": "student",
+      "jsonPointer": "/rounds/11/roles/student/payload",
+      "utf8SHA256": "06fef0e641c6f1b1ac527d983ba79ffc0e1972ad90507b1ab5e01834b7e4e234",
+      "canonicalSHA256": "0c1a9350f887b12c33b938494ddd9c04554f85cce4415ce2ac22c3ca07b16b1a",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U06-C",
+      "role": "answer",
+      "jsonPointer": "/rounds/11/roles/answer/payload",
+      "utf8SHA256": "d86fc0b9a96fb80a8b8e25bd73126795be939dcaed9ff36da0f8aef8c73f2ddf",
+      "canonicalSHA256": "76801a4c42da9fcaa98a883cd020860d9ac54edf7e879eb50cee78bd32b6efc3",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U07-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/12/roles/bridge/payload",
+      "utf8SHA256": "e38fdb3d0a8682674efa47fb95da41bdcfbbf3ccb194bed16734100e31ca5754",
+      "canonicalSHA256": "d443dc93ed6d29d758b2347c43d43a15a6caf244399341f77ce6aac40449380e",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U07-A",
+      "role": "student",
+      "jsonPointer": "/rounds/12/roles/student/payload",
+      "utf8SHA256": "15a411eefdd5038c31fffccee0c42bc9cc2a0195a2b21d10561f8b8c61e6783e",
+      "canonicalSHA256": "6d52e664072454a095ef886847de016eb28a5049ac2a08df50af32ed23f07134",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U07-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/12/roles/answer/payload",
+      "utf8SHA256": "d0402489504c09c3fdbbf274cd9f4dcbf0077c2a21552f705969cc39fbaeefd8",
+      "canonicalSHA256": "ac880ef4dadaf16d6af7445468ff6e0c14f8e6248bc4dcd35cdc9a795c49cde5",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U07-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/13/roles/bridge/payload",
+      "utf8SHA256": "7163012df62feb08c4d17114f0bbf51c4f412583617dcf68b05aa379b16da660",
+      "canonicalSHA256": "a436f76018830b1de21802fd73976c89e1bf4c6ebf00ca5de67b735df6dddca3",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U07-B",
+      "role": "student",
+      "jsonPointer": "/rounds/13/roles/student/payload",
+      "utf8SHA256": "822d29de51c5ce09fd1f234d71c78cf444cbc2847ab48f13ad05d0316d68de97",
+      "canonicalSHA256": "882a790e71485c5869ac675a813f7cd37da32664e84de78637a53732b9e6dbf6",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U07-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/13/roles/answer/payload",
+      "utf8SHA256": "85262d2380c0bffee3a6635a6feeae16f9707ba68f5e35da9035cfbc99c13081",
+      "canonicalSHA256": "8d59957214ef45e322d1d12e191641a67ea5a1ea8decd054fabf5c234e8fb38b",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U08-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/14/roles/bridge/payload",
+      "utf8SHA256": "d5f1f30af258e7aaecc09dfa55e8ff735e7d7ff727c02988575b09da4d83e47e",
+      "canonicalSHA256": "4225556f62c04a2ce8983e990980f66a0fa009231bc8bdea53829e2ef929f3b5",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U08-A",
+      "role": "student",
+      "jsonPointer": "/rounds/14/roles/student/payload",
+      "utf8SHA256": "d7fa27b85528c9a1f074acdc0e928102cc1b1910ec220e5b7f1397fc54aac5ce",
+      "canonicalSHA256": "1fab2f225a0ee8d63c473d5e47eed1dd24e66d4f2cf82903e14020f806f960d4",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U08-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/14/roles/answer/payload",
+      "utf8SHA256": "4c75fd20b53373fea4d2488672ed1141dfa4dd33d47682893c778127865cb56a",
+      "canonicalSHA256": "ce27501b96b7ce5be6afaa95d517ec6083d11d3a3cf6fd76a1413b4c8c4f09d0",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U08-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/15/roles/bridge/payload",
+      "utf8SHA256": "4bbf59880125116d6e1b8f55ffbae5e61d63c00ae864cf18ece13d15c5531f85",
+      "canonicalSHA256": "9bd2477f045a3cd1491f90a16f92345362fc34b75d80c72062a6633d140f23e6",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U08-B",
+      "role": "student",
+      "jsonPointer": "/rounds/15/roles/student/payload",
+      "utf8SHA256": "5ff8fa03f1c783e9de443619bed985917a84d8016f0e180af1b6f8fbdc45f0a0",
+      "canonicalSHA256": "2d1bc442495b83bc879a46f7d01a1735d79a8f1bd0a4fd2dcc4bee1f084f6a5d",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U08-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/15/roles/answer/payload",
+      "utf8SHA256": "d536bc5d5af16f77d9eada3ead7ce6e6f6ec05877273f97fe9073880dafbb897",
+      "canonicalSHA256": "0e31a7787dd1418c9561b6854ede758fd5e564447aff345054d51c3374e2f01f",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/16/roles/bridge/payload",
+      "utf8SHA256": "acf7271236dd8283c5265802cea7ec6235f51ce0f722cbf847e0b22eafba7f7b",
+      "canonicalSHA256": "3c27fc8f682d505bc19f67ce72748a9d728731bc95fbeafd6e44b95ad7b5a610",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-A",
+      "role": "student",
+      "jsonPointer": "/rounds/16/roles/student/payload",
+      "utf8SHA256": "507e42890e9c469f2532d3ed42abf778bfcc1a6c0adbc561d0632e9c0974ccaa",
+      "canonicalSHA256": "97b2552f62ece0b7ea4a981b960b47fd29813a84307f604e6c62766dc74335aa",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/16/roles/answer/payload",
+      "utf8SHA256": "ce2fe7b0d2f4de811d8ae302296f34f2fdd6ab3cfa48283b2daf42f3e5365c14",
+      "canonicalSHA256": "ae4caf39fd80983c6eaea93baa7b21e92f5ee0bdb26b6c95b9ad66be5803c610",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/17/roles/bridge/payload",
+      "utf8SHA256": "f72f6c03f6d88b757bf367e27e4f746b9904b7968c680eb91923426849d07186",
+      "canonicalSHA256": "90cf779cde3e1fb6efb7c6d2c60edb5f74ffcc43266d8d94757da2f11830d160",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-B",
+      "role": "student",
+      "jsonPointer": "/rounds/17/roles/student/payload",
+      "utf8SHA256": "8e7780f863d791dcc89ded2321c8ec778f56015c562b5185f77c5cead60cc905",
+      "canonicalSHA256": "76d155c11936792ad9fced9ec0f49a8a8e400d7deaeb3fbb43847a26b71ed207",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/17/roles/answer/payload",
+      "utf8SHA256": "a11bf738adc262e7f5c2e5a035305ae63b4315fef903c15e5415acde7d1c3763",
+      "canonicalSHA256": "eaa8bf2bc8e13174f781f2a9323e125720e08c007c58166d6f31f660ca00e571",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-C",
+      "role": "bridge",
+      "jsonPointer": "/rounds/18/roles/bridge/payload",
+      "utf8SHA256": "90512b08f7af84baeb7e106dbb6f64f1ae5151cd2a0e9e293d234c396e2e6a05",
+      "canonicalSHA256": "b1a4c064e019bf1b94ff866ad4925b9b4de20bbf03f6693e3c0cf093dd0013f5",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-C",
+      "role": "student",
+      "jsonPointer": "/rounds/18/roles/student/payload",
+      "utf8SHA256": "b84dbeffb4237882feac2453fd3167b4c40ca57fc18084f4d415da8dcb5db856",
+      "canonicalSHA256": "99b80a3801252994b442cb777ff13fc8f35f44407d17ba88b02e0cbcc1bdcb7d",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U09-C",
+      "role": "answer",
+      "jsonPointer": "/rounds/18/roles/answer/payload",
+      "utf8SHA256": "45ee5ce6d7b4ba99c6a7a67ce066cd245da6718049646a2fc6fdab8e109a5f09",
+      "canonicalSHA256": "f7190354430d441b227c2bde858f0f0f40f93bb357e9c1d48f5bb625b20cb166",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-A",
+      "role": "bridge",
+      "jsonPointer": "/rounds/19/roles/bridge/payload",
+      "utf8SHA256": "31a99042700d0f0b1bd6710c31c6e377ad32b685050df21bb42d11a6a5c84e89",
+      "canonicalSHA256": "6b1aa72fdf2b6cc68a3443a82c817095b6ed385631c1191005f518cc6b034552",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-A",
+      "role": "student",
+      "jsonPointer": "/rounds/19/roles/student/payload",
+      "utf8SHA256": "6d9d4c909e85e02ef9bb1b17f07950a3cbb17bbd15d4c7e813d0d5036a727090",
+      "canonicalSHA256": "35c4eb928a06ede5c86ca390e3fdc841b81381592edac5e35b4bbacdb7cf7479",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-A",
+      "role": "answer",
+      "jsonPointer": "/rounds/19/roles/answer/payload",
+      "utf8SHA256": "1e96eaf9dfd1dcb6e3e5ebb8ae39be1350273e455cf474717db59ee7d874bba5",
+      "canonicalSHA256": "b7c577d5676a729b4a3ddff0df3079cbae1531b4972980845e7208c85e91ecca",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-B",
+      "role": "bridge",
+      "jsonPointer": "/rounds/20/roles/bridge/payload",
+      "utf8SHA256": "3021fa45b6338e45a10e448a93ee1bf1c30eb10f2f614133b2ac722b9d631cd6",
+      "canonicalSHA256": "25e01045c13a4a690ad90b5fdb6b8302aca8d2c136785c53cff9759251912897",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-B",
+      "role": "student",
+      "jsonPointer": "/rounds/20/roles/student/payload",
+      "utf8SHA256": "b45af912079eda351d42c0e1d1f460b68c94719fc573d914fc752b086deb3d85",
+      "canonicalSHA256": "5e42d213929608cc56695ad46487c1cbbad120315ca1a244e64fde9e4b0ab999",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-B",
+      "role": "answer",
+      "jsonPointer": "/rounds/20/roles/answer/payload",
+      "utf8SHA256": "1f398ab7a12c6cbfb108278e265edaefc0370d9528a6d4e427c220b97dbcef55",
+      "canonicalSHA256": "b2eb63dc078d3eb20465e599e955a2c13fea62033ad95c205f724f16f63864ed",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-C",
+      "role": "bridge",
+      "jsonPointer": "/rounds/21/roles/bridge/payload",
+      "utf8SHA256": "2a2fc4886a63acea8ee39ed8ee8feba7b8173f44de5d90eaeba11766efb68bed",
+      "canonicalSHA256": "be86ae864602b006376470c362d3b392598501751aaff82d7a5e98f50a70a6c1",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-C",
+      "role": "student",
+      "jsonPointer": "/rounds/21/roles/student/payload",
+      "utf8SHA256": "bf97c54dd3279be561ee245f747ad4c442ab8781924ac4f09461c3a435f37e77",
+      "canonicalSHA256": "5afc1884b072eb37f72194fa246d02d1d9a77194813629299f3d38824754afb4",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    },
+    {
+      "taskId": "R11-D20-U10-C",
+      "role": "answer",
+      "jsonPointer": "/rounds/21/roles/answer/payload",
+      "utf8SHA256": "7279f1fc2ab12729bc9f1ef1b43515d7cc91b037364adbac15e55a17580fbec8",
+      "canonicalSHA256": "21347b1d9078e9af27bbb12967a56ef1eb12bdb6523c38532048d00d208e7231",
+      "equalHEADBytes": true,
+      "matchesOriginalNonAuthorReportExactBody": true
+    }
+  ],
+  "staticFeeReadback": {
+    "conditionalMinutes": 200.0,
+    "includedModelWaitMinutes": 11.0,
+    "plannedWorkMinutes": 189.0,
+    "unitMinutes": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "originalSeparateAdditionalGeneralWaitMinutes": 150,
+    "originalFiniteScenarioMinutes": 350,
+    "all132ActionsExactOriginalSixActionMinutesAndWorkMinutes": true,
+    "personalTimingMeasured": false,
+    "arbitraryFailuresGuaranteed": false,
+    "boundary": "只重认原静态点估范围与未变费用；不核真实同锁支付、日内放置/休息、等待是否实际发生或个人速度。"
+  },
+  "approvalBoundary": "不批准runtime、wholeSystem、正式课堂、学习通过或真实动作；不改旧报告/旧签字/历史ref，也不改变任何R11判断代码。仅可由主控把当前unprotected reportRef绑定本新报告，原historicalR11ReportRef保持。"
+}

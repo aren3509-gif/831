@@ -1,0 +1,2442 @@
+{
+  "schemaVersion": "831-r13-b2-firstweek-macro25-independent-review-v2",
+  "reviewer": "/root/r13_independent_review",
+  "author": "/root/r13_d3_d4_d5_d9",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "reviewDateUTC": "2026-11-13T20:17:10.673383+00:00",
+  "reviewedPatchSHA256s": [
+    "36afd376ab79696d3325448cc935d12e93318a535e4506a35165a1aac34af300"
+  ],
+  "patchFile": "/tmp/831-r13-review/b2-macro/v2/patch.json",
+  "patchSHA256": "36afd376ab79696d3325448cc935d12e93318a535e4506a35165a1aac34af300",
+  "candidateSHA256": "2736286a648795da491a06c339212318041549fa46ccf8a71e9f34a8cf2af2d7",
+  "scopeManifest": {
+    "file": "/tmp/831-r13-batch2-scopes.json",
+    "sha256": "352e058b80253007521656d9c6e37c0bce8cbdaa39f194edee7d40bd0d411db1",
+    "totalScopes": 41,
+    "reviewedMacroScopes": 25
+  },
+  "scope": "仅首周25macro范围新增考场版的数学、原登记题面与outputs覆盖、显示5到8行及旧完整论证/阅卷提示字节保留；不重审旧全文数学、不批准其余157范围或micro16、规则摘要复核、运行、投影安装、正式课堂或整批发布。",
+  "method": "初稿25个新增考场版逐原条件/每项outputs完整实读；v2只重读6个改动范围，19个完全未变新稿按精确字段值复用首次实读。不是用作者自检或token相等代数学判断。完整旧论证只核原字节保留。",
+  "perScopeReviews": [
+    {
+      "scope": "index-2018-macro-4:scope-1",
+      "oldValueSHA256": "1664436e4bb3040b72fc7b0ee3a8b109199f65eed342074940234ae4aacbc23d",
+      "newExamSHA256": "4c2d7f6cf0df88ec7e49a5c8b47d30a634a395b470c902d025d466e7a3631b5d",
+      "newValueSHA256": "d7e17def95a99d616567bc45cd868338646e7e21008a26241f28f8fb14d2d2c9",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "8ebba0e0ed4ef8f87873da414a8a316c3ab1764c9b0eac6da6025177b55b69af",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "货币理论比较题。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "请比较弗里德曼货币需求函数理论与凯恩斯货币需求理论",
+        "outputs": [
+          {
+            "key": "index-2018-macro-4:scope-1:o1",
+            "required": "弗里德曼与凯恩斯货币需求理论的异同"
+          },
+          {
+            "key": "index-2018-macro-4:scope-1:o2",
+            "required": "理论基础、决定量及利率作用的比较"
+          },
+          {
+            "key": "index-2018-macro-4:scope-1:o3",
+            "required": "货币需求稳定性口径的比较"
+          }
+        ],
+        "outputKeys": [
+          "index-2018-macro-4:scope-1:o1",
+          "index-2018-macro-4:scope-1:o2",
+          "index-2018-macro-4:scope-1:o3"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在相同维度比较凯恩斯与弗里德曼货币需求理论的共同点和差异。",
+          "termsInThisQuestion": [
+            {
+              "term": "货币需求",
+              "meaning": "人们愿意持有的货币余额，不是只问购物时花了多少钱。"
+            },
+            {
+              "term": "永久收入",
+              "meaning": "衡量较长期资源或财富尺度的收入概念，不等于本期工资。"
+            },
+            {
+              "term": "稳定性",
+              "meaning": "给定决定量时函数关系的稳定，不是货币余额或速度固定。"
+            }
+          ],
+          "submitList": [
+            "共同的持币和资产选择问题",
+            "两理论基础及收入/财富决定量",
+            "利率与相对回报作用",
+            "需求稳定性口径及比较边界"
+          ],
+          "commonMisreadings": [
+            "两派分别介绍却没有同维度比较",
+            "写成一派利率有作用、另一派完全无作用",
+            "把稳定需求函数等同固定需求量"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2018-macro-4:scope-1:o1",
+          "required": "弗里德曼与凯恩斯货币需求理论的异同",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "outputKey": "index-2018-macro-4:scope-1:o2",
+          "required": "理论基础、决定量及利率作用的比较",
+          "examLines": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2018-macro-4:scope-1:o3",
+          "required": "货币需求稳定性口径的比较",
+          "examLines": [
+            6,
+            7
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "同维度核共同的持币/资产选择、凯恩斯当期收入与投机名义利率、弗里德曼永久收入与相对回报；函数稳定未偷换为固定余额或速度。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2018-macro-4:scope-2",
+      "oldValueSHA256": "d1a450b45d995b3c5c98e0f5a1856bc5f25fd18fb7475b4ddfe2f26e0340dc63",
+      "newExamSHA256": "e17e85c031b2cbe8649d6785022d4b5d11671a3443117622a5a49d3679a21634",
+      "newValueSHA256": "f6c4a0e21913320319ae6ab7b0e0ec38686cea9d572f0f1cf72820edff0d1ec8",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "7e39f09f29358ff132d471286bb911ea4cbdb75cae51f8131af6a0807d16b40b",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "货币理论比较题。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "请比较弗里德曼货币数量论（新货币数量论）与古典货币数量论",
+        "outputs": [
+          {
+            "key": "index-2018-macro-4:scope-2:o1",
+            "required": "弗里德曼新货币数量论与古典数量论的异同"
+          },
+          {
+            "key": "index-2018-macro-4:scope-2:o2",
+            "required": "货币需求、流通速度与价格收入关系的对照"
+          }
+        ],
+        "outputKeys": [
+          "index-2018-macro-4:scope-2:o1",
+          "index-2018-macro-4:scope-2:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "比较弗里德曼新数量论与古典数量论，特别交代货币需求、速度和名义收入价格联系。",
+          "termsInThisQuestion": [
+            {
+              "term": "数量方程",
+              "meaning": "按流通速度定义联系货币余额与名义产出的等式，本身不提供价格因果结论。"
+            },
+            {
+              "term": "新货币数量论",
+              "meaning": "从财富与相对回报解释货币需求、强调函数稳定的理论表述。"
+            },
+            {
+              "term": "流通速度",
+              "meaning": "同一时期名义产出相对于货币余额的周转比，不由定义保证固定。"
+            }
+          ],
+          "submitList": [
+            "共同重视货币数量与名义支出的联系",
+            "古典数量方程和额外闭合条件",
+            "新数量论的货币需求决定量与速度处理",
+            "价格、实际产出和名义收入关系的边界"
+          ],
+          "commonMisreadings": [
+            "把恒等式单独当作货币只影响价格的证明",
+            "把函数稳定写成速度常数",
+            "将长期观点扩大为任何短期实际效应为零"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2018-macro-4:scope-2:o1",
+          "required": "弗里德曼新货币数量论与古典数量论的异同",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "outputKey": "index-2018-macro-4:scope-2:o2",
+          "required": "货币需求、流通速度与价格收入关系的对照",
+          "examLines": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "MV=PY只按定义为恒等式；固定V和实物决定Y是数量论因果结论的另加条件。比例需求特例V=1/k正确，新数量论一般需求不强称速度常数。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2020-macro-1:scope-1",
+      "oldValueSHA256": "ebd7c8790311c7b93eb35de03bf0941d91031c9dcd64956be1cdbd7a9e1b5390",
+      "newExamSHA256": "38ae94e3083276f43afbe766c342ece26cbd1b56a1f0866f79a16948d425cf25",
+      "newValueSHA256": "738df2b02ff3aabf093b1860e78e23a399ffb90d5b3814332f5f452a740036fb",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "68afd818a1dc167548bfb487571d5c9e3b895810db20c72da47ecefb12ae5588",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "凯恩斯交叉模型，消费\\(C=\\overline C+c(Y-T)\\)，\\(\\overline C\\)为自主消费参数，\\(c\\)为边际消费倾向。社会更节俭表现为\\(\\overline C\\)减少。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "均衡储蓄会发生什么变动",
+        "outputs": [
+          {
+            "key": "index-2020-macro-1:scope-1:o1",
+            "required": "均衡储蓄如何变化"
+          },
+          {
+            "key": "index-2020-macro-1:scope-1:o2",
+            "required": "均衡收入调整与意愿/实现储蓄区分"
+          }
+        ],
+        "outputKeys": [
+          "index-2020-macro-1:scope-1:o1",
+          "index-2020-macro-1:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "判断全社会更节俭后，新均衡实际储蓄如何变，并用收入调整解释。",
+          "termsInThisQuestion": [
+            {
+              "term": "均衡储蓄",
+              "meaning": "收入和消费已共同调整后实现的储蓄，不是固定旧收入时想多存的钱。"
+            },
+            {
+              "term": "更节俭",
+              "meaning": "原消费式中的自主消费参数下降，不是擅自改变边际消费倾向。"
+            }
+          ],
+          "submitList": [
+            "新均衡实现储蓄的变化",
+            "均衡收入调整及意愿储蓄与实现储蓄的区别"
+          ],
+          "commonMisreadings": [
+            "把收入固定不变来算最终储蓄",
+            "把自主消费下降写成边际消费倾向下降"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2020-macro-1:scope-1:o1",
+          "required": "均衡储蓄如何变化",
+          "examLines": [
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-1:scope-1:o2",
+          "required": "均衡收入调整与意愿/实现储蓄区分",
+          "examLines": [
+            2,
+            3,
+            6,
+            7
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "固定I0、G、T且0<c<1时ΔY=ΔCbar/(1-c)，ΔC=ΔY，所以国民及私人储蓄均不变；固定收入意愿变化与收入反馈恰抵消。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2020-macro-1:scope-2",
+      "oldValueSHA256": "4c9f15367f84ea3b23d7b3cc3467316bdc59902f5cc81354abccd96754353173",
+      "newExamSHA256": "e06a1685128414b65bc95eed50fa8f2d00d9ee4bf8008675263cd0ae0634002e",
+      "newValueSHA256": "4618cb952b94555af4dcbfea58dd1f2914fc26600a6c49ee8de55b0aae3c4746",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "944219bdb9917c6454331998c024bd9a6bdbe5c7aab310474c237ad22ca9ae96",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "凯恩斯交叉模型，消费\\(C=\\overline C+c(Y-T)\\)，\\(\\overline C\\)为自主消费参数，\\(c\\)为边际消费倾向。社会更节俭表现为\\(\\overline C\\)减少。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "为什么假设的这种结果被称为节俭悖论",
+        "outputs": [
+          {
+            "key": "index-2020-macro-1:scope-2:o1",
+            "required": "该结果为何称为节俭悖论"
+          },
+          {
+            "key": "index-2020-macro-1:scope-2:o2",
+            "required": "个人节俭意愿到总消费、产出、实现储蓄的传导"
+          }
+        ],
+        "outputKeys": [
+          "index-2020-macro-1:scope-2:o1",
+          "index-2020-macro-1:scope-2:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "解释个人想多储蓄与全社会实现结果之间的反差为何称悖论。",
+          "termsInThisQuestion": [
+            {
+              "term": "悖论",
+              "meaning": "节俭意愿未带来更多实现储蓄，反而伴随均衡产出下降的反差。"
+            },
+            {
+              "term": "这种结果",
+              "meaning": "承接前问固定投资的凯恩斯交叉结果，不能换成古典模型。"
+            }
+          ],
+          "submitList": [
+            "该结果称为节俭悖论的原因",
+            "个人节俭意愿经消费与产出到实现储蓄的机制"
+          ],
+          "commonMisreadings": [
+            "只背名词，不连接前问收入和储蓄结果",
+            "将短期条件化结论写成节俭永远有害"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2020-macro-1:scope-2:o1",
+          "required": "该结果为何称为节俭悖论",
+          "examLines": [
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-1:scope-2:o2",
+          "required": "个人节俭意愿到总消费、产出、实现储蓄的传导",
+          "examLines": [
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "消费意愿下降先减计划需求再减产出；固定投资使实现储蓄不增，意愿与实现的反差解释悖论，未扩为长期节俭必有害。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2020-macro-1:scope-3",
+      "oldValueSHA256": "77427f3e25265856792e33b614c7b6875b47f7ed1d3792a62669f44885994653",
+      "newExamSHA256": "ff61a88c6c7079aad83b5e167194764fd2f31d3231d9417c413253f9a37c80f3",
+      "newValueSHA256": "615072c7af37df69f01ebbbc3a6a27ce1b6afe9a6777a39f463136d19e6c04c4",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "59e7670576cbe3b7162ae38b2383f759ba5e2770360d22192a22b1dcfeca4430",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "凯恩斯交叉模型，消费\\(C=\\overline C+c(Y-T)\\)，\\(\\overline C\\)为自主消费参数，\\(c\\)为边际消费倾向。社会更节俭表现为\\(\\overline C\\)减少。"
+        ],
+        "scopeConditions": [
+          "改为古典模型的反事实对照"
+        ],
+        "completeTask": "古典模型中产生了这种悖论了吗？为什么",
+        "outputs": [
+          {
+            "key": "index-2020-macro-1:scope-3:o1",
+            "required": "古典模型是否产生该悖论"
+          },
+          {
+            "key": "index-2020-macro-1:scope-3:o2",
+            "required": "原因"
+          },
+          {
+            "key": "index-2020-macro-1:scope-3:o3",
+            "required": "古典产出与利率调整机制同交叉模型的区别"
+          }
+        ],
+        "outputKeys": [
+          "index-2020-macro-1:scope-3:o1",
+          "index-2020-macro-1:scope-3:o2",
+          "index-2020-macro-1:scope-3:o3"
+        ],
+        "R12ReadingGuide": {
+          "asks": "换成古典充分就业模型后，判断是否还出现前问悖论，并说明调整机制。",
+          "termsInThisQuestion": [
+            {
+              "term": "古典模型",
+              "meaning": "本问产出由要素技术决定，实际利率和投资可调，不能沿用固定投资。"
+            },
+            {
+              "term": "这种悖论",
+              "meaning": "前问产出下降且实现储蓄未增的结果，不是泛问节俭好坏。"
+            }
+          ],
+          "submitList": [
+            "古典模型是否出现同一悖论",
+            "所作判断的经济原因",
+            "古典产出和利率调整机制与凯恩斯交叉的区别"
+          ],
+          "commonMisreadings": [
+            "在古典模型中又固定投资和利率",
+            "只写长期无悖论，不解释投资如何吸收储蓄",
+            "仍用需求下降直接推出产出下降"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2020-macro-1:scope-3:o1",
+          "required": "古典模型是否产生该悖论",
+          "examLines": [
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-1:scope-3:o2",
+          "required": "原因",
+          "examLines": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-1:scope-3:o3",
+          "required": "古典产出与利率调整机制同交叉模型的区别",
+          "examLines": [
+            1,
+            6,
+            7
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "古典Y固定且I_r<0，dS=-dCbar>0令I_r dr=-dCbar，利率下降投资上升；一般S_r变体(S_r-I_r)dr=dCbar符号也正确。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2020-macro-2:scope-1",
+      "oldValueSHA256": "2c477363c13e6197d0de5c5701a98c3469458b4f43abb5a1cf3fe8a65fef3b7e",
+      "newExamSHA256": "2451116ebbaeeb9f7c9e647b56438b84139050e52762a0028331d307d8418447",
+      "newValueSHA256": "7e6f91b12d29972f3b5f2e307b8fa683e5e54a4e686174ea52019de5126a7971",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "2ee0c2109df0d277d3f184b01289e868dd444ad5690d0fbd5864bc3fda933734",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "Mundell–Fleming模型：\\(Y=C(Y-T)+I(r^*)+G+NX(\\frac{eP}{P^*})\\)，\\(\\frac{M}{P}=L(r^*,Y)\\)。",
+          "\\(Y,NX,r^*,e\\)分别表示总收入、贸易余额、世界利率、名义汇率；\\(e\\)采用间接标价法。考虑\\(r^*\\)上升。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "世界利率r*在什么情况下会上升",
+        "outputs": [
+          {
+            "key": "index-2020-macro-2:scope-1:o1",
+            "required": "使世界利率上升的情形"
+          },
+          {
+            "key": "index-2020-macro-2:scope-1:o2",
+            "required": "区分小国面对的外生世界利率与世界范围决定因素"
+          }
+        ],
+        "outputKeys": [
+          "index-2020-macro-2:scope-1:o1",
+          "index-2020-macro-2:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "解释哪些世界层面的冲击会提高世界利率，并区分小国接受者与世界决定机制。",
+          "termsInThisQuestion": [
+            {
+              "term": "世界利率",
+              "meaning": "小国面临的外生价格，但须由全球市场机制解释其变化。"
+            },
+            {
+              "term": "什么情况下",
+              "meaning": "要给冲击、采用条件及利率方向的理由，不只是背某个本国政策。"
+            }
+          ],
+          "submitList": [
+            "世界储蓄投资或明确短期货币闭合",
+            "能令世界利率提高的冲击及条件",
+            "小国与世界的层级区分",
+            "实际和名义利率的预期条件"
+          ],
+          "commonMisreadings": [
+            "用单个小国储蓄变化直接宣布世界利率变",
+            "没有世界模型条件就把任何紧缩都写成同一利率结论"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2020-macro-2:scope-1:o1",
+          "required": "使世界利率上升的情形",
+          "examLines": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-1:o2",
+          "required": "区分小国面对的外生世界利率与世界范围决定因素",
+          "examLines": [
+            1,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "世界S_r>=0/I_r<0下投资需求右移或储蓄左移提高真实世界利率；短期货币渠道在v2实际给定通常IS—LM、价格粘性和固定预期通胀，不把小国冲击当世界决定。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": true
+    },
+    {
+      "scope": "index-2020-macro-2:scope-2",
+      "oldValueSHA256": "25062918408d2da95e19557bca480ef8c1a14730bf9bad5c801d2cb729b40479",
+      "newExamSHA256": "468609c250bd25784353c58aedb5886df00c873d2040f7e5e0abc0be72a29816",
+      "newValueSHA256": "e8c56834b90ba1fd71ec58c08f8a81c54a1f05f678e9745cb1fcea654a909655",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "52ef98579c40804e705c5cd8eeec32c21d52b2d204fda730b632b4957d64774e",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "Mundell–Fleming模型：\\(Y=C(Y-T)+I(r^*)+G+NX(\\frac{eP}{P^*})\\)，\\(\\frac{M}{P}=L(r^*,Y)\\)。",
+          "\\(Y,NX,r^*,e\\)分别表示总收入、贸易余额、世界利率、名义汇率；\\(e\\)采用间接标价法。考虑\\(r^*\\)上升。"
+        ],
+        "scopeConditions": [
+          "浮动汇率；r*上升"
+        ],
+        "completeTask": "在浮动汇率制度下，总收入、名义汇率和贸易余额会发生什么变化",
+        "outputs": [
+          {
+            "key": "index-2020-macro-2:scope-2:o1",
+            "required": "浮动汇率下Y变化"
+          },
+          {
+            "key": "index-2020-macro-2:scope-2:o2",
+            "required": "浮动汇率下e变化"
+          },
+          {
+            "key": "index-2020-macro-2:scope-2:o3",
+            "required": "浮动汇率下NX变化"
+          },
+          {
+            "key": "index-2020-macro-2:scope-2:o4",
+            "required": "世界利率经投资及货币需求传导的说明"
+          }
+        ],
+        "outputKeys": [
+          "index-2020-macro-2:scope-2:o1",
+          "index-2020-macro-2:scope-2:o2",
+          "index-2020-macro-2:scope-2:o3",
+          "index-2020-macro-2:scope-2:o4"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在浮动汇率、世界利率上升下分析收入、汇率、贸易余额和双渠道传导。",
+          "termsInThisQuestion": [
+            {
+              "term": "间接标价",
+              "meaning": "e为每单位本币可换外币，下降为本币贬值。"
+            },
+            {
+              "term": "浮动汇率",
+              "meaning": "本解固定\\(\\frac{M}{P}\\)，汇率承担商品市场调整。",
+              "R12HistoricalBeforeRewrite": {
+                "meaning": "本解固定M/P，汇率承担商品市场调整。"
+              }
+            }
+          ],
+          "submitList": [
+            "浮动汇率下总收入的变化",
+            "名义汇率的变化及标价含义",
+            "贸易余额的变化",
+            "世界利率经投资与货币需求两渠道传导的说明"
+          ],
+          "commonMisreadings": [
+            "只看投资降低报收入下降",
+            "把货币需求下降说成央行增币",
+            "漏贸易余额或复用消费冲击图"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2020-macro-2:scope-2:o1",
+          "required": "浮动汇率下Y变化",
+          "examLines": [
+            3
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-2:o2",
+          "required": "浮动汇率下e变化",
+          "examLines": [
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-2:o3",
+          "required": "浮动汇率下NX变化",
+          "examLines": [
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-2:o4",
+          "required": "世界利率经投资及货币需求传导的说明",
+          "examLines": [
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "浮动制固定实际余额，L_r<0/L_Y>0给dY=-L_r/L_Y dr*>0；商品式dNX=(1-c)dY-I_r dr*>0，再由NX_e<0得de<0。投资下降与货币需求下降两渠道俱全。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2020-macro-2:scope-3",
+      "oldValueSHA256": "f5f4e36a2e8affa48c9331ab489aabb9bdab014c293e567a114d132557e6a5be",
+      "newExamSHA256": "22a0f41006fe66ec806c922936630bee14d789cc480fee7c8b69edd3bf9a6d41",
+      "newValueSHA256": "d7cc7e35439359e56b591a44872dc82145cf336aa8527d7686c1cf88da7ea0f8",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "a67872cae5285fa2a3d1a53b0611e592fe35a3dba40f555f5f08a57ced71ed18",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "Mundell–Fleming模型：\\(Y=C(Y-T)+I(r^*)+G+NX(\\frac{eP}{P^*})\\)，\\(\\frac{M}{P}=L(r^*,Y)\\)。",
+          "\\(Y,NX,r^*,e\\)分别表示总收入、贸易余额、世界利率、名义汇率；\\(e\\)采用间接标价法。考虑\\(r^*\\)上升。"
+        ],
+        "scopeConditions": [
+          "固定汇率；r*上升"
+        ],
+        "completeTask": "在固定汇率制度下，总收入、名义汇率和贸易余额会发生什么变化",
+        "outputs": [
+          {
+            "key": "index-2020-macro-2:scope-3:o1",
+            "required": "固定汇率下Y变化"
+          },
+          {
+            "key": "index-2020-macro-2:scope-3:o2",
+            "required": "固定汇率下e变化"
+          },
+          {
+            "key": "index-2020-macro-2:scope-3:o3",
+            "required": "固定汇率下NX变化"
+          },
+          {
+            "key": "index-2020-macro-2:scope-3:o4",
+            "required": "守住汇率时内生货币供给调整的说明"
+          }
+        ],
+        "outputKeys": [
+          "index-2020-macro-2:scope-3:o1",
+          "index-2020-macro-2:scope-3:o2",
+          "index-2020-macro-2:scope-3:o3",
+          "index-2020-macro-2:scope-3:o4"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在固定汇率下交收入、汇率、贸易余额，并说明央行为守汇率如何调整货币。",
+          "termsInThisQuestion": [
+            {
+              "term": "固定汇率",
+              "meaning": "\\(de=0\\)，货币供给必须允许内生变化。"
+            },
+            {
+              "term": "原NX函数",
+              "meaning": "仅依实际汇率，价格和汇率固定时不随收入另变。"
+            }
+          ],
+          "submitList": [
+            "固定汇率下总收入的变化",
+            "名义汇率的变化",
+            "贸易余额的变化",
+            "央行为守汇率而内生调整货币供给的说明"
+          ],
+          "commonMisreadings": [
+            "固定汇率仍沿用固定M",
+            "自行增加进口收入项改变NX",
+            "漏写贸易余额不变"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2020-macro-2:scope-3:o1",
+          "required": "固定汇率下Y变化",
+          "examLines": [
+            3,
+            4
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-3:o2",
+          "required": "固定汇率下e变化",
+          "examLines": [
+            2,
+            4
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-3:o3",
+          "required": "固定汇率下NX变化",
+          "examLines": [
+            2,
+            4
+          ]
+        },
+        {
+          "outputKey": "index-2020-macro-2:scope-3:o4",
+          "required": "守住汇率时内生货币供给调整的说明",
+          "examLines": [
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "固定e且P/P*不变使原NX函数不变；(1-c)dY=I_r dr*<0，因此收入下降，L_r dr*+L_Y dY<0要求实际供币收缩，没有偷添进口随Y。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-1:scope-1",
+      "oldValueSHA256": "b7009d383c043453a8b5de0b7bb5756df047b62ed849787a4a94658a77034430",
+      "newExamSHA256": "ae89669b4a3bb7e326bbb906fa6a39b0c8881db86f00dd38860b244ad3b251f7",
+      "newValueSHA256": "9341196a499fbc411c62966a2e1e8a19a01abec5e29a8d601be41a7bcf8c4769",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "a3c62a4f072fec5f8b13f1d9b4948ea0abd76a5197b321eb30e05e779ba62df4",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "货币需求函数\\(\\frac{M}{P}=kY\\)；\\(M\\)以每年\\(10\\%\\)的增长率增长，\\(Y\\)以每年\\(4\\%\\)的增长率增长；假设\\(k\\)为常数，价格为\\(P\\)。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "求每年的通货膨胀率",
+        "outputs": [
+          {
+            "key": "index-2021-macro-1:scope-1:o1",
+            "required": "每年的通货膨胀率"
+          },
+          {
+            "key": "index-2021-macro-1:scope-1:o2",
+            "required": "说明增长率口径"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-1:scope-1:o1",
+          "index-2021-macro-1:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "按题给货币与收入增长率求价格增长，并区分年度普通率与连续率解释。",
+          "termsInThisQuestion": [
+            {
+              "term": "每年增长率",
+              "meaning": "要先说明采用普通年度增幅还是连续率，精确公式不同。"
+            },
+            {
+              "term": "k常数",
+              "meaning": "持币比例固定，所以速度也固定；不是可以再加一个速度增长。"
+            }
+          ],
+          "submitList": [
+            "每年通货膨胀率",
+            "普通年度、连续率或近似的增长率口径"
+          ],
+          "commonMisreadings": [
+            "把首教书题12%代替原问10%",
+            "普通率直接相减后当精确结果"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-1:scope-1:o1",
+          "required": "每年的通货膨胀率",
+          "examLines": [
+            2,
+            3
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-1:scope-1:o2",
+          "required": "说明增长率口径",
+          "examLines": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "普通年度倍率1.10/1.04给3/52=5.769230769...%，与连续率6%及普通年度一阶近似分开；乘回1.04恢复1.10。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-1:scope-2",
+      "oldValueSHA256": "5897b933a41ad1203aa105d767f0fe168a84372b4e850705e632b3e32ca38fc6",
+      "newExamSHA256": "c41868a94c57027eae3a9178446dc9ef6d22cdea630132788606680c048384fa",
+      "newValueSHA256": "9ecce63523bbb8892e401b00bbd4d2bbfd52394c10e34970f5b681ed131d7af1",
+      "displayLineCount": 5,
+      "originalRegisteredQuestionAndOutputsSHA256": "9d43296b3e79392ca864b8825b840eee6f0c7053de619cd06f24b9d489a5e947",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "货币需求函数\\(\\frac{M}{P}=kY\\)；\\(M\\)以每年\\(10\\%\\)的增长率增长，\\(Y\\)以每年\\(4\\%\\)的增长率增长；假设\\(k\\)为常数，价格为\\(P\\)。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "k与货币流通速度V的关系",
+        "outputs": [
+          {
+            "key": "index-2021-macro-1:scope-2:o1",
+            "required": "k与货币流通速度V的关系"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-1:scope-2:o1"
+        ],
+        "R12ReadingGuide": {
+          "asks": "从同一期速度定义推出持币比例与速度的关系并解释。",
+          "termsInThisQuestion": [
+            {
+              "term": "流通速度",
+              "meaning": "同一期名义收入相对货币余额的周转比。"
+            },
+            {
+              "term": "k",
+              "meaning": "每单位实际收入愿意持有的实际余额，正域下与速度互为倒数。"
+            }
+          ],
+          "submitList": [
+            "持币比例与同一期货币流通速度的关系及经济含义"
+          ],
+          "commonMisreadings": [
+            "把k和V当同向",
+            "固定k却另让V增长"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-1:scope-2:o1",
+          "required": "k与货币流通速度V的关系",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "同一期正域下V=PY/M=Y/(M/P)=1/k，回验Vk=1；持币比例越高周转越低，未漏掉收入因子。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-1:scope-3",
+      "oldValueSHA256": "39044959b4d3a2f3903928f4e10c0b6e197eb7e737eba20f0e19609a1079c6cf",
+      "newExamSHA256": "3de11afd8ac1dfb649b250b62732f90b5d8cebd09f5d76d8437385710bca5921",
+      "newValueSHA256": "f103c400008ce84723a24f1466394d8f630af65521d85be0682e88292dd57338",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "5e394a51a0d658ec6781227954d1d683cc5cad918eabc9c3dd741d2b4eb073e8",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "货币需求函数\\(\\frac{M}{P}=kY\\)；\\(M\\)以每年\\(10\\%\\)的增长率增长，\\(Y\\)以每年\\(4\\%\\)的增长率增长；假设\\(k\\)为常数，价格为\\(P\\)。"
+        ],
+        "scopeConditions": [
+          "金融创新导致V以θ速度增长。"
+        ],
+        "completeTask": "如果金融创新导致V以θ的速度增长，求此时的年通货膨胀率",
+        "outputs": [
+          {
+            "key": "index-2021-macro-1:scope-3:o1",
+            "required": "金融创新使V以θ速度增长时的年通货膨胀率"
+          },
+          {
+            "key": "index-2021-macro-1:scope-3:o2",
+            "required": "说明此时k条件的变化与增长率口径"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-1:scope-3:o1",
+          "index-2021-macro-1:scope-3:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "加入金融创新导致的速度增长后，重算通胀并说明前提怎样替换。",
+          "termsInThisQuestion": [
+            {
+              "term": "金融创新导致V增长",
+              "meaning": "这是替代前问固定速度的新条件，k必须相应变化。"
+            },
+            {
+              "term": "θ的速度",
+              "meaning": "要说明它与货币收入采用同一种增长率口径，普通率用倍率、连续率用加减。"
+            }
+          ],
+          "submitList": [
+            "速度按题给率增长时的年通胀",
+            "持币比例条件的变化及增长率口径"
+          ],
+          "commonMisreadings": [
+            "同时保留固定k与非零V增长",
+            "把普通年k变化精确写为负θ",
+            "混用增长率口径"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-1:scope-3:o1",
+          "required": "金融创新使V以θ速度增长时的年通货膨胀率",
+          "examLines": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-1:scope-3:o2",
+          "required": "说明此时k条件的变化与增长率口径",
+          "examLines": [
+            1,
+            4,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "速度新增长条件明确替代固定k；普通年度π=1.10(1+theta)/1.04-1，k倍率1/(1+theta)、增幅-theta/(1+theta)正确；连续率0.06+theta并以theta0还原。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-2:scope-1",
+      "oldValueSHA256": "8de44a02295fcf8ea6c45e79a6321f03cd69e1d943a8874d175a822fee99facf",
+      "newExamSHA256": "81649e7728297c64d26894818ed0c17487a3cb769b3afc534f54c406a3ea6f0b",
+      "newValueSHA256": "e0cac6014ce3420933293f561720722ef4fd32c45ac9a2436ea6458d2f68a545",
+      "displayLineCount": 5,
+      "originalRegisteredQuestionAndOutputsSHA256": "97f4544b79871e35323864330244aa22e8ccf475a51bdf50bb7a6c861db656fd",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "在发生流动性陷阱时。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "求总需求曲线的斜率并解释原因",
+        "outputs": [
+          {
+            "key": "index-2021-macro-2:scope-1:o1",
+            "required": "总需求曲线的斜率"
+          },
+          {
+            "key": "index-2021-macro-2:scope-1:o2",
+            "required": "该斜率的原因"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-2:scope-1:o1",
+          "index-2021-macro-2:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在流动性陷阱的适用区间，判断总需求形状并解释价格渠道。",
+          "termsInThisQuestion": [
+            {
+              "term": "斜率",
+              "meaning": "先交代坐标；横产出纵价格时本条件下是局部垂线，也可用产出对价格导数为0表示。"
+            },
+            {
+              "term": "流动性陷阱",
+              "meaning": "真实余额改变后相关利率仍留在下限区间的特定状态，不等于一切低利率。"
+            }
+          ],
+          "submitList": [
+            "陷阱区及额外渠道条件",
+            "总需求局部形状",
+            "真实余额—利率—投资—产出原因",
+            "离开陷阱的适用边界"
+          ],
+          "commonMisreadings": [
+            "只说水平LM，不写总需求坐标和形状",
+            "将局部陷阱结论推广到所有价格和政策"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-2:scope-1:o1",
+          "required": "总需求曲线的斜率",
+          "examLines": [
+            3,
+            4
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-2:scope-1:o2",
+          "required": "该斜率的原因",
+          "examLines": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "仅利率渠道且始终陷阱时i固定令需求Y不随P，dY/dP=0；横Y纵P故局部AD垂直，未把dP/dY写0，保留离开陷阱及额外财富渠道边界。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-2:scope-2",
+      "oldValueSHA256": "008579d3e40ea692aae7672baacc8555f584efe4aa247f06adcc631ed5d93866",
+      "newExamSHA256": "a00543b03c8ec6106fe796d34eb28a68a6b1b76269830562f6d7d608fd4de335",
+      "newValueSHA256": "c958ec93dca7395aae04c7a1c1f6c158577dc14a9576da351ecef2bd464db290",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "3054729ee87bb2c8fe41b3b8cd9e601908cbd79256632ffcc31444a6c8d9b86f",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "在发生流动性陷阱时。"
+        ],
+        "scopeConditions": [
+          "价格完全弹性。"
+        ],
+        "completeTask": "若价格完全弹性，总需求与总产出有关吗",
+        "outputs": [
+          {
+            "key": "index-2021-macro-2:scope-2:o1",
+            "required": "价格完全弹性时总需求与总产出是否有关"
+          },
+          {
+            "key": "index-2021-macro-2:scope-2:o2",
+            "required": "说明所用供给与需求闭合、成立条件和原因"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-2:scope-2:o1",
+          "index-2021-macro-2:scope-2:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在前问陷阱情境加价格完全弹性时，说明所用闭合及需求和产出能否同时清算。",
+          "termsInThisQuestion": [
+            {
+              "term": "价格完全弹性",
+              "meaning": "这一条件本身未完整指定供给与需求的清算机制，须说明采用哪一种闭合。"
+            },
+            {
+              "term": "有关",
+              "meaning": "要说明是在问需求产出随支出变化，还是同时满足供给与需求清算。"
+            }
+          ],
+          "submitList": [
+            "所采用供给与需求闭合下，总需求与总产出的关系",
+            "上述关系的理由、相容条件及适用条件"
+          ],
+          "commonMisreadings": [
+            "两垂线不同产出就取较小值当均衡",
+            "悄悄换掉前问总需求却不注明采用解释"
+          ],
+          "R12HistoricalBeforeRewrite": {
+            "termsInThisQuestion": [
+              {
+                "term": "价格完全弹性",
+                "meaning": "源回忆有歧义，不能单凭字面唯一指定需求和供给机制。"
+              },
+              {
+                "term": "有关",
+                "meaning": "要说明是在问需求产出随支出变化，还是同时满足供给与需求清算。"
+              }
+            ],
+            "submitList": [
+              "源歧义说明",
+              "保留陷阱需求加古典供给的相容条件",
+              "另用通常斜总需求时的条件化解释",
+              "禁止无依据取最小值与额外模型边界"
+            ]
+          }
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-2:scope-2:o1",
+          "required": "价格完全弹性时总需求与总产出是否有关",
+          "examLines": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-2:scope-2:o2",
+          "required": "说明所用供给与需求闭合、成立条件和原因",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "完全弹性价格不自行指定闭合。陷阱垂直需求与古典垂直供给仅Yd=Ybar时同时清算；不等时不凭空取min；通常斜AD与配给机制均作为另加解释。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-3:scope-1",
+      "oldValueSHA256": "a037398dc4303a22d9b08bc3ccf506cadaf6324bbd4a1d873766786f9862997c",
+      "newExamSHA256": "05b157d8d465745c59402282d28168f6ed1f50ad8beeef3e5abf2ab9063b36f5",
+      "newValueSHA256": "6b742e565090b531f74b47357519aa498500567f7295a920b00c5dda846a06c0",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "b8be88b711bdcdc7756f861d27661203e32c5b597c1c699ad418f50cb3935364",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(L=E_t+U_t\\)，其中\\(U_t\\)为失业人数，\\(L\\)为劳动人数；失业率\\(u_t=\\frac{U_t}{L}\\)；令\\(s\\)为离职率，\\(f\\)为入职率。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "求证：失业率将随时间变动至稳态，均衡时u_t*=s/(s+f)",
+        "outputs": [
+          {
+            "key": "index-2021-macro-3:scope-1:o1",
+            "required": "失业率随时间变动至稳态的证明"
+          },
+          {
+            "key": "index-2021-macro-3:scope-1:o2",
+            "required": "均衡失业率u*=s/(s+f)的证明"
+          },
+          {
+            "key": "index-2021-macro-3:scope-1:o3",
+            "required": "递推及收敛适用条件"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-3:scope-1:o1",
+          "index-2021-macro-3:scope-1:o2",
+          "index-2021-macro-3:scope-1:o3"
+        ],
+        "R12ReadingGuide": {
+          "asks": "证明动态趋于稳态并推出稳态份额，而非只解一个平衡式。",
+          "termsInThisQuestion": [
+            {
+              "term": "离职率和入职率",
+              "meaning": "分别以就业、失业人群为一期概率的分母。"
+            },
+            {
+              "term": "随时间变动至稳态",
+              "meaning": "需要初值路径和收敛域，固定点存在不足以证明。"
+            }
+          ],
+          "submitList": [
+            "失业率趋向稳态的动态证明",
+            "均衡失业率表达式的证明",
+            "递推、可行域与收敛条件及退化边界"
+          ],
+          "commonMisreadings": [
+            "把流量平衡当动态证明",
+            "漏固定劳动力条件",
+            "把E误作预期算子"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-3:scope-1:o1",
+          "required": "失业率随时间变动至稳态的证明",
+          "examLines": [
+            2,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-3:scope-1:o2",
+          "required": "均衡失业率u*=s/(s+f)的证明",
+          "examLines": [
+            3
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-3:scope-1:o3",
+          "required": "递推及收敛适用条件",
+          "examLines": [
+            1,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "由U流量得u_next=s+(1-s-f)u；固定点s/(s+f)，偏差倍率1-s-f，0<s+f<2收敛，sum1一步、sum0任意固定、s=f=1二周期均正确。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2021-macro-4:scope-1",
+      "oldValueSHA256": "3a0ca35062953dda544084d784fe6e0b326abfee540adc1d605ad10315904df1",
+      "newExamSHA256": "9a9523cd270f6c1b79af4d1d7c19a9cb1fc7b04979dc8ca58bf0a95a4914f447",
+      "newValueSHA256": "df6a0d58acde9e844ac486506b502cf0bb61b11f405c2d4a94b82e2688200909",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "428db275237fd7a54c51bc12f446b2bf1d1233e9582f80326757079cca312476",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "总供给曲线\\(Y=\\overline Y+a(P-EP)\\)；\\(Y\\)为产出，\\(\\overline Y\\)为自然产出水平；\\(P\\)为价格水平的对数，\\(EP\\)为预期价格水平。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "利用总供给曲线推导菲利普斯曲线",
+        "outputs": [
+          {
+            "key": "index-2021-macro-4:scope-1:o1",
+            "required": "从题给总供给曲线推导菲利普斯曲线"
+          },
+          {
+            "key": "index-2021-macro-4:scope-1:o2",
+            "required": "明确由产出缺口转失业缺口的额外桥梁与系数含义"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-4:scope-1:o1",
+          "index-2021-macro-4:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "由给定AS推菲利普斯曲线，并声明从产出到失业所需额外桥梁。",
+          "termsInThisQuestion": [
+            {
+              "term": "P的对数口径",
+              "meaning": "相邻时期之差才是这里定义的通胀。"
+            },
+            {
+              "term": "EP",
+              "meaning": "要补清预测信息时点，不能直接改名预期通胀。"
+            },
+            {
+              "term": "产出与失业缺口",
+              "meaning": "奥肯关系另采用，负号与系数单位须一致。"
+            }
+          ],
+          "submitList": [
+            "从题给总供给关系推导的菲利普斯关系",
+            "由产出缺口到失业缺口的额外桥梁、系数与条件"
+          ],
+          "commonMisreadings": [
+            "反解后仍乘a",
+            "直接把EP更名Eπ",
+            "把额外奥肯关系冒作题给",
+            "自行添供给冲击到原答案"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-4:scope-1:o1",
+          "required": "从题给总供给曲线推导菲利普斯曲线",
+          "examLines": [
+            2,
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-4:scope-1:o2",
+          "required": "明确由产出缺口转失业缺口的额外桥梁与系数含义",
+          "examLines": [
+            1,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "对数价格式移项后同减已知P_lag，得到通胀缺口=产出缺口/a；外加绝对缺口奥肯式给-κ/a失业缺口。v2明示u与自然率，未凭空加供给冲击。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": true
+    },
+    {
+      "scope": "index-2021-macro-5:scope-1",
+      "oldValueSHA256": "22501209d12189a87cc16636bc2977b57c67b7a3e1981b45148dc9c032d50f16",
+      "newExamSHA256": "7d0230d328b03367df0ca541e7160d2ea6b745d9c6e0a1ef41d5fb54de36ce67",
+      "newValueSHA256": "c3c933300e5bfc3bf5f3d8cf8b09cdf275e0f07c7a494fcebd214842cc3da93e",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "78943bdaaeef934f08cfdce55597817b54b84508bde164adbe2401fe6be2d36d",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [],
+        "scopeConditions": [],
+        "completeTask": "用生命周期假说解释消费函数之谜",
+        "outputs": [
+          {
+            "key": "index-2021-macro-5:scope-1:o1",
+            "required": "用生命周期假说解释消费函数之谜"
+          },
+          {
+            "key": "index-2021-macro-5:scope-1:o2",
+            "required": "交代消费之谜的事实差异并将生命周期机制接回差异"
+          }
+        ],
+        "outputKeys": [
+          "index-2021-macro-5:scope-1:o1",
+          "index-2021-macro-5:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "用同一个生命周期资源机制，解释短期或家庭截面与长期消费收入比例呈现不同事实。",
+          "termsInThisQuestion": [
+            {
+              "term": "消费函数之谜",
+              "meaning": "短期及截面平均消费倾向常随收入提高而下降，长期总量平均消费倾向较稳定，需要统一解释。"
+            },
+            {
+              "term": "生命周期假说",
+              "meaning": "根据财富与一生工作收入安排各生活期消费，工作期积累、退休期动用财富。"
+            },
+            {
+              "term": "平均消费倾向",
+              "meaning": "同一收入与消费口径下的消费收入比，收入为0时不能直接求比值。"
+            }
+          ],
+          "submitList": [
+            "生命周期假说对消费函数之谜的解释",
+            "两组消费事实差异与生命周期资源机制的连接及条件"
+          ],
+          "commonMisreadings": [
+            "只写平滑消费定义，漏解释两组事实",
+            "把短期固定财富直接当成所有家庭财富相同",
+            "将条件化经验关系写成恒等规律"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2021-macro-5:scope-1:o1",
+          "required": "用生命周期假说解释消费函数之谜",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "outputKey": "index-2021-macro-5:scope-1:o2",
+          "required": "交代消费之谜的事实差异并将生命周期机制接回差异",
+          "examLines": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "TC=W+RY在零息/确定寿命/无遗赠/可借贷平滑条件下给APC=W/(TY)+R/T；W>0短期APC降且MPC<APC，截面需W/Y条件，长期需财富收入比及年龄结构近稳。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2022-macro-1:scope-1",
+      "oldValueSHA256": "3cf73698135d34e23dae0156235fae5b89ac6a014faab59331a91c75333570e8",
+      "newExamSHA256": "6062245a58b48cd32e5c6122c50e651d267ea138cef6150ed01c5b5cdbe6866a",
+      "newValueSHA256": "4116f1d719c71b9facf546cf49ee4b1e86c8fa8af795e90e5bfdc01d8800e451",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "8c4cd19be843052d92571b7623727b1ba6a5aa2266e91b37f52417f5a5c2a4c4",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [],
+        "scopeConditions": [],
+        "completeTask": "用黏性价格模型推导总供给曲线",
+        "outputs": [
+          {
+            "key": "index-2022-macro-1:scope-1:o1",
+            "required": "由黏性价格模型推导总供给曲线"
+          },
+          {
+            "key": "index-2022-macro-1:scope-1:o2",
+            "required": "明确模型设定、个别企业定价与价格聚合到AS的必要推导"
+          }
+        ],
+        "outputKeys": [
+          "index-2022-macro-1:scope-1:o1",
+          "index-2022-macro-1:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "从黏性价格企业的定价和比例聚合，推出总供给关系。",
+          "termsInThisQuestion": [
+            {
+              "term": "黏性价格",
+              "meaning": "一部分企业提前定价，用当时预期；不是黏性工资或货币幻觉模型。"
+            },
+            {
+              "term": "推导",
+              "meaning": "要展示两类企业定价、采用条件、聚合及移项，不能只写最终总供给式。"
+            }
+          ],
+          "submitList": [
+            "由黏性价格模型推导的总供给关系",
+            "定价设定、个别企业价格和聚合的必要推导及适用边界"
+          ],
+          "commonMisreadings": [
+            "提前价直接等预期总体价却不写条件",
+            "分母为0仍代普通公式",
+            "换用别的模型机制代替指定推导"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2022-macro-1:scope-1:o1",
+          "required": "由黏性价格模型推导总供给曲线",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2022-macro-1:scope-1:o2",
+          "required": "明确模型设定、个别企业定价与价格聚合到AS的必要推导",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "预定价一般含aE产出缺口，取期望缺口0才成EP；对数价格聚合移项给AS系数s_p/((1-s_p)a)。s_p0与1回聚合原式处理，不除零。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": true
+    },
+    {
+      "scope": "index-2022-macro-4:scope-1",
+      "oldValueSHA256": "fedf5aa47adb04bcf1da9c1547e993cb517bd8b14719e9983864ec35ed32579c",
+      "newExamSHA256": "9d9730bba58883588766addc55ce133b8a7f3f26ff62a8f2e51fdfe0954f27f8",
+      "newValueSHA256": "ca8efeca7c12af1e117bdc64a12065b8876051604f7276b15857a362b24665ea",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "f4fb78d23018c5b2a7a9fc19f473593bfb893fc68b4244cddeadc494da855724",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(\\frac{M^d}{P}=\\frac{\\sqrt Y}{i\\lambda}\\)，\\(\\lambda>0\\)为常数。"
+        ],
+        "scopeConditions": [
+          "Y以10%的增长率增长。"
+        ],
+        "completeTask": "若Y以10%的增长率增长，求实际货币增长率",
+        "outputs": [
+          {
+            "key": "index-2022-macro-4:scope-1:o1",
+            "required": "Y增长10%时实际货币增长率"
+          },
+          {
+            "key": "index-2022-macro-4:scope-1:o2",
+            "required": "利率未知时的一般关系及特定不变设定下的条件化结果"
+          }
+        ],
+        "outputKeys": [
+          "index-2022-macro-4:scope-1:o1",
+          "index-2022-macro-4:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "给收入增长率求实际货币增长，保留未知利率与增长率口径。",
+          "termsInThisQuestion": [
+            {
+              "term": "λ为常数",
+              "meaning": "同一时间路径中λ不变，不代表利率也不变。"
+            },
+            {
+              "term": "10%的增长率",
+              "meaning": "普通年度率用倍率；连续率用对数时间导数。"
+            }
+          ],
+          "submitList": [
+            "收入增长百分之十时的实际货币增长率",
+            "未知利率的一般关系及利率不变条件下的结果和增长率口径"
+          ],
+          "commonMisreadings": [
+            "把原题未给的i固定冒作题给",
+            "把平方根收入弹性0.5直接乘普通年度10%当精确结果"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2022-macro-4:scope-1:o1",
+          "required": "Y增长10%时实际货币增长率",
+          "examLines": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2022-macro-4:scope-1:o2",
+          "required": "利率未知时的一般关系及特定不变设定下的条件化结果",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "实需增幅一般为sqrt1.10/(1+g_i)-1，i未知无唯一数值；i固定普通年度4.880884817...%，连续率口径才5%；将需求当实际余额另需M=Md。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2022-macro-4:scope-2",
+      "oldValueSHA256": "4e56dd1050f44efe3f92f0e6217ab0a41cae5f59e8554e5390eaaf97119779c5",
+      "newExamSHA256": "6471c2cdfbd08ec41e550d95704affb3ba70cf216901d023fa5c1dcf5fa7ce31",
+      "newValueSHA256": "4be83a1e39b4785d5525746a6639376f2b05c8fac31226df9ffbb57b721a85e0",
+      "displayLineCount": 5,
+      "originalRegisteredQuestionAndOutputsSHA256": "124eb1eacfd8bffb17eb648a2dbcac9988491b27874b4b422d7580ede9cb2724",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(\\frac{M^d}{P}=\\frac{\\sqrt Y}{i\\lambda}\\)，\\(\\lambda>0\\)为常数。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "求货币流通速度",
+        "outputs": [
+          {
+            "key": "index-2022-macro-4:scope-2:o1",
+            "required": "货币流通速度V(Y,i,λ)"
+          }
+        ],
+        "outputKeys": [
+          "index-2022-macro-4:scope-2:o1"
+        ],
+        "R12ReadingGuide": {
+          "asks": "由同一期速度定义和需求式求速度函数。",
+          "termsInThisQuestion": [
+            {
+              "term": "流通速度",
+              "meaning": "同一期名义收入与货币余额之比，不能把货币需求本身当速度。"
+            },
+            {
+              "term": "货币需求",
+              "meaning": "代进持有量速度定义前须采用均衡。"
+            }
+          ],
+          "submitList": [
+            "按收入、利率和参数表示的货币流通速度及适用域"
+          ],
+          "commonMisreadings": [
+            "把速度写成需求的倒数而漏Y",
+            "在i为0的原式奇点机械代最终式"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2022-macro-4:scope-2:o1",
+          "required": "货币流通速度V(Y,i,λ)",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "货币清算下V=Y/(Md/P)=i lambda sqrtY，乘回余额得Y；原需求在i0奇异，不能从化简式外推有效零速度。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2022-macro-4:scope-3",
+      "oldValueSHA256": "25baa58e4b08f4bdc6e89c143d5060828e5627cc8f3e46045e8500d6829cd2a4",
+      "newExamSHA256": "5e019ae9aaba2ca7307fa0df0edb9a1550ef22acb99af82af0bd48eed71d5302",
+      "newValueSHA256": "60dd8bebb45ee39b6327ba49b9e5bee32b01a0ab64859b89c2c670da1c5923c3",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "32c7dc073a791e16bc3bb160ab4c6bbc3efc3fa29a15d14d1219861ab7dc85f1",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(\\frac{M^d}{P}=\\frac{\\sqrt Y}{i\\lambda}\\)，\\(\\lambda>0\\)为常数。"
+        ],
+        "scopeConditions": [
+          "λ增大。"
+        ],
+        "completeTask": "若λ增大，货币流通速度如何改变",
+        "outputs": [
+          {
+            "key": "index-2022-macro-4:scope-3:o1",
+            "required": "λ增大时货币流通速度的变化"
+          },
+          {
+            "key": "index-2022-macro-4:scope-3:o2",
+            "required": "比较中保持不变的变量"
+          }
+        ],
+        "outputKeys": [
+          "index-2022-macro-4:scope-3:o1",
+          "index-2022-macro-4:scope-3:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "比较参数λ增加时的速度，并明确固定了哪些量。",
+          "termsInThisQuestion": [
+            {
+              "term": "λ常数但又增大",
+              "meaning": "每条路径中固定，与比较不同参数情景是两种操作。"
+            },
+            {
+              "term": "如何改变",
+              "meaning": "偏导结论须固定i与Y；共同变化须另看全变化。"
+            }
+          ],
+          "submitList": [
+            "参数增加时货币流通速度的变化",
+            "该比较中保持不变的变量及共同变化的边界"
+          ],
+          "commonMisreadings": [
+            "认为常数永不能作比较静态",
+            "让i,Y变化仍无条件报V上升"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2022-macro-4:scope-3:o1",
+          "required": "λ增大时货币流通速度的变化",
+          "examLines": [
+            2,
+            3
+          ]
+        },
+        {
+          "outputKey": "index-2022-macro-4:scope-3:o2",
+          "required": "比较中保持不变的变量",
+          "examLines": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "固定i,Y时∂V/∂lambda=i sqrtY>0且倍率随lambda；时间常数与跨情景参数比较不冲突。总微分含di/i和半dY/Y，未无条件判总方向。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2025-macro-2:scope-1",
+      "oldValueSHA256": "bb9c3830de7fd2ebc2a97fb400a3f5524044becbef2093cdd293c390ccb49cc2",
+      "newExamSHA256": "4ae1457b6069b1b21d767edff7ab5859dc2e3e5d1c7816d31e33860b710c9a90",
+      "newValueSHA256": "4d4b7f6393ee4471a69009e2b07866b2453177604d12c9ec5e68ebab91255219",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "9a3b7ab026e094158fa1bd7a1b653aa8a23193c67259c6fb4f770db169f34466",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(Y=C(Y-T)+I(i-E\\pi)+G\\)；\\(\\frac{M}{P}=L(i,Y)\\)",
+          "\\(r=i-E\\pi\\)；\\(0<C^{\\prime}<1,I_r^{\\prime}<0,L_i^{\\prime}<0,L_Y^{\\prime}>0\\)"
+        ],
+        "scopeConditions": [],
+        "completeTask": "试分析预期通货膨胀率（Eπ）下降时对实际利率的影响。",
+        "outputs": [
+          {
+            "key": "index-2025-macro-2:scope-1:o1",
+            "required": "预期通胀下降时实际利率变化的方向与分析"
+          },
+          {
+            "key": "index-2025-macro-2:scope-1:o2",
+            "required": "区分名义和实际利率并处理内生调整"
+          }
+        ],
+        "outputKeys": [
+          "index-2025-macro-2:scope-1:o1",
+          "index-2025-macro-2:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在名义率会调整时分析预期通胀下降对真实利率的作用。",
+          "termsInThisQuestion": [
+            {
+              "term": "实际利率",
+              "meaning": "\\(r=i-E\\pi\\)，投资依此量变化。"
+            },
+            {
+              "term": "名义利率",
+              "meaning": "货币需求的自变量，会随收入共同调整。"
+            }
+          ],
+          "submitList": [
+            "预期通胀下降时实际利率变化及分析",
+            "名义与实际利率区别及其内生调整"
+          ],
+          "commonMisreadings": [
+            "把i固定直接断言r等量上升",
+            "将原题\\(L_i<0\\)说成自行补设",
+            "将局部响应当任意有限冲击精确结果"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2025-macro-2:scope-1:o1",
+          "required": "预期通胀下降时实际利率变化的方向与分析",
+          "examLines": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "outputKey": "index-2025-macro-2:scope-1:o2",
+          "required": "区分名义和实际利率并处理内生调整",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "联立a dY=b dr与h di+l dY=0、di=dr+dEpi。q=bl/h>0得dr/dEpi=-a/(a+q)，di/dEpi=q/(a+q)，预期通胀下降令r升i降Y降，幅度判断正确。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2025-macro-3:scope-1",
+      "oldValueSHA256": "7a9bc28c8cf7e7d9b8107b1aebc121a3ef05f84b6f418963bb5df036f13579e2",
+      "newExamSHA256": "cebfb6a5bb32ff6551fa56651f826063492aa6ad7fc3b141caba2c0f665be84f",
+      "newValueSHA256": "eade9a3593496c87e2b5765fcaa1bda9b35455d6b115365dc552dd92305569c8",
+      "displayLineCount": 8,
+      "originalRegisteredQuestionAndOutputsSHA256": "9fd4760050ccf6caa22dd741936a6f8b002edf2d07b8aba502129ef087b9e84c",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "大型开放经济：\\(Y=C(Y-T)+I(i)+G+NX(e)\\)；\\(\\frac{M}{P}=L(i,Y)\\)；\\(NX(e)=CF(i)\\)",
+          "同时保持\\(Y,e\\)不变并提高\\(I\\)"
+        ],
+        "scopeConditions": [],
+        "completeTask": "在保持产出（Y）和汇率（e）不变的前提下，政策制定者应当如何组合运用财政政策、货币政策和贸易政策，以实现投资（I）的增加？",
+        "outputs": [
+          {
+            "key": "index-2025-macro-3:scope-1:o1",
+            "required": "财政政策的选择及作用"
+          },
+          {
+            "key": "index-2025-macro-3:scope-1:o2",
+            "required": "货币政策的选择及作用"
+          },
+          {
+            "key": "index-2025-macro-3:scope-1:o3",
+            "required": "贸易政策的选择及作用"
+          },
+          {
+            "key": "index-2025-macro-3:scope-1:o4",
+            "required": "检验政策组合共同实现Y、e不变且I增加"
+          }
+        ],
+        "outputKeys": [
+          "index-2025-macro-3:scope-1:o1",
+          "index-2025-macro-3:scope-1:o2",
+          "index-2025-macro-3:scope-1:o3",
+          "index-2025-macro-3:scope-1:o4"
+        ],
+        "R12ReadingGuide": {
+          "asks": "设计财政、货币、贸易三种政策，使收入汇率不变而投资增加，并共同回验。",
+          "termsInThisQuestion": [
+            {
+              "term": "保持Y和e",
+              "meaning": "目标固定这两个值，但贸易政策允许移动NX函数。"
+            },
+            {
+              "term": "三政策组合",
+              "meaning": "每项幅度须同时满足商品、货币、外汇三个均衡。"
+            }
+          ],
+          "submitList": [
+            "财政政策的选择、可行幅度及作用",
+            "货币政策的选择、可行幅度及作用",
+            "贸易政策的选择、可行幅度及作用",
+            "三政策共同实现产出和汇率不变、投资增加的市场核验"
+          ],
+          "commonMisreadings": [
+            "守汇率就把NX也固定",
+            "财政只抵消投资漏净出口",
+            "只列三政策名称不核同时成立",
+            "把自编数值当原题给定"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o1",
+          "required": "财政政策的选择及作用",
+          "examLines": [
+            4,
+            7
+          ]
+        },
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o2",
+          "required": "货币政策的选择及作用",
+          "examLines": [
+            5,
+            7,
+            8
+          ]
+        },
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o3",
+          "required": "贸易政策的选择及作用",
+          "examLines": [
+            3,
+            7
+          ]
+        },
+        {
+          "outputKey": "index-2025-macro-3:scope-1:o4",
+          "required": "检验政策组合共同实现Y、e不变且I增加",
+          "examLines": [
+            1,
+            2,
+            6,
+            8
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "固定Y0,e0,T,P并降息使ΔI、ΔCF正；贸易外移ΔCF、财政ΔG=-ΔI-ΔCF、M1=P L(i1,Y0)共同回验三市场。v2定义c，税收局部式与L_i正/零一阶分支均有条件。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": true
+    },
+    {
+      "scope": "index-2026-macro-2:scope-1",
+      "oldValueSHA256": "d1c6d2b7435f3cb397210114a2ff9fa38f9f45fc936ca5da5ae5ef4fd1becb13",
+      "newExamSHA256": "b56763941848d5143ff25f8a40aa0ea5ee31ba9cbab8b74eba55f63d7e2c6a43",
+      "newValueSHA256": "a15b703c90d05bbafc460d643ac123c6049df83fab16c7231fbb01e0eef81579",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "766f7b52b25626f446685613987c0d3d1c6edea2062e0425d2a482a84ff5122e",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(Y=C(Y-T)+I(i)+G\\)；\\(0<C^{\\prime}<1\\)、\\(I^{\\prime}<0\\)",
+          "\\(\\frac{M}{P}=L(i,Y)\\)，\\(L_i<0,L_Y>0\\)；\\(dG=dT>0\\)"
+        ],
+        "scopeConditions": [
+          "既定利率i"
+        ],
+        "completeTask": "对于既定的利率i，该政策对Y的影响是什么？",
+        "outputs": [
+          {
+            "key": "index-2026-macro-2:scope-1:o1",
+            "required": "固定i时平衡预算政策对Y的影响"
+          },
+          {
+            "key": "index-2026-macro-2:scope-1:o2",
+            "required": "G、T等量增加在关系中的作用"
+          }
+        ],
+        "outputKeys": [
+          "index-2026-macro-2:scope-1:o1",
+          "index-2026-macro-2:scope-1:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在利率给定时，求政府购买与税收等额增加对均衡产出的影响。",
+          "termsInThisQuestion": [
+            {
+              "term": "既定利率",
+              "meaning": "本问利率变化为0，投资不因利率变动；货币供给须适应清算。"
+            },
+            {
+              "term": "等量增加",
+              "meaning": "政府购买与税收变化相等，须同时进入商品市场。"
+            }
+          ],
+          "submitList": [
+            "固定利率下平衡预算政策对产出的影响",
+            "政府购买与税收等额增加在关系中的共同作用"
+          ],
+          "commonMisreadings": [
+            "只代政府购买增加而漏税收",
+            "同时固定利率与真实货币余额",
+            "搬用固定余额下的挤出乘数"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2026-macro-2:scope-1:o1",
+          "required": "固定i时平衡预算政策对Y的影响",
+          "examLines": [
+            3,
+            4
+          ]
+        },
+        {
+          "outputKey": "index-2026-macro-2:scope-1:o2",
+          "required": "G、T等量增加在关系中的作用",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "固定i与dG=dT同代给(1-c)dY=(1-c)dG，故dY=dG、可支配收入和消费不变；v2仅要求实际余额d(M/P)=L_YdG>0，没有另固定P却硬推名义M。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": true
+    },
+    {
+      "scope": "index-2026-macro-2:scope-2",
+      "oldValueSHA256": "65b95a4d418a388772f8e978e53486cdbf1100c2b7b981f3ca52279b09f692db",
+      "newExamSHA256": "0b758d753fcf92c75211674dafb75e358d2b8e8960e4d1c284ef54f31e8a473f",
+      "newValueSHA256": "0286d334c2b02a9a49459ef7b94c9e94ca80119103329b86d19eb01f6c907926",
+      "displayLineCount": 6,
+      "originalRegisteredQuestionAndOutputsSHA256": "0105cb095d5b0f1e063833262577becc32edca472656c325bcc34e94aae0e489",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "\\(Y=C(Y-T)+I(i)+G\\)；\\(0<C^{\\prime}<1\\)、\\(I^{\\prime}<0\\)",
+          "\\(\\frac{M}{P}=L(i,Y)\\)，\\(L_i<0,L_Y>0\\)；\\(dG=dT>0\\)"
+        ],
+        "scopeConditions": [
+          "既定价格P"
+        ],
+        "completeTask": "对于既定的价格P，该政策对Y的影响是什么？",
+        "outputs": [
+          {
+            "key": "index-2026-macro-2:scope-2:o1",
+            "required": "固定P时平衡预算政策对Y的影响"
+          },
+          {
+            "key": "index-2026-macro-2:scope-2:o2",
+            "required": "利率内生反馈与挤出机制"
+          }
+        ],
+        "outputKeys": [
+          "index-2026-macro-2:scope-2:o1",
+          "index-2026-macro-2:scope-2:o2"
+        ],
+        "R12ReadingGuide": {
+          "asks": "在既定价格下分析等额增支增税；先说清货币政策闭合。",
+          "termsInThisQuestion": [
+            {
+              "term": "\\(dG=dT\\)",
+              "meaning": "支出和税收等额增加，所以商品净冲击不是dG。"
+            },
+            {
+              "term": "既定价格",
+              "meaning": "只固定P，不能自动当原题也固定M。"
+            }
+          ],
+          "submitList": [
+            "固定价格下平衡预算政策对产出的影响及货币闭合条件",
+            "内生利率反馈和投资挤出的机制"
+          ],
+          "commonMisreadings": [
+            "套只增政府购买的分子",
+            "把固定P擅说成原给固定M",
+            "忽略利率挤出"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2026-macro-2:scope-2:o1",
+          "required": "固定P时平衡预算政策对Y的影响",
+          "examLines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "outputKey": "index-2026-macro-2:scope-2:o2",
+          "required": "利率内生反馈与挤出机制",
+          "examLines": [
+            2,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "另固定M和P时，联立两市场得平衡预算乘数(1-c)/(1-c+bl/h)在0与1之间、i升I降；未固定M只给一般响应式，保持仅P固定不足以唯一判断。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": false
+    },
+    {
+      "scope": "index-2026-macro-4:scope-1",
+      "oldValueSHA256": "b18c28e0438197ed733d473ac704e457f53af138162f3a021fdef3b33e65f787",
+      "newExamSHA256": "bc35bbb65c67ada23b7a7e6cf951b8199e4a6426c59d81a6282ca1fb79fcd33c",
+      "newValueSHA256": "4461f15353472a3aa785db200893ecd0c898f0bbeb927440dda7f9b2978922c1",
+      "displayLineCount": 7,
+      "originalRegisteredQuestionAndOutputsSHA256": "e4fda51ffd031231b2bca10f3c196d582a18ba3126429507909d6236fdf63733",
+      "actualOriginalQuestionRead": {
+        "givenConditions": [
+          "考虑实际浮动汇率下开放经济。IS：\\(Y=C(Y-T)+I(r)+G+NX(e)\\)。",
+          "\\(e\\)为单位本币能购买的国外货币；LM：\\(\\frac{M}{P}=L(r,Y)\\)；CF曲线为\\(NX(e)=CF(r)\\)。",
+          "经济体处于均衡，宣布该均衡汇率为目标汇率，并承诺未来通过调整货币供给确保汇率等于该目标水平。",
+          "经济体想实行某一财政扩张政策。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "请问收入Y、利率r和贸易余额NX将会如何变化？",
+        "outputs": [
+          {
+            "key": "index-2026-macro-4:scope-1:o1",
+            "required": "财政扩张后收入Y的变化"
+          },
+          {
+            "key": "index-2026-macro-4:scope-1:o2",
+            "required": "财政扩张后利率r的变化"
+          },
+          {
+            "key": "index-2026-macro-4:scope-1:o3",
+            "required": "财政扩张后贸易余额NX的变化"
+          }
+        ],
+        "outputKeys": [
+          "index-2026-macro-4:scope-1:o1",
+          "index-2026-macro-4:scope-1:o2",
+          "index-2026-macro-4:scope-1:o3"
+        ],
+        "R12ReadingGuide": {
+          "asks": "按实际调币守汇率承诺，求财政扩张后收入、利率与贸易余额。",
+          "termsInThisQuestion": [
+            {
+              "term": "题头浮动与后文承诺",
+              "meaning": "本次以明确调币守现有汇率操作闭合，不能忽略后文。"
+            },
+            {
+              "term": "财政扩张",
+              "meaning": "包括增支或减税；净商品冲击为\\(dG-c\\,dT\\)。"
+            },
+            {
+              "term": "CF对利率反应",
+              "meaning": "采用非零局部斜率才足以从外汇出清锁利率。"
+            }
+          ],
+          "submitList": [
+            "财政扩张后收入变化及条件",
+            "财政扩张后利率变化及条件",
+            "财政扩张后贸易余额变化及条件"
+          ],
+          "commonMisreadings": [
+            "见题头浮动便固定M",
+            "漏减税情景",
+            "不核CFr就断利率不变",
+            "把自编数例写入一般原题"
+          ]
+        }
+      },
+      "outputCoverage": [
+        {
+          "outputKey": "index-2026-macro-4:scope-1:o1",
+          "required": "财政扩张后收入Y的变化",
+          "examLines": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2026-macro-4:scope-1:o2",
+          "required": "财政扩张后利率r的变化",
+          "examLines": [
+            2,
+            5
+          ]
+        },
+        {
+          "outputKey": "index-2026-macro-4:scope-1:o3",
+          "required": "财政扩张后贸易余额NX的变化",
+          "examLines": [
+            2,
+            5
+          ]
+        }
+      ],
+      "actualMathematicsAndConditionsReview": "按实际守汇率承诺de0闭合，未移NX先给dNX0；CF_r非零使dr0，商品式给dY=(dG-c dT)/(1-c)>0。供币适应以固定P为条件；v2将CF_r0限制到一阶约束。",
+      "newExamActuallyReadInFull": true,
+      "oldCompleteProofAndRubricByteIdentityVerified": true,
+      "wholeNewAnswerForbiddenBackendScriptsSlashOrEmptySections": 0,
+      "v2ChangedScopeRevisited": true
+    }
+  ],
+  "coveredFields": [
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-macro-4:scope-1/answerMarkdown",
+      "oldValueSHA256": "1664436e4bb3040b72fc7b0ee3a8b109199f65eed342074940234ae4aacbc23d",
+      "valueSHA256": "d7e17def95a99d616567bc45cd868338646e7e21008a26241f28f8fb14d2d2c9",
+      "resultConsistent": true,
+      "basis": "同维度核共同的持币/资产选择、凯恩斯当期收入与投机名义利率、弗里德曼永久收入与相对回报；函数稳定未偷换为固定余额或速度。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-macro-4:scope-2/answerMarkdown",
+      "oldValueSHA256": "d1a450b45d995b3c5c98e0f5a1856bc5f25fd18fb7475b4ddfe2f26e0340dc63",
+      "valueSHA256": "f6c4a0e21913320319ae6ab7b0e0ec38686cea9d572f0f1cf72820edff0d1ec8",
+      "resultConsistent": true,
+      "basis": "MV=PY只按定义为恒等式；固定V和实物决定Y是数量论因果结论的另加条件。比例需求特例V=1/k正确，新数量论一般需求不强称速度常数。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-1:scope-1/answerMarkdown",
+      "oldValueSHA256": "ebd7c8790311c7b93eb35de03bf0941d91031c9dcd64956be1cdbd7a9e1b5390",
+      "valueSHA256": "738df2b02ff3aabf093b1860e78e23a399ffb90d5b3814332f5f452a740036fb",
+      "resultConsistent": true,
+      "basis": "固定I0、G、T且0<c<1时ΔY=ΔCbar/(1-c)，ΔC=ΔY，所以国民及私人储蓄均不变；固定收入意愿变化与收入反馈恰抵消。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-1:scope-2/answerMarkdown",
+      "oldValueSHA256": "4c9f15367f84ea3b23d7b3cc3467316bdc59902f5cc81354abccd96754353173",
+      "valueSHA256": "4618cb952b94555af4dcbfea58dd1f2914fc26600a6c49ee8de55b0aae3c4746",
+      "resultConsistent": true,
+      "basis": "消费意愿下降先减计划需求再减产出；固定投资使实现储蓄不增，意愿与实现的反差解释悖论，未扩为长期节俭必有害。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-1:scope-3/answerMarkdown",
+      "oldValueSHA256": "77427f3e25265856792e33b614c7b6875b47f7ed1d3792a62669f44885994653",
+      "valueSHA256": "615072c7af37df69f01ebbbc3a6a27ce1b6afe9a6777a39f463136d19e6c04c4",
+      "resultConsistent": true,
+      "basis": "古典Y固定且I_r<0，dS=-dCbar>0令I_r dr=-dCbar，利率下降投资上升；一般S_r变体(S_r-I_r)dr=dCbar符号也正确。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-1/answerMarkdown",
+      "oldValueSHA256": "2c477363c13e6197d0de5c5701a98c3469458b4f43abb5a1cf3fe8a65fef3b7e",
+      "valueSHA256": "7e6f91b12d29972f3b5f2e307b8fa683e5e54a4e686174ea52019de5126a7971",
+      "resultConsistent": true,
+      "basis": "世界S_r>=0/I_r<0下投资需求右移或储蓄左移提高真实世界利率；短期货币渠道在v2实际给定通常IS—LM、价格粘性和固定预期通胀，不把小国冲击当世界决定。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-2/answerMarkdown",
+      "oldValueSHA256": "25062918408d2da95e19557bca480ef8c1a14730bf9bad5c801d2cb729b40479",
+      "valueSHA256": "e8c56834b90ba1fd71ec58c08f8a81c54a1f05f678e9745cb1fcea654a909655",
+      "resultConsistent": true,
+      "basis": "浮动制固定实际余额，L_r<0/L_Y>0给dY=-L_r/L_Y dr*>0；商品式dNX=(1-c)dY-I_r dr*>0，再由NX_e<0得de<0。投资下降与货币需求下降两渠道俱全。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-3/answerMarkdown",
+      "oldValueSHA256": "f5f4e36a2e8affa48c9331ab489aabb9bdab014c293e567a114d132557e6a5be",
+      "valueSHA256": "d7cc7e35439359e56b591a44872dc82145cf336aa8527d7686c1cf88da7ea0f8",
+      "resultConsistent": true,
+      "basis": "固定e且P/P*不变使原NX函数不变；(1-c)dY=I_r dr*<0，因此收入下降，L_r dr*+L_Y dY<0要求实际供币收缩，没有偷添进口随Y。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-1:scope-1/answerMarkdown",
+      "oldValueSHA256": "b7009d383c043453a8b5de0b7bb5756df047b62ed849787a4a94658a77034430",
+      "valueSHA256": "9341196a499fbc411c62966a2e1e8a19a01abec5e29a8d601be41a7bcf8c4769",
+      "resultConsistent": true,
+      "basis": "普通年度倍率1.10/1.04给3/52=5.769230769...%，与连续率6%及普通年度一阶近似分开；乘回1.04恢复1.10。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-1:scope-2/answerMarkdown",
+      "oldValueSHA256": "5897b933a41ad1203aa105d767f0fe168a84372b4e850705e632b3e32ca38fc6",
+      "valueSHA256": "9ecce63523bbb8892e401b00bbd4d2bbfd52394c10e34970f5b681ed131d7af1",
+      "resultConsistent": true,
+      "basis": "同一期正域下V=PY/M=Y/(M/P)=1/k，回验Vk=1；持币比例越高周转越低，未漏掉收入因子。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-1:scope-3/answerMarkdown",
+      "oldValueSHA256": "39044959b4d3a2f3903928f4e10c0b6e197eb7e737eba20f0e19609a1079c6cf",
+      "valueSHA256": "f103c400008ce84723a24f1466394d8f630af65521d85be0682e88292dd57338",
+      "resultConsistent": true,
+      "basis": "速度新增长条件明确替代固定k；普通年度π=1.10(1+theta)/1.04-1，k倍率1/(1+theta)、增幅-theta/(1+theta)正确；连续率0.06+theta并以theta0还原。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-1/answerMarkdown",
+      "oldValueSHA256": "8de44a02295fcf8ea6c45e79a6321f03cd69e1d943a8874d175a822fee99facf",
+      "valueSHA256": "e0cac6014ce3420933293f561720722ef4fd32c45ac9a2436ea6458d2f68a545",
+      "resultConsistent": true,
+      "basis": "仅利率渠道且始终陷阱时i固定令需求Y不随P，dY/dP=0；横Y纵P故局部AD垂直，未把dP/dY写0，保留离开陷阱及额外财富渠道边界。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/answerMarkdown",
+      "oldValueSHA256": "008579d3e40ea692aae7672baacc8555f584efe4aa247f06adcc631ed5d93866",
+      "valueSHA256": "c958ec93dca7395aae04c7a1c1f6c158577dc14a9576da351ecef2bd464db290",
+      "resultConsistent": true,
+      "basis": "完全弹性价格不自行指定闭合。陷阱垂直需求与古典垂直供给仅Yd=Ybar时同时清算；不等时不凭空取min；通常斜AD与配给机制均作为另加解释。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-3:scope-1/answerMarkdown",
+      "oldValueSHA256": "a037398dc4303a22d9b08bc3ccf506cadaf6324bbd4a1d873766786f9862997c",
+      "valueSHA256": "6b742e565090b531f74b47357519aa498500567f7295a920b00c5dda846a06c0",
+      "resultConsistent": true,
+      "basis": "由U流量得u_next=s+(1-s-f)u；固定点s/(s+f)，偏差倍率1-s-f，0<s+f<2收敛，sum1一步、sum0任意固定、s=f=1二周期均正确。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-4:scope-1/answerMarkdown",
+      "oldValueSHA256": "3a0ca35062953dda544084d784fe6e0b326abfee540adc1d605ad10315904df1",
+      "valueSHA256": "df6a0d58acde9e844ac486506b502cf0bb61b11f405c2d4a94b82e2688200909",
+      "resultConsistent": true,
+      "basis": "对数价格式移项后同减已知P_lag，得到通胀缺口=产出缺口/a；外加绝对缺口奥肯式给-κ/a失业缺口。v2明示u与自然率，未凭空加供给冲击。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-5:scope-1/answerMarkdown",
+      "oldValueSHA256": "22501209d12189a87cc16636bc2977b57c67b7a3e1981b45148dc9c032d50f16",
+      "valueSHA256": "c3c933300e5bfc3bf5f3d8cf8b09cdf275e0f07c7a494fcebd214842cc3da93e",
+      "resultConsistent": true,
+      "basis": "TC=W+RY在零息/确定寿命/无遗赠/可借贷平滑条件下给APC=W/(TY)+R/T；W>0短期APC降且MPC<APC，截面需W/Y条件，长期需财富收入比及年龄结构近稳。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-1:scope-1/answerMarkdown",
+      "oldValueSHA256": "3cf73698135d34e23dae0156235fae5b89ac6a014faab59331a91c75333570e8",
+      "valueSHA256": "4116f1d719c71b9facf546cf49ee4b1e86c8fa8af795e90e5bfdc01d8800e451",
+      "resultConsistent": true,
+      "basis": "预定价一般含aE产出缺口，取期望缺口0才成EP；对数价格聚合移项给AS系数s_p/((1-s_p)a)。s_p0与1回聚合原式处理，不除零。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-1/answerMarkdown",
+      "oldValueSHA256": "fedf5aa47adb04bcf1da9c1547e993cb517bd8b14719e9983864ec35ed32579c",
+      "valueSHA256": "ca8efeca7c12af1e117bdc64a12065b8876051604f7276b15857a362b24665ea",
+      "resultConsistent": true,
+      "basis": "实需增幅一般为sqrt1.10/(1+g_i)-1，i未知无唯一数值；i固定普通年度4.880884817...%，连续率口径才5%；将需求当实际余额另需M=Md。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-2/answerMarkdown",
+      "oldValueSHA256": "4e56dd1050f44efe3f92f0e6217ab0a41cae5f59e8554e5390eaaf97119779c5",
+      "valueSHA256": "4be83a1e39b4785d5525746a6639376f2b05c8fac31226df9ffbb57b721a85e0",
+      "resultConsistent": true,
+      "basis": "货币清算下V=Y/(Md/P)=i lambda sqrtY，乘回余额得Y；原需求在i0奇异，不能从化简式外推有效零速度。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-3/answerMarkdown",
+      "oldValueSHA256": "25baa58e4b08f4bdc6e89c143d5060828e5627cc8f3e46045e8500d6829cd2a4",
+      "valueSHA256": "60dd8bebb45ee39b6327ba49b9e5bee32b01a0ab64859b89c2c670da1c5923c3",
+      "resultConsistent": true,
+      "basis": "固定i,Y时∂V/∂lambda=i sqrtY>0且倍率随lambda；时间常数与跨情景参数比较不冲突。总微分含di/i和半dY/Y，未无条件判总方向。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-macro-2:scope-1/answerMarkdown",
+      "oldValueSHA256": "bb9c3830de7fd2ebc2a97fb400a3f5524044becbef2093cdd293c390ccb49cc2",
+      "valueSHA256": "4d4b7f6393ee4471a69009e2b07866b2453177604d12c9ec5e68ebab91255219",
+      "resultConsistent": true,
+      "basis": "联立a dY=b dr与h di+l dY=0、di=dr+dEpi。q=bl/h>0得dr/dEpi=-a/(a+q)，di/dEpi=q/(a+q)，预期通胀下降令r升i降Y降，幅度判断正确。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-macro-3:scope-1/answerMarkdown",
+      "oldValueSHA256": "7a9bc28c8cf7e7d9b8107b1aebc121a3ef05f84b6f418963bb5df036f13579e2",
+      "valueSHA256": "eade9a3593496c87e2b5765fcaa1bda9b35455d6b115365dc552dd92305569c8",
+      "resultConsistent": true,
+      "basis": "固定Y0,e0,T,P并降息使ΔI、ΔCF正；贸易外移ΔCF、财政ΔG=-ΔI-ΔCF、M1=P L(i1,Y0)共同回验三市场。v2定义c，税收局部式与L_i正/零一阶分支均有条件。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-2:scope-1/answerMarkdown",
+      "oldValueSHA256": "d1c6d2b7435f3cb397210114a2ff9fa38f9f45fc936ca5da5ae5ef4fd1becb13",
+      "valueSHA256": "a15b703c90d05bbafc460d643ac123c6049df83fab16c7231fbb01e0eef81579",
+      "resultConsistent": true,
+      "basis": "固定i与dG=dT同代给(1-c)dY=(1-c)dG，故dY=dG、可支配收入和消费不变；v2仅要求实际余额d(M/P)=L_YdG>0，没有另固定P却硬推名义M。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-2:scope-2/answerMarkdown",
+      "oldValueSHA256": "65b95a4d418a388772f8e978e53486cdbf1100c2b7b981f3ca52279b09f692db",
+      "valueSHA256": "0286d334c2b02a9a49459ef7b94c9e94ca80119103329b86d19eb01f6c907926",
+      "resultConsistent": true,
+      "basis": "另固定M和P时，联立两市场得平衡预算乘数(1-c)/(1-c+bl/h)在0与1之间、i升I降；未固定M只给一般响应式，保持仅P固定不足以唯一判断。"
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-4:scope-1/answerMarkdown",
+      "oldValueSHA256": "b18c28e0438197ed733d473ac704e457f53af138162f3a021fdef3b33e65f787",
+      "valueSHA256": "4461f15353472a3aa785db200893ecd0c898f0bbeb927440dda7f9b2978922c1",
+      "resultConsistent": true,
+      "basis": "按实际守汇率承诺de0闭合，未移NX先给dNX0；CF_r非零使dr0，商品式给dY=(dG-c dT)/(1-c)>0。供币适应以固定P为条件；v2将CF_r0限制到一阶约束。"
+    }
+  ],
+  "closedInitialFindings": [
+    {
+      "id": "M01",
+      "scope": "index-2020-macro-2:scope-1",
+      "closure": "世界货币紧缩渠道原写须给预期条件而未实际给出；v2明示通常斜率、价格粘性、预期通胀固定及名义/实际利率。",
+      "resolved": true
+    },
+    {
+      "id": "M02",
+      "scope": "index-2025-macro-3:scope-1",
+      "closure": "税收局部公式使用c而未定义；v2明确c=Cprime(Y0-T)及常规域，并将L_i=0结论限定一阶。",
+      "resolved": true
+    },
+    {
+      "id": "M03",
+      "scope": "index-2026-macro-2:scope-1",
+      "closure": "固定i未另外固定P，只必需实际余额适应；v2不再无条件说名义货币供给须变。",
+      "resolved": true
+    },
+    {
+      "id": "M04",
+      "scope": "index-2026-macro-4:scope-1",
+      "closure": "CF_r=0不足以从一阶关系锁dr，不能泛称函数水平绝不可能唯一；v2限定一阶并保另核函数/反馈。",
+      "resolved": true
+    }
+  ],
+  "v2DefinitionImprovements": [
+    "index-2021-macro-4:scope-1明确u_t/u_t^n",
+    "index-2022-macro-1:scope-1明确对数价格"
+  ],
+  "exactVersionDelta": {
+    "changedScopes": [
+      "index-2020-macro-2:scope-1",
+      "index-2021-macro-4:scope-1",
+      "index-2022-macro-1:scope-1",
+      "index-2025-macro-3:scope-1",
+      "index-2026-macro-2:scope-1",
+      "index-2026-macro-4:scope-1"
+    ],
+    "unchangedExactCandidateAnswerFields": 19,
+    "priorCandidateFile": "/tmp/831-r13-review/b2-macro/v1/candidate.json",
+    "priorCandidateSHA256": "53f82c699c26232d1b71f03ba92b6686b7a0336caa9728697b4429002d206fe4",
+    "priorPatchSHA256": "393e439e4976bf9dd346c8897ffce64adb41965fb87253e4ea364f2954c4c09f",
+    "firstFindingsFile": "/tmp/831-r13-review/b2-macro/v1/initial-content-findings.json",
+    "firstFindingsSHA256": "8828eb6bb69ea4174612d344865cffef75ceffca589101d100c564755fd18d29",
+    "priorPatchAdopted": false
+  },
+  "independentNumericChecks": {
+    "ordinaryAnnualInflationFraction": "3/52",
+    "ordinaryAnnualInflationPercent": 5.769230769230771,
+    "fixedInterestRealMoneyGrowthPercent": 4.880884817015163,
+    "roundingsRetained": [
+      "5.7692%",
+      "4.8809%"
+    ],
+    "otherCalculations": "线性比较静态、两状态递推、定价聚合等逐题代数链见perScopeReviews，不冒重算旧全文。"
+  },
+  "formatAndPreservation": {
+    "fields": 25,
+    "displayLineCounts": [
+      7,
+      7,
+      7,
+      6,
+      7,
+      6,
+      6,
+      6,
+      6,
+      5,
+      6,
+      5,
+      6,
+      7,
+      7,
+      7,
+      7,
+      6,
+      5,
+      6,
+      6,
+      8,
+      6,
+      6,
+      7
+    ],
+    "allNewExamSectionsFiveToEightExplicitMarkdownLines": true,
+    "all25NewValuesOnlyPrependExamAndRenameOneOldTitle": true,
+    "oldCompleteProofAllBytesOtherwisePreserved": true,
+    "all25OriginalRubricTailsExactBytes": true,
+    "wholeNewAnswerBackendWords": 0,
+    "wholeNewAnswerUnicodeScripts": 0,
+    "wholeNewAnswerSlashCharacters": 0,
+    "wholeNewAnswerEmptySections": 0,
+    "newExamFillerJudgment": "每题新增行均对实际所求、推导、结论或必要成立条件有作用；无空泛自称已核/交付说明。"
+  },
+  "sourceBoundary": "以仓库原登记givenConditions/scopeConditions/completeTask/outputs及必要R12读题解释核对；没有冒称本次重新视觉核原始扫描页。图形含义按题目所求核坐标/形状，新考场版未创建图文件或声称已实际展示。",
+  "installationBoundary": "尚须主控把投影副本逐字同步并实提取/准入回放；本报告精确绑定候选v2，非安装后读回。未改正式树、旧签单、规则摘要或课堂事实。"
+}

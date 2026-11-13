@@ -1,0 +1,52 @@
+--- frozen-v1/一键改稿.py
++++ final-v2/一键改稿.py
+@@ -86,6 +86,12 @@
+ def names(root, extra=()):
+     listed = git(root, 'ls-files', '--cached', '--others', '--exclude-standard', '-z').decode('utf-8').split('\0')
+     return sorted({relative(f) for f in listed if f} | {relative(f) for f in extra})
++
++
++def ignored_names(root):
++    # 仅worker隔离树调用；不扫描或复制真实根的ignored缓存。
++    listed = git(root, 'ls-files', '--others', '--ignored', '--exclude-standard', '-z').decode('utf-8').split('\0')
++    return {relative(f) for f in listed if f}
+ 
+ 
+ def snapshot(root, extra=()):
+@@ -339,7 +345,10 @@
+     acceptance = load_module(stage, tools['acceptance']['file'], 'r13_reviewed_acceptance')
+     old_protected = {f: acceptance.protected_spans(source(stage, f).read_bytes())
+                      for f in bundle['publishPaths'] if before.get(f) and f.endswith('.json')}
++    initial_ignored = ignored_names(stage)
+     def checkpoint():
++        unapproved_ignored = ignored_names(stage) - initial_ignored - set(bundle['publishPaths'])
++        need(not unapproved_ignored, '隔离工具新增未批准ignored产物：' + ', '.join(sorted(unapproved_ignored)))
+         guard_immutable(stage, immutable)
+         return protected_check(stage, before, frozen, acceptance, old_protected, bundle['publishPaths'])
+     for i, ref in enumerate(bundle['patches'], 1):
+--- frozen-v1/说明.md
++++ final-v2/说明.md
+@@ -41,7 +41,7 @@
+ }
+ ```
+ 
+-可选 `originalTermReview` 是与只读验收模块相同格式的原题原词精确审单ref。所有ref恰有`file/sha256`两键。`publishPaths`与`preconditions`键集合必须完全相同，不接受目录或通配符。任何原工具连带修改出清单外文件，隔离阶段即失败，不能偷偷扩大采用范围。原工具自动生成的补丁伴随pairs若要保留，也必须列入允许产出路径；用于propagate的输入pairs须预先精确审定并存在。
++可选 `originalTermReview` 是与只读验收模块相同格式的原题原词精确审单ref。所有ref恰有`file/sha256`两键。`publishPaths`与`preconditions`键集合必须完全相同，不接受目录或通配符。Git可见文件及显式输入/发布路径构成快照与CAS覆盖范围，不宣称覆盖真实根的全部ignored缓存。原工具连带修改该范围内清单外文件时，隔离阶段即失败；worker另逐检查点核对隔离树ignored路径集合，拒绝命令前集合及显式publishPaths以外的新增ignored产物，不能让未列入发布清单的隔离依赖混过验收。原工具自动生成的补丁伴随pairs若要保留，也必须列入允许产出路径；用于propagate的输入pairs须预先精确审定并存在。
+ 
+ 非作者输入审单：
+ 
+@@ -60,12 +60,12 @@
+ ## 执行与回滚
+ 
+ 1. 主入口按原`协作同步.py.lock_at/mine`核对当前提交和本检出凭据；actor只能GPT，Claude持权就失败，不takeover。所有Git读取设置`GIT_OPTIONAL_LOCKS=0`。本地`.git/r13-oneclick.lock`只用于互斥，不产生授课权。
+-2. 在新外置目录内创建独立Git clone，保实际当前脏稿、未跟踪输入和文件模式；不复制真实`.git/index`、授课令牌或原Git缓存。真实根及其原索引/令牌保持不动。
++2. 在新外置目录内创建独立Git clone，保Git可见及显式列入的实际当前脏稿、未跟踪输入和文件模式；真实根未显式列入的ignored缓存不扫描、不复制；不复制真实`.git/index`、授课令牌或原Git缓存。真实根及其原索引/令牌保持不动。
+ 3. 主入口通过一次性管道启动新clone中的相对`一键改稿.py`入口。worker在创建任何输出目录前验证父PID、原根/clone身份、入口/bundle/context指纹、专用输出路径和clone无授课令牌。它只有隔离执行链，没有真实根发布/授课权写入调用；直接调用无有效上下文会拒绝。这是内部隔离执行能力，不是伪造课堂授权。
+ 4. worker依次执行原R12 `apply`、`propagate`、`rebind`、`admit`、一次原`verify`，再实际全30天学生字段提取/扫描、精确数值审单绑定、原引用核对及完整失配位置、原保真与接续核验。没有调用旧历史安装器或`fixrt`。扫描只在runner内将原B1指定套话取去末尾`。；;`后的语干，避免分号或无句号漏检；B1原文件与旧签字不改。
+ 5. `admit`沿B1已审保史方式：旧`baseIdHistory`取命令前当前值，不取HEAD覆盖脏稿；原admit产生新`baseId`，现有历史恢复后逐值和原JSON片段字节断言。真实新基线过渡写新的外置回执，未默默丢弃本次事实。
+ 6. 每个修改阶段检查全部原禁止文件及原保护片段，冻结7源原字节不动；工具、补丁、审单、入口等精确输入始终不可被流水线修改。3546使用强基线schema和已审原verify在union键集逐list零差分证明，不重复replay，不宣称采集raw after。
+-7. 工具链任一步失败时，真实工作树尚未回写。全部通过后，主入口再比对命令前真实工作树、HEAD、索引和凭据，才按显式清单逐文件CAS回写。发布后检查和成功回执落盘也在同一回滚范围内。
++7. 工具链任一步失败时，真实工作树尚未回写。全部通过后，主入口再比对命令前快照覆盖的真实工作树、HEAD、索引和凭据，才按显式清单逐文件CAS回写。发布后检查和成功回执落盘也在同一回滚范围内。
+ 8. 发布失败只恢复当前仍等于本命令产物的文件，保命令前原字节/模式；不reset/clean、不恢复到HEAD、不覆盖未知并发内容。未知变化会保留、旧原件保存在外置`preimages/`并在`rollback.json`列冲突，不能称“完全回滚”。自己的未最终成功回执会撤为`aborted-success-*`证据，再生成失败入口；未知外置产物不覆盖。
+ 
+ 成功回执明确记相对入口已在新clone执行、未复制凭据、没有提交/推送。主控仍须亲核并用原协作保存流程发布/释放。该事务不代替原题数学实审或正常课堂准入。
