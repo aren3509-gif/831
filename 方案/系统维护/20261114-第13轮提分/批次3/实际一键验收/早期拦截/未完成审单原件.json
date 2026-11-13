@@ -1,0 +1,930 @@
+{
+  "schemaVersion": "831-r13-b3-oneclick-exact-bundle-review-v1",
+  "at": "2026-11-13T22:28:46+00:00",
+  "passed": false,
+  "nonAuthor": true,
+  "errors": [
+    {
+      "name": "27源存在、26after差额仅INSTALL自身",
+      "detail": null
+    }
+  ],
+  "bundleSHA256": "dbb74acf022e55351eb88af1ca5421db0477acf7593c9c683b02b928ebbab499",
+  "runnerSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+  "reviewedPatchSHA256s": [
+    "dbb74acf022e55351eb88af1ca5421db0477acf7593c9c683b02b928ebbab499"
+  ],
+  "reviewer": "/root/r13_acceptance_review",
+  "baseCommit": "9fa33f8ae644fa4270f3d41964340535ff53b4e0",
+  "scope": "仅B3精确接线与既有源签完整性；不重算旧数学、不执行新查询或整批验收。",
+  "checks": [
+    {
+      "name": "bundle/runner/base/actor精确",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "全部12流水线ref源SHA精确",
+      "passed": true,
+      "detail": [
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+          "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+          "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+          "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/课堂执行/核验R12当前接续.py",
+          "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "手机仓库核验.py",
+          "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "协作同步.py",
+          "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+          "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/补丁/当前维护版本指针.json",
+          "sha256": "760675eda005d5075471ae11293a570eeff457c179563e717e8fab198fb424f2",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/封签说明.json",
+          "sha256": "31d3f6e2b4b946df23d8bb789630d9af9ce0b9213ca68a0c969b02cfd55e5653",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/改前回放.json",
+          "sha256": "7db15821ab2b665d63b2e563b23c1a39010befa7bc1067583975aa28b502d470",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+          "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+          "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8",
+          "rootExact": true,
+          "prepExact": true
+        }
+      ]
+    },
+    {
+      "name": "仅1metadata补丁且无传播",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "4pub/precondition集合及当前SHA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "发布仅4个维护元数据且无授课/摘要/活记录",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "metadata单叶原值/新值与真实树精确",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "6current证据schema/base/ref精确",
+      "passed": true,
+      "detail": [
+        {
+          "name": "adoptedPatches",
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/采用补丁清单.json",
+          "sha256": "8c357055a6e57f2b3f1752c8757f58a582a2b8a3924621ac3173057bfec25615",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "name": "independentReviewSummary",
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/内容非作者审查汇总.json",
+          "sha256": "3f655824197452bd2172736153c51fa124a1a17eb0792891b85984715b6e8018",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "name": "migration",
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/引用迁移证明.json",
+          "sha256": "96399d198cdb57e46027ff48961885b19f034cb2f961cd4055ea0a9593270671",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "name": "preservation",
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/保真核验.json",
+          "sha256": "e5b5cd4d485677d1c41053f62f73fb4fe341f84d7890285a565cbe685fd1b622",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "name": "fullReadback",
+          "file": "方案/系统维护/20261114-第13轮提分/批次3/装后核验.json",
+          "sha256": "34838927d533c82637e85d49c4ca088bbd7e9a3caef10103075ea5aa5c75129a",
+          "rootExact": true,
+          "prepExact": true
+        },
+        {
+          "name": "week1Materials",
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/第一周材料静态核验.json",
+          "sha256": "957686d2842fad77aa26397a6d8d703f46424b6590ca6f3e28716a2e1e76acf5",
+          "rootExact": true,
+          "prepExact": true
+        }
+      ]
+    },
+    {
+      "name": "2采用与原非作者签链闭合",
+      "passed": true,
+      "detail": [
+        {
+          "sha256": "989d929db165091d098daf61f97c21e1f09483578a684f78e94fb28bc2e7d1a2",
+          "ref": {
+            "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/教师执行说明非作者.json",
+            "sha256": "80ce046734d8cb8855b135737372950d4752f91874e46f4c2d8b394ccdcf6a42"
+          },
+          "exact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "bound": true
+        },
+        {
+          "sha256": "760675eda005d5075471ae11293a570eeff457c179563e717e8fab198fb424f2",
+          "ref": {
+            "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/当前维护版本指针非作者.json",
+            "sha256": "0a095f7caf14617bbdcd443b8f2fe2bff3a4105b3d8b5028f28a37cabf560589"
+          },
+          "exact": true,
+          "passed": true,
+          "nonAuthor": true,
+          "errorsEmpty": true,
+          "bound": true
+        }
+      ]
+    },
+    {
+      "name": "989d教师说明为已审原字节",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "安装最新阶段为隔离准备且26after吻合",
+      "passed": true,
+      "detail": {
+        "afterCount": 26,
+        "bad": [],
+        "note": "本批原始隔离准备回放；原stages保留，真实采用以最终一键与远端读回为准"
+      }
+    },
+    {
+      "name": "INSTALL自身不自引用且Root与Prep原件同字节",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "27源存在、26after差额仅INSTALL自身",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "当前gate6refs/元字段与封签对应",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "不钉bundle/审单/live基准及活记录",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Root至Prep差分恰4pub",
+      "passed": true,
+      "detail": {
+        "delta": [
+          "831-base-manifest.json",
+          "当前版本.json",
+          "手机删除记录.json",
+          "方案/课堂执行/R5当前升级准入.json"
+        ],
+        "rootOnlyInputs": [],
+        "prepOnly": []
+      }
+    },
+    {
+      "name": "数学/登记/配置/runtime/9学习/7源不变",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "既有准备3546零diff/11保真全过",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "新改前基线3546双角色强schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "B2数值52/slash374仅精确原件复用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "真实Prep当前接续24全部通过",
+      "passed": true,
+      "detail": {
+        "checks": 24,
+        "sourceRefs": 6258,
+        "day": 1,
+        "pending": 68
+      }
+    },
+    {
+      "name": "真实Prep接续26安装after核对计数一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "只读观察输入起止不漂移",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "observedFiles": 125,
+  "sourceObservationHashes": [
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/流水线输入.json",
+      "sha256": "dbb74acf022e55351eb88af1ca5421db0477acf7593c9c683b02b928ebbab499"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/工具/一键改稿.py",
+      "sha256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+      "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+      "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/补丁/当前维护版本指针.json",
+      "sha256": "760675eda005d5075471ae11293a570eeff457c179563e717e8fab198fb424f2"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/补丁/当前维护版本指针.json",
+      "sha256": "760675eda005d5075471ae11293a570eeff457c179563e717e8fab198fb424f2"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/封签说明.json",
+      "sha256": "31d3f6e2b4b946df23d8bb789630d9af9ce0b9213ca68a0c969b02cfd55e5653"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/封签说明.json",
+      "sha256": "31d3f6e2b4b946df23d8bb789630d9af9ce0b9213ca68a0c969b02cfd55e5653"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/改前回放.json",
+      "sha256": "7db15821ab2b665d63b2e563b23c1a39010befa7bc1067583975aa28b502d470"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/改前回放.json",
+      "sha256": "7db15821ab2b665d63b2e563b23c1a39010befa7bc1067583975aa28b502d470"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+      "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+      "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+      "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+      "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "当前版本.json",
+      "sha256": "444ee0e803955e3c463ae82f66191d5d3cac97f6a5b87aafe699aee84a3544b5"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/课堂执行/R5当前升级准入.json",
+      "sha256": "06fd3134fd802fbd9ce96bdebdc40993231ab51a2b1840d4a0a6bdf2508cb1b5"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "831-base-manifest.json",
+      "sha256": "ebdbe5cf18981918605e84a0b0479c5ea11c094ba50f8b34dbad52287a5f1e8a"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "手机删除记录.json",
+      "sha256": "2b51d4c52bb0316a04953b5b37d1898c560790ed4298bbc78cb696cbe005bb3e"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "当前版本.json",
+      "sha256": "766abb4e76b789f9e903b03fa82f538b51995443ea239aae837bc0057aab46ae"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/接续证据.json",
+      "sha256": "56c9b259321dd9690d8d99e0ac723aa7f7f3f6ec50d40d9fa21b21e9f1405a9f"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/采用补丁清单.json",
+      "sha256": "8c357055a6e57f2b3f1752c8757f58a582a2b8a3924621ac3173057bfec25615"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/内容非作者审查汇总.json",
+      "sha256": "3f655824197452bd2172736153c51fa124a1a17eb0792891b85984715b6e8018"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/采用补丁清单.json",
+      "sha256": "8c357055a6e57f2b3f1752c8757f58a582a2b8a3924621ac3173057bfec25615"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/内容非作者审查汇总.json",
+      "sha256": "3f655824197452bd2172736153c51fa124a1a17eb0792891b85984715b6e8018"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/引用迁移证明.json",
+      "sha256": "96399d198cdb57e46027ff48961885b19f034cb2f961cd4055ea0a9593270671"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/引用迁移证明.json",
+      "sha256": "96399d198cdb57e46027ff48961885b19f034cb2f961cd4055ea0a9593270671"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/保真核验.json",
+      "sha256": "e5b5cd4d485677d1c41053f62f73fb4fe341f84d7890285a565cbe685fd1b622"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/保真核验.json",
+      "sha256": "e5b5cd4d485677d1c41053f62f73fb4fe341f84d7890285a565cbe685fd1b622"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/装后核验.json",
+      "sha256": "34838927d533c82637e85d49c4ca088bbd7e9a3caef10103075ea5aa5c75129a"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/装后核验.json",
+      "sha256": "34838927d533c82637e85d49c4ca088bbd7e9a3caef10103075ea5aa5c75129a"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次2/第一周材料静态核验.json",
+      "sha256": "957686d2842fad77aa26397a6d8d703f46424b6590ca6f3e28716a2e1e76acf5"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次2/第一周材料静态核验.json",
+      "sha256": "957686d2842fad77aa26397a6d8d703f46424b6590ca6f3e28716a2e1e76acf5"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/教师执行说明非作者.json",
+      "sha256": "80ce046734d8cb8855b135737372950d4752f91874e46f4c2d8b394ccdcf6a42"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/当前维护版本指针非作者.json",
+      "sha256": "0a095f7caf14617bbdcd443b8f2fe2bff3a4105b3d8b5028f28a37cabf560589"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/课堂执行/第13轮开头练与周限时练执行.md",
+      "sha256": "989d929db165091d098daf61f97c21e1f09483578a684f78e94fb28bc2e7d1a2"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261112-第12轮方法主干/R12装入记录.json",
+      "sha256": "f12f562ae41b22f61141d2e052f73c52f5fdd483f606e29b38fc98d0823f0c74"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/README.md",
+      "sha256": "c927e1f4728f3c3ea6021d43e530b7ffc4aa7fe8e5e5ec8f2a791fcd52109110"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/发送核查原始输出.json",
+      "sha256": "b28423d876636b7a105be2decac09b9d7c758e41a26153c4a5b99db89d8daa96"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/实际查询独立复现.json",
+      "sha256": "1e7dbf1c49ac7ee104dcd6190ac77f96eac5a46f2781635f22deb3ca871ab185"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/当前维护版本指针非作者.json",
+      "sha256": "0a095f7caf14617bbdcd443b8f2fe2bff3a4105b3d8b5028f28a37cabf560589"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/教师执行说明非作者.json",
+      "sha256": "80ce046734d8cb8855b135737372950d4752f91874e46f4c2d8b394ccdcf6a42"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/接续证据.json",
+      "sha256": "56c9b259321dd9690d8d99e0ac723aa7f7f3f6ec50d40d9fa21b21e9f1405a9f"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/现役活动与时限依据.json",
+      "sha256": "f9b86fb96527645e4cb5a0274ba98c744db706bfda2c2900550775d7abbe02f7"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/gate-source-excerpts.txt",
+      "sha256": "9d86e4be2f58339468a0dfcd01e4fc29a2fbce1a47f2718249e509c255bb2b25"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/r10-source-excerpts.txt",
+      "sha256": "7061a18049c63dfed40b6f88a53bf74fa8f2d2470c70d635576c2960e4a9f594"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/r11-source-excerpts.txt",
+      "sha256": "4cf4055da7e3b07ca4435acbb98747361102f0e9384cb2bb0b628d8841c7147a"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/r8-source-excerpts.txt",
+      "sha256": "fe2bc983371e2a6e10af3f214ad4d4b804e59a6531712b6d8d872a11a48e937f"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/recovery-source-excerpts.txt",
+      "sha256": "32140e137f7fed0a936cdaf23de6e30e303286f2d44b11ff95b5692d76a8f650"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/source-provenance.json",
+      "sha256": "d45cb11c636d92fcdf1e5f434d01cd22d36f1064be185c753017191ddbfd86b4"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/实际发布字段.json",
+      "sha256": "98bbe24b508ed7099b95097b6cf41ae31ed09186419ef6712bf8fa46dbc91ed5"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/引用HEAD.json",
+      "sha256": "fe72f7cf2050a00a838d027c6ab99db322d8660c0ab054376954006fed639d53"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/引用当前.json",
+      "sha256": "c361fa3baf261441cd232fcee204680d7dfd37d6fab661d7fd841500c3abfeee"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/课堂执行/第13轮开头练与周限时练执行.md",
+      "sha256": "989d929db165091d098daf61f97c21e1f09483578a684f78e94fb28bc2e7d1a2"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261112-第12轮方法主干/R12装入记录.json",
+      "sha256": "f12f562ae41b22f61141d2e052f73c52f5fdd483f606e29b38fc98d0823f0c74"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/gate-source-excerpts.txt",
+      "sha256": "9d86e4be2f58339468a0dfcd01e4fc29a2fbce1a47f2718249e509c255bb2b25"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/r10-source-excerpts.txt",
+      "sha256": "7061a18049c63dfed40b6f88a53bf74fa8f2d2470c70d635576c2960e4a9f594"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/现役活动与时限依据.json",
+      "sha256": "f9b86fb96527645e4cb5a0274ba98c744db706bfda2c2900550775d7abbe02f7"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/实际发布字段.json",
+      "sha256": "98bbe24b508ed7099b95097b6cf41ae31ed09186419ef6712bf8fa46dbc91ed5"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/审查/实际查询独立复现.json",
+      "sha256": "1e7dbf1c49ac7ee104dcd6190ac77f96eac5a46f2781635f22deb3ca871ab185"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/引用当前.json",
+      "sha256": "c361fa3baf261441cd232fcee204680d7dfd37d6fab661d7fd841500c3abfeee"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/引用HEAD.json",
+      "sha256": "fe72f7cf2050a00a838d027c6ab99db322d8660c0ab054376954006fed639d53"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/r8-source-excerpts.txt",
+      "sha256": "fe2bc983371e2a6e10af3f214ad4d4b804e59a6531712b6d8d872a11a48e937f"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/recovery-source-excerpts.txt",
+      "sha256": "32140e137f7fed0a936cdaf23de6e30e303286f2d44b11ff95b5692d76a8f650"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/r11-source-excerpts.txt",
+      "sha256": "4cf4055da7e3b07ca4435acbb98747361102f0e9384cb2bb0b628d8841c7147a"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/发送核查原始输出.json",
+      "sha256": "b28423d876636b7a105be2decac09b9d7c758e41a26153c4a5b99db89d8daa96"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/README.md",
+      "sha256": "c927e1f4728f3c3ea6021d43e530b7ffc4aa7fe8e5e5ec8f2a791fcd52109110"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/证据原件/source-provenance.json",
+      "sha256": "d45cb11c636d92fcdf1e5f434d01cd22d36f1064be185c753017191ddbfd86b4"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/课堂执行/R5当前升级准入.json",
+      "sha256": "ba964b1b1cd8a6793471a6554ea7c5a2cd38918253b786f9831bd82b0e1fb41f"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "831-base-manifest.json",
+      "sha256": "6c28b309db914595002eba7f6d6e3e2285534f2caea123b9578ec8e86662d84b"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次3/流水线输入.json",
+      "sha256": "dbb74acf022e55351eb88af1ca5421db0477acf7593c9c683b02b928ebbab499"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "手机删除记录.json",
+      "sha256": "a1d698f7510cf2e6b291e07774f7c157b9c920ffedfc62688521874f68de4479"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/30天任务配置.json",
+      "sha256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/R5必要共同课/宏观基础十单元.json",
+      "sha256": "0ba80cf8e7a0d53cdbd93becb3cf29ded0a8990f45e80d68a9b9d34e301950a3"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/R5必要共同课/宏观基础十单元.json",
+      "sha256": "0ba80cf8e7a0d53cdbd93becb3cf29ded0a8990f45e80d68a9b9d34e301950a3"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+      "sha256": "06ac2e98601ea6aa6238372c095c8bcb7d0a171ccfc81573f731f5bcc20122a1"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+      "sha256": "06ac2e98601ea6aa6238372c095c8bcb7d0a171ccfc81573f731f5bcc20122a1"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/试学_未计入正式天数/20261105-06_本会话课前试教.json",
+      "sha256": "4b370320f65c69a8100be062ee31d07a8d842989481be34d364553960a859a76"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/试学_未计入正式天数/20261105-06_本会话课前试教.json",
+      "sha256": "4b370320f65c69a8100be062ee31d07a8d842989481be34d364553960a859a76"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/个人档案/学习总览.json",
+      "sha256": "3be1bba1e65f7ebfbc56db66a6c57bce76d2550bc08eb5553f6f77494630d941"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/个人档案/学习总览.json",
+      "sha256": "3be1bba1e65f7ebfbc56db66a6c57bce76d2550bc08eb5553f6f77494630d941"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/R5必要共同课/制度比较三单元.json",
+      "sha256": "ccf9dc143a7e4ac2ed8b5a372fdca9f08094672c23b6ba8de351657ccf1456c9"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/R5必要共同课/制度比较三单元.json",
+      "sha256": "ccf9dc143a7e4ac2ed8b5a372fdca9f08094672c23b6ba8de351657ccf1456c9"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/30天任务配置.json",
+      "sha256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/R5必要共同课/交换福利校准三单元.json",
+      "sha256": "394df4ab64b8411aec2c53c01194e3215da7efad38827f1bd1040bb8be322193"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/R5必要共同课/交换福利校准三单元.json",
+      "sha256": "394df4ab64b8411aec2c53c01194e3215da7efad38827f1bd1040bb8be322193"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "sha256": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "sha256": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/每日学习/每日学习情况模板.md",
+      "sha256": "16271193b4f23f9f7957665ed005b8b65bb08cee7bf29c8c7494058066c20926"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/每日学习/每日学习情况模板.md",
+      "sha256": "16271193b4f23f9f7957665ed005b8b65bb08cee7bf29c8c7494058066c20926"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/试学_未计入正式天数/完整卡点表小范围试教.json",
+      "sha256": "3049d3996cc03a2cd2a65c5cf74decf8f3eedda16082370aeb853aeb754e5a3a"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/试学_未计入正式天数/完整卡点表小范围试教.json",
+      "sha256": "3049d3996cc03a2cd2a65c5cf74decf8f3eedda16082370aeb853aeb754e5a3a"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/R5必要共同课/信息信号与投票三轮.json",
+      "sha256": "36a5e5cc14426edf05deb30a91f25badfc9dc054587f833b2a63b9dab369e3b5"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/R5必要共同课/信息信号与投票三轮.json",
+      "sha256": "36a5e5cc14426edf05deb30a91f25badfc9dc054587f833b2a63b9dab369e3b5"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "d211e1d0ba4ce1b061a5a1b3ebd360647f505157dc86958e032a501db099e93b"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "d211e1d0ba4ce1b061a5a1b3ebd360647f505157dc86958e032a501db099e93b"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/微观补缺教学卡R3.json",
+      "sha256": "cd2c95acffc4dff2ccf7afea4ccdc3119975982e99065aa84ebbc2976cfec563"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/微观补缺教学卡R3.json",
+      "sha256": "cd2c95acffc4dff2ccf7afea4ccdc3119975982e99065aa84ebbc2976cfec563"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/个人档案/学习卡点与教学响应.json",
+      "sha256": "06fbb6ae97b4a8046a9bc92871e3b643a921603c2c7e05021d0ca93a5d7ac11a"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/个人档案/学习卡点与教学响应.json",
+      "sha256": "06fbb6ae97b4a8046a9bc92871e3b643a921603c2c7e05021d0ca93a5d7ac11a"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/个人档案/个人档案.md",
+      "sha256": "7b23d31ba5dc9fe5ac3530b6ccac77b533853912172055165b275d03759f451e"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/个人档案/个人档案.md",
+      "sha256": "7b23d31ba5dc9fe5ac3530b6ccac77b533853912172055165b275d03759f451e"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/试学_未计入正式天数/方法试行-M01L01.json",
+      "sha256": "c0458c6baa8e0a1e305d701a948459449de0d01384b4bb3293780092c7be55e6"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/试学_未计入正式天数/方法试行-M01L01.json",
+      "sha256": "c0458c6baa8e0a1e305d701a948459449de0d01384b4bb3293780092c7be55e6"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "sha256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "sha256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "方案/课堂执行/正式课堂运行证据R5.json",
+      "sha256": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "方案/课堂执行/正式课堂运行证据R5.json",
+      "sha256": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/个人档案/教学适配与问题闭环.json",
+      "sha256": "0865dba38d237431e0e8eae332a5e06f743934f5ea437c2765a552ebda73dce4"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/个人档案/教学适配与问题闭环.json",
+      "sha256": "0865dba38d237431e0e8eae332a5e06f743934f5ea437c2765a552ebda73dce4"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+      "sha256": "20b70f0fa84483c4a9c3a57b47994903b91411355965b2920db0b6d6f64eacdc"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "资料/教学备课/R5必要共同课/宏观后续十一单元.json",
+      "sha256": "20b70f0fa84483c4a9c3a57b47994903b91411355965b2920db0b6d6f64eacdc"
+    },
+    {
+      "root": "/workspace/831",
+      "file": "学习记录/每日学习/第01天-2026-11-11.md",
+      "sha256": "02b2c1082942a448878983dc379327854f4f8b693c24bd72f1b21278d7180e80"
+    },
+    {
+      "root": "/tmp/831-r13-b3-preparation",
+      "file": "学习记录/每日学习/第01天-2026-11-11.md",
+      "sha256": "02b2c1082942a448878983dc379327854f4f8b693c24bd72f1b21278d7180e80"
+    }
+  ],
+  "preparationContinuityRef": {
+    "file": "/tmp/831-r13-b3-prep-continuity.json",
+    "sha256": "aa94096005b0b90e1092f88f84c58d00d0a4bb481f0681f3fe5d429e13e9bcf2"
+  },
+  "sourceFilesWritten": false,
+  "gitMutated": false,
+  "mathRecomputed": false,
+  "fullAcceptanceRun": false,
+  "classroomAuthorizationCreated": false,
+  "ClaudeDigestApprovalPerformed": false,
+  "boundary": "只准本bundle/runner SHA的接线输入；真实采用须父入口现核mine(GPT)、CAS及worker实际回执。本报告不等于B3真实Root已采用或授课堂/摘要权限。"
+}

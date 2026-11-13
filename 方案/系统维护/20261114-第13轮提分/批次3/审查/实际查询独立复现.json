@@ -1,0 +1,192 @@
+{
+  "queryFileSHA256": "b28423d876636b7a105be2decac09b9d7c758e41a26153c4a5b99db89d8daa96",
+  "queryGeneratorSHA256": "026c65886783d9965354157f7961ec92f9bfdb6e3e5f12858f0bb3eaa6018542",
+  "sourceCommit": "9fa33f8ae644fa4270f3d41964340535ff53b4e0",
+  "sourceHashesMatchRecorded": true,
+  "sourceFilesByteUnchangedAcrossIndependentQuery": true,
+  "baseAdmissionIndependent": {
+    "allowed": true,
+    "reasons": [],
+    "readOnly": true,
+    "studentFactsWritten": 0,
+    "limit": "自动检查只拦明确规则与字节/归属冲突；表达、数学与时间估计仍需真实内容审查和课堂实测。未接到登记的自由输出不受此程序自动拦截，教师仍须执行发送前审查。"
+  },
+  "baseAdmissionMatchesRecorded": true,
+  "onlyRuntimeCopyInspectionDerivedFlag": true,
+  "inspectionFlagValue": true,
+  "flagBasis": "原inspect_current:711按真实fullAdmission且当前源无错误派生；本次先独立inspect_current.allowed=true，再设置同一只读内存派生值，不写运行账。",
+  "registryArgumentUnchanged": true,
+  "queries": [
+    {
+      "queryIndex": 0,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "TOOL:T02.base:budget",
+        "stageId": "R5-FIRST:A1#WRITE",
+        "materialId": "R5-FIRST:A1#WRITE::clean-first-task"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": true,
+      "reasons": [],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 1,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "TOOL:T02.base:budget",
+        "stageId": "R5-FIRST:A1#WRITE",
+        "materialId": "UNREGISTERED:OWN-OLD-DRAFT:READONLY-PROBE"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "材料未登记，不能临时改发未审稿"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 2,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "TOOL:T02.base:budget",
+        "stageId": "R5-FIRST:A1#CHECK",
+        "materialId": "R5-FIRST:A1#CHECK::first-round-answer"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "缺真实正式前置：R5-FIRST:A1#WRITE",
+        "缺实际冻结原稿/附件及版本",
+        "冻结内容指纹缺失或与原文/附件不一致",
+        "须先判读实际意图：final/help/draft/critique",
+        "缺实际学生消息或附件，不能凭教师代填提交意图",
+        "意图判读未绑定本条真实消息及具体理由",
+        "缺实际原话或附件判读依据",
+        "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+        "最终提交判读未绑定该条真实消息与这份具体原稿",
+        "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+        "已开始阶段缺真实已耗分钟，不能按0重算",
+        "剩余净分钟不足或用时未知，须先明确重排"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 3,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "KEEP:R6:25",
+        "stageId": "KEEP:R6:25#WRITE",
+        "materialId": "KEEP:R6:25#WRITE::clean-original:1"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "活动不在当前日；需要先形成有预算的正式重排",
+        "缺真实正式前置：TEACH:W-A02-L04#R5-FULL-CHECK",
+        "前置真实完成日未知，不能沿计划代填间隔：TEACH:W-A02-L04#R5-FULL-CHECK",
+        "剩余净分钟不足或用时未知，须先明确重排"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 4,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "KEEP:R6:02",
+        "stageId": "KEEP:R6:02#WRITE",
+        "materialId": "KEEP:R6:02#WRITE::clean-original:1"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "活动不在当前日；需要先形成有预算的正式重排",
+        "缺真实正式前置：TEACH:W-M05-L06#R5-FULL-CHECK",
+        "前置真实完成日未知，不能沿计划代填间隔：TEACH:W-M05-L06#R5-FULL-CHECK",
+        "剩余净分钟不足或用时未知，须先明确重排"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 5,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "KEEP:R6:18",
+        "stageId": "KEEP:R6:18#WRITE",
+        "materialId": "KEEP:R6:18#WRITE::clean-original:1"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "活动不在当前日；需要先形成有预算的正式重排",
+        "缺真实正式前置：TEACH:W-A05-L08#R5-FULL-2026-CHECK",
+        "前置真实完成日未知，不能沿计划代填间隔：TEACH:W-A05-L08#R5-FULL-2026-CHECK",
+        "剩余净分钟不足或用时未知，须先明确重排"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 6,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "KEEP:R6:23",
+        "stageId": "KEEP:R6:23#WRITE",
+        "materialId": "KEEP:R6:23#WRITE::clean-original:1"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "活动不在当前日；需要先形成有预算的正式重排",
+        "缺真实正式前置：TEACH:W-M06-L03#R5-FULL-CHECK",
+        "前置真实完成日未知，不能沿计划代填间隔：TEACH:W-M06-L03#R5-FULL-CHECK",
+        "剩余净分钟不足或用时未知，须先明确重排"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    },
+    {
+      "queryIndex": 7,
+      "request": {
+        "action": "release",
+        "audience": "student",
+        "activityId": "KEEP:R6:09",
+        "stageId": "KEEP:R6:09#WRITE",
+        "materialId": "KEEP:R6:09#WRITE::clean-original:1"
+      },
+      "matchesRecordedAllowed": true,
+      "matchesRecordedReasonsExact": true,
+      "allowed": false,
+      "reasons": [
+        "活动不在当前日；需要先形成有预算的正式重排",
+        "缺真实正式前置：TEACH:W-M05-L05#R5-FULL-CHECK",
+        "前置真实完成日未知，不能沿计划代填间隔：TEACH:W-M05-L05#R5-FULL-CHECK",
+        "剩余净分钟不足或用时未知，须先明确重排"
+      ],
+      "runtimeArgumentUnchanged": true,
+      "requestArgumentUnchanged": true
+    }
+  ],
+  "runtimeDiskBytesUnchanged": true,
+  "studentFactsWritten": false,
+  "passed": true
+}

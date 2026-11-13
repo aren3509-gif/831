@@ -1,0 +1,585 @@
+### 方案/课堂执行/课堂准入核验R5.py:194–233
+
+194: def check_dialogue_contract(registry, runtime, request, stage):
+195:     """局部进展与完整证据分路；逐输出受助不污染无关输出。"""
+196:     errors = []
+197:     action = request.get('action', 'release')
+198:     if action not in ['recordEvidence', 'recordAssessment', 'recordProgress']:
+199:         return errors
+200:     message = request.get('studentMessage', {})
+201:     review = request.get('intentReview', {})
+202:     errors += inspect_student_intent(message, review)
+203:     routes = {x['scopeId']: x for x in registry.get('scopeRoutes', [])}
+204:     tasks = {x['taskId']: x for x in registry.get('learningTasks', [])}
+205:     permitted = set()
+206:     for sid in stage.get('scopeIds', []):
+207:         permitted.update(routes.get(sid, {}).get('outputKeys', []))
+208:     for tid in stage.get('learningTaskIds', []):
+209:         permitted.update(tasks.get(tid, {}).get('outputKeys', []))
+210:     if action == 'recordProgress':
+211:         p = request.get('progress', {})
+212:         if not p.get('actualSnapshot') or not p.get('draftVersionId'):
+213:             errors.append('局部保存须保实际半稿/求助原话及版本')
+214:         if any(p.get(k) is not None for k in ['wholeResult', 'completeBaseline', 'retentionPassed', 'transferPassed', 'officialScore']):
+215:             errors.append('局部进展不得附整问通过/失败、完整基线或分数')
+216:         for x in p.get('outputObservations', []):
+217:             if x.get('outputKey') not in permitted:
+218:                 errors.append('局部观察输出不属当前实际阶段')
+219:             if x.get('status') not in ['present-unchecked', 'correct', 'incorrect', 'unanswered', 'unclear', 'pending-review']:
+220:                 errors.append('局部输出状态不明确')
+221:             if x.get('status') in ['correct', 'incorrect'] and not (x.get('draftEvidence') and x.get('mathematicalReason')):
+222:                 errors.append('局部对错须有原稿位置和数学依据，不能仅凭参考路线不同')
+223:             if x.get('status') == 'incorrect' and x.get('reasonCode') == 'different-from-reference-only':
+224:                 errors.append('与范文路线不同不是错误依据')
+225:         for h in p.get('assistanceToRecord', []):
+226:             if not h.get('outputKeys') or not set(h['outputKeys']) <= permitted or not h.get('actualHelpContent'):
+227:                 errors.append('帮助须定位实际内容与受影响输出，不能泛记全科受助或漏记')
+228:             active=runtime.get('activeAttempts', {}).get(stage['stageId'], {})
+229:             if not h.get('attemptId') or h['attemptId'] != active.get('attemptId') or not active.get('startedEvidence'):
+230:                 errors.append('新增帮助未绑定真实本次尝试，不能生成以后无法追溯的受助记录')
+231:         if request.get('teacherResponse') or request.get('newTeachingOrFeedback'):
+232:             errors.append('保存局部记录不包含免费反馈；实际回复另走有分钟的已审发送阶段')
+233:         return errors
+
+### 方案/课堂执行/课堂准入核验R5.py:276–292
+
+276: def check_assessment_release(registry, runtime, request, material):
+277:     """限时及无提示续做期间不插入讲解；教师自读不等于给学生。"""
+278:     if request.get('action', 'release') not in ['release', 'resume'] or request.get('audience') != 'student':
+279:         return []
+280:     groups = {g['groupId']: g for g in registry.get('timedGroups', [])}
+281:     active = [(gid, state) for gid, state in runtime.get('assessmentSessions', {}).items()
+282:               if state.get('phase') in ['timed-writing', 'unprompted-continuation'] and not state.get('phaseFrozen')]
+283:     errors = []
+284:     for gid, state in active:
+285:         group = groups.get(gid, {})
+286:         net = material.get('contentType') == 'netQuestion' or (material.get('protection') or {}).get('content') == 'originalQuestion'
+287:         neutral = material.get('contentType') == 'neutralTimerAdministration'
+288:         if not group or request.get('activityId') not in group.get('activityIds', []) or not (net or neutral):
+289:             errors.append('整卷/混合卷独立写作中不得插教或核答；先冻结当前限时稿，再另排有预算讲解')
+290:         if not state.get('startedEvidence'):
+291:             errors.append('独立计时状态缺真实开始依据')
+292:     return errors
+
+### 方案/课堂执行/课堂准入核验R5.py:479–521
+
+479: def check_delivery_round_request(registry,runtime,request,stage,material):
+480:     tasks=delivery_round_tasks(registry);task=tasks.get(stage['stageId']);errors=[]
+481:     # 下游若用第一轮完成冒整工具前置，照实际两轮核答再次拦住。
+482:     for requirement in stage.get('prerequisites',[]):
+483:         pid=requirement.get('stageId',requirement.get('id')) if isinstance(requirement,dict) else requirement
+484:         prior_task=tasks.get(pid)
+485:         if prior_task is None:continue
+486:         completed=delivery_round_completed_prior(registry,runtime,pid,runtime.get('recoveredStageReadiness',{}).get(pid,runtime.get('completedStages',{}).get(pid,{})))
+487:         if completed.get('deliveryRoundCheckIds')!=prior_task.get('requiredGoalChecks') or not completed.get('attemptId'):
+488:             errors.append('前置只有局部轮次，缺整工具全部实际核答绑定')
+489:         for q in prior_task['deliveryRounds']:
+490:             errors+=check_actual_round_feedback(registry,runtime,prior_task,q,completed.get('attemptId'))
+491:     if task is None:return list(dict.fromkeys(errors))
+492:     errors+=check_delivery_round_registration(registry)
+493:     round_spec=next((q for q in task['deliveryRounds'] if q['roundId']==material.get('deliveryRoundId')),None)
+494:     if round_spec is None:
+495:         return errors+['已分轮工具禁止通过旧flat材料绕过逐轮停点']
+496:     kind=request.get('action','release')
+497:     releasing=kind in ('release','resume')
+498:     if releasing and round_spec.get('requiredPreviousGoalCheck'):
+499:         prior=next((q for q in task['deliveryRounds'] if q['feedbackCompleteMilestoneId']==round_spec['requiredPreviousGoalCheck']),None)
+500:         if prior is None:errors.append('后轮前置核答里程碑未登记')
+501:         else:errors+=check_actual_round_feedback(registry,runtime,task,prior)
+502:     if releasing and material.get('contentType')=='answer':
+503:         extra,_,_=check_round_frozen(registry,runtime,task,round_spec)
+504:         errors+=extra
+505:     if kind=='recordProgress':
+506:         observations=request.get('progress',{}).get('outputObservations',[])
+507:         if any(c.get('outputKey') not in round_spec['originalOutputKeys'] for c in observations):
+508:             errors.append('局部轮次记录只能观察本轮输出，不能提前记后轮或整工具')
+509:     if kind=='recordAssessment' and (request.get('teacherResponse') or request.get('newTeachingOrFeedback')):
+510:         errors.append('保存真实评估不包含免费核答发送；反馈仍走已付阶段的release')
+511:     if kind=='recordEvidence' and request.get('evidence',{}).get('learningTaskId')==task['taskId']:
+512:         if round_spec['roundId']!=task['deliveryRounds'][-1]['roundId']:
+513:             errors.append('第一轮/中间轮不能登记整工具结果；局部结果逐轮保存')
+514:         for q in task['deliveryRounds']:
+515:             errors+=check_actual_round_feedback(registry,runtime,task,q)
+516:         if request.get('evidence',{}).get('identity')!='assisted' or request.get('evidence',{}).get('helpLevel') in (None,'none'):
+517:             errors.append('分轮反馈后的整工具汇合不能冒一次未经中间反馈的整题独立作答')
+518:     return list(dict.fromkeys(errors))
+519: 
+520: 
+521: def check_request(registry, runtime, request):
+
+### 方案/课堂执行/课堂准入核验R5.py:521–622
+
+521: def check_request(registry, runtime, request):
+522:     """纯函数供真实门及隔离演练共用；不接受请求中自行声明 approved。"""
+523:     errors=[]
+524:     errors += check_active_paper_release(registry,runtime,request)
+525:     if runtime.get('normalTimeDebt'):errors.append('普通作答真实超耗未结清，不可继续发课或记通过')
+526:     execution, recovery_errors = recovery.resolve_execution(registry, runtime, request)
+527:     assessment_ready = recovery.assessment_submission_readiness(registry, runtime, request, execution, check_final_frozen_submission)
+528:     errors += recovery_errors + recovery.blocked_request(registry, runtime, request, assessment_ready)
+529:     if registry.get("dayBudgetSlots") or runtime.get("continuations"):
+530:         errors += recovery.check_runtime_schedule(registry, runtime)
+531:     if not runtime.get('upgradeFullyAdmitted'):errors.append('整轮实改与审计尚未闭合')
+532:     authorization=runtime.get('authorization',{})
+533:     if not (authorization.get('explicitFormalStart') is True and authorization.get('sourceUserMessage') and authorization.get('grantedAfterUpgrade')):
+534:         errors.append('缺升级后用户明确正式开课授权')
+535:     if runtime.get('formalStarted') is not True:errors.append('正式课程未启动')
+536:     day=runtime.get('day')
+537:     if not isinstance(day,int) or isinstance(day,bool) or not 1<=day<=30:errors.append('正式日号不在1—30')
+538:     acts={a['activityId']:a for a in registry.get('activities',[])};a=acts.get(request.get('activityId'))
+539:     if not a:return errors+['活动未在当前已审登记中']
+540:     if a.get('day')!=day and execution is None:errors.append('活动不在当前日；需要先形成有预算的正式重排')
+541:     st={s['stageId']:s for s in a.get('stages',[])};s=st.get(request.get('stageId'))
+542:     if not s:return errors+['子阶段未在当前已审登记中']
+543:     completed=runtime.get('completedStages',{})
+544:     for requirement in s.get('prerequisites',[]):
+545:         if isinstance(requirement,dict):
+546:             pid=requirement.get('stageId',requirement.get('id'))
+547:             gaps=[requirement[k] for k in ['minGapDays','minimumGapDays','gapDays'] if k in requirement]
+548:             if not all(finite_minutes(x) for x in gaps) or len(set(gaps))>1:
+549:                 errors.append(f'前置间隔口径冲突或非法：{pid}');continue
+550:             gap=gaps[0] if gaps else 0
+551:         else:pid=requirement;gap=0
+552:         prior=delivery_round_completed_prior(registry,runtime,pid,runtime.get('recoveredStageReadiness',{}).get(pid,completed.get(pid,{})))
+553:         if assessment_ready is not None and pid==assessment_ready['writeStageId']:
+554:             prior=assessment_ready['prior']  # 仅本次有价核答的真实提交就绪，不写全问通过
+555:         if not (prior.get('complete') and prior.get('actualEvidence') and prior.get('formal') is True):
+556:             errors.append(f'缺真实正式前置：{pid}')
+557:         actual_day=prior.get('actualCompletionDay',prior.get('actualDay'))
+558:         if gap>0:
+559:             if not isinstance(actual_day,int) or isinstance(actual_day,bool) or not isinstance(day,int):
+560:                 errors.append(f'前置真实完成日未知，不能沿计划代填间隔：{pid}')
+561:             elif not 1<=actual_day<=day or day-actual_day<gap:
+562:                 errors.append(f'释放前真实前置间隔不足：{pid}')
+563:     materials={m['materialId']:m for m in registry.get('materials',[])};m=materials.get(request.get('materialId'))
+564:     if not m:return errors+['材料未登记，不能临时改发未审稿']
+565:     if m.get('conditionalRecoveryOnly') and execution is None:errors.append('条件回补材料必须有本次真实断点与已登记有价续接，不作正常额外作业')
+566:     if m.get('stageId')!=s['stageId'] or m.get('activityId')!=a['activityId']:errors.append('材料不属于当前活动/子阶段')
+567:     if not m.get('reviewEvidence'):errors.append('材料没有内容实审依据')
+568:     errors += check_delivery_round_request(registry,runtime,request,s,m)
+569:     kind=request.get('action','release')
+570:     if kind not in ['release','recordEvidence','recordAssessment','recordProgress','registerContinuation','resume']:errors.append('未知准入动作')
+571:     errors += check_dialogue_contract(registry, runtime, request, s)
+572:     if kind in ['recordEvidence','recordAssessment']:
+573:         errors += check_unseen_claim(registry, runtime, request)
+574:     errors += check_assessment_release(registry, runtime, request, m)
+575:     if kind=='registerContinuation':
+576:         continuation=request.get('continuation',{})
+577:         recorded = runtime.get('continuations', {}).get(continuation.get('continuationId'), {}).get('proposal', {})
+578:         if recorded.get('originStageId')!=s['stageId']:errors.append('续接原阶段与本次实际活动不匹配')
+579:         errors += check_continuation_slots(registry, runtime, continuation)
+580:     if request.get('audience') not in ['student','teacher']:errors.append('接收者身份不明确')
+581:     if m.get('audience')=='teacher' and request.get('audience')=='student':
+582:         teaching=(m.get('releasePolicy')=='plannedTeachingBeforeIndependent' and m.get('contentType')=='teaching'
+583:                   and m.get('teachingDeliverySourceRefs') and not m.get('requiresFrozenDraft') and not m.get('requiresAllFrozenDrafts'))
+584:         if not teaching:
+585:             required=m.get('requiresAllFrozenDrafts') or [m.get('requiresFrozenDraft')]
+586:             for draft_id in required:
+587:                 frozen=required_frozen_submission(registry,runtime,m,draft_id)
+588:                 if not draft_id:
+589:                     errors.append('教师核答未绑定所需最终提交稿')
+590:                 errors += check_final_frozen_submission(frozen)
+591:             errors += check_bound_learning_draft(registry,runtime,m)
+592:     protection=m.get('protection')
+593:     if protection:
+594:         paper=runtime.get('papers',{}).get(protection.get('paperId'),{})
+595:         # 答案/方法须整卷冻结；保护原题只可在被登记的整卷写阶段首次释放。
+596:         if protection.get('content') in ['answer','method','answerGraph']:
+597:             if not paper.get('entirePaperFrozen'):errors.append('保护卷未整卷冻结，答案/方法/答案图禁止释放')
+598:             errors += check_protected_paper_final(registry,runtime,protection.get('paperId'))
+599:         elif protection.get('content')=='originalQuestion':
+600:             if not (m.get('stageId')==protection.get('paperWriteStage') and paper.get('timerStarted')) and not paper.get('entirePaperFrozen'):
+601:                 errors.append('保护原题尚未到计时整卷写阶段')
+602:         else:errors.append('保护材料身份不清')
+603:     remaining=runtime.get('remainingNetMinutes');spent=runtime.get('stageSpentNetMinutes',{}).get(s['stageId'],0)
+604:     if runtime.get('timeBasis')=='occupied-wall-clock-v1':
+605:         try:remaining=recovery.occupied_remaining_now(runtime)
+606:         except ValueError as exc:errors.append(str(exc));remaining=None
+607:     started=s['stageId'] in runtime.get('startedStages',[])
+608:     if started and s['stageId'] not in runtime.get('stageSpentNetMinutes',{}):errors.append('已开始阶段缺真实已耗分钟，不能按0重算')
+609:     if finite_minutes(spent) and spent>0:
+610:         if not started:errors.append('未开始阶段却填已耗时，状态冲突不得抵扣分钟')
+611:         if not runtime.get('stageTimingEvidence',{}).get(s['stageId']):errors.append('已耗分钟缺实际计时依据，不得抵扣')
+612:     if not finite_minutes(spent) or not finite_minutes(s.get('minutes')):
+613:         errors.append('阶段时长或已耗时未知');minimum_need=None
+614:     else:minimum_need=max(0,s['minutes']+recovery.ordinary_stage_allowance(runtime,s['stageId'])-spent)
+615:     if execution is not None:minimum_need=execution['minimumNeed']
+616:     # 纯保存半稿/登记续槽不发送教学，不重收未完阶段余量；实际回复另走付费release。
+617:     if kind in ['recordProgress','registerContinuation'] or (kind=='recordAssessment' and s['stageId'] in delivery_round_tasks(registry)):minimum_need=0
+618:     need=request.get('additionalNetMinutes',minimum_need)
+619:     if finite_minutes(need) and finite_minutes(minimum_need) and need<minimum_need:
+620:         errors.append('请求分钟低于已审阶段剩余分钟，不能临时改价绕过预算')
+621:     if not finite_minutes(remaining) or not finite_minutes(need) or need>remaining:
+622:         errors.append('剩余净分钟不足或用时未知，须先明确重排')
+
+### 方案/课堂执行/课堂准入核验R5.py:625–676
+
+625:     if kind in ['recordEvidence','recordAssessment']:
+626:         e=request.get('evidence',{});identity=e.get('identity')
+627:         if identity not in ['assisted','independent','retention','typeRetention','transfer','timed']:errors.append('证据身份未明确或不支持')
+628:         if not ((e.get('actualDraft') or e.get('attachmentRefs')) and e.get('teacherCheckEvidence')):errors.append('缺实际稿或实际内容核答，不得记结果')
+629:         errors += check_attachment_refs(e)
+630:         if identity in ['independent','retention','typeRetention','transfer','timed'] and e.get('helpLevel')!='none':errors.append('受助产物不得登记无提示证据')
+631:         scope={x['scopeId']:x for x in registry.get('scopeRoutes',[])}.get(e.get('scopeId'))
+632:         learning_task_id=e.get('learningTaskId');task=None
+633:         if learning_task_id:
+634:             task={x['taskId']:x for x in registry.get('learningTasks',[])}.get(learning_task_id)
+635:             if e.get('scopeId'):errors.append('教学任务与原问证据身份必须分别登记，不得凭安全任务记原问完成')
+636:             if learning_task_id not in s.get('learningTaskIds',[]):errors.append('教学任务不属于当前阶段')
+637:             if not task or set(e.get('outputKeys',[]))!=set(task['outputKeys']):errors.append('教学任务未交齐自身全部输出')
+638:         else:
+639:             if e.get('scopeId') not in s.get('scopeIds',[]):errors.append('本范围不属于当前阶段，不得借另一活动登记通过')
+640:             if not scope or set(e.get('outputKeys',[]))!=set(scope['outputKeys']):errors.append('未交齐本原问全部输出，不得登记整范围完成')
+641:         if identity in ['retention','typeRetention']:
+642:             if identity=='typeRetention':
+643:                 mapping=(scope or {}).get('completeBaseline',{})
+644:                 task_id=mapping.get('learningTaskId',mapping.get('taskId'))
+645:                 base_task={x['taskId']:x for x in registry.get('learningTasks',[])}.get(task_id,{})
+646:                 if learning_task_id or not task_id or e.get('baselineLearningTaskId')!=task_id:
+647:                     errors.append('任务类型保持须以本原问及已审安全基线配对登记')
+648:                 if e.get('scopeId') not in base_task.get('comparisonTargetScopeIds',[]):
+649:                     errors.append('安全基线未逐输出实审为本原问的比较对象')
+650:                 if not e.get('conditionAdaptationCheckEvidence'):
+651:                     errors.append('缺本次条件差与必要改法的实际核查，不得只凭同类标签记类型保持')
+652:                 if e.get('sameOriginalRetention') or e.get('claimedUnseen'):
+653:                     errors.append('安全任务到原卷的类型保持不得冒同原问再次恢复或纯未见')
+654:                 baseline=runtime.get('completeTaskBaselines',{}).get(task_id,{})
+655:                 expected_baseline_outputs=set(base_task.get('outputKeys',[]))
+656:             elif learning_task_id:
+657:                 baseline=runtime.get('completeTaskBaselines',{}).get(learning_task_id,{})
+658:                 expected_baseline_outputs=set((task or {}).get('outputKeys',[]))
+659:             else:
+660:                 baseline=runtime.get('completeBaselines',{}).get(e.get('scopeId'),{})
+661:                 expected_baseline_outputs=set((scope or {}).get('outputKeys',[]))
+662:             checked=baseline.get('checkDay')
+663:             valid_check_day=isinstance(checked,int) and not isinstance(checked,bool) and isinstance(day,int) and 1<=checked<=day
+664:             errors += check_attachment_refs(baseline)
+665:             if not ((baseline.get('actualDraft') or baseline.get('attachmentRefs')) and baseline.get('teacherCheckEvidence') and baseline.get('formal') is True and
+666:                     baseline.get('complete') and baseline.get('helpLevel')=='none' and valid_check_day and
+667:                     expected_baseline_outputs and set(baseline.get('outputKeys',[]))==expected_baseline_outputs):
+668:                 errors.append('缺真实完整无提示基线')
+669:             elif not isinstance(day,int) or day-baseline['checkDay']<2:errors.append('当前保守路线要求核答后至少2个实际课程学习日；自然日另核，不将学习日不足记为遗忘或自然时间不足')
+670:         if identity=='transfer':
+671:             if not e.get('changedConditions') or not e.get('requiredAdaptation'):errors.append('缺真实条件改变和改法，不能只换数字称迁移')
+672:             if e.get('claimedUnseen') and e.get('exposed'):errors.append('已曝光任务不能称未见')
+673:         if identity=='timed' and not (finite_minutes(e.get('actualMinutes')) and e.get('timerEvidence') and e.get('submittedBeforeDeadline')):
+674:             errors.append('缺真实计时及限内稿，续写不能并入限时证据')
+675:         if e.get('officialScore') is not None and not e.get('applicableOfficialMarkScheme'):
+676:             errors.append('缺适用官方评分依据，不得给官方分值身份')
+
+### 方案/课堂执行/课堂准入核验R5.py:688–720
+
+688: def inspect_current(request_path=None, continuation_path=None):
+689:     """从唯一目录读实际控制；全审凭证和真实授权不能由请求覆写。"""
+690:     errors=[];gate_path=B/'方案/课堂执行/R5当前升级准入.json'
+691:     gate=json.loads(gate_path.read_text(encoding='utf-8-sig')) if gate_path.exists() else {}
+692:     if gate.get('fullAdmission') is not True:errors.append('当前整轮未批准，禁止课堂释放')
+693:     registry_path=B/'方案/课堂执行/已审课堂活动登记R5.json'
+694:     registry=json.loads(registry_path.read_text(encoding='utf-8-sig')) if registry_path.exists() else {}
+695:     if not registry:errors.append('完整已审活动/子阶段/材料登记尚未安装')
+696:     sources=gate.get('approvedSourceHashes',{})
+697:     if not sources:errors.append('缺当前已审来源冻结清单')
+698:     for rel,expected in sources.items():
+699:         p=(B/rel).resolve()
+700:         try:p.relative_to(B.resolve())
+701:         except ValueError:errors.append(f'来源越界：{rel}');continue
+702:         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=expected:errors.append(f'来源不存在或已改变：{rel}')
+703:     plan=json.loads((B/'方案/30天任务配置.json').read_text(encoding='utf-8-sig'))
+704:     errors+=check_plan(plan)
+705:     errors+=recovery.check_day_budget(registry,plan,hashlib.sha256((B/'方案/30天任务配置.json').read_bytes()).hexdigest())
+706:     if registry:
+707:         canonical=json.loads((B/'资料/教学备课/教师全量训练任务索引.json').read_text(encoding='utf-8-sig'))['members']
+708:         errors+=check_registration(registry,plan,canonical)
+709:     runtime_path=B/'方案/课堂执行/正式课堂运行证据R5.json'
+710:     runtime=json.loads(runtime_path.read_text(encoding='utf-8-sig')) if runtime_path.exists() else {}
+711:     runtime['upgradeFullyAdmitted']=gate.get('fullAdmission') is True and not errors
+712:     if runtime.get('formalStarted') is not True:errors.append('正式学习尚未开始；不自动建立日期和学习结果')
+713:     if request_path:
+714:         q=Path(request_path).resolve();q.relative_to(B.resolve());request=json.loads(q.read_text(encoding='utf-8-sig'))
+715:         errors+=check_request(registry,runtime,request)
+716:     if continuation_path:
+717:         q=Path(continuation_path).resolve();q.relative_to(B.resolve());continuation=json.loads(q.read_text(encoding='utf-8-sig'))
+718:         errors+=check_continuation_slots(registry,runtime,continuation)
+719:     return dict(allowed=not errors,reasons=list(dict.fromkeys(errors)),readOnly=True,studentFactsWritten=0,
+720:         limit='自动检查只拦明确规则与字节/归属冲突；表达、数学与时间估计仍需真实内容审查和课堂实测。未接到登记的自由输出不受此程序自动拦截，教师仍须执行发送前审查。')
+
+### 方案/课堂执行/课堂准入核验R5.py:976–1001
+
+976:             not active.get('startedEvidence') or not active.get('writeClosed') or not active.get('writeCloseEvidence')):
+977:         errors.append('只能在本次真实写作尝试的当前冻结阶段登记原稿')
+978:     if runtime.get('normalTimeDebt'):
+979:         errors.append('真实普通作答超耗尚未结清，先保存断点，不登记当前冻结就绪')
+980:     if draft.get('taskBinding') is not None and draft['taskBinding'] != binding:
+981:         errors.append('已有稿的任务/阶段/尝试身份不符，禁止改签为新任务')
+982:     old = runtime.get('frozenDrafts', {}).get(task['freezeMilestoneId'])
+983:     if old is not None:
+984:         errors.append('当前冻结键已有原稿；保历史并走明确修订流程，不能静默覆盖')
+985:     if errors:
+986:         raise ValueError('\n'.join(errors))
+987:     new = copy.deepcopy(runtime)
+988:     record = copy.deepcopy(draft); record['taskBinding'] = binding
+989:     new.setdefault('frozenDrafts', {})[task['freezeMilestoneId']] = record
+990:     material = {'requiredDraftBinding': {'version': 1, 'learningTaskId': learning_task_id,
+991:                                         'freezeMilestoneId': task['freezeMilestoneId']}}
+992:     errors = check_bound_learning_draft(registry, new, material)
+993:     if errors:
+994:         raise ValueError('\n'.join(errors))
+995:     # 仅表示本轮确已交最终稿，错误/空白也原样保留；不是正确、独立或掌握判据。
+996:     for sid in (task['writeStageId'], task['freezeStageId']):
+997:         new.setdefault('completedStages', {})[sid] = {
+998:             'complete': True, 'formal': True, 'actualCompletionDay': runtime['day'],
+999:             'actualEvidence': {'purpose': 'final-submission-readiness-only',
+1000:                                'draftVersionId': record['draftVersionId'], 'attemptId': binding['attemptId']}}
+1001:     new['recoveryRevision'] = runtime.get('recoveryRevision', 0) + 1
+
+### 方案/课堂执行/课堂准入核验R5.py:1080–1130
+
+1080: def start_trusted_learning_write(registry, runtime, learning_task_id, request, start_evidence,
+1081:                                  expected_attempt_id=None, gate_check=None):
+1082:     import copy
+1083:     import uuid
+1084:     task = resolve_learning_task_event(registry,runtime,learning_task_id,stage_id=request.get('stageId'))
+1085:     if runtime.get('normalTimeDebt'):
+1086:         raise ValueError('真实普通作答超耗尚未结清，不能新开尝试')
+1087:     clean = next((m for m in registry.get('materials', []) if m['materialId'] == request.get('materialId')), {})
+1088:     if (request.get('activityId') != task['costOwner'] or request.get('stageId') != task['writeStageId'] or
+1089:             request.get('action', 'release') not in ('release', 'resume') or
+1090:             request.get('audience') != 'student' or clean.get('audience') != 'student' or
+1091:             clean.get('requiresFrozenDraft') or clean.get('requiresAllFrozenDrafts')):
+1092:         raise ValueError('开始普通作答只能取本任务已登记学生净题')
+1093:     errors = (gate_check or check_request)(registry, runtime, request)
+1094:     if errors:
+1095:         raise ValueError('\n'.join(errors))
+1096:     if not start_evidence or not isinstance(start_evidence, dict) or not all(
+1097:             start_evidence.get(k) for k in ('sourceMessageId', 'actualSourceInspection', 'observedStart')):
+1098:         raise ValueError('开始尝试须有本次真实发题/作答开始消息和计时依据')
+1099:     old = runtime.get('activeAttempts', {}).get(task['writeStageId'])
+1100:     if old is not None:
+1101:         if (expected_attempt_id != old.get('attemptId') or
+1102:                 runtime.get('currentStageId') != task['writeStageId'] or old.get('writeClosed')):
+1103:             raise ValueError('已有尝试不能静默覆盖；恢复须明确同一尝试及当前写阶段')
+1104:         # 恢复只返回已存尝试，不重置开始时刻、原稿或累计用时。
+1105:         return copy.deepcopy(runtime)
+1106:     if expected_attempt_id is not None:
+1107:         raise ValueError('没有该历史尝试，不能把恢复当新开')
+1108:     if task['freezeMilestoneId'] in runtime.get('frozenDrafts', {}):
+1109:         raise ValueError('该任务已有最终稿；须保历史走明确新轮，不能重用旧冻结键')
+1110:     active_other = [sid for sid, a in runtime.get('activeAttempts', {}).items()
+1111:                     if sid != task['writeStageId'] and not a.get('writeClosed')]
+1112:     if active_other:
+1113:         raise ValueError('另一普通作答尚未保存断点并关闭，不并发开写')
+1114:     new = copy.deepcopy(runtime)
+1115:     new.setdefault('activeAttempts', {})[task['writeStageId']] = {
+1116:         'attemptId': 'WRITE:' + uuid.uuid4().hex, 'startedEvidence': copy.deepcopy(start_evidence),
+1117:         'activityId': task['costOwner'], 'writeStageId': task['writeStageId'],
+1118:         'sourceConfigSHA256': registry.get('sourceConfigSHA256'), 'actualUsedMinutes': 0,
+1119:         'timingObservations': [], 'writeClosed': False}
+1120:     new['currentStageId'] = task['writeStageId']
+1121:     if task['writeStageId'] not in new.setdefault('startedStages', []):
+1122:         new['startedStages'].append(task['writeStageId'])
+1123:     new.setdefault('stageSpentNetMinutes', {}).setdefault(task['writeStageId'], 0)
+1124:     new['recoveryRevision'] = runtime.get('recoveryRevision', 0) + 1
+1125:     return new
+1126: 
+1127: 
+1128: def finish_trusted_learning_write(registry, runtime, learning_task_id, timing, checkpoint):
+1129:     """保存实际时间和稿位置后进入冻结阶段；超耗照实保存并阻断后续，不授作对。"""
+1130:     import copy
+
+### 方案/课堂执行/课堂准入核验R5.py:1208–1241
+
+1208: 
+1209: 
+1210: def restart_trusted_learning_attempt(registry,runtime,learning_task_id,review_id):
+1211:     """同一登记任务明确重做：原稿和原尝试入不可改历史，新稿仍走真实开始→计时→冻结。"""
+1212:     task=resolve_learning_task_event(registry,runtime,learning_task_id)
+1213:     sid=task['writeStageId'];old=runtime.get('frozenDrafts',{}).get(task['freezeMilestoneId'])
+1214:     review=runtime.get('ordinaryBudgetReviews',{}).get(review_id,{})
+1215:     if (not old or review.get('kind')!='explicit-new-learning-attempt' or
+1216:             review.get('learningTaskId')!=learning_task_id or
+1217:             review.get('priorFrozenSHA256')!=recovery.object_sha(old) or
+1218:             review.get('alreadyIncurredMinutes',0)!=0 or not review.get('actualFailureAndReturnEvidence')):
+1219:         raise ValueError('重新作答须绑定真实旧稿与本次错因回补，不能把旧稿改签')
+1220:     required={task['writeStageId'],task['checkStageId']}
+1221:     if task['freezeStageId']!=task['writeStageId']:required.add(task['freezeStageId'])
+1222:     given={x['stageId']:x for x in review.get('allocations',[])}
+1223:     if not required<=set(given) or any(given[x]['additionalMinutes']<=0 for x in required):
+1224:         raise ValueError('新轮须真实付写作/提交/核答全部动作；不能用已花原轮余额再免费重做')
+1225:     new=recovery.allocate_reviewed_ordinary_time(registry,runtime,review_id)
+1226:     key=task['freezeMilestoneId']
+1227:     new.setdefault('frozenDraftHistory',{}).setdefault(key,[]).append(copy.deepcopy(old))
+1228:     del new['frozenDrafts'][key]
+1229:     active=new.setdefault('activeAttempts',{}).pop(sid,None)
+1230:     if active:new.setdefault('attemptHistory',{}).setdefault(sid,[]).append(active)
+1231:     for stage_id in required:
+1232:         done=new.setdefault('completedStages',{}).pop(stage_id,None)
+1233:         if done:new.setdefault('stageCompletionHistory',{}).setdefault(stage_id,[]).append(done)
+1234:     new['currentStageId']=sid
+1235:     new.setdefault('pendingExplicitRetries',{})[sid]={'reviewId':review_id,'previousDraftSHA256':recovery.object_sha(old)}
+1236:     return new
+1237: 
+1238: 
+1239: """整卷真实生命周期。拼入准入模块；只改传入副本，时间观察先单独持久保存。"""
+1240: 
+1241: 
+
+### 方案/课堂执行/课堂准入核验R5.py:1300–1322
+
+1300: def check_active_paper_release(registry, runtime, request):
+1301:     if runtime.get('paperTimeDebt'):
+1302:         return ['整卷真实超耗已保留但尚未结清当日预算；先处理欠账，不继续发教学或登记通过']
+1303:     active = [(pid, p) for pid, p in runtime.get('papers', {}).items()
+1304:               if p.get('timerStarted') and not p.get('entirePaperFrozen')]
+1305:     if not active:
+1306:         return []
+1307:     if len(active) != 1:
+1308:         return ['同时有多个未交整卷尝试，须先核历史，不能继续发布']
+1309:     pid, paper = active[0]
+1310:     group = _paper_group(registry, pid)
+1311:     material = next((m for m in registry.get('materials', [])
+1312:                      if m.get('materialId') == request.get('materialId')), {})
+1313:     protection = material.get('protection') or {}
+1314:     if (request.get('action', 'release') not in ('release', 'resume') or
+1315:             request.get('activityId') not in group['activityIds'] or
+1316:             material.get('audience') != 'student' or protection.get('paperId') != pid or
+1317:             protection.get('content') != 'originalQuestion'):
+1318:         return ['整卷尚未最终提交，只发本卷净题；不夹带其他课程、方法、核答或通过登记']
+1319:     if paper.get('phase') not in ('timed', 'continuation'):
+1320:         return ['限时稿已存，须先按实际休息和续写入口继续，不能绕过阶段发题']
+1321:     return []
+1322: 
+
+### 方案/课堂执行/课堂准入核验R5.py:1580–1584
+
+1580: def _mixed_group(registry, group_id):
+1581:     g=next((g for g in registry.get('timedGroups',[]) if g.get('groupId')==group_id),None)
+1582:     if not g or not group_id.startswith('MIX:') or not g.get('actualPhaseTasks'):
+1583:         raise ValueError('须为当前明确登记两种稿件的混合限时练习')
+1584:     return g
+
+### 方案/课堂执行/课堂准入核验R5.py:1598–1629
+
+1598: def start_trusted_mixed(registry,runtime,group_id,request,evidence,gate_check=None):
+1599:     import copy,uuid
+1600:     g=_mixed_group(registry,group_id);clock=_mixed_clock(runtime,evidence)
+1601:     task=_mixed_task(registry,runtime,g,'timed')
+1602:     if runtime.get('day')!=g['day'] or runtime.get('assessmentSessions',{}).get(group_id):
+1603:         raise ValueError('混合练习须在实际排定日新开；已有尝试保留，不能静默重启')
+1604:     if (any(not a.get('writeClosed') for a in runtime.get('activeAttempts',{}).values()) or
+1605:         any(p.get('timerStarted') and not p.get('entirePaperFrozen') for p in runtime.get('papers',{}).values()) or
+1606:         any(s.get('phase')!='complete' for s in runtime.get('assessmentSessions',{}).values())):
+1607:         raise ValueError('另一作答尚未关闭，不能并开混合计时')
+1608:     if runtime.get('normalTimeDebt') or runtime.get('paperTimeDebt'):
+1609:         raise ValueError('实耗欠账未处理，不能新开混合练习')
+1610:     if runtime['remainingOccupiedMinutes']+1e-7<g['chargedTotalMinutes']:
+1611:         raise ValueError('当日剩余不足已排限时、续写与核答，先具体重排')
+1612:     clean=next((m for m in registry['materials'] if m['materialId']==request.get('materialId')), {})
+1613:     if (request.get('stageId')!=task['writeStageId'] or request.get('activityId')!=task['costOwner'] or
+1614:         request.get('audience')!='student' or clean.get('contentType')!='netQuestion'):
+1615:         raise ValueError('混合计时开始必须发送本组完整净题')
+1616:     errors=(gate_check or check_request)(registry,runtime,request)
+1617:     if errors:raise ValueError('\n'.join(errors))
+1618:     new=copy.deepcopy(runtime);aid='MIXED:'+uuid.uuid4().hex
+1619:     new.setdefault('assessmentSessions',{})[group_id]=dict(attemptId=aid,phase='timed-writing',phaseFrozen=False,
+1620:         startedEvidence=copy.deepcopy(evidence),startedAtUTC=clock['lastObservedAtUTC'],
+1621:         startOccupiedMinutes=clock['occupiedMinutes'],sourceConfigSHA256=registry.get('sourceConfigSHA256'),
+1622:         workMinutesAccounted=0,formalStudentResults=None)
+1623:     new.setdefault('activeAttempts',{})[task['writeStageId']]=dict(attemptId=aid+':timed',
+1624:         startedEvidence=copy.deepcopy(evidence),writeClosed=False,activityId=task['costOwner'],writeStageId=task['writeStageId'],
+1625:         sourceConfigSHA256=registry.get('sourceConfigSHA256'),actualUsedMinutes=0,timingObservations=[])
+1626:     new['currentStageId']=task['writeStageId'];new.setdefault('startedStages',[]).append(task['writeStageId'])
+1627:     new.setdefault('stageSpentNetMinutes',{})[task['writeStageId']]=0
+1628:     new['recoveryRevision']=runtime.get('recoveryRevision',0)+1
+1629:     return new
+
+### 方案/课堂执行/课堂准入核验R5.py:1778–1812
+
+1778: _prior_mixed_request_check=check_request
+1779: def check_request(registry,runtime,request):
+1780:     import copy
+1781:     material=next((m for m in registry.get('materials',[]) if m['materialId']==request.get('materialId')), {})
+1782:     errors=[]
+1783:     if material.get('preparationOnly') and request.get('audience')=='student':
+1784:         errors.append('完整参考资料仅供教师备课；实际课堂只释放本轮审定讲解与本轮核答')
+1785:     active=[(gid,s) for gid,s in runtime.get('assessmentSessions',{}).items()
+1786:             if gid.startswith('MIX:') and s.get('phase')!='complete']
+1787:     for gid,state in active:
+1788:         group=_mixed_group(registry,gid)
+1789:         if (request.get('action','release') not in ('release','resume') or material.get('contentType')!='netQuestion' or
+1790:             request.get('audience')!='student' or request.get('activityId') not in group['activityIds'] or
+1791:             state['phase']=='timed-frozen'):
+1792:             errors.append('混合限时稿或无提示续稿尚未完整提交，只允许本组当前净题；冻稿间隙也不插教或核答')
+1793:     group_id=material.get('mixedGroupId')
+1794:     if group_id and material.get('contentType')=='answer':
+1795:         errors+=check_mixed_completion(registry,runtime,group_id)
+1796:         state=runtime.get('assessmentSessions',{}).get(group_id,{})
+1797:         e=request.get('evidence',{})
+1798:         if request.get('action') in ('recordEvidence','recordAssessment') and e.get('identity')=='timed':
+1799:             group=_mixed_group(registry,group_id);timed=runtime.get('frozenDrafts',{}).get(group['timedFreezeMilestoneId'],{})
+1800:             if (not state.get('timedWithinLimit') or not state.get('standardContinuousTiming') or
+1801:                 e.get('actualDraft')!=timed.get('actualDraft') or e.get('draftVersionId')!=timed.get('draftVersionId')):
+1802:                 errors.append('限时表现必须引用本次截止内连续作答原稿；续稿或超时稿不能冒限时稿')
+1803:     return list(dict.fromkeys(errors+_prior_mixed_request_check(registry,runtime,request)))
+1804: 
+1805: _prior_ordinary_mixed_start=start_trusted_learning_write
+1806: def start_trusted_learning_write(registry,runtime,learning_task_id,request,start_evidence,
+1807:                                  expected_attempt_id=None,gate_check=None):
+1808:     task=resolve_learning_task_event(registry,runtime,learning_task_id,stage_id=request.get('stageId'))
+1809:     if task.get('mixedGroupId') or any(request.get('activityId') in g.get('activityIds',[])
+1810:         for g in registry.get('timedGroups',[]) if g.get('groupId','').startswith('MIX:')):
+1811:         raise ValueError('混合计时任务必须走真实限时/续写入口，不能改作普通尝试绕过截止稿')
+1812:     return _prior_ordinary_mixed_start(registry,runtime,learning_task_id,request,start_evidence,expected_attempt_id,gate_check)
+
+### 方案/课堂执行/课堂准入核验R5.py:2280–2286
+
+2280: def check_request(registry,runtime,request):
+2281:     errors=_before_current_multigoal_request(registry,runtime,request)
+2282:     needed=current_multigoal_required_feedback(registry,request)
+2283:     if not needed:return errors
+2284:     specs=current_multigoal_specs(registry)
+2285:     for sid in needed:errors+=check_current_multigoal_paid_feedback(registry,runtime,specs[sid])
+2286:     return list(dict.fromkeys(errors))
+
+### 方案/课堂执行/课堂准入核验R5.py:2527–2566
+
+2527: def check_request(registry, runtime, request):
+2528:     errors = _before_r8_capability_claims(registry, runtime, request)
+2529:     if request.get('action') in ('recordEvidence', 'recordAssessment'):
+2530:         try:
+2531:             errors += _r8_claim_module.check_claims(registry, runtime, request, check_attachment_refs)
+2532:             errors += _r8_claim_module.check_retention_dates(registry, runtime, request)
+2533:         except (KeyError, TypeError, ValueError, AttributeError) as exc:
+2534:             errors.append('能力声明结构未核清，禁止授证：' + str(exc))
+2535:     return list(dict.fromkeys(errors))
+2536: 
+2537: _r8_queue_spec = importlib.util.spec_from_file_location('r8_queue_trusted_wiring',Path(__file__).with_name('R8局部队列可信接线.py'))
+2538: _r8_queue_wiring = importlib.util.module_from_spec(_r8_queue_spec)
+2539: _r8_queue_spec.loader.exec_module(_r8_queue_wiring)
+2540: _r8_queue_wiring.install(globals())
+2541: 
+2542: _r10_grouped_spec = importlib.util.spec_from_file_location('r10_grouped_trusted_guard',Path(__file__).with_name('R10共因审单可信接线.py'))
+2543: _r10_grouped_guard = importlib.util.module_from_spec(_r10_grouped_spec)
+2544: _r10_grouped_spec.loader.exec_module(_r10_grouped_guard)
+2545: _r10_grouped_guard.install(globals())
+2546: _r10_actual_time_spec = importlib.util.spec_from_file_location('r10_actual_time_reclaim',Path(__file__).with_name('R10真实余时回收.py'))
+2547: _r10_actual_time_module = importlib.util.module_from_spec(_r10_actual_time_spec)
+2548: _r10_actual_time_spec.loader.exec_module(_r10_actual_time_module)
+2549: _r10_actual_time_module.install(globals())
+2550: _r11_depth_spec = importlib.util.spec_from_file_location('r11_depth_trusted_wiring',Path(__file__).with_name('R11深化可信接线.py'))
+2551: _r11_depth_module = importlib.util.module_from_spec(_r11_depth_spec)
+2552: _r11_depth_spec.loader.exec_module(_r11_depth_module)
+2553: _r11_depth_module.install(globals())
+2554: _r11_day_close_spec = importlib.util.spec_from_file_location('r11_day_receipt',Path(__file__).with_name('R11日结只读回执.py'))
+2555: _r11_day_close_module = importlib.util.module_from_spec(_r11_day_close_spec)
+2556: _r11_day_close_spec.loader.exec_module(_r11_day_close_module)
+2557: _r11_day_close_module.install(globals())
+2558: _r11_conditional_spec = importlib.util.spec_from_file_location('r11_conditional_depth',Path(__file__).with_name('R11条件深化可信接线.py'))
+2559: _r11_conditional_module = importlib.util.module_from_spec(_r11_conditional_spec)
+2560: _r11_conditional_spec.loader.exec_module(_r11_conditional_module)
+2561: _r11_conditional_module.install(globals())
+2562: if __name__=='__main__':
+2563:     parser=argparse.ArgumentParser();modes=parser.add_mutually_exclusive_group()
+2564:     modes.add_argument('--request');modes.add_argument('--continuation');modes.add_argument('--preparation-rollback');args=parser.parse_args()
+2565:     result=inspect_preparation_rollback_file(args.preparation_rollback) if args.preparation_rollback else inspect_current(args.request,args.continuation)
+2566:     print(json.dumps(result,ensure_ascii=False,indent=2))
+

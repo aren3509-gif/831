@@ -1,0 +1,81 @@
+### 方案/课堂执行/能力复验声明核验R8.py:35–89
+
+35: def writing_start_date(runtime,evidence):
+36:     attempt_id=evidence.get('attemptId');found=[]
+37:     for row in runtime.get('activeAttempts',{}).values():
+38:         if row.get('attemptId')==attempt_id:found.append(row.get('actualStartAnchor'))
+39:     for bucket in ('papers','assessmentSessions'):
+40:         for row in runtime.get(bucket,{}).values():
+41:             if row.get('attemptId')==attempt_id:found.append(row.get('actualStartAnchor'))
+42:     found=[x for x in found if x]
+43:     # 同一整卷可能有逐题alias，只能接受完全相同的真实开始锚。
+44:     if not found or any(x!=found[0] for x in found):raise ValueError('缺当前同一attempt的唯一实际开始锚')
+45:     anchor=found[0]
+46:     if anchor.get('attemptId')!=attempt_id:raise ValueError('开始锚借另一尝试')
+47:     clock=clock_for(runtime,anchor.get('day'));seq=anchor.get('sequence')
+48:     if seq==0:
+49:         fact=dict(day=anchor['day'],atUTC=clock.get('startedAtUTC'),startEvidence=clock.get('startEvidence'),sourceConfigSHA256=clock.get('sourceConfigSHA256'))
+50:         digest=object_sha(fact);stamp=clock.get('startedAtUTC')
+51:     else:
+52:         matches=[o for o in clock.get('observations',[])+clock.get('pauseIntervals',[]) if o.get('sequence')==seq]
+53:         if len(matches)!=1:raise ValueError('实际作答开始未绑定持久时钟位置')
+54:         o=matches[0];digest=object_sha({k:v for k,v in o.items() if k!='factSHA256'});stamp=o.get('toUTC')
+55:         if o.get('factSHA256')!=digest:raise ValueError('开始时钟事实已变')
+56:     if anchor.get('clockFactSHA256')!=digest or anchor.get('atUTC')!=stamp:raise ValueError('实际开始时刻或内容已变')
+57:     return calendar_date(stamp)
+58: 
+59: def checked_date(runtime, day, teacher_check, draft):
+60:     """从持久实际占用观察核日期，不把课程日号当自然日。"""
+61:     if not isinstance(teacher_check, dict):raise ValueError('缺实际核答时间锚')
+62:     stamp=teacher_check.get('checkedAtUTC');oid=teacher_check.get('clockObservationId')
+63:     clock=clock_for(runtime,day)
+64:     matches=[o for o in clock.get('observations', []) if o.get('observationId')==oid and o.get('toUTC')==stamp]
+65:     if not stamp or not oid or len(matches)!=1 or matches[0].get('phase') not in ('work','model-wait'):
+66:         raise ValueError('核答时间未绑定该真实学习日的占用观察')
+67:     observation=matches[0];binding=observation.get('evidence',{})
+68:     if (not isinstance(binding,dict) or binding.get('purpose')!='actual-feedback-completed' or
+69:         binding.get('draftVersionId')!=draft.get('draftVersionId') or binding.get('draftContentSHA256')!=content_sha(draft) or
+70:         observation.get('factSHA256')!=object_sha({k:v for k,v in observation.items() if k!='factSHA256'})):
+71:         raise ValueError('实际核答时钟未绑定该份稿的版本/内容')
+72:     return calendar_date(stamp)
+73: 
+74: def check_retention_dates(registry,runtime,request):
+75:     e=request.get('evidence',{})
+76:     # 错误/半成最终稿可按attempt-only保真评估；它不授保持结果。
+77:     if request.get('action')!='recordEvidence':return []
+78:     if e.get('identity') not in ('retention','typeRetention'):return []
+79:     task_id=e.get('learningTaskId')
+80:     if e.get('identity')=='typeRetention':
+81:         route=next((r for r in registry.get('scopeRoutes',[]) if r['scopeId']==e.get('scopeId')), {})
+82:         mapping=route.get('completeBaseline',{});task_id=mapping.get('learningTaskId',mapping.get('taskId'))
+83:     baseline=runtime.get('completeTaskBaselines',{}).get(task_id,{}) if task_id else runtime.get('completeBaselines',{}).get(e.get('scopeId'),{})
+84:     try:
+85:         first=checked_date(runtime,baseline.get('checkDay'),baseline.get('teacherCheckEvidence'),baseline)
+86:         current=writing_start_date(runtime,e)
+87:         if (current-first).days<2:return ['真实核答到本次实际开始作答未隔至少2自然日；晚核答不能延长保持间隔']
+88:     except (ValueError,TypeError,KeyError,AttributeError) as exc:return ['保持实际日期未核清：'+str(exc)]
+89:     return []
+
+### 方案/课堂执行/能力复验声明核验R8.py:91–110
+
+91: def check_claims(registry, runtime, request, attachment_validator=None):
+92:     evidence = request.get('evidence', {})
+93:     teacher = evidence.get('teacherCheckEvidence', {})
+94:     claims = teacher.get('capabilityClaims', []) if isinstance(teacher, dict) else []
+95:     task = next((t for t in registry.get('learningTasks', [])
+96:                  if t.get('taskId') == evidence.get('learningTaskId')), {})
+97:     contract = task.get('R8CapabilityReview')
+98:     if not contract:
+99:         return ['能力声明缺对应的已审自有任务合同'] if claims else []
+100:     errors = []
+101:     if claims and request.get('action')!='recordEvidence':
+102:         errors.append('最终尝试评估仅保本次结果；能力通过声明须另经完整recordEvidence核验')
+103:     if 'capabilityClaims' in evidence:
+104:         errors.append('能力声明只能登记在teacherCheckEvidence.capabilityClaims，禁止歧义旁路')
+105:     if evidence.get('identity') in ('retention', 'typeRetention'):
+106:         errors.append('本报告不设整体保持身份；本次独立或迁移和逐能力延迟分别核')
+107:     if evidence.get('scopeId') or evidence.get('sameOriginalRetention'):
+108:         errors.append('自有报告不能回填来源原问保持')
+109:     if not isinstance(claims, list):
+110:         return errors + ['能力声明须为逐目标清单']
+

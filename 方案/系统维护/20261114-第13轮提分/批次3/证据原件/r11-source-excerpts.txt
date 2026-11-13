@@ -1,0 +1,82 @@
+### 方案/课堂执行/R11条件深化可信接线.py:118–173
+
+118: def begin_original_check(api,registry,runtime,request,evidence):
+119:     """普通CHECK生产入口；先开真实时钟段，后一次保存全部原task/scope核答。"""
+120:     inactive(runtime)
+121:     need(request.get('action','release')=='release' and evidence.get('sourceMessageId') and evidence.get('actualSourceInspection'), 'CHECK开段须实际释放及开始依据')
+122:     sid=request['stageId']
+123:     need(sid not in runtime.get('completedStages',{}), '原CHECK已有真实记录，不覆盖旧核答；实际断点走原补救')
+124:     material_ids=request.get('materialIds') or [request['materialId']]
+125:     need(len(material_ids)==len(set(material_ids)),'开段材料重复')
+126:     for mid in material_ids:
+127:         req=dict(request,materialId=mid)
+128:         issues=api['check_request'](registry,runtime,req)
+129:         need(not issues,'原CHECK准入未过：'+'；'.join(issues))
+130:         material=next(m for m in registry['materials'] if m['materialId']==mid)
+131:         need(material.get('contentType')=='answer', '只给已冻结原稿的实际答案核答开段')
+132:     clock=runtime['occupiedClock'];new=copy.deepcopy(runtime)
+133:     new['originalCheckActiveExecution']=dict(stageId=sid,activityId=request['activityId'],materialId=request['materialId'],materialIds=copy.deepcopy(material_ids),day=runtime['day'],currentStageId=runtime.get('currentStageId'),
+134:         sequence=clock['sequence'],utc=clock['lastObservedAtUTC'],occupiedMinutes=clock['occupiedMinutes'],beginEvidence=copy.deepcopy(evidence))
+135:     return new
+136: 
+137: 
+138: def finish_original_check(api,registry,runtime,requests,checkpoint):
+139:     """同段真实时钟内归档联合CHECK的各份稿；不由夹具发明生产端不存在的数组。"""
+140:     active=runtime.get('originalCheckActiveExecution',{});need(active,'原CHECK没有真实开始')
+141:     need(requests and checkpoint.get('sourceMessageId') and checkpoint.get('actualEvidence'),'CHECK缺本次全部核答及真实产物')
+142:     rt=api['recovery'];clock=runtime['occupiedClock'];sid=active['stageId']
+143:     need(runtime['day']==active['day'] and runtime.get('currentStageId')==active.get('currentStageId'),'原CHECK动作中换日或换原点')
+144:     observations=[o for o in clock['observations'] if o['sequence']>active['sequence']]
+145:     need(not rt.check_clock(runtime,allow_overrun=True) and observations and observations[0]['fromUTC']==active['utc'] and
+146:          all(a['toUTC']==b['fromUTC'] for a,b in zip(observations,observations[1:])),'原CHECK真实连续观察缺失')
+147:     occupied=sum(o['elapsedMinutes'] for o in observations)
+148:     need(abs(clock['occupiedMinutes']-active['occupiedMinutes']-occupied)<EPS,'原CHECK占用差额不守恒')
+149:     need(occupied>0 and all(o['phase'] in ('work','model-wait') for o in observations) and any(o['phase']=='work' and o['elapsedMinutes']>0 for o in observations),'纯等待/短休不能冒实际核答')
+150:     need(all(r.get('stageId')==sid and r.get('activityId')==active['activityId'] and r.get('materialId') in active['materialIds'] for r in requests),'联合CHECK各请求必须本次已释放材料集合/阶段')
+151:     need(len({digest(r) for r in requests})==len(requests),'重复核答请求')
+152:     ids=[o['observationId'] for o in observations]
+153:     old_ids={oid for entries in runtime.get('stageTimingEvidence',{}).values() for item in (entries if isinstance(entries,list) else [entries]) for oid in item.get('clockObservationIds',[])}
+154:     need(not set(ids)&old_ids and not any(str(runtime['day'])+':'+oid in runtime.get('extensionClockClaimIds',{}) for oid in ids),'原CHECK时间已被另一动作消费')
+155:     new=copy.deepcopy(runtime);new.pop('originalCheckActiveExecution')
+156:     if sid not in new.setdefault('startedStages',[]):new['startedStages'].append(sid)
+157:     new.setdefault('stageSpentNetMinutes',{})[sid]=runtime.get('stageSpentNetMinutes',{}).get(sid,0)+occupied
+158:     proof=dict(startUTC=active['utc'],endUTC=clock['lastObservedAtUTC'],clockObservationIds=ids,actualContent=checkpoint['actualEvidence'],actualAssessment=copy.deepcopy(requests[-1]),actualAssessments=copy.deepcopy(requests))
+159:     new.setdefault('stageTimingEvidence',{}).setdefault(sid,[]).append(proof)
+160:     work=sum(o['elapsedMinutes'] for o in observations if o['phase']=='work')
+161:     new.setdefault('daySpentNetMinutes',{})[str(runtime['day'])]=runtime.get('daySpentNetMinutes',{}).get(str(runtime['day']),0)+work
+162:     new.setdefault('dayTimingEvidence',{})[str(runtime['day'])]=dict(actualLearningMinutes=work,actualOccupiedMinutes=occupied,clockObservationIds=ids,actualAssessmentRequestsSHA256=digest(requests))
+163:     stage=rt.stage_index(registry)[sid][1]
+164:     ceiling=stage['minutes']+rt.ordinary_stage_allowance(runtime,sid)
+165:     if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+EPS:
+166:         new.setdefault('normalTimeDebt',[]).append(dict(writeStageId=sid,actualMinutes=occupied,actualEvidence=copy.deepcopy(checkpoint),status='pending-original-check'))
+167:         return new
+168:     for req in requests:
+169:         issues=api['check_request'](registry,new,req)
+170:         need(not issues,'当次原核答未过完整准入：'+'；'.join(issues))
+171:     expected={key for t in registry.get('learningTasks',[]) if t['taskId'] in stage.get('learningTaskIds',[]) for key in t['outputKeys']}
+172:     expected.update(key for r in registry.get('scopeRoutes',[]) if r['scopeId'] in stage.get('scopeIds',[]) for key in r['outputKeys'])
+173:     actual_keys=[c['outputKey'] for r in requests for c in r['evidence']['outputChecks']]
+
+### 方案/课堂执行/R11条件深化可信接线.py:686–705
+
+686:         issues = old_registration(registry, *args, **kwargs)
+687:         if registry.get(KEY):
+688:             try: validate_catalog(api, registry)
+689:             except (ValueError, KeyError, OSError) as exc: issues += [str(exc)]
+690:         return issues
+691:     api['check_registration'] = registration
+692:     old_request = api['check_request']
+693:     def request(registry, runtime, req):
+694:         issues = old_request(registry, runtime, req)
+695:         if runtime.get('extensionActiveExecution'):
+696:             issues += ['条件深化动作正在执行，普通材料/核答不能并发']
+697:         original_active=runtime.get('originalCheckActiveExecution')
+698:         if original_active and (req.get('stageId')!=original_active['stageId'] or req.get('action') not in ('recordAssessment','recordEvidence')):
+699:             issues += ['原CHECK正在执行，不能并发释放另一材料或动作']
+700:         conditional_materials={m.get('materialId') for s in rounds(registry).values() for m in s['roles'].values()}
+701:         if req.get('materialId') in conditional_materials or str(req.get('materialId', '')).startswith(('R11:CONDITIONAL:', 'R11:D20:')) or req.get('learningTaskId') in rounds(registry):
+702:             issues += ['条件材料只由专用可信分相入口释放']
+703:         if runtime.get('extensionTimeDebts'): issues += ['条件深化真实超耗尚未结清']
+704:         return issues
+705:     api['check_request'] = request
+

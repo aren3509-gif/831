@@ -1,0 +1,138 @@
+### 方案/课堂执行/补救槽运行R5-分轮增量.py:569–592
+
+569: def blocked_request(registry, runtime, request, assessment_ready=None):
+570:     if request.get('action', 'release') not in ('release', 'resume', 'recordEvidence'):
+571:         return []
+572:     errors = []
+573:     if pending_time_overruns(runtime):
+574:         errors.append('已保存真实超耗但未结清当日预算；先审核重排，不能再发教学或登记通过')
+575:     requested_stage = stage_index(registry).get(request.get('stageId'), ({}, {}))[1]
+576:     if requested_stage.get('kind') == 'continuation':
+577:         errors.append('已改用途固定槽不得再按原任务释放或收费；续接须引用原已审材料和可信片段')
+578:     for origin, failure in runtime.get('recoveryFailures', {}).items():
+579:         if not failure.get('actualFailureEvidence') or failure.get('resolved') is True:
+580:             continue
+581:         consumers = recovery_consumers(registry, runtime, origin)
+582:         for rec in runtime.get('continuations', {}).values():
+583:             if rec['proposal']['originStageId'] == origin:
+584:                 consumers.update(rec['proposal'].get('blockedConsumersReviewed', []))
+585:         if request.get('stageId') in consumers:
+586:             same_feedback = (assessment_ready is not None and assessment_ready.get('continuationId') == request.get('continuationId')
+587:                              and assessment_ready.get('writeStageId') == origin and assessment_ready.get('checkStageId') == request.get('stageId'))
+588:             if not same_feedback:
+589:                 errors.append('当前真实前置尚需补救，直接后继禁止先学后补')
+590:         if request.get('stageId') == origin and request.get('action', 'release') in ('release', 'resume') and not request.get('continuationId'):
+591:             errors.append('原断点已转有价补救，不能回原阶段逃开预约账')
+592:     return errors
+
+### 方案/课堂执行/补救槽运行R5-分轮增量.py:595–643
+
+595: def resolve_execution(registry, runtime, request):
+596:     """保原材料/原输出身份，仅从可信片段取得执行日与费用。"""
+597:     if not request.get('continuationId'):
+598:         if request.get('chunkId'):
+599:             return None, ['片段缺已登记续接ID']
+600:         return None, []
+601:     errors = check_registered(registry, runtime, {'continuationId': request['continuationId']})
+602:     rec = runtime.get('continuations', {}).get(request['continuationId'])
+603:     if not rec:
+604:         return None, errors
+605:     if rec.get('status') != 'open':
+606:         errors.append('续接已关闭，不能再次花用')
+607:     if request.get('action', 'release') not in ('release', 'resume', 'recordProgress', 'recordAssessment', 'recordEvidence'):
+608:         errors.append('该动作不能占有价补救片段')
+609:     p = rec['proposal']; origin = p['originStageId']
+610:     if runtime.get('currentStageId') != origin or runtime.get('checkpoint', {}).get('stageId') != origin:
+611:         errors.append('恢复不在真实原断点，不能只改活动日号跳课')
+612:     found = [(f, c) for f in rec['fragments'] for c in f['chunks'] if c['chunkId'] == request.get('chunkId')]
+613:     if len(found) != 1:
+614:         return None, errors + ['动作片段未在可信预约中']
+615:     f, chunk = found[0]
+616:     act = next(a for a in p['unfinishedActions'] if a['actionId'] == chunk['actionId'])
+617:     mats = {m['materialId']: m for m in registry['materials']}; material = mats.get(act['materialId'], {})
+618:     if (request.get('materialId') != act['materialId'] or request.get('activityId') != material.get('activityId') or
+619:             request.get('stageId') != material.get('stageId')):
+620:         errors.append('请求材料/阶段不是本片段审定的实际动作')
+621:     if f['day'] != runtime.get('day'):
+622:         errors.append('补救片段不在真实当前日，不能预花未来或重花过去')
+623:     used = rec['chunkSpentNetMinutes'].get(chunk['chunkId'], 0)
+624:     need = chunk['minutes'] - used - rec.get('chunkReleasedNetMinutes', {}).get(chunk['chunkId'], 0)
+625:     if need <= EPS and request.get('action', 'release') in ('release', 'resume'):
+626:         errors.append('本片段已经花完，不能再次释放')
+627:     all_chunks = [c for frag in rec['fragments'] for c in frag['chunks']]
+628:     for earlier in all_chunks[:all_chunks.index(chunk)]:
+629:         if not chunk_done(rec, earlier):
+630:             errors.append('先完成并计时前一动作片段，不能先核答后写作')
+631:     loc = locations(runtime['recoverySchedule']); now = loc.get(current_event(runtime)); target = loc.get(f['eventId'])
+632:     if now and target and target < now:
+633:         errors.append('目标补救片段已在真实当前断点之前')
+634:     # 沿当前日实际顺序：不能跃过仍未执行的固定阶段来偷用日末补救。
+635:     if target:
+636:         start = now[1] + 1 if now and now[0] == target[0] else 1
+637:         for event in runtime['recoverySchedule'][str(target[0])][start:target[1]]:
+638:             if event['kind'] == 'fixed' and event['minutes'] > 0:
+639:                 state = runtime.get('completedStages', {}).get(event['eventId'], {})
+640:                 if not (state.get('complete') and state.get('actualEvidence') and state.get('formal') is True):
+641:                     errors.append('补救实际插入点之前仍有未执行固定任务')
+642:     if runtime.get('recoveryActiveExecution') and request.get('action', 'release') in ('release', 'resume'):
+643:         errors.append('前一有价发送尚未落真实计时和断点，禁止重复释放')
+
+### 方案/课堂执行/补救槽运行R5-分轮增量.py:1220–1275
+
+1220: def check_occupied_clock(runtime,allow_overrun=False):
+1221:     clock=runtime.get('occupiedClock',{});errors=[]
+1222:     if clock.get('day')!=runtime.get('day') or not clock.get('startEvidence'):
+1223:         return ['总占用时钟缺当前日与真实开始依据']
+1224:     try:
+1225:         previous=clock['startedAtUTC'];total=0
+1226:         combined=[(x,'occupied') for x in clock['observations']]+[(x,'pause') for x in clock.get('pauseIntervals',[])]
+1227:         combined.sort(key=lambda pair:pair[0]['sequence'])
+1228:         if [x['sequence'] for x,k in combined]!=list(range(1,clock['sequence']+1)):
+1229:             errors.append('时间分段序号缺失或重复')
+1230:         seen=set()
+1231:         for item,kind in combined:
+1232:             expected={k:v for k,v in item.items() if k!='factSHA256'}
+1233:             amount=(_utc(item['toUTC'])-_utc(item['fromUTC'])).total_seconds()/60
+1234:             if item['fromUTC']!=previous or amount<0 or object_sha(expected)!=item['factSHA256']:
+1235:                 errors.append('总占用时间链存在改写、跳秒或缺实际依据')
+1236:             if kind=='occupied':
+1237:                 if (abs(amount-item['elapsedMinutes'])>EPS or not item.get('evidence') or
+1238:                         not item.get('observationId') or item['observationId'] in seen or
+1239:                         item.get('phase') not in ('rest','model-wait','work','other')):
+1240:                     errors.append('占用段实际用时或身份非法')
+1241:                 seen.add(item.get('observationId'));total+=amount
+1242:             else:
+1243:                 review=item.get('review',{});message=item.get('userMessage',{});quote=review.get('quotedEvidence')
+1244:                 if (not item.get('resumeEvidence') or not quote or quote not in message.get('text','') or
+1245:                         review.get('sourceMessageId')!=message.get('messageId') or
+1246:                         not review.get('actualSourceInspection') or
+1247:                         review.get('pausePurpose')!='user-left-class-for-unrelated-business'):
+1248:                     errors.append('排除占用的暂停段缺真实离开与返回依据')
+1249:             previous=item['toUTC']
+1250:         if previous!=clock['lastObservedAtUTC'] or abs(total-clock['occupiedMinutes'])>EPS:
+1251:             errors.append('总占用累计与实际连续观察不一致')
+1252:         remaining=max(0,300-total)
+1253:         if (runtime.get('daySpentOccupiedMinutes',{}).get(str(runtime['day']))!=total or
+1254:                 runtime.get('remainingOccupiedMinutes')!=remaining or runtime.get('remainingNetMinutes')!=remaining or
+1255:                 clock.get('overrunMinutes')!=max(0,total-300)):
+1256:             errors.append('总占用余额/超额与实际时间链不一致，不能抹去休息等待')
+1257:         net=runtime.get('daySpentNetMinutes',{}).get(str(runtime['day']),0)
+1258:         if not minutes(net) or net>total+EPS:
+1259:             errors.append('实际学习时间不能超过已实录总占用')
+1260:         if total>300+user_overtime_grant_minutes(runtime)+EPS and not allow_overrun:
+1261:             errors.append('当日总占用已超过300（及用户明确续时），保真实欠账，不继续发课')
+1262:         if clock.get('paused') and not allow_overrun:
+1263:             errors.append('用户已明确离开课堂，须真实恢复后才继续')
+1264:     except (KeyError,TypeError,ValueError) as exc:
+1265:         errors.append('总占用时钟结构或UTC时间非法：'+str(exc))
+1266:     return errors
+1267: 
+1268: 
+1269: def occupied_remaining_now(runtime,observed_at_utc=None):
+1270:     from datetime import datetime,timezone
+1271:     if check_occupied_clock(runtime,allow_overrun=True):
+1272:         raise ValueError('总占用时钟未通过一致性核查')
+1273:     now=_utc(observed_at_utc) if observed_at_utc is not None else datetime.now(timezone.utc)
+1274:     clock=runtime['occupiedClock']
+1275:     if clock.get('paused'):
+

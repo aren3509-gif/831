@@ -1,0 +1,29 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "reviewedPatchSHA256s": [
+    "760675eda005d5075471ae11293a570eeff457c179563e717e8fab198fb424f2"
+  ],
+  "reviewedPatch": "/tmp/831-r13-b3-version-patch.json",
+  "errors": [],
+  "checks": {
+    "onlyOneExactSet": true,
+    "allOtherVersionContentExactUnchanged": true,
+    "executionVersionPreserved": true,
+    "oldB2ActualReportExists": true,
+    "oldB2ActualReportSHA256": "0ab3c14b53623757831ca6951309fae8ee296853b43584d03badd144fb14b010",
+    "oldB2ReportPassed": null
+  },
+  "versionSourceSHA256": "444ee0e803955e3c463ae82f66191d5d3cac97f6a5b87aafe699aee84a3544b5",
+  "applicationCondition": {
+    "target": "方案/系统维护/20261114-第13轮提分/批次3/装后核验.json",
+    "targetExistsAtReview": false,
+    "readyToApplyNow": false,
+    "requirement": "只能在真实本批装后核验报告已生成、passed=true且对应本批完整验收与安装读回事实后应用；本说明内容审passed不能替代该报告。若目标报告未通过，保原B2 actualCheck指针。"
+  },
+  "sourceWrites": false,
+  "runtimeWrites": false,
+  "gitWrites": false,
+  "ruleDigestApprovalPerformed": false,
+  "boundary": "只批准这一个未来元数据指针差分，不表示B3报告已产生或批次3全验收通过。"
+}

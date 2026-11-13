@@ -1,0 +1,91 @@
+### 方案/课堂执行/R10真实余时回收.py:25–112
+
+25: def install(api):
+26:     rt = api['recovery']
+27:     require(not getattr(rt, '_r10_actual_time_installed', False), '不可重复安装')
+28:     old_apply, old_slots, old_check = rt.apply_ordinary_budget_allocations, rt.slot_index, rt.check_runtime_schedule
+29: 
+30:     def source_snapshot(registry, runtime, review, initial=False):
+31:         aid, day = review.get('activityId'), review.get('day')
+32:         owner = next((a for a in registry['activities'] if a['activityId'] == aid), {})
+33:         assembly = owner.get('currentToolRoundAssembly', {})
+34:         require(owner and owner.get('kind') == 'tool' and assembly.get('rounds'), '来源没有完整工具汇合合同')
+35:         require(owner.get('day') == day and (not initial or day == runtime.get('day')), '仅可当日已结束工具回收，不预支未来或过去')
+36:         require(review.get('sourceConfigSHA256') == registry.get('sourceConfigSHA256'), '来源配置漂移')
+37:         if initial:
+38:             require(not runtime.get('normalTimeDebt') and not rt.pending_time_overruns(runtime), '已有未结真实时间债，先支付真实占用，不能把节余另花')
+39:         stages = {s['stageId']: s for s in owner['stages']}
+40:         require(not any(s.get('scopeIds') or s.get('originalSubmission') for s in stages.values()), '工具夹有原问，不能按子任务回收')
+41:         tasks = [t for t in registry['learningTasks'] if t.get('costOwner') == aid]
+42:         require({t['taskId'] for t in tasks} == {r['taskId'] for r in assembly['rounds']} and len(tasks) == len(assembly['rounds']), '全部工具轮次未封闭')
+43:         require(set(assembly.get('outputKeys', [])) == {o for t in tasks for o in t['outputKeys']}, '工具输出不完整')
+44:         require(all({r['explainStageId'],r['writeStageId'],r['checkStageId']} <= set(stages) for r in assembly['rounds']), '轮次阶段缺失')
+45:         require(not any(s.get('stageId') in stages for rec in runtime.get('ordinaryBudgetAllocations', {}).values() for s in rec.get('review',{}).get('allocations',[])), '来源已有额外普通预算，须另审不能混算')
+46:         require(not any(x.get('writeStageId') in stages for x in runtime.get('normalTimeDebt',[])), '来源仍有未结时间债')
+47:         clock = runtime.get('occupiedClock',{}) if day == runtime.get('day') else runtime.get('occupiedClockHistory',{}).get(str(day),{})
+48:         require(clock and not (initial and clock.get('paused')), '缺真实同日时钟或当前暂停')
+49:         view = dict(runtime,day=day,occupiedClock=clock,remainingOccupiedMinutes=max(0,300-clock.get('occupiedMinutes',0)),remainingNetMinutes=max(0,300-clock.get('occupiedMinutes',0)))
+50:         require(not rt.check_occupied_clock(view,allow_overrun=True), '来源时钟链无效')
+51:         observations = {o['observationId']:o for o in clock['observations']}
+52:         proofs = review.get('sourceStageProofs',[])
+53:         require(len(proofs)==len(stages) and {p.get('stageId') for p in proofs}==set(stages), '讲写冻核阶段审单缺项或重复')
+54:         used_ids, reductions, stage_records = set(), {}, {}
+55:         for proof in proofs:
+56:             sid = proof['stageId'];stage=stages[sid];done=runtime.get('completedStages',{}).get(sid,{})
+57:             ledger=runtime.get('stageTimingEvidence',{}).get(sid,[]);spent=runtime.get('stageSpentNetMinutes',{}).get(sid,0)
+58:             require(done.get('complete') is True and done.get('formal') is True and done.get('actualCompletionDay')==day and done.get('actualEvidence'), '来源阶段尚未真实结束：'+sid)
+59:             require(proof.get('completionSHA256')==digest(done) and proof.get('timingSHA256')==digest(ledger), '完成或计时证据漂移：'+sid)
+60:             failure=runtime.get('recoveryFailures',{}).get(sid,{})
+61:             require(not failure or failure.get('resolved') is True, '来源仍有未解决断点')
+62:             require(not any(rec.get('proposal',{}).get('originStageId')==sid and rec.get('status')!='closed' for rec in runtime.get('continuations',{}).values()), '来源仍有补救未关闭')
+63:             require(not runtime.get('recoveryActiveExecution') or runtime['recoveryActiveExecution'].get('originStageId') not in stages, '来源动作仍在执行')
+64:             require(rt.minutes(spent) and spent <= stage['minutes']+rt.EPS, '来源实耗未知或超过原计划，不能按差额回收')
+65:             ids=proof.get('clockObservationIds',[])
+66:             entries=ledger if isinstance(ledger,list) else [ledger]
+67:             ledger_ids=[oid for e in entries if isinstance(e,dict) for oid in e.get('clockObservationIds',[])]
+68:             require(isinstance(ids,list) and len(ids)==len(set(ids)) and set(ids)==set(ledger_ids) and not set(ids)&used_ids and set(ids)<=set(observations), '时钟观察缺失、复用或越过当前阶段')
+69:             pieces=[observations[i] for i in ids];occupied=sum(o['elapsedMinutes'] for o in pieces)
+70:             require(all(o['phase'] in ('work','model-wait') for o in pieces), '短休或其他课堂动作不能作为工具已用时间')
+71:             require(abs(occupied-spent)<=rt.EPS and (stage['minutes']==0 or occupied>0), '来源实际正占用与阶段账不一致，不能漏收等待')
+72:             if pieces:
+73:                 require(any(o['phase']=='work' for o in pieces), '全是等待不能冒完成了教学动作')
+74:                 require(all(pieces[i]['toUTC']==pieces[i+1]['fromUTC'] for i in range(len(pieces)-1)), '阶段观察不连续')
+75:             used_ids.update(ids);reductions[sid]=max(0,stage['minutes']-occupied)
+76:             stage_records[sid]=dict(completion=copy.deepcopy(done),timing=copy.deepcopy(ledger),spent=spent,observations=copy.deepcopy(pieces))
+77:         all_pieces=sorted((observations[i] for i in used_ids),key=lambda o:o['sequence'])
+78:         require(all_pieces and all(all_pieces[i]['toUTC']==all_pieces[i+1]['fromUTC'] for i in range(len(all_pieces)-1)), '整个工具区间漏计交流、等待或混入别的活动')
+79:         require(not initial or rt.occupied_remaining_now(runtime)+rt.EPS >= sum(reductions.values()), '当日实际总占用已无这些余时')
+80:         task_proofs=review.get('sourceTaskProofs',[])
+81:         require(len(task_proofs)==len(tasks) and {p.get('taskId') for p in task_proofs}=={t['taskId'] for t in tasks}, '原稿或完整核答审单缺项')
+82:         task_records={};specs=api['current_multigoal_specs'](registry)
+83:         for proof in task_proofs:
+84:             task=next(t for t in tasks if t['taskId']==proof['taskId']);draft=runtime.get('frozenDrafts',{}).get(task['freezeMilestoneId'],{})
+85:             require(proof.get('draftFingerprint')==digest(draft), '换了来源原稿/尝试/版本')
+86:             validator=api['validate_registered_recovery_draft']
+87:             require(not validator(registry,runtime,task['writeStageId'],task['freezeMilestoneId'],expected_task_id=task['taskId']), '原稿不是当前可信最终稿')
+88:             done=runtime['completedStages'][task['checkStageId']]
+89:             actual=done.get('actualEvidence',{})
+90:             assessment=actual.get('actualAssessment') if isinstance(actual,dict) else None
+91:             require(isinstance(assessment,dict), 'CHECK缺真实完整评估，完成标签不能回收')
+92:             evidence=assessment.get('evidence',{});checks=evidence.get('outputChecks',[])
+93:             answer=[m for m in registry.get('materials',[]) if m.get('activityId')==aid and m.get('stageId')==task['checkStageId'] and
+94:                 m.get('contentType')=='answer' and m.get('requiredDraftBinding',{}).get('learningTaskId')==task['taskId']]
+95:             require(len(answer)==1 and assessment.get('materialId')==answer[0]['materialId'] and assessment.get('activityId')==aid and
+96:                 assessment.get('stageId')==task['checkStageId'] and assessment.get('action') in ('recordAssessment','recordEvidence') and
+97:                 evidence.get('learningTaskId')==task['taskId'] and evidence.get('draftVersionId')==draft.get('draftVersionId') and
+98:                 evidence.get('draftContentSHA256')==draft.get('draftContentSHA256') and
+99:                 evidence.get('attemptId')==draft.get('taskBinding',{}).get('attemptId') and
+100:                 set(evidence.get('outputKeys',[]))==set(task['outputKeys']) and len(checks)==len(task['outputKeys']) and
+101:                 {c.get('outputKey') for c in checks}==set(task['outputKeys']) and
+102:                 all(c.get('status')=='correct' and reason(c.get('draftEvidence')) and reason(c.get('mathematicalReason')) for c in checks), '未逐输出实核本task当前完整稿正确')
+103:             assessment_errors=api['check_dialogue_contract'](registry,runtime,assessment,stages[task['checkStageId']])
+104:             require(not assessment_errors, '评估来源/交卷意图/帮助身份或输出核答不符：'+'；'.join(assessment_errors))
+105:             if task['checkStageId'] in specs:
+106:                 require(not api['check_current_multigoal_feedback_base'](registry,runtime,specs[task['checkStageId']]), '多轮全部输出真实核答和付费链未闭合')
+107:             require(evidence.get('outcome')=='correct' if assessment['action']=='recordAssessment' else True, '仅核清正确的完整工具可回收')
+108:             require(proof.get('assessmentSHA256')==digest(assessment), '来源核答被替换')
+109:             task_records[task['taskId']]=dict(draft=copy.deepcopy(draft),assessment=copy.deepcopy(assessment))
+110:         require(reason(review.get('noUnfinishedWorkEvidence')) and reason(review.get('downstreamAndRestReview')) and reason(review.get('teacherReviewEvidence')), '未核后续动作、答疑、必要休息与实际完成理由')
+111:         require(review.get('allRequiredActionsFinished') is True and review.get('noReservedSourceWork') is True, '尚需本课使用或预约的时间不能回收')
+112:         for sid in stages:
+
