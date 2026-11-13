@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "reviewer": "r14_static_review（非作者）",
+  "toolSHA256": "bdfee02f5dcfd04c0ff8798f624b694c56588406f917c69da12a940e10893620",
+  "checks": {
+    "CONFIG excluded from binding_set": true,
+    "valid non-config teacher copies propagated": true,
+    "propagate preserved frozen CONFIG bytes": true,
+    "rebind preserved CONFIG while current material ref updated": true,
+    "runtime bytes unaffected by propagate/rebind": true,
+    "apply CONFIG rejects before write": true,
+    "dirty CONFIG binding_set rejects before any source write": true,
+    "dirty CONFIG rebind rejects before any source write": true,
+    "dirty CONFIG propagate rejects before any source write": true,
+    "dirty CONFIG admit rejects before any source write": true
+  },
+  "fixtureOnly": true,
+  "sourceRepositoryWritten": false,
+  "fixtureOperations": "独立temp目录init/commit测试数据；无remote/GitHub写入，无授课权和真实运行调用。实际cmd_propagate、cmd_rebind、cmd_apply、binding_set、cmd_admit被调用，未替换被测函数。",
+  "logs": [
+    "{\n \"pairs\": 1,\n \"files\": {\n  \"资料/教学备课/测试当前教材.json\": 1,\n  \"资料/教学备课/测试当前镜像.json\": 1\n }\n}\n",
+    "{\n \"rounds\": 2,\n \"updates\": [\n  [\n   0,\n   \"资料/教学备课/测试当前镜像.json\",\n   1\n  ]\n ]\n}\n"
+  ]
+}

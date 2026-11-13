@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "reviewer": "week1_readiness_review (non-author)",
+  "reviewedOriginalPatch": "/workspace/scratch/r14/macro/day5.patch.json",
+  "reviewedOriginalPatchSHA256": "ad7913f1b5035b543f0cb1fed5c0b29f59b3b3f3fd086b588cf65bbab0a32d45",
+  "approvedFixedPatch": "/workspace/scratch/r14/readiness/day5.fixed.patch.json",
+  "approvedFixedPatchSHA256": "274d581a7c995851ccb5fbf3a6a37c644c83194f39107fbc0868a6ed1ba18fa8",
+  "ops": 70,
+  "independentContentInspection": true,
+  "requiredFixesAppliedInScratch": [
+    {
+      "opIndices": [
+        17,
+        19
+      ],
+      "change": "只把2处政策图Windows绝对链接替换为仓库相对图路径；图实物及其他值保留",
+      "old": "D:/ChatGPT/831手册/带学系统/资料/教学备课/图解库/政策-ISLM阶段1.png",
+      "new": "资料/教学备课/图解库/政策-ISLM阶段1.png"
+    }
+  ],
+  "findings": [],
+  "contentReview": [
+    "4轮人员流/率递推/稳态/偏差路径及一般线性递推：固定L与概率域清楚，0/0、一步、二周期与任意实数域分列；稳态不冒无周转。",
+    "5轮政策：标准I(i)四量/图、一般I(Y,r)收入渠道、原Lr>0投资条件、名义实际率及预期通胀、平衡预算冲击逐个区分。零分母回原一阶式，不报无穷响应；局部不冒有限精确冲击。",
+    "六个规范原问与教师索引givenConditions/scopeConditions/completeTask/outputs逐一对读，2022宏4未知利率、普通年度4.8809%与连续条件5%、速度均衡与参数固定量边界正确；2025/2026原斜率/闭合未混淆。",
+    "原规范答案、基线teacherChecks、9轮源镜像、combined核答及6份ReadingGuide/框架对应一致；D5-LM补救只处理实际全微分漏项，教师说明缺口不记学生失败。",
+    "实看政策图：自编C=.5Y、I=10-i、L=.5Y-i、G10→15、M/P10及原新(30,5)/(35,7.5)均与稿相符，原新IS/固定LM及自编身份保留。"
+  ],
+  "mechanicalChecks": {
+    "allNonTargetSourceFieldsUnchangedInMemory": true,
+    "combinedAnswerNonContentControlsUnchanged": true,
+    "probabilityCases": 48,
+    "rationalPolicyResidualCases": 92,
+    "figureSHA256": "bf65ce999763703de93744a070afe860d1e4ac4acc24c0a5c3354e15c5aa72fa",
+    "sourceRepositoryWritten": false
+  },
+  "approvalBoundary": "批准修正补丁70精确端点的数学与教学内容；两处链接由本审查者修，主控宜另核其仅路径替换。本报告不是全系统装入/准入、所有条件分支生命周期、真实学生用时或学习效果验证。"
+}

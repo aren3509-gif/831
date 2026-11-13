@@ -28,7 +28,7 @@ REGISTRY = '方案/课堂执行/已审课堂活动登记R5.json'
 CONFIG = '方案/30天任务配置.json'
 REMOVALS = '手机删除记录.json'
 HISTORY_PREFIXES = ('方案/系统维护/', '方案/会话交接/', '学习记录/', '手机课堂记录/')
-SPECIAL = {BASE, GATE_FILE, RUNTIME, REMOVALS}
+SPECIAL = {BASE, GATE_FILE, RUNTIME, REMOVALS, CONFIG}
 HEX = re.compile(r'^[0-9a-f]{64}$')
 BJ = timezone(timedelta(hours=8))
 
@@ -133,7 +133,14 @@ def changed_vs_head():
     return rels
 
 
+def demand_frozen_config():
+    original = head_bytes(CONFIG)
+    demand(original is not None and (ROOT / CONFIG).read_bytes() == original,
+           "R12内容维护不得改变冻结课表；当前发布来源看活动登记，排程变更须另走审查")
+
+
 def binding_set():
+    demand_frozen_config()
     base = json.loads((ROOT / BASE).read_text(encoding='utf-8'))
     gate = json.loads((ROOT / GATE_FILE).read_text(encoding='utf-8'))
     rels = set(base['files']) | set(gate['approvedSourceHashes'])
@@ -155,7 +162,7 @@ def cmd_apply(patch_path):
     rewrites = []
     for op in ops:
         rel = op['file']
-        demand(not rel.startswith(('学习记录/',)) and rel != RUNTIME, f'补丁不得改学习记录或运行账：{rel}')
+        demand(not rel.startswith(('学习记录/',)) and rel not in {RUNTIME, CONFIG}, f'补丁不得改学习记录、运行账或冻结课表：{rel}')
         kind = op['op']
         if kind in ('set', 'set-new', 'append', 'rewrite'):
             if rel not in cache:
@@ -603,6 +610,7 @@ def encoded(obj):
 
 
 def cmd_admit(spec_path):
+    demand_frozen_config()
     spec = json.loads(Path(spec_path).read_text(encoding='utf-8'))
     # 1 准入：已列来源全部取当前字节；新增来源按说明加入
     gate, gfmt = load_json(GATE_FILE)

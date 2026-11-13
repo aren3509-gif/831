@@ -1,0 +1,86 @@
+{
+  "reviewer": "r14_static_review（非作者）",
+  "compatibilityPlanApproved": true,
+  "approvalConditionalOnActualReadback": true,
+  "scope": "冻结现行30天配置原字节；仅恢复本轮rebind误改的52处必要共同课构造来源签名，不改运行账/尝试。R12绑定目标排除CONFIG，现行登记和材料refs继续绑定当前教学源。",
+  "scan": {
+    "allTrackedPythonFiles": 90,
+    "exactKeyConsumers": [
+      {
+        "file": "方案/系统维护/20261109-教学训练重设计R10/主控核验当前实物R10.py",
+        "line": 30,
+        "text": " test('343活动182问425输出53共同单元',len(r['activities'])==343 and len(r['scopeRoutes'])==182 and sum(len(x['outputKeys']) for x in r['scopeRoutes'])==425 and len(c['R5NecessaryUnits'])==53)"
+      }
+    ],
+    "currentExecutionConsumers": 0
+  },
+  "basis": [
+    {
+      "file": "AGENTS.md",
+      "line": 11,
+      "meaning": "日表、概念包、净题、规范答卷/框架、图、复验和预算共用已审课堂活动登记R5.json，不能沿配置里构造来源当实际发送材料。"
+    },
+    {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "line": 688,
+      "meaning": "inspect_current以配置check_plan/check_day_budget检查日表/预算，以登记check_registration及请求check_request处理活动/材料。未读R5NecessaryUnits来源。"
+    },
+    {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "line": 46,
+      "meaning": "配置只比较days内活动日号/顺序/分钟；材料角色等从registry取。"
+    },
+    {
+      "file": "方案/课堂执行/当前任务只读索引R6.py",
+      "line": 91,
+      "meaning": "build读registry，以material_refs读取登记的sourceRefs/teachingDeliverySourceRefs/answerDeliverySourceRefs，不读config必要共同单元元数据。"
+    },
+    {
+      "file": "方案/课堂执行/补救槽运行R5-分轮增量.py",
+      "line": 1370,
+      "meaning": "derive_day_budget读config.days中的费用以及registry.occupiedDayPlans，R5NecessaryUnits不参与当前预算导出。"
+    },
+    {
+      "file": "方案/课堂执行/补救槽运行R5-分轮增量.py",
+      "line": 1470,
+      "meaning": "当前check_day_budget核配置全字节签名及days费用相同，不核R5NecessaryUnits来源。"
+    },
+    {
+      "file": "方案/课堂执行/R11日结只读回执.py",
+      "line": 86,
+      "meaning": "回执明确要求runtime/registry/actual配置SHA一致；恢复冻结13c2可维护真实连续性，不能盲改runtime追误变SHA。"
+    },
+    {
+      "file": "开课简报.py",
+      "line": 283,
+      "meaning": "只从config.days读每日费用，实材定位继续登记。"
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/课材料清单.py",
+      "line": 14,
+      "meaning": "当前备课定位直接载入registry，全部activity/stage/material/role refs从登记读取。"
+    }
+  ],
+  "diagnosticBoundary": "工具/引用核对.py是泛遍历统计，会将冻结配置中的构造快照来源列成失配；必须明确这些不是当前发布链，不可声称全仓泛引用零失配或为求统计零而再改冻结配置。当前所有活动/材料实际sourceRefs仍须最终精确SHA/pointer/value核验。",
+  "requiredReadback": [
+    "配置与HEAD原字节相同且SHA13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "RUNTIME及全部真实原稿/帮助/尝试/时钟原字节不变",
+    "仅对非histor当前绑定做误改CONFIG的已知中间SHA→原13c2定点回绑，不扩大历史",
+    "R12工具SPECIAL排除CONFIG；binding_set/admit先断言配置等于HEAD原字节；apply拒写CONFIG；未修改运行/回执一致性守卫。非配置教材仍照常传播和重绑。",
+    "正常rebind/attest/admit后回执恢复且首周实际材料绑定全部通过"
+  ],
+  "frozenConfigOwnAuthority": {
+    "registration": "方案/课堂执行/已审课堂活动登记R5.json",
+    "admission": "方案/课堂执行/R5当前升级准入.json",
+    "meaning": "当前来源以对应实物及准入清单核验；不在日表中放自身哈希或相互引用的整文件哈希。历史作者输入另存，不作当前封签。"
+  },
+  "guardActualToolSHA256": "bdfee02f5dcfd04c0ff8798f624b694c56588406f917c69da12a940e10893620",
+  "guardActualFixturePassed": true,
+  "rollbackScriptReview": {
+    "passed": true,
+    "scriptSHA256": "47697092385b30f58eb3f027c78141c7470e41bf850926dc119bf1d3d6c45389",
+    "inspection": "52哈希差分白名单先核；runtime原字节dbc7..先核。精确git HEAD配置原字节恢复并以本HEAD私有seen里的CFG中间哈希回绑现行binding_set，不碰SPECIAL的runtime/CFG或histor字段。rebind_json按恢复后实际配置重算指针值哈希，derive只重算登记派生摘要并同步镜像；末尾再次断言CFG与HEAD和runtime原字节相同。本机seen的CFG哈希恰为13c2原态与4b468误重绑态，未有其他来源。",
+    "expectedRestoredConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "needsSubsequentFinalReplay": true
+  }
+}

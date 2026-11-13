@@ -1,0 +1,29 @@
+{
+  "lesson": "D1原题阅读PREVIEW净题投影收窄",
+  "note": "只为现有student净题材料增加与同源ORIGINAL一致的白名单/禁止字段；原净题字段及题面、时长、事实不改。待非作者复核。",
+  "ops": [
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/665/sourceProjection",
+      "value": [
+        "givenConditions",
+        "scopeConditions",
+        "completeTask"
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/665/forbiddenProjection",
+      "value": [
+        "framework",
+        "normativeAnswerRefs",
+        "teacherOnlyChecks",
+        "outputs",
+        "methodFamilyAudit",
+        "currentTaskFamily"
+      ]
+    }
+  ]
+}
