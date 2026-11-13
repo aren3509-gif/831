@@ -1,0 +1,188 @@
+{
+  "scope": "首周既有Guide逐问语义对齐；仅教师读题提纲，不触净题及发布边界，不加输出/分钟。",
+  "ops": [
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-1/R12ReadingGuide/commonMisreadings",
+      "value": [
+        "只求内部驻点，不核成本函数在完整可行区间的最低值。",
+        "只交产量分配，漏交题问的总成本函数。"
+      ],
+      "reason": "去复制自效用题的“效用值/最高”错位措辞，保本题成本输出。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-2/R12ReadingGuide/commonMisreadings",
+      "value": [
+        "只求内部驻点，不核成本函数在完整可行区间的最低值。",
+        "只交产量分配，漏交题问的总成本函数。"
+      ],
+      "reason": "去复制自效用题的“效用值/最高”错位措辞，保本题成本输出。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-3/R12ReadingGuide/commonMisreadings",
+      "value": [
+        "只求内部驻点，不核成本函数在完整可行区间的最低值。",
+        "只交产量分配，漏交题问的总成本函数。"
+      ],
+      "reason": "去复制自效用题的“效用值/最高”错位措辞，保本题成本输出。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-5:scope-1/R12ReadingGuide/termsInThisQuestion",
+      "value": [
+        {
+          "term": "工资率w",
+          "meaning": "每单位劳动带来的消费收入，是比较参数而非本题选择量。"
+        },
+        {
+          "term": "非劳动收入n",
+          "meaning": "不工作也有的收入，不能默认为0。"
+        },
+        {
+          "term": "劳动与闲暇",
+          "meaning": "劳动\\(l\\)与闲暇\\(h\\)共用总时间1，满足\\(h=1-l\\)。"
+        }
+      ],
+      "reason": "前两问不提前混入第三问的负倒数效用域。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-5:scope-2/R12ReadingGuide/termsInThisQuestion",
+      "value": [
+        {
+          "term": "工资率w",
+          "meaning": "每单位劳动带来的消费收入，是比较参数而非本题选择量。"
+        },
+        {
+          "term": "非劳动收入n",
+          "meaning": "不工作也有的收入，不能默认为0。"
+        },
+        {
+          "term": "劳动与闲暇",
+          "meaning": "劳动\\(l\\)与闲暇\\(h\\)共用总时间1，满足\\(h=1-l\\)。"
+        }
+      ],
+      "reason": "前两问不提前混入第三问的负倒数效用域。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/R12ReadingGuide/termsInThisQuestion",
+      "value": [
+        {
+          "term": "价格完全弹性",
+          "meaning": "这一条件本身未完整指定供给与需求的清算机制，须说明采用哪一种闭合。"
+        },
+        {
+          "term": "有关",
+          "meaning": "要说明是在问需求产出随支出变化，还是同时满足供给与需求清算。"
+        }
+      ],
+      "reason": "去教师源回忆审计口吻，保题面歧义与条件化解释。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/R12ReadingGuide/submitList",
+      "value": [
+        "题面不足以唯一指定闭合的说明",
+        "保留陷阱需求加古典供给的相容条件",
+        "另用通常斜总需求时的条件化解释",
+        "禁止无依据取最小值与额外模型边界"
+      ],
+      "reason": "把源歧义审计措辞改为经济问题本身；原三分支输出不变。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-1/R12ReadingGuide/termsInThisQuestion",
+      "value": [
+        {
+          "term": "绝对风险厌恶系数",
+          "meaning": "在边际效用为正的域，用负的二阶导与一阶导之比衡量曲率。"
+        },
+        {
+          "term": "正态支撑",
+          "meaning": "非退化正态可能取任意实数，均值合法不代表全部状态合法。"
+        }
+      ],
+      "reason": "当前问只求风险系数及递增域，不混入后问期望。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-1/R12ReadingGuide/commonMisreadings",
+      "value": [
+        "只看二阶导为负，就忽略一阶导为正的有效财富域。",
+        "把本题风险系数误判为随财富下降。",
+        "只核正态均值，而忽略非退化正态的全实数支持。"
+      ],
+      "reason": "去后问二阶矩和指数链式求导，保本问风险/正域。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-2/R12ReadingGuide/termsInThisQuestion",
+      "value": [
+        {
+          "term": "期望效用",
+          "meaning": "按工资状态的概率加权题给效用，常数项与原效用刻度均保留。"
+        },
+        {
+          "term": "二阶矩",
+          "meaning": "工资平方的期望；等于均值平方加方差，不能只代均值。"
+        }
+      ],
+      "reason": "本问二次效用期望的术语，与当前输出对齐。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-2/R12ReadingGuide/commonMisreadings",
+      "value": [
+        "把工资平方的期望写成均值平方，漏方差。",
+        "丢掉题给效用的常数项。",
+        "认为期望计算自动解决二次效用在正态全支持上的递增域问题。"
+      ],
+      "reason": "去指数效用求导等他问内容。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-3/R12ReadingGuide/termsInThisQuestion",
+      "value": [
+        {
+          "term": "重新回答前两问",
+          "meaning": "对新的指数效用同时求风险系数、随工资的变化和期望效用。"
+        },
+        {
+          "term": "指数效用",
+          "meaning": "本问效用改为负指数，须保留外面的负号；通常递增风险厌恶解释另采用风险参数为正。"
+        },
+        {
+          "term": "期望效用",
+          "meaning": "对题给正态工资积分，保密度常数及效用负号；方差为零时另核。"
+        }
+      ],
+      "reason": "换效用后术语仅针对指数效用，不混入二次全支持递增域。"
+    },
+    {
+      "op": "rewrite",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-3/R12ReadingGuide/commonMisreadings",
+      "value": [
+        "直接搬前问二次效用的风险系数或期望。",
+        "求导或恢复期望效用时漏负号。",
+        "配方积分漏正态密度常数或漏退化方差情形。"
+      ],
+      "reason": "去二次效用专属错点，保本问重答前两问。"
+    }
+  ]
+}

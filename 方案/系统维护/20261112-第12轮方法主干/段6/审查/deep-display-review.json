@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "feedback_menu，未参与该显示补丁作者工作",
+  "patchSHA256": "ce83355dc8c6501c392f52c36b389a6437fab72b9ccc40b0a330649fc318c793",
+  "reviewedPatch": "/workspace/scratch/r16/firstweek-deep-display.patch.json",
+  "ops": 3,
+  "checks": {
+    "onlyThreeExistingCurrentTeacherPayloads": true,
+    "allCurrentReleaseReferencesExist": true,
+    "allOtherCharactersReversiblyIdenticalAfterFractionNormalization": true,
+    "signsAndOuterBracketsPreserved": true,
+    "allASCIIIntegerFractionsRemovedFromThreeTargets": true,
+    "firstAndSecondDerivativesIndependentlyRecomputed": true,
+    "positiveInputDomainsPreserved": true,
+    "noQuestionOutputMinuteOrLearningFactChanges": true,
+    "newExactlyEqualsASCIIOnlyReplacement": true
+  },
+  "contentReasons": [
+    "三目标只将既有ASCII整数分数转成分子分母均带花括号的TeX横线分式，逐字段将frac/tfrac整数参数还原后与原文逐字符完全一致，未改变负号、外层括号、系数、顺序或任何其他文字。",
+    "另以独立ASCII整数分式替换器从原文生成预期新文，三字段均逐字符等于候选；既有tfrac、所有非ASCII分式及其他字符完全未改。",
+    "sqrt(6−2t)仍先采用6−2t>0，即t<3；链式第一导数−(6−2t)^(−1/2)，第二导数−(6−2t)^(−3/2)，负号与内层−2因子均保持且独立系数重算正确。",
+    "(4−w)^(1/3)仍采用w<4的正输入分支；第一导数−1/3(4−w)^(−2/3)，第二导数−2/9(4−w)^(−5/3)；w=3处结果−1/3、−2/9不变，不因立方根扩大原题域。",
+    "原收稿/冻结、第二轮独立尝试、两项输出、前轮证据与返回要求的文字未动；三个现用material均仍由登记精确指向相应payload。"
+  ],
+  "payloadChecks": [
+    {
+      "pointer": "/materials/13/payload",
+      "oldASCIIIntegerFractions": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "-3",
+          "2"
+        ]
+      ],
+      "oldASCIIIntegerFractionCount": 6,
+      "normalizedAllCharactersIdentical": true,
+      "sourceRawValueSHA256": "a08dd06ed26852a8fa66317d85132cfac4bbdddffcfed76fb8ece92f1d0e1d47",
+      "newRawValueSHA256": "a85248279dedf2d896da301809fbc1da8f2ad7198f0b782d0373ed7162b6ac0e",
+      "currentRegisteredMaterialReferences": [
+        {
+          "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+          "audience": "teacher",
+          "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE"
+        }
+      ]
+    },
+    {
+      "pointer": "/materials/16/payload",
+      "oldASCIIIntegerFractions": [
+        [
+          "-2",
+          "3"
+        ],
+        [
+          "-2",
+          "3"
+        ],
+        [
+          "-5",
+          "3"
+        ],
+        [
+          "-5",
+          "3"
+        ],
+        [
+          "-1",
+          "3"
+        ],
+        [
+          "-2",
+          "9"
+        ]
+      ],
+      "oldASCIIIntegerFractionCount": 6,
+      "normalizedAllCharactersIdentical": true,
+      "sourceRawValueSHA256": "bb684fdaa6d3f967df3a3d81db7a4094fc4ae244cdb2d5ac267131777ac5a530",
+      "newRawValueSHA256": "c113c8e7bca4d861999529cd042e1d2f98874d2a1f561a29118ae83a25616ceb",
+      "currentRegisteredMaterialReferences": [
+        {
+          "materialId": "R11:DEPTH:T03-CHAIN:check",
+          "audience": "teacher",
+          "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE"
+        }
+      ]
+    },
+    {
+      "pointer": "/materials/17/payload",
+      "oldASCIIIntegerFractions": [
+        [
+          "-2",
+          "3"
+        ],
+        [
+          "-2",
+          "3"
+        ],
+        [
+          "-5",
+          "3"
+        ],
+        [
+          "-5",
+          "3"
+        ],
+        [
+          "-1",
+          "3"
+        ],
+        [
+          "-2",
+          "9"
+        ]
+      ],
+      "oldASCIIIntegerFractionCount": 6,
+      "normalizedAllCharactersIdentical": true,
+      "sourceRawValueSHA256": "38549aa2a640cb3da87c8d94108d58d2c5f23c9087660b1858fa7d13b0478048",
+      "newRawValueSHA256": "3c24907eaa457384f8534d290852134dfd9206c4c469ae75b9c1d837f551ed9d",
+      "currentRegisteredMaterialReferences": [
+        {
+          "materialId": "R11:DEPTH:T03-CHAIN:return",
+          "audience": "teacher",
+          "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE"
+        }
+      ]
+    }
+  ],
+  "repositoryWritten": false,
+  "limits": [
+    "只批准此精确3字段的显示等价差分，不批准新的数学改写或课堂放行。",
+    "主控仍须装入后重绑源SHA/valueSHA并核当前准入；原题净题、分钟与学习事实保持原流程。"
+  ]
+}

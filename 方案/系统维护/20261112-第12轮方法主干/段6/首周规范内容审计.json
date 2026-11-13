@@ -1,0 +1,809 @@
+{
+  "scope": "只审831第一周当前规范答卷、实际核答引用与读题提纲；不教学、不动源/运行账/Git/锁。",
+  "head": "f1f1e35098503c16adf6b2aca118dded2aebf5df",
+  "scopeCount": 41,
+  "days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "currentScopeCheckRefsRead": 118,
+  "currentScopeCheckBindingFailures": [],
+  "allWeekTeacherMaterialChecks": {
+    "materialCount": 365,
+    "uniqueSourceRefs": 418,
+    "extractedTextFields": 375,
+    "bindingFailures": []
+  },
+  "sourceHashes": {
+    "方案/课堂执行/已审课堂活动登记R5.json": "08b27b602ba7d399eac80eb72c7e6a708a09d889c2ea60a804cbd3dba8476e67",
+    "资料/教学备课/规范答卷逐问审定R3.json": "86974bc70c36e0fce1051f224b1ae863e66e6e2b10286215373d8f0b461183e5",
+    "资料/教学备课/逐日分包与规范答卷释放.json": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+    "资料/教学备课/教师全量训练任务索引.json": "e67f82c9c514f16711747094aa33230f26e2d1621590d44f342b6c2cb2246b51",
+    "资料/教学备课/R5完整复验/非保护完整基线.json": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+    "资料/教学备课/R5完整复验/保护范围安全基线.json": "60af6a51872c98d5617c697783cb9fa089b4ca9ed744a086a594c94568a42288"
+  },
+  "missingGuideCount": 0,
+  "conclusions": {
+    "newMathematicalConclusionDefectFound": false,
+    "newDeterministicSourceFingerprintMismatchFound": false,
+    "canonicalBodiesContainDirectPathInsteadOfAnswer": false,
+    "actualFutureDiagramDisplayEvidenceClaimed": false,
+    "canonicalMissingNonOfficialPoints": 34,
+    "guideCopiedFromOtherScopes": true,
+    "imageAssetsAvailableAndMathCorrect": true,
+    "note": "仅核当前源的准备情况；未将未来实际课堂展示或真实学生理解写成既成事实。"
+  },
+  "findings": [
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-micro-1:scope-1",
+      "day": 1,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-1:scope-1/answerMarkdown",
+      "original": "采用最低消费解释：a是商品x的最低消费量，b是商品y的最低消费量，c是商品z的最低消费量；x−a、y−b、z−c分别表示满足最低需要之后的消费量。\n\n这一解释采用a,b,c≥0、x≥a,y≥b,z≥c及三个指数为正；它不是原题另行明确列出的完整域。最低费用为p_xa+p_yb+p_zc，题给m大于此费用，表示支付最低消费后仍有剩余收入。参数是实物量而非最低支出；最低支出须分别乘对应价格。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-micro-1:scope-3",
+      "day": 1,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-1:scope-3/answerMarkdown",
+      "original": "本问给定 \\(\\beta+\\gamma+\\eta=1\\)；采用正价格、正指数、\\(a,b,c\\ge0\\) 及连续数量 \\(x\\ge a\\)、\\(y\\ge b\\)、\\(z\\ge c\\)。\n\n记 \\(R=m-p_xa-p_yb-p_zc\\)，由题设 \\(R>0\\)。预算 \\(p_xx+p_yy+p_zz\\le m\\) 等价于\n\\[\np_x(x-a)+p_y(y-b)+p_z(z-c)\\le R。\n\\]\n\n若 \\(x-a\\)、\\(y-b\\)、\\(z-c\\) 中有一个为0，则 \\(U=0\\)；而三者均为正时 \\(U>0\\)，故最优点满足 \\(x>a\\)、\\(y>b\\)、\\(z>c\\)。此时\n\\[\nMU_x=\\frac{\\partial U}{\\partial x}=\\frac{\\beta U}{x-a}，\\qquad\nMU_y=\\frac{\\gamma U}{y-b}，\\qquad\nMU_z=\\frac{\\eta U}{z-c}，\n\\]\n均为正，故最优时预算用尽：\\(p_x(x-a)+p_y(y-b)+p_z(z-c)=R\\)。\n\n最优点满足\n\\[\n\\frac{MU_x}{p_x}=\\frac{MU_y}{p_y}=\\frac{MU_z}{p_z}，\n\\]\n即\n\\[\n\\frac{p_x(x-a)}{\\beta}=\\frac{p_y(y-b)}{\\gamma}=\\frac{p_z(z-c)}{\\eta}=k。\n\\]\n代入预算得 \\((\\beta+\\gamma+\\eta)k=R\\)，故 \\(k=R\\)。所以最优消费量为\n\\[\nx^*=a+\\frac{\\beta R}{p_x}，\\qquad\ny^*=b+\\frac{\\gamma R}{p_y}，\\qquad\nz^*=c+\\frac{\\eta R}{p_z}，\n\\qquad R=m-p_xa-p_yb-p_zc。\n\\]\n预算集有界闭、\\(U\\) 连续，最大值存在；边界上 \\(U=0\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故上述消费为最优。回代：\\(p_xx^*+p_yy^*+p_zz^*=p_xa+p_yb+p_zc+R=m\\)。\n\n间接效用函数为\n\\[\nV(p_x,p_y,p_z,m)=\\left(\\frac{\\beta R}{p_x}\\right)^\\beta\\left(\\frac{\\gamma R}{p_y}\\right)^\\gamma\\left(\\frac{\\eta R}{p_z}\\right)^\\eta\n=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta}{p_x^\\beta p_y^\\gamma p_z^\\eta}\\left(m-p_xa-p_yb-p_zc\\right)。\n\\]\n（\\(V\\) 的系数底数是指数 \\(\\beta,\\gamma,\\eta\\)，不是最低量；保留题给效用原刻度。）",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-micro-2:scope-1",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-1/answerMarkdown",
+      "original": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[g(t)=\\frac{t^2}{4}+y-t，\\quad g'(t)=\\frac{t}{2}-1，\\quad g''(t)=\\frac{1}{2}>0。\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-micro-2:scope-2",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-2/answerMarkdown",
+      "original": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[g(t)=\\sqrt t+4\\sqrt{y-t}，\\quad0\\le t\\le y，\\qquad g''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\quad(0<t<y)。\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-micro-2:scope-3",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-3/answerMarkdown",
+      "original": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-micro-4:scope-1",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-4:scope-1/answerMarkdown",
+      "original": "采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留原条件 \\(q<\\frac{a}{\\max_k|b_k|}\\)，无单厂容量上限。\n\\[TC_k=aq_k+b_kq_k^2，\\quad MC_k=a+2b_kq_k，\\quad b_k>0。\\]\n\\(q>0\\) 时，若有零产量厂，可从边际成本大于 \\(a\\) 的正产厂移一点产量给它，降低成本，故最优各厂正产。联立共同边际成本与总量，记 \\(H=\\sum_{j=1}^K\\frac{1}{b_j}\\)：\n\\[a+2b_kq_k=\\lambda，\\quad q=\\frac{\\lambda-a}{2}H，\\quad q_k^*=\\frac{q}{b_kH}。\\]\n目标 \\(\\sum_kTC_k\\) 严格凸，可行集为凸集，上述可行解满足固定总量方向的一阶变化为零，故是唯一全局最小。代回得\n\\[C_{\\min}=aq+\\frac{q^2}{H}，\\qquad\\sum_kq_k^*=q。\\]\n\\(q=0\\) 时只有全零。原上界保证平均成本为正，不是一般保证边际成本为正的条件。\n\n### 小总结（核答后）\n经济含义：总产量固定时，成本随增产上升更快的厂应承担更少产量。\n认出它：给各厂平均成本、总产量，且二次系数全为正。\n骨架：平均转总成本→求边际→共同边际配总量→核全局最低。\n边界：正总量、正二次系数且无容量限制才得到本段各厂都正产；零总量另判。\n易错：把平均成本当成边际成本。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-micro-4:scope-2",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-4:scope-2/answerMarkdown",
+      "original": "采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-micro-4:scope-3",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-4:scope-3/answerMarkdown",
+      "original": "采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2024-micro-1:scope-1",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2024-micro-1:scope-1/answerMarkdown",
+      "original": "采用 \\(x,y,z\\ge0\\)、\\(x+2y+4z\\le16\\)。\\(U=x^2+3y^2+8z^2\\) 为凸函数。预算区域顶点为\n\\[O=(0,0,0)，\\ A=(16,0,0)，\\ B=(0,8,0)，\\ C=(0,0,4)，\\]\n其效用依次为0、256、192、128。任意可行束均可写成上述顶点的凸组合，其中\n\\[\\lambda_A=\\frac{x}{16}，\\quad\\lambda_B=\\frac{y}{8}，\\quad\\lambda_C=\\frac{z}{4}，\\quad\\lambda_O=1-\\lambda_A-\\lambda_B-\\lambda_C\\ge0。\\]\n由凸性，\n\\[U(x,y,z)\\le256\\lambda_A+192\\lambda_B+128\\lambda_C\\le256。\\]\n当且仅当 \\(\\lambda_A=1\\) 时，后一等号成立，此时前一等号也成立。因此唯一最优消费为\n\\[(x^*,y^*,z^*)=(16,0,0)。\\]\n检验：总支出 \\(16+2\\times0+4\\times0=16\\)，\\(U=256\\)。\n\n### 小总结（核答后）\n经济含义：比较端点后的严格差距，可以排除所有其他可行消费束。\n认出它：已得到凸组合依据，接着要求三种最优数量及唯一性。\n骨架：代原效用→比较顶点→用权重排其余束→回预算验数量。\n边界：本段唯一性依赖最高顶点严格高于其余顶点；并列时须另查。\n易错：漏写每一种商品的消费数量。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-macro-4:scope-1",
+      "day": 2,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-macro-4:scope-1/answerMarkdown",
+      "original": "两种理论都解释人们希望持有多少货币，均把持币与收入或财富、资产选择联系起来。\n\n①理论基础与规模。凯恩斯以交易、预防和投机动机说明流动偏好；交易及预防需求通常随当期收入和支付规模增加。弗里德曼从财富组合出发，以永久收入衡量较长期财富尺度，并考虑财富构成、偏好和制度。\n\n②利率与资产回报。凯恩斯的投机需求涉及名义利率、持币相对债券的机会成本及债券价格预期，可规范表示为实际需求 \\(L(Y,i)\\)。弗里德曼比较货币自身与债券、股票、实物等资产的相对回报；货币也可能支付利息，故不能说利率完全无作用，也不能一律把货币回报设为0。\n\n③稳定性。凯恩斯强调流动偏好、预期及利率变化；弗里德曼强调给定决定量时需求函数较稳定。函数稳定不等于决定量、余额或流通速度不变。利率敏感程度和预期作用仍须按具体模型及经验条件比较，不能用“有作用／完全无作用”代替。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2018-macro-4:scope-2",
+      "day": 2,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-macro-4:scope-2/answerMarkdown",
+      "original": "新、旧数量论都重视货币数量与名义收入、支出的关系。古典常用\n\\[\nMV=PY，\\qquad M^d=kPY。\n\\]\n交换式侧重货币与交易或收入的联系，现金余额式侧重愿意持有的余额。\n\n①古典基准。\\(MV=PY\\) 按速度定义成立；还需另取 \\(V\\) 或 \\(k\\) 外生稳定、实际产出 \\(Y\\) 由实物因素决定，货币增加才使价格同比例上升。交换关系本身不能单独证明该因果结果。\n\n②新数量论。弗里德曼从财富选择出发，用永久收入、货币与其他资产的相对回报、财富构成及偏好等解释实际货币需求。稳定的是给定决定量时的函数关系，速度仍可随其决定量变化；若 \\(\\frac{M}{P}=kY\\)，则 \\(V=\\frac{1}{k}\\)，只有固定 \\(k\\) 才有固定速度。\n\n③收入与价格。需求关系须与货币供给及市场均衡结合，才能讨论名义支出；名义支出的变化怎样分为价格和实际产出，还需供给、预期和调整条件。不能把稳定函数误写成速度常数，也不能把长期货币观点扩大为短期实际产出永不受影响。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2020-macro-1:scope-1",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-1:scope-1/answerMarkdown",
+      "original": "采用 \\(0<c<1\\)、封闭经济，固定投资 \\(I_0\\) 与财政。由\n\\[\nY=\\bar C+c(Y-T)+I_0+G，\n\\qquad Y=\\frac{\\bar C-cT+I_0+G}{1-c}，\n\\]\n得自主消费变化 \\(\\Delta\\bar C<0\\) 时，\n\\[\n\\Delta Y=\\frac{\\Delta\\bar C}{1-c}<0，\\qquad\n\\Delta C=\\Delta\\bar C+c\\Delta Y=\\Delta Y。\n\\]\n国民储蓄 \\(S=Y-C-G\\)，故 \\(\\Delta S=\\Delta Y-\\Delta C=0\\)，亦可由 \\(S=I_0\\) 得到。私人储蓄 \\(S_p=Y-T-C=I_0+G-T\\) 也不变。\n\n同一收入下意愿储蓄增加 \\(-\\Delta\\bar C\\)，但收入下降造成的影响 \\((1-c)\\Delta Y=\\Delta\\bar C\\) 恰好抵消它；不能把固定收入下的意愿增加当作新均衡实现储蓄增加。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2020-macro-1:scope-2",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-1:scope-2/answerMarkdown",
+      "original": "在凯恩斯交叉、投资及财政固定的设定下，同样收入时家庭少消费，本意是增加储蓄；全社会自主消费减少使计划支出下降，企业减产，收入随之下降。\n\\[\n(1-c)Y=\\bar C-cT+I_0+G，\\qquad\n\\Delta Y=\\frac{\\Delta\\bar C}{1-c}<0。\n\\]\n新均衡仍有 \\(S=Y-C-G=I_0\\)，故实际总储蓄未增加。收入下降的影响抵消同一收入下多储蓄的意愿。\n\n个人希望增加储蓄的行为，在总体均衡中未增加实际储蓄，反而降低产出，这种意愿与总量结果的反差称节俭悖论。结论限于投资外生、需求约束的短期模型，不表示节俭在任何制度和长期增长中都有害。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2020-macro-1:scope-3",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-1:scope-3/answerMarkdown",
+      "original": "古典充分就业模型中，\\(Y=\\bar Y\\) 由要素和技术决定，价格和实际利率可调整。采用 \\(I_r<0\\)，固定财政，由原消费式得\n\\[\nS=\\bar Y-\\bar C-c(\\bar Y-T)-G，\\qquad\n\\Delta S=-\\Delta\\bar C>0。\n\\]\n可贷资金出清 \\(I(r)=S\\)。局部有\n\\[\nI_rdr=-d\\bar C>0，\\qquad dr<0，\\qquad dI=-d\\bar C>0。\n\\]\n新增储蓄由新增投资吸收，产出仍为 \\(\\bar Y\\)。若更一般地 \\(S_r\\ge0,I_r<0\\)，则\n\\[\n(S_r-I_r)dr=d\\bar C<0，\n\\]\n仍有利率下降、投资增加。\n\n因此常规古典模型不出现前问“产出下降且实现储蓄未增”的同一悖论。凯恩斯交叉由收入下降达到 \\(S=I_0\\)，古典模型由利率下降、投资增加达到 \\(S=I\\)。不能同时固定投资、利率而仍要求这一调整机制；结论以新均衡存在并在常规域内为条件。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2020-macro-2:scope-1",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-1/answerMarkdown",
+      "original": "世界利率须由世界市场决定，小国只接受世界利率。\n\n在世界储蓄投资清算 \\(S(r)=I(r)\\) 中，采用正常斜率及常规新均衡，全球投资需求右移或全球储蓄供给左移，会使均衡实际利率上升。例为全球投资需求增加，或全球财政赤字扩大导致世界储蓄供给减少；涉及多种融资渠道时须核总效应。\n\n短期世界货币紧缩在相应价格粘性与货币市场闭合下，也可提高世界利率。这里须区分实际与名义利率，预期条件另行给定。\n\n单个小国的消费或储蓄冲击不能自行决定世界利率；解释 \\(r^*\\) 上升须使用全球储蓄投资，或明确的短期世界商品—货币市场机制。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2020-macro-2:scope-2",
+      "day": 6,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-2/answerMarkdown",
+      "original": "采用短期 \\(P,P^*,M,T,G\\) 固定、小国资本完全流动，以及 \\(0<c<1,I_r<0,L_r<0,L_Y>0,NX_e<0\\)。\\(e\\) 为外币/本币，\\(dr^*>0\\)。由货币市场\n\\[\n0=L_rdr^*+L_YdY，\\qquad dY=-\\frac{L_r}{L_Y}dr^*>0。\n\\]\n商品市场再给\n\\[\ndNX=(1-c)dY-I_rdr^*>0，\\qquad de=\\frac{dNX}{NX_e}<0。\n\\]\n因此总收入增加、名义汇率下降即本币贬值、贸易余额增加。世界利率升压低投资，同时减少货币需求；后者在既定余额下要求收入提高，贬值带来的净出口增加补足投资下降和产出增加。货币需求下降不等于央行增加 \\(M\\)。结论为局部响应，较大有限冲击须沿路径另核条件。\n\n若用坐标图辅助，横 \\(Y\\) 纵 \\(e\\)：投资降使IS*左移，货币需求降使LM*右移，新交点右下；不能用消费冲击图替代。下方既有PNG是同一冲击的方程与方向传导卡，并非坐标曲线图；本原问必交为三量与双渠道说明，不另加必画图。\n\n![本原问冻结后：世界利率上升的浮动汇率传导卡](资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-浮动.png)",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2020-macro-2:scope-3",
+      "day": 6,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-3/answerMarkdown",
+      "original": "固定 \\(e,P,P^*\\) 时，原 \\(NX(\\frac{eP}{P^*})\\) 给 \\(dNX=0\\)。商品市场得\n\\[\ndY=\\frac{I_r}{1-c}dr^*<0。\n\\]\n因此收入下降、名义汇率不变、贸易余额不变。货币供给内生适应：\n\\[\nd(\\frac{M}{P})=L_rdr^*+L_YdY<0，\n\\]\n两项均负，央行收币以守汇率。若另加净出口收入项，须重算，该变式不属于本原函数。\n\n本解采用短期 \\(P,P^*,T,G\\) 固定、完全资本流动及 \\(0<c<1,I_r<0,L_r<0,L_Y>0\\)。若用坐标图辅助，横 \\(Y\\) 纵 \\(e\\)：IS*因投资减少左移，在固定汇率高度形成更低收入的最终交点；最终LM*由内生收币适应该交点。下方既有PNG为方程与方向传导卡，并非坐标曲线图；原问不另加必画图。较大有限冲击需沿路径另核斜率与均衡。\n\n![本原问冻结后：世界利率上升的固定汇率传导卡](资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-固定.png)",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-1:scope-1",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-1:scope-1/answerMarkdown",
+      "original": "采用 \\(M,P,Y>0\\)、\\(k\\) 不变，货币清算给 \\(P=\\frac{M}{kY}\\)。若10%和4%为普通年度增幅，\n\\[\n\\frac{P_1}{P_0}=\\frac{1.10}{1.04}，\\qquad\n\\pi=\\frac{1.10}{1.04}-1=\\frac{3}{52}\\approx5.7692\\%。\n\\]\n回验 \\((1+\\pi)\\times1.04=1.10\\)。\n若二者解释为连续增长率，对 \\(\\ln P=\\ln M-\\ln k-\\ln Y\\) 求时间导数，得连续通胀率 \\(\\rho_P=0.10-0.04=0.06\\)，即6%。普通年度口径下6%仅为一阶近似，精确年度对数变化为 \\(\\ln1.10-\\ln1.04\\)，不能混为同一精确结果。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-1:scope-2",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-1:scope-2/answerMarkdown",
+      "original": "同一期 \\(M,P,Y>0\\)，由 \\(\\frac{M}{P}=kY\\) 得 \\(k=\\frac{\\frac{M}{P}}{Y}>0\\)。速度定义为\n\\[\nV=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}=\\frac{Y}{kY}=\\frac{1}{k}，\n\\qquad k=\\frac{1}{V}。\n\\]\n\\(k\\) 越大，每单位收入希望持有的实际余额越多，周转速度越低；回代 \\(Vk=1\\)。固定 \\(k\\) 等价于固定 \\(V\\)，不能一边固定、一边令其倒数增长。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-1:scope-3",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-1:scope-3/answerMarkdown",
+      "original": "由 \\(V=\\frac{1}{k}\\)，速度改变时须相应允许持币比例变化；除 \\(\\theta=0\\) 外，不能同时保留 \\(k\\) 固定。本问的新速度条件替代前问固定速度，货币与产出增长条件不变。\n\n若 \\(\\theta\\) 为普通年度速度增幅，采用 \\(1+\\theta>0\\)，\n\\[\n\\frac{P_1}{P_0}=\\frac{1.10(1+\\theta)}{1.04}，\\qquad\n\\pi=\\frac{1.10(1+\\theta)}{1.04}-1。\n\\]\n同时\n\\[\n\\frac{k_1}{k_0}=\\frac{1}{1+\\theta}，\\qquad\n\\frac{k_1-k_0}{k_0}=-\\frac{\\theta}{1+\\theta}，\n\\]\n后者并非精确等于 \\(-\\theta\\)。\n若10%、4%、\\(\\theta\\) 均为连续增长率，则 \\(\\rho_P=\\rho_M+\\rho_V-\\rho_Y=0.06+\\theta\\)，\\(\\rho_k=-\\theta\\)。\\(\\theta=0\\) 时分别还原前问同口径结果；正的速度增长在其余增长既定时提高通胀。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-2:scope-1",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-1/answerMarkdown",
+      "original": "采用经济仍在陷阱区、其他支出固定、仅有利率渠道且无财富或预期通胀等额外价格渠道。将陷阱利率 \\(i_0\\) 代入商品市场得需求产出 \\(Y_0\\)。价格变化虽改变真实余额 \\(\\frac{M}{P}\\)，利率仍在下限，投资与需求产出不变，故\n\\[\n\\frac{dY}{dP}=0。\n\\]\n横 \\(Y\\)、纵 \\(P\\) 图中的总需求局部垂直。若价格变化使经济离开陷阱，其他区段一般仍可向下倾斜，不能把局部结论推广到整个价格范围。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-2:scope-2",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/answerMarkdown",
+      "original": "源回忆自述可能有误，“价格完全弹性”不足以唯一指定供给与需求闭合，应条件化回答。\n\n①若解释为古典弹性价格、垂直供给 \\(Y=\\bar Y\\)，并保留前问陷阱中的垂直需求 \\(Y=Y_d\\)，则二者同时清算须 \\(Y_d=\\bar Y\\)。两者不等时，两条垂线没有交点；相等时产出条件相容，但价格不由这两线唯一决定。不能用 \\(\\min(Y_d,\\bar Y)\\) 充当同时清算均衡。\n\n②若另采用通常斜总需求与古典垂直供给，产出为 \\(\\bar Y\\)，需求变化通过价格调整清算；这是另一闭合，不能强加为题面明给。\n\n③若“总需求与总产出有关”是问需求变化能否改变实现产出，陷阱局部需求产出 \\(Y_d\\) 可以随政府购买等自主支出变；若又要求古典供给完全清算，仍须 \\(Y_d=\\bar Y\\)。要解释二者不等时的实现量，须明确另引入配给、需求约束或离开陷阱等机制，不编唯一结果。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-3:scope-1",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-3:scope-1/answerMarkdown",
+      "original": "采用固定劳动力 \\(L>0\\)，\\(s,f\\in[0,1]\\) 为一期转移概率，\\(u_0\\in[0,1]\\)。由 \\(E_t=L-U_t\\)，一期新增失业 \\(sE_t\\)、离开失业 \\(fU_t\\)，故\n\\[\nU_{t+1}-U_t=s(L-U_t)-fU_t，\\qquad\nu_{t+1}=s+(1-s-f)u_t。\n\\]\n右端为 \\(s(1-u_t)+(1-f)u_t\\)，因此失业率始终留在 \\([0,1]\\)。\n\n\\(s+f>0\\) 时，稳态流量平衡 \\(s(1-u^*)=fu^*\\) 给出 \\(u^*=\\frac{s}{s+f}\\)。减去固定点等式并归纳得\n\\[\nu_t-u^*=(1-s-f)^t(u_0-u^*)。\n\\]\n当 \\(0<s+f<2\\) 时，\\(|1-s-f|<1\\)，所以任意可行初值均趋于该稳态；\\(1<s+f<2\\) 可交替收敛，\\(s+f=1\\) 一步到达。一概率为零、另一为正时，分别趋0或1。\n\n\\(s=f=0\\) 时任意初态恒定，无唯一稳态，不能用零除式；\\(s=f=1\\) 时 \\(u_{t+1}=1-u_t\\)，仅 \\(u_0=\\frac{1}{2}\\) 恒定，其余二周期。原题声称随时间到稳态须加以上收敛条件。\\(E_t\\) 在这里是就业人数。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-4:scope-1",
+      "day": 6,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-4:scope-1/answerMarkdown",
+      "original": "补时间下标并采用 \\(a>0\\)。\\(P\\) 为对数价格，\\(E_{t-1}P_t\\) 为依据上期信息预测的本期价格。原AS移项得\n\\[\nP_t=E_{t-1}P_t+\\frac{Y_t-\\bar Y_t}{a}。\n\\]\n定义 \\(\\pi_t=P_t-P_{t-1}\\)。因 \\(P_{t-1}\\) 在上期已知，\\(E_{t-1}\\pi_t=E_{t-1}P_t-P_{t-1}\\)。两边同减上期价格即\n\\[\n\\pi_t=E_{t-1}\\pi_t+\\frac{Y_t-\\bar Y_t}{a}。\n\\]\n\n再明确另采用奥肯关系\n\\[\nY_t-\\bar Y_t=-\\kappa(u_t-u_t^n)，\\qquad\\kappa>0，\n\\]\n其单位须与绝对产出缺口和失业率单位相容，得到菲利普斯曲线\n\\[\n\\pi_t=E_{t-1}\\pi_t-\\frac{\\kappa}{a}(u_t-u_t^n)。\n\\]\n系数 \\(\\frac{\\kappa}{a}>0\\)；自然失业处通胀等于预期，固定预期时较低失业对应较高通胀。时间标记、\\(a>0\\) 及奥肯桥均为推导采用条件，不能说原AS自动给出失业关系。原式无供给冲击，不擅加冲击项；预期变化会移动短期关系，不能据此断言长期固定交换。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2021-macro-5:scope-1",
+      "day": 2,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-5:scope-1/answerMarkdown",
+      "original": "消费之谜表现为短期及家庭截面中收入较高时平均消费倾向常较低，长期总量上消费与收入大致同比增长、平均消费倾向较稳定。\n\n生命周期假说按一生资源安排消费。设剩余生活 \\(T>0\\) 期、工作 \\(0\\le R\\le T\\) 期、工作收入 \\(Y>0\\)、财富 \\(W\\ge0\\)。在零利率、寿命确定、无遗赠、可借贷及平滑偏好的简化条件下，\n\\[\nTC=W+RY，\\qquad C=\\frac{W}{T}+\\frac{R}{T}Y，\n\\]\n\\[\nAPC=\\frac{C}{Y}=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n固定 \\(W>0,T,R\\)，收入增加使平均消费倾向下降，且\n\\[\nMPC=\\frac{R}{T}<APC。\n\\]\n\\(W=0\\) 时该模型中的平均消费倾向为常数。跨家庭比较还须年龄系数可比及高收入组财富收入比较低。\n\n长期若财富与收入同比增长、财富收入比及年龄结构近稳，则平均消费倾向可近稳。工作期积累、退休期动用财富的机制，使两组事实相容；借贷限制、遗赠、不确定寿命或人口结构变化会改变上述结论，不能将其视为无条件规律。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-macro-1:scope-1",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-1:scope-1/answerMarkdown",
+      "original": "采用灵活企业价格 \\(p_f=P+a(Y-\\bar Y)\\)、提前价格 \\(p_s=EP+aE(Y-\\bar Y)\\)，并采用 \\(E(Y-\\bar Y)=0\\)，得 \\(p_s=EP\\)。以黏价企业比例 \\(s_p\\) 聚合：\n\\[\nP=s_pEP+(1-s_p)[P+a(Y-\\bar Y)]。\n\\]\n因此\n\\[\ns_p(P-EP)=(1-s_p)a(Y-\\bar Y)，\n\\]\n在 \\(0<s_p<1,a>0\\) 下有\n\\[\nY=\\bar Y+\\frac{s_p}{(1-s_p)a}(P-EP)。\n\\]\n预期调整至 \\(P=EP\\) 时回自然产出；\\(s_p=0,a>0\\) 的全灵活支给 \\(Y=\\bar Y\\)，\\(s_p=1\\) 的全黏价支给 \\(P=EP\\)，不除以0。指定的是黏性价格模型，不能用另一机制替代推导。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-macro-4:scope-1",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-1/answerMarkdown",
+      "original": "记实际货币需求 \\(m^d=\\frac{M^d}{P}=\\frac{\\sqrt{Y}}{i\\lambda}\\)，采用 \\(Y,i,P>0\\)，题给 \\(\\lambda>0\\) 为常数，并未给 \\(i\\) 固定。\n\n若10%为普通年度收入增幅，记 \\(\\frac{i_1}{i_0}=1+g_i>0\\)，新旧需求比为\n\\[\n\\frac{m^d_1}{m^d_0}=\\frac{\\sqrt{\\frac{Y_1}{Y_0}}}{\\frac{i_1}{i_0}}\n=\\frac{\\sqrt{1.10}}{1+g_i}，\\qquad\ng_{m^d}=\\frac{\\sqrt{1.10}}{1+g_i}-1。\n\\]\n利率变化未知，故无唯一数值。另采用利率不变时，普通年度精确增幅为 \\(\\sqrt{1.10}-1\\approx4.8809\\%\\)。\n\n若10%指连续增长率，则由\n\\[\n\\ln m^d=\\frac{1}{2}\\ln Y-\\ln i-\\ln\\lambda\n\\]\n得 \\(\\rho_{m^d}=0.05-\\rho_i\\)；利率固定时才为5%。原资料直接报5%隐含利率不变及连续或一阶近似口径，不能作无条件精确年度结果。\n\n若所问“实际货币”指持有量 \\(\\frac{M}{P}\\) 而非需求，还须采用货币市场均衡 \\(M=M^d\\)。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-macro-4:scope-2",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-2/answerMarkdown",
+      "original": "采用 \\(Y,i,\\lambda,P>0\\)，货币市场均衡 \\(M=M^d\\)。同一期速度定义与需求式给\n\\[\nV=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}\n=\\frac{Y}{\\frac{\\sqrt{Y}}{i\\lambda}}\n=i\\lambda\\sqrt{Y}。\n\\]\n回验 \\(V\\frac{M}{P}=i\\lambda\\sqrt{Y}\\times\\frac{\\sqrt{Y}}{i\\lambda}=Y\\)。约分需要上述正域。\\(i=0\\) 时原需求式已奇异，不能把最终形式代成有效速度0。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2022-macro-4:scope-3",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-3/answerMarkdown",
+      "original": "在货币市场均衡及 \\(i,Y,\\lambda>0\\) 下，\\(V=i\\lambda\\sqrt{Y}\\)。固定 \\(i,Y\\) 比较不同参数情景，有\n\\[\n\\frac{\\partial V}{\\partial\\lambda}=i\\sqrt{Y}>0，\\qquad\n\\frac{V_2}{V_1}=\\frac{\\lambda_2}{\\lambda_1}。\n\\]\n因此 \\(\\lambda\\) 增大使速度上升；若加倍，实际需求余额减半而速度加倍。同一情景中 \\(\\lambda\\) 随时间为常数，与跨参数情景比较不矛盾。\n\n若利率、收入也随参数变化，则\n\\[\n\\frac{dV}{V}=\\frac{di}{i}+\\frac{d\\lambda}{\\lambda}+\\frac{1}{2}\\frac{dY}{Y}，\n\\]\n不能仅凭 \\(d\\lambda>0\\) 判断总变化的方向。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2025-macro-2:scope-1",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-macro-2:scope-1/answerMarkdown",
+      "original": "采用固定 \\(G,T,\\frac{M}{P}\\)。记 \\(a=1-C'>0,b=I_r<0,h=L_i<0,l=L_Y>0,q=\\frac{bl}{h}>0\\)。由\n\\[\na\\,dY=b\\,dr，\\quad h\\,di+l\\,dY=0，\\quad di=dr+dE\\pi，\n\\]\n联立得\n\\[\n\\frac{dr}{dE\\pi}=-\\frac{a}{a+q}\\in(-1,0)，\\quad\n\\frac{di}{dE\\pi}=\\frac{q}{a+q}\\in(0,1)。\n\\]\n故预期通胀下降使真实利率上升、收入下降、名义利率下降；名义率降幅小于预期通胀降幅，没有完全抵消。结论为局部比较静态。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2025-macro-3:scope-1",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-macro-3:scope-1/answerMarkdown",
+      "original": "采用短期价格固定、\\(I_i<0,CF_i<0,L_i<0\\) 的常规域，固定税收 \\(T\\)。这些斜率为本解采用条件。设目标为原 \\(Y_0,e_0\\)，选在可行域内的 \\(i_1<i_0\\)，使\n\\[\n\\Delta I=I(i_1)-I(i_0)>0，\\qquad\n\\Delta CF=CF(i_1)-CF(i_0)>0。\n\\]\n\n贸易政策将净出口函数在 \\(e_0\\) 处上移 \\(\\Delta CF\\)，例如模型中以贸易保护实现；于是 \\(NX_1(e_0)=NX_0(e_0)+\\Delta CF=CF(i_1)\\)，仍在 \\(e_0\\) 外汇出清。财政支出取\n\\[\nG_1=G_0-\\Delta I-\\Delta CF，\n\\]\n在可行支出域内紧缩，抵消投资和净出口增加的总需求。货币供给设 \\(M_1=P_0L(i_1,Y_0)\\)；沿所比较区间保持 \\(L_i<0\\) 时 \\(M_1>M_0\\)。\n\n回代检验：商品需求变化 \\(\\Delta I+\\Delta G+\\Delta NX=0\\)，货币供求按所设相等，外汇供求也相等，因此同一 \\(Y_0,e_0\\) 下投资提高。固定汇率不代表净出口不变，因为贸易政策移动了函数。\n\n局部且允许税收变化时，组合约束为\n\\[\ndG-c\\,dT=-(I_i+CF_i)di，\\quad d(M/P)=L_i\\,di，\\quad dNX=CF_i\\,di，\\quad di<0。\n\\]\n若改成 \\(L_i>0\\)，同目标须货币收缩；\\(L_i=0\\) 时一阶货币量不变且此市场不能单独钉利率。政策幅度须在可行域，不能任意要求负政府购买；局部斜率不能替代有限区间条件。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2026-macro-2:scope-1",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-2:scope-1/answerMarkdown",
+      "original": "由题给 \\(0<C\\prime<1\\)，有 \\(1-C\\prime>0\\)。在既定利率 \\(i\\) 下，\\(di=0\\)，投资不变；固定利率须由供币适应，不能再固定 \\(\\frac{M}{P}\\)。商品市场全微分并代入 \\(dT=dG\\)，得\n\\[\ndY=C'(dY-dT)+I'\\,di+dG，\n\\]\n\\[\n(1-C')dY=(1-C')dG，\\qquad dY=dG>0。\n\\]\n因此 \\(d(Y-T)=0\\)，\\(dC=0\\)、\\(dI=0\\)，新增政府购买逐额增加产出。货币市场相应需要\n\\[\nd\\left(\\frac{M}{P}\\right)=L_YdY=L_YdG。\n\\]\n回代支出关系 \\(dY=dC+dI+dG=dG\\)，与所得一致。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2026-macro-2:scope-2",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-2:scope-2/answerMarkdown",
+      "original": "记 \\(c=C'\\in(0,1)\\)、\\(b=I'<0\\)、\\(h=L_i<0\\)、\\(l=L_Y>0\\)。题给 \\(dG=dT>0\\)、价格 \\(P\\) 既定。采用名义货币 \\(M\\) 也不变的闭合，因此 \\(d(\\frac{M}{P})=0\\)。\n\n商品与货币市场的全微分为\n\\[\n(1-c)dY=b\\,di+(1-c)dG，\\qquad h\\,di+l\\,dY=0。\n\\]\n由 \\(di=-\\frac{l}{h}dY\\) 得\n\\[\n\\frac{dY}{dG}=\\frac{1-c}{1-c+\\frac{bl}{h}}\\in(0,1)，\\qquad di>0。\n\\]\n增支增税净扩张，但利率上升使 \\(dI=b\\,di<0\\)，所以产出增量小于支出增量，也弱于固定利率时。\n\n若只固定价格而货币可适应，更一般关系为\n\\[\ndY=\\frac{(1-c)dG+\\frac{b}{h}d(\\frac{M}{P})}{1-c+\\frac{bl}{h}}。\n\\]\n未指定货币政策时，不能仅凭固定 \\(P\\) 唯一确定 \\(Y\\) 的变化；若货币增加以维持利率，能还原前问的固定利率结果。以上为局部可微比较。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "missing-nonofficial-points",
+      "scopeId": "index-2026-macro-4:scope-1",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-4:scope-1/answerMarkdown",
+      "original": "按实际承诺取 \\(de=0\\)，原未移动的 \\(NX(e)\\) 给 \\(dNX=0\\)。采用局部 \\(CF_r\\ne0\\) 时，\\(NX_e\\,de=CF_r\\,dr\\) 才推出 \\(dr=0\\)。\\(0<c<1\\) 下\n\\[\ndY=\\frac{dG-c\\,dT}{1-c}>0\n\\]\n适用于净财政扩张，包括单独增支或减税。因此收入升、利率不变、贸易余额不变；另采用固定 \\(P,L_Y>0\\) 时供币增加 \\(d(M/P)=L_YdY\\)。\\(CF_r=0\\) 时守汇率不足以锁利率，需要额外条件。",
+      "recommendation": "只按本问原输出、现有规范推导与核答关注点补一行具体“得分要点（非官方）”；不写分值，不增加输出。",
+      "kind": "framework"
+    },
+    {
+      "id": "source-audit-phrase",
+      "scopeId": "index-2021-macro-2:scope-2",
+      "day": 3,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/answerMarkdown",
+      "original": "源回忆自述可能有误，“价格完全弹性”不足以唯一指定供给与需求闭合，应条件化回答。",
+      "recommendation": "删除源回忆审计话，保题面条件不足及原有三个条件化分支。",
+      "kind": "student-body"
+    },
+    {
+      "id": "historical-answer-comment",
+      "scopeId": "index-2022-macro-4:scope-1",
+      "day": 5,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-macro-4:scope-1/answerMarkdown",
+      "original": "原资料直接报5%隐含利率不变及连续或一阶近似口径，不能作无条件精确年度结果。",
+      "recommendation": "只讲5%的成立条件与年度精确率区别。",
+      "kind": "student-body"
+    },
+    {
+      "id": "unsupported-official-scoring",
+      "scopeId": "index-2022-micro-2:scope-2",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-2/answerMarkdown",
+      "original": "常数 \\(a\\) 属原评分，须保留。",
+      "recommendation": "改为常数属于题给效用，求原刻度期望须保留；不冒官方评分依据。",
+      "kind": "student-body"
+    },
+    {
+      "id": "diagram-administration",
+      "scopeId": "index-2020-macro-2:scope-2",
+      "day": 6,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-2/answerMarkdown",
+      "original": "采用短期 \\(P,P^*,M,T,G\\) 固定、小国资本完全流动，以及 \\(0<c<1,I_r<0,L_r<0,L_Y>0,NX_e<0\\)。\\(e\\) 为外币/本币，\\(dr^*>0\\)。由货币市场\n\\[\n0=L_rdr^*+L_YdY，\\qquad dY=-\\frac{L_r}{L_Y}dr^*>0。\n\\]\n商品市场再给\n\\[\ndNX=(1-c)dY-I_rdr^*>0，\\qquad de=\\frac{dNX}{NX_e}<0。\n\\]\n因此总收入增加、名义汇率下降即本币贬值、贸易余额增加。世界利率升压低投资，同时减少货币需求；后者在既定余额下要求收入提高，贬值带来的净出口增加补足投资下降和产出增加。货币需求下降不等于央行增加 \\(M\\)。结论为局部响应，较大有限冲击须沿路径另核条件。\n\n若用坐标图辅助，横 \\(Y\\) 纵 \\(e\\)：投资降使IS*左移，货币需求降使LM*右移，新交点右下；不能用消费冲击图替代。下方既有PNG是同一冲击的方程与方向传导卡，并非坐标曲线图；本原问必交为三量与双渠道说明，不另加必画图。\n\n![本原问冻结后：世界利率上升的浮动汇率传导卡](资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-浮动.png)",
+      "recommendation": "清既有PNG、原问冻结后等管理口吻，保三量、双渠道/内生供币和坐标移线解释；图片仍称传导卡，旧图先不改。",
+      "kind": "student-body"
+    },
+    {
+      "id": "diagram-administration",
+      "scopeId": "index-2020-macro-2:scope-3",
+      "day": 6,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2020-macro-2:scope-3/answerMarkdown",
+      "original": "固定 \\(e,P,P^*\\) 时，原 \\(NX(\\frac{eP}{P^*})\\) 给 \\(dNX=0\\)。商品市场得\n\\[\ndY=\\frac{I_r}{1-c}dr^*<0。\n\\]\n因此收入下降、名义汇率不变、贸易余额不变。货币供给内生适应：\n\\[\nd(\\frac{M}{P})=L_rdr^*+L_YdY<0，\n\\]\n两项均负，央行收币以守汇率。若另加净出口收入项，须重算，该变式不属于本原函数。\n\n本解采用短期 \\(P,P^*,T,G\\) 固定、完全资本流动及 \\(0<c<1,I_r<0,L_r<0,L_Y>0\\)。若用坐标图辅助，横 \\(Y\\) 纵 \\(e\\)：IS*因投资减少左移，在固定汇率高度形成更低收入的最终交点；最终LM*由内生收币适应该交点。下方既有PNG为方程与方向传导卡，并非坐标曲线图；原问不另加必画图。较大有限冲击需沿路径另核斜率与均衡。\n\n![本原问冻结后：世界利率上升的固定汇率传导卡](资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-固定.png)",
+      "recommendation": "清既有PNG、原问冻结后等管理口吻，保三量、双渠道/内生供币和坐标移线解释；图片仍称传导卡，旧图先不改。",
+      "kind": "student-body"
+    },
+    {
+      "id": "fraction-display",
+      "scopeId": "index-2025-macro-3:scope-1",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-macro-3:scope-1/answerMarkdown",
+      "original": "d(M/P)",
+      "recommendation": "等价改为带花括号的横线分式；实际CHECK显式映射与framework补丁统一。",
+      "kind": "formatting"
+    },
+    {
+      "id": "fraction-display",
+      "scopeId": "index-2026-macro-4:scope-1",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2026-macro-4:scope-1/answerMarkdown",
+      "original": "d(M/P)",
+      "recommendation": "等价改为带花括号的横线分式；实际CHECK显式映射与framework补丁统一。",
+      "kind": "formatting"
+    },
+    {
+      "id": "summary-inside-canonical",
+      "scopeId": "index-2022-micro-4:scope-1",
+      "day": 4,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-4:scope-1/answerMarkdown",
+      "original": "经济含义：总产量固定时，成本随增产上升更快的厂应承担更少产量。\n认出它：给各厂平均成本、总产量，且二次系数全为正。\n骨架：平均转总成本→求边际→共同边际配总量→核全局最低。\n边界：正总量、正二次系数且无容量限制才得到本段各厂都正产；零总量另判。\n易错：把平均成本当成边际成本。",
+      "recommendation": "把原嵌入五行逐字移至R3独立teacherAfterAnswerSummary；实际CHECK已存在五行字段保持，答卷清内嵌小结，只按实际CHECK字段发送一次。",
+      "kind": "framework"
+    },
+    {
+      "id": "summary-inside-canonical",
+      "scopeId": "index-2024-micro-1:scope-1",
+      "day": 7,
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2024-micro-1:scope-1/answerMarkdown",
+      "original": "经济含义：比较端点后的严格差距，可以排除所有其他可行消费束。\n认出它：已得到凸组合依据，接着要求三种最优数量及唯一性。\n骨架：代原效用→比较顶点→用权重排其余束→回预算验数量。\n边界：本段唯一性依赖最高顶点严格高于其余顶点；并列时须另查。\n易错：漏写每一种商品的消费数量。",
+      "recommendation": "把原嵌入五行逐字移至R3独立teacherAfterAnswerSummary；实际CHECK已存在五行字段保持，答卷清内嵌小结，只按实际CHECK字段发送一次。",
+      "kind": "framework"
+    }
+  ],
+  "guideFixes": [
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-1/R12ReadingGuide/commonMisreadings",
+      "original": [
+        "只列候选而漏全域最低/最高依据。",
+        "只交效用值或一句集中购买，漏题问的数量或分段函数。"
+      ],
+      "recommendation": "去复制自效用题的“效用值/最高”错位措辞，保本题成本输出。",
+      "candidateValue": [
+        "只求内部驻点，不核成本函数在完整可行区间的最低值。",
+        "只交产量分配，漏交题问的总成本函数。"
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-2/R12ReadingGuide/commonMisreadings",
+      "original": [
+        "只列候选而漏全域最低/最高依据。",
+        "只交效用值或一句集中购买，漏题问的数量或分段函数。"
+      ],
+      "recommendation": "去复制自效用题的“效用值/最高”错位措辞，保本题成本输出。",
+      "candidateValue": [
+        "只求内部驻点，不核成本函数在完整可行区间的最低值。",
+        "只交产量分配，漏交题问的总成本函数。"
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2018-micro-2:scope-3/R12ReadingGuide/commonMisreadings",
+      "original": [
+        "只列候选而漏全域最低/最高依据。",
+        "只交效用值或一句集中购买，漏题问的数量或分段函数。"
+      ],
+      "recommendation": "去复制自效用题的“效用值/最高”错位措辞，保本题成本输出。",
+      "candidateValue": [
+        "只求内部驻点，不核成本函数在完整可行区间的最低值。",
+        "只交产量分配，漏交题问的总成本函数。"
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-5:scope-1/R12ReadingGuide/termsInThisQuestion",
+      "original": [
+        {
+          "term": "工资率w",
+          "meaning": "每单位劳动带来的消费收入，是比较参数而非本题选择量。"
+        },
+        {
+          "term": "非劳动收入n",
+          "meaning": "不工作也有的收入，不能默认为0。"
+        },
+        {
+          "term": "劳动与闲暇",
+          "meaning": "劳动l与闲暇h共用总时间1，h=1-l；效用换成负倒数后两者定义域须重新核。"
+        }
+      ],
+      "recommendation": "前两问不提前混入第三问的负倒数效用域。",
+      "candidateValue": [
+        {
+          "term": "工资率w",
+          "meaning": "每单位劳动带来的消费收入，是比较参数而非本题选择量。"
+        },
+        {
+          "term": "非劳动收入n",
+          "meaning": "不工作也有的收入，不能默认为0。"
+        },
+        {
+          "term": "劳动与闲暇",
+          "meaning": "劳动\\(l\\)与闲暇\\(h\\)共用总时间1，满足\\(h=1-l\\)。"
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-5:scope-2/R12ReadingGuide/termsInThisQuestion",
+      "original": [
+        {
+          "term": "工资率w",
+          "meaning": "每单位劳动带来的消费收入，是比较参数而非本题选择量。"
+        },
+        {
+          "term": "非劳动收入n",
+          "meaning": "不工作也有的收入，不能默认为0。"
+        },
+        {
+          "term": "劳动与闲暇",
+          "meaning": "劳动l与闲暇h共用总时间1，h=1-l；效用换成负倒数后两者定义域须重新核。"
+        }
+      ],
+      "recommendation": "前两问不提前混入第三问的负倒数效用域。",
+      "candidateValue": [
+        {
+          "term": "工资率w",
+          "meaning": "每单位劳动带来的消费收入，是比较参数而非本题选择量。"
+        },
+        {
+          "term": "非劳动收入n",
+          "meaning": "不工作也有的收入，不能默认为0。"
+        },
+        {
+          "term": "劳动与闲暇",
+          "meaning": "劳动\\(l\\)与闲暇\\(h\\)共用总时间1，满足\\(h=1-l\\)。"
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/R12ReadingGuide/termsInThisQuestion",
+      "original": [
+        {
+          "term": "价格完全弹性",
+          "meaning": "源回忆有歧义，不能单凭字面唯一指定需求和供给机制。"
+        },
+        {
+          "term": "有关",
+          "meaning": "要说明是在问需求产出随支出变化，还是同时满足供给与需求清算。"
+        }
+      ],
+      "recommendation": "去教师源回忆审计口吻，保题面歧义与条件化解释。",
+      "candidateValue": [
+        {
+          "term": "价格完全弹性",
+          "meaning": "这一条件本身未完整指定供给与需求的清算机制，须说明采用哪一种闭合。"
+        },
+        {
+          "term": "有关",
+          "meaning": "要说明是在问需求产出随支出变化，还是同时满足供给与需求清算。"
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-macro-2:scope-2/R12ReadingGuide/submitList",
+      "original": [
+        "源歧义说明",
+        "保留陷阱需求加古典供给的相容条件",
+        "另用通常斜总需求时的条件化解释",
+        "禁止无依据取最小值与额外模型边界"
+      ],
+      "recommendation": "把源歧义审计措辞改为经济问题本身；原三分支输出不变。",
+      "candidateValue": [
+        "题面不足以唯一指定闭合的说明",
+        "保留陷阱需求加古典供给的相容条件",
+        "另用通常斜总需求时的条件化解释",
+        "禁止无依据取最小值与额外模型边界"
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-1/R12ReadingGuide/termsInThisQuestion",
+      "original": [
+        {
+          "term": "绝对风险厌恶系数",
+          "meaning": "在边际效用为正的域，用负的二阶导与一阶导之比衡量曲率。"
+        },
+        {
+          "term": "正态支撑",
+          "meaning": "非退化正态可能取任意实数，均值合法不代表全部状态合法。"
+        },
+        {
+          "term": "期望效用",
+          "meaning": "按所有工资状态的概率加权效用，保原刻度常数和负号。"
+        }
+      ],
+      "recommendation": "当前问只求风险系数及递增域，不混入后问期望。",
+      "candidateValue": [
+        {
+          "term": "绝对风险厌恶系数",
+          "meaning": "在边际效用为正的域，用负的二阶导与一阶导之比衡量曲率。"
+        },
+        {
+          "term": "正态支撑",
+          "meaning": "非退化正态可能取任意实数，均值合法不代表全部状态合法。"
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-1/R12ReadingGuide/commonMisreadings",
+      "original": [
+        "二次效用系数误判为下降",
+        "把二阶矩写成均值平方",
+        "只核正态均值而忽略全支持",
+        "指数效用漏链式负号"
+      ],
+      "recommendation": "去后问二阶矩和指数链式求导，保本问风险/正域。",
+      "candidateValue": [
+        "只看二阶导为负，就忽略一阶导为正的有效财富域。",
+        "把本题风险系数误判为随财富下降。",
+        "只核正态均值，而忽略非退化正态的全实数支持。"
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-2/R12ReadingGuide/termsInThisQuestion",
+      "original": [
+        {
+          "term": "绝对风险厌恶系数",
+          "meaning": "在边际效用为正的域，用负的二阶导与一阶导之比衡量曲率。"
+        },
+        {
+          "term": "正态支撑",
+          "meaning": "非退化正态可能取任意实数，均值合法不代表全部状态合法。"
+        },
+        {
+          "term": "期望效用",
+          "meaning": "按所有工资状态的概率加权效用，保原刻度常数和负号。"
+        }
+      ],
+      "recommendation": "本问二次效用期望的术语，与当前输出对齐。",
+      "candidateValue": [
+        {
+          "term": "期望效用",
+          "meaning": "按工资状态的概率加权题给效用，常数项与原效用刻度均保留。"
+        },
+        {
+          "term": "二阶矩",
+          "meaning": "工资平方的期望；等于均值平方加方差，不能只代均值。"
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-2/R12ReadingGuide/commonMisreadings",
+      "original": [
+        "二次效用系数误判为下降",
+        "把二阶矩写成均值平方",
+        "只核正态均值而忽略全支持",
+        "指数效用漏链式负号"
+      ],
+      "recommendation": "去指数效用求导等他问内容。",
+      "candidateValue": [
+        "把工资平方的期望写成均值平方，漏方差。",
+        "丢掉题给效用的常数项。",
+        "认为期望计算自动解决二次效用在正态全支持上的递增域问题。"
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-3/R12ReadingGuide/termsInThisQuestion",
+      "original": [
+        {
+          "term": "绝对风险厌恶系数",
+          "meaning": "在边际效用为正的域，用负的二阶导与一阶导之比衡量曲率。"
+        },
+        {
+          "term": "正态支撑",
+          "meaning": "非退化正态可能取任意实数，均值合法不代表全部状态合法。"
+        },
+        {
+          "term": "期望效用",
+          "meaning": "按所有工资状态的概率加权效用，保原刻度常数和负号。"
+        }
+      ],
+      "recommendation": "换效用后术语仅针对指数效用，不混入二次全支持递增域。",
+      "candidateValue": [
+        {
+          "term": "重新回答前两问",
+          "meaning": "对新的指数效用同时求风险系数、随工资的变化和期望效用。"
+        },
+        {
+          "term": "指数效用",
+          "meaning": "本问效用改为负指数，须保留外面的负号；通常递增风险厌恶解释另采用风险参数为正。"
+        },
+        {
+          "term": "期望效用",
+          "meaning": "对题给正态工资积分，保密度常数及效用负号；方差为零时另核。"
+        }
+      ]
+    },
+    {
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2022-micro-2:scope-3/R12ReadingGuide/commonMisreadings",
+      "original": [
+        "二次效用系数误判为下降",
+        "把二阶矩写成均值平方",
+        "只核正态均值而忽略全支持",
+        "指数效用漏链式负号"
+      ],
+      "recommendation": "去二次效用专属错点，保本问重答前两问。",
+      "candidateValue": [
+        "直接搬前问二次效用的风险系数或期望。",
+        "求导或恢复期望效用时漏负号。",
+        "配方积分漏正态密度常数或漏退化方差情形。"
+      ]
+    }
+  ],
+  "diagramEvidence": [
+    {
+      "file": "资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-浮动.png",
+      "sha256": "e57b02a1df9a40f9ecfbb74be77dce56d26afe779c84dcba695355d95e613b4e",
+      "visuallyInspected": true,
+      "mathMatchesOriginalScope": true,
+      "isCoordinatePlot": false,
+      "existingSourceGeneratorFound": false,
+      "studentTextIssue": "页脚含“旧图只用于首教护题，不能替代本图”等教师措辞。"
+    },
+    {
+      "file": "资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-固定.png",
+      "sha256": "abf628734a520517b114650b7853d4d3a9b2c63216488e867ab17eed65781514",
+      "visuallyInspected": true,
+      "mathMatchesOriginalScope": true,
+      "isCoordinatePlot": false,
+      "existingSourceGeneratorFound": false,
+      "studentTextIssue": null
+    }
+  ],
+  "nonAuthorCodeReview": false,
+  "candidateAuthorChecks": {
+    "passed": true,
+    "canonicalAndCurrentCheckOps": 74,
+    "guideOps": 13,
+    "allExistingFieldsOutsideExactAllowlistUnchanged": true,
+    "all41QuestionConditionsOutputsOldSignaturesUnchanged": true,
+    "canonical41HaveNonOfficialPointsAfterPatch": true,
+    "canonicalNoEmbeddedFiveLineSummaryAfterPatch": true,
+    "twoMovedSummaryFiveLinesPreservedExactly": true,
+    "layoutProof": "canonical_layout.py每次拆行以删除纯布局符和新显式乘号后的逐字符等值断言；保所有公式项与条件。",
+    "independentReviewRequired": true
+  },
+  "candidates": [
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/canonical-current-check.patch.json",
+      "sha256": "54e3971992db3fa6827871915fa16a5fdc092fd2f4b562771db5e2e06b4f5a9f"
+    },
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/guide-alignment.patch.json",
+      "sha256": "72452efc55f3b800fed4fa6e2242683009b74aee6ec99342a0bf94affc4afc1a"
+    },
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/canonical-current-check-map.json",
+      "sha256": "0620d1885840b7b6f9cc6a1bc7d4baad69d93345fbe74099099dd0314ab103a1"
+    }
+  ],
+  "installOrderNote": "framework先，canonical-current-check后；root最终新图路径及D6当前md CHECK按实际答案重投影；所有装后hash/准入由root核。仅采用冻结最终候选，不采用中间canonical.patch。"
+}

@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "feedback_menu，未参与本开场补丁编写",
+  "patchSHA256": "befdd115b27aa935f7b0fd91d80553a77ef846772e218f5a502d71e7652efcfe",
+  "reviewedPatch": "/workspace/scratch/r16/firstweek-opening.patch.json",
+  "ops": 14,
+  "files": 7,
+  "checks": {
+    "scopeExactlyDays1To7": true,
+    "allOperationsAreTwoExactOpeningReplacementsPerDay": true,
+    "allOldTextsOccurExactlyOnce": true,
+    "mathematicsTasksAndMinutesUntouched": true,
+    "currentAdmissionAndRoleReleaseRequirementRetained": true,
+    "firstStartAuthorizationStillRequiredIfNotStarted": true,
+    "existingClassMustResumeActualStopWithoutReinitialization": true,
+    "noLearningFactsOrRuntimeInterfacesWritten": true,
+    "outsideOpeningBytesIdentical": true
+  },
+  "contentReasons": [
+    "旧开场把所有当前情况固定写成“正式未开课”，与实际运行账formalStarted=true、day=1不符；新句仅把状态、学习日及欠项交回真实运行账，不替运行账设值。",
+    "新句继续要求当前准入、真实运行状态及用户当次教学指令；首次未启动仍核首次开课授权，未删除首次授权条件。",
+    "已经开课时禁止重新初始化，避免覆盖真实停点、既有作答/提示/计时；不宣布任何欠项已完成、暂停已核、日结已封或已可换日。",
+    "分阶段释放相应角色和禁止整包发送仍逐字保留；新开场本身不提供材料放行、不改wrong-day/冻结/预算等现有运行守卫。",
+    "全部14操作只命中第01—07天开场各两句，逐文件剥离这两段后的原始字节在内存中完全相同，故正文数学、题目、任务、原300分钟说明及其他排程不变。"
+  ],
+  "fileChecks": [
+    {
+      "file": "资料/教学备课/逐日实施稿/第01天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "d1b1bd094c3d6c8f60bf638d7797d35a9763904f3557e72aeed9cab70182d679",
+      "afterMemorySHA256": "aca8c117c6bfa13859199d6b67a9cbcf7b1ce694ca2e6964117af6abd85da68a"
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第02天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "be6605c14d30082ea7cf39ac41567ba35e0746f61437dd4993c8667fc986c009",
+      "afterMemorySHA256": "b70a272d4f3f6e17c2620f0fba5fec72adc9e78958446592fb065ae2dd579f38"
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第03天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "2e0c0e761c373a8d087680c460f5b340987a7f8d6789b124a32a2ff87f88e08c",
+      "afterMemorySHA256": "75187dd18a7446b97d06d6798f19b07098c697edf5a026039035dab5ab5261c1"
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第04天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "b0bad3214e74a25fff2db4be8a9bf2a65cc5c8ceb7a9072ebc1c4de2dca9c7c7",
+      "afterMemorySHA256": "9a43d39645b212d387f0f76aa93f3ba7ad35ddd453d36483d4744fcff2a7433b"
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第05天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "f7bb4187b177eecb489b05d75ca8226a1eaea27b02072f3bfb6cf504d6196024",
+      "afterMemorySHA256": "956b1132721e02798ef51ad54b78262beca2b5e5b342ba113a2e09a1cd531e4c"
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第06天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "fbcc870c4269c93c448c0e04edd1348b153c16b1c1ee80ecdb836e20f9bfc0b9",
+      "afterMemorySHA256": "bbd066b58576dfda791bf8c5cf36ef139baa817d3d43b43e02b1b471312d63bf"
+    },
+    {
+      "file": "资料/教学备课/逐日实施稿/第07天.md",
+      "operations": 2,
+      "oldTextCounts": [
+        1,
+        1
+      ],
+      "outsideReplacementBytesIdentical": true,
+      "CRLFCount": 0,
+      "beforeSHA256": "81b347401d2f02134836289128f5b5830a40400670facdd6cc06c509b4ce82ba",
+      "afterMemorySHA256": "10736f20b9662b3803613e3e300631fc70f55031e1d74c1f86fb22f82c496e52"
+    }
+  ],
+  "actualRuntimeObserved": {
+    "formalStarted": true,
+    "day": 1,
+    "runtimeSHA256": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+    "purpose": "仅为确认新措辞应以真实状态为准，不授课或记学习事实"
+  },
+  "limits": [
+    "只批准精确14处开场文案差分；其他课程正文和后续天数不在本审查范围。",
+    "仍须主控装入、重绑当前来源并执行本批实际准入与保存流程；本审查不替代用户当次教学指令。"
+  ],
+  "repositoryWritten": false
+}

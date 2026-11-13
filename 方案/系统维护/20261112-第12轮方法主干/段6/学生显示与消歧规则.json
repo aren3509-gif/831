@@ -1,0 +1,294 @@
+{
+  "scope": "Only exact listed original/current pairs. Six cases equivalent display; D5_flow explicitly authored-question disambiguation according to existing reviewed teacherKey. Never replace original raw/history sources.",
+  "cases": {
+    "D2_chain": {
+      "day": 2,
+      "primary": [
+        "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "/materials/14/payload/studentPrompt"
+      ],
+      "replacements": [
+        [
+          "^{1/3}",
+          "^{\\frac{1}{3}}"
+        ]
+      ],
+      "before": "题给 \\(w<4\\)，\\(u(w)=(4-w)^{1/3}\\)。写本题采用的域，并求一阶、二阶导数。\n\n",
+      "after": "题给 \\(w<4\\)，\\(u(w)=(4-w)^{\\frac{1}{3}}\\)。写本题采用的域，并求一阶、二阶导数。\n\n",
+      "beforeSHA256": "ab906e66e39a5c0ca2a615c00d4668751465fe93039514f54d67a4b272e47180",
+      "afterSHA256": "422896c2b5f1d5b95a90335e11ed241b3a0a0d1392212285921690417770033f",
+      "mathDomainAndTaskUnchanged": true,
+      "changeKind": "equivalent-display-only"
+    },
+    "D3_money": {
+      "day": 3,
+      "primary": [
+        "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "/plans/38/teachingRounds/1/actualGuidedTask"
+      ],
+      "replacements": [
+        [
+          "M/P",
+          "\\frac{M}{P}"
+        ]
+      ],
+      "before": "自编情境：$Y=C_0+c(Y-T)+I_0-bi+G$，0<c<1、b>0；央行承诺i=i0，并调整货币使 $M/P=L(i,Y)$。其余实际外生量不变，允许P>0改变。求Y与P的关系、各P所需M以及i—Y图的LM形状；再说明若G增加，Y和必要实际余额怎样响应。",
+      "after": "自编情境：$Y=C_0+c(Y-T)+I_0-bi+G$，0<c<1、b>0；央行承诺i=i0，并调整货币使 $\\frac{M}{P}=L(i,Y)$。其余实际外生量不变，允许P>0改变。求Y与P的关系、各P所需M以及i—Y图的LM形状；再说明若G增加，Y和必要实际余额怎样响应。",
+      "beforeSHA256": "531f1039e628c2c7b60e6a88d7405dd0ee440803516a77b0f4bad22059e96c52",
+      "afterSHA256": "b9c67d90506d701712f52c54b508a6a058c4808a096ed45e61483f2f539fc062",
+      "mathDomainAndTaskUnchanged": true,
+      "changeKind": "equivalent-display-only"
+    },
+    "D5_flow": {
+      "day": 5,
+      "primary": [
+        "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "/plans/39/teachingRounds/3/actualGuidedTask"
+      ],
+      "replacements": [
+        [
+          "s/f",
+          "概率对 \\((s,f)\\)"
+        ],
+        [
+          "1/3",
+          "\\(\\frac{1}{3}\\)"
+        ]
+      ],
+      "before": "给出两组不同的s/f，使它们都有稳态失业份额1/3。算出各自稳态每期离职流量占总劳动力的比例，说明同一失业率是否意味着同一周转速度。再举一项降低入职率的现实障碍。",
+      "after": "给出两组不同的概率对 \\((s,f)\\)，使它们都有稳态失业份额\\(\\frac{1}{3}\\)。算出各自稳态每期离职流量占总劳动力的比例，说明同一失业率是否意味着同一周转速度。再举一项降低入职率的现实障碍。",
+      "beforeSHA256": "cc3b2593da76e7757553420b6f401452ad7de4f3f2e25fdc08e658939d24f90d",
+      "afterSHA256": "34eab02eb12f7b4272872bf163e1e648c71a9e701800d19d3a55e0a03ca8fa95",
+      "changeKind": "authored-question-disambiguation",
+      "mathematicalJustification": "原teacherKey给(0.1,0.2)、(0.2,0.4)，所交是两组概率对，非两个不同的s/f。稳态u*=s/(s+f)=1/3时s/f=1/2，故旧措辞须消歧；该比值不写入新学生题。",
+      "domainOutputsAndReviewedAnswerUnchanged": true
+    },
+    "D6_vnm": {
+      "day": 6,
+      "primary": [
+        "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+        "/units/5/deliveryRounds/0/studentPrompt"
+      ],
+      "replacements": [
+        [
+          "z=u²",
+          "\\(z=u^2\\)"
+        ],
+        [
+          "1/4",
+          "\\(\\frac{1}{4}\\)"
+        ],
+        [
+          "3/4",
+          "\\(\\frac{3}{4}\\)"
+        ]
+      ],
+      "before": "自编。在非负财富上u(w)=w，A为0与6各半，B确定3。分别按u、v=2u+3、z=u²比较两彩票，说明哪些变换保原排序。再把A、B都以概率1/4保留、其余3/4换成同一彩票C，写两者期望效用之差及理由。",
+      "after": "自编。在非负财富上u(w)=w，A为0与6各半，B确定3。分别按u、v=2u+3、\\(z=u^2\\)比较两彩票，说明哪些变换保原排序。再把A、B都以概率\\(\\frac{1}{4}\\)保留、其余\\(\\frac{3}{4}\\)换成同一彩票C，写两者期望效用之差及理由。",
+      "beforeSHA256": "45070d5c7f0e1d4011b115062243e9ec91d64e6a049c98c09084259248069eb4",
+      "afterSHA256": "742577ffe48031bedaebe2d19b35cde88fdef6ce8c77ba6af95afb67d80672be",
+      "mathDomainAndTaskUnchanged": true,
+      "changeKind": "equivalent-display-only"
+    },
+    "D7_decomp": {
+      "day": 7,
+      "primary": [
+        "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "/goals/38/guidedPrompt/context/0"
+      ],
+      "replacements": [
+        [
+          "B=(6,3/2)",
+          "\\(B=(6,\\frac{3}{2})\\)"
+        ]
+      ],
+      "before": "同一价格变动中，A=(6,6)、保持原效用的H=(12,3)、实际新选择B=(6,3/2)。把第一种商品总数量变化分为A→H及H→B两段，说明每段固定什么，核相加，并判断总变化0是否意味着无替代反应。",
+      "after": "同一价格变动中，A=(6,6)、保持原效用的H=(12,3)、实际新选择\\(B=(6,\\frac{3}{2})\\)。把第一种商品总数量变化分为A→H及H→B两段，说明每段固定什么，核相加，并判断总变化0是否意味着无替代反应。",
+      "beforeSHA256": "49bf6b1f28399712bc7f678e34715330afd07256611591da78a574cad2852518",
+      "afterSHA256": "96e2ec7d55a5a8ec7604287fbfb63a66c0d84be81770133219c94b290fbddcdb",
+      "mathDomainAndTaskUnchanged": true,
+      "changeKind": "equivalent-display-only"
+    },
+    "D4_pow": {
+      "day": 4,
+      "primary": [
+        "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "/plans/0/uniqueOriginalDelivery/originalParts/0/studentPrompt"
+      ],
+      "replacements": [
+        [
+          "c₁(y₁)=y₁²",
+          "\\(c_1(y_1)=y_1^2\\)"
+        ],
+        [
+          "c₂(y₂)=2y₂²",
+          "\\(c_2(y_2)=2y_2^2\\)"
+        ]
+      ],
+      "before": "某厂商有两个分厂，求其生产y的成本函数。\n\n三个分问分别改变分厂成本；两分厂合计生产目标y。\n\n原第1问：$c_1(y_1)=\\frac{y_1^2}{4}$，c₂(y₂)=y₂。求其生产y的成本函数。（1）其中一个厂商成本函数为$c_1(y_1)=\\frac{y_1^2}{4}$，另一个成本函数为c₂(y₂)=y₂\n\n原第2问：c₁(y₁)=√y₁，c₂(y₂)=4√y₂。求其生产y的成本函数。（2）其中一个厂商成本函数为c₁(y₁)=√y₁，另一个成本函数为c₂(y₂)=4√y₂\n\n原第3问：c₁(y₁)=y₁²，c₂(y₂)=2y₂²。求其生产y的成本函数。（3）其中一个厂商成本函数为c₁(y₁)=y₁²，另一个成本函数为c₂(y₂)=2y₂²",
+      "after": "某厂商有两个分厂，求其生产y的成本函数。\n\n三个分问分别改变分厂成本；两分厂合计生产目标y。\n\n原第1问：$c_1(y_1)=\\frac{y_1^2}{4}$，c₂(y₂)=y₂。求其生产y的成本函数。（1）其中一个厂商成本函数为$c_1(y_1)=\\frac{y_1^2}{4}$，另一个成本函数为c₂(y₂)=y₂\n\n原第2问：c₁(y₁)=√y₁，c₂(y₂)=4√y₂。求其生产y的成本函数。（2）其中一个厂商成本函数为c₁(y₁)=√y₁，另一个成本函数为c₂(y₂)=4√y₂\n\n原第3问：\\(c_1(y_1)=y_1^2\\)，\\(c_2(y_2)=2y_2^2\\)。求其生产y的成本函数。（3）其中一个厂商成本函数为\\(c_1(y_1)=y_1^2\\)，另一个成本函数为\\(c_2(y_2)=2y_2^2\\)",
+      "beforeSHA256": "7ed702651ca8f847f058e9b93ecfef530f0e0c111f019c1e0c00d9a581a90026",
+      "afterSHA256": "4f51f6b35ee81ea37d62d87b595eec0a9237045c20a1b37f6f8aa39c8d8043e0",
+      "mathDomainAndTaskUnchanged": true,
+      "changeKind": "equivalent-display-only"
+    },
+    "D7_pow": {
+      "day": 7,
+      "primary": [
+        "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "/plans/13/teachingRounds/3/actualGuidedTask"
+      ],
+      "replacements": [
+        [
+          "U=x²+2y²",
+          "\\(U=x^2+2y^2\\)"
+        ]
+      ],
+      "before": "自编C-G01：x,y≥0，价格1、2，收入10，U=x²+2y²。求全部最优消费束并给全域依据；指出相对刚才2024原题哪些数值改变、哪些条件仍支撑证明。",
+      "after": "自编C-G01：x,y≥0，价格1、2，收入10，\\(U=x^2+2y^2\\)。求全部最优消费束并给全域依据；指出相对刚才2024原题哪些数值改变、哪些条件仍支撑证明。",
+      "beforeSHA256": "4e25a8758d03c8b9617cd3fde92be62be9eb1efdd35c6348bb54a966522876e3",
+      "afterSHA256": "4d9351ce5e790efbf0e0c9b82874727274a6e0dd19455bd8dd338a7a232c27ab",
+      "mathDomainAndTaskUnchanged": true,
+      "changeKind": "equivalent-display-only"
+    }
+  },
+  "currentSourceFields": 17,
+  "generatedMirrorEndpoints": [
+    {
+      "case": "D7_pow",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/learningTasks/173/outputs/0/required"
+    },
+    {
+      "case": "D3_money",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/learningTasks/241/outputs/0/required"
+    },
+    {
+      "case": "D5_flow",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/learningTasks/245/outputs/0/required",
+      "changeKind": "authored-question-disambiguation"
+    },
+    {
+      "case": "D7_decomp",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/learningTasks/344/outputs/0/required/context/0"
+    },
+    {
+      "case": "D2_chain",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1729/payload/studentPrompt"
+    },
+    {
+      "case": "D3_money",
+      "file": "资料/教学备课/R5完整复验/逐日学生净题分组.json",
+      "pointer": "/days/2/materials/25/netQuestion"
+    },
+    {
+      "case": "D4_pow",
+      "file": "资料/教学备课/R5完整复验/逐日学生净题分组.json",
+      "pointer": "/days/3/materials/2/netQuestion"
+    },
+    {
+      "case": "D5_flow",
+      "file": "资料/教学备课/R5完整复验/逐日学生净题分组.json",
+      "pointer": "/days/4/materials/11/netQuestion",
+      "changeKind": "authored-question-disambiguation"
+    },
+    {
+      "case": "D6_vnm",
+      "file": "资料/教学备课/R5完整复验/逐日学生净题分组.json",
+      "pointer": "/days/5/materials/14/netQuestion"
+    },
+    {
+      "case": "D7_pow",
+      "file": "资料/教学备课/R5完整复验/逐日学生净题分组.json",
+      "pointer": "/days/6/materials/22/netQuestion"
+    },
+    {
+      "case": "D7_pow",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/learningTasks/173/outputs/0/required"
+    },
+    {
+      "case": "D3_money",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/learningTasks/241/outputs/0/required"
+    },
+    {
+      "case": "D5_flow",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/learningTasks/245/outputs/0/required",
+      "changeKind": "authored-question-disambiguation"
+    },
+    {
+      "case": "D7_decomp",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/learningTasks/344/outputs/0/required/context/0"
+    },
+    {
+      "case": "D2_chain",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1729/payload/studentPrompt"
+    }
+  ],
+  "dailyDerivedMirrors": [
+    {
+      "case": "D3_money",
+      "file": "资料/教学备课/逐日实施稿/第03天.md",
+      "literalCount": 1,
+      "beforeSHA256": "531f1039e628c2c7b60e6a88d7405dd0ee440803516a77b0f4bad22059e96c52",
+      "afterSHA256": "b9c67d90506d701712f52c54b508a6a058c4808a096ed45e61483f2f539fc062"
+    },
+    {
+      "case": "D4_pow",
+      "file": "资料/教学备课/逐日实施稿/第04天.md",
+      "literalCount": 1,
+      "beforeSHA256": "7ed702651ca8f847f058e9b93ecfef530f0e0c111f019c1e0c00d9a581a90026",
+      "afterSHA256": "4f51f6b35ee81ea37d62d87b595eec0a9237045c20a1b37f6f8aa39c8d8043e0"
+    },
+    {
+      "case": "D5_flow",
+      "file": "资料/教学备课/逐日实施稿/第05天.md",
+      "literalCount": 1,
+      "beforeSHA256": "cc3b2593da76e7757553420b6f401452ad7de4f3f2e25fdc08e658939d24f90d",
+      "afterSHA256": "34eab02eb12f7b4272872bf163e1e648c71a9e701800d19d3a55e0a03ca8fa95",
+      "changeKind": "authored-question-disambiguation"
+    },
+    {
+      "case": "D6_vnm",
+      "file": "资料/教学备课/逐日实施稿/第06天.md",
+      "literalCount": 1,
+      "beforeSHA256": "45070d5c7f0e1d4011b115062243e9ec91d64e6a049c98c09084259248069eb4",
+      "afterSHA256": "742577ffe48031bedaebe2d19b35cde88fdef6ce8c77ba6af95afb67d80672be"
+    },
+    {
+      "case": "D7_decomp",
+      "file": "资料/教学备课/逐日实施稿/第07天.md",
+      "literalCount": 1,
+      "beforeSHA256": "49bf6b1f28399712bc7f678e34715330afd07256611591da78a574cad2852518",
+      "afterSHA256": "96e2ec7d55a5a8ec7604287fbfb63a66c0d84be81770133219c94b290fbddcdb"
+    },
+    {
+      "case": "D7_pow",
+      "file": "资料/教学备课/逐日实施稿/第07天.md",
+      "literalCount": 1,
+      "beforeSHA256": "4e25a8758d03c8b9617cd3fde92be62be9eb1efdd35c6348bb54a966522876e3",
+      "afterSHA256": "4d9351ce5e790efbf0e0c9b82874727274a6e0dd19455bd8dd338a7a232c27ab"
+    }
+  ],
+  "frozenOriginalMirrorExclusions": [
+    {
+      "case": "D6_vnm",
+      "file": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+      "pointer": "/units/5/studentPrompt"
+    },
+    {
+      "case": "D6_vnm",
+      "file": "资料/教学备课/R5必要共同课/微观必要二十二单元.json",
+      "pointer": "/units/5/deliveryRounds/0/studentPrompt"
+    }
+  ],
+  "inverseClaim": "All pairs mechanically recover original text; semantic equivalent-display claim applies only to six cases, not to D5 wording disambiguation."
+}

@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "feedback_menu，未参与图生成代码或当前PNG制作",
+  "reviewedPatchSHA256s": [
+    "9da1ab5959d9fdf7361bf353eac982f80e0c2616e9c380268bb76118908fa976",
+    "7d0db7dcaaeda9fcc2cca395b13e0b0897f67394178fb0c2238505364f0eaa11",
+    "8f3f7b0e559b1d6ec0a1f11cc80cb50813a6b6ae3ac8fe61518d016a410984ba"
+  ],
+  "adoptionArtifacts": [
+    {
+      "file": "/workspace/scratch/r16/figures/世界利率上升-浮动.png",
+      "sha256": "7d0db7dcaaeda9fcc2cca395b13e0b0897f67394178fb0c2238505364f0eaa11",
+      "width": 960,
+      "height": 1440,
+      "visuallyInspected": true,
+      "independentRerenderExactSHA256": true
+    },
+    {
+      "file": "/workspace/scratch/r16/figures/世界利率上升-固定.png",
+      "sha256": "8f3f7b0e559b1d6ec0a1f11cc80cb50813a6b6ae3ac8fe61518d016a410984ba",
+      "width": 960,
+      "height": 1440,
+      "visuallyInspected": true,
+      "independentRerenderExactSHA256": true
+    }
+  ],
+  "checks": {
+    "allThreeEquationsPerRegimeCorrect": true,
+    "quotedExchangeRateAndPositiveDomainExplicit": true,
+    "positiveDomesticAndForeignPricesFixedExplicit": true,
+    "smallOpenEconomyAndDomesticRateEqualsWorldRateExplicit": true,
+    "fiscalSpendingAndTaxFixedExplicit": true,
+    "partialDerivativeSignConditionsPresentInWords": true,
+    "floatingDirectionsYUpEAndNXCorrectMFixed": true,
+    "fixedDirectionsYDownENXUnchangedMDown": true,
+    "fourLineTopConditionsSeparateFromSlopeConditions": true,
+    "noClippingOrTextOverlap": true,
+    "noImplementationHistoryOrProtectedQuestionFooter": true,
+    "identifiedAsTransmissionCardsNotCoordinateGraphs": true,
+    "noNewRequiredStudentOutput": true,
+    "legacyPNGsUnchanged": true
+  },
+  "contentReasons": [
+    "两张图均逐图实际查看。四行顶栏与随后斜率条件组之间有可见留白；方程、边框、结论与底部数学边界均未裁切或重叠。",
+    "顶栏现明确本外价格为正且固定、财政支出与税收不变、小国资本完全流动且本国利率等于世界利率，以及e>0的一本币可换外币报价；净出口只依实际汇率、比较为局部变化。",
+    "0<c<1与投资利率负响应、货币需求收入正响应/利率负响应、净出口对e负响应已在字面条件组说明，三个分母与各不等号方向相符。",
+    "浮动：固定M/P给dY=−Lr/LY·dr*>0；商品市场给dNX=(1−c)dY−Ir·dr*>0；固定价格下de=dNX/NXe<0。因此Y升、e降即本币贬值、NX升，P正且固定与实际余额给定共同意味着M不变。",
+    "固定：de=0且价格不变、原NX函数不移动，故dNX=0；dY=Ir/(1−c)·dr*<0；d(M/P)=LYdY+Lrdr*两项均负，P正且固定使dM<0。",
+    "图中仅有数学模型条件与传导解释，没有后台历史、护题/净题/源文件实现文字；明确为方程传导卡，不冒坐标曲线图，也未要求学生新增必画图或其他原题输出。",
+    "生成代码只按指定out-dir写两个新文件；在独立外部目录重生与候选PNG逐字节SHA一致。仓库4张既有PNG当前也与HEAD原字节一致，作为历史保留。"
+  ],
+  "independentRationalEquilibriumCases": 192,
+  "legacyAssetsChecked": [
+    {
+      "file": "资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-浮动.png",
+      "unchangedVsHEAD": true,
+      "sha256": "e57b02a1df9a40f9ecfbb74be77dce56d26afe779c84dcba695355d95e613b4e"
+    },
+    {
+      "file": "资料/教学备课/图解库/R2课堂补图/A03-L03-世界利率上升-固定.png",
+      "unchangedVsHEAD": true,
+      "sha256": "abf628734a520517b114650b7853d4d3a9b2c63216488e867ab17eed65781514"
+    },
+    {
+      "file": "资料/教学备课/图解库/宏观原问图/A03-L03-浮动.png",
+      "unchangedVsHEAD": true,
+      "sha256": "089243510d2d82bba3ab713449779f19cd330e472655d04fd87071d3f1731326"
+    },
+    {
+      "file": "资料/教学备课/图解库/宏观原问图/A03-L03-固定.png",
+      "unchangedVsHEAD": true,
+      "sha256": "9db49712b5d8026cfc1c636391d1439a62f2b2da6d510b7fd599ff7415f14501"
+    }
+  ],
+  "repositoryWritten": false,
+  "requiredFixes": [],
+  "limits": [
+    "仅批准此代码与两PNG精确字节；当前引用补丁尚待单独审查，复制到仓库后仍须核实际引用、文件SHA及现行材料准入。",
+    "本审查不是用户开课授权，不证明已经给学生展示、个人学习用时、掌握或成绩。"
+  ],
+  "reviewedArtifacts": {
+    "/workspace/scratch/r16/生成世界利率传导图.py": "9da1ab5959d9fdf7361bf353eac982f80e0c2616e9c380268bb76118908fa976",
+    "/workspace/scratch/r16/figures/世界利率上升-浮动.png": "7d0db7dcaaeda9fcc2cca395b13e0b0897f67394178fb0c2238505364f0eaa11",
+    "/workspace/scratch/r16/figures/世界利率上升-固定.png": "8f3f7b0e559b1d6ec0a1f11cc80cb50813a6b6ae3ac8fe61518d016a410984ba"
+  }
+}

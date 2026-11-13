@@ -1,0 +1,3815 @@
+{
+  "status": "首周框架作者审查与差分候选已冻结；全周合并验收未完成",
+  "passed": false,
+  "authorScopeContentReviewCompleted": true,
+  "nonAuthor": false,
+  "reviewer": "/root/feedback_framework",
+  "baseCommit": "f1f1e35098503c16adf6b2aca118dded2aebf5df",
+  "repositoryWritesByThisAgent": false,
+  "policyRead": [
+    "手机课堂记录/831讲课框架.md",
+    "AGENTS.md"
+  ],
+  "candidate": {
+    "path": "/workspace/scratch/r16/framework.final-v2.patch.json",
+    "patchSHA256": "b6821d71f18cb251e211a7649fe40a9655962fd491af2075346986003626cd88",
+    "ops": 62,
+    "authorCheck": "/workspace/scratch/r16/framework-final-v2-author-check.json",
+    "retainedAuthorContentCheck": "/workspace/scratch/r16/framework-author-check.json",
+    "warning": "原framework.patch.json的26个新增note操作类型无效，已由v2仅改op修正；所有内容value逐字相同，原稿不安装。"
+  },
+  "coverage": {
+    "inventoryBasis": "已审课堂活动登记R5.json中day1—7 audience=teacher的实际sourceRefs；以当前字段值提取，不以文件名/课号猜测实际文本。",
+    "inventory": "/workspace/scratch/r16/framework-inventory.json",
+    "teacherMaterials": 365,
+    "extractedBodyFields": 393,
+    "extractionLimits": "提取常用正文/核答/payload和被直接引用字符串；不穷举所有嵌套framework/summary命名。缺失标签不能单凭提取为空判定；本范围144体均实际阅读，核其70实际小结字段。",
+    "nonprotectedTotal": 177,
+    "manuallyReadCurrentBodies": 144,
+    "manuallyReadFieldCounts": {
+      "teacherAfterAnswerSummary": 4,
+      "summaryAfterExchange": 18,
+      "actualTeachingText": 67,
+      "teacherKey": 47,
+      "teacherAnswer": 1,
+      "text": 7
+    },
+    "fiveLineSummaryFieldsChecked": 70,
+    "primaryReadRecords": [
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/2/teacherChecks/1/teacherAfterAnswerSummary",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "c566cfbdc3a3ddcbc3239347a69ab6cbe576f407d28c4e2bec89c2bdd5d58296",
+        "normalizedTextSHA256": "c6c726947d5488f5a2d16ad9be909a8f39b6476f4c10ba584fe00274ba769095",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/summaryAfterExchange",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+        "normalizedTextSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/summaryAfterExchange",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L01#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "652c14f3f2eadf50a0a70f83f17fb43913b3a8941dc6441e8eb759c21f81c580",
+        "normalizedTextSHA256": "652c14f3f2eadf50a0a70f83f17fb43913b3a8941dc6441e8eb759c21f81c580",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/summaryAfterExchange",
+        "days": [
+          5
+        ],
+        "materials": [
+          "TEACH:W-A02-L02#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "775e6cefb121592d5a277f7c7ef9ffc8cfbd55548eb3b645cb04d1f3072378c4",
+        "normalizedTextSHA256": "775e6cefb121592d5a277f7c7ef9ffc8cfbd55548eb3b645cb04d1f3072378c4",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/33/teachingRounds/3/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L05-TEACH-04::teacher-goal"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "facc8eff4bd7de8aad7f6f83ada326851dc42260d4863ff1fcd0d2649b7b55de",
+        "normalizedTextSHA256": "facc8eff4bd7de8aad7f6f83ada326851dc42260d4863ff1fcd0d2649b7b55de",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/33/summaryAfterExchange",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L05#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "f7d5c37da3a924cee34125d2a6456150950875975ba4177a30309e7df9b6fcb3",
+        "normalizedTextSHA256": "f7d5c37da3a924cee34125d2a6456150950875975ba4177a30309e7df9b6fcb3",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/summaryAfterExchange",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A03-L02#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "ab421c187f04a6987326ee712c83a1325024baa9f2e86c5e929f19d025fcc6c8",
+        "normalizedTextSHA256": "ab421c187f04a6987326ee712c83a1325024baa9f2e86c5e929f19d025fcc6c8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/summaryAfterExchange",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L04#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "3ca30fedd9c509cfea5dda5983e18f5ea7e4cbec6d805d1e63c501aae41f6bc2",
+        "normalizedTextSHA256": "3ca30fedd9c509cfea5dda5983e18f5ea7e4cbec6d805d1e63c501aae41f6bc2",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/summaryAfterExchange",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A03-L03#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "c3d41dacb6a9d428bc31bb3711b925ce5c0db8039331acf935964ed57b5dd802",
+        "normalizedTextSHA256": "c3d41dacb6a9d428bc31bb3711b925ce5c0db8039331acf935964ed57b5dd802",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/summaryAfterExchange",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-A01-L05#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "95477ac3f5bdb6297d1f48a170fd312bf40bf82adbdec8684b0bfb0f9565100f",
+        "normalizedTextSHA256": "95477ac3f5bdb6297d1f48a170fd312bf40bf82adbdec8684b0bfb0f9565100f",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/summaryAfterExchange",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-A03-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "bdb76e27a2af28c8d4a552cc3d08ab57e35411cd514366ba82ded370d3b5b2cc",
+        "normalizedTextSHA256": "bdb76e27a2af28c8d4a552cc3d08ab57e35411cd514366ba82ded370d3b5b2cc",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/3/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-04::teacher-goal"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "903bf1264b8192f923d3278c2bce081680d28a586a4495afe96a3cf1231d8fd1",
+        "normalizedTextSHA256": "903bf1264b8192f923d3278c2bce081680d28a586a4495afe96a3cf1231d8fd1",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/summaryAfterExchange",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-A03-L07#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "ccf9e8764714d2129b051f5c970deab9de2a6d4ce7175607dbe99cc10a7bca1a",
+        "normalizedTextSHA256": "ccf9e8764714d2129b051f5c970deab9de2a6d4ce7175607dbe99cc10a7bca1a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/summaryAfterExchange",
+        "days": [
+          5
+        ],
+        "materials": [
+          "TEACH:W-A04-L07#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "2ce0f8adb654ffdd7ede98c1d75fbb0db523bab763609b926294dfa23848f5e8",
+        "normalizedTextSHA256": "2ce0f8adb654ffdd7ede98c1d75fbb0db523bab763609b926294dfa23848f5e8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/teachingRounds/0/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A04-L01-TEACH-01::teacher-goal"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "81278f10cfc9a44bcefe76b2bd0acc29210a9f8f5926c372ecab85e22aa88213",
+        "normalizedTextSHA256": "81278f10cfc9a44bcefe76b2bd0acc29210a9f8f5926c372ecab85e22aa88213",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/teachingRounds/1/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A04-L01-TEACH-02::teacher-goal"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "b3185917da8b6e4f7115e163e9c1eee1272f140841148d41374ed56cb499db02",
+        "normalizedTextSHA256": "b3185917da8b6e4f7115e163e9c1eee1272f140841148d41374ed56cb499db02",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/teachingRounds/3/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A04-L01-TEACH-04::teacher-goal"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "b013d9291f66dccfc90f23a41ee11244700bd96686ab46b4948dfa009cbacc03",
+        "normalizedTextSHA256": "b013d9291f66dccfc90f23a41ee11244700bd96686ab46b4948dfa009cbacc03",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/summaryAfterExchange",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A04-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "40650b075d15fac88b7e078dfc58e5b54ac098181df36b94ca3457a0ce2e14b3",
+        "normalizedTextSHA256": "40650b075d15fac88b7e078dfc58e5b54ac098181df36b94ca3457a0ce2e14b3",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/summaryAfterExchange",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A04-L02#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "6e8ad52776cb69b4b75aca7b07fcb282e2b7c4df3151ad31c95137b4dbdec95a",
+        "normalizedTextSHA256": "6e8ad52776cb69b4b75aca7b07fcb282e2b7c4df3151ad31c95137b4dbdec95a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/summaryAfterExchange",
+        "days": [
+          2
+        ],
+        "materials": [
+          "TEACH:W-A01-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "7907984703ba5ffa706dd0fc12d525413a1463193bc7ac164fe8ad988cd64bf5",
+        "normalizedTextSHA256": "7907984703ba5ffa706dd0fc12d525413a1463193bc7ac164fe8ad988cd64bf5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/summaryAfterExchange",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-M05-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "4a5e24457bd78c562ed8ce3feaf584734d43b041e6ef0aaf22cd345d746aae2d",
+        "normalizedTextSHA256": "4a5e24457bd78c562ed8ce3feaf584734d43b041e6ef0aaf22cd345d746aae2d",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/summaryAfterExchange",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+        "normalizedTextSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/formalCompleteBaseline/teacherChecks/0/teacherAfterAnswerSummary",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-M01-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "a00f09d917bd2f311ee7a608d30210c0c73ac1dd83bd59144c7e589d9e7ab414",
+        "normalizedTextSHA256": "69d1330407be4b03b7f0269365d5aafd85c7cdf32f65d7fb9a9a226da21f31d9",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/summaryAfterExchange",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-M01-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "63b69715fe74f745b3a08b8ca302e08c48ee07d6d79ae545f4016a555cd7b7eb",
+        "normalizedTextSHA256": "63b69715fe74f745b3a08b8ca302e08c48ee07d6d79ae545f4016a555cd7b7eb",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/summaryAfterExchange",
+        "days": [
+          2
+        ],
+        "materials": [
+          "TEACH:W-A01-L04#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "819e252f28cb19071216a9af7425b4ef17828bba84b824065da6dc2ff68b6dcf",
+        "normalizedTextSHA256": "819e252f28cb19071216a9af7425b4ef17828bba84b824065da6dc2ff68b6dcf",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/teachingRounds/0/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-M04-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "c1c8e7f2e0837b02dd859c3a6dfa429fb0c1c07c79fed4a95f38090c4dcc6933",
+        "normalizedTextSHA256": "c1c8e7f2e0837b02dd859c3a6dfa429fb0c1c07c79fed4a95f38090c4dcc6933",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/teachingRounds/0/teacherKey",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-M04-L01-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "7f04443c30eeb6ed15ff28af037d905a264f20729626cbc32149a207fb377c4e",
+        "normalizedTextSHA256": "7f04443c30eeb6ed15ff28af037d905a264f20729626cbc32149a207fb377c4e",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/teachingRounds/1/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-M04-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "af5d1c82fcbd6a435775488de96ac358b21d4a8cccfec62f5eaaaf9885e35b83",
+        "normalizedTextSHA256": "af5d1c82fcbd6a435775488de96ac358b21d4a8cccfec62f5eaaaf9885e35b83",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/teachingRounds/2/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-M04-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "76a2643732e1d47766c696565fd2b438f266eecd1a6550c22c63204143f340fe",
+        "normalizedTextSHA256": "76a2643732e1d47766c696565fd2b438f266eecd1a6550c22c63204143f340fe",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/teachingRounds/3/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-M04-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "0c65c73a850fa6560ccb0d497eb2e4bfdbae5e418b6dfec918b76a3c945e921c",
+        "normalizedTextSHA256": "0c65c73a850fa6560ccb0d497eb2e4bfdbae5e418b6dfec918b76a3c945e921c",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/0/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "6ca5662073813c9792a6bc1acd01bf88f85f56116bcac570840d59706c238c70",
+        "normalizedTextSHA256": "6ca5662073813c9792a6bc1acd01bf88f85f56116bcac570840d59706c238c70",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/0/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "fb14c9751c74ee4d2f500bf0b44cf9efdda24e82e374e7a83ef3d55fa5ef1121",
+        "normalizedTextSHA256": "fb14c9751c74ee4d2f500bf0b44cf9efdda24e82e374e7a83ef3d55fa5ef1121",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/1/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "d6902a32c5ba33d30730849607f28123adcb43ef5cd47a64d771d47bc5804d23",
+        "normalizedTextSHA256": "d6902a32c5ba33d30730849607f28123adcb43ef5cd47a64d771d47bc5804d23",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/1/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "aadc7de08723f143cabbfde11732a541f7adf7332ca6e40e637b9d5a8bae818a",
+        "normalizedTextSHA256": "aadc7de08723f143cabbfde11732a541f7adf7332ca6e40e637b9d5a8bae818a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/2/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "a09b29b0f4a752209e9c43c53c9a590d3be41a114b42fd18b0fdf7c06e2ac9f0",
+        "normalizedTextSHA256": "a09b29b0f4a752209e9c43c53c9a590d3be41a114b42fd18b0fdf7c06e2ac9f0",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/2/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "21d05e80da20e6336d085dd2f599aa708ad06a7554071fe829e0025cfdacb15a",
+        "normalizedTextSHA256": "21d05e80da20e6336d085dd2f599aa708ad06a7554071fe829e0025cfdacb15a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/teachingRounds/3/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-M05-L06-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "19c6eaa4e4cf8798570b84dd202260453533fd7beaf0f5e4eb9636ab7128b0d8",
+        "normalizedTextSHA256": "19c6eaa4e4cf8798570b84dd202260453533fd7beaf0f5e4eb9636ab7128b0d8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/teachingRounds/0/actualTeachingText",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-M01-L07-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "573c421574fa2dc8ce3d5096ea8621ed552df8c28eba5a3d9c5de15ec900b9de",
+        "normalizedTextSHA256": "573c421574fa2dc8ce3d5096ea8621ed552df8c28eba5a3d9c5de15ec900b9de",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/teachingRounds/0/teacherKey",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-M01-L07-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "1b63c71d074ecca241907078baf6164825a9d55fa5b85ce97fdb3cec281aa94a",
+        "normalizedTextSHA256": "1b63c71d074ecca241907078baf6164825a9d55fa5b85ce97fdb3cec281aa94a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/extraCleanTasks/0/teacherAnswer",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-M01-L07-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "d1c16f5e7fefed577c687d7e926bbc83603d1acac5f72b0906308b3a075962ba",
+        "normalizedTextSHA256": "d1c16f5e7fefed577c687d7e926bbc83603d1acac5f72b0906308b3a075962ba",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/0/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-M01-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "207398a1970e61525e89f6ff44cd37204873f943c9f91357646cfc4cc904c0d5",
+        "normalizedTextSHA256": "207398a1970e61525e89f6ff44cd37204873f943c9f91357646cfc4cc904c0d5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/0/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-M01-L06-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "d3a2106331af06c6930b2aea102eab9082f12beca3de8b9439c8639b4bc91123",
+        "normalizedTextSHA256": "d3a2106331af06c6930b2aea102eab9082f12beca3de8b9439c8639b4bc91123",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/1/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-M01-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "efa33935c6debe5fe5b7953ce70891bf6bc1f3ae07203ece2877d461c0e678c0",
+        "normalizedTextSHA256": "efa33935c6debe5fe5b7953ce70891bf6bc1f3ae07203ece2877d461c0e678c0",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/2/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-M01-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "6c01319a46729495ab0841186356ef63aff7fdaabccd55f9e07368b472726a05",
+        "normalizedTextSHA256": "6c01319a46729495ab0841186356ef63aff7fdaabccd55f9e07368b472726a05",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/3/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-M01-L06-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "79b0340868a6940aca61436ff22a35bc14abd34a9052c9bd742a27527377cdb5",
+        "normalizedTextSHA256": "79b0340868a6940aca61436ff22a35bc14abd34a9052c9bd742a27527377cdb5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/3/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-M01-L06-TEACH-04::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "482c3583de59100fc8e2e068430c5b23ac43c44ca231cf16ee0e88cb57e05975",
+        "normalizedTextSHA256": "482c3583de59100fc8e2e068430c5b23ac43c44ca231cf16ee0e88cb57e05975",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/0/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "d61fe07d298bfa9ad3fe6619a688afab8ee0f3bc12c893c9bc58bc4f039fbe84",
+        "normalizedTextSHA256": "d61fe07d298bfa9ad3fe6619a688afab8ee0f3bc12c893c9bc58bc4f039fbe84",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/0/teacherKey",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "ebbdb218710db1d656d1879d9188af4510f518bb308f294164483ae7d3820d87",
+        "normalizedTextSHA256": "ebbdb218710db1d656d1879d9188af4510f518bb308f294164483ae7d3820d87",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/1/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "7ecffff50e273accb29db740c25e2846f196519f4a1ac5003a898783ee5113c0",
+        "normalizedTextSHA256": "7ecffff50e273accb29db740c25e2846f196519f4a1ac5003a898783ee5113c0",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/1/teacherKey",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "0a9847bc3cb025053a7ec11e58a98e6e1c0a804178fe4dfc5dac654c14b758e7",
+        "normalizedTextSHA256": "0a9847bc3cb025053a7ec11e58a98e6e1c0a804178fe4dfc5dac654c14b758e7",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/2/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+        "normalizedTextSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/2/teacherKey",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "60d03f8fc114359ccfab1e7ef5237c39c0b79800e9210d61dfed3d79ffb2d339",
+        "normalizedTextSHA256": "60d03f8fc114359ccfab1e7ef5237c39c0b79800e9210d61dfed3d79ffb2d339",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/teachingRounds/3/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L04-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "fe20a6d6efdb36298cc6f5c96a5b93167648f6f07e7cbb1b8e7095f47808375a",
+        "normalizedTextSHA256": "fe20a6d6efdb36298cc6f5c96a5b93167648f6f07e7cbb1b8e7095f47808375a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/0/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "8b839518728c3c845872903d93333f6be02ef83d811a9fba173302c173db6a78",
+        "normalizedTextSHA256": "8b839518728c3c845872903d93333f6be02ef83d811a9fba173302c173db6a78",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/0/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "1517d2549513dcf06b3a7d966bf6efee92645dfeaf45344f2a2cb43157b7b540",
+        "normalizedTextSHA256": "1517d2549513dcf06b3a7d966bf6efee92645dfeaf45344f2a2cb43157b7b540",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/1/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "c1073ed923b1dba27e0019043503f4b05fd901b33a5ce4a65b30dc56d7385e10",
+        "normalizedTextSHA256": "c1073ed923b1dba27e0019043503f4b05fd901b33a5ce4a65b30dc56d7385e10",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/1/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "3d06ca68062160ba14ea67a0cb214a634f4b5cf5bf43e3daa07b245f2d282593",
+        "normalizedTextSHA256": "3d06ca68062160ba14ea67a0cb214a634f4b5cf5bf43e3daa07b245f2d282593",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/2/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "c1dcde483ba2dd96634525b6c299cdf1070145835acbb8ae72cbe1b24a3c25e8",
+        "normalizedTextSHA256": "c1dcde483ba2dd96634525b6c299cdf1070145835acbb8ae72cbe1b24a3c25e8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/2/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "b52439af6b3bee391c6158b82678794568085f9acf10d0d09c94478c81e66ab2",
+        "normalizedTextSHA256": "b52439af6b3bee391c6158b82678794568085f9acf10d0d09c94478c81e66ab2",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/teachingRounds/3/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "27234f3c1a4249758c97a8b06d143b0168c00773fba23668957b28c4d4a53b46",
+        "normalizedTextSHA256": "27234f3c1a4249758c97a8b06d143b0168c00773fba23668957b28c4d4a53b46",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/33/teachingRounds/0/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "e3b8292be727c71263561d74df4f79b2bea01ceb701393d513a74e1ad2d01773",
+        "normalizedTextSHA256": "e3b8292be727c71263561d74df4f79b2bea01ceb701393d513a74e1ad2d01773",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/33/teachingRounds/1/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "89648481e680c01f19fba98cea8e143d1eb49ceacc0b0e04aee5adc0c939258a",
+        "normalizedTextSHA256": "89648481e680c01f19fba98cea8e143d1eb49ceacc0b0e04aee5adc0c939258a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/33/teachingRounds/2/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "dec6b2a3ec76de9af940010a81028d3f6058791e59505682df9458f610f097a2",
+        "normalizedTextSHA256": "dec6b2a3ec76de9af940010a81028d3f6058791e59505682df9458f610f097a2",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/0/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "70ae1695796fea73657136e43488633ec31bfad52e18af4c6ee39c0877998ad9",
+        "normalizedTextSHA256": "70ae1695796fea73657136e43488633ec31bfad52e18af4c6ee39c0877998ad9",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/0/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "166307b277570792d10f74aab632faedffc1a33232a3935689554fcdb483938d",
+        "normalizedTextSHA256": "166307b277570792d10f74aab632faedffc1a33232a3935689554fcdb483938d",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/1/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "e97dd055c8a2222b7be91372e4c129e5933c047695a6572c5704f17afcdd7074",
+        "normalizedTextSHA256": "e97dd055c8a2222b7be91372e4c129e5933c047695a6572c5704f17afcdd7074",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/1/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "ea139bac610c69d19b3bcc713e7c5a87ad49e14107982a9684dbfafc1bbd65b3",
+        "normalizedTextSHA256": "ea139bac610c69d19b3bcc713e7c5a87ad49e14107982a9684dbfafc1bbd65b3",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/2/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "c529f3a2d7a9a406af4ee1600be11dea05c539bddf62247e65e62a3470b939d6",
+        "normalizedTextSHA256": "c529f3a2d7a9a406af4ee1600be11dea05c539bddf62247e65e62a3470b939d6",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/2/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "cd5342220f31284e02cfc739ce5c8f62c29545ccb2f9d6b96a0b9adc80ba0b15",
+        "normalizedTextSHA256": "cd5342220f31284e02cfc739ce5c8f62c29545ccb2f9d6b96a0b9adc80ba0b15",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/3/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "037a41e7a1980fa4f37b76993e066b2915df0a86fac2341a9916ca557b1afb86",
+        "normalizedTextSHA256": "037a41e7a1980fa4f37b76993e066b2915df0a86fac2341a9916ca557b1afb86",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/teachingRounds/3/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A03-L02-TEACH-04::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "cb9efbbed227faf64296daca484a38827a6f1de4a506cf23c6e1b21c7bf96b7c",
+        "normalizedTextSHA256": "cb9efbbed227faf64296daca484a38827a6f1de4a506cf23c6e1b21c7bf96b7c",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/teachingRounds/0/actualTeachingText",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A03-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "f8f5906b29cd9e3ff0ee25960947a1a1b0a1718c13b943820504ce5398b2c0d5",
+        "normalizedTextSHA256": "f8f5906b29cd9e3ff0ee25960947a1a1b0a1718c13b943820504ce5398b2c0d5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/teachingRounds/0/teacherKey",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A03-L03-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "3ec037472f37b816ebec601ac78fdd5cd499995bead5ce06df87bae035eacf53",
+        "normalizedTextSHA256": "3ec037472f37b816ebec601ac78fdd5cd499995bead5ce06df87bae035eacf53",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/0/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "398f88af64e95e78404cad87bda4292fb2b8a6791ab5f277d53bc6637f5457be",
+        "normalizedTextSHA256": "2f0d18b1ef657d401bed5e0f7313e259ac941bca234cc1cc165d06c955fe453f",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/0/teacherKey",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "3b522eb2baf7d1a24a59391e149ae88b88de4f749391e119f94c4a52244ce359",
+        "normalizedTextSHA256": "3b522eb2baf7d1a24a59391e149ae88b88de4f749391e119f94c4a52244ce359",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/1/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "ba06aaf1aa56ec6ce5de7714e6a24b0e6f967c20f1709a10b972bced5e45620b",
+        "normalizedTextSHA256": "ba06aaf1aa56ec6ce5de7714e6a24b0e6f967c20f1709a10b972bced5e45620b",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/1/teacherKey",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "50292aca697e68bbee7db9f9f1b20bab637423f1691cfd6e3a30ccf14a2927e6",
+        "normalizedTextSHA256": "50292aca697e68bbee7db9f9f1b20bab637423f1691cfd6e3a30ccf14a2927e6",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/2/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "bc208c65188075761bbb36c929fdca031576047bb27f762b9cb94bebb05379ac",
+        "normalizedTextSHA256": "bc208c65188075761bbb36c929fdca031576047bb27f762b9cb94bebb05379ac",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/2/teacherKey",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "7b51db0f9c892a7b22f9bf9520be5e1876a8a2786efa7c08509fd4b2380325e8",
+        "normalizedTextSHA256": "7b51db0f9c892a7b22f9bf9520be5e1876a8a2786efa7c08509fd4b2380325e8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/3/actualTeachingText",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "6e0f334368be81bd2ea3ccc086127a1bf820f6e4c2bf0e4b2ee64863f2e040f8",
+        "normalizedTextSHA256": "6e0f334368be81bd2ea3ccc086127a1bf820f6e4c2bf0e4b2ee64863f2e040f8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/teachingRounds/3/teacherKey",
+        "days": [
+          4
+        ],
+        "materials": [
+          "R5-W-A01-L05-TEACH-04::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "dd1ce87da921d01a53c4581e8f393c7ae1c1241759c2c1b837a651e3e68a331e",
+        "normalizedTextSHA256": "dd1ce87da921d01a53c4581e8f393c7ae1c1241759c2c1b837a651e3e68a331e",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/teachingRounds/0/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "a14da2e91912a95fdf0a4bb9a26f250a5789f8fa2b12fa318caf416de171428f",
+        "normalizedTextSHA256": "a14da2e91912a95fdf0a4bb9a26f250a5789f8fa2b12fa318caf416de171428f",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/teachingRounds/0/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L04-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "878ef8e159cf3c3091ab0d85b7c458598972e5896c63d2f0a2ff2afaa1fc4e9a",
+        "normalizedTextSHA256": "878ef8e159cf3c3091ab0d85b7c458598972e5896c63d2f0a2ff2afaa1fc4e9a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/teachingRounds/1/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "be95a457893ec2dc82d273cb1f2ff8d7e389589cc70b652aa69e986b83bb21e5",
+        "normalizedTextSHA256": "be95a457893ec2dc82d273cb1f2ff8d7e389589cc70b652aa69e986b83bb21e5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/teachingRounds/1/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L04-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "f17380b4777ccee1b80cc9ac26cc29aa7045293a55689c000c370bdfc86504a2",
+        "normalizedTextSHA256": "f17380b4777ccee1b80cc9ac26cc29aa7045293a55689c000c370bdfc86504a2",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/teachingRounds/2/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "68075e8fd14d954a6f47a9da9389b9f39d16575dd0efba3fafaee85f4f12f19e",
+        "normalizedTextSHA256": "68075e8fd14d954a6f47a9da9389b9f39d16575dd0efba3fafaee85f4f12f19e",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/teachingRounds/3/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A02-L04-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "c23ce11f2d05c84a24187981d094b1b2eeb74fe294247634ea710257a203f756",
+        "normalizedTextSHA256": "c23ce11f2d05c84a24187981d094b1b2eeb74fe294247634ea710257a203f756",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/0/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "40a64337569d717c4aafbb0931ccc5cd93c429ce4f626b8afc89dc7d539a5a24",
+        "normalizedTextSHA256": "bf2672a6c4c622114dc6ccc4c8ea19fde43d15e6aa2c63ec64fcc32e43ddb407",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/0/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "00ceaaed950ef305290538be5f6383b4a3a341836cba5e51c17f463e4aee1f85",
+        "normalizedTextSHA256": "00ceaaed950ef305290538be5f6383b4a3a341836cba5e51c17f463e4aee1f85",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/1/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "9bf4b52a3b2fb01475b8dfc5281049a36b42417e0fb4dd38aa3d56633707d648",
+        "normalizedTextSHA256": "9bf4b52a3b2fb01475b8dfc5281049a36b42417e0fb4dd38aa3d56633707d648",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/1/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "d708a7758cb802961b64ad200d5b783b17946f5a2d45af96d2bbde4d4499fde9",
+        "normalizedTextSHA256": "d708a7758cb802961b64ad200d5b783b17946f5a2d45af96d2bbde4d4499fde9",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/2/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "b757ffc8b14fe82833a28a06575a40a6a731af8ade3faa31baad4257e893ee69",
+        "normalizedTextSHA256": "ff4a5060ddb21ed52984957ed35422634fc29af1c435efbec60a4b397df30456",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/2/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "589e57fb2822d5132d037990cf3cdc870bf4d4382d68ae007040793cdfebdf6a",
+        "normalizedTextSHA256": "589e57fb2822d5132d037990cf3cdc870bf4d4382d68ae007040793cdfebdf6a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/3/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "e9665f07c11a99a33799342b3b106d732499639e0705c6440df1089e93b88c75",
+        "normalizedTextSHA256": "e9665f07c11a99a33799342b3b106d732499639e0705c6440df1089e93b88c75",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/teachingRounds/3/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A04-L07-TEACH-04::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "9f929dfead8bce515411e6c7263464758b2b398c17b6c925a519e505ac38f4e9",
+        "normalizedTextSHA256": "9f929dfead8bce515411e6c7263464758b2b398c17b6c925a519e505ac38f4e9",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/0/actualTeachingText",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "b8b14fe2bde070edca5062f450dd09a4222041f4a99f72fb16c8edbbbfe532b5",
+        "normalizedTextSHA256": "b8b14fe2bde070edca5062f450dd09a4222041f4a99f72fb16c8edbbbfe532b5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/0/teacherKey",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "347944ce1fec1b512a8974be3c8e736c8cdf9801503e743777b49972eaea6ebd",
+        "normalizedTextSHA256": "347944ce1fec1b512a8974be3c8e736c8cdf9801503e743777b49972eaea6ebd",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/1/actualTeachingText",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "28f8ed34c9168941313543c710c94c88d9c5112088ccac3bd09aca04b2733d41",
+        "normalizedTextSHA256": "28f8ed34c9168941313543c710c94c88d9c5112088ccac3bd09aca04b2733d41",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/1/teacherKey",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "06a34761f797e87b330b40a06e27202b05627e3a4572057ef1bd8f52756e0bf6",
+        "normalizedTextSHA256": "06a34761f797e87b330b40a06e27202b05627e3a4572057ef1bd8f52756e0bf6",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/2/actualTeachingText",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "8292669528d607a70aa13c99ab82584f27257e8d44a0034668f2de31ebe7dce3",
+        "normalizedTextSHA256": "8292669528d607a70aa13c99ab82584f27257e8d44a0034668f2de31ebe7dce3",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/2/teacherKey",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "89fa6db2219af9987b738f67c481a079990a37275710c811a2327774a1540f12",
+        "normalizedTextSHA256": "89fa6db2219af9987b738f67c481a079990a37275710c811a2327774a1540f12",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/3/actualTeachingText",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "60254aad9e7229f35d58c68be8c889ed2f2346839f99f73024f09bb07f7cc675",
+        "normalizedTextSHA256": "60254aad9e7229f35d58c68be8c889ed2f2346839f99f73024f09bb07f7cc675",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/teachingRounds/3/teacherKey",
+        "days": [
+          6
+        ],
+        "materials": [
+          "R5-W-A04-L02-TEACH-04::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "96753d9adb710dda477d05034b1ee2f6893fcc093d7ca00d3110725c6a295857",
+        "normalizedTextSHA256": "96753d9adb710dda477d05034b1ee2f6893fcc093d7ca00d3110725c6a295857",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/0/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "8c4e7b868eebb80d879d70e2c0c2a0d25b4c0f8834b50154f6b28a35f3707e5a",
+        "normalizedTextSHA256": "8c4e7b868eebb80d879d70e2c0c2a0d25b4c0f8834b50154f6b28a35f3707e5a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/0/teacherKey",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "79f992bca3eb8b7cbda307f4a4231ca5c119c523612bffcba8023c272918059f",
+        "normalizedTextSHA256": "79f992bca3eb8b7cbda307f4a4231ca5c119c523612bffcba8023c272918059f",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/1/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "2de4c9b588cbfbd5664826594c84eedf86a570ebe0747525740d59aa244c35bc",
+        "normalizedTextSHA256": "2de4c9b588cbfbd5664826594c84eedf86a570ebe0747525740d59aa244c35bc",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/1/teacherKey",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "2e4cf520d5f94b1de0e9beb005823eedc7b5098187cd4e091d990d0fd30e363e",
+        "normalizedTextSHA256": "2e4cf520d5f94b1de0e9beb005823eedc7b5098187cd4e091d990d0fd30e363e",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/2/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "87cdd887d0757090b0eb6d90bd4c6448967aff65d38a63f2502dc2900054a7e2",
+        "normalizedTextSHA256": "87cdd887d0757090b0eb6d90bd4c6448967aff65d38a63f2502dc2900054a7e2",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/2/teacherKey",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "8bc485cde68aac926dfda4075bcc33d97a0a6fe8d85249dd5e47d810db200c80",
+        "normalizedTextSHA256": "8bc485cde68aac926dfda4075bcc33d97a0a6fe8d85249dd5e47d810db200c80",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/teachingRounds/3/actualTeachingText",
+        "days": [
+          2
+        ],
+        "materials": [
+          "R5-W-A01-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "5c7d1ac001d6874062d8799040ebbbf2bc8b28c7c981dddce2b2d30169d4cc37",
+        "normalizedTextSHA256": "5c7d1ac001d6874062d8799040ebbbf2bc8b28c7c981dddce2b2d30169d4cc37",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/teachingRounds/2/actualTeachingText",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A04-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "5686697ab9dcb6cabdcb7d6bcb0f825d7e3310d5acd81bf8b1945e508b149154",
+        "normalizedTextSHA256": "5686697ab9dcb6cabdcb7d6bcb0f825d7e3310d5acd81bf8b1945e508b149154",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/teachingRounds/2/teacherKey",
+        "days": [
+          3
+        ],
+        "materials": [
+          "R5-W-A04-L01-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "faf92ad41b0f6775ac42c926c4e7475048571acf8ae8241b8091ea03c0ab3381",
+        "normalizedTextSHA256": "faf92ad41b0f6775ac42c926c4e7475048571acf8ae8241b8091ea03c0ab3381",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/0/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "d1564d726b492aa43f79665ec9865bffe49748ff7eefbda01ca783965b9d6ed8",
+        "normalizedTextSHA256": "d1564d726b492aa43f79665ec9865bffe49748ff7eefbda01ca783965b9d6ed8",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/0/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "bc8f0b7f2307cce6b2bdc2aaa7ad6f1bd43699f41ffb08eac18cac5d3f6c9197",
+        "normalizedTextSHA256": "bc8f0b7f2307cce6b2bdc2aaa7ad6f1bd43699f41ffb08eac18cac5d3f6c9197",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/1/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "e603209e081b4be2631594b613c53b13906037f90be6046a609d700db1dcb564",
+        "normalizedTextSHA256": "e603209e081b4be2631594b613c53b13906037f90be6046a609d700db1dcb564",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/1/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "bc1b16f910606691729e46d271ce5b899fc8b84789470f46f156fefde8e245ba",
+        "normalizedTextSHA256": "bc1b16f910606691729e46d271ce5b899fc8b84789470f46f156fefde8e245ba",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/2/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "287338c997c607cda87ced3897cad136c107003bc56946591297cbae7d5cbd63",
+        "normalizedTextSHA256": "287338c997c607cda87ced3897cad136c107003bc56946591297cbae7d5cbd63",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/2/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "fd4cf70e9d450da9854e383a735a1b83d1c2933d2412f7f9480c9f228e067547",
+        "normalizedTextSHA256": "fd4cf70e9d450da9854e383a735a1b83d1c2933d2412f7f9480c9f228e067547",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/3/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "57083bc07ff95a4456f8bda090f7dd5ed0666cd7a617f4c9080c9c1260764b5e",
+        "normalizedTextSHA256": "57083bc07ff95a4456f8bda090f7dd5ed0666cd7a617f4c9080c9c1260764b5e",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/4/actualTeachingText",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-05#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "b33c6a9db66d8315bf034664d4470b534e65b60e5cfe4be23b9207d6be3e5079",
+        "normalizedTextSHA256": "b33c6a9db66d8315bf034664d4470b534e65b60e5cfe4be23b9207d6be3e5079",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/4/teacherKey",
+        "days": [
+          5
+        ],
+        "materials": [
+          "R5-W-A02-L02-TEACH-05::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "8939dfd4a80c69d0b69fb8dacec2e6e09c3d7b7e96f2edbcc35df20475ecc9ef",
+        "normalizedTextSHA256": "8939dfd4a80c69d0b69fb8dacec2e6e09c3d7b7e96f2edbcc35df20475ecc9ef",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/0/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "5ee45f8271858c0ffb5429ba2ab038c8ecb08caf3d308a6af804a8959f6040a4",
+        "normalizedTextSHA256": "5ee45f8271858c0ffb5429ba2ab038c8ecb08caf3d308a6af804a8959f6040a4",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/0/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "6e65b6391d17ee7ae268b4b445bd8321e51e24ca6181fa967f112fda364dd295",
+        "normalizedTextSHA256": "6e65b6391d17ee7ae268b4b445bd8321e51e24ca6181fa967f112fda364dd295",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/1/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "31fce2946cc3866b769dbf877a458735a62a3b512e69443ccb989dc521b3d5a0",
+        "normalizedTextSHA256": "31fce2946cc3866b769dbf877a458735a62a3b512e69443ccb989dc521b3d5a0",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/1/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "cdc15c9824de94a4f880a445b29473ed3c35d8daf5cba53ce0df119a952ec5e5",
+        "normalizedTextSHA256": "cdc15c9824de94a4f880a445b29473ed3c35d8daf5cba53ce0df119a952ec5e5",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/2/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "55359d3d1b11468ca43350367022e9e4009f4b31eef4e011a80c03a6f6b300b1",
+        "normalizedTextSHA256": "55359d3d1b11468ca43350367022e9e4009f4b31eef4e011a80c03a6f6b300b1",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/2/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "d7c7da6ba5a0521cf0dffd1e7391670c0c6cd45ec02a7710b6d467a8afb7e069",
+        "normalizedTextSHA256": "d7c7da6ba5a0521cf0dffd1e7391670c0c6cd45ec02a7710b6d467a8afb7e069",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/3/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "4929a63f24cc2c2aca0f9094dd61c3fe680ebefd626b37c031b6cb6ac1c41527",
+        "normalizedTextSHA256": "4929a63f24cc2c2aca0f9094dd61c3fe680ebefd626b37c031b6cb6ac1c41527",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/teachingRounds/3/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L06-TEACH-04::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "38ffa16374f9f73e891fe1a9f1c035772f58686475478750d014391a434c9987",
+        "normalizedTextSHA256": "38ffa16374f9f73e891fe1a9f1c035772f58686475478750d014391a434c9987",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/0/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "a618e6f5c2570f6feb3da23302b05aa14184020308cbb4d92abe09b5cea22b20",
+        "normalizedTextSHA256": "a618e6f5c2570f6feb3da23302b05aa14184020308cbb4d92abe09b5cea22b20",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/0/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-01::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "1d6ee4322bcde342cb7a98ec2dfb6e0aed59a864f7430c0755b35d27c79223c2",
+        "normalizedTextSHA256": "1d6ee4322bcde342cb7a98ec2dfb6e0aed59a864f7430c0755b35d27c79223c2",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/1/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "5f75b1ffa2d8136118bc16d0ccb5dd2d0b8f2b89e199f5cb622275ff676a0830",
+        "normalizedTextSHA256": "5f75b1ffa2d8136118bc16d0ccb5dd2d0b8f2b89e199f5cb622275ff676a0830",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/1/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-02::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "ddf2d2ee6d8eeea66d69be890f4dbc8047b1e333481e941c47714dc4d3357932",
+        "normalizedTextSHA256": "ddf2d2ee6d8eeea66d69be890f4dbc8047b1e333481e941c47714dc4d3357932",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/2/actualTeachingText",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        "roles": [
+          "teacher-guided-goal"
+        ],
+        "valueSHA256": "484b6d326365708479969fae0ff661491e5a4345cc997c6f18d070605dbda9b7",
+        "normalizedTextSHA256": "484b6d326365708479969fae0ff661491e5a4345cc997c6f18d070605dbda9b7",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/teachingRounds/2/teacherKey",
+        "days": [
+          7
+        ],
+        "materials": [
+          "R5-W-A03-L07-TEACH-03::guided-task-answer"
+        ],
+        "roles": [
+          "guided-task-answer"
+        ],
+        "valueSHA256": "1b02c0db47b1ae7f2758e39309ca73c690522a47726fcaaaec9646170ec34f22",
+        "normalizedTextSHA256": "1b02c0db47b1ae7f2758e39309ca73c690522a47726fcaaaec9646170ec34f22",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/2/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A03-L03#UNIQUE-BOUNDARIES#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "598ff9dac2a24f35c94a3a93e7ac2a24f2c7bb60268485fa375848bbb9079cef",
+        "normalizedTextSHA256": "598ff9dac2a24f35c94a3a93e7ac2a24f2c7bb60268485fa375848bbb9079cef",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/1/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A03-L03#UNIQUE-FIXED#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "b1bcb0619e5301e800f2e0fdc15e2518decd9f32101ebeb1f135d0ebc18eae5c",
+        "normalizedTextSHA256": "b1bcb0619e5301e800f2e0fdc15e2518decd9f32101ebeb1f135d0ebc18eae5c",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/0/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A03-L03#UNIQUE-FLOAT#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "dfb7eb6cb15d7fdf00736489ba0d375c161465ddcdd3347939ef0e0870ab573e",
+        "normalizedTextSHA256": "dfb7eb6cb15d7fdf00736489ba0d375c161465ddcdd3347939ef0e0870ab573e",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/2/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#UNIQUE-RECIPROCAL-OPTIMUM#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "ef62d179127abdb7693eb295cb21781c3f1f0b587a3c65acd749bc3ed64e99b0",
+        "normalizedTextSHA256": "ef62d179127abdb7693eb295cb21781c3f1f0b587a3c65acd749bc3ed64e99b0",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/3/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#UNIQUE-RECIPROCAL-WAGE#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "c99f3c4036b33a620d037d3ff23ce11b46a6eb95ad8600347cd8ff037ad00866",
+        "normalizedTextSHA256": "c99f3c4036b33a620d037d3ff23ce11b46a6eb95ad8600347cd8ff037ad00866",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/0/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#UNIQUE-ROOT-UTILITY-OPTIMUM#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "84286803efcf486379741e2df12b71737003b20a65002db7b4192f43b8f7ab48",
+        "normalizedTextSHA256": "84286803efcf486379741e2df12b71737003b20a65002db7b4192f43b8f7ab48",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/1/text",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#UNIQUE-ROOT-UTILITY-WAGE#EXPLAIN::teacher"
+        ],
+        "roles": [
+          "teacher-goal"
+        ],
+        "valueSHA256": "8d7d57cdf91d605f538d638f081dbe8032422750b8301fbdccf136d9606e89c7",
+        "normalizedTextSHA256": "8d7d57cdf91d605f538d638f081dbe8032422750b8301fbdccf136d9606e89c7",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/0/teacherChecks/2/teacherAfterAnswerSummary",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "6ba66647cd061dcf37fa242840187ad92511dab53312b0025a7fffe948ad4ddd",
+        "normalizedTextSHA256": "679acdc2f8e7e3eade0641ca881f12e5fa55a20cd7757094d2c389f59ab4ab0a",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/teacherAfterAnswerSummary",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-2022-POS-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "308e2b9a3d928a07f39b6194065e35055c4cc81001cb863baf16ecc5fc8d3c15",
+        "normalizedTextSHA256": "d0908b6c46a43ee67c961cfd3b4e6528737a385f59fef2f497401224c531b4a1",
+        "coverage": "本轮按当前实际材料逐段内容精读：题面/条件、因果链、证明桥、原输出、核答与小结、学生/教师分界及显示"
+      }
+    ],
+    "canonicalMirrorExactByteMappings": [
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/2/teacherChecks/0/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "8281051b6c192063d710f563417417c1d5dd6919311e81d65c44d224b86fbd41",
+        "normalizedTextSHA256": "8281051b6c192063d710f563417417c1d5dd6919311e81d65c44d224b86fbd41",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2022-micro-4:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/2/teacherChecks/1/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "f26462ce54f3fffebfa18febdf0cf44c963fe07b136eed0b73987aeca6a06339",
+        "normalizedTextSHA256": "f26462ce54f3fffebfa18febdf0cf44c963fe07b136eed0b73987aeca6a06339",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2022-micro-4:scope-3/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L01#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "f4354df03d37232f94531d6bbf19917cfffb33f02ed3c2b379722344a5be4e46",
+        "normalizedTextSHA256": "f4354df03d37232f94531d6bbf19917cfffb33f02ed3c2b379722344a5be4e46",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2020-macro-1:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L01#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "72ddd2961242a9a30ea5b11d313858541c796618407659ba982c694d510586b3",
+        "normalizedTextSHA256": "72ddd2961242a9a30ea5b11d313858541c796618407659ba982c694d510586b3",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2020-macro-1:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/32/formalCompleteBaseline/teacherChecks/2/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L01#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "ebfc42fd3589036202ebf90710e183f90f6a1a37fb6b046aafde28a56bba4067",
+        "normalizedTextSHA256": "ebfc42fd3589036202ebf90710e183f90f6a1a37fb6b046aafde28a56bba4067",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2026-macro-2:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          5
+        ],
+        "materials": [
+          "TEACH:W-A02-L02#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "926b0709b4ca45e94850570d57bab6a3df79628162754fae8baa92e5815f841d",
+        "normalizedTextSHA256": "926b0709b4ca45e94850570d57bab6a3df79628162754fae8baa92e5815f841d",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2025-macro-2:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+        "days": [
+          5
+        ],
+        "materials": [
+          "TEACH:W-A02-L02#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "9563ef7e8ce1855b6f9f4893ed4bf99bbe00fb611919ba5e598df754a9de52cd",
+        "normalizedTextSHA256": "9563ef7e8ce1855b6f9f4893ed4bf99bbe00fb611919ba5e598df754a9de52cd",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2026-macro-2:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/33/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L05#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "6f7d2fff599755f8e7f80eab50bb0843582f6e7dd0a743a14cf7603d0ca73562",
+        "normalizedTextSHA256": "6f7d2fff599755f8e7f80eab50bb0843582f6e7dd0a743a14cf7603d0ca73562",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2020-macro-1:scope-3/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A03-L02#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "ed06cde108254ee985f455217bcd41a388b7cca7dd4aa5e55d473f5b7dd49016",
+        "normalizedTextSHA256": "ed06cde108254ee985f455217bcd41a388b7cca7dd4aa5e55d473f5b7dd49016",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2020-macro-2:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L04#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "822aaed42d48a9babfc03c3ff39a3228d14e60222d8cb3f42349e3b255426d31",
+        "normalizedTextSHA256": "822aaed42d48a9babfc03c3ff39a3228d14e60222d8cb3f42349e3b255426d31",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-2:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/38/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A02-L04#R5-FULL-CHECK::joint-all-output-answer"
+        ],
+        "roles": [
+          "joint-all-output-answer"
+        ],
+        "valueSHA256": "f6faa6fd3dbb113b8bf7ca52af9ff6feb69dcc55f81dfd6abb8a5defbe6a7773",
+        "normalizedTextSHA256": "f6faa6fd3dbb113b8bf7ca52af9ff6feb69dcc55f81dfd6abb8a5defbe6a7773",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-2:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/answerMarkdown",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A03-L03#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "64107f5fbf22989cfef161141edcb130b16eb3c07e9f3a0c5c56ae3cbd93a222",
+        "normalizedTextSHA256": "64107f5fbf22989cfef161141edcb130b16eb3c07e9f3a0c5c56ae3cbd93a222",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2020-macro-2:scope-3/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-A01-L05#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "4783c5672db256b94b3ac94b1b09b6b7adebcf10c300f7fe425a6311539abb6d",
+        "normalizedTextSHA256": "4783c5672db256b94b3ac94b1b09b6b7adebcf10c300f7fe425a6311539abb6d",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-1:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-A01-L05#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "3af934b8326fdd7d431b54b98d641d1a189375b91517a9ca7c1d04f2feba8c28",
+        "normalizedTextSHA256": "3af934b8326fdd7d431b54b98d641d1a189375b91517a9ca7c1d04f2feba8c28",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-1:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/37/formalCompleteBaseline/teacherChecks/2/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-A01-L05#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "c58ef0fe530c02bd1242e3d8002f51f69056874e835f3b0e8db27521f0dca8c4",
+        "normalizedTextSHA256": "c58ef0fe530c02bd1242e3d8002f51f69056874e835f3b0e8db27521f0dca8c4",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-1:scope-3/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/49/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-A03-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "2329741319b9c9e670f3c268ee7a038ea410a39eff293d5d4127ee024e17afbf",
+        "normalizedTextSHA256": "2329741319b9c9e670f3c268ee7a038ea410a39eff293d5d4127ee024e17afbf",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2025-macro-3:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/53/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-A03-L07#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "c46175ab9856758dc054360bce6ad798ac87c1926bb7fcfa619097eb102d6a50",
+        "normalizedTextSHA256": "c46175ab9856758dc054360bce6ad798ac87c1926bb7fcfa619097eb102d6a50",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2026-macro-4:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/39/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          5
+        ],
+        "materials": [
+          "TEACH:W-A04-L07#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "5c02843ad1f18f502354bad5b293e36b6d70f220c138d5ef0eb40a1bacf5752d",
+        "normalizedTextSHA256": "5c02843ad1f18f502354bad5b293e36b6d70f220c138d5ef0eb40a1bacf5752d",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-3:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/42/uniqueOriginalDelivery/originalParts/0/teacherChecks/0/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-A04-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "292d0bda87dcfe74a6986b52ddd09b1fcfc326b1baeb770b23bac96dbf892033",
+        "normalizedTextSHA256": "292d0bda87dcfe74a6986b52ddd09b1fcfc326b1baeb770b23bac96dbf892033",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2022-macro-1:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/40/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A04-L02#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "8b745ca7c94780bac5eb0f9e69daa03cc5d27cdc616452fce6acede81a5118ce",
+        "normalizedTextSHA256": "8b745ca7c94780bac5eb0f9e69daa03cc5d27cdc616452fce6acede81a5118ce",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-4:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/41/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          2
+        ],
+        "materials": [
+          "TEACH:W-A01-L01#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "a67db8590a3e8d6f1ee8d94877c299c99d5ae79d8859d1b7b2b2a46ffe968e8c",
+        "normalizedTextSHA256": "a67db8590a3e8d6f1ee8d94877c299c99d5ae79d8859d1b7b2b2a46ffe968e8c",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-macro-5:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/2/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          3
+        ],
+        "materials": [
+          "TEACH:W-M05-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "4b8350fabd49543238d89090d6698cbc53e7beadbd958ff0924d3f668d2ea98d",
+        "normalizedTextSHA256": "4b8350fabd49543238d89090d6698cbc53e7beadbd958ff0924d3f668d2ea98d",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2018-micro-5:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/answerMarkdown",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "1318968a2dbf8acef9838029aeec3872cb9b31292ed25893b65c086739e0cca4",
+        "normalizedTextSHA256": "1318968a2dbf8acef9838029aeec3872cb9b31292ed25893b65c086739e0cca4",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-micro-5:scope-3/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          7
+        ],
+        "materials": [
+          "TEACH:W-M01-L06#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "dd49e77f78312a73bf789092f19295eb8455008049ee42f28e9c5a36174607e8",
+        "normalizedTextSHA256": "dd49e77f78312a73bf789092f19295eb8455008049ee42f28e9c5a36174607e8",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2024-micro-1:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          2
+        ],
+        "materials": [
+          "TEACH:W-A01-L04#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "e40eea36c13251e7100e9183005f5e174ac18bdad9b1fda054b21a37e9dcaaf1",
+        "normalizedTextSHA256": "e40eea36c13251e7100e9183005f5e174ac18bdad9b1fda054b21a37e9dcaaf1",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2018-macro-4:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/29/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+        "days": [
+          2
+        ],
+        "materials": [
+          "TEACH:W-A01-L04#R5-FULL-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "all-output-answer"
+        ],
+        "valueSHA256": "ab6a62850bd2eae75e25773523604443fa02b7c4b6de631abc7cce580ce6e2ef",
+        "normalizedTextSHA256": "ab6a62850bd2eae75e25773523604443fa02b7c4b6de631abc7cce580ce6e2ef",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2018-macro-4:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/originalParts/0/teacherChecks/0/answerMarkdown",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-A03-L03#R5-FULL-SCOPE2-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "16964ee219ab0b521750bdbacf37158535295106876c65a9f6976bb352d41a4b",
+        "normalizedTextSHA256": "16964ee219ab0b521750bdbacf37158535295106876c65a9f6976bb352d41a4b",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2020-macro-2:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/originalParts/0/teacherChecks/0/answerMarkdown",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "7cb4d0d8eb8b5cf886c6a7d9029a90a705c5dc4bbaa6db14a3067a54f902fa0e",
+        "normalizedTextSHA256": "7cb4d0d8eb8b5cf886c6a7d9029a90a705c5dc4bbaa6db14a3067a54f902fa0e",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-micro-5:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/10/uniqueOriginalDelivery/originalParts/0/teacherChecks/1/answerMarkdown",
+        "days": [
+          6
+        ],
+        "materials": [
+          "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "8f68f587b779ca3b85590f4191b15b2ba8ff4a4cb8b8b2e08318e096eac71af2",
+        "normalizedTextSHA256": "8f68f587b779ca3b85590f4191b15b2ba8ff4a4cb8b8b2e08318e096eac71af2",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2021-micro-5:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/0/teacherChecks/0/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "959b186991cf35064bcbaf9128a538eec99272079dbce5f8cc929c1d44c41977",
+        "normalizedTextSHA256": "959b186991cf35064bcbaf9128a538eec99272079dbce5f8cc929c1d44c41977",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2018-micro-2:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/0/teacherChecks/1/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "f0984abb92a607adc6bf5102d694bbb0f168697858746385587ef90ae1b4d2df",
+        "normalizedTextSHA256": "f0984abb92a607adc6bf5102d694bbb0f168697858746385587ef90ae1b4d2df",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2018-micro-2:scope-2/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/0/teacherChecks/2/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "f5d23184d74aeb5d41eb14788a30a42ce67fa52abb7b5a1bba75523fb9b0275b",
+        "normalizedTextSHA256": "f5d23184d74aeb5d41eb14788a30a42ce67fa52abb7b5a1bba75523fb9b0275b",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2018-micro-2:scope-3/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/answerMarkdown",
+        "days": [
+          4
+        ],
+        "materials": [
+          "TEACH:W-M04-L01#R5-FULL-2022-POS-CHECK::all-output-answer"
+        ],
+        "roles": [
+          "original-answer"
+        ],
+        "valueSHA256": "70273f3d00aa7cce501911c105bcc457c95c388b401395d0a8d3cb4c94b0289c",
+        "normalizedTextSHA256": "70273f3d00aa7cce501911c105bcc457c95c388b401395d0a8d3cb4c94b0289c",
+        "coverage": "同字节映射到canonical；本代理不宣称另做33份全量原问非作者实审",
+        "canonicalFile": "资料/教学备课/规范答卷逐问审定R3.json",
+        "canonicalPointers": [
+          "/answers/index-2022-micro-4:scope-1/answerMarkdown"
+        ],
+        "peer": "/root/feedback_runtime_review"
+      }
+    ],
+    "newExplanationActualSource": "资料/教学备课/R5完整复验/非保护完整基线.json",
+    "commonCoursesActualSources": [
+      "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+      "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json"
+    ],
+    "commonAndMathToolReview": "交/root/feedback_menu独立作者范围精读，本报告不冒充亲读全部共同课/工具；其候选、独审与装后证据由根控合并。",
+    "mathToolActualSources": [
+      "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "资料/教学备课/R5完整复验/首课逐轮发送投影.json"
+    ],
+    "independentOriginalAnswerReview": "交/root/feedback_runtime_review全部41首周canonical实读；本代理33个非保护镜像全部与当前canonical原值精确同文，以上映射给精确R3指针。R3作者改后需同文propagate，不覆盖其新评分要点。",
+    "conditionalRoleAudit": "清单中R11条件深化、T04前置、R10共同回补、R5/R6具体回补由feedback_menu按实际teacher/diagnostic角色区分并报告；不将教师诊断规则误当学生讲解删。",
+    "perFileInventoryCounts": {
+      "资料/教学备课/R5完整复验/保护范围安全基线.json": 3,
+      "资料/教学备课/规范答卷逐问审定R3.json": 11,
+      "资料/教学备课/R5完整复验/非保护完整基线.json": 177,
+      "资料/教学备课/R12现行共同课/微观必要二十二单元.json": 14,
+      "资料/教学备课/R12现行共同课/宏观后续十一单元.json": 9,
+      "资料/教学备课/R12现行共同课/宏观基础十单元.json": 12,
+      "资料/教学备课/R5完整复验/首课逐轮发送投影.json": 12,
+      "资料/教学备课/宏观首教净题面/教师完整核答.json": 1,
+      "资料/教学备课/宏观课内净题面/A0-GUIDE.json": 1,
+      "资料/教学备课/宏观课内净题面/A0-PRICE.json": 1,
+      "资料/教学备课/宏观课内净题面/A0-T4.json": 1,
+      "资料/教学备课/R5完整复验/工具逐段发送投影.json": 54,
+      "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json": 62,
+      "资料/教学备课/宏观课程实施候选.json": 4,
+      "资料/教学备课/R5完整复验/具体回补/W-M02-L06-hx.json": 2,
+      "资料/教学备课/R5完整复验/具体回补/D5-LM.json": 2,
+      "资料/教学备课/R6完整复验/48范围完整任务.json": 2,
+      "资料/教学备课/R10教学接续/共同最早原因补救.json": 4,
+      "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json": 19,
+      "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json": 2
+    },
+    "priorApprovedExactByteReuse": [
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/36/teacherText",
+        "days": [
+          7
+        ],
+        "valueSHA256": "ad4d427004cff0eefc0ccfe6dd0aa67c26669e561af1aa9d0fa1aa746d52d37c",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/38/teacherText",
+        "days": [
+          7
+        ],
+        "valueSHA256": "3918150a7cb267f13f70be6b6049c3edb0b843d37d4dd108ecc69e92c9064857",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/39/teacherText",
+        "days": [
+          7
+        ],
+        "valueSHA256": "6c28f82a6ce10286160611a8d75c308694b002ce64c4d1bcc4243c721b5f8bd5",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+        "days": [
+          5
+        ],
+        "valueSHA256": "926b0709b4ca45e94850570d57bab6a3df79628162754fae8baa92e5815f841d",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+        "days": [
+          5
+        ],
+        "valueSHA256": "9563ef7e8ce1855b6f9f4893ed4bf99bbe00fb611919ba5e598df754a9de52cd",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/规范答卷逐问审定R3.json",
+        "pointer": "/answers/index-2022-macro-4:scope-1/answerMarkdown",
+        "days": [
+          5
+        ],
+        "valueSHA256": "bdf09d19a1b845f987af7a3f670624ecf5a7912c99aa34fc12b59b103cb9e494",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/teachingRounds/0/teacherKey",
+        "days": [
+          6
+        ],
+        "valueSHA256": "3ec037472f37b816ebec601ac78fdd5cd499995bead5ce06df87bae035eacf53",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/2/teacherKey",
+        "days": [
+          5
+        ],
+        "valueSHA256": "fd4cf70e9d450da9854e383a735a1b83d1c2933d2412f7f9480c9f228e067547",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/4/actualTeachingText",
+        "days": [
+          5
+        ],
+        "valueSHA256": "b33c6a9db66d8315bf034664d4470b534e65b60e5cfe4be23b9207d6be3e5079",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/4/teacherKey",
+        "days": [
+          5
+        ],
+        "valueSHA256": "8939dfd4a80c69d0b69fb8dacec2e6e09c3d7b7e96f2edbcc35df20475ecc9ef",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/具体回补/D5-LM.json",
+        "pointer": "/actions/1/content",
+        "days": [
+          5
+        ],
+        "valueSHA256": "31051ae6ee0e49f82084f9fa3094627e11d681e82f04c8c39ce4b7cbeed5e0bc",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/具体回补/D5-LM.json",
+        "pointer": "/actions/4/content",
+        "days": [
+          5
+        ],
+        "valueSHA256": "349e75f12cd382b53fb1af3eca178266abeaec5aed02d0d9b52848d87741d90f",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/2/actualTeachingText",
+        "days": [
+          7
+        ],
+        "valueSHA256": "6c01319a46729495ab0841186356ef63aff7fdaabccd55f9e07368b472726a05",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/0/text",
+        "days": [
+          6
+        ],
+        "valueSHA256": "dfb7eb6cb15d7fdf00736489ba0d375c161465ddcdd3347939ef0e0870ab573e",
+        "approvedPatch": "/workspace/scratch/r15/classroom.final-v2.patch.json",
+        "approvedPatchSHA256": "8108c0476bade916bc70cad03ff83eaad631566c8465713c11eb33c9d74ef8cf",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/teachingRounds/0/actualTeachingText",
+        "days": [
+          6
+        ],
+        "valueSHA256": "f8f5906b29cd9e3ff0ee25960947a1a1b0a1718c13b943820504ce5398b2c0d5",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/1/text",
+        "days": [
+          6
+        ],
+        "valueSHA256": "b1bcb0619e5301e800f2e0fdc15e2518decd9f32101ebeb1f135d0ebc18eae5c",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/2/text",
+        "days": [
+          6
+        ],
+        "valueSHA256": "598ff9dac2a24f35c94a3a93e7ac2a24f2c7bb60268485fa375848bbb9079cef",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/35/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/answerMarkdown",
+        "days": [
+          6
+        ],
+        "valueSHA256": "64107f5fbf22989cfef161141edcb130b16eb3c07e9f3a0c5c56ae3cbd93a222",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/48/teachingRounds/3/actualTeachingText",
+        "days": [
+          5
+        ],
+        "valueSHA256": "57083bc07ff95a4456f8bda090f7dd5ed0666cd7a617f4c9080c9c1260764b5e",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/37/teacherText",
+        "days": [
+          7
+        ],
+        "valueSHA256": "4c3e24492507337c6434d58aac49ab88736861892031453e497c12ef12f58971",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/summaryAfterExchange",
+        "days": [
+          4
+        ],
+        "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/teachingRounds/0/teacherKey",
+        "days": [
+          4
+        ],
+        "valueSHA256": "7f04443c30eeb6ed15ff28af037d905a264f20729626cbc32149a207fb377c4e",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/0/teacherChecks/2/teacherAfterAnswerSummary",
+        "days": [
+          4
+        ],
+        "valueSHA256": "6ba66647cd061dcf37fa242840187ad92511dab53312b0025a7fffe948ad4ddd",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/1/teacherChecks/0/teacherAfterAnswerSummary",
+        "days": [
+          4
+        ],
+        "valueSHA256": "308e2b9a3d928a07f39b6194065e35055c4cc81001cb863baf16ecc5fc8d3c15",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/0/uniqueOriginalDelivery/originalParts/2/teacherChecks/1/teacherAfterAnswerSummary",
+        "days": [
+          4
+        ],
+        "valueSHA256": "c566cfbdc3a3ddcbc3239347a69ab6cbe576f407d28c4e2bec89c2bdd5d58296",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/formalCompleteBaseline/teacherChecks/0/teacherAfterAnswerSummary",
+        "days": [
+          7
+        ],
+        "valueSHA256": "a00f09d917bd2f311ee7a608d30210c0c73ac1dd83bd59144c7e589d9e7ab414",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/summaryAfterExchange",
+        "days": [
+          7
+        ],
+        "valueSHA256": "63b69715fe74f745b3a08b8ca302e08c48ee07d6d79ae545f4016a555cd7b7eb",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/0/teacherKey",
+        "days": [
+          7
+        ],
+        "valueSHA256": "d3a2106331af06c6930b2aea102eab9082f12beca3de8b9439c8639b4bc91123",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/13/teachingRounds/3/teacherKey",
+        "days": [
+          7
+        ],
+        "valueSHA256": "482c3583de59100fc8e2e068430c5b23ac43c44ca231cf16ee0e88cb57e05975",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/36/teacherAnswer",
+        "days": [
+          7
+        ],
+        "valueSHA256": "b79773688505a8105db102ddf634ac3168f0bcc1694adb9e549ab3622b1e7256",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/37/teacherAnswer",
+        "days": [
+          7
+        ],
+        "valueSHA256": "c442d50ebdb796493d28d38812bc2703a4bf11929c103e44b968118b3e34519e",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/38/teacherAnswer",
+        "days": [
+          7
+        ],
+        "valueSHA256": "0aef785a8b573b8fd39e94c25a9b507c25503dcd430fe2c2ee3cc80c3e18055f",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "pointer": "/goals/39/teacherAnswer",
+        "days": [
+          7
+        ],
+        "valueSHA256": "2e393ad3088ef59f02d8d9e11784376513b1cbe4508df82eb9d5920cff5d50a1",
+        "approvedPatch": "/workspace/scratch/r15/finishing.final-v2.patch.json",
+        "approvedPatchSHA256": "2ee710fb0090a4e6e2957fd7aad838b3cd98e2b5bbc3e787b9d3d517957418cb",
+        "status": "仅复用相符字节和原审范围；候选变更端仍另审"
+      }
+    ],
+    "priorReview": "/workspace/scratch/r15/runtime_review/classroom_audit/classroom-sequence-final-review.json"
+  },
+  "findingsAndProposals": [
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/13/teachingRounds/2/actualTeachingText",
+      "days": [
+        7
+      ],
+      "preciseOriginalText": "## 比较四个顶点，交齐三种最优数量\n本段接刚才的凸组合依据，求原问全部最优消费束。\n\n**第1步　代回原效用**\n\\[U(O)=0，\\quad U(A)=16^2=256，\\quad U(B)=3\\times8^2=192，\\quad U(C)=8\\times4^2=128。\\]\n唯一最高顶点为 \\(A\\)。这四个数都是效用，不是花费。\n\n**第2步　核唯一并回题**\n沿上一段，若 \\(\\lambda_A<1\\)，其余低于256的顶点至少有一个正权重，所以\n\\[\\lambda_O0+\\lambda_A256+\\lambda_B192+\\lambda_C128<256。\\]\n故任何非 \\(A\\) 的可行束效用都小于256，唯一最优为\n\\[(x^*,y^*,z^*)=(16,0,0)。\\]\n预算检验 \\(16+2\\times0+4\\times0=16\\)，原效用为256。经济含义：在这组效用和价格下集中买商品 \\(x\\) 最好；不能推广到所有消费者。答卷必须交三个数量，不只写最大效用或“全买第一种”。\n\n平方上界也可作验算。接下来完成原题的完整答卷，三种商品的数量都要写出。",
+      "originalTeacherControlToMove": null,
+      "finding": "同一讲解目标恢复自足题面与中性清单、竖排因果链、凸组合覆盖和唯一性桥；全部原值和原接手保留，核答后五行小结及原教师核答条件不动。",
+      "proposedText": "## 比较四个顶点，交齐三种最优数量\n本段接刚才的凸组合依据，在同一预算内比较原效用，求原问全部最优消费束。\n\n**题目与条件**\n2024原问：\\(U(x,y,z)=x^2+3y^2+8z^2\\)，商品 \\(x,y,z\\) 的价格分别为1、2、4，收入16，求最优选择下三种商品的消费量。采用连续非负数量 \\(x,y,z\\ge0\\)，预算为 \\(x+2y+4z\\le16\\)。\n要交清单：三种最优数量及它们在整个可行域最优的必要理由。最大效用用于证明和回验，不代替三种数量。\n\n**思路**\n收入和价格先限定所有买得起的组合\n↓ 正平方项之和是凸目标，任一可行束可由预算顶点混合表示\n↓ 比较顶点的原效用，得到全域上限\n↓ 再查哪些束真能达到上限，列全数量并回预算核对\n\n**第1步　列顶点并代回原效用**\n非负数量和预算给四个顶点：\n\\[\n\\begin{aligned}\nO&=(0,0,0),& U(O)&=0,\\\\\nA&=(16,0,0),& U(A)&=16^2=256,\\\\\nB&=(0,8,0),& U(B)&=3\\times8^2=192,\\\\\nC&=(0,0,4),& U(C)&=8\\times4^2=128.\n\\end{aligned}\n\\]\n唯一最高顶点是 \\(A\\)。这些是把数量代入原效用得到的效用值，不是花费；还须说明区域内其他束不能超过它。\n\n**第2步　把顶点比较连到全部可行束**\n沿上一段已证的凸性：混合束的效用不高于各束效用按相同比例的加权平均。对任意满足本题预算的束，取\n\\[\n\\lambda_A=\\frac{x}{16},\\quad\n\\lambda_B=\\frac{y}{8},\\quad\n\\lambda_C=\\frac{z}{4},\n\\]\n\\[\n\\lambda_O=1-\\lambda_A-\\lambda_B-\\lambda_C\\ge0.\n\\]\n最后的不等式正来自 \\(x+2y+4z\\le16\\)。四个权重非负、合计1，并重构原束：\n\\[\n(x,y,z)=\\lambda_O O+\\lambda_A A+\\lambda_B B+\\lambda_C C.\n\\]\n其中原点权重保留没花完预算的束。因此记顶点效用的加权平均为 \\(\\bar U\\)，有\n\\[\n\\bar U=256\\lambda_A+192\\lambda_B+128\\lambda_C,\n\\]\n\\[\nU(x,y,z)\\le\\bar U\\le256.\n\\]\n这才把四点计算变成覆盖全域的证明，而不是只算几个点就猜答案。\n\n**第3步　核唯一并回到三种数量**\n若束不是 \\(A\\)，就有 \\(\\lambda_A<1\\)，其余三个权重至少一个严格正。利用权重合计1，\n\\[\n256-\\bar U=256\\lambda_O+64\\lambda_B+128\\lambda_C>0.\n\\]\n所以任何非 \\(A\\) 的可行束效用都严格小于256，唯一最优为\n\\[\n(x^*,y^*,z^*)=(16,0,0).\n\\]\n回验：\\(16+2\\times0+4\\times0=16\\)，三数量非负，代原效用得256。经济含义：在这组效用和价格下集中买商品 \\(x\\) 最好；不能推广到所有消费者。\n\n平方上界也可作验算。接下来完成原题的完整答卷，三种商品的数量都要写出。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/5/segments/2/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/2/teachingRounds/0/actualTeachingText",
+      "days": [
+        3
+      ],
+      "preciseOriginalText": "## 分清买房和租房的对象\n这一段把住房政策放进对应市场，后面才能判断哪条供给或需求变化。承接前面的供给、需求概念。\n\n### 题目与假设\n教学自编住房材料：购房需求包括自住购房与以短期转售为目的的投机购房；家庭可以通过租或买获得居住服务。分析采用向右上方倾斜的短期供给曲线和向右下方倾斜的需求曲线。政府扩大多主体建设及保障性租赁，为符合条件家庭增加租房选择，并抑制短期转售购房需求。未给数值、实施强度或精确弹性；租赁和购买可替代但非完全替代。\n\n本轮求四项政策各先影响的对象与市场，并区分购房价格、租金、投机购房需求和居住服务需求。这是交付清单，不是解题顺序。\n\n### 思路\n家庭需要住处\n↓\n租和买是获得居住服务的不同方式\n↓\n政策先改变房源或家庭选择\n↓\n把改变放回相应市场的供给或需求\n\n### 第1步 给每个市场定对象\n买卖市场交易的是住房资产，纵轴是购房价格；租赁市场交易一定时期的居住服务，纵轴是租金。家庭买房住与租房住，都能满足居住需要。\n\n投机购房指为短期转售升值而购买资产。因此，新增投机购房需求不必对应新增的当期居住服务需要。\n\n### 第2步 逐项找政策先影响谁\n多主体建设若增加可出售房源，先增加买卖市场供给；若增加出租房源，先增加租赁市场供给。房源的用途不同，不能把两项混成同一条供给线。\n\n保障性租赁先增加符合资格家庭可获得的房源；抑制短期转售先减少投资性购房需求。租房条件改善又可能使部分自住家庭由买转租：居住需要仍在，只是实现方式改变。\n\n现在把四项政策分别接回对象。下一轮才在同一市场判断价格和数量；本轮不凭政策名称承诺所有价格下降。讲清后发登记中的本轮接手题，收稿后再核答。",
+      "originalTeacherControlToMove": "讲清后发登记中的本轮接手题，收稿后再核答。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 分清买房和租房的对象\n这一段把住房政策放进对应市场，后面才能判断哪条供给或需求变化。承接前面的供给、需求概念。\n\n### 题目与假设\n教学自编住房材料：购房需求包括自住购房与以短期转售为目的的投机购房；家庭可以通过租或买获得居住服务。分析采用向右上方倾斜的短期供给曲线和向右下方倾斜的需求曲线。政府扩大多主体建设及保障性租赁，为符合条件家庭增加租房选择，并抑制短期转售购房需求。未给数值、实施强度或精确弹性；租赁和购买可替代但非完全替代。\n\n本轮求四项政策各先影响的对象与市场，并区分购房价格、租金、投机购房需求和居住服务需求。这是交付清单，不是解题顺序。\n\n### 思路\n家庭需要住处\n↓\n租和买是获得居住服务的不同方式\n↓\n政策先改变房源或家庭选择\n↓\n把改变放回相应市场的供给或需求\n\n### 第1步 给每个市场定对象\n买卖市场交易的是住房资产，纵轴是购房价格；租赁市场交易一定时期的居住服务，纵轴是租金。家庭买房住与租房住，都能满足居住需要。\n\n投机购房指为短期转售升值而购买资产。因此，新增投机购房需求不必对应新增的当期居住服务需要。\n\n### 第2步 逐项找政策先影响谁\n多主体建设若增加可出售房源，先增加买卖市场供给；若增加出租房源，先增加租赁市场供给。房源的用途不同，不能把两项混成同一条供给线。\n\n保障性租赁先增加符合资格家庭可获得的房源；抑制短期转售先减少投资性购房需求。租房条件改善又可能使部分自住家庭由买转租：居住需要仍在，只是实现方式改变。\n\n现在把四项政策分别接回对象。下一轮才在同一市场判断价格和数量；本轮不凭政策名称承诺所有价格下降。接下来按本轮题目完成作答，再核对。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/29/segments/0/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/2/teachingRounds/1/actualTeachingText",
+      "days": [
+        3
+      ],
+      "preciseOriginalText": "## 用两张图分开读供需变化\n这一段先固定另一条曲线，读懂单独作用，再合并同一市场的两种变化。承接上一轮已分清的买卖与租赁市场。\n\n### 题目与假设\n继续使用上一轮完整自编住房材料。本轮给出两张教师自编数字示意图：第一张只增加供给，第二张只减少需求；两图初始交点均为数量5、价格5。数字只服务读图，不是2018原题的实测数据。\n\n要交清单：两图分别标旧、新交点和固定曲线；解释单独作用；再判断两项同时作用于买卖市场时量价方向。供给上斜、需求下斜；合并时没有其他同时推高价格的变化。\n\n### 思路\n先固定一个市场和另一条曲线\n↓\n同一价格下可供或愿购数量改变\n↓\n读新交点的价格与数量\n↓\n比较两种作用同向还是反向\n\n### 第1步 读供给增加\n看图：\n![供给增加且需求固定的自编示意](资料/教学备课/图解库/必要补图/微观供给单面.png)\n\n横轴数量 \\(Q\\)，纵轴价格 \\(P\\)。先认不动的需求线，再看供给向右移：在同一价格下能供应更多。\n\n旧交点 \\((Q,P)=(5,5)\\)，新交点 \\((6,4)\\)。价格下降、数量增加，表示房源增加缓解供给约束。如果本图指买卖市场，价格就是购房价格；若指租赁市场，就须改读租金，不能同时指两个市场。\n\n### 第2步 读需求减少\n看图：\n![需求减少且供给固定的自编示意](资料/教学备课/图解库/必要补图/微观需求单面.png)\n\n仍先认横轴数量、纵轴价格。这次供给不动，需求向左移，新交点 \\((4,4)\\)。价格和数量都下降，可表示抑制投机对购房需求的隔离作用。\n\n### 第3步 合并同一买卖市场\n只合并“可出售房源增加”和“购房需求减少”。两者都压低购房价格；前者提高数量，后者压低数量。所以价格下降，而交易量取决于移动的相对幅度，未给幅度就不能确定。\n\n这是给定条件下的机制判断，不是对现实政策总效果的保证。讲清后发原登记接手题，学生在原图上标注，不能拿教师示范图代替学生稿。",
+      "originalTeacherControlToMove": "讲清后发原登记接手题，学生在原图上标注，不能拿教师示范图代替学生稿。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 用两张图分开读供需变化\n这一段先固定另一条曲线，读懂单独作用，再合并同一市场的两种变化。承接上一轮已分清的买卖与租赁市场。\n\n### 题目与假设\n继续使用上一轮完整自编住房材料。本轮给出两张教师自编数字示意图：第一张只增加供给，第二张只减少需求；两图初始交点均为数量5、价格5。数字只服务读图，不是2018原题的实测数据。\n\n要交清单：两图分别标旧、新交点和固定曲线；解释单独作用；再判断两项同时作用于买卖市场时量价方向。供给上斜、需求下斜；合并时没有其他同时推高价格的变化。\n\n### 思路\n先固定一个市场和另一条曲线\n↓\n同一价格下可供或愿购数量改变\n↓\n读新交点的价格与数量\n↓\n比较两种作用同向还是反向\n\n### 第1步 读供给增加\n看图：\n![供给增加且需求固定的自编示意](资料/教学备课/图解库/必要补图/微观供给单面.png)\n\n横轴数量 \\(Q\\)，纵轴价格 \\(P\\)。先认不动的需求线，再看供给向右移：在同一价格下能供应更多。\n\n旧交点 \\((Q,P)=(5,5)\\)，新交点 \\((6,4)\\)。价格下降、数量增加，表示房源增加缓解供给约束。如果本图指买卖市场，价格就是购房价格；若指租赁市场，就须改读租金，不能同时指两个市场。\n\n### 第2步 读需求减少\n看图：\n![需求减少且供给固定的自编示意](资料/教学备课/图解库/必要补图/微观需求单面.png)\n\n仍先认横轴数量、纵轴价格。这次供给不动，需求向左移，新交点 \\((4,4)\\)。价格和数量都下降，可表示抑制投机对购房需求的隔离作用。\n\n### 第3步 合并同一买卖市场\n只合并“可出售房源增加”和“购房需求减少”。两者都压低购房价格；前者提高数量，后者压低数量。所以价格下降，而交易量取决于移动的相对幅度，未给幅度就不能确定。\n\n这是给定条件下的机制判断，不是对现实政策总效果的保证。接下来在本轮题目的原图上标注；自己的作答图与刚才的示范图分开。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/29/segments/1/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/2/teachingRounds/2/actualTeachingText",
+      "days": [
+        3
+      ],
+      "preciseOriginalText": "## 连起租购替代与保障\n这一段跟着同一户家庭看租购选择，分清全市场租金与保障对象可负担性。承接前面单边供需的方向判断。\n\n### 题目与假设\n继续使用本课自编住房材料：租买可替代但非完全替代；短期供给上斜、需求下斜。租赁条件改善影响家庭租买选择，保障及出租房源增加影响租赁供给。未给两种移动的相对幅度。\n\n要交清单：写出家庭选择怎样连到购房需求、租赁供需；说明租金、租量和保障对象可负担性能判断到哪里。资格、区位、房源和实施规模是分析限制，不能虚构政策实测结果。\n\n### 思路\n家庭仍要获得居住服务\n↓\n租住条件改变使部分家庭换实现方式\n↓\n购房需求与租房需求随之调整\n↓\n再把租房需求和房源供给合并判断\n\n### 第1步 跟同一户家庭走\n原来想买房住的家庭，现在愿意租房住。他仍然需要住处，因此居住服务需要没有消失；变的是资产持有和支付方式。\n\n由买转租可能使购房需求减少、租房需求增加。这里只说部分家庭，因为题目给的是可替代而非完全替代。\n\n### 第2步 在租赁市场合并\n出租房源、保障租赁增加，推动租赁供给向右；购转租推动租房需求向右。供给增加单独压低租金，需求增加单独推高租金。\n\n通常供需形状下，两种作用都增加租赁数量；租金的方向相反，缺少相对幅度时不定。经济含义是租住服务可以增加，市场租金却不必同时下降。\n\n### 第3步 单独核保障对象\n符合资格家庭按保障条件租住，可改善其房源可得性和可负担性。这不等于全城市场租金必降；还须核覆盖资格、区位和房源是否匹配。\n\n讲清后发本轮已登记接手题；收稿时分别核家庭链、租赁供需合并和对象限定。",
+      "originalTeacherControlToMove": "讲清后发本轮已登记接手题；收稿时分别核家庭链、租赁供需合并和对象限定。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 连起租购替代与保障\n这一段跟着同一户家庭看租购选择，分清全市场租金与保障对象可负担性。承接前面单边供需的方向判断。\n\n### 题目与假设\n继续使用本课自编住房材料：租买可替代但非完全替代；短期供给上斜、需求下斜。租赁条件改善影响家庭租买选择，保障及出租房源增加影响租赁供给。未给两种移动的相对幅度。\n\n要交清单：写出家庭选择怎样连到购房需求、租赁供需；说明租金、租量和保障对象可负担性能判断到哪里。资格、区位、房源和实施规模是分析限制，不能虚构政策实测结果。\n\n### 思路\n家庭仍要获得居住服务\n↓\n租住条件改变使部分家庭换实现方式\n↓\n购房需求与租房需求随之调整\n↓\n再把租房需求和房源供给合并判断\n\n### 第1步 跟同一户家庭走\n原来想买房住的家庭，现在愿意租房住。他仍然需要住处，因此居住服务需要没有消失；变的是资产持有和支付方式。\n\n由买转租可能使购房需求减少、租房需求增加。这里只说部分家庭，因为题目给的是可替代而非完全替代。\n\n### 第2步 在租赁市场合并\n出租房源、保障租赁增加，推动租赁供给向右；购转租推动租房需求向右。供给增加单独压低租金，需求增加单独推高租金。\n\n通常供需形状下，两种作用都增加租赁数量；租金的方向相反，缺少相对幅度时不定。经济含义是租住服务可以增加，市场租金却不必同时下降。\n\n### 第3步 单独核保障对象\n符合资格家庭按保障条件租住，可改善其房源可得性和可负担性。这不等于全城市场租金必降；还须核覆盖资格、区位和房源是否匹配。\n\n接下来完成本轮题目，分别交家庭链、租赁供需合并和对象限定。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/29/segments/2/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/2/teachingRounds/3/actualTeachingText",
+      "days": [
+        3
+      ],
+      "preciseOriginalText": "## 把三条机制写回原问\n这一段把已经核过的供给、需求和保障机制整理成连续答卷，不再重复画新的图。\n\n### 原题\n题面引用十九大：“房子是用来住的，不是用来炒的。加快建立主体供给、多渠道保障、租购并举的住房制度，让全体人民住有所居”。\n\n原第1问：利用供给原理和需求原理解释这句话的含义。\n\n答卷要交齐：供给原理、需求原理、三项制度怎样连到住有所居。这是清单，不是额外原题。题目未给政策实测幅度或自编图数字，不能补造。\n\n### 思路\n住房服务既可由租也可由买实现\n↓\n供给来源和家庭选择影响不同市场\n↓\n分别说明房源、需求结构、保障可达性\n↓\n把机制接回住有所居并限定量价结论\n\n### 第1步 解释供给\n多主体拓宽出售与出租房源的来源，土地、建设、存量转租等若增加有效供给，可在其他条件不变时缓解稀缺和价格压力。短期建设有时滞，供给弹性影响效果幅度。\n\n### 第2步 解释需求\n抑制转售投机，影响的是资产购房需求；租赁条件改善使部分家庭由购转租，影响需求结构。两者都不能写成家庭不再需要居住服务。\n\n### 第3步 接回保障目标\n多渠道照顾不同支付能力和资格家庭，租购并举让居住需要有不同实现方式。供需和保障共同改善可得性、可负担性与匹配，才是通向住有所居的机制。\n\n量价仍由每个市场供需共同决定，不承诺所有价格下降。购房热也不足以证明实际价格必高于均衡。要用图就沿用前轮已核对象与固定条件。原问规范答卷在收齐并核清作答后按登记释放。",
+      "originalTeacherControlToMove": "原问规范答卷在收齐并核清作答后按登记释放。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 把三条机制写回原问\n这一段把已经核过的供给、需求和保障机制整理成连续答卷，不再重复画新的图。\n\n### 原题\n题面引用十九大：“房子是用来住的，不是用来炒的。加快建立主体供给、多渠道保障、租购并举的住房制度，让全体人民住有所居”。\n\n原第1问：利用供给原理和需求原理解释这句话的含义。\n\n答卷要交齐：供给原理、需求原理、三项制度怎样连到住有所居。这是清单，不是额外原题。题目未给政策实测幅度或自编图数字，不能补造。\n\n### 思路\n住房服务既可由租也可由买实现\n↓\n供给来源和家庭选择影响不同市场\n↓\n分别说明房源、需求结构、保障可达性\n↓\n把机制接回住有所居并限定量价结论\n\n### 第1步 解释供给\n多主体拓宽出售与出租房源的来源，土地、建设、存量转租等若增加有效供给，可在其他条件不变时缓解稀缺和价格压力。短期建设有时滞，供给弹性影响效果幅度。\n\n### 第2步 解释需求\n抑制转售投机，影响的是资产购房需求；租赁条件改善使部分家庭由购转租，影响需求结构。两者都不能写成家庭不再需要居住服务。\n\n### 第3步 接回保障目标\n多渠道照顾不同支付能力和资格家庭，租购并举让居住需要有不同实现方式。供需和保障共同改善可得性、可负担性与匹配，才是通向住有所居的机制。\n\n量价仍由每个市场供需共同决定，不承诺所有价格下降。购房热也不足以证明实际价格必高于均衡。要用图就沿用前轮已核对象与固定条件。先完成原问答卷，再按这些机制逐项核对。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/29/segments/3/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/10/teachingRounds/0/actualTeachingText",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 把劳动选择写成一组约束\n这一段把“多工作赚消费、少休闲”的经济关系写清，下一轮才能求最佳劳动。先从自编小例开始，不先给最优答案。\n\n### 自编题与要交清单\n总时间为1，非劳动收入为0，效用为 \\(u(c,h)=\\sqrt c+\\sqrt h\\)。比较工资率 \\(w=1\\) 和 \\(w=4\\)。写出两个工资下的消费、闲暇与劳动的关系，说明单位和允许劳动范围。\n\n工资 \\(w\\) 是每单位劳动时间带来的消费收入；劳动 \\(l\\) 是可选量，消费 \\(c\\) 和闲暇 \\(h\\) 随之变化。两种工资各自固定，不是在同一次选择中自行挑工资。\n\n### 思路\n同一份时间在劳动与闲暇间分配\n↓\n劳动带来消费收入并占用闲暇\n↓\n把两项关系都写成劳动的函数\n↓\n用可行范围限定之后的最优化\n\n### 第1步 写收入与时间\n没有非劳动收入，多工作 \\(l\\) 带来 \\(wl\\) 的消费：\\(c=wl\\)。总时间1中扣除劳动，余下 \\(h=1-l\\)。经济上，同一个选择同时增加消费、减少闲暇。\n\n### 第2步 分工资列约束\n\\[\n\\begin{array}{c|c|c}\n工资率&消费&闲暇\\\\\nw=1&c=l&h=1-l\\\\\nw=4&c=4l&h=1-l\n\\end{array}\n\\]\n非负消费和闲暇给 \\(0\\le l\\le1\\)。\\(l,h\\) 是时间，\\(c\\) 是消费金额，\\(w\\) 是单位时间的收入。\n\n一般原问还有非劳动收入 \\(n\\)，届时须写 \\(c=n+wl\\)，不能把本例的0长期沿用。当前未求最优劳动。讲清后发本轮原登记接手题，先核这两条桥再求最优。",
+      "originalTeacherControlToMove": "讲清后发本轮原登记接手题，先核这两条桥再求最优。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 把劳动选择写成一组约束\n这一段把“多工作赚消费、少休闲”的经济关系写清，下一轮才能求最佳劳动。先从自编小例开始，不先给最优答案。\n\n### 自编题与要交清单\n总时间为1，非劳动收入为0，效用为 \\(u(c,h)=\\sqrt c+\\sqrt h\\)。比较工资率 \\(w=1\\) 和 \\(w=4\\)。写出两个工资下的消费、闲暇与劳动的关系，说明单位和允许劳动范围。\n\n工资 \\(w\\) 是每单位劳动时间带来的消费收入；劳动 \\(l\\) 是可选量，消费 \\(c\\) 和闲暇 \\(h\\) 随之变化。两种工资各自固定，不是在同一次选择中自行挑工资。\n\n### 思路\n同一份时间在劳动与闲暇间分配\n↓\n劳动带来消费收入并占用闲暇\n↓\n把两项关系都写成劳动的函数\n↓\n用可行范围限定之后的最优化\n\n### 第1步 写收入与时间\n没有非劳动收入，多工作 \\(l\\) 带来 \\(wl\\) 的消费：\\(c=wl\\)。总时间1中扣除劳动，余下 \\(h=1-l\\)。经济上，同一个选择同时增加消费、减少闲暇。\n\n### 第2步 分工资列约束\n\\[\n\\begin{array}{c|c|c}\n工资率&消费&闲暇\\\\\nw=1&c=l&h=1-l\\\\\nw=4&c=4l&h=1-l\n\\end{array}\n\\]\n非负消费和闲暇给 \\(0\\le l\\le1\\)。\\(l,h\\) 是时间，\\(c\\) 是消费金额，\\(w\\) 是单位时间的收入。\n\n一般原问还有非劳动收入 \\(n\\)，届时须写 \\(c=n+wl\\)，不能把本例的0长期沿用。当前未求最优劳动。接下来先在本轮作答中核清收入与时间这两条关系，再求最优。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/6/segments/0/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/33/teachingRounds/3/actualTeachingText",
+      "days": [
+        3
+      ],
+      "preciseOriginalText": "## 写出古典反事实的完整论证\n这一段把条件、调整和结论组织成原问答卷，接上两模型对照。\n\n### 讲解任务\n古典模型中是否产生前问的节俭悖论？说明原因，并区分产出与利率调整机制。完整原题与作答要求仍由既有净题阶段单独发，本段不增加短稿。\n\n### 思路\n先认供给决定产出的条件\n↓\n消费变化转为储蓄供给变化，再经利率影响投资\n↓\n核产出与实现储蓄是否出现前问的反差\n\n### 第1步　按条件接完整机制\n充分就业产出 \\(Y=\\bar Y\\)，投资随实际利率下降而增加，财政不变；自主消费减少使储蓄供给增加，利率下降、投资增加直到清算，故实现储蓄增加、产出仍为 \\(\\bar Y\\)。\n\n### 第2步　给出结论及范围\n常规古典模型不出现前问“产出下降且实际储蓄未增”的同一悖论。这个判断以新均衡存在、利率和投资能正常调整为条件；不等于“节俭总是好”。短期价格粘性或金融约束出现时要重新建模。\n\n### 第3步　核不能同时固定的量\n若既固定实际利率又固定投资，就切断了吸收新增储蓄的机制；不能再无条件声称以上古典清算已经完成。随后按原完整稿写、冻结、核答，不把讲解中跟写当独立作答。",
+      "originalTeacherControlToMove": "完整原题与作答要求仍由既有净题阶段单独发，本段不增加短稿。随后按原完整稿写、冻结、核答，不把讲解中跟写当独立作答。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 写出古典反事实的完整论证\n这一段把条件、调整和结论组织成原问答卷，接上两模型对照。\n\n### 讲解任务\n古典模型中是否产生前问的节俭悖论？说明原因，并区分产出与利率调整机制。接下来按完整原题作答。\n\n### 思路\n先认供给决定产出的条件\n↓\n消费变化转为储蓄供给变化，再经利率影响投资\n↓\n核产出与实现储蓄是否出现前问的反差\n\n### 第1步　按条件接完整机制\n充分就业产出 \\(Y=\\bar Y\\)，投资随实际利率下降而增加，财政不变；自主消费减少使储蓄供给增加，利率下降、投资增加直到清算，故实现储蓄增加、产出仍为 \\(\\bar Y\\)。\n\n### 第2步　给出结论及范围\n常规古典模型不出现前问“产出下降且实际储蓄未增”的同一悖论。这个判断以新均衡存在、利率和投资能正常调整为条件；不等于“节俭总是好”。短期价格粘性或金融约束出现时要重新建模。\n\n### 第3步　核不能同时固定的量\n若既固定实际利率又固定投资，就切断了吸收新增储蓄的机制；不能再无条件声称以上古典清算已经完成。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/13/goals/3/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/42/teachingRounds/3/actualTeachingText",
+      "days": [
+        3
+      ],
+      "preciseOriginalText": "## 按指定模型写完整总供给推导\n这一段组织原问规范作答，接上两类企业、聚合和边界，不换成其他模型。\n\n### 讲解任务\n用黏性价格模型推导总供给曲线，并解释其预期调整后的含义。沿前面所有模型设定，原问在后续既有净题单独发送。\n\n### 思路\n指定模型决定从哪种定价机制起笔\n↓\n企业定价聚合成总体价格与产出关系\n↓\n核一般式、退化边界和预期调整，才算完整回题\n\n### 第1步　接齐前面的必需关系\n答卷写两类企业价格，提前价格先给一般期望式，再交代预期产出采用条件；写比例及聚合，移项后在 \\(0<s_p<1,a>0\\) 下求一般式。少写任一处，阅卷人就看不到个别定价怎样变成总供给。\n\n### 第2步　解释预期调整\n在普通支上，预期调整至 \\(P=EP\\)，则 \\(Y=\\bar Y\\)。这是价格意外消失后的模型结果，不是说自然产出永远不受技术、要素等真实变化影响。\n\n### 第3步　核题目要求与模型身份\n原问指定黏性价格，就保两类企业与聚合推导；不能用货币幻觉或黏性工资的段落替掉。退化边界回原式，随后按既有完整稿写、冻结、核答，帮助和曝光身份照实保留。",
+      "originalTeacherControlToMove": "随后按既有完整稿写、冻结、核答，帮助和曝光身份照实保留。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 按指定模型写完整总供给推导\n这一段组织原问规范作答，接上两类企业、聚合和边界，不换成其他模型。\n\n### 讲解任务\n用黏性价格模型推导总供给曲线，并解释其预期调整后的含义。沿前面所有模型设定，原问在后续既有净题单独发送。\n\n### 思路\n指定模型决定从哪种定价机制起笔\n↓\n企业定价聚合成总体价格与产出关系\n↓\n核一般式、退化边界和预期调整，才算完整回题\n\n### 第1步　接齐前面的必需关系\n答卷写两类企业价格，提前价格先给一般期望式，再交代预期产出采用条件；写比例及聚合，移项后在 \\(0<s_p<1,a>0\\) 下求一般式。少写任一处，阅卷人就看不到个别定价怎样变成总供给。\n\n### 第2步　解释预期调整\n在普通支上，预期调整至 \\(P=EP\\)，则 \\(Y=\\bar Y\\)。这是价格意外消失后的模型结果，不是说自然产出永远不受技术、要素等真实变化影响。\n\n### 第3步　核题目要求与模型身份\n原问指定黏性价格，就保两类企业与聚合推导；不能用货币幻觉或黏性工资的段落替掉。退化边界回原式，再完成原题的完整答卷。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/22/goals/3/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/35/teachingRounds/0/actualTeachingText",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 同一消费冲击下先分汇率制度\n这一段用消费信心下降说明制度如何改变谁来调节，给世界利率上升的两分支搭同一骨架。\n\n### 题目与条件\n原书(a)：消费信心下降使消费减少、储蓄增加，问浮动和固定汇率下收入、汇率与贸易余额，并各画图。采用短期 \\(P,P^*\\) 固定、小国资本完全流动，\\(r=r^*\\) 且本冲击中 \\(r^*\\) 不变；\\(e\\) 是每单位本币可换外币，升为本币升值。\\(NX=NX(\\frac{eP}{P^*})\\) 没有收入项，固定价格下记 \\(NX_e<0\\)，\\(0<c=C'<1\\)、\\(L_Y>0\\)。浮动时固定 \\(M\\)，固定时央行守 \\(e\\) 并让 \\(M\\) 调整。\n交两制度各自三量与相应图，不能只换结论标签。\n\n### 思路\n信心下降先减少同一收入下的消费\n↓\n制度决定汇率还是供币可动\n↓\n先用不变条件锁住一个市场，再让另一市场补足缺口\n\n### 第1步　写共同商品变化\n记自主消费冲击 \\(d\\bar C<0\\)，则\n\\[\n(1-c)dY=d\\bar C+dNX。\n\\]\n左边已经扣去收入带来的消费反馈。\n\n### 第2步　浮动时用货币市场锁住收入\n\\(r^*,\\frac{M}{P}\\) 均不变，\\(0=L_YdY\\)，故 \\(dY=0\\)。商品市场要求 \\(dNX=-d\\bar C>0\\)，由 \\(NX_e<0\\) 得 \\(de<0\\)，本币贬值。净出口弥补消费减少，收入不变。\n\n### 第3步　固定时让供币适应收入\n\\(e,P,P^*\\) 不变，原函数给 \\(dNX=0\\)，所以\n\\[\ndY=\\frac{d\\bar C}{1-c}<0，\\qquad d(\\frac{M}{P})=L_YdY<0。\n\\]\n央行收缩货币以守汇率；收入降、汇率和贸易余额不变。\n\n### 第4步　把两图对应到固定量\n两图均横 \\(Y\\) 纵 \\(e\\)，IS*向右下倾斜、LM*竖直。消费下降使IS*左移；浮动图LM*不动，新交点同收入而汇率更低；固定图沿同一汇率高度，让LM*随收币左移。交卷冻结后在下方分别嵌图核对，不把资产路径当已展示。",
+      "originalTeacherControlToMove": "交卷冻结后在下方分别嵌图核对，不把资产路径当已展示。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 同一消费冲击下先分汇率制度\n这一段用消费信心下降说明制度如何改变谁来调节，给世界利率上升的两分支搭同一骨架。\n\n### 题目与条件\n原书(a)：消费信心下降使消费减少、储蓄增加，问浮动和固定汇率下收入、汇率与贸易余额，并各画图。采用短期 \\(P,P^*\\) 固定、小国资本完全流动，\\(r=r^*\\) 且本冲击中 \\(r^*\\) 不变；\\(e\\) 是每单位本币可换外币，升为本币升值。\\(NX=NX(\\frac{eP}{P^*})\\) 没有收入项，固定价格下记 \\(NX_e<0\\)，\\(0<c=C'<1\\)、\\(L_Y>0\\)。浮动时固定 \\(M\\)，固定时央行守 \\(e\\) 并让 \\(M\\) 调整。\n交两制度各自三量与相应图，不能只换结论标签。\n\n### 思路\n信心下降先减少同一收入下的消费\n↓\n制度决定汇率还是供币可动\n↓\n先用不变条件锁住一个市场，再让另一市场补足缺口\n\n### 第1步　写共同商品变化\n记自主消费冲击 \\(d\\bar C<0\\)，则\n\\[\n(1-c)dY=d\\bar C+dNX。\n\\]\n左边已经扣去收入带来的消费反馈。\n\n### 第2步　浮动时用货币市场锁住收入\n\\(r^*,\\frac{M}{P}\\) 均不变，\\(0=L_YdY\\)，故 \\(dY=0\\)。商品市场要求 \\(dNX=-d\\bar C>0\\)，由 \\(NX_e<0\\) 得 \\(de<0\\)，本币贬值。净出口弥补消费减少，收入不变。\n\n### 第3步　固定时让供币适应收入\n\\(e,P,P^*\\) 不变，原函数给 \\(dNX=0\\)，所以\n\\[\ndY=\\frac{d\\bar C}{1-c}<0，\\qquad d(\\frac{M}{P})=L_YdY<0。\n\\]\n央行收缩货币以守汇率；收入降、汇率和贸易余额不变。\n\n### 第4步　把两图对应到固定量\n两图均横 \\(Y\\) 纵 \\(e\\)，IS*向右下倾斜、LM*竖直。消费下降使IS*左移；浮动图LM*不动，新交点同收入而汇率更低；固定图沿同一汇率高度，让LM*随收币左移。作答后把两幅图与各自固定量逐项核对。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/17/goals/0/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/35/uniqueOriginalDelivery/teacherSections/2/text",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 按报价和原函数核两制度结果\n这一段为原第3问完整稿作最后条件核对，接上同一世界利率冲击的两条传导；不重复增设短稿。\n\n### 当前任务与条件\n保留原模型 \\(NX(\\frac{eP}{P^*})\\)、外币/本币报价以及上述标准斜率。先分清浮动固定 \\(M\\) 与固定汇率时 \\(M\\) 内生，接下来完成第3问的完整答卷；第2问已核对的内容不用再抄。\n\n### 思路\n制度标签必须对应可变与不变量\n↓\n汇率方向必须对应本题报价及净出口函数\n↓\n逐市场检查同一组方向，再限定局部结论的范围\n\n### 第1步　核报价和固定条件\n\\(e\\) 降是本币贬值；浮动制度 \\(Y\\) 升、\\(e\\) 降、\\(NX\\) 升。固定汇率且价格固定，使原净出口不变；收入降并由央行收币，不把此结果漏成只有两量。\n\n### 第2步　核局部与有限变化\n偏导式描述当前均衡附近的一阶响应。较大有限冲击要沿路径持续满足同样斜率、可行性及均衡存在条件，才能延续方向；单个点的偏导不能保证任意冲击大小的精确反应。\n\n### 第3步　按原问核全输出\n先标制度固定量，再列两个市场的传导，最后分别交 \\(Y,e,NX\\) 与供币解释。图若与式冲突，先查报价、冲击与最终固定量。通过与否只据本次真稿与帮助史，备课不记学习完成。",
+      "originalTeacherControlToMove": "通过与否只据本次真稿与帮助史，备课不记学习完成。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 按报价和原函数核两制度结果\n这一段为原第3问完整稿作最后条件核对，接上同一世界利率冲击的两条传导；不重复增设短稿。\n\n### 当前任务与条件\n保留原模型 \\(NX(\\frac{eP}{P^*})\\)、外币/本币报价以及上述标准斜率。先分清浮动固定 \\(M\\) 与固定汇率时 \\(M\\) 内生，接下来完成第3问的完整答卷；第2问已核对的内容不用再抄。\n\n### 思路\n制度标签必须对应可变与不变量\n↓\n汇率方向必须对应本题报价及净出口函数\n↓\n逐市场检查同一组方向，再限定局部结论的范围\n\n### 第1步　核报价和固定条件\n\\(e\\) 降是本币贬值；浮动制度 \\(Y\\) 升、\\(e\\) 降、\\(NX\\) 升。固定汇率且价格固定，使原净出口不变；收入降并由央行收币，不把此结果漏成只有两量。\n\n### 第2步　核局部与有限变化\n偏导式描述当前均衡附近的一阶响应。较大有限冲击要沿路径持续满足同样斜率、可行性及均衡存在条件，才能延续方向；单个点的偏导不能保证任意冲击大小的精确反应。\n\n### 第3步　按原问核全输出\n先标制度固定量，再列两个市场的传导，最后分别交 \\(Y,e,NX\\) 与供币解释。图若与式冲突，先查报价、冲击与最终固定量。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/17/goals/3/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/40/teachingRounds/3/actualTeachingText",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 将两座桥接成原问规范论证\n这一段把价格AS到菲利普斯曲线的必要推理收拢，接上共同减上期价格与奥肯缺口转换。\n\n### 题目与输出\n当前接手问“菲利普斯曲线与总供给是怎样相关的”。交原AS、价格转通胀、额外奥肯桥及经济解释；区分固定预期沿曲线移动与预期变化引起整条关系移动。原题净题的完整推导另按既有写冻核，不借本短答冒原问完成。\n\n### 思路\n原AS的核心是实现价格偏离事前预期\n↓\n把同一意外换成通胀意外，再用产出失业的额外关系\n↓\n推导结果仍带预期与自然失业条件，不能丢掉后解释为永久交换\n\n### 第1步　串起两个有依据的转换\n对数价格使共同减已知上期价格得到 \\(\\pi_t-\\pi_t^e=\\frac{Y_t-\\bar Y_t}{a}\\)；另采用奥肯关系后得到 \\(\\pi_t-\\pi_t^e=-\\frac{\\kappa}{a}(u_t-u_t^n)\\)。两步的额外条件各自写清，不把变形当无条件原题事实。\n\n### 第2步　解释移动及范围\n预期与自然率给定时，失业低于自然水平对应通胀高于预期；预期通胀提高使短期菲利普斯关系整体上移。供给冲击若另加只能标为扩展。没有预期调整或制度依据，不能把短期条件关系说成可永久利用的政策菜单。",
+      "originalTeacherControlToMove": "原题净题的完整推导另按既有写冻核，不借本短答冒原问完成。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 将两座桥接成原问规范论证\n这一段把价格AS到菲利普斯曲线的必要推理收拢，接上共同减上期价格与奥肯缺口转换。\n\n### 题目与输出\n当前接手问“菲利普斯曲线与总供给是怎样相关的”。交原AS、价格转通胀、额外奥肯桥及经济解释；区分固定预期沿曲线移动与预期变化引起整条关系移动。\n\n### 思路\n原AS的核心是实现价格偏离事前预期\n↓\n把同一意外换成通胀意外，再用产出失业的额外关系\n↓\n推导结果仍带预期与自然失业条件，不能丢掉后解释为永久交换\n\n### 第1步　串起两个有依据的转换\n对数价格使共同减已知上期价格得到 \\(\\pi_t-\\pi_t^e=\\frac{Y_t-\\bar Y_t}{a}\\)；另采用奥肯关系后得到 \\(\\pi_t-\\pi_t^e=-\\frac{\\kappa}{a}(u_t-u_t^n)\\)。两步的额外条件各自写清，不把变形当无条件原题事实。\n\n### 第2步　解释移动及范围\n预期与自然率给定时，失业低于自然水平对应通胀高于预期；预期通胀提高使短期菲利普斯关系整体上移。供给冲击若另加只能标为扩展。没有预期调整或制度依据，不能把短期条件关系说成可永久利用的政策菜单。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/23/goals/3/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/3/actualTeachingText",
+      "days": [
+        2
+      ],
+      "preciseOriginalText": "## 把生命周期机制接回消费之谜\n这一段把前面的资源公式组织成能回答原问的论证，接上财富与当期收入共同影响消费的关系。\n\n### 讲解任务\n比较两组常见经验事实：短期及家庭截面中平均消费倾向常随收入提高而下降，长期总量上消费与收入却可近似同比增长。用生命周期机制解释二者怎样相容，并交代简单模型边界。完整原问按后续既有净题入口单独发送，本段不另发短稿。\n\n### 思路\n两组事实使用的时间或家庭比较不同\n↓\n比较条件不同，终身资源与当期收入的对应也不同\n↓\n同一消费机制就可能形成不同的消费收入比变化\n\n### 第1步　先交代要解释的事实\n消费之谜不是公式自相矛盾，而是两组经验事实需要统一解释。它们是常见经验关系，不是任何样本必然成立的恒等式。\n\n### 第2步　给出共同机制\n在已交代的零利率等采用条件下，\n\\[\nC=\\frac{W}{T}+\\frac{R}{T}Y，\\qquad APC=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n工作期可积累财富，退休后可动用财富；当期收入不是消费唯一的资源来源。\n\n### 第3步　分别回到两组事实\n短期固定 \\(W>0,T,R\\)，收入增加，财富支持的消费没有同比增加，故平均消费倾向下降。跨家庭还须核财富收入比及年龄系数，不能直接套固定财富。\n长期财富收入比及年龄结构近稳，公式中的比例项可近稳，消费便可随收入同比增长。借贷受限、遗赠或寿命不确定时要重审；例如弗朗哥不能借款，就不能直接维持首期6万美元消费。\n\n讲解结束后只发既有完整净题。此前同题讲解和帮助保留，不称未见题；规范答案和总结在真实稿冻结、核答后给。",
+      "originalTeacherControlToMove": "讲解结束后只发既有完整净题。此前同题讲解和帮助保留，不称未见题；规范答案和总结在真实稿冻结、核答后给。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 把生命周期机制接回消费之谜\n这一段把前面的资源公式组织成能回答原问的论证，接上财富与当期收入共同影响消费的关系。\n\n### 讲解任务\n比较两组常见经验事实：短期及家庭截面中平均消费倾向常随收入提高而下降，长期总量上消费与收入却可近似同比增长。用生命周期机制解释二者怎样相容，并交代简单模型边界。完整原问按后续既有净题入口单独发送，本段不另发短稿。\n\n### 思路\n两组事实使用的时间或家庭比较不同\n↓\n比较条件不同，终身资源与当期收入的对应也不同\n↓\n同一消费机制就可能形成不同的消费收入比变化\n\n### 第1步　先交代要解释的事实\n消费之谜不是公式自相矛盾，而是两组经验事实需要统一解释。它们是常见经验关系，不是任何样本必然成立的恒等式。\n\n### 第2步　给出共同机制\n在已交代的零利率等采用条件下，\n\\[\nC=\\frac{W}{T}+\\frac{R}{T}Y，\\qquad APC=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n工作期可积累财富，退休后可动用财富；当期收入不是消费唯一的资源来源。\n\n### 第3步　分别回到两组事实\n短期固定 \\(W>0,T,R\\)，收入增加，财富支持的消费没有同比增加，故平均消费倾向下降。跨家庭还须核财富收入比及年龄系数，不能直接套固定财富。\n长期财富收入比及年龄结构近稳，公式中的比例项可近稳，消费便可随收入同比增长。借贷受限、遗赠或寿命不确定时要重审；例如弗朗哥不能借款，就不能直接维持首期6万美元消费。\n\n接下来完成原题的完整答卷，随后再核对规范答案和总结。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/1/goals/3/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/48/teachingRounds/4/actualTeachingText",
+      "days": [
+        5
+      ],
+      "preciseOriginalText": "## 按固定量与函数区别三个政策模型\n这一段核对已交的四量答卷，把本课三个分支收回同一选法依据；不另要求重复抄写。\n\n### 当前任务\n回看本课已冻结的原书(b)政府购买增加稿：标出固定量、四量方向与图，再说明它与 \\(L_r>0\\) 的一般投资模型、名义真实利率分开的模型有何区别。只有实际缺项才修改原稿；2025与2026的完整原问仍各自保留写、冻、核。\n\n### 思路\n同为联立市场并不代表自变量和固定条件相同\n↓\n先识别投资依谁、货币需求依谁、冲击改变谁\n↓\n再对照本问输出，选择已经适用的关系而非搬结论\n\n### 第1步　核原书四量与图\n固定 \\(\\frac{M}{P},T\\)、\\(I=I(i)\\) 且标准斜率时，只增 \\(G\\) 给收入、利率、消费升，投资降；IS右移，LM不动，新交点右上。逐项在原稿指认，不能用只报 \\(Y\\) 的结论代替全问。\n\n### 第2步　划清另两分支\n\\(I(Y,r)\\) 有收入渠道，原给 \\(L_r>0\\) 时投资是否增加由本题分母决定。区分 \\(i,r\\) 的模型要保留 \\(di=dr+dE\\pi\\)，预期通胀冲击中名义利率也调整。2026的 \\(dG=dT\\) 又改变商品市场冲击项为 \\((1-c)dG\\)，不能套本段只增购买的分子。\n\n### 第3步　按真实缺项反馈\n正确过程直接沿用；缺哪个输出就说明其所用条件和依据，并补在原稿。核答后才给五行总结，实际时间按当次记录，不预造已完成结果。",
+      "originalTeacherControlToMove": "2025与2026的完整原问仍各自保留写、冻、核。核答后才给五行总结，实际时间按当次记录，不预造已完成结果。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 按固定量与函数区别三个政策模型\n这一段核对已交的四量答卷，把本课三个分支收回同一选法依据；不另要求重复抄写。\n\n### 当前任务\n回看本课已冻结的原书(b)政府购买增加稿：标出固定量、四量方向与图，再说明它与 \\(L_r>0\\) 的一般投资模型、名义真实利率分开的模型有何区别。只有实际缺项才修改原稿。\n\n### 思路\n同为联立市场并不代表自变量和固定条件相同\n↓\n先识别投资依谁、货币需求依谁、冲击改变谁\n↓\n再对照本问输出，选择已经适用的关系而非搬结论\n\n### 第1步　核原书四量与图\n固定 \\(\\frac{M}{P},T\\)、\\(I=I(i)\\) 且标准斜率时，只增 \\(G\\) 给收入、利率、消费升，投资降；IS右移，LM不动，新交点右上。逐项在原稿指认，不能用只报 \\(Y\\) 的结论代替全问。\n\n### 第2步　划清另两分支\n\\(I(Y,r)\\) 有收入渠道，原给 \\(L_r>0\\) 时投资是否增加由本题分母决定。区分 \\(i,r\\) 的模型要保留 \\(di=dr+dE\\pi\\)，预期通胀冲击中名义利率也调整。2026的 \\(dG=dT\\) 又改变商品市场冲击项为 \\((1-c)dG\\)，不能套本段只增购买的分子。\n\n### 第3步　按真实缺项反馈\n正确过程直接沿用；缺哪个输出就说明其所用条件和依据，并补在原稿。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/10/goals/4/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/48/teachingRounds/4/teacherKey",
+      "days": [
+        5
+      ],
+      "preciseOriginalText": "原书(b)在固定 \\(\\frac{M}{P},T\\)、\\(I=I(i),I_i<0,L_i<0,L_Y>0\\) 下，\\(Y,i,C\\) 升、\\(I\\) 降，IS右移而LM不动，图需有原新曲线与交点。一般 \\(I(Y,r)\\) 须保留收入渠道并按原 \\(L_r>0\\) 重判投资；区分名义真实率时须联立费雪变化式。平衡预算 \\(dG=dT\\) 的商品冲击为 \\((1-c)dG\\)，与只增购买不同。核对本次原稿，有实缺才补，正确稿不重复抄写。\n\n### 小总结（接手或整题核答后）\n- 经济含义：方向结论依赖本题具体函数、固定量和冲击。\n- 认出它：几题都叫政策分析，但模型输入不同。\n- 骨架：认固定量与自变量→选分支→核完整输出。\n- 边界：跨题条件不自动沿用；原问逐问写冻核。\n- 易错：看见IS-LM就机械套同一乘数和方向。",
+      "originalTeacherControlToMove": "原问逐问写冻核。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "原书(b)在固定 \\(\\frac{M}{P},T\\)、\\(I=I(i),I_i<0,L_i<0,L_Y>0\\) 下，\\(Y,i,C\\) 升、\\(I\\) 降，IS右移而LM不动，图需有原新曲线与交点。一般 \\(I(Y,r)\\) 须保留收入渠道并按原 \\(L_r>0\\) 重判投资；区分名义真实率时须联立费雪变化式。平衡预算 \\(dG=dT\\) 的商品冲击为 \\((1-c)dG\\)，与只增购买不同。核对本次原稿，有实缺才补，正确稿不重复抄写。\n\n### 小总结（接手或整题核答后）\n- 经济含义：方向结论依赖本题具体函数、固定量和冲击。\n- 认出它：几题都叫政策分析，但模型输入不同。\n- 骨架：认固定量与自变量→选分支→核完整输出。\n- 边界：跨题条件不自动沿用。\n- 易错：看见IS-LM就机械套同一乘数和方向。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/10/goals/4/studentHandoff/teacherCheck"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/0/text",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 沿预算求最佳劳动时间（原第1问）\n这一段从消费增益与闲暇损失的平衡求候选，并检查不工作的角点。承接上一轮收入与时间约束。\n\n### 原题与采用条件\n效用与消费 \\(c\\)、闲暇 \\(h\\) 有关，\\(u(c,h)=\\sqrt c+\\sqrt h\\)。工资率 \\(w\\)，非劳动收入 \\(n\\)，劳动时间 \\(l\\)；总时间（劳动加闲暇）标准化为1。原第1问：求最佳劳动时间 \\(l^*\\)。\n\n采用常规经济域 \\(w>0,n\\ge0\\)，并写 \\(c=n+wl\\)、\\(h=1-l\\)、\\(0\\le l\\le1\\)。这些域是采用条件，不冒作原题额外明列。要交清单：最佳劳动及参与、零劳动的完整分段。\n\n### 思路\n劳动增加消费但减少闲暇\n↓\n在同一劳动量下比较边际得失\n↓\n先查不工作是否已最好\n↓\n有内部平衡才联立求解，并回到允许区间\n\n### 第1步 沿约束求导\n代入约束，目标变为\n\\[\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}。\n\\]\n在 \\(c,h>0\\) 的内部，用 \\(\\frac{d\\sqrt t}{dt}=\\frac{1}{2\\sqrt t}\\) 与链式法则：\n\\[\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\]\n前项是多劳动的消费增益，后项是失去闲暇的损失。随 \\(l\\) 增加，前项下降、后项上升，因此 \\(F'\\) 严格下降。\n\n### 第2步 先查零劳动\n若 \\(n>0\\)，\n\\[\nF'(0)=\\frac{w}{2\\sqrt n}-\\frac{1}{2}。\n\\]\n当 \\(n\\ge w^2\\) 时，起点导数已不正，之后更小，故最好不工作。若 \\(n<w^2\\)，起点导数正，接近1时趋负无穷，内部有唯一平衡。\\(n=0\\) 不能除 \\(\\sqrt n\\)，但右导数极限为正无穷，仍有内部平衡。\n\n### 第3步 解内部并核全局\n令两项相等。因为两边都正，平方合法：\n\\[\nw^2(1-l)=n+wl，\\qquad\nl_0=\\frac{w^2-n}{w^2+w}。\n\\]\n在 \\(n<w^2\\) 时，分子正，分母减分子为 \\(w+n>0\\)，故 \\(0<l_0<1\\)。导数由正到负，证明此候选是全局唯一最大，并非只解方程。\n\n因此 \\(n\\ge w^2\\) 时 \\(l^*=0\\)；否则取 \\(l_0\\)。内点回代\n\\[\nh=\\frac{w+n}{w^2+w}>0，\\qquad c=w^2h>0。\n\\]\n回到前例 \\(n=0\\)，\\(w=1\\) 给 \\((l,h,c)=(\\frac{1}{2},\\frac{1}{2},\\frac{1}{2})\\)；\\(w=4\\) 给 \\((\\frac{4}{5},\\frac{1}{5},\\frac{16}{5})\\)。每行核 \\(l+h=1\\)、\\(c=wl\\)。经济含义是：劳动最初已不值得就停在0，值得时才让得失平衡。讲清后按原登记完整作答、冻结并核答。",
+      "originalTeacherControlToMove": "讲清后按原登记完整作答、冻结并核答。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 沿预算求最佳劳动时间（原第1问）\n这一段从消费增益与闲暇损失的平衡求候选，并检查不工作的角点。承接上一轮收入与时间约束。\n\n### 原题与采用条件\n效用与消费 \\(c\\)、闲暇 \\(h\\) 有关，\\(u(c,h)=\\sqrt c+\\sqrt h\\)。工资率 \\(w\\)，非劳动收入 \\(n\\)，劳动时间 \\(l\\)；总时间（劳动加闲暇）标准化为1。原第1问：求最佳劳动时间 \\(l^*\\)。\n\n采用常规经济域 \\(w>0,n\\ge0\\)，并写 \\(c=n+wl\\)、\\(h=1-l\\)、\\(0\\le l\\le1\\)。这些域是采用条件，不冒作原题额外明列。要交清单：最佳劳动及参与、零劳动的完整分段。\n\n### 思路\n劳动增加消费但减少闲暇\n↓\n在同一劳动量下比较边际得失\n↓\n先查不工作是否已最好\n↓\n有内部平衡才联立求解，并回到允许区间\n\n### 第1步 沿约束求导\n代入约束，目标变为\n\\[\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}。\n\\]\n在 \\(c,h>0\\) 的内部，用 \\(\\frac{d\\sqrt t}{dt}=\\frac{1}{2\\sqrt t}\\) 与链式法则：\n\\[\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\]\n前项是多劳动的消费增益，后项是失去闲暇的损失。随 \\(l\\) 增加，前项下降、后项上升，因此 \\(F'\\) 严格下降。\n\n### 第2步 先查零劳动\n若 \\(n>0\\)，\n\\[\nF'(0)=\\frac{w}{2\\sqrt n}-\\frac{1}{2}。\n\\]\n当 \\(n\\ge w^2\\) 时，起点导数已不正，之后更小，故最好不工作。若 \\(n<w^2\\)，起点导数正，接近1时趋负无穷，内部有唯一平衡。\\(n=0\\) 不能除 \\(\\sqrt n\\)，但右导数极限为正无穷，仍有内部平衡。\n\n### 第3步 解内部并核全局\n令两项相等。因为两边都正，平方合法：\n\\[\nw^2(1-l)=n+wl，\\qquad\nl_0=\\frac{w^2-n}{w^2+w}。\n\\]\n在 \\(n<w^2\\) 时，分子正，分母减分子为 \\(w+n>0\\)，故 \\(0<l_0<1\\)。导数由正到负，证明此候选是全局唯一最大，并非只解方程。\n\n因此 \\(n\\ge w^2\\) 时 \\(l^*=0\\)；否则取 \\(l_0\\)。内点回代\n\\[\nh=\\frac{w+n}{w^2+w}>0，\\qquad c=w^2h>0。\n\\]\n回到前例 \\(n=0\\)，\\(w=1\\) 给 \\((l,h,c)=(\\frac{1}{2},\\frac{1}{2},\\frac{1}{2})\\)；\\(w=4\\) 给 \\((\\frac{4}{5},\\frac{1}{5},\\frac{16}{5})\\)。每行核 \\(l+h=1\\)、\\(c=wl\\)。经济含义是：劳动最初已不值得就停在0，值得时才让得失平衡。接下来完成原第1问的完整答卷。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/微观课程实施候选.json",
+          "pointer": "/lessons/6/segments/1/say"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/1/text",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 分工资区间判断劳动变化（原第2问）\n这一段在非劳动收入固定时比较工资，不能把一个内点导数用于全部工资区间。承接原第1问的分段最优劳动。\n\n### 原题\n在 \\(u(c,h)=\\sqrt c+\\sqrt h\\)、总时间1、\\(c=n+wl\\) 下，原第2问：\\(w\\) 上升，\\(l^*\\) 如何变化？为什么？\n\n采用 \\(w>0,n\\ge0\\)，比较时固定 \\(n\\)。要交清单：方向、经济原因、参数区间与边界。\n\n### 思路\n先判断当前是否参与劳动\n↓\n只对合法的内部公式比较工资\n↓\n再核跨参与门槛时两段怎样接合\n↓\n用边际得失说明变化原因\n\n### 第1步 分段求变化\n\\(w\\le\\sqrt n\\) 时劳动为0；\\(w>\\sqrt n\\) 时才使用\n\\[\nl^*=\\frac{w^2-n}{w^2+w}。\n\\]\n商法则 \\(\\left(\\frac{f}{g}\\right)'=\\frac{f'g-fg'}{g^2}\\) 给\n\\[\n\\frac{dl^*}{dw}\n=\\frac{2w(w^2+w)-(w^2-n)(2w+1)}{(w^2+w)^2}\n=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\]\n所以整体弱增，进入劳动后严格增。\\(n>0\\) 时两段在门槛都给0，连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，始终严格增。\n\n### 第2步 解释边际得失\n在固定 \\(l\\) 且 \\(c=n+wl>0\\) 处，消费边际增益为 \\(\\frac{w}{2\\sqrt c}\\)。对工资求导：\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{n+wl}}\\right)\n=\\frac{2n+wl}{4(n+wl)^{\\frac{3}{2}}}>0\n\\]\n在参与处成立。工资提高使同一劳动量带来的净边际增益更高，而固定劳动处的闲暇损失不变；又因原总导数随劳动下降，新平衡转向更多劳动。\n\n这是本效用下的结论，不等于工资上升对任何效用都使劳动增加。按原登记交完整方向、理由与边界，核后再给考场答卷。",
+      "originalTeacherControlToMove": "按原登记交完整方向、理由与边界，核后再给考场答卷。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 分工资区间判断劳动变化（原第2问）\n这一段在非劳动收入固定时比较工资，不能把一个内点导数用于全部工资区间。承接原第1问的分段最优劳动。\n\n### 原题\n在 \\(u(c,h)=\\sqrt c+\\sqrt h\\)、总时间1、\\(c=n+wl\\) 下，原第2问：\\(w\\) 上升，\\(l^*\\) 如何变化？为什么？\n\n采用 \\(w>0,n\\ge0\\)，比较时固定 \\(n\\)。要交清单：方向、经济原因、参数区间与边界。\n\n### 思路\n先判断当前是否参与劳动\n↓\n只对合法的内部公式比较工资\n↓\n再核跨参与门槛时两段怎样接合\n↓\n用边际得失说明变化原因\n\n### 第1步 分段求变化\n\\(w\\le\\sqrt n\\) 时劳动为0；\\(w>\\sqrt n\\) 时才使用\n\\[\nl^*=\\frac{w^2-n}{w^2+w}。\n\\]\n商法则 \\(\\left(\\frac{f}{g}\\right)'=\\frac{f'g-fg'}{g^2}\\) 给\n\\[\n\\frac{dl^*}{dw}\n=\\frac{2w(w^2+w)-(w^2-n)(2w+1)}{(w^2+w)^2}\n=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\]\n所以整体弱增，进入劳动后严格增。\\(n>0\\) 时两段在门槛都给0，连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，始终严格增。\n\n### 第2步 解释边际得失\n在固定 \\(l\\) 且 \\(c=n+wl>0\\) 处，消费边际增益为 \\(\\frac{w}{2\\sqrt c}\\)。对工资求导：\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{n+wl}}\\right)\n=\\frac{2n+wl}{4(n+wl)^{\\frac{3}{2}}}>0\n\\]\n在参与处成立。工资提高使同一劳动量带来的净边际增益更高，而固定劳动处的闲暇损失不变；又因原总导数随劳动下降，新平衡转向更多劳动。\n\n这是本效用下的结论，不等于工资上升对任何效用都使劳动增加。接下来交完整方向、理由与边界，再核对考场答卷。",
+      "candidateSourceMirrors": [],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/10/uniqueOriginalDelivery/teacherSections/3/text",
+      "days": [
+        6
+      ],
+      "preciseOriginalText": "## 用新公式判断工资的分段作用（原第3问的结论）\n这一段把工资增加收入与边际效用下降两种作用一起核，说明新效用下方向为何会改变。承接上一轮已核参与段。\n\n### 本轮任务与采用条件\n在 \\(u=-\\frac{1}{c}-\\frac{1}{h}\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)、\\(w>0,n\\ge0\\) 下，固定 \\(n\\)，回答工资提高时最优劳动的方向、参数区间和原因。\n\n### 思路\n工资变动既改变每小时收入也改变消费水平\n↓\n对合法参与段求导，分母先核正\n↓\n找分子变号的位置\n↓\n把不参与、上升和下降接成完整答案\n\n### 第1步 换一个记号便于判号\n令 \\(z=\\sqrt w>0\\)，只是工资平方根的简称。参与条件为 \\(z>n\\)，且\n\\[\nl^*=\\frac{z-n}{z^2+z}。\n\\]\n用商法则再乘链式导数 \\(\\frac{dz}{dw}=\\frac{1}{2z}\\)：\n\\[\n\\frac{dl^*}{dw}\n=\\frac{(z^2+z)-(z-n)(2z+1)}{2z(z^2+z)^2}\n=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n分母正，方向只取决于分子。经济上，关键不是“工资更高”一句，而是消费边际增益的净变化。\n\n### 第2步 分清全部区间\n若 \\(n=0\\)，\\(l^*=\\frac{1}{1+\\sqrt w}\\)，严格下降。\n\n若 \\(n>0\\)，\\(w\\le n^2\\) 时不劳动；参与后分子可写为\n\\[\nn(2z+1)-z^2=n^2+n-(z-n)^2。\n\\]\n它在 \\(z=n+\\sqrt{n^2+n}\\) 变号。记\n\\[\n\\overline w=\\left(n+\\sqrt{n^2+n}\\right)^2。\n\\]\n则 \\(n^2<w<\\overline w\\) 劳动增，\\(w=\\overline w\\) 达峰值，\\(w>\\overline w\\) 劳动减。参与门槛处连续，但通常有折点。\n\n### 第3步 把导数翻回经济含义\n固定 \\(l\\) 时，多劳动的消费边际增益是 \\(\\frac{w}{c^2}\\)，其工资导数为\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{(n+wl)^2}\\right)=\\frac{n-wl}{c^3}。\n\\]\n工资增加每小时收入，也经既有劳动提高消费、降低边际效用，净作用不恒正。代入最优劳动后，\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}，\n\\]\n正好由同一个分子判号。\n\n最后把两种效用各自的域、参与门槛、方向写在一起。跨过峰值的有限工资变化须比较两端真实劳动量，不能只用某处局部导数。讲清后按原登记收稿、冻结、逐输出核答。",
+      "originalTeacherControlToMove": "讲清后按原登记收稿、冻结、逐输出核答。",
+      "finding": "明确教师发送、冻结、帮助/曝光和学习事实责任移至本轮私有说明；原完整独立作答与核答要求保留，正文留自然接手。",
+      "proposedText": "## 用新公式判断工资的分段作用（原第3问的结论）\n这一段把工资增加收入与边际效用下降两种作用一起核，说明新效用下方向为何会改变。承接上一轮已核参与段。\n\n### 本轮任务与采用条件\n在 \\(u=-\\frac{1}{c}-\\frac{1}{h}\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)、\\(w>0,n\\ge0\\) 下，固定 \\(n\\)，回答工资提高时最优劳动的方向、参数区间和原因。\n\n### 思路\n工资变动既改变每小时收入也改变消费水平\n↓\n对合法参与段求导，分母先核正\n↓\n找分子变号的位置\n↓\n把不参与、上升和下降接成完整答案\n\n### 第1步 换一个记号便于判号\n令 \\(z=\\sqrt w>0\\)，只是工资平方根的简称。参与条件为 \\(z>n\\)，且\n\\[\nl^*=\\frac{z-n}{z^2+z}。\n\\]\n用商法则再乘链式导数 \\(\\frac{dz}{dw}=\\frac{1}{2z}\\)：\n\\[\n\\frac{dl^*}{dw}\n=\\frac{(z^2+z)-(z-n)(2z+1)}{2z(z^2+z)^2}\n=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n分母正，方向只取决于分子。经济上，关键不是“工资更高”一句，而是消费边际增益的净变化。\n\n### 第2步 分清全部区间\n若 \\(n=0\\)，\\(l^*=\\frac{1}{1+\\sqrt w}\\)，严格下降。\n\n若 \\(n>0\\)，\\(w\\le n^2\\) 时不劳动；参与后分子可写为\n\\[\nn(2z+1)-z^2=n^2+n-(z-n)^2。\n\\]\n它在 \\(z=n+\\sqrt{n^2+n}\\) 变号。记\n\\[\n\\overline w=\\left(n+\\sqrt{n^2+n}\\right)^2。\n\\]\n则 \\(n^2<w<\\overline w\\) 劳动增，\\(w=\\overline w\\) 达峰值，\\(w>\\overline w\\) 劳动减。参与门槛处连续，但通常有折点。\n\n### 第3步 把导数翻回经济含义\n固定 \\(l\\) 时，多劳动的消费边际增益是 \\(\\frac{w}{c^2}\\)，其工资导数为\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{(n+wl)^2}\\right)=\\frac{n-wl}{c^3}。\n\\]\n工资增加每小时收入，也经既有劳动提高消费、降低边际效用，净作用不恒正。代入最优劳动后，\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}，\n\\]\n正好由同一个分子判号。\n\n最后把两种效用各自的域、参与门槛、方向写在一起。跨过峰值的有限工资变化须比较两端真实劳动量，不能只用某处局部导数。接下来完成原第3问的完整答卷，再逐项核对。",
+      "candidateSourceMirrors": [],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/53/teachingRounds/3/actualTeachingText",
+      "days": [
+        7
+      ],
+      "preciseOriginalText": "## 回原一般模型按守汇率承诺给方向\n这一段从数例回到2026原问，接上实际政策操作；每个用于唯一方向的额外条件单独声明。\n\n### 题目与条件\n原题IS为 \\(Y=C(Y-T)+I(r)+G+NX(e)\\)，LM为 \\(M/P=L(r,Y)\\)，外汇出清 \\(NX(e)=CF(r)\\)，\\(e\\) 为外币/本币。虽题头写浮动，后文明确承诺调供币守现有汇率，再实行财政扩张。采用 \\(0<c=C'<1\\)、局部 \\(CF_r\\ne0\\)；为供币方向另采用价格固定及 \\(L_Y>0\\)。交 \\(Y,r,NX\\) 三方向，涵盖增支与减税，不搬自编数值当原给。\n\n### 思路\n守汇率与未移动的贸易函数先确定净出口\n↓\n资本流出对利率有反应，外汇出清才足以锁利率\n↓\n商品市场求财政净冲击，央行供币适应新收入\n\n### 第1步　从外汇关系明确除法条件\n\\(de=0\\)、函数未变，故 \\(dNX=0\\)。局部外汇式为 \\(NX_e\\,de=CF_r\\,dr\\)；只有 \\(CF_r\\ne0\\) 才能推出 \\(dr=0\\)。\n\n### 第2步　求收入并分别覆盖两种财政扩张\n\\[\ndY=c(dY-dT)+I_rdr+dG+dNX，\\qquad\n dY=\\frac{dG-c\\,dT}{1-c}。\n\\]\n增支 \\(dG>0\\) 或减税 \\(dT<0\\) 在其余财政项不反向抵消时均使分子为正，收入上升。利率不变，贸易余额不变。\n\n### 第3步　说明守汇率的供币及退化分支\n固定 \\(P\\)、\\(L_Y>0\\) 时 \\(d(M/P)=L_YdY>0\\)，央行扩张货币，不能又固定 \\(M\\)。若 \\(CF_r=0\\)，单靠守汇率不确定 \\(dr\\)，须另给货币反馈或资本流动条件，标准唯一方向不得直接外推。",
+      "originalTeacherControlToMove": null,
+      "finding": "将当前讲解中真实数学比式改为横线分式；原净题、变量、条件与结论不变。",
+      "proposedText": "## 回原一般模型按守汇率承诺给方向\n这一段从数例回到2026原问，接上实际政策操作；每个用于唯一方向的额外条件单独声明。\n\n### 题目与条件\n原题IS为 \\(Y=C(Y-T)+I(r)+G+NX(e)\\)，LM为 \\(\\frac{M}{P}=L(r,Y)\\)，外汇出清 \\(NX(e)=CF(r)\\)，\\(e\\) 为外币/本币。虽题头写浮动，后文明确承诺调供币守现有汇率，再实行财政扩张。采用 \\(0<c=C'<1\\)、局部 \\(CF_r\\ne0\\)；为供币方向另采用价格固定及 \\(L_Y>0\\)。交 \\(Y,r,NX\\) 三方向，涵盖增支与减税，不搬自编数值当原给。\n\n### 思路\n守汇率与未移动的贸易函数先确定净出口\n↓\n资本流出对利率有反应，外汇出清才足以锁利率\n↓\n商品市场求财政净冲击，央行供币适应新收入\n\n### 第1步　从外汇关系明确除法条件\n\\(de=0\\)、函数未变，故 \\(dNX=0\\)。局部外汇式为 \\(NX_e\\,de=CF_r\\,dr\\)；只有 \\(CF_r\\ne0\\) 才能推出 \\(dr=0\\)。\n\n### 第2步　求收入并分别覆盖两种财政扩张\n\\[\ndY=c(dY-dT)+I_rdr+dG+dNX，\\qquad\n dY=\\frac{dG-c\\,dT}{1-c}。\n\\]\n增支 \\(dG>0\\) 或减税 \\(dT<0\\) 在其余财政项不反向抵消时均使分子为正，收入上升。利率不变，贸易余额不变。\n\n### 第3步　说明守汇率的供币及退化分支\n固定 \\(P\\)、\\(L_Y>0\\) 时 \\(d(\\frac{M}{P})=L_YdY>0\\)，央行扩张货币，不能又固定 \\(M\\)。若 \\(CF_r=0\\)，单靠守汇率不确定 \\(dr\\)，须另给货币反馈或资本流动条件，标准唯一方向不得直接外推。",
+      "candidateSourceMirrors": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/21/goals/3/teacherLanguage"
+        }
+      ],
+      "status": "已写scratch候选，待非作者实审和主控安装读回；非仓库已修复声明"
+    }
+  ],
+  "delegatedKnownClosures": [
+    {
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "finding": "逐日开场无条件说未正式开课、新口令会抹已开始进度",
+      "owner": "/root",
+      "evidence": "firstweek-opening.patch.json + opening-review.json；根控称已装14项，本报告未重写md开场。"
+    },
+    {
+      "days": [
+        2
+      ],
+      "finding": "R11深化materials13/16/17教学payload指数/分式显示",
+      "owner": "/root + /root/feedback_menu",
+      "evidence": "firstweek-deep-display.patch.json + deep-display-review.json；本候选不重复。"
+    },
+    {
+      "days": [
+        6
+      ],
+      "finding": "逐日md两CHECK仍旧Windows图链/斜线公式，实际当前源已新",
+      "owner": "/root",
+      "evidence": "根控将在canonical与本候选采用后按实际源重投影；本代理不改md。"
+    },
+    {
+      "days": [
+        7
+      ],
+      "finding": "plans49/53 current canonical镜像仍有M/P；原给(M/P)^d引文保真不扫",
+      "owner": "/root/feedback_runtime_review",
+      "evidence": "runtime_audit/canonical-current-check.final-v2.patch.json；本候选仅改plans53/r3讲解及其源稿，不改canonical。"
+    }
+  ],
+  "retainedBoundaries": [
+    "仅days1—7；不扩8—30，不动运行账/真实学习/授课权/Git，不正式开课。",
+    "没有因看见登记/核答字样而全删自然交卷句；教师责任私有保存原句，独立保护和帮助曝光仍须按现行系统规则执行。",
+    "D7原净题、原核答条件/正确值/全套数量、既有after-CHECK五行小结及既有private note都保；扩充同一讲解目标，不增任务/阶段/分钟。",
+    "不存在无限未知缺陷保证；本报告不能单独作为第一周整体验收或正式开课授权。"
+  ],
+  "nextRequired": [
+    "对精确framework.final-v2的62ops完成非作者内容与真实安装器操作前置实审。",
+    "同一现有teacher材料追加相应false private note引用或由根控统一处理，避免父字段未被leaf sourceRef读取。",
+    "主控安装顺序：本候选和common/tool→canonical当前核答→同文propagate/引用和值指纹刷新；图与逐日md按最终源重投影，核实际实物。",
+    "合并共同/工具、canonical、图、每日md及实际准入/装后读回，才能报告第一周准备完成。"
+  ],
+  "supersedesCandidateOnly": {
+    "path": "/workspace/scratch/r16/framework.patch.json",
+    "patchSHA256": "b50fdb4ee6f12823b24d900ceb9e90b41670c3fafe563f337017636ecc1578f8",
+    "installable": false
+  }
+}

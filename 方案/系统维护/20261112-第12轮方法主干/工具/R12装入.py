@@ -266,12 +266,12 @@ _TARGET_JSON_CACHE = {}
 
 
 def current_target_json(rel):
-    """同一目标字节只解析一次；每次仍读实际字节并核SHA，写回后自动失效。"""
+    """同一owner使用本次实读的目标字节快照；下一owner开始前清空。"""
+    cached = _TARGET_JSON_CACHE.get(rel)
+    if cached is not None:
+        return cached[1]
     raw = (ROOT / rel).read_bytes()
     digest = sha_bytes(raw)
-    cached = _TARGET_JSON_CACHE.get(rel)
-    if cached is not None and cached[0] == digest:
-        return cached[1]
     obj = json.loads(raw.decode('utf-8-sig'))
     _TARGET_JSON_CACHE[rel] = (digest, obj)
     return obj
@@ -281,8 +281,40 @@ def is_hist(path):
     return any('histor' in str(p).lower() or str(p) in {'authorLineChecks', 'R2NormativeAnswerRefs', 'sourceNormativeRefs'} for p in path)
 
 
+def current_ref_pointer(obj, path=()):
+    """当前来源兼容 pointer/jsonPointer；双写冲突或类型异常拒绝，旧证据不解析。"""
+    if is_hist(path) or not isinstance(obj, dict):
+        return None
+    if not isinstance(obj.get('file') or obj.get('path'), str):
+        return None
+    present = [k for k in ('jsonPointer', 'pointer') if k in obj]
+    for key in present:
+        demand(isinstance(obj[key], str), f'当前来源指针非字符串：{path}/{key}')
+        demand(obj[key] == '' or obj[key].startswith('/'), f'当前来源指针须为空或以/开头：{path}/{key}')
+        demand(not re.search(r'~(?:[^01]|$)', obj[key]), f'当前来源指针含非法~转义：{path}/{key}')
+    demand(len(present) < 2 or obj[present[0]] == obj[present[1]],
+           f'当前来源 pointer/jsonPointer 冲突：{path}')
+    return obj[present[0]] if present else None
+
+
+def validate_current_ref_aliases(obj, path=()):
+    """全文件写前预检：不能在较早文件已写后才发现别名冲突。"""
+    if is_hist(path):
+        return
+    if isinstance(obj, dict):
+        current_ref_pointer(obj, path)
+        for key, value in obj.items():
+            validate_current_ref_aliases(value, path + (key,))
+    elif isinstance(obj, list):
+        for i, value in enumerate(obj):
+            validate_current_ref_aliases(value, path + (i,))
+
+
 def rebind_json(obj, mapping, changed_now, path=()):
     """返回替换次数。mapping: 旧哈希->新哈希；changed_now: 当前树已变文件->新哈希"""
+    if not path:
+        # 同一owner内仅解析一次实际目标快照；本owner落盘后下一个owner重新读取。
+        _TARGET_JSON_CACHE.clear()
     n = 0
     if isinstance(obj, dict):
         hist = is_hist(path)
@@ -297,20 +329,22 @@ def rebind_json(obj, mapping, changed_now, path=()):
                 n += rebind_json(v, mapping, changed_now, path + (k,))
         # 指针值哈希
         f = obj.get('file') or obj.get('path')
-        if (not hist and isinstance(f, str) and f in changed_now and isinstance(obj.get('jsonPointer'), str)):
+        pointer = current_ref_pointer(obj, path)
+        if (not hist and isinstance(f, str) and f in changed_now):
             # 路径决定本对象的指纹；只有值封签的当前索引也须跟随实际指针值。
             if isinstance(obj.get('sha256'), str) and HEX.fullmatch(obj['sha256']) and obj['sha256'] != changed_now[f]:
                 obj['sha256'] = changed_now[f]
                 n += 1
             if isinstance(obj.get('valueSHA256'), str):
+                demand(pointer is not None, f'当前来源值封签缺指针：{f} {path}')
                 try:
                     target = current_target_json(f)
-                    nv = value_hash(walk_pointer(target, obj['jsonPointer']))
+                    nv = value_hash(walk_pointer(target, pointer))
                     if nv != obj['valueSHA256']:
                         obj['valueSHA256'] = nv
                         n += 1
-                except (KeyError, IndexError, ValueError):
-                    pass
+                except (OSError, KeyError, IndexError, ValueError, TypeError) as exc:
+                    raise SystemExit(f'停止：当前来源指针值不可读：{f}{pointer}：{exc}')
     elif isinstance(obj, list):
         hist = is_hist(path)
         for i, v in enumerate(obj):
@@ -324,6 +358,11 @@ def rebind_json(obj, mapping, changed_now, path=()):
 
 def cmd_rebind():
     files = binding_set()
+    # 当前JSON统一先解析并预检所有别名；格式不能保真者拒绝，不做绕过历史保护的文本替换。
+    for rel in files:
+        if rel.endswith('.json'):
+            obj = json.loads((ROOT / rel).read_text(encoding='utf-8-sig'))
+            validate_current_ref_aliases(obj)
     frozen = frozen_source_files() | {CONFIG}
     log = []
     # 文件 -> 自 HEAD 以来出现过的全部哈希（HEAD 及各次中间态），全部映射到最新；跨次调用保存在 .git 内（不入库）
@@ -358,17 +397,7 @@ def cmd_rebind():
                 try:
                     obj, fmt = fmt_of(raw)
                 except SystemExit:
-                    # 格式无法逐字节还原：只做哈希串文本替换（哈希唯一，安全）；若含需重算的指针值哈希则停止
-                    t2 = text
-                    for o, nw in mapping.items():
-                        t2 = t2.replace(o, nw)
-                    demand(not any(f'"{f}"' in text and '"valueSHA256"' in text for f in changed_now),
-                           f'{rel} 格式不可还原且含指针值哈希，须人工处理')
-                    if t2 != text:
-                        (ROOT / rel).write_bytes(t2.encode('utf-8'))
-                        total += 1
-                        log.append((rnd, rel, 'text'))
-                    continue
+                    raise SystemExit(f'停止：{rel} 格式不可保真，拒绝绕过历史字段保护')
                 n = rebind_json(obj, mapping, changed_now)
                 if n:
                     new = dump(obj, fmt)

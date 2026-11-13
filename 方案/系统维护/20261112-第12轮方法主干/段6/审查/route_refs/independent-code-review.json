@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewedPatchSHA256s": [
+    "b6168f80de6f3b4b315efd51256116a0aeb644ee5e2dc03f44dbab40789c5493",
+    "2738b5b45be55018edc4506c16725a157becb5df9400d52e58f40a280770d9b0",
+    "8ccf480ff765caa934fbcf4dfb224d7cacbcaa7a34320a9644c9dc32a018acd0"
+  ],
+  "reviewedFiles": [
+    {
+      "file": "/workspace/scratch/r16/route_refs/R12装入.py.candidate-v5",
+      "sha256": "b6168f80de6f3b4b315efd51256116a0aeb644ee5e2dc03f44dbab40789c5493"
+    },
+    {
+      "file": "/workspace/scratch/r16/route_refs/migrate_routes.final-v2.py",
+      "sha256": "2738b5b45be55018edc4506c16725a157becb5df9400d52e58f40a280770d9b0"
+    },
+    {
+      "file": "/workspace/scratch/r16/route_refs/audit_routes.final-v2.py",
+      "sha256": "8ccf480ff765caa934fbcf4dfb224d7cacbcaa7a34320a9644c9dc32a018acd0"
+    }
+  ],
+  "reviewScope": "非作者独立全码审查四路由迁移及只读扫描器、v5精确新增差分；只批准三份代码，不批准尚未由根控稳定reg后生成的实际迁移计划。所有执行验证在scratch独立Git副本，未改831共享源、Git或授课权。",
+  "components": {
+    "helper": {
+      "passed": true,
+      "reviewFile": "/workspace/scratch/r16/route_refs/independent-helper-review.json",
+      "reviewSHA256": "50aa2be32037d401f954f18fd2205f4a6aa0ee65b0e77feb6d01fc9579075e82",
+      "newIndependentTests": 14,
+      "details": [
+        "当前file/path身份下pointer/jsonPointer类型、起始与~转义语法及双写冲突先全owner预检，再允许重绑写入。",
+        "历史/authorLineChecks/R2NormativeAnswerRefs/sourceNormativeRefs保留，取消不可保真JSON的文本hash替换fallback。",
+        "按当前file身份更新文件封签；值封签实际读目标/解码/指针，缺失或损坏停错；同owner快照、下一owner清缓存重新读。",
+        "精确未改v4安全部分复用先前非作者审查；本次新增逻辑另做独立14项而非只认作者报告。"
+      ]
+    },
+    "migration": {
+      "passed": true,
+      "details": [
+        "写集合硬编码四个辅助路由文件。REG/CFG/runtime只读并进入CAS，CFG仍须等HEAD，53构造ref/7源逐file/value核验。",
+        "旧完整执行副本显式移到局部historical，当前视图只绑定对应实际scopeRoute的value-only pointer；保外部scope行索引，原问条件/输出/实际结果由保真断言和完整归档保护。",
+        "28活复验事件保持原顺序与分钟，仅12条主事件和12条feedback辅助日期同步；日期ref只取activity/day标量，不把整活动或登记整SHA引入环。",
+        "当前显式source对象按真实file身份和pointer重算；任何剩余四owner互引均拒绝。HEAD、全readCAS、实际installed helper在源写前和临时分阶段后两次核验。",
+        "四目标拒symlink祖先、hardlink/同物理路径别名，所有tmp与rollback目标在任何迁移源写前统一预检；单文件atomic replace，普通中途失败反向恢复已写目标，遇并发编辑不冒险覆写。",
+        "final-v2输出必须全新独占out，固定dirfd和O_DIRECTORY/O_NOFOLLOW逐层拥有目录；产品O_EXCL/O_NOFOLLOW，核inode/nlink/hash及祖先，写源前再次验证；apply-result预留FD仅从该FD更新。",
+        "工具严格先校验candidate bytes后直接compile该bytes，无路径二次读取执行；plan.json保冻结计划，apply-result.json写实际完成回执。"
+      ]
+    },
+    "scanner": {
+      "passed": true,
+      "details": [
+        "只读四route和其依赖，区分historical与active file/value引用、pointer别名异常、当前视图与实际scopeRoute差异、事件日期和分钟。",
+        "source路径解析须在root内；final-v2使用与迁移同一独占输出守卫，不能经scratch子产物symlink/hardlink改源码。",
+        "扫描统计不是准入批准；历史来源过时仍按history显示，当前零失配须由根控最终冻结后的实际现场读回确认。"
+      ]
+    }
+  },
+  "fixedRejectedVersion": {
+    "oldMigrationSHA256": "db6e1ffbf3eea3c3d714a8b46d4b69784a5e5bafdbf02d9cd914b194e9e36619",
+    "oldAuditSHA256": "7ad62c50b8fa88e18550ef45edf63129ed32793c91ddd5130f431cf9a67234f3",
+    "oldPassed": false,
+    "issue": "只验out根在repo外，预存子产物symlink能在默认只读命令覆盖fixture运行账；工具校验bytes后又按路径exec也存在窗口。",
+    "independentReproduction": "/workspace/scratch/r16/runtime_audit/route-negative-output",
+    "fixedVersionVerification": "final-v2原两反例均拒绝；晚植入leaf/ancestor symlink、hardlink也拒绝；已校验bytes后工具路径变化不执行新路径内容。",
+    "sharedRuntimeOrRepoAffected": false
+  },
+  "independentEvidence": [
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/v5-independent/result.json",
+      "sha256": "02502e4b789b81ec1ef80cccc1896daf246c5bd7e954a7a1ab00dab9e3d88a31"
+    },
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/routes-v2-independent/result.json",
+      "sha256": "0276570fec6c3cd214ed10d088670641eb9da57f1077d982412f3447282e7941"
+    },
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/routes-v2-independent/source-path-negative-result.json",
+      "sha256": "b8eb0636635826dfb9adde708fc150c1d5309495784f3a4f29abf19c8027bb01"
+    },
+    {
+      "file": "/workspace/scratch/r16/runtime_audit/routes-v2-independent/independent-preservation.json",
+      "sha256": "e6789f6e7613685f39c65a0cc6875c025a5a1186ead11c2d035135e833896b60"
+    }
+  ],
+  "independentCounts": {
+    "helperNewTests": 14,
+    "migrationAndScannerExecutionTests": 10,
+    "extraSourcePathNegatives": 2,
+    "allArchivedValuesComparedToIndependentGitPreimage": 5958,
+    "retainedFullEvents": 28,
+    "eventDayCorrections": 12,
+    "feedbackDayCorrections": 12,
+    "currentRefsInFixtureActualScan": 2942,
+    "currentMetadataViewsInFixtureActualScan": 1041
+  },
+  "negativeAndRecoveryResults": [
+    "默认readonly迁移/扫描器对既存out+指向runtime的symlink直接拒绝，所有源字节保留。",
+    "运行时迟植入输出叶子或祖先symlink、已输出plan硬链替换，拒绝且无迁移源写。",
+    "源目标硬链、源内部祖先symlink alias均拒绝，未写任何目标。",
+    "实际精确plan的四file apply成功；reg/cfg/runtime字节不变，单独result回执可读。",
+    "实际第2个source replace失败，先前写入完全回滚，tmp/rollback清理。",
+    "所有临时/rollback分阶段后注入新runtime字节，第二CAS拒绝全部route payload并保留该新runtime。",
+    "独立fixture应用后scanner统计2942活ref、1041视图、28事件零失配；独立逐5958归档值比对原Git preimage相等。"
+  ],
+  "boundaries": [
+    "本报告不是任何共享实际plan的批准。根控须先稳定v5下当前source/reg，重新生成精确plan；独立审查新plan的before/after/readCAS/HEAD/四write集后才能apply。",
+    "本轮fixture计划及作者plan-final-v1均不因代码通过而获准用于共享apply。后续source/reg改动应由CAS拒绝并重新生成计划，不能手工刷新已审计划哈希。",
+    "辅助currentExecution引用不是教学准入、日程重排或学习通过。原Gate/运行账/真实稿冻结与角色释放规则继续独立生效。",
+    "全新--out是final-v2接口要求；plan.json固定保留，本次完成状态看apply-result.json。",
+    "单文件原子替换不声称全文件系统事务；异常或外部并发导致无法安全回滚时依scratch原before图恢复并重新核验，不冒险丢真实改动。"
+  ],
+  "actualSharedPlanApproved": false,
+  "findings": []
+}

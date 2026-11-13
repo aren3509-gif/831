@@ -1,0 +1,217 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "patchSHA256": "b6821d71f18cb251e211a7649fe40a9655962fd491af2075346986003626cd88",
+  "reviewedPatchSHA256s": [
+    "b6821d71f18cb251e211a7649fe40a9655962fd491af2075346986003626cd88"
+  ],
+  "patchFile": "/workspace/scratch/r16/framework.final-v2.patch.json",
+  "reviewScope": "非作者独立实读62项变化；独立数学核验、原数据保真及实际安装器临时副本装入；不包含尚未提供的private-note教师ref附属补丁，不据本报告宣称发布链已闭合。",
+  "author": "framework",
+  "reviewer": "feedback_runtime_review",
+  "operations": 62,
+  "mainBodyChanges": 18,
+  "teacherControlMoveBodies": 16,
+  "newNoteOperations": 26,
+  "existingNoteRewriteOperations": 2,
+  "changedFromRejectedCandidate": {
+    "rejectedSHA256": "b50fdb4ee6f12823b24d900ceb9e90b41670c3fafe563f337017636ecc1578f8",
+    "rejectedReason": "26个不存在的teacherOnlyDeliveryNote误用rewrite。实际安装器在独立副本拒绝，副本源均未落盘。",
+    "exactOperationKindChanges": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27,
+      29,
+      31,
+      33,
+      39,
+      41,
+      43,
+      45,
+      47,
+      49,
+      53,
+      55,
+      57,
+      59
+    ],
+    "allValuesAndOtherOperationsIdentical": true
+  },
+  "contentReview": {
+    "D7SelfContainedQuestion": {
+      "passed": true,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/13/teachingRounds/2/actualTeachingText",
+      "details": [
+        "效用、价格、收入、连续非负数量和线性预算完整；三种数量仍为原输出，最优依据服务于既有核答。",
+        "思路从已给预算与正平方目标出发，依次覆盖可行束、顶点上限、达到上限和回验，未在理由之前偷用最优支出或最优数量。",
+        "Hessian为diag(2,6,16)，凸性成立；给出的四个权重非负、合计1并重构每个可行束；原点覆盖未花完预算。",
+        "四顶点效用0/256/192/128正确；256-平均效用=256λO+64λB+128λC，只在λA=1时为0，故唯一最优(16,0,0)。",
+        "平方上界保留为验算，未把它恢复为主开局；原题净题、核答、独立五行总结、分钟阶段与旧note原值不变。"
+      ],
+      "independentExactQuarterUnitCases": 6545
+    },
+    "otherBodies": {
+      "passed": true,
+      "details": [
+        "16个后台控制移出时，旧正文中数学片段逐项保持一致。",
+        "教师备注均sendToStudent=false，原有两处备注原文完整保留并追加。",
+        "供币M/P改横线分式只改变显示；宏观teacherLanguage原list形状与6块顺序保持。",
+        "同文源镜像均与主正文实际新值相等。"
+      ]
+    }
+  },
+  "preservation": {
+    "passed": true,
+    "actualToolPreservesEveryPreexistingNonTargetField": true,
+    "originalNetQuestionConditionsOutputsIDsStagesMinutesOldSignaturesPreserved": true,
+    "originalHistoricalEntriesPreserved": true,
+    "D7OriginalCheckAndFiveLineSummaryUnchanged": true,
+    "configurationAndSevenFrozenSourcesUnchanged": true,
+    "runtimeAndOwnershipTouched": false
+  },
+  "installation": {
+    "passed": true,
+    "method": "实际已安装R12装入.py cmd_apply，在独立临时Git副本（真实课表53refs及7冻结源）运行；不是只做无约束dict赋值。",
+    "evidenceFile": "/workspace/scratch/r16/runtime_audit/framework-install-v2-after-canonical-result.json",
+    "evidenceSHA256": "f137f35a4e96c795753d80f3897b2071474a2c8cf2538074ab07426a0e7b900a",
+    "actualToolSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+    "operationsReadBack": 62,
+    "sharedRepositoryUnchanged": true
+  },
+  "teacherNoteMappings": [
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/2/teachingRounds/0/actualTeachingText",
+      "notePointer": "/plans/2/teachingRounds/0/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/2/teachingRounds/1/actualTeachingText",
+      "notePointer": "/plans/2/teachingRounds/1/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/2/teachingRounds/2/actualTeachingText",
+      "notePointer": "/plans/2/teachingRounds/2/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/2/teachingRounds/3/actualTeachingText",
+      "notePointer": "/plans/2/teachingRounds/3/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/10/teachingRounds/0/actualTeachingText",
+      "notePointer": "/plans/10/teachingRounds/0/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/33/teachingRounds/3/actualTeachingText",
+      "notePointer": "/plans/33/teachingRounds/3/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/42/teachingRounds/3/actualTeachingText",
+      "notePointer": "/plans/42/teachingRounds/3/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/35/teachingRounds/0/actualTeachingText",
+      "notePointer": "/plans/35/teachingRounds/0/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/35/uniqueOriginalDelivery/teacherSections/2/text",
+      "notePointer": "/plans/35/uniqueOriginalDelivery/teacherSections/2/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/40/teachingRounds/3/actualTeachingText",
+      "notePointer": "/plans/40/teachingRounds/3/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/41/teachingRounds/3/actualTeachingText",
+      "notePointer": "/plans/41/teachingRounds/3/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/48/teachingRounds/4/actualTeachingText",
+      "notePointer": "/plans/48/teachingRounds/4/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/48/teachingRounds/4/teacherKey",
+      "notePointer": "/plans/48/teachingRounds/4/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/10/uniqueOriginalDelivery/teacherSections/0/text",
+      "notePointer": "/plans/10/uniqueOriginalDelivery/teacherSections/0/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/10/uniqueOriginalDelivery/teacherSections/1/text",
+      "notePointer": "/plans/10/uniqueOriginalDelivery/teacherSections/1/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "bodyPointer": "/plans/10/uniqueOriginalDelivery/teacherSections/3/text",
+      "notePointer": "/plans/10/uniqueOriginalDelivery/teacherSections/3/teacherOnlyDeliveryNote",
+      "controlRetainedExactly": true,
+      "sendToStudent": false
+    }
+  ],
+  "requiredSupplementBeforeRelease": [
+    "给对应现用TEACH/教师材料精确补挂这些private note的teacher-only sourceRefs并刷新file/value指纹，另做非作者审查；不能只在不被读取的新字段里保留边界。",
+    "实际逐日实施稿和源镜像正常传播后做装后读回；旧失败候选与旧签字继续追溯，不用本内容报告代替发布准入。"
+  ],
+  "releaseChainClaimedComplete": false,
+  "sourceSHA256s": {
+    "资料/教学备课/R5完整复验/非保护完整基线.json": "f0cf2c0b61cdf84b7ff64845e0dfbf128a270fdb7cf36cdaaac7677dd057e75a",
+    "资料/教学备课/宏观课程实施候选.json": "ae874557bc64d92b8c6d54b61c4a9913ccaa1128ed6cb0d877ee890ceefa39c4",
+    "资料/教学备课/微观课程实施候选.json": "dbcacafa8ca626c93413f180c6c54266740b143d11eae762bd2491b4eadd8bec"
+  },
+  "findings": []
+}

@@ -52,7 +52,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[g(t)=\\frac{t^2}{4}+y-t，\\quad g'(t)=\\frac{t}{2}-1，\\quad g''(t)=\\frac{1}{2}>0。\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。",
+            "sourceAnswer": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n得分要点（非官方）：写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -82,7 +82,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[g(t)=\\sqrt t+4\\sqrt{y-t}，\\quad0\\le t\\le y，\\qquad g''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\quad(0<t<y)。\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。",
+            "sourceAnswer": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt t+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。\n\n得分要点（非官方）：写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -112,7 +112,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。",
+            "sourceAnswer": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n得分要点（非官方）：以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -150,7 +150,7 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/23/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -194,7 +194,7 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/23/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -241,7 +241,7 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/23/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -421,14 +421,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/2/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/2/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -589,14 +589,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/3/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/3/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -759,14 +759,14 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/3/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/9/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
@@ -961,14 +961,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/18/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/18/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -1012,14 +1012,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/18/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/18/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -1192,14 +1192,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/19/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/19/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -1360,14 +1360,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/22/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/22/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -1532,14 +1532,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/23/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/23/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -1704,14 +1704,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/24/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/24/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -1864,14 +1864,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/26/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/26/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2057,14 +2057,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/27/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/27/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2108,14 +2108,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/27/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/27/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2237,7 +2237,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "两种理论都解释人们希望持有多少货币，均把持币与收入或财富、资产选择联系起来。\n\n①理论基础与规模。凯恩斯以交易、预防和投机动机说明流动偏好；交易及预防需求通常随当期收入和支付规模增加。弗里德曼从财富组合出发，以永久收入衡量较长期财富尺度，并考虑财富构成、偏好和制度。\n\n②利率与资产回报。凯恩斯的投机需求涉及名义利率、持币相对债券的机会成本及债券价格预期，可规范表示为实际需求 \\(L(Y,i)\\)。弗里德曼比较货币自身与债券、股票、实物等资产的相对回报；货币也可能支付利息，故不能说利率完全无作用，也不能一律把货币回报设为0。\n\n③稳定性。凯恩斯强调流动偏好、预期及利率变化；弗里德曼强调给定决定量时需求函数较稳定。函数稳定不等于决定量、余额或流通速度不变。利率敏感程度和预期作用仍须按具体模型及经验条件比较，不能用“有作用／完全无作用”代替。",
+            "sourceAnswer": "两种理论都解释人们希望持有多少货币，均把持币与收入或财富、资产选择联系起来。\n\n①理论基础与规模。凯恩斯以交易、预防和投机动机说明流动偏好；交易及预防需求通常随当期收入和支付规模增加。弗里德曼从财富组合出发，以永久收入衡量较长期财富尺度，并考虑财富构成、偏好和制度。\n\n②利率与资产回报。凯恩斯的投机需求涉及名义利率、持币相对债券的机会成本及债券价格预期，可规范表示为实际需求 \\(L(Y,i)\\)。弗里德曼比较货币自身与债券、股票、实物等资产的相对回报；货币也可能支付利息，故不能说利率完全无作用，也不能一律把货币回报设为0。\n\n③稳定性。凯恩斯强调流动偏好、预期及利率变化；弗里德曼强调给定决定量时需求函数较稳定。函数稳定不等于决定量、余额或流通速度不变。利率敏感程度和预期作用仍须按具体模型及经验条件比较，不能用“有作用／完全无作用”代替。\n\n得分要点（非官方）：按同一维度比较两理论的基础、收入或财富尺度、利率及相对回报、稳定性；共同点与差异兼具；不将稳定函数写成固定余额或速度。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -2262,7 +2262,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "新、旧数量论都重视货币数量与名义收入、支出的关系。古典常用\n\\[\nMV=PY，\\qquad M^d=kPY。\n\\]\n交换式侧重货币与交易或收入的联系，现金余额式侧重愿意持有的余额。\n\n①古典基准。\\(MV=PY\\) 按速度定义成立；还需另取 \\(V\\) 或 \\(k\\) 外生稳定、实际产出 \\(Y\\) 由实物因素决定，货币增加才使价格同比例上升。交换关系本身不能单独证明该因果结果。\n\n②新数量论。弗里德曼从财富选择出发，用永久收入、货币与其他资产的相对回报、财富构成及偏好等解释实际货币需求。稳定的是给定决定量时的函数关系，速度仍可随其决定量变化；若 \\(\\frac{M}{P}=kY\\)，则 \\(V=\\frac{1}{k}\\)，只有固定 \\(k\\) 才有固定速度。\n\n③收入与价格。需求关系须与货币供给及市场均衡结合，才能讨论名义支出；名义支出的变化怎样分为价格和实际产出，还需供给、预期和调整条件。不能把稳定函数误写成速度常数，也不能把长期货币观点扩大为短期实际产出永不受影响。",
+            "sourceAnswer": "新、旧数量论都重视货币数量与名义收入、支出的关系。古典常用\n\\[\nMV=PY，\\qquad M^d=kPY。\n\\]\n交换式侧重货币与交易或收入的联系，现金余额式侧重愿意持有的余额。\n\n①古典基准。\\(MV=PY\\) 按速度定义成立；还需另取 \\(V\\) 或 \\(k\\) 外生稳定、实际产出 \\(Y\\) 由实物因素决定，货币增加才使价格同比例上升。交换关系本身不能单独证明该因果结果。\n\n②新数量论。弗里德曼从财富选择出发，用永久收入、货币与其他资产的相对回报、财富构成及偏好等解释实际货币需求。稳定的是给定决定量时的函数关系，速度仍可随其决定量变化；若 \\(\\frac{M}{P}=kY\\)，则 \\(V=\\frac{1}{k}\\)，只有固定 \\(k\\) 才有固定速度。\n\n③收入与价格。需求关系须与货币供给及市场均衡结合，才能讨论名义支出；名义支出的变化怎样分为价格和实际产出，还需供给、预期和调整条件。不能把稳定函数误写成速度常数，也不能把长期货币观点扩大为短期实际产出永不受影响。\n\n得分要点（非官方）：交代新旧数量论共同问题；区分交换恒等式与行为条件；比较货币需求决定量和速度处理；说明名义收入分解为价格与产出所需条件。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -2308,14 +2308,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/29/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/29/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2367,14 +2367,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/29/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/29/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2505,7 +2505,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用 \\(M,P,Y>0\\)、\\(k\\) 不变，货币清算给 \\(P=\\frac{M}{kY}\\)。若10%和4%为普通年度增幅，\n\\[\n\\frac{P_1}{P_0}=\\frac{1.10}{1.04}，\\qquad\n\\pi=\\frac{1.10}{1.04}-1=\\frac{3}{52}\\approx5.7692\\%。\n\\]\n回验 \\((1+\\pi)\\times1.04=1.10\\)。\n若二者解释为连续增长率，对 \\(\\ln P=\\ln M-\\ln k-\\ln Y\\) 求时间导数，得连续通胀率 \\(\\rho_P=0.10-0.04=0.06\\)，即6%。普通年度口径下6%仅为一阶近似，精确年度对数变化为 \\(\\ln1.10-\\ln1.04\\)，不能混为同一精确结果。",
+            "sourceAnswer": "采用 \\(M,P,Y>0\\)、\\(k\\) 不变，货币清算给 \\(P=\\frac{M}{kY}\\)。若10%和4%为普通年度增幅，\n\\[\n\\begin{gathered}\n\\frac{P_1}{P_0}=\\frac{1.10}{1.04}，\\\\\n\\pi=\\frac{1.10}{1.04}-1=\\frac{3}{52}\\approx5.7692\\%。\n\\end{gathered}\n\\]\n回验 \\((1+\\pi)\\times1.04=1.10\\)。\n若二者解释为连续增长率，对 \\(\\ln P=\\ln M-\\ln k-\\ln Y\\) 求时间导数，得连续通胀率 \\(\\rho_P=0.10-0.04=0.06\\)，即6%。普通年度口径下6%仅为一阶近似，精确年度对数变化为 \\(\\ln1.10-\\ln1.04\\)，不能混为同一精确结果。\n\n得分要点（非官方）：由货币清算推价格倍率；交普通年度精确通胀并回验；与连续率或一阶近似口径分开。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -2530,7 +2530,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "同一期 \\(M,P,Y>0\\)，由 \\(\\frac{M}{P}=kY\\) 得 \\(k=\\frac{\\frac{M}{P}}{Y}>0\\)。速度定义为\n\\[\nV=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}=\\frac{Y}{kY}=\\frac{1}{k}，\n\\qquad k=\\frac{1}{V}。\n\\]\n\\(k\\) 越大，每单位收入希望持有的实际余额越多，周转速度越低；回代 \\(Vk=1\\)。固定 \\(k\\) 等价于固定 \\(V\\)，不能一边固定、一边令其倒数增长。",
+            "sourceAnswer": "同一期 \\(M,P,Y>0\\)，由 \\(\\frac{M}{P}=kY\\) 得 \\(k=\\frac{\\frac{M}{P}}{Y}>0\\)。速度定义为\n\\[\n\\begin{gathered}\nV=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}=\\frac{Y}{kY}=\\frac{1}{k}，\\\\\nk=\\frac{1}{V}。\n\\end{gathered}\n\\]\n\\(k\\) 越大，每单位收入希望持有的实际余额越多，周转速度越低；回代 \\(Vk=1\\)。固定 \\(k\\) 等价于固定 \\(V\\)，不能一边固定、一边令其倒数增长。\n\n得分要点（非官方）：在同一期正域中写速度定义；代需求式推出互为倒数；解释持币与周转含义并回验。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -2557,7 +2557,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "由 \\(V=\\frac{1}{k}\\)，速度改变时须相应允许持币比例变化；除 \\(\\theta=0\\) 外，不能同时保留 \\(k\\) 固定。本问的新速度条件替代前问固定速度，货币与产出增长条件不变。\n\n若 \\(\\theta\\) 为普通年度速度增幅，采用 \\(1+\\theta>0\\)，\n\\[\n\\frac{P_1}{P_0}=\\frac{1.10(1+\\theta)}{1.04}，\\qquad\n\\pi=\\frac{1.10(1+\\theta)}{1.04}-1。\n\\]\n同时\n\\[\n\\frac{k_1}{k_0}=\\frac{1}{1+\\theta}，\\qquad\n\\frac{k_1-k_0}{k_0}=-\\frac{\\theta}{1+\\theta}，\n\\]\n后者并非精确等于 \\(-\\theta\\)。\n若10%、4%、\\(\\theta\\) 均为连续增长率，则 \\(\\rho_P=\\rho_M+\\rho_V-\\rho_Y=0.06+\\theta\\)，\\(\\rho_k=-\\theta\\)。\\(\\theta=0\\) 时分别还原前问同口径结果；正的速度增长在其余增长既定时提高通胀。",
+            "sourceAnswer": "由 \\(V=\\frac{1}{k}\\)，速度改变时须相应允许持币比例变化；除 \\(\\theta=0\\) 外，不能同时保留 \\(k\\) 固定。本问的新速度条件替代前问固定速度，货币与产出增长条件不变。\n\n若 \\(\\theta\\) 为普通年度速度增幅，采用 \\(1+\\theta>0\\)，\n\\[\n\\begin{gathered}\n\\frac{P_1}{P_0}=\\frac{1.10(1+\\theta)}{1.04}，\\\\\n\\pi=\\frac{1.10(1+\\theta)}{1.04}-1。\n\\end{gathered}\n\\]\n同时\n\\[\n\\begin{gathered}\n\\frac{k_1}{k_0}=\\frac{1}{1+\\theta}，\\\\\n\\frac{k_1-k_0}{k_0}=-\\frac{\\theta}{1+\\theta}，\n\\end{gathered}\n\\]\n后者并非精确等于 \\(-\\theta\\)。\n若10%、4%、\\(\\theta\\) 均为连续增长率，则 \\(\\rho_P=\\rho_M+\\rho_V-\\rho_Y=0.06+\\theta\\)，\\(\\rho_k=-\\theta\\)。\\(\\theta=0\\) 时分别还原前问同口径结果；正的速度增长在其余增长既定时提高通胀。\n\n得分要点（非官方）：明确速度增长替代固定持币比例；普通年度用倍率求通胀及持币比例变化；连续率另列；核零速度增长及正增长方向。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -2595,14 +2595,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/37/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/37/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2638,14 +2638,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/37/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/37/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2689,14 +2689,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/37/formalCompleteBaseline/teacherChecks/2",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/37/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -2821,7 +2821,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "补时间下标并采用 \\(a>0\\)。\\(P\\) 为对数价格，\\(E_{t-1}P_t\\) 为依据上期信息预测的本期价格。原AS移项得\n\\[\nP_t=E_{t-1}P_t+\\frac{Y_t-\\bar Y_t}{a}。\n\\]\n定义 \\(\\pi_t=P_t-P_{t-1}\\)。因 \\(P_{t-1}\\) 在上期已知，\\(E_{t-1}\\pi_t=E_{t-1}P_t-P_{t-1}\\)。两边同减上期价格即\n\\[\n\\pi_t=E_{t-1}\\pi_t+\\frac{Y_t-\\bar Y_t}{a}。\n\\]\n\n再明确另采用奥肯关系\n\\[\nY_t-\\bar Y_t=-\\kappa(u_t-u_t^n)，\\qquad\\kappa>0，\n\\]\n其单位须与绝对产出缺口和失业率单位相容，得到菲利普斯曲线\n\\[\n\\pi_t=E_{t-1}\\pi_t-\\frac{\\kappa}{a}(u_t-u_t^n)。\n\\]\n系数 \\(\\frac{\\kappa}{a}>0\\)；自然失业处通胀等于预期，固定预期时较低失业对应较高通胀。时间标记、\\(a>0\\) 及奥肯桥均为推导采用条件，不能说原AS自动给出失业关系。原式无供给冲击，不擅加冲击项；预期变化会移动短期关系，不能据此断言长期固定交换。",
+            "sourceAnswer": "补时间下标并采用 \\(a>0\\)。\\(P\\) 为对数价格，\\(E_{t-1}P_t\\) 为依据上期信息预测的本期价格。原AS移项得\n\\[\nP_t=E_{t-1}P_t+\\frac{Y_t-\\bar Y_t}{a}。\n\\]\n定义 \\(\\pi_t=P_t-P_{t-1}\\)。因 \\(P_{t-1}\\) 在上期已知，\\(E_{t-1}\\pi_t=E_{t-1}P_t-P_{t-1}\\)。两边同减上期价格即\n\\[\n\\pi_t=E_{t-1}\\pi_t+\\frac{Y_t-\\bar Y_t}{a}。\n\\]\n\n再明确另采用奥肯关系\n\\[\nY_t-\\bar Y_t=-\\kappa(u_t-u_t^n)，\\qquad\\kappa>0，\n\\]\n其单位须与绝对产出缺口和失业率单位相容，得到菲利普斯曲线\n\\[\n\\pi_t=E_{t-1}\\pi_t-\\frac{\\kappa}{a}(u_t-u_t^n)。\n\\]\n系数 \\(\\frac{\\kappa}{a}>0\\)；自然失业处通胀等于预期，固定预期时较低失业对应较高通胀。时间标记、\\(a>0\\) 及奥肯桥均为推导采用条件，不能说原AS自动给出失业关系。原式无供给冲击，不擅加冲击项；预期变化会移动短期关系，不能据此断言长期固定交换。\n\n得分要点（非官方）：补时间与预期信息口径；反解总供给后同减已知上期价格；另声明奥肯桥梁及单位；核系数、自然率及预期变化边界。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -2859,14 +2859,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/40/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/40/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3093,14 +3093,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/47/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/47/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3144,14 +3144,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/47/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/47/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3195,14 +3195,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/47/formalCompleteBaseline/teacherChecks/2",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/47/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3376,14 +3376,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/51/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/51/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3564,14 +3564,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/52/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/52/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3623,14 +3623,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/52/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/52/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3809,7 +3809,7 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/21/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -3985,7 +3985,7 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/22/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4021,14 +4021,14 @@
               "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
               "tree": "B",
               "jsonPointer": "/entries/8/answerMarkdown",
-              "sha256": "864a6ac97ea475485c11dec5affc04c2d90227dfa25f497ca101cbf8552f5b2a",
+              "sha256": "8ff17a695a01aaa2860151b1a7451f22bcb154cf084a1c431f3b09d1172e9a17",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/17/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4245,14 +4245,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/14/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/14/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4288,14 +4288,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/14/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/14/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4339,14 +4339,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/14/formalCompleteBaseline/teacherChecks/2",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/14/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4469,7 +4469,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "消费之谜表现为短期及家庭截面中收入较高时平均消费倾向常较低，长期总量上消费与收入大致同比增长、平均消费倾向较稳定。\n\n生命周期假说按一生资源安排消费。设剩余生活 \\(T>0\\) 期、工作 \\(0\\le R\\le T\\) 期、工作收入 \\(Y>0\\)、财富 \\(W\\ge0\\)。在零利率、寿命确定、无遗赠、可借贷及平滑偏好的简化条件下，\n\\[\nTC=W+RY，\\qquad C=\\frac{W}{T}+\\frac{R}{T}Y，\n\\]\n\\[\nAPC=\\frac{C}{Y}=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n固定 \\(W>0,T,R\\)，收入增加使平均消费倾向下降，且\n\\[\nMPC=\\frac{R}{T}<APC。\n\\]\n\\(W=0\\) 时该模型中的平均消费倾向为常数。跨家庭比较还须年龄系数可比及高收入组财富收入比较低。\n\n长期若财富与收入同比增长、财富收入比及年龄结构近稳，则平均消费倾向可近稳。工作期积累、退休期动用财富的机制，使两组事实相容；借贷限制、遗赠、不确定寿命或人口结构变化会改变上述结论，不能将其视为无条件规律。",
+            "sourceAnswer": "消费之谜表现为短期及家庭截面中收入较高时平均消费倾向常较低，长期总量上消费与收入大致同比增长、平均消费倾向较稳定。\n\n生命周期假说按一生资源安排消费。设剩余生活 \\(T>0\\) 期、工作 \\(0\\le R\\le T\\) 期、工作收入 \\(Y>0\\)、财富 \\(W\\ge0\\)。在零利率、寿命确定、无遗赠、可借贷及平滑偏好的简化条件下，\n\\[\nTC=W+RY，\\qquad C=\\frac{W}{T}+\\frac{R}{T}Y，\n\\]\n\\[\nAPC=\\frac{C}{Y}=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n固定 \\(W>0,T,R\\)，收入增加使平均消费倾向下降，且\n\\[\nMPC=\\frac{R}{T}<APC。\n\\]\n\\(W=0\\) 时该模型中的平均消费倾向为常数。跨家庭比较还须年龄系数可比及高收入组财富收入比较低。\n\n长期若财富与收入同比增长、财富收入比及年龄结构近稳，则平均消费倾向可近稳。工作期积累、退休期动用财富的机制，使两组事实相容；借贷限制、遗赠、不确定寿命或人口结构变化会改变上述结论，不能将其视为无条件规律。\n\n得分要点（非官方）：先交代两组消费事实；写出一生资源与消费关系及简化条件；分别解释短期或截面与长期的平均消费倾向；说明财富收入比及年龄结构等边界。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -4507,7 +4507,7 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/41/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
@@ -4521,7 +4521,7 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/41/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4736,14 +4736,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/36/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/36/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4795,14 +4795,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/36/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/36/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -4846,14 +4846,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/36/formalCompleteBaseline/teacherChecks/2",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/36/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5090,14 +5090,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/11/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/11/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5149,14 +5149,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/11/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/11/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5200,14 +5200,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/11/formalCompleteBaseline/teacherChecks/2",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/11/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5341,7 +5341,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用 \\(x,y,z\\ge0\\)、\\(x+2y+4z\\le16\\)。\\(U=x^2+3y^2+8z^2\\) 为凸函数。预算区域顶点为\n\\[O=(0,0,0)，\\ A=(16,0,0)，\\ B=(0,8,0)，\\ C=(0,0,4)，\\]\n其效用依次为0、256、192、128。任意可行束均可写成上述顶点的凸组合，其中\n\\[\\lambda_A=\\frac{x}{16}，\\quad\\lambda_B=\\frac{y}{8}，\\quad\\lambda_C=\\frac{z}{4}，\\quad\\lambda_O=1-\\lambda_A-\\lambda_B-\\lambda_C\\ge0。\\]\n由凸性，\n\\[U(x,y,z)\\le256\\lambda_A+192\\lambda_B+128\\lambda_C\\le256。\\]\n当且仅当 \\(\\lambda_A=1\\) 时，后一等号成立，此时前一等号也成立。因此唯一最优消费为\n\\[(x^*,y^*,z^*)=(16,0,0)。\\]\n检验：总支出 \\(16+2\\times0+4\\times0=16\\)，\\(U=256\\)。\n\n### 小总结（核答后）\n经济含义：比较端点后的严格差距，可以排除所有其他可行消费束。\n认出它：已得到凸组合依据，接着要求三种最优数量及唯一性。\n骨架：代原效用→比较顶点→用权重排其余束→回预算验数量。\n边界：本段唯一性依赖最高顶点严格高于其余顶点；并列时须另查。\n易错：漏写每一种商品的消费数量。",
+            "sourceAnswer": "采用 \\(x,y,z\\ge0\\)、\\(x+2y+4z\\le16\\)。\\(U=x^2+3y^2+8z^2\\) 为凸函数。预算区域顶点为\n\\[O=(0,0,0)，\\ A=(16,0,0)，\\ B=(0,8,0)，\\ C=(0,0,4)，\\]\n其效用依次为0、256、192、128。任意可行束均可写成上述顶点的凸组合，其中\n\\[\n\\begin{gathered}\n\\lambda_A=\\frac{x}{16}，\\\\\n\\lambda_B=\\frac{y}{8}，\\\\\n\\lambda_C=\\frac{z}{4}，\\\\\n\\lambda_O=1-\\lambda_A-\\lambda_B-\\lambda_C\\ge0。\n\\end{gathered}\n\\]\n由凸性，\n\\[U(x,y,z)\\le256\\lambda_A+192\\lambda_B+128\\lambda_C\\le256。\\]\n当且仅当 \\(\\lambda_A=1\\) 时，后一等号成立，此时前一等号也成立。因此唯一最优消费为\n\\[(x^*,y^*,z^*)=(16,0,0)。\\]\n检验：总支出 \\(16+2\\times0+4\\times0=16\\)，\\(U=256\\)。\n\n得分要点（非官方）：由凸组合覆盖全部可行束；比较原效用并证明唯一性；三种消费数量完整；回代预算与效用。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -5387,14 +5387,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/13/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/13/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5514,7 +5514,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用经济仍在陷阱区、其他支出固定、仅有利率渠道且无财富或预期通胀等额外价格渠道。将陷阱利率 \\(i_0\\) 代入商品市场得需求产出 \\(Y_0\\)。价格变化虽改变真实余额 \\(\\frac{M}{P}\\)，利率仍在下限，投资与需求产出不变，故\n\\[\n\\frac{dY}{dP}=0。\n\\]\n横 \\(Y\\)、纵 \\(P\\) 图中的总需求局部垂直。若价格变化使经济离开陷阱，其他区段一般仍可向下倾斜，不能把局部结论推广到整个价格范围。",
+            "sourceAnswer": "采用经济仍在陷阱区、其他支出固定、仅有利率渠道且无财富或预期通胀等额外价格渠道。将陷阱利率 \\(i_0\\) 代入商品市场得需求产出 \\(Y_0\\)。价格变化虽改变真实余额 \\(\\frac{M}{P}\\)，利率仍在下限，投资与需求产出不变，故\n\\[\n\\frac{dY}{dP}=0。\n\\]\n横 \\(Y\\)、纵 \\(P\\) 图中的总需求局部垂直。若价格变化使经济离开陷阱，其他区段一般仍可向下倾斜，不能把局部结论推广到整个价格范围。\n\n得分要点（非官方）：交代陷阱区及排除的额外价格渠道；说明真实余额改变为何不再改变利率、投资和产出；按坐标写局部总需求形状；保留离开陷阱的边界。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -5541,7 +5541,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "源回忆自述可能有误，“价格完全弹性”不足以唯一指定供给与需求闭合，应条件化回答。\n\n①若解释为古典弹性价格、垂直供给 \\(Y=\\bar Y\\)，并保留前问陷阱中的垂直需求 \\(Y=Y_d\\)，则二者同时清算须 \\(Y_d=\\bar Y\\)。两者不等时，两条垂线没有交点；相等时产出条件相容，但价格不由这两线唯一决定。不能用 \\(\\min(Y_d,\\bar Y)\\) 充当同时清算均衡。\n\n②若另采用通常斜总需求与古典垂直供给，产出为 \\(\\bar Y\\)，需求变化通过价格调整清算；这是另一闭合，不能强加为题面明给。\n\n③若“总需求与总产出有关”是问需求变化能否改变实现产出，陷阱局部需求产出 \\(Y_d\\) 可以随政府购买等自主支出变；若又要求古典供给完全清算，仍须 \\(Y_d=\\bar Y\\)。要解释二者不等时的实现量，须明确另引入配给、需求约束或离开陷阱等机制，不编唯一结果。",
+            "sourceAnswer": "仅有“价格完全弹性”这个条件，尚不足以唯一指定供给与需求的闭合方式，应按采用的模型分别回答。\n\n①若解释为古典弹性价格、垂直供给 \\(Y=\\bar Y\\)，并保留前问陷阱中的垂直需求 \\(Y=Y_d\\)，则二者同时清算须 \\(Y_d=\\bar Y\\)。两者不等时，两条垂线没有交点；相等时产出条件相容，但价格不由这两线唯一决定。不能用 \\(\\min(Y_d,\\bar Y)\\) 充当同时清算均衡。\n\n②若另采用通常斜总需求与古典垂直供给，产出为 \\(\\bar Y\\)，需求变化通过价格调整清算；这是另一闭合，不能强加为题面明给。\n\n③若“总需求与总产出有关”是问需求变化能否改变实现产出，陷阱局部需求产出 \\(Y_d\\) 可以随政府购买等自主支出变；若又要求古典供给完全清算，仍须 \\(Y_d=\\bar Y\\)。要解释二者不等时的实现量，须明确另引入配给、需求约束或离开陷阱等机制，不编唯一结果。\n\n得分要点（非官方）：先说明所采用的供给需求闭合；核两条垂线同时清算的相容条件；保留通常斜总需求及需求约束等条件化解释；不凭空取两产出的较小值。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -5579,21 +5579,21 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/38/formalCompleteBaseline/teacherSafeChecks",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/38/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5637,21 +5637,21 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/38/formalCompleteBaseline/teacherSafeChecks",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/38/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5776,7 +5776,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "由题给 \\(0<C\\prime<1\\)，有 \\(1-C\\prime>0\\)。在既定利率 \\(i\\) 下，\\(di=0\\)，投资不变；固定利率须由供币适应，不能再固定 \\(\\frac{M}{P}\\)。商品市场全微分并代入 \\(dT=dG\\)，得\n\\[\ndY=C'(dY-dT)+I'\\,di+dG，\n\\]\n\\[\n(1-C')dY=(1-C')dG，\\qquad dY=dG>0。\n\\]\n因此 \\(d(Y-T)=0\\)，\\(dC=0\\)、\\(dI=0\\)，新增政府购买逐额增加产出。货币市场相应需要\n\\[\nd\\left(\\frac{M}{P}\\right)=L_YdY=L_YdG。\n\\]\n回代支出关系 \\(dY=dC+dI+dG=dG\\)，与所得一致。",
+            "sourceAnswer": "由题给 \\(0<C\\prime<1\\)，有 \\(1-C\\prime>0\\)。在既定利率 \\(i\\) 下，\\(di=0\\)，投资不变；固定利率须由供币适应，不能再固定 \\(\\frac{M}{P}\\)。商品市场全微分并代入 \\(dT=dG\\)，得\n\\[\ndY=C'(dY-dT)+I'\\,di+dG，\n\\]\n\\[\n(1-C')dY=(1-C')dG，\\qquad dY=dG>0。\n\\]\n因此 \\(d(Y-T)=0\\)，\\(dC=0\\)、\\(dI=0\\)，新增政府购买逐额增加产出。货币市场相应需要\n\\[\nd\\left(\\frac{M}{P}\\right)=L_YdY=L_YdG。\n\\]\n回代支出关系 \\(dY=dC+dI+dG=dG\\)，与所得一致。\n\n得分要点（非官方）：同时代入固定利率及等额增支增税；推得产出变化并核消费投资；说明维持固定利率所需的货币供给适应；不混用固定实际余额闭合。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -5804,7 +5804,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "记 \\(c=C'\\in(0,1)\\)、\\(b=I'<0\\)、\\(h=L_i<0\\)、\\(l=L_Y>0\\)。题给 \\(dG=dT>0\\)、价格 \\(P\\) 既定。采用名义货币 \\(M\\) 也不变的闭合，因此 \\(d(\\frac{M}{P})=0\\)。\n\n商品与货币市场的全微分为\n\\[\n(1-c)dY=b\\,di+(1-c)dG，\\qquad h\\,di+l\\,dY=0。\n\\]\n由 \\(di=-\\frac{l}{h}dY\\) 得\n\\[\n\\frac{dY}{dG}=\\frac{1-c}{1-c+\\frac{bl}{h}}\\in(0,1)，\\qquad di>0。\n\\]\n增支增税净扩张，但利率上升使 \\(dI=b\\,di<0\\)，所以产出增量小于支出增量，也弱于固定利率时。\n\n若只固定价格而货币可适应，更一般关系为\n\\[\ndY=\\frac{(1-c)dG+\\frac{b}{h}d(\\frac{M}{P})}{1-c+\\frac{bl}{h}}。\n\\]\n未指定货币政策时，不能仅凭固定 \\(P\\) 唯一确定 \\(Y\\) 的变化；若货币增加以维持利率，能还原前问的固定利率结果。以上为局部可微比较。",
+            "sourceAnswer": "记 \\(c=C'\\in(0,1)\\)、\\(b=I'<0\\)、\\(h=L_i<0\\)、\\(l=L_Y>0\\)。题给 \\(dG=dT>0\\)、价格 \\(P\\) 既定。采用名义货币 \\(M\\) 也不变的闭合，因此 \\(d(\\frac{M}{P})=0\\)。\n\n商品与货币市场的全微分为\n\\[\n(1-c)dY=b\\,di+(1-c)dG，\\qquad h\\,di+l\\,dY=0。\n\\]\n由 \\(di=-\\frac{l}{h}dY\\) 得\n\\[\n\\frac{dY}{dG}=\\frac{1-c}{1-c+\\frac{bl}{h}}\\in(0,1)，\\qquad di>0。\n\\]\n增支增税净扩张，但利率上升使 \\(dI=b\\,di<0\\)，所以产出增量小于支出增量，也弱于固定利率时。\n\n若只固定价格而货币可适应，更一般关系为\n\\[\ndY=\\frac{(1-c)dG+\\frac{b}{h}d(\\frac{M}{P})}{1-c+\\frac{bl}{h}}。\n\\]\n未指定货币政策时，不能仅凭固定 \\(P\\) 唯一确定 \\(Y\\) 的变化；若货币增加以维持利率，能还原前问的固定利率结果。以上为局部可微比较。\n\n得分要点（非官方）：同时处理等额增支增税与货币政策闭合；联立两市场核产出响应区间；说明利率与投资反馈；货币未固定时给一般关系而非唯一结果。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         },
@@ -5832,7 +5832,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "采用固定 \\(G,T,\\frac{M}{P}\\)。记 \\(a=1-C'>0,b=I_r<0,h=L_i<0,l=L_Y>0,q=\\frac{bl}{h}>0\\)。由\n\\[\na\\,dY=b\\,dr，\\quad h\\,di+l\\,dY=0，\\quad di=dr+dE\\pi，\n\\]\n联立得\n\\[\n\\frac{dr}{dE\\pi}=-\\frac{a}{a+q}\\in(-1,0)，\\quad\n\\frac{di}{dE\\pi}=\\frac{q}{a+q}\\in(0,1)。\n\\]\n故预期通胀下降使真实利率上升、收入下降、名义利率下降；名义率降幅小于预期通胀降幅，没有完全抵消。结论为局部比较静态。",
+            "sourceAnswer": "采用固定 \\(G,T,\\frac{M}{P}\\)。记 \\(a=1-C'>0,b=I_r<0,h=L_i<0,l=L_Y>0,q=\\frac{bl}{h}>0\\)。由\n\\[\n\\begin{gathered}\na\\,dY=b\\,dr，\\\\\nh\\,di+l\\,dY=0，\\\\\ndi=dr+dE\\pi，\n\\end{gathered}\n\\]\n联立得\n\\[\n\\begin{gathered}\n\\frac{dr}{dE\\pi}=-\\frac{a}{a+q}\\in(-1,0)，\\\\\n\\frac{di}{dE\\pi}=\\frac{q}{a+q}\\in(0,1)。\n\\end{gathered}\n\\]\n故预期通胀下降使真实利率上升、收入下降、名义利率下降；名义率降幅小于预期通胀降幅，没有完全抵消。结论为局部比较静态。\n\n得分要点（非官方）：区分名义率与实际率并写固定量；联立商品、货币及费雪变化关系；核实际率响应符号和幅度；解释名义率内生调整及收入方向。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -5870,21 +5870,21 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/2",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/32/formalCompleteBaseline/teacherSafeChecks",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/32/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5928,14 +5928,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/48/formalCompleteBaseline/teacherChecks/1",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/48/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -5979,14 +5979,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/48/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/48/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -6159,7 +6159,7 @@
           ],
           "adoptedConditionSource": {
             "inherited": [],
-            "sourceAnswer": "按实际承诺取 \\(de=0\\)，原未移动的 \\(NX(e)\\) 给 \\(dNX=0\\)。采用局部 \\(CF_r\\ne0\\) 时，\\(NX_e\\,de=CF_r\\,dr\\) 才推出 \\(dr=0\\)。\\(0<c<1\\) 下\n\\[\ndY=\\frac{dG-c\\,dT}{1-c}>0\n\\]\n适用于净财政扩张，包括单独增支或减税。因此收入升、利率不变、贸易余额不变；另采用固定 \\(P,L_Y>0\\) 时供币增加 \\(d(M/P)=L_YdY\\)。\\(CF_r=0\\) 时守汇率不足以锁利率，需要额外条件。",
+            "sourceAnswer": "按实际承诺取 \\(de=0\\)，原未移动的 \\(NX(e)\\) 给 \\(dNX=0\\)。采用局部 \\(CF_r\\ne0\\) 时，\\(NX_e\\,de=CF_r\\,dr\\) 才推出 \\(dr=0\\)。\\(0<c<1\\) 下\n\\[\ndY=\\frac{dG-c\\,dT}{1-c}>0\n\\]\n适用于净财政扩张，包括单独增支或减税。因此收入升、利率不变、贸易余额不变；另采用固定 \\(P,L_Y>0\\) 时供币增加 \\(d\\left(\\frac{M}{P}\\right)=L_YdY\\)。\\(CF_r=0\\) 时守汇率不足以锁利率，需要额外条件。\n\n得分要点（非官方）：按实际调币承诺固定汇率；分别说明净出口与利率不变的依据；推净财政扩张的收入响应；交三量并保留资本流出斜率退化边界。",
             "explanation": "sourceAnswer只在教师审核区，学生材料只指studentPackets/*/studentPrompt；新增采用域与来源身份均须最终独审，不称原题新增字面。"
           }
         }
@@ -6205,14 +6205,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/44/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/44/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],
@@ -6264,14 +6264,14 @@
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/53/formalCompleteBaseline/teacherChecks/0",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             },
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "tree": "O",
               "jsonPointer": "/plans/53/summaryAfterExchange",
-              "sha256": "02f440082bad93cdcd0b8f70ac935ab02ddf277ec5fd443345a4463d777a325a",
+              "sha256": "37dfb2d6609e1669b33ce4bba63ca81401d8b9fbcd14dc326f705bd6fed7e083",
               "use": "从已审核答/同型条件及小结逐义精简为具体操作；非声称原文逐字摘录"
             }
           ],

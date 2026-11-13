@@ -1,0 +1,953 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "patchSHA256": "2d277ac1abd10d4e3b0a57cdce9cede8e3e1545e4f0ce765d2bf826acbe873d8",
+  "reviewedPatchSHA256s": [
+    "2d277ac1abd10d4e3b0a57cdce9cede8e3e1545e4f0ce765d2bf826acbe873d8",
+    "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83"
+  ],
+  "reviewedFiles": [
+    {
+      "file": "/workspace/scratch/r16/common_tools/common-tools-interface.patch.json",
+      "sha256": "2d277ac1abd10d4e3b0a57cdce9cede8e3e1545e4f0ce765d2bf826acbe873d8"
+    },
+    {
+      "file": "/workspace/scratch/r16/common_tools/private-teacher-notes.json",
+      "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83"
+    }
+  ],
+  "reviewScope": "首周67项共同课/工具接口补丁及40条配套教师私注内容；真实已安装工具在独立副本的安装可行性；当前27组EXPLAIN/CHECK角色及冻结接口。私注尚须根控挂载至段6并另核现场，不作最终发布读回结论。",
+  "operations": 67,
+  "commonBodyTailChanges": 13,
+  "toolExplainChanges": 27,
+  "toolCheckChanges": 27,
+  "privateProtocols": 40,
+  "checks": {
+    "passed": true,
+    "allOperationsRewriteExistingDictionaryFields": true,
+    "all67ActuallyAppliedAndReadBackInScratch": true,
+    "allOriginalMathematicsProofAndBodyBeforeHandoffExact": true,
+    "allRequiredStudentHandoffActionsRetained": true,
+    "all40OriginalTeacherProtocolsPreservedExactlyInPrivateNotes": true,
+    "all27OriginalCanonicalAnswersExactInCanonicalSection": true,
+    "all27OriginalNonOfficialPointsExactInReferenceSection": true,
+    "all27OriginalFiveLineSummariesExactInSeparateAfterCheckSection": true,
+    "noSmallSummaryInsideCanonicalSection": true,
+    "noOldSmallSummaryAtExplainStage": true,
+    "all27CurrentCheckRolesReadableOnlyAfterFrozenDraft": true,
+    "all27CurrentExplainRolesUseExplainFields": true,
+    "allOtherOriginalSourceValuesQuestionOutputsConditionsMinutesStagesPreconditionsHistoricalSignaturesUnchanged": true,
+    "configurationAndSevenFrozenSourcesUnchanged": true,
+    "studentMaterialAndRegistryChangedByPatch": false,
+    "runtimeGitOwnershipTouched": false
+  },
+  "actualInstallationEvidence": {
+    "file": "/workspace/scratch/r16/runtime_audit/framework-install-common-tools-result.json",
+    "sha256": "4486a01c672c49f5e09784fb1d10d6791dd84bb14ff63b2d089054c866a72d1d",
+    "installedToolSHA256": "f27f8502ec19fe759cf3f9ef1064e9b52d22536727698586e4be45ae9496311a",
+    "actualInstalledCmdApplySucceeded": true,
+    "sharedRepositoryUnchanged": true
+  },
+  "sourceSnapshotSHA256s": {
+    "资料/教学备课/R12现行共同课/宏观后续十一单元.json": "fb91fa788a9b4c2b2fe089c3e922185392fe7e7d305a5431f162b7c186b0a589",
+    "资料/教学备课/R12现行共同课/宏观基础十单元.json": "d5eb46514f4ad76ee300013b22b29098c2dd55aefddeabf9c6b1512f3cd5d693",
+    "资料/教学备课/R12现行共同课/微观必要二十二单元.json": "254aa4c6dd95ee371a55faf75d14a7287b461767a86bf571dab8d2f6c5dfbcce",
+    "资料/教学备课/R5完整复验/工具逐段发送投影.json": "820162ff2cb140733418265557638f7d433ccfda76b85ebf293e25085965e0ce"
+  },
+  "registrySnapshotSHA256": "08b27b602ba7d399eac80eb72c7e6a708a09d889c2ea60a804cbd3dba8476e67",
+  "protocolReview": [
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/0/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/0/deliveryRounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/1/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/5/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/9/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+      "pointer": "/units/1/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+      "pointer": "/units/3/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+      "pointer": "/units/6/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/0/rounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/0/rounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/2/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/17/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/19/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/19/deliveryRounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/12/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/8/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/8/deliveryRounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/2/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/2/deliveryRounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/14/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/4/deliveryRounds/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/4/deliveryRounds/1/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/3/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/13/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/6/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/22/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/5/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/10/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/11/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/9/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/7/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/0/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/16/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/15/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/18/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/20/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/21/teacherText",
+      "oldProtocolPreservedExactlyInPrivateFile": true,
+      "allOriginalContentBeforeHandoffPreservedExactly": true,
+      "necessaryStudentHandoffRetained": true
+    }
+  ],
+  "toolsSectionReview": [
+    {
+      "teacherTextPointer": "/tasks/17/teacherText",
+      "teacherAnswerPointer": "/tasks/17/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/19/deliveryRounds/0/teacherText",
+      "teacherAnswerPointer": "/tasks/19/deliveryRounds/0/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/19/deliveryRounds/1/teacherText",
+      "teacherAnswerPointer": "/tasks/19/deliveryRounds/1/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/1/teacherText",
+      "teacherAnswerPointer": "/tasks/1/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/12/teacherText",
+      "teacherAnswerPointer": "/tasks/12/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/8/deliveryRounds/0/teacherText",
+      "teacherAnswerPointer": "/tasks/8/deliveryRounds/0/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/8/deliveryRounds/1/teacherText",
+      "teacherAnswerPointer": "/tasks/8/deliveryRounds/1/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/2/deliveryRounds/0/teacherText",
+      "teacherAnswerPointer": "/tasks/2/deliveryRounds/0/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/2/deliveryRounds/1/teacherText",
+      "teacherAnswerPointer": "/tasks/2/deliveryRounds/1/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/14/teacherText",
+      "teacherAnswerPointer": "/tasks/14/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/4/deliveryRounds/0/teacherText",
+      "teacherAnswerPointer": "/tasks/4/deliveryRounds/0/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/4/deliveryRounds/1/teacherText",
+      "teacherAnswerPointer": "/tasks/4/deliveryRounds/1/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/3/teacherText",
+      "teacherAnswerPointer": "/tasks/3/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/13/teacherText",
+      "teacherAnswerPointer": "/tasks/13/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/6/teacherText",
+      "teacherAnswerPointer": "/tasks/6/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/22/teacherText",
+      "teacherAnswerPointer": "/tasks/22/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/5/teacherText",
+      "teacherAnswerPointer": "/tasks/5/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/10/teacherText",
+      "teacherAnswerPointer": "/tasks/10/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/11/teacherText",
+      "teacherAnswerPointer": "/tasks/11/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/9/teacherText",
+      "teacherAnswerPointer": "/tasks/9/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/7/teacherText",
+      "teacherAnswerPointer": "/tasks/7/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/0/teacherText",
+      "teacherAnswerPointer": "/tasks/0/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/16/teacherText",
+      "teacherAnswerPointer": "/tasks/16/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/15/teacherText",
+      "teacherAnswerPointer": "/tasks/15/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/18/teacherText",
+      "teacherAnswerPointer": "/tasks/18/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/20/teacherText",
+      "teacherAnswerPointer": "/tasks/20/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    },
+    {
+      "teacherTextPointer": "/tasks/21/teacherText",
+      "teacherAnswerPointer": "/tasks/21/teacherAnswer",
+      "originalCanonicalBodyExact": true,
+      "originalNonOfficialPointsExact": true,
+      "originalFiveLineSummaryExact": true,
+      "summaryRemovedFromExplainAndAvailableInSeparateCheckSection": true
+    }
+  ],
+  "currentCheckRoles": [
+    {
+      "materialId": "TOOL:T08.base:powers#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+      "day": 1,
+      "role": "tool-answer",
+      "pointer": "/tasks/0/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T02.base:parameter#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+      "day": 1,
+      "role": "tool-answer",
+      "pointer": "/tasks/1/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE",
+      "day": 3,
+      "role": "tool-answer",
+      "pointer": "/tasks/3/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T04.base#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/4/deliveryRounds/1/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T07.base#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T07.base#CURRENT-COMPLETE",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/5/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T06.base#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T06.base#CURRENT-COMPLETE",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/6/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/7/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T07.series#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T07.series#CURRENT-COMPLETE",
+      "day": 4,
+      "role": "tool-answer",
+      "pointer": "/tasks/9/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T07.series#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T07.continuous#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T07.continuous#CURRENT-COMPLETE",
+      "day": 4,
+      "role": "tool-answer",
+      "pointer": "/tasks/10/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T07.normal#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T07.normal#CURRENT-COMPLETE",
+      "day": 5,
+      "role": "tool-answer",
+      "pointer": "/tasks/11/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T07.normal#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T02.base:root#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T02.base:root#CURRENT-COMPLETE",
+      "day": 7,
+      "role": "tool-answer",
+      "pointer": "/tasks/12/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T02.base:root#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE",
+      "day": 6,
+      "role": "tool-answer",
+      "pointer": "/tasks/13/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T05.base:open-domain#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T03.logexp#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T03.logexp#CURRENT-COMPLETE",
+      "day": 3,
+      "role": "tool-answer",
+      "pointer": "/tasks/14/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T08.scaling#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+      "day": 1,
+      "role": "tool-answer",
+      "pointer": "/tasks/15/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T08.growth#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T08.growth#CURRENT-COMPLETE",
+      "day": 3,
+      "role": "tool-answer",
+      "pointer": "/tasks/16/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T11.base#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T11.base#CURRENT-COMPLETE",
+      "day": 4,
+      "role": "tool-answer",
+      "pointer": "/tasks/17/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T11.base#CURRENT-COMPLETE#TOOL-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T09.history#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T09.history#CURRENT-COMPLETE",
+      "day": 7,
+      "role": "tool-answer",
+      "pointer": "/tasks/18/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T09.history#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T10.ode#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T10.ode#CURRENT-COMPLETE",
+      "day": 6,
+      "role": "tool-answer",
+      "pointer": "/tasks/20/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T10.ode#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T12.base#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T12.base#CURRENT-COMPLETE",
+      "day": 3,
+      "role": "tool-answer",
+      "pointer": "/tasks/21/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T06.improper#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T06.improper#CURRENT-COMPLETE",
+      "day": 5,
+      "role": "tool-answer",
+      "pointer": "/tasks/22/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T06.improper#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "R5-TOOL:T05.multiplier:R1#CHECK::tool-answer:R1",
+      "stageId": "R5-TOOL:T05.multiplier:R1#CHECK",
+      "day": 4,
+      "role": "tool-answer",
+      "pointer": "/tasks/19/deliveryRounds/0/teacherAnswer",
+      "requiresFrozenDraft": "R5-TOOL:T05.multiplier:R1#FREEZE#END-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T05.multiplier#CURRENT-COMPLETE::tool-answer:R2",
+      "stageId": "TOOL:T05.multiplier#CURRENT-COMPLETE",
+      "day": 4,
+      "role": "tool-answer",
+      "pointer": "/tasks/19/deliveryRounds/1/teacherAnswer",
+      "requiresFrozenDraft": "R5-TOOL:T05.multiplier:R2#FREEZE#END-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED::tool-answer",
+      "stageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "day": 5,
+      "role": "tool-answer",
+      "pointer": "/tasks/8/deliveryRounds/0/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE",
+      "day": 5,
+      "role": "tool-answer",
+      "pointer": "/tasks/8/deliveryRounds/1/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED::tool-answer",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/2/deliveryRounds/0/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE::tool-answer",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/2/deliveryRounds/1/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+      "directStudentRelease": false
+    },
+    {
+      "materialId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED::tool-answer",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "day": 2,
+      "role": "tool-answer",
+      "pointer": "/tasks/4/deliveryRounds/0/teacherAnswer",
+      "requiresFrozenDraft": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "directStudentRelease": false
+    }
+  ],
+  "currentExplainRoles": [
+    {
+      "materialId": "TOOL:T11.base#EXPLAIN::teacher-tool-goal",
+      "stageId": "TOOL:T11.base#EXPLAIN",
+      "pointer": "/tasks/17/teacherText"
+    },
+    {
+      "materialId": "R5-TOOL:T05.multiplier:R1#TEACH::teacher-tool-goal:R1",
+      "stageId": "R5-TOOL:T05.multiplier:R1#TEACH",
+      "pointer": "/tasks/19/deliveryRounds/0/teacherText"
+    },
+    {
+      "materialId": "R5-TOOL:T05.multiplier:R2#TEACH::teacher-tool-goal:R2",
+      "stageId": "R5-TOOL:T05.multiplier:R2#TEACH",
+      "pointer": "/tasks/19/deliveryRounds/1/teacherText"
+    },
+    {
+      "materialId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/1/teacherText"
+    },
+    {
+      "materialId": "TOOL:T02.base:root#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T02.base:root#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/12/teacherText"
+    },
+    {
+      "materialId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/8/deliveryRounds/0/teacherText"
+    },
+    {
+      "materialId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "pointer": "/tasks/8/deliveryRounds/1/teacherText"
+    },
+    {
+      "materialId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/2/deliveryRounds/0/teacherText"
+    },
+    {
+      "materialId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "pointer": "/tasks/2/deliveryRounds/1/teacherText"
+    },
+    {
+      "materialId": "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/14/teacherText"
+    },
+    {
+      "materialId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/4/deliveryRounds/0/teacherText"
+    },
+    {
+      "materialId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "pointer": "/tasks/4/deliveryRounds/1/teacherText"
+    },
+    {
+      "materialId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/3/teacherText"
+    },
+    {
+      "materialId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T05.base:open-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/13/teacherText"
+    },
+    {
+      "materialId": "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/6/teacherText"
+    },
+    {
+      "materialId": "TOOL:T06.improper#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T06.improper#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/22/teacherText"
+    },
+    {
+      "materialId": "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/5/teacherText"
+    },
+    {
+      "materialId": "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/10/teacherText"
+    },
+    {
+      "materialId": "TOOL:T07.normal#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T07.normal#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/11/teacherText"
+    },
+    {
+      "materialId": "TOOL:T07.series#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T07.series#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/9/teacherText"
+    },
+    {
+      "materialId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/7/teacherText"
+    },
+    {
+      "materialId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/0/teacherText"
+    },
+    {
+      "materialId": "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/16/teacherText"
+    },
+    {
+      "materialId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/15/teacherText"
+    },
+    {
+      "materialId": "TOOL:T09.history#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T09.history#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/18/teacherText"
+    },
+    {
+      "materialId": "TOOL:T10.ode#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T10.ode#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/20/teacherText"
+    },
+    {
+      "materialId": "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "stageId": "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "pointer": "/tasks/21/teacherText"
+    }
+  ],
+  "requiredMountSiteFollowup": {
+    "notClaimedComplete": true,
+    "privateFileExpectedInstalledPath": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+    "privateFileExpectedSHA256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+    "requirements": [
+      "将40条私注按原file/pointer映射到同stage既有teacher材料精确sourceRef；不得挂给student或预冻结净题角色。",
+      "私注完整原件以NH精确字节安装，teacher sourceRefs须引用实际对象和值指纹；不能只归档而教师读不到。",
+      "全部正文传播/重绑后，实际67值、27CHECK三分区、27EXPLAIN不提前发小结与所有新增私注refs现场读回；fileSHA与valueSHA均核实。",
+      "冻结、净题、轮间门槛和时钟以原真实运行规则继续；本次不登记教学或学习通过。"
+    ]
+  },
+  "findings": [],
+  "finalPublishedBindingsClaimedPassed": false
+}
