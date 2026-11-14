@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewedPatchSHA256s": [
+    "b8cdf446ceb2b09e3009c2374270b5a7f0e912298d4de3e8b5ea2bc5bc1f622c",
+    "04b7c13cd43be870068f4ee72aa8ee19362e477434d0102da88397970c86a374"
+  ],
+  "artifacts": [
+    {
+      "file": "/tmp/831-r13-preaudit-copy-candidates/精确JSON与生成日稿同步.json",
+      "sha256": "b8cdf446ceb2b09e3009c2374270b5a7f0e912298d4de3e8b5ea2bc5bc1f622c"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-copy-candidates/安全逐字传播.json",
+      "sha256": "04b7c13cd43be870068f4ee72aa8ee19362e477434d0102da88397970c86a374"
+    }
+  ],
+  "original76Pairs": {
+    "file": "/tmp/831-r13-preaudit-copy-candidates/全部答案逐字传播.json",
+    "sha256": "6ed83ea415deb974552263bbc732eeb6d7d69a3de3e1afd36cd8ab123adfd067",
+    "executionRole": "仅已审来源链证据；本批不执行原76对子串传播"
+  },
+  "originalContentAndCopiesIndependentReview": {
+    "file": "/tmp/831-r13-preaudit-review-copies/审查.json",
+    "sha256": "5177a49c7f5efc1c463ce8274c2754d1527835748763f9c4550159e229f254f0",
+    "scope": "复用原45主规范和31独立副本的精确内容审链；原审所引宏/micro及wrapper签均保原件，本次只审复制方式补正"
+  },
+  "independentEvidence": {
+    "file": "/tmp/831-r13-preaudit-review-daily/独立重算依据.json",
+    "sha256": "ddb5a7a89f77d2a569da9d70633f3008e27f8fd2a641249e6dba83ad36190b81"
+  },
+  "authorBasisReadOnly": {
+    "file": "/tmp/831-r13-preaudit-copy-candidates/JSON与日稿同步依据.json",
+    "sha256": "9b729d5517f1a06367fe7150da43edcaab93756fc2e8d319f619e689a926eddc",
+    "sourceScript": "/tmp/831-r13-preaudit-md-json-plan.py",
+    "sourceScriptSHA256": "92721bed76eb44f86428bc0dc59840d415df86e98ad8eb6978e0a5966be24af1",
+    "reviewedScriptExecution": false
+  },
+  "counts": {
+    "unsafeWholeJSONHits": 27,
+    "additionalJSONOps": 11,
+    "dailyMDOps": 11,
+    "maximalMDSourceBlocks": 53,
+    "originalMDSubstringOccurrences": 57,
+    "totalOps": 22
+  },
+  "reviewFindings": [
+    "按每个原old是否作为子串出现在任一已审new中独立求得16个不能用于Markdown再传播的旧值；安全60列表按原76次序精确剔除此16，无新增/篡改old/new。",
+    "只读重建当前原工具binding_set与is_hist规则，非历史且排除7冻结源的当前JSON中不安全旧串共27叶；16叶已有已审显式ops，其余11叶与新增set逐对象完全相等，无漏/重/错配。",
+    "对11个既有逐日实施稿独立枚举原始57个子串匹配，按最左最长选择53个互不重叠原块，再一次拼接。结果与11个md_replace的new全文UTF8逐字相等。未运行作者脚本、R12或任何Git命令。",
+    "每一新块严格来自原已审76pairs对应new，不对已插入文字再次匹配；新MD不含60条后续nativeprop可处理old，故后续原工具子串传播不会重入这11稿。",
+    "每块之间与前后保留区间按实际UTF8字节逐段比对均原值相等；只改同文核答来源块，没有新写D8–11或其他后续天讲稿/问题/活动/阶段/分钟。",
+    "两个安全替代/改条件任务真实raw均不在76old键，未列显式set；历史字段和冻结原源均从当前匹配集合排除。来源指纹/学习/运行账/配置等没有本补丁操作。"
+  ],
+  "excludedTaskEvidence": [
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer",
+      "currentValueSHA256": "cbb838d28ecf945dc7ce29ddfd18264e0aecb4c4caf92fa9ce2f966f57f93a1d",
+      "noReviewedOldKeyMatch": true,
+      "notExplicitlyPatched": true
+    },
+    {
+      "file": "资料/教学备课/跨日保持与条件变化复验R3.json",
+      "pointer": "/tasks/66/teacherKey",
+      "currentValueSHA256": "034b95b9a1500e4f89ca6fa91affd99fa31facb5379ce05a2f5938e3dac710d5",
+      "noReviewedOldKeyMatch": true,
+      "notExplicitlyPatched": true
+    }
+  ],
+  "preciseLimits": "仅批准两份数据候选的复制方式及精确受审来源绑定，不批准作者计划脚本作为新执行入口，不修改原R12工具，不冒已在ROOT/PREP实际apply/propagate/rebind或最终发布读回/整批验收通过。原76pairs与原签均作为证据保留；应采用本22ops和60pairs。",
+  "rootWrites": 0,
+  "prepWrites": 0
+}

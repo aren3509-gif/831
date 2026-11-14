@@ -1,0 +1,130 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "32b6ccfcd381e2fe733d9acb53a0d56fdfea6a69494046e793ecf9b79e9adb5e",
+  "reviewedPatchSHA256s": [
+    "32b6ccfcd381e2fe733d9acb53a0d56fdfea6a69494046e793ecf9b79e9adb5e"
+  ],
+  "reviewedPatch": "/tmp/831-r13-b4-week1-macro/周练宏观补丁.json",
+  "scope": "index-2026-macro-5:scope-1",
+  "opIndicesReviewed": [
+    0
+  ],
+  "sourceR3SHA256": "5ea4232e093a07ffb19bfc7b4657f1ca5d323f02b7f4a22e87aa3cee147cbed0",
+  "sourceScopeSHA256CanonicalJSON": "ae37617c27e4c68940233086d435949c124757b81ebeedf7d73fad0e299c11e2",
+  "readingGuideSHA256CanonicalJSON": "0228d4bb964860213a6f23eeacda6cf2399399bb67064ce84bdd0fc788d9d050",
+  "oldValueSHA256": "1b8e56899d0ead082fb6a7ad01826f6052a426fc4cf3de3c1898c4f8ad3622f2",
+  "newValueSHA256": "07efd53af75865a9cb4ef68fe416fbd9b7f366fc9c309e8c2aa834188c42b280",
+  "newExamSHA256": "9cc6bbc1a001d245f2e0936cca7d7ffa6d9623795fd66b5359541e25849100f8",
+  "newRubricSHA256": "d373d88337f30689e98f6d6c0795ab42d1210c9403e496ebf11aadc7cfeed58b",
+  "displayLineCount": 8,
+  "displayLinesMeaning": "Explicit Markdown hard-break logical lines, excluding heading and blanks; screen wrapping depends on renderer width.",
+  "completeTask": "请问人均资本水平能否实现长期增长？若能实现，参数需要什么条件？",
+  "givenConditions": [
+    "\\(Y=AK+K^\\alpha L^{1-\\alpha}\\)，\\(A>0,0<\\alpha<1\\)",
+    "储蓄率\\(s\\)，劳动人口增长率\\(n\\)，折旧率\\(\\delta\\)；\\(\\dot K=sY-\\delta K\\)",
+    "\\(Y,K,L\\)分别表示总产出水平、总资本水平、总劳动水平。"
+  ],
+  "outputs": [
+    {
+      "key": "index-2026-macro-5:scope-1:o1",
+      "required": "人均资本能否实现长期增长的判断"
+    },
+    {
+      "key": "index-2026-macro-5:scope-1:o2",
+      "required": "能够实现时的参数条件"
+    },
+    {
+      "key": "index-2026-macro-5:scope-1:o3",
+      "required": "人均资本动态关系"
+    },
+    {
+      "key": "index-2026-macro-5:scope-1:o4",
+      "required": "区分有界稳态、无界增长与正长期增长率并检查临界等号"
+    }
+  ],
+  "checks": {
+    "exactRequestedPatchSHA256": true,
+    "exactlyOneR3AnswerSet": true,
+    "oldEqualsCurrentRoot": true,
+    "oldFullTextExactBytesPreserved": true,
+    "newExamEightDisplayLines": true,
+    "inlineMathDelimitersBalanced": true,
+    "noSlashOrUnicodeScriptsInNewExam": true,
+    "noOffQuestionWarningPhrasesInNewExam": true,
+    "allFourOutputsCovered": true,
+    "askedCriticalBoundaryRetainedInOneLine": true,
+    "noInventedNumericalParameters": true,
+    "newRubricMarkedUnofficialAndNoInventedScores": true,
+    "readingGuideAndOtherFieldsUntouched": true
+  },
+  "lineReview": [
+    {
+      "line": 1,
+      "basis": "原给A>0、0<α<1保留；s>0、k0>0、n+δ≥0明说是通常采用域，未冒充原题逐字条件。k=K/L、y=Y/L及v=sA-(n+δ)身份清楚；s=0额外边界原全文保留。"
+    },
+    {
+      "line": 2,
+      "basis": "由Y/L=Ak+k^α及dotL/L=n，dotk=dotK/L-nk=s(Ak+k^α)-(δ+n)k=vk+sk^α。确实分析人均资本而非总资本。"
+    },
+    {
+      "line": 3,
+      "basis": "正k下gk=v+s k^(α-1)；z=k^(1-α)的链式导数给dotz=(1-α)(vz+s)。变量幂次及分组正确。"
+    },
+    {
+      "line": 4,
+      "basis": "v<0的线性稳定解趋z*=-s/v>0，所以k*=(-s/v)^(1/(1-α))为有限正稳态；此处未把趋稳之前的暂时增加称为长期无界增长。"
+    },
+    {
+      "line": 5,
+      "basis": "题目必需的临界分支v=0：dotz=(1-α)s>0给z=z0+(1-α)st，故k多项式无界；gk=s/z趋0。该临界必要答案集中1行。"
+    },
+    {
+      "line": 6,
+      "basis": "v>0时z=(z0+s/v)exp((1-α)vt)-s/v，z0+s/v>0保证趋无穷；gk=v+s/z趋v>0。新显式解与原方程、初值均相符。"
+    },
+    {
+      "line": 7,
+      "basis": "在首行s>0域内，三分支合并给水平无界当且仅当v≥0，即sA≥n+δ；正长期比例率当且仅当v>0，即sA>n+δ。两个增长含义及临界等号不能合并，新增考场完整保留。"
+    },
+    {
+      "line": 8,
+      "basis": "长期稀释项s k^(α-1)在k无界时消失，线性生产贡献sA与n+δ的差决定正极限率，经济含义与公式一致。"
+    }
+  ],
+  "newRubricBasis": "仅提示核对人均动态、线性化、三分支及临界等号，并区分无界水平与正长期比例率；对应原4个outputs，明确非官方且不编分。",
+  "weeklyBindingObserved": {
+    "file": "资料/教学备课/R6完整复验/48范围完整任务.json",
+    "pointer": "/events/17",
+    "fileSHA256": "cac5a752a49ed075659e910543a7d0011438c70da637af338a1c3b3be4381cc0",
+    "valueSHA256CanonicalJSON": "5ff9d699ef1af8cbfddf99c777b0a500214d77655cb74e0ba50ff66c5f3868af",
+    "bindingFields": {
+      "activityId": "KEEP:R6:18",
+      "scopeIds": [
+        "index-2026-macro-5:scope-1"
+      ]
+    },
+    "reviewBoundary": "Read binding fields only; no R6 full-proof re-review, content changes, runtime release or projection installation."
+  },
+  "normativeSourceSignatures": [
+    {
+      "file": "资料/教学备课/审定复用/原题与方法核证/宏观.json",
+      "pointer": "/scopeCards/69",
+      "actualSHA256": "d7cd96078bed6833a40c032299ed1de6da50beaaaa6a979d302ce37c4c03bd69",
+      "role": "Provenance binding; old full proof not re-proved."
+    }
+  ],
+  "originalQuestionEvidenceSignatures": [
+    {
+      "file": "资料/参考与原页/已有原页图/exam2026-9.jpg",
+      "actualSHA256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+      "recordedSHA256": "278fcc176cb12f3e817dba6dbee104f1496359362ac980ba7c09f4e2ef37ada0",
+      "viewedInThisDiffReview": false
+    }
+  ],
+  "boundaries": [
+    "Only new exam, new rubric, actual source question/outputs/Guide and exact preservation of old text reviewed. Unchanged entire old proof reused by byte identity, not re-proved.",
+    "No source/PREP modification, full-batch validation, actual release, student state write or Claude rule-summary approval performed."
+  ]
+}

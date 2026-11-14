@@ -1,0 +1,200 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewedPatchSHA256s": [
+    "825e9e0d93504f49b3248b376ae490777385c37648b9d43787ced755e9c1340b",
+    "92dc2b5aac8cc9e36747c347929836e973b176afb73cf4479d6bd97cdc9c0d74"
+  ],
+  "artifacts": [
+    {
+      "file": "/tmp/831-r13-preaudit-extra41/首周第41份补充修正.json",
+      "sha256": "825e9e0d93504f49b3248b376ae490777385c37648b9d43787ced755e9c1340b"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-extra41/第41份逐字传播.json",
+      "sha256": "92dc2b5aac8cc9e36747c347929836e973b176afb73cf4479d6bd97cdc9c0d74"
+    }
+  ],
+  "scopeId": "index-2018-micro-1:scope-1",
+  "reviewScope": "仅首周第41份最低消费释义的六行考场局部两行措辞和一条备查、单一原工具传播pair；不重审其余40份及旧完整证明。",
+  "sourceRoot": "/workspace/831",
+  "sourcePreparation": "/tmp/831-r13-preaudit-content-preparation",
+  "file": "资料/教学备课/规范答卷逐问审定R3.json",
+  "pointer": "/answers/index-2018-micro-1:scope-1/answerMarkdown",
+  "oldValueSHA256": "0c40d104789ea116ea86712533f098312803941e1ebbb4e82a0f5ff563e71cbb",
+  "newValueSHA256": "2b5b2eb44e2e1423dc7e0cdd1709934de08255f6da6591c1448e86e1ee2dc8ce",
+  "checks": {
+    "oneCanonicalSet": true,
+    "rootCASExact": true,
+    "prepCASExact": true,
+    "oneNativePairExact": true,
+    "oldAtLeast40": true,
+    "oldNotInNew": true,
+    "sixDisplayLines": true,
+    "onlyExamLines1and4Changed": true,
+    "originalFullProofRawPrefix": true,
+    "onlyReminderAppended": true,
+    "rubricExact": true,
+    "guideRootPrepExact": true,
+    "oldNotInAny76New": true,
+    "safe60NoReentryIntoNew41": true,
+    "oldNotAnyPreviousPairKey": true,
+    "safe60NoReentryIntoAllPreconstructedMD": true,
+    "day1Old41BlockRetainedBeforeFinalPair": true
+  },
+  "lineReview": [
+    {
+      "line": 1,
+      "changed": true,
+      "old": "采用最低消费解释：\\(a,b,c\\ge0\\)，三个指数为正，消费量分别不低于\\(a,b,c\\)。",
+      "new": "采用最低消费域：\\(a,b,c\\ge0\\)、\\(x\\ge a,y\\ge b,z\\ge c\\)，效用中三个指数为正。",
+      "basis": "将原消费量分别不低于a/b/c逐项写成等价不等式，原正指数和最低消费解释域不变，无新假设。"
+    },
+    {
+      "line": 2,
+      "changed": false,
+      "old": "\\(a\\)是商品\\(x\\)的最低消费量，\\(b\\)是商品\\(y\\)的最低消费量，\\(c\\)是商品\\(z\\)的最低消费量。",
+      "new": "\\(a\\)是商品\\(x\\)的最低消费量，\\(b\\)是商品\\(y\\)的最低消费量，\\(c\\)是商品\\(z\\)的最低消费量。",
+      "basis": "三个参数仍逐项对应x/y/z商品最低消费量，覆盖原问三个输出，原字不动。"
+    },
+    {
+      "line": 3,
+      "changed": false,
+      "old": "\\(x-a\\)、\\(y-b\\)、\\(z-c\\)表示满足各自最低需要之后的消费数量。",
+      "new": "\\(x-a\\)、\\(y-b\\)、\\(z-c\\)表示满足各自最低需要之后的消费数量。",
+      "basis": "超过最低量的三实际数量仍x−a/y−b/z−c，原字不动。"
+    },
+    {
+      "line": 4,
+      "changed": true,
+      "old": "最低消费支出为\\(p_xa+p_yb+p_zc\\)，它与最低消费的实物数量不同。",
+      "new": "购买最低消费组合\\((a,b,c)\\)所需的最低支出为\\(p_xa+p_yb+p_zc\\)。",
+      "basis": "明确购买同一最低组合(a,b,c)，按各自单位价格计支出；式子pxa+pyb+pzc与原完全相同。实物/货币提醒搬备查，未丢推导或增加数值。"
+    },
+    {
+      "line": 5,
+      "changed": false,
+      "old": "题给\\(m>p_xa+p_yb+p_zc\\)，故支付最低消费后，尚有\\(R=m-p_xa-p_yb-p_zc>0\\)。",
+      "new": "题给\\(m>p_xa+p_yb+p_zc\\)，故支付最低消费后，尚有\\(R=m-p_xa-p_yb-p_zc>0\\)。",
+      "basis": "原严格收入条件与R定义/正性逐字不动；最低开支扣余款机制不变。"
+    },
+    {
+      "line": 6,
+      "changed": false,
+      "old": "经济上，这些参数刻画基本消费需要；收入超过基本支出的部分才用于增加额外消费。",
+      "new": "经济上，这些参数刻画基本消费需要；收入超过基本支出的部分才用于增加额外消费。",
+      "basis": "基本需要及余款经济含义逐字不动。"
+    }
+  ],
+  "originalQuestionEvidence": {
+    "givenConditions": [
+      "一人购买\\(x,y,z\\)三种商品，价格分别为\\(p_x,p_y,p_z\\)。效用\\(U(x,y,z)=(x-a)^\\beta(y-b)^\\gamma(z-c)^\\eta\\)。收入\\(m>p_xa+p_yb+p_zc\\)。"
+    ],
+    "scopeConditions": [],
+    "completeTask": "解释a，b，c的经济含义",
+    "outputs": [
+      {
+        "key": "index-2018-micro-1:scope-1:o1",
+        "required": "a的经济含义"
+      },
+      {
+        "key": "index-2018-micro-1:scope-1:o2",
+        "required": "b的经济含义"
+      },
+      {
+        "key": "index-2018-micro-1:scope-1:o3",
+        "required": "c的经济含义"
+      }
+    ],
+    "readingGuideSHA256CanonicalJSON": "e63fe166982645262295c7b11c2c7fc77ff9f342a0fdd9731592f49d8d11fddf"
+  },
+  "propagationComposition": {
+    "original76PairsSHA256": "6ed83ea415deb974552263bbc732eeb6d7d69a3de3e1afd36cd8ab123adfd067",
+    "safe60PairsSHA256": "04b7c13cd43be870068f4ee72aa8ee19362e477434d0102da88397970c86a374",
+    "preconstructed22OpsSHA256": "b8cdf446ceb2b09e3009c2374270b5a7f0e912298d4de3e8b5ea2bc5bc1f622c",
+    "orderingReviewed": "先apply已审显式补丁与MD预构造，再nativepropagate safe60，最后本单pair。此为只读字符串复算，不冒已运行。",
+    "dailyEvidence": [
+      {
+        "file": "资料/教学备课/逐日实施稿/第01天.md",
+        "preconstructedMDNewSHA256": "130db19a0ef4c554df1d540f406fd4c758f2c54f005db2c2fdaf9d3febeb4e60",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 1,
+        "last41NativeReplacementNewSHA256": "8e2217f0b43010dd3dedcb01ae93282583da1741d3fa06b3b4eaedc0583f6df1"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第02天.md",
+        "preconstructedMDNewSHA256": "220a1f931a683a8254190f96c3b2be9634aae6c8964f5988dac1d4af11cfe6ff",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "220a1f931a683a8254190f96c3b2be9634aae6c8964f5988dac1d4af11cfe6ff"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第03天.md",
+        "preconstructedMDNewSHA256": "8d812369f672b2116249eac9ebe52ff5e1dc72ee883a33b87e7b5d614e4239e6",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "8d812369f672b2116249eac9ebe52ff5e1dc72ee883a33b87e7b5d614e4239e6"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第04天.md",
+        "preconstructedMDNewSHA256": "de47d9cb8691325c061bb9bd18ae461a2563c81c1d145187e5f6b6c380c05fee",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "de47d9cb8691325c061bb9bd18ae461a2563c81c1d145187e5f6b6c380c05fee"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第05天.md",
+        "preconstructedMDNewSHA256": "0f5c6cff311fdf55f9294768713c4e8fb0e041ae56f88e72ae7e1e5b1453ba3e",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "0f5c6cff311fdf55f9294768713c4e8fb0e041ae56f88e72ae7e1e5b1453ba3e"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第06天.md",
+        "preconstructedMDNewSHA256": "909b61f77899a81d8c4376382fb16f770c9c01221038a159c87d24886991ec0b",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "909b61f77899a81d8c4376382fb16f770c9c01221038a159c87d24886991ec0b"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第07天.md",
+        "preconstructedMDNewSHA256": "8e0a278cf4c5524840059d098ae37b86e8b653ffd669f535ff7a158dea191870",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "8e0a278cf4c5524840059d098ae37b86e8b653ffd669f535ff7a158dea191870"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第12天.md",
+        "preconstructedMDNewSHA256": "70bef03b0cb634a6b7e2d4427828eb276ea8045f0b29402c917a8e08e39c1b10",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "70bef03b0cb634a6b7e2d4427828eb276ea8045f0b29402c917a8e08e39c1b10"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第17天.md",
+        "preconstructedMDNewSHA256": "272c0a761d3b3943a2b4588007b51cf37becc1060db92e3e7e29a5c36c352713",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "272c0a761d3b3943a2b4588007b51cf37becc1060db92e3e7e29a5c36c352713"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第18天.md",
+        "preconstructedMDNewSHA256": "0d45c56959cb09891c2e7d88fa94d9daa90b01bf2f77c6bdbe648ff03f7c17e1",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "0d45c56959cb09891c2e7d88fa94d9daa90b01bf2f77c6bdbe648ff03f7c17e1"
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第21天.md",
+        "preconstructedMDNewSHA256": "751149606d0dc302ee963fa2c97087ae4f64d1cdc5691edbaaa6b32281813a61",
+        "safe60LeavesPreconstructedTextByteExact": true,
+        "old41RemainingBlocks": 0,
+        "last41NativeReplacementNewSHA256": "751149606d0dc302ee963fa2c97087ae4f64d1cdc5691edbaaa6b32281813a61"
+      }
+    ]
+  },
+  "boundary": "仅本补充候选内容与机械传播绑定通过。原首周16审单未覆盖此新值，保持原件不改；本新单精确签新值。未写ROOT/PREP，无Git或课堂事务。",
+  "rootWrites": 0,
+  "prepWrites": 0
+}

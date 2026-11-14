@@ -1,0 +1,63 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "a9e738724233315c3e5a167ce293942795f59ea34c20b49a89cbb62acd2d4483",
+  "reviewedPatchSHA256s": [
+    "a9e738724233315c3e5a167ce293942795f59ea34c20b49a89cbb62acd2d4483"
+  ],
+  "sourceBase": "9102bc020b85d992f91f1ac2488f90ab8d748996",
+  "sourceVersionFile": "当前版本.json",
+  "sourceVersionSHA256": "0ab02d5f8011f6a0a471468ca2c629d918afd4649979bb65dab0e840f7b13176",
+  "opsReviewed": [
+    0
+  ],
+  "checks": {
+    "exactRequestedPatchSHA256": true,
+    "oneSetOperation": true,
+    "exactFileAndLeaf": true,
+    "exactOldRuleIntegrationPointer": true,
+    "exactNewContentRepairPointer": true,
+    "targetWithinRoot": true,
+    "otherVersionFieldsUntouchedBySingleLeafPatch": true,
+    "allOtherVersionObjectsExact": true
+  },
+  "oldValue": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/装后核验.json",
+  "newValue": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/装后核验.json",
+  "executionVersionUnchanged": true,
+  "policyAndPreparationSnapshotObjectsUntouched": true,
+  "stateMeaning": "当前版本中的formalStarted/formalDates为原准备快照，正式状态仍以真实运行证据为准；本指针差分不改变或重认开课事实。",
+  "readyToApply": false,
+  "applicationAllowedNow": false,
+  "applicationPreconditions": [
+    {
+      "condition": "真实内容修复装后报告已生成并在ROOT真实目标路径存在",
+      "satisfied": false
+    },
+    {
+      "condition": "精确真实报告全部必需验收均通过，且其最终SHA在应用时重新核对",
+      "satisfied": false
+    }
+  ],
+  "targetReportReadback": [
+    {
+      "root": "/workspace/831",
+      "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/装后核验.json",
+      "exists": false,
+      "sha256": null,
+      "allPassed": false
+    },
+    {
+      "root": "/tmp/831-r13-preaudit-content-preparation",
+      "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/装后核验.json",
+      "exists": false,
+      "sha256": null,
+      "allPassed": false
+    }
+  ],
+  "reviewConclusion": "单叶版本指针内容差分通过；本报告不是目标验收报告已存在或已全通过的证明。目标尚不存在，须保持不应用直至上述条件实际闭合。",
+  "boundaries": [
+    "仅只读核单叶metadata候选，不应用补丁，不改ROOT/PREP/旧签，不跑验收或课堂事务。",
+    "passed仅指候选指针范围、旧值与目标语义正确，不替代全批验收或Claude摘要规则批准。"
+  ]
+}

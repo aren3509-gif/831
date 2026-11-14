@@ -1,0 +1,95 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "d8d074701117666e4e215904ce3ffe18fb375dde1bc0a4e70d2a5e85d95c7069",
+  "reviewedPatchSHA256s": [
+    "d8d074701117666e4e215904ce3ffe18fb375dde1bc0a4e70d2a5e85d95c7069"
+  ],
+  "sourceBase": "9102bc020b85d992f91f1ac2488f90ab8d748996",
+  "scope": "只核主控编写的两处当前reportRef接线metadata身份/CAS旧值/目标原件SHA与目录身份；不重复批准引用报告内容。",
+  "checks": {
+    "exactPatchSHA256": true,
+    "exactlyTwoSetOperations": true,
+    "exactlyTwoRegistryFiles": true,
+    "exactCurrentReportRefPointer": true,
+    "sameExactTargetIdentity": true,
+    "originalSignedReportBytesMatchTargetSHA256": true,
+    "signedReportIdentifiesRequestedExactCatalog": true
+  },
+  "records": [
+    {
+      "opIndex": 0,
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sourceFileSHA256": "d211e1d0ba4ce1b061a5a1b3ebd360647f505157dc86958e032a501db099e93b",
+      "pointer": "/R11ConditionalDepthBinding/reportRef",
+      "oldValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次2/审查/条件深化当前目录精确独审.json",
+        "sha256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762"
+      },
+      "newValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审.json",
+        "sha256": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231"
+      },
+      "oldValueSHA256CanonicalJSON": "fb5867364b1e819618086cfdcd73a380a0a73cf02e595c26800f5fab4a5588a8",
+      "newValueSHA256CanonicalJSON": "b7aa0ce8284d5d8f8154dadce63a3354fed595afc08ba29c3b0e179064467b8e",
+      "oldReportFileSHA256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762",
+      "checks": {
+        "oldObjectEqualsCurrentRoot": true,
+        "allOtherRegistryObjectsUnchangedInProjection": true,
+        "historicalReferencesAndOldReportFieldsUntouched": true,
+        "oldReportActualSHA256MatchesOldRef": true,
+        "rootObjectNotMutated": true
+      }
+    },
+    {
+      "opIndex": 1,
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "sourceFileSHA256": "d211e1d0ba4ce1b061a5a1b3ebd360647f505157dc86958e032a501db099e93b",
+      "pointer": "/R11ConditionalDepthBinding/reportRef",
+      "oldValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次2/审查/条件深化当前目录精确独审.json",
+        "sha256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762"
+      },
+      "newValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审.json",
+        "sha256": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231"
+      },
+      "oldValueSHA256CanonicalJSON": "fb5867364b1e819618086cfdcd73a380a0a73cf02e595c26800f5fab4a5588a8",
+      "newValueSHA256CanonicalJSON": "b7aa0ce8284d5d8f8154dadce63a3354fed595afc08ba29c3b0e179064467b8e",
+      "oldReportFileSHA256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762",
+      "checks": {
+        "oldObjectEqualsCurrentRoot": true,
+        "allOtherRegistryObjectsUnchangedInProjection": true,
+        "historicalReferencesAndOldReportFieldsUntouched": true,
+        "oldReportActualSHA256MatchesOldRef": true,
+        "rootObjectNotMutated": true
+      }
+    }
+  ],
+  "referencedReportOriginal": {
+    "path": "/tmp/831-r13-preaudit-review-catalog/审查.json",
+    "actualSHA256": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231",
+    "role": "已存在的精确签单原件，此次只核引用身份和实际字节，不复审自身内容结论。"
+  },
+  "targetCopyReadback": [
+    {
+      "root": "/workspace/831",
+      "targetReportExists": false,
+      "targetReportSHA256": null,
+      "sourceCopyMustRemainExact": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231"
+    },
+    {
+      "root": "/tmp/831-r13-preaudit-content-preparation",
+      "targetReportExists": false,
+      "targetReportSHA256": null,
+      "sourceCopyMustRemainExact": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231"
+    }
+  ],
+  "bindingPreconditions": [
+    "主控须将原件按上述8814c683…SHA原字节复制到目标报告路径；旧报告与历史引用保持不动。",
+    "完成apply/rebind后，实际CAT必须仍为df161d8d…；若改变，须另交受影响精确差分审。"
+  ],
+  "writesPerformed": "Only this /tmp report; no ROOT/PREP, old report, Git or runtime writes.",
+  "approvalBoundary": "仅metadata接线审，不代全批验收、CAT重新内容批准、课堂授权或Claude摘要规则批准。"
+}

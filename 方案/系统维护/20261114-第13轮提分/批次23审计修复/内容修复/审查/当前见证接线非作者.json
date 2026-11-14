@@ -1,0 +1,79 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "572180cbb27b419d3be1c53c68529dd59b4d35f48a76c36af129bf25f5228350",
+  "reviewedPatchSHA256s": [
+    "572180cbb27b419d3be1c53c68529dd59b4d35f48a76c36af129bf25f5228350"
+  ],
+  "sourceBase": "9102bc020b85d992f91f1ac2488f90ab8d748996",
+  "scope": "最终2ops当前reportRef纯接线身份审；不重复批准引用签单自身内容。",
+  "checks": {
+    "exactRequestedPatchSHA256": true,
+    "exactlyTwoCurrentRefSetOps": true,
+    "exactTwoRegistries": true,
+    "sameExactV2Target": true,
+    "originalReportExactSHA": true,
+    "targetPrepCopyAlreadyExact": true,
+    "referenceIdentifiesExactCAT6d45": true,
+    "rootOldObjectAndOnlyRefChange0": true,
+    "rootOldObjectAndOnlyRefChange1": true
+  },
+  "records": [
+    {
+      "opIndex": 0,
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sourceRootSHA256": "d211e1d0ba4ce1b061a5a1b3ebd360647f505157dc86958e032a501db099e93b",
+      "pointer": "/R11ConditionalDepthBinding/reportRef",
+      "oldValueExactRoot": true,
+      "oldValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次2/审查/条件深化当前目录精确独审.json",
+        "sha256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762"
+      },
+      "newValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审-v2.json",
+        "sha256": "25fa2aabf91b6ee2ce6f3d597ce95af96bb6229b044cad91f19673a04381d2ef"
+      },
+      "allOtherObjectsAndHistoricalReferencesUntouched": true,
+      "prepIntermediateRefObserved": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审.json",
+        "sha256": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231"
+      },
+      "knownPrepIntermediateIdentity": true,
+      "applicationMeaning": "Root cold flow uses this v2 patch and original B2 oldValue. Prep handoff from known intermediate requires explicit controller handling; this report does not waive CAS."
+    },
+    {
+      "opIndex": 1,
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "sourceRootSHA256": "d211e1d0ba4ce1b061a5a1b3ebd360647f505157dc86958e032a501db099e93b",
+      "pointer": "/R11ConditionalDepthBinding/reportRef",
+      "oldValueExactRoot": true,
+      "oldValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次2/审查/条件深化当前目录精确独审.json",
+        "sha256": "c12829189faa3bd2a892762e6bb4bbb4ff2e43f8bed87b70e34e2ee4ca589762"
+      },
+      "newValue": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审-v2.json",
+        "sha256": "25fa2aabf91b6ee2ce6f3d597ce95af96bb6229b044cad91f19673a04381d2ef"
+      },
+      "allOtherObjectsAndHistoricalReferencesUntouched": true,
+      "prepIntermediateRefObserved": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审.json",
+        "sha256": "8814c68326bb2f235dd45bf4c2759e4fb600b7fca0d451a5938227dae2b1d231"
+      },
+      "knownPrepIntermediateIdentity": true,
+      "applicationMeaning": "Root cold flow uses this v2 patch and original B2 oldValue. Prep handoff from known intermediate requires explicit controller handling; this report does not waive CAS."
+    }
+  ],
+  "referencedExactReport": {
+    "original": "/tmp/831-r13-preaudit-review-catalog/审查-v2.json",
+    "sha256": "25fa2aabf91b6ee2ce6f3d597ce95af96bb6229b044cad91f19673a04381d2ef",
+    "prepCopy": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/审查/条件深化当前目录精确独审-v2.json",
+    "copySHA256": "25fa2aabf91b6ee2ce6f3d597ce95af96bb6229b044cad91f19673a04381d2ef"
+  },
+  "catalogSHA256BeforeRefChange": "6d4575e8a7905c6e60dcdc7c9b2462c3e84fbf9d86169cc34a50bcd239014f56",
+  "closureCondition": "主控应用/重绑后CAT仍须6d4575e8…，最终PUB须保持其已给SHA；如改变再补精确差分绑定。",
+  "supersedesOnlyCurrentWiringCandidate": "最终冷流程采用本v2引用补丁，不执行v1引用补丁；旧v1审单原字节保留。",
+  "writesPerformed": "Only this /tmp report; no ROOT/PREP/Git/runtime writes.",
+  "approvalBoundary": "仅引用metadata接线，不代整批验收、课堂释放或Claude摘要规则批准。"
+}

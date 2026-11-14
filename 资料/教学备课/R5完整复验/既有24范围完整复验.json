@@ -683,7 +683,7 @@
               "required": "有效财富域与定义失效点"
             }
           ],
-          "completeAnswer": "\\[\nu'(w)=b+2cw，\\qquad u''(w)=2c<0。\n\\]\n因 \\(c<0\\)，\\(u'>0\\) 等价于 \\(w<-\\frac{b}{2c}\\)。在此递增域内，\n\\[\n\\begin{gathered}\nA(w)=-\\frac{u''(w)}{u'(w)}=-\\frac{2c}{b+2cw}>0，\\\\\nA'(w)=\\frac{4c^2}{(b+2cw)^2}>0。\n\\end{gathered}\n\\]\n故财富增加时绝对风险厌恶系数上升。在 \\(w=-\\frac{b}{2c}\\)，\\(u'=0\\)，系数无定义；右侧效用递减，不作通常风险厌恶解释。\n\n非退化正态分布支持全实数，不可能全部位于此递增域；这里只能作局部解释，不能只核均值或擅改截断正态。\n\n得分要点（非官方）：导数、递增域、系数增减、失效点及分布限制。",
+          "completeAnswer": "### 考场版（照这个写）\n\n题给\\(u(w)=a+bw+cw^2\\)、\\(a,b>0,c<0\\)；在递增财富域\\(w<-\\frac{b}{2c}\\)内讨论风险厌恶。\n\n\\[u\\prime(w)=b+2cw>0,\\qquad u\\prime\\prime(w)=2c<0。\\]\n\n\\[A(w)=-\\frac{u\\prime\\prime(w)}{u\\prime(w)}=-\\frac{2c}{b+2cw}>0。\\]\n\n\\[A\\prime(w)=\\frac{4c^2}{(b+2cw)^2}>0，\\quad \\text{故该域内绝对风险厌恶系数随工资增加而上升。}\\]\n\n在\\(w=-\\frac{b}{2c}\\)处，边际效用为0，绝对风险厌恶系数无定义。\n\n经济上，该递增域内表现为递增绝对风险厌恶，工资越高，对给定金额的小风险越厌恶。\n\n### 完整论证（教师核对用，不必照抄）\n\n\\[\nu'(w)=b+2cw，\\qquad u''(w)=2c<0。\n\\]\n因 \\(c<0\\)，\\(u'>0\\) 等价于 \\(w<-\\frac{b}{2c}\\)。在此递增域内，\n\\[\n\\begin{gathered}\nA(w)=-\\frac{u''(w)}{u'(w)}=-\\frac{2c}{b+2cw}>0，\\\\\nA'(w)=\\frac{4c^2}{(b+2cw)^2}>0。\n\\end{gathered}\n\\]\n故财富增加时绝对风险厌恶系数上升。在 \\(w=-\\frac{b}{2c}\\)，\\(u'=0\\)，系数无定义；右侧效用递减，不作通常风险厌恶解释。\n\n非退化正态分布支持全实数，不可能全部位于此递增域；这里只能作局部解释，不能只核均值或擅改截断正态。\n\n得分要点（非官方）：导数、递增域、系数增减、失效点及分布限制。\n\n### 阅卷提示（非官方，不写入答卷）\n\n导数、递增域、系数增减、失效点及分布限制。",
           "concreteAnswerOrder": [
             "先保留原二次效用的常数与一次二次系数，算u′并标递增经济域u′>0。",
             "求u″后计算\\(A(w)=−\\frac{u″}{u′}\\)，明确分母为0处系数未定义。",
@@ -703,7 +703,7 @@
               "required": "原二次效用的期望效用（保常数a）"
             }
           ],
-          "completeAnswer": "由方差定义，\n\\[\n\\sigma^2=E[(w-\\mu)^2]=E[w^2]-2\\mu E[w]+\\mu^2\n=E[w^2]-\\mu^2，\n\\]\n故 \\(E[w^2]=\\mu^2+\\sigma^2\\)。由期望线性性，\n\\[\nE[u(w)]=a+bE[w]+cE[w^2]\n=a+b\\mu+c(\\mu^2+\\sigma^2)。\n\\]\n常数 \\(a\\) 是题给效用的一部分，求原效用的期望时须保留。方差为0时回到 \\(u(\\mu)\\)；固定均值增加方差时，因 \\(c<0\\) 期望效用降低。此代数期望不消除二次效用全支持递增性的问题。\n\n得分要点（非官方）：由方差还原二阶矩、常数项、线性期望与边界。",
+          "completeAnswer": "### 考场版（照这个写）\n\n工资\\(w\\sim N(\\mu,\\sigma^2)\\)，原效用为\\(u(w)=a+bw+cw^2\\)，其中\\(a,b>0,c<0\\)。\n\n由方差定义，\\(\\sigma^2=E[w^2]-\\mu^2\\)，故\\(E[w^2]=\\mu^2+\\sigma^2\\)。\n\n由期望线性性，\\(E[u(w)]=a+bE[w]+cE[w^2]\\)。\n\n\\[E[u(w)]=a+b\\mu+c(\\mu^2+\\sigma^2)。\\]\n\n经济上，固定均值增加方差使期望效用按\\(c\\sigma^2\\)下降。\n\n### 完整论证（教师核对用，不必照抄）\n\n由方差定义，\n\\[\n\\sigma^2=E[(w-\\mu)^2]=E[w^2]-2\\mu E[w]+\\mu^2\n=E[w^2]-\\mu^2，\n\\]\n故 \\(E[w^2]=\\mu^2+\\sigma^2\\)。由期望线性性，\n\\[\nE[u(w)]=a+bE[w]+cE[w^2]\n=a+b\\mu+c(\\mu^2+\\sigma^2)。\n\\]\n常数 \\(a\\) 是题给效用的一部分，求原效用的期望时须保留。方差为0时回到 \\(u(\\mu)\\)；固定均值增加方差时，因 \\(c<0\\) 期望效用降低。此代数期望不消除二次效用全支持递增性的问题。\n\n得分要点（非官方）：由方差还原二阶矩、常数项、线性期望与边界。\n\n### 阅卷提示（非官方，不写入答卷）\n\n由方差还原二阶矩、常数项、线性期望与边界。",
           "concreteAnswerOrder": [
             "先列随机财富均值μ、方差\\(σ^{2}\\)有限，保留原效用常数a，不把财富常数项删除。",
             "按期望线性逐项计算E u(w)，将\\(Ew^{2}\\)改写为\\(μ^{2}\\)+\\(σ^{2}\\)。",
@@ -733,7 +733,7 @@
               "required": "指数效用的期望效用"
             }
           ],
-          "completeAnswer": "原题未另列 \\(\\rho\\) 符号；采用 \\(\\rho>0\\) 作通常递增、风险厌恶解释。\n\\[\n\\begin{gathered}\nu'(w)=\\rho e^{-\\rho w}>0，\\\\\nu''(w)=-\\rho^2e^{-\\rho w}<0，\\\\\nA(w)=-\\frac{u''}{u'}=\\rho，\\\\\nA'(w)=0。\n\\end{gathered}\n\\]\n\\(\\rho=0\\) 时效用恒定为负1，系数无定义；\\(\\rho<0\\) 时效用递减，不作通常递增风险厌恶解释。\n\n\\(\\sigma>0\\) 时，将指数与正态密度指数合并配方：\n\\[\n\\begin{gathered}\n-\\rho w-\\frac{(w-\\mu)^2}{2\\sigma^2}\\\\\n=-\\frac{(w-(\\mu-\\rho\\sigma^2))^2}{2\\sigma^2}\\\\\n-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}。\n\\end{gathered}\n\\]\n因此\n\\[\n\\begin{aligned}\nE[e^{-\\rho w}]\\\\\n&=e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}\\\\\n&\\quad\\times\\int_{-\\infty}^{\\infty}\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(w-(\\mu-\\rho\\sigma^2))^2}{2\\sigma^2}}\\,dw\\\\\n&=e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\n\\end{aligned}\n\\]\n积分为均值平移、方差不变的正态密度全区间面积1。恢复效用负号，\n\\[\nE[u(w)]=-e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\n\\]\n此期望公式对实数 \\(\\rho\\) 均成立；\\(\\sigma=0\\) 时直接取 \\(w=\\mu\\)，同式成立。\n\n得分要点（非官方）：参数解释、两次链式导数、常风险系数、保密度常数的配方积分、负号与退化情形。",
+          "completeAnswer": "### 考场版（照这个写）\n\n设\\(w\\sim N(\\mu,\\sigma^2)\\)、\\(\\rho>0\\)、\\(\\sigma>0\\)，效用为\\(u(w)=-e^{-\\rho w}\\)。\n\n\\[u\\prime(w)=\\rho e^{-\\rho w}>0,\\quad u\\prime\\prime(w)=-\\rho^2e^{-\\rho w}<0,\\quad A(w)=\\rho,\\quad A\\prime(w)=0。\\]\n\n将\\(e^{-\\rho w}\\)与正态密度相乘，指数配方为\n\n\\[-\\rho w-\\frac{(w-\\mu)^2}{2\\sigma^2}=-\\frac{(w-(\\mu-\\rho\\sigma^2))^2}{2\\sigma^2}-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}。\\]\n\n平移后的正态密度保留系数\\(\\frac1{\\sqrt{2\\pi}\\sigma}\\)，全区间积分为1；恢复效用负号，得\n\n\\[E[u(w)]=-e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\\]\n\n经济上，正\\(\\rho\\)给不随财富变化的绝对风险厌恶，固定均值增加风险会降低期望效用。\n\n### 完整论证（教师核对用，不必照抄）\n\n原题未另列 \\(\\rho\\) 符号；采用 \\(\\rho>0\\) 作通常递增、风险厌恶解释。\n\\[\n\\begin{gathered}\nu'(w)=\\rho e^{-\\rho w}>0，\\\\\nu''(w)=-\\rho^2e^{-\\rho w}<0，\\\\\nA(w)=-\\frac{u''}{u'}=\\rho，\\\\\nA'(w)=0。\n\\end{gathered}\n\\]\n\\(\\rho=0\\) 时效用恒定为负1，系数无定义；\\(\\rho<0\\) 时效用递减，不作通常递增风险厌恶解释。\n\n\\(\\sigma>0\\) 时，将指数与正态密度指数合并配方：\n\\[\n\\begin{gathered}\n-\\rho w-\\frac{(w-\\mu)^2}{2\\sigma^2}\\\\\n=-\\frac{(w-(\\mu-\\rho\\sigma^2))^2}{2\\sigma^2}\\\\\n-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}。\n\\end{gathered}\n\\]\n因此\n\\[\n\\begin{aligned}\nE[e^{-\\rho w}]\\\\\n&=e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}\\\\\n&\\quad\\times\\int_{-\\infty}^{\\infty}\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(w-(\\mu-\\rho\\sigma^2))^2}{2\\sigma^2}}\\,dw\\\\\n&=e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\n\\end{aligned}\n\\]\n积分为均值平移、方差不变的正态密度全区间面积1。恢复效用负号，\n\\[\nE[u(w)]=-e^{-\\rho\\mu+\\frac{\\rho^2\\sigma^2}{2}}。\n\\]\n此期望公式对实数 \\(\\rho\\) 均成立；\\(\\sigma=0\\) 时直接取 \\(w=\\mu\\)，同式成立。\n\n得分要点（非官方）：参数解释、两次链式导数、常风险系数、保密度常数的配方积分、负号与退化情形。\n\n### 阅卷提示（非官方，不写入答卷）\n\n参数解释、两次链式导数、常风险系数、保密度常数的配方积分、负号与退化情形。",
           "concreteAnswerOrder": [
             "先列ρ>0并说明随机财富的分布和指数矩存在条件；正态分布只有题给或明确采用时可用。",
             "求u′、u″得A(w)=ρ，随w不变，区分相对系数ρw。",
@@ -1671,14 +1671,14 @@
       "cleanTask": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/0/studentPackets",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
         "valueSHA256": "6f47771bba0c0f8e8b1aba394ee87d561df1221900b6d3afd4971357326048a0"
       },
       "completeTeacherAnswer": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/0/teacherChecks",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
-        "valueSHA256": "e2ce22723626abfc5c79007f7a565700df8bdbd7d5011216d7a6fdc0557ab2df"
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
+        "valueSHA256": "4e3acf957cf7fc7e28021db3d3eec31934c0a3d977816f0ff01bb5a4d114c8db"
       },
       "dependency": "全部相应原问完整稿核答后≥2日，沿已独审包releaseGate；新首课不预教2018最低量合成，2018s3必须以early原稿为完整基线。",
       "actualCredit": null,
@@ -2003,14 +2003,14 @@
       "cleanTask": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/2/studentPackets",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
         "valueSHA256": "74ee2178b632fc99ee4d2e5e89baa0621e3d8941a45d913bf20bef6848952c3b"
       },
       "completeTeacherAnswer": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/2/teacherChecks",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
-        "valueSHA256": "fee30d681c9f08559ef6b69f5d36e949cb7e710ec00dce263803cf584c8a49f1"
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
+        "valueSHA256": "516c66c9819627aac129b3e8c11141d4f6a7b4a2039ffb2c0e2dcf4f9cdd36d0"
       },
       "dependency": "全部相应原问完整稿核答后≥2日，沿已独审包releaseGate；新首课不预教2018最低量合成，2018s3必须以early原稿为完整基线。",
       "actualCredit": null,
@@ -2206,14 +2206,14 @@
       "cleanTask": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/1/studentPackets",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
         "valueSHA256": "c033ad42ee4eaa06184d6954aae3e5959784fc180490379f41fe7d1e6a443a13"
       },
       "completeTeacherAnswer": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/1/teacherChecks",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
-        "valueSHA256": "42e3ae699ac1871a9071a428203929fe13a56b8d4f8a89025b26483d046b0720"
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
+        "valueSHA256": "5aed9ba56192100ad20fa0d417299c50636ce7516ca0fa12596d4f656af37843"
       },
       "dependency": "全部相应原问完整稿核答后≥2日，沿已独审包releaseGate；新首课不预教2018最低量合成，2018s3必须以early原稿为完整基线。",
       "actualCredit": null,
@@ -2243,14 +2243,14 @@
       "cleanTask": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/1/studentPackets",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
         "valueSHA256": "c033ad42ee4eaa06184d6954aae3e5959784fc180490379f41fe7d1e6a443a13"
       },
       "completeTeacherAnswer": {
         "file": "资料/教学备课/R13学生显示/首批KEEP完整范围合并候选.json",
         "jsonPointer": "/packs/1/teacherChecks",
-        "sha256": "cbbd77e52d358f785b90e4cc29cfebcb8f371239276193ebddbc249deb9d72dc",
-        "valueSHA256": "42e3ae699ac1871a9071a428203929fe13a56b8d4f8a89025b26483d046b0720"
+        "sha256": "f4b6738b2f55e3675abb550c351c417a30a28e508f715ba54cdf240f4e0411e3",
+        "valueSHA256": "5aed9ba56192100ad20fa0d417299c50636ce7516ca0fa12596d4f656af37843"
       },
       "dependency": "全部相应原问完整稿核答后≥2日，沿已独审包releaseGate；新首课不预教2018最低量合成，2018s3必须以early原稿为完整基线。",
       "actualCredit": null,

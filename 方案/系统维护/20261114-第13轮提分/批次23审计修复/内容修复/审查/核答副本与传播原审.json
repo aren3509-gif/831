@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewedPatchSHA256s": [
+    "ad2d5115822a5e3e705705a27231fbf18ad23ee58fb28e4bd504da505b8c4315",
+    "6ed83ea415deb974552263bbc732eeb6d7d69a3de3e1afd36cd8ab123adfd067"
+  ],
+  "reviewedArtifacts": [
+    {
+      "file": "/tmp/831-r13-preaudit-copy-candidates/核答与复验考场版同步.json",
+      "sha256": "ad2d5115822a5e3e705705a27231fbf18ad23ee58fb28e4bd504da505b8c4315",
+      "scope": "31副本正文与5个answerSHA256；按原独立own正文保全和已签prefix逐项审"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-copy-candidates/全部答案逐字传播.json",
+      "sha256": "6ed83ea415deb974552263bbc732eeb6d7d69a3de3e1afd36cd8ab123adfd067",
+      "scope": "精确76old/new整串来源映射，45已签主规范+31已审独立副本，无冲突old"
+    }
+  ],
+  "counts": {
+    "bodySetOps": 31,
+    "shaSetOps": 5,
+    "totalOps": 36,
+    "canonicalPairs": 45,
+    "copyPairs": 31,
+    "propagationPairs": 76,
+    "uniqueOldStrings": 76,
+    "R6FirstWeek": 18,
+    "R6Weekly": 8,
+    "R6Union": 23,
+    "R5Q1PlusSameScopeWeeklyBodies": 5,
+    "otherLiveCopies": 3
+  },
+  "contentReviewChain": [
+    {
+      "file": "/tmp/831-r13-preaudit-review-micro/审查.json",
+      "sha256": "30839b0573705ee1b988800ccdd34392803139f43216b61bca92a0e2f7e81650",
+      "patchSHA256": "20a3769e5c95f76bd19e754806e3b691d657a73fa0ab4e363e172d823f8d3417",
+      "exactBindingVerified": true,
+      "scope": "复用原签明确覆盖的新考场版/搬移备查或周练新增prefix/hint；不重做原证明"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-review-weekly-micro/审查.json",
+      "sha256": "7d1b672dee01f20ab2a3a8cac01eb29d3cc826712ac824d90f0972be6aa12338",
+      "patchSHA256": "536c43c0a26cf2d13a73629631d09f6fd40dc6105fb8b14cc2e64051dba08147",
+      "exactBindingVerified": true,
+      "scope": "复用原签明确覆盖的新考场版/搬移备查或周练新增prefix/hint；不重做原证明"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-review-macro/审查.json",
+      "sha256": "dddb92d9e7062af8df4c15874d63b7e4a641b8df94e310e10fd8858a0b5c739f",
+      "patchSHA256": "a6c1bce514e36cfafcd81ea8947138664b74f57fb748477b4e6d238b3e3c273c",
+      "exactBindingVerified": true,
+      "scope": "复用原签明确覆盖的新考场版/搬移备查或周练新增prefix/hint；不重做原证明"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-review-macro/周练宏观审查.json",
+      "sha256": "705259f074134e01045c275588c23ebb8ffddfbfb99b00fb3e33b3f2da3b021d",
+      "patchSHA256": "32b6ccfcd381e2fe733d9acb53a0d56fdfea6a69494046e793ecf9b79e9adb5e",
+      "exactBindingVerified": true,
+      "scope": "复用原签明确覆盖的新考场版/搬移备查或周练新增prefix/hint；不重做原证明"
+    }
+  ],
+  "microWrapperBindingReview": {
+    "file": "/tmp/831-r13-preaudit-review-micro/工具封装绑定审查.json",
+    "sha256": "2a295241937779839f9bc35dcb01245e9e95d8ce6ba7d9d848d82975f0caa0bf",
+    "passed": true,
+    "reviewedWrapperSHA256s": [
+      "bac0d2ee77ac8362a04e67c185069154b39ee55722f4c886fc03adda4639db15",
+      "6b26365a5832d8fd7e75f1cd590d72dc9fedf37daddb25e3c9db66f66ffe2ab9"
+    ]
+  },
+  "evidence": [
+    {
+      "file": "/tmp/831-r13-preaudit-review-copies/逐项机械核对.json",
+      "sha256": "bdd63955ff6d01c92234383b84ad005c9a7535d2da6369076854135d7cdfdb64"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-review-copies/传播只读命中.json",
+      "sha256": "4889d8b5da9842eed66b2903fb57c5de2e0ab455da372f1712ed1fda2cd1434b"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-copy-candidates/逐字段保留与同文依据.json",
+      "sha256": "c49ab532c23ab59ac0ff6b76a22a13d100927ef6961d621da2956e39df4314b7"
+    },
+    {
+      "file": "/tmp/831-r13-preaudit-copy-candidates/传播来源清单.json",
+      "sha256": "00c99e2d59ba345ae79a1251ba016fdcf8d35a19394cb8f523ced3b60f5d7792"
+    }
+  ],
+  "scopeAndPreservation": [
+    "每个scope次序直接对当前原对象originalScopeOutputs或scopeId核验，未用标签推断。多问按本轮第n问逐题放原已审考场段，不向学生输出scopeID。",
+    "所有31个新prefix逐字等于已签最终canonical考场前缀；newExamPrefixes摘要保原末尾两个换行，真实UTF8哈希一致。",
+    "各自旧独立正文只机械改首个规范答卷标题，剩余全部原字节包含原阅卷提示/框架/小结完整保留；无正式hint的旧plain全文原样保留后追加已审主hint，既有inline提示按原值单列。",
+    "R5五个answerSHA256均由各自新正文UTF8真实计算；76pairs精确等于45已签主值与31副本旧新，没有其它来源，old全长至少40且无一old对应多个new。",
+    "R6基于独立盘点48条当前teacherChecks逐项求18首周与8周练并集为23，非沿用户估计16；无漏或错加。两类教师安全替代与改条件任务的真实raw均不在76old键。"
+  ],
+  "propagationReadOnlyEvidence": {
+    "bindingFilesRead": 582,
+    "jsonWholeLeafHits": 124,
+    "markdownWholeAnswerSubstringHits": 57,
+    "markdownFiles": 11,
+    "excludedTasks": [
+      {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "pointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer",
+        "identity": "safe-substitute-own-task-not-canonical-original-copy",
+        "currentValueSHA256": "cbb838d28ecf945dc7ce29ddfd18264e0aecb4c4caf92fa9ce2f966f57f93a1d",
+        "wholeStringMatchesPair": false,
+        "pairOldIsSubstring": false
+      },
+      {
+        "file": "资料/教学备课/跨日保持与条件变化复验R3.json",
+        "pointer": "/tasks/66/teacherKey",
+        "identity": "changed-condition-task-not-canonical-original-copy",
+        "currentValueSHA256": "034b95b9a1500e4f89ca6fa91affd99fa31facb5379ce05a2f5938e3dac710d5",
+        "wholeStringMatchesPair": false,
+        "pairOldIsSubstring": false
+      }
+    ],
+    "frozenOriginalFilesExcluded": 7
+  },
+  "limits": "本报告批准指定两个数据候选及精确内容来源/保全链，不批准旧工具可执行变更、不宣称已执行传播/rebind/准入/新检出或整批通过。Markdown是既有逐日实施稿的同文子串传播，最终出站结构由主控正常rebuild-daily及实际提取读回确认；本报告不替代该真实验收。无新增数学重算或学习结果。",
+  "rootOrPrepWrites": 0
+}

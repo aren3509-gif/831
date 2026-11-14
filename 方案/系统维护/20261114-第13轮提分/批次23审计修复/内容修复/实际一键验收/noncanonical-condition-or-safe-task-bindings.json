@@ -1,0 +1,122 @@
+{
+  "records": [
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer",
+      "sourceSHA256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+      "valueSHA256": "cbb838d28ecf945dc7ce29ddfd18264e0aecb4c4caf92fa9ce2f966f57f93a1d",
+      "materials": [
+        {
+          "materialId": "TEACH:W-A03-L02#R5-FULL-CHECK::joint-all-output-answer",
+          "activityId": "TEACH:W-A03-L02",
+          "stageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+          "audience": "teacher",
+          "role": "joint-all-output-answer",
+          "requiresFrozenDraft": "TEACH:W-A03-L02#R5-FULL-FREEZE-P2",
+          "requiresAllFrozenDrafts": [
+            "TEACH:W-A03-L02#R5-FULL-FREEZE-P1",
+            "TEACH:W-A03-L02#R5-FULL-FREEZE-P2"
+          ],
+          "day": 3,
+          "sourceProjection": null,
+          "explicitTeachingDeliveryRefs": false,
+          "explicitAnswerDeliveryRefs": false,
+          "publicationChannel": "primary:answer"
+        }
+      ],
+      "scopeIds": [
+        "index-2020-macro-2:scope-1"
+      ],
+      "scopeBindingMethod": "nearest-scopeIds",
+      "questionIdentityCategory": "safe-substitute-own-task-not-canonical-original-copy",
+      "currentAnswerMarkdown": "在同一利率处，G增加而私人消费不因该政策直接变化，所以\\(S=Y-C-G\\)下降，世界储蓄供给左移；随后沿新的世界储蓄供给与投资需求清算，在通常交叉条件下世界 $r^*$ 上升。小国投资下降，本国储蓄固定，故 $NX=S-I$ 上升；$NX_q<0$ 使 $q$ 下降，即实际贬值。",
+      "comparison": {
+        "currentSections": {
+          "exam": null,
+          "examBlocks": [],
+          "full": null,
+          "marking": null
+        },
+        "perScope": [
+          {
+            "scopeId": "index-2020-macro-2:scope-1",
+            "mainHasExam": true,
+            "currentHasExam": false,
+            "status": "actual-copy-missing-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "2bc6c5d518b8594fdfad46c9602452e190b7dc8631f6431cfd085b1e84f333a5"
+          }
+        ],
+        "rawOwnArgumentPreservationRequired": true,
+        "note": "仅确定性文本对照。旧独立完整论证可与主R3不同，不得因此用主R3全值覆盖。"
+      }
+    },
+    {
+      "file": "资料/教学备课/跨日保持与条件变化复验R3.json",
+      "pointer": "/tasks/66/teacherKey",
+      "sourceSHA256": "d8f31c7d0fc9532b5e761140fcf52cc7add99da73d0ce0cedfb2c1f1dd1741bb",
+      "valueSHA256": "034b95b9a1500e4f89ca6fa91affd99fa31facb5379ce05a2f5938e3dac710d5",
+      "materials": [
+        {
+          "materialId": "JOINT:index-2022-macro-4#CHECK::condition-variant-answer",
+          "activityId": "JOINT:index-2022-macro-4",
+          "stageId": "JOINT:index-2022-macro-4#CHECK",
+          "audience": "teacher",
+          "role": "condition-variant-answer",
+          "requiresFrozenDraft": "JOINT:index-2022-macro-4#WRITE#DRAFT-FROZEN",
+          "requiresAllFrozenDrafts": null,
+          "day": 8,
+          "sourceProjection": null,
+          "explicitTeachingDeliveryRefs": false,
+          "explicitAnswerDeliveryRefs": false,
+          "publicationChannel": "primary:answer"
+        }
+      ],
+      "scopeIds": [
+        "index-2022-macro-4:scope-1",
+        "index-2022-macro-4:scope-2",
+        "index-2022-macro-4:scope-3"
+      ],
+      "scopeBindingMethod": "nearest-scopeIds",
+      "questionIdentityCategory": "changed-condition-task-not-canonical-original-copy",
+      "currentAnswerMarkdown": "（1）记\\(m=\\frac{M^{d}}{P}\\)。先比较新旧实际货币需求，而非直接把年度百分数相减：\\(\\frac{m_{1}}{m_{0}}=\\sqrt{\\frac{Y_{1}}{Y_{0}}}÷(\\frac{i_{1}}{i_{0}})÷(\\frac{λ_{1}}{λ_{0}})=\\frac{\\sqrt{1.10}}{1.05}\\)。因此\\(g_m=\\frac{\\sqrt{1.10}}{1.05}−1\\)，约−0.1134%，需求略降；因为\\(1.05^{2}\\)=1.1025>1.10，所以该比值小于1。\n\n若利率年度涨幅g_i未知（g_i>−1），则\\(g_m=\\frac{\\sqrt{1.10}}{1+g_i}−1\\)，不能给唯一数值。i不变时g_i=0，得√1.10−1≈4.8809%。连续率关系是\\(ρ_m=\\frac{ρ_Y}{2}−ρ_i−ρ_λ\\)；只有“Y连续增长率10%、i和λ不变”时才精确得到连续ρ_m=5%。当前明确是普通年度10%，不能把5%冒作年度精确结果。\n\n（2）货币市场均衡时M=\\(M^{d}\\)，速度定义\\(V=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}\\)，代入需求得V=iλ√Y。只求货币需求时不能未说明均衡便把它当实际货币供给。\n\n（3）固定i、Y时，λ增大使V增大，\\(\\frac{∂V}{∂λ}=i\\sqrt{Y}>0\\)；这句话所固定的量必须写出。另一情景\\(\\frac{λ_{1}}{λ_{0}}=2\\)、\\(\\frac{i_{1}}{i_{0}}=\\frac{1}{2}\\)、Y不变，\\(\\frac{V_{1}}{V_{0}}=(\\frac{1}{2})×2×1=1\\)，所以V不变。偏效应只改λ，总变化还包括i变化，两者回答不同问题。以上分别交齐增长率、未知利率条件关系、V、λ偏效应以及保持不变量五输出。",
+      "comparison": {
+        "currentSections": {
+          "exam": null,
+          "examBlocks": [],
+          "full": null,
+          "marking": null
+        },
+        "perScope": [
+          {
+            "scopeId": "index-2022-macro-4:scope-1",
+            "mainHasExam": true,
+            "currentHasExam": false,
+            "status": "actual-copy-missing-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "08e7203aae5a3e622b8bd7e0d4f84c89513df3a93045c24d4221aca1661d209c"
+          },
+          {
+            "scopeId": "index-2022-macro-4:scope-2",
+            "mainHasExam": true,
+            "currentHasExam": false,
+            "status": "actual-copy-missing-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "15630a70c169856a277bc50e47f352615b85a961241a268482b6ef45c1e0f5e5"
+          },
+          {
+            "scopeId": "index-2022-macro-4:scope-3",
+            "mainHasExam": true,
+            "currentHasExam": false,
+            "status": "actual-copy-missing-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "13b8690708d3765e561d349064df62fcd0744f38747aea92fcbfc5a4f2e37ae1"
+          }
+        ],
+        "rawOwnArgumentPreservationRequired": true,
+        "note": "仅确定性文本对照。旧独立完整论证可与主R3不同，不得因此用主R3全值覆盖。"
+      }
+    }
+  ],
+  "note": "scope关联不等于同一原题；安全替代或改条件任务不得因为主R3有考场版就全值覆盖。"
+}

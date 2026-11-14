@@ -1,0 +1,1693 @@
+{
+  "mode": "read-only-location-inventory-not-approval",
+  "source": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+  "records": [
+    {
+      "entryIndex": 0,
+      "id": "ORIGINAL-DELIVERY-01",
+      "activityId": "TEACH:W-M04-L01",
+      "plannedDay": 4,
+      "requestedTargetScope": "index-2022-micro-4:scope-2",
+      "allScopesInThisCombinedField": [
+        "index-2022-micro-4:scope-2",
+        "index-2022-micro-4:scope-3"
+      ],
+      "sourceFile": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+      "pointer": "/entries/0/answerMarkdown",
+      "sourceSHA256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+      "valueSHA256": "1f85c6de9fa2fb12684a8461262417d1da65c3a4f064193d324d3345219e137e",
+      "originalIndependentAnswerMarkdown": "## 本轮第1问\n\n### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n## 本轮第2问\n\n### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n### 完整论证（教师核对用，不必照抄）\n\n#### 第1问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 第2问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n### 阅卷提示（非官方，不写入答卷）\n\n#### 第1问\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。\n\n#### 第2问\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+      "scopeSegmentsByExistingHeadingOrder": [
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第1问",
+          "start": 878,
+          "end": 1338,
+          "raw": "#### 第1问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n",
+          "sha256": "240a6b23e44087302e612fcf509d23710b5a6b1aff3b9facc38e4db8ec4fe27b"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第2问",
+          "start": 1338,
+          "end": 1813,
+          "raw": "#### 第2问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n### 阅卷提示（非官方，不写入答卷）\n\n",
+          "sha256": "5a5e23984145ae1f85daf6fffbc2fb44d7a160f342038719b21ad33c80a99484"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第1问",
+          "start": 1813,
+          "end": 1876,
+          "raw": "#### 第1问\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。\n\n",
+          "sha256": "9aa07abbb4ac7917f9b5173554f92f9846cc5dc527450136ef0bb89dae646689"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第2问",
+          "start": 1876,
+          "end": 1940,
+          "raw": "#### 第2问\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+          "sha256": "7777958f553ae64b2e47bc06a064a6b6ff060e52cc0a82cd8ebb747314d3b0b2"
+        }
+      ],
+      "mainR3": {
+        "index-2022-micro-4:scope-2": {
+          "scopeId": "index-2022-micro-4:scope-2",
+          "firstPlannedDay": 4,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2022-micro-4:scope-2/answerMarkdown",
+          "mainValueSHA256": "f182f35a33a9bad2e0dab868ad7860873f9e04392d68060a945f2f7512dfa3ac",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 备查（从考场版移入）\n\n所有并列最负系数厂分别全产都是最优，但不能在它们之间混产；\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，并不保证边际成本为正。\n\n### 阅卷提示（非官方，不写入答卷）\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 425,
+              "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+              "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+              "bodySHA256": "2ad9ac45892ca0c0473ba1fe3835756c57071bb2da8b6c4396a152f60bcfd9f3",
+              "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 425,
+                "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+                "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+                "bodySHA256": "2ad9ac45892ca0c0473ba1fe3835756c57071bb2da8b6c4396a152f60bcfd9f3",
+                "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 425,
+              "bodyStart": 446,
+              "end": 982,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 备查（从考场版移入）\n\n所有并列最负系数厂分别全产都是最优，但不能在它们之间混产；\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，并不保证边际成本为正。\n\n",
+              "rawBody": "\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 备查（从考场版移入）\n\n所有并列最负系数厂分别全产都是最优，但不能在它们之间混产；\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，并不保证边际成本为正。\n\n",
+              "bodySHA256": "eac796e3f242e9370ce02783b45fbd17c93b0a68f8140c685bfd9cd95f748ac4",
+              "comparisonBody": "采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 备查（从考场版移入）\n\n所有并列最负系数厂分别全产都是最优，但不能在它们之间混产；\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，并不保证边际成本为正。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 982,
+              "bodyStart": 1002,
+              "end": 1054,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。",
+              "rawBody": "\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。",
+              "bodySHA256": "73630c2cb397dc7d19c604dc8e319ce33788379616e53eed33f4c2306527ccb7",
+              "comparisonBody": "用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。"
+            }
+          },
+          "givenConditions": [
+            "某厂商有\\(K\\)个工厂，每个工厂的\\(AC_k(q_k)=a+b_kq_k\\)，\\(k=1,2,\\ldots,K\\)。",
+            "一共生产\\(q\\)件产品，\\(q=q_1+q_2+\\cdots+q_K\\)，且\\(q<\\frac{a}{\\max_k|b_k|}\\)。"
+          ],
+          "scopeConditions": [
+            "b_k<0对所有k成立。"
+          ],
+          "completeTask": "若b_k<0，∀k=1,2,…,K成立，如何生产",
+          "outputKeys": [
+            "index-2022-micro-4:scope-2:o1",
+            "index-2022-micro-4:scope-2:o2"
+          ]
+        },
+        "index-2022-micro-4:scope-3": {
+          "scopeId": "index-2022-micro-4:scope-3",
+          "firstPlannedDay": 4,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2022-micro-4:scope-3/answerMarkdown",
+          "mainValueSHA256": "efeb8d73493ff4aaa2a0037f78448e48c03e21bdb6c28c1d85b9d6c564a51248",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n#### 备查（从考场版移入）\n\n并列最负系数厂也不能混产。\n\n\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，不保证边际成本为正。\n\n### 阅卷提示（非官方，不写入答卷）\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 411,
+              "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n",
+              "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n",
+              "bodySHA256": "acb7d37abf39f09555b5859384dbd0ecfa175e2f70e7b2ec62baa054308ee8cf",
+              "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 411,
+                "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n",
+                "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n",
+                "bodySHA256": "acb7d37abf39f09555b5859384dbd0ecfa175e2f70e7b2ec62baa054308ee8cf",
+                "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 411,
+              "bodyStart": 432,
+              "end": 947,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n#### 备查（从考场版移入）\n\n并列最负系数厂也不能混产。\n\n\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，不保证边际成本为正。\n\n",
+              "rawBody": "\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n#### 备查（从考场版移入）\n\n并列最负系数厂也不能混产。\n\n\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，不保证边际成本为正。\n\n",
+              "bodySHA256": "63e6da646bd1f32d2722e4baf257e2ce689998b026be0be5d3ad7e9d66c83f44",
+              "comparisonBody": "采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n#### 备查（从考场版移入）\n\n并列最负系数厂也不能混产。\n\n\\(q=0\\)时仅全零。\n\n原上界保证平均成本为正，不保证边际成本为正。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 947,
+              "bodyStart": 967,
+              "end": 1022,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+              "rawBody": "\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+              "bodySHA256": "da46cef81d54bce9aa032bec70beb2188f222548b12efc5008baa3fdd58226d7",
+              "comparisonBody": "先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。"
+            }
+          },
+          "givenConditions": [
+            "某厂商有\\(K\\)个工厂，每个工厂的\\(AC_k(q_k)=a+b_kq_k\\)，\\(k=1,2,\\ldots,K\\)。",
+            "一共生产\\(q\\)件产品，\\(q=q_1+q_2+\\cdots+q_K\\)，且\\(q<\\frac{a}{\\max_k|b_k|}\\)。"
+          ],
+          "scopeConditions": [
+            "至少一个b_k>0且至少一个b_k<0。"
+          ],
+          "completeTask": "若∃b_k>0，∃b_k<0，如何生产",
+          "outputKeys": [
+            "index-2022-micro-4:scope-3:o1",
+            "index-2022-micro-4:scope-3:o2"
+          ]
+        }
+      },
+      "actualPublished": true,
+      "actualEndpoints": [
+        {
+          "publicationIdentity": {
+            "materialId": "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer",
+            "activityId": "TEACH:W-M04-L01",
+            "stageId": "TEACH:W-M04-L01#R5-FULL-CHECK",
+            "audience": "teacher",
+            "role": "original-answer",
+            "requiresFrozenDraft": "TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-FREEZE",
+            "requiresAllFrozenDrafts": null,
+            "day": 4,
+            "sourceProjection": null,
+            "explicitTeachingDeliveryRefs": false,
+            "explicitAnswerDeliveryRefs": true,
+            "publicationChannel": "primary:answer"
+          },
+          "materialPointer": "/materials/6",
+          "material": {
+            "materialId": "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer",
+            "activityId": "TEACH:W-M04-L01",
+            "stageId": "TEACH:W-M04-L01#R5-FULL-CHECK",
+            "role": "original-answer",
+            "audience": "teacher",
+            "contentType": "answer",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/0/uniqueOriginalDelivery/originalParts/2/teacherChecks",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "a94d41f7142a55afdc22c8daed1fab7ba5736745a0521ac9a62edc49ed87f3d4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/0/summaryAfterExchange",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/0/teacherAfterAnswerSummary",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "51f4cdb390618367689c6e3b423ba0359867c46189f34459bb06a7bf0c3271fd",
+                "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+              }
+            ],
+            "directStudentRelease": false,
+            "requiresFrozenDraft": "TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-FREEZE",
+            "requiredDraftBinding": {
+              "version": 1,
+              "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-WRITE",
+              "freezeMilestoneId": "TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-FREEZE"
+            },
+            "plannedDay": 4,
+            "reviewEvidence": {
+              "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\微观审修\\多厂与弹性唯一稿精确内容候选.json",
+              "contentCandidateSHA256": "6498b6283449312e25ad129e7d695a26ca6606374d66bad18afa3efe54ecf151",
+              "scope": "已核现行完整原题及规范核答、实际同稿输出；精确新阶段来源需最终冻结读回，非正式批准",
+              "planIndex": 0
+            },
+            "afterFeedbackSummaryRef": {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/0/summaryAfterExchange",
+              "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+              "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "actualDeliveryOrder": [
+              "读取本次真实冻结稿，对照本范围全部原输出反馈并展示规范答案。",
+              "按当前条件说明本类方法及不能套用的变化；已有规范框架直接复用。",
+              "读本课具体短小结，结合本次已见作答说明仍需补哪一步；未发生的错不填写。"
+            ],
+            "summaryCostPolicy": "使用当前核答阶段已含的总结动作；不要求抄写、不加题、不另讲整课。实际核答或追问超时照实记入300分钟总占用。",
+            "answerDeliverySourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/0/answerMarkdown",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "1f85c6de9fa2fb12684a8461262417d1da65c3a4f064193d324d3345219e137e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/0/summaryAfterExchange",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/0/teacherAfterAnswerSummary",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "51f4cdb390618367689c6e3b423ba0359867c46189f34459bb06a7bf0c3271fd",
+                "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+              }
+            ]
+          },
+          "effectiveDelivery": {
+            "selectedKey": "answerDeliverySourceRefs",
+            "keyExistencePrecedence": true,
+            "sourceProjection": null,
+            "primaryRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/0/answerMarkdown",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "1f85c6de9fa2fb12684a8461262417d1da65c3a4f064193d324d3345219e137e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/0/summaryAfterExchange",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/0/teacherAfterAnswerSummary",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "51f4cdb390618367689c6e3b423ba0359867c46189f34459bb06a7bf0c3271fd",
+                "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+              }
+            ],
+            "afterFeedbackRefs": []
+          }
+        }
+      ],
+      "registeredMaterial": {
+        "materialId": "TEACH:W-M04-L01#R5-FULL-CHECK::all-output-answer",
+        "activityId": "TEACH:W-M04-L01",
+        "stageId": "TEACH:W-M04-L01#R5-FULL-CHECK",
+        "role": "original-answer",
+        "audience": "teacher",
+        "contentType": "answer",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/0/uniqueOriginalDelivery/originalParts/2/teacherChecks",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "a94d41f7142a55afdc22c8daed1fab7ba5736745a0521ac9a62edc49ed87f3d4",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/0/summaryAfterExchange",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/0/teacherAfterAnswerSummary",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "51f4cdb390618367689c6e3b423ba0359867c46189f34459bb06a7bf0c3271fd",
+            "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+          }
+        ],
+        "directStudentRelease": false,
+        "requiresFrozenDraft": "TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-FREEZE",
+        "requiredDraftBinding": {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-WRITE",
+          "freezeMilestoneId": "TEACH:W-M04-L01#R5-FULL-2022-NEG-MIX-FREEZE"
+        },
+        "plannedDay": 4,
+        "reviewEvidence": {
+          "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\微观审修\\多厂与弹性唯一稿精确内容候选.json",
+          "contentCandidateSHA256": "6498b6283449312e25ad129e7d695a26ca6606374d66bad18afa3efe54ecf151",
+          "scope": "已核现行完整原题及规范核答、实际同稿输出；精确新阶段来源需最终冻结读回，非正式批准",
+          "planIndex": 0
+        },
+        "afterFeedbackSummaryRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/0/summaryAfterExchange",
+          "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+          "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        "actualDeliveryOrder": [
+          "读取本次真实冻结稿，对照本范围全部原输出反馈并展示规范答案。",
+          "按当前条件说明本类方法及不能套用的变化；已有规范框架直接复用。",
+          "读本课具体短小结，结合本次已见作答说明仍需补哪一步；未发生的错不填写。"
+        ],
+        "summaryCostPolicy": "使用当前核答阶段已含的总结动作；不要求抄写、不加题、不另讲整课。实际核答或追问超时照实记入300分钟总占用。",
+        "answerDeliverySourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/0/answerMarkdown",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "1f85c6de9fa2fb12684a8461262417d1da65c3a4f064193d324d3345219e137e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/0/summaryAfterExchange",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/0/teacherAfterAnswerSummary",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "51f4cdb390618367689c6e3b423ba0359867c46189f34459bb06a7bf0c3271fd",
+            "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+          }
+        ]
+      },
+      "registeredEffectiveDelivery": {
+        "selectedKey": "answerDeliverySourceRefs",
+        "keyExistencePrecedence": true,
+        "sourceProjection": null,
+        "primaryRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/0/answerMarkdown",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "1f85c6de9fa2fb12684a8461262417d1da65c3a4f064193d324d3345219e137e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/0/summaryAfterExchange",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "86f6443011e9ad4f99dcb4a267ebdaadb16611071b0d76827874f119a200e6eb",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/0/teacherAfterAnswerSummary",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "51f4cdb390618367689c6e3b423ba0359867c46189f34459bb06a7bf0c3271fd",
+            "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+          }
+        ],
+        "afterFeedbackRefs": []
+      },
+      "textComparison": {
+        "currentSections": {
+          "exam": {
+            "heading": "### 考场版（照这个写）",
+            "start": 10,
+            "bodyStart": 24,
+            "end": 435,
+            "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+            "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+            "bodySHA256": "2ad9ac45892ca0c0473ba1fe3835756c57071bb2da8b6c4396a152f60bcfd9f3",
+            "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。"
+          },
+          "examBlocks": [
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 10,
+              "bodyStart": 24,
+              "end": 435,
+              "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+              "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。\n\n",
+              "bodySHA256": "2ad9ac45892ca0c0473ba1fe3835756c57071bb2da8b6c4396a152f60bcfd9f3",
+              "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)、各\\(b_k<0\\)，保留原上界\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；固定总量只须最小化后面的二次项。\n\n两厂\\(i,j\\)正产、合计\\(s>0\\)时，其成本\\(h(t)=b_it^2+b_j(s-t)^2\\)满足\\(h\\prime\\prime=2(b_i+b_j)<0\\)，内部混产严格贵于至少一个集中端点。\n\n故正总量最优由一家生产；令\\(b_{\\min}=\\min_k b_k\\)，比较单厂全产成本\\(aq+b_kq^2\\)。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n全部最优配置为任选一家\\(b_k=b_{\\min}\\)的厂全产\\(q\\)，其余为0；并列时，分别选择其中一家全产。\n\n经济上，递减边际成本使集中生产省钱，最负系数厂的全产成本最低。"
+            },
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 445,
+              "bodyStart": 459,
+              "end": 856,
+              "raw": "### 考场版（照这个写）\n\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n",
+              "rawBody": "\n设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。\n\n",
+              "bodySHA256": "acb7d37abf39f09555b5859384dbd0ecfa175e2f70e7b2ec62baa054308ee8cf",
+              "comparisonBody": "设\\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，至少有一正一负\\(b_k\\)，并保留\\(q<\\frac{a}{\\max_k|b_k|}\\)。\n\n总成本为\\(C=aq+\\sum_kb_kq_k^2\\)；\\(b_i<0,b_j\\ge0,q_j>0\\)时，取\\(0<d\\le q_j\\)移给厂\\(i\\)，则\n\n\\[\\Delta C=b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n\n故最优配置中非负系数厂产量为0；负系数厂之间固定合计的成本严格凹，最优集中于一家。\n\n令\\(b_{\\min}=\\min_kb_k<0\\)，全部最优配置为任选一家最负系数厂全产\\(q\\)，其余为0；有并列时，分别选择其中一家全产。\n\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\n经济上，有递减边际成本厂时先把产量移出非负系数厂，再集中到最负系数厂以降低总成本。"
+            }
+          ],
+          "full": {
+            "heading": "### 完整论证（教师核对用，不必照抄）",
+            "start": 856,
+            "bodyStart": 877,
+            "end": 1792,
+            "raw": "### 完整论证（教师核对用，不必照抄）\n\n#### 第1问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 第2问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n",
+            "rawBody": "\n#### 第1问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 第2问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。\n\n",
+            "bodySHA256": "5c1cf9bcac4483ed8609e54fc45441dcf055b2ab466e316f4915cf6604db8263",
+            "comparisonBody": "#### 第1问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且全部 \\(b_k<0\\)。\n\\[C=aq+\\sum_kb_kq_k^2。\\]\n若两厂 \\(i,j\\) 正产，固定其合计 \\(s>0\\)，二次成本 \\(h(t)=b_it^2+b_j(s-t)^2\\) 在 \\([0,s]\\) 严格凹，因为 \\(h''=2(b_i+b_j)<0\\)。内部值严格高于两端点连线，故至少一个集中端点成本更低；最优不能有两厂正产。\n令 \\(b_{\\min}=\\min_kb_k\\)。比较各单厂全产成本 \\(aq+b_kq^2\\)，得\n\\[C_{\\min}=aq+b_{\\min}q^2。\\]\n\\(q>0\\) 时全部最优配置为：任选一家 \\(b_k=b_{\\min}\\) 的厂生产全部 \\(q\\)，其他厂为0。并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界保证 \\(AC_k>0\\)，不保证 \\(MC_k=a+2b_kq_k>0\\)。\n\n#### 第2问\n\n采用 \\(q,q_k\\ge0\\)、\\(\\sum_kq_k=q\\)，保留 \\(q<\\frac{a}{\\max_k|b_k|}\\)，且至少一个 \\(b_k>0\\)、至少一个 \\(b_k<0\\)。总成本为 \\(C=aq+\\sum_kb_kq_k^2\\)。\n选负系数厂 \\(i\\)。若 \\(b_j\\ge0\\) 的厂 \\(j\\) 正产，将 \\(0<d\\le q_j\\) 移给 \\(i\\)，成本变化\n\\[b_i(2q_id+d^2)+b_j(-2q_jd+d^2)<0。\\]\n故最优只可能用负系数厂。任意两负系数厂的固定合计成本严格凹，内部混产严格贵于至少一个集中端点，因此最优只有一家正产。\n令 \\(b_{\\min}=\\min_kb_k<0\\)，比较单厂成本得 \\(C_{\\min}=aq+b_{\\min}q^2\\)。\\(q>0\\) 时全部最优配置为：任选一家最负系数厂全产 \\(q\\)，其余为0；并列最负厂不能混合分产。\\(q=0\\) 时仅全零。原上界仅保证平均成本为正，不保证边际成本为正。"
+          },
+          "marking": {
+            "heading": "### 阅卷提示（非官方，不写入答卷）",
+            "start": 1792,
+            "bodyStart": 1812,
+            "end": 1940,
+            "raw": "### 阅卷提示（非官方，不写入答卷）\n\n#### 第1问\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。\n\n#### 第2问\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+            "rawBody": "\n#### 第1问\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。\n\n#### 第2问\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。",
+            "bodySHA256": "2a639488f45daad192d701fdfd5e1660f4024038cac6e8ee759de244d825e6cb",
+            "comparisonBody": "#### 第1问\n\n用严格凹性排除两厂正产；比较单厂全产成本；列出并列最负系数时的全部最优配置；说明不能混产及零产量边界。\n\n#### 第2问\n\n先排除非负系数厂，再排除负系数厂混产；比较集中生产成本；列全部并列最优配置与零产量；保留原平均成本上界条件。"
+          }
+        },
+        "perScope": [
+          {
+            "scopeId": "index-2022-micro-4:scope-2",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "2ad9ac45892ca0c0473ba1fe3835756c57071bb2da8b6c4396a152f60bcfd9f3"
+          },
+          {
+            "scopeId": "index-2022-micro-4:scope-3",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "acb7d37abf39f09555b5859384dbd0ecfa175e2f70e7b2ec62baa054308ee8cf"
+          }
+        ],
+        "rawOwnArgumentPreservationRequired": true,
+        "note": "仅确定性文本对照。旧独立完整论证可与主R3不同，不得因此用主R3全值覆盖。"
+      },
+      "preservationBoundary": "保存本字段原独立正文。尤其entries/23现未作为正文发布，不得把原留存旧合并全文误当当前学生出口；实际出口以注册effectiveDelivery为准。"
+    },
+    {
+      "entryIndex": 23,
+      "id": "ORIGINAL-DELIVERY-24",
+      "activityId": "TEACH:W-M04-L01",
+      "plannedDay": 4,
+      "requestedTargetScope": "index-2018-micro-2:scope-1",
+      "allScopesInThisCombinedField": [
+        "index-2018-micro-2:scope-1",
+        "index-2018-micro-2:scope-2",
+        "index-2018-micro-2:scope-3"
+      ],
+      "sourceFile": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+      "pointer": "/entries/23/answerMarkdown",
+      "sourceSHA256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+      "valueSHA256": "716f4a938470c34f432c68622e5255273c8fb0cc9b63b0ffaf97dfdcf23c51ed",
+      "originalIndependentAnswerMarkdown": "## 本轮第1问\n\n### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n## 本轮第2问\n\n### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n## 本轮第3问\n\n### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n### 完整论证（教师核对用，不必照抄）\n\n#### 第1问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 第2问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt{t}+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt{y}>g(y)=\\sqrt{y}\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt{y}\\)。\n\n#### 第3问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n### 阅卷提示（非官方，不写入答卷）\n\n#### 第1问\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。\n\n#### 第2问\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。\n\n#### 第3问\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+      "scopeSegmentsByExistingHeadingOrder": [
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第1问",
+          "start": 1163,
+          "end": 1547,
+          "raw": "#### 第1问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n",
+          "sha256": "c0eeebac24c5380d5d43732fa103d8fdab25732a4a9631941fb42912fc51eb91"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第2问",
+          "start": 1547,
+          "end": 1925,
+          "raw": "#### 第2问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt{t}+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt{y}>g(y)=\\sqrt{y}\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt{y}\\)。\n\n",
+          "sha256": "dc86cce942313bc8b85a25910cb5f40808c8510b22f2d4451408491d9f2e2414"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第3问",
+          "start": 1925,
+          "end": 2311,
+          "raw": "#### 第3问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n### 阅卷提示（非官方，不写入答卷）\n\n",
+          "sha256": "950e8ff6e5919f14290315845f6dcfe78107143c8348c3076f359924f56ccc70"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第1问",
+          "start": 2311,
+          "end": 2364,
+          "raw": "#### 第1问\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。\n\n",
+          "sha256": "7109c93ff74ee7ed8d7424c1a2eedd722b9b74c3eb3c48756621e722319e447f"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第2问",
+          "start": 2364,
+          "end": 2427,
+          "raw": "#### 第2问\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。\n\n",
+          "sha256": "d8cc6a6a677d48eddbd8700ac4cbb4bd781c1da2c569b54996f58a5c04f839e1"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第3问",
+          "start": 2427,
+          "end": 2480,
+          "raw": "#### 第3问\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+          "sha256": "86be1cac8c61fb408767097f243f362cef6a0f96b800acae76d9c5afd35b14c3"
+        }
+      ],
+      "mainR3": {
+        "index-2018-micro-2:scope-1": {
+          "scopeId": "index-2018-micro-2:scope-1",
+          "firstPlannedDay": 4,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2018-micro-2:scope-1/answerMarkdown",
+          "mainValueSHA256": "2604d4eac2b3d76e2aa9007e28859d0be614a47622034bf65010f818500785e5",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 备查（从考场版移入）\n\n\\(y=2\\)时两段均为1，\\(y=0\\)时全零且成本0，完整产出区间均已覆盖。\n\n### 阅卷提示（非官方，不写入答卷）\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 394,
+              "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+              "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+              "bodySHA256": "92eebc98824df64ce609694ec64b75bb7e882d5812f753b3fbb2c409b68963e1",
+              "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 394,
+                "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+                "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+                "bodySHA256": "92eebc98824df64ce609694ec64b75bb7e882d5812f753b3fbb2c409b68963e1",
+                "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 394,
+              "bodyStart": 415,
+              "end": 849,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 备查（从考场版移入）\n\n\\(y=2\\)时两段均为1，\\(y=0\\)时全零且成本0，完整产出区间均已覆盖。\n\n",
+              "rawBody": "\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 备查（从考场版移入）\n\n\\(y=2\\)时两段均为1，\\(y=0\\)时全零且成本0，完整产出区间均已覆盖。\n\n",
+              "bodySHA256": "9ba0d2f07c3106801b925b233025a40ba4cd040562cefb73916236f89e302d0b",
+              "comparisonBody": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 备查（从考场版移入）\n\n\\(y=2\\)时两段均为1，\\(y=0\\)时全零且成本0，完整产出区间均已覆盖。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 849,
+              "bodyStart": 869,
+              "end": 911,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。",
+              "rawBody": "\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。",
+              "bodySHA256": "2501b378ad441b88586618f81a96d6a0bbefa8f8993c248a4f421dff54b70335",
+              "comparisonBody": "写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。"
+            }
+          },
+          "givenConditions": [
+            "某厂商有两个分厂，求其生产\\(y\\)的成本函数。",
+            "三个分问分别改变分厂成本；两分厂合计生产目标\\(y\\)。"
+          ],
+          "scopeConditions": [
+            "c₁(y₁)=y₁²/4，c₂(y₂)=y₂"
+          ],
+          "completeTask": "求其生产y的成本函数。（1）其中一个厂商成本函数为c₁(y₁)=y₁²/4，另一个成本函数为c₂(y₂)=y₂",
+          "outputKeys": [
+            "index-2018-micro-2:scope-1:o1",
+            "index-2018-micro-2:scope-1:o2"
+          ]
+        },
+        "index-2018-micro-2:scope-2": {
+          "scopeId": "index-2018-micro-2:scope-2",
+          "firstPlannedDay": 4,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2018-micro-2:scope-2/answerMarkdown",
+          "mainValueSHA256": "b29631a3c443f3182b4dad12c2206a092874fa8e7f7bf5a09331e7f01264f09c",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt t+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。\n\n#### 备查（从考场版移入）\n\n\\(y=0\\)时唯一配置仍为\\((0,0)\\)，成本0；上述成本函数对全部\\(y\\ge0\\)成立。\n\n### 阅卷提示（非官方，不写入答卷）\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 364,
+              "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n",
+              "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n",
+              "bodySHA256": "589749746127a0f77acefe52e2f9c963a46d2659e8268add4d017cc7f6d3151d",
+              "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 364,
+                "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n",
+                "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n",
+                "bodySHA256": "589749746127a0f77acefe52e2f9c963a46d2659e8268add4d017cc7f6d3151d",
+                "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 364,
+              "bodyStart": 385,
+              "end": 818,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt t+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。\n\n#### 备查（从考场版移入）\n\n\\(y=0\\)时唯一配置仍为\\((0,0)\\)，成本0；上述成本函数对全部\\(y\\ge0\\)成立。\n\n",
+              "rawBody": "\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt t+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。\n\n#### 备查（从考场版移入）\n\n\\(y=0\\)时唯一配置仍为\\((0,0)\\)，成本0；上述成本函数对全部\\(y\\ge0\\)成立。\n\n",
+              "bodySHA256": "a69cd52ff6e54a85a2a6ca19b0d7f7afa66b3569c52c5881a2e1cf9d19c13879",
+              "comparisonBody": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt t+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt y>g(y)=\\sqrt y\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt y\\)。\n\n#### 备查（从考场版移入）\n\n\\(y=0\\)时唯一配置仍为\\((0,0)\\)，成本0；上述成本函数对全部\\(y\\ge0\\)成立。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 818,
+              "bodyStart": 838,
+              "end": 890,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。",
+              "rawBody": "\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。",
+              "bodySHA256": "01da3e69de55c7aa1908990696300997579e80f1621c9e6a3f48e13c7719505b",
+              "comparisonBody": "写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。"
+            }
+          },
+          "givenConditions": [
+            "某厂商有两个分厂，求其生产\\(y\\)的成本函数。",
+            "三个分问分别改变分厂成本；两分厂合计生产目标\\(y\\)。"
+          ],
+          "scopeConditions": [
+            "c₁(y₁)=√y₁，c₂(y₂)=4√y₂"
+          ],
+          "completeTask": "求其生产y的成本函数。（2）其中一个厂商成本函数为c₁(y₁)=√y₁，另一个成本函数为c₂(y₂)=4√y₂",
+          "outputKeys": [
+            "index-2018-micro-2:scope-2:o1",
+            "index-2018-micro-2:scope-2:o2"
+          ]
+        },
+        "index-2018-micro-2:scope-3": {
+          "scopeId": "index-2018-micro-2:scope-3",
+          "firstPlannedDay": 4,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2018-micro-2:scope-3/answerMarkdown",
+          "mainValueSHA256": "8d05f80c3bd9aeae38b812d7fe10fcc521a86dab764ea8a93f6dbf9b510e1f0f",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n#### 备查（从考场版移入）\n\n配置非负、合计为\\(y\\)；\\(y=0\\)时仅全零。\n\n### 阅卷提示（非官方，不写入答卷）\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 353,
+              "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n",
+              "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n",
+              "bodySHA256": "755b16e584407f7cd5593cdb0cb6d7697d4f3934e05a39f4d2ee55f2750422ef",
+              "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 353,
+                "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n",
+                "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n",
+                "bodySHA256": "755b16e584407f7cd5593cdb0cb6d7697d4f3934e05a39f4d2ee55f2750422ef",
+                "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 353,
+              "bodyStart": 374,
+              "end": 775,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n#### 备查（从考场版移入）\n\n配置非负、合计为\\(y\\)；\\(y=0\\)时仅全零。\n\n",
+              "rawBody": "\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n#### 备查（从考场版移入）\n\n配置非负、合计为\\(y\\)；\\(y=0\\)时仅全零。\n\n",
+              "bodySHA256": "7951a78dcd0abea63851158ec9305a90ecc1553e06a408e24c53d41482fd9a8d",
+              "comparisonBody": "采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n#### 备查（从考场版移入）\n\n配置非负、合计为\\(y\\)；\\(y=0\\)时仅全零。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 775,
+              "bodyStart": 795,
+              "end": 839,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+              "rawBody": "\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+              "bodySHA256": "8f810d75bc487ce3eba6f2fcdd68cb0c0cd53d8dd7b7cc8f9937298d377443be",
+              "comparisonBody": "以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。"
+            }
+          },
+          "givenConditions": [
+            "某厂商有两个分厂，求其生产\\(y\\)的成本函数。",
+            "三个分问分别改变分厂成本；两分厂合计生产目标\\(y\\)。"
+          ],
+          "scopeConditions": [
+            "c₁(y₁)=y₁²，c₂(y₂)=2y₂²"
+          ],
+          "completeTask": "求其生产y的成本函数。（3）其中一个厂商成本函数为c₁(y₁)=y₁²，另一个成本函数为c₂(y₂)=2y₂²",
+          "outputKeys": [
+            "index-2018-micro-2:scope-3:o1",
+            "index-2018-micro-2:scope-3:o2"
+          ]
+        }
+      },
+      "actualPublished": false,
+      "actualEndpoints": [],
+      "registeredMaterial": {
+        "materialId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK::all-output-answer",
+        "activityId": "TEACH:W-M04-L01",
+        "stageId": "TEACH:W-M04-L01#R5-FULL-2018-CHECK",
+        "role": "original-answer",
+        "audience": "teacher",
+        "contentType": "answer",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/0/uniqueOriginalDelivery/originalParts/0/teacherChecks",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "c4236190aac575f67c5a6a9e558b86fc562a25489077931bb043952428201106",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+            "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/23/teacherAfterAnswerSummary",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e",
+            "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+          }
+        ],
+        "directStudentRelease": false,
+        "requiresFrozenDraft": "TEACH:W-M04-L01#R5-FULL-2018-FREEZE",
+        "requiredDraftBinding": {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M04-L01#R5-FULL-2018-WRITE",
+          "freezeMilestoneId": "TEACH:W-M04-L01#R5-FULL-2018-FREEZE"
+        },
+        "plannedDay": 4,
+        "reviewEvidence": {
+          "contentCandidate": "D:\\ChatGPT\\831手册\\带学系统\\方案\\系统维护\\20261107-112条增量实质整改\\微观审修\\多厂与弹性唯一稿精确内容候选.json",
+          "contentCandidateSHA256": "6498b6283449312e25ad129e7d695a26ca6606374d66bad18afa3efe54ecf151",
+          "scope": "已核现行完整原题及规范核答、实际同稿输出；精确新阶段来源需最终冻结读回，非正式批准",
+          "planIndex": 0
+        },
+        "answerDeliverySourceRefs": [
+          {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2018-micro-2:scope-1/answerMarkdown",
+            "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+            "valueSHA256": "2604d4eac2b3d76e2aa9007e28859d0be614a47622034bf65010f818500785e5",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2018-micro-2:scope-2/answerMarkdown",
+            "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+            "valueSHA256": "b29631a3c443f3182b4dad12c2206a092874fa8e7f7bf5a09331e7f01264f09c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2018-micro-2:scope-3/answerMarkdown",
+            "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+            "valueSHA256": "8d05f80c3bd9aeae38b812d7fe10fcc521a86dab764ea8a93f6dbf9b510e1f0f",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/23/teacherAfterAnswerSummary",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e",
+            "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+          }
+        ]
+      },
+      "registeredEffectiveDelivery": {
+        "selectedKey": "answerDeliverySourceRefs",
+        "keyExistencePrecedence": true,
+        "sourceProjection": null,
+        "primaryRefs": [
+          {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2018-micro-2:scope-1/answerMarkdown",
+            "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+            "valueSHA256": "2604d4eac2b3d76e2aa9007e28859d0be614a47622034bf65010f818500785e5",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2018-micro-2:scope-2/answerMarkdown",
+            "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+            "valueSHA256": "b29631a3c443f3182b4dad12c2206a092874fa8e7f7bf5a09331e7f01264f09c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2018-micro-2:scope-3/answerMarkdown",
+            "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+            "valueSHA256": "8d05f80c3bd9aeae38b812d7fe10fcc521a86dab764ea8a93f6dbf9b510e1f0f",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/23/teacherAfterAnswerSummary",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "c7396c23675a51ff33aea6f3f8a32432f525f7be2dd64287f8d5ca19edf6c29e",
+            "valueHashEncoding": "UTF8原字符串；对象ensure_ascii=False/sort_keys/compact JSON",
+            "identity": "原规范正文中五行单列，仍仅同一冻结后CHECK收口，不写入答卷"
+          }
+        ],
+        "afterFeedbackRefs": []
+      },
+      "textComparison": {
+        "currentSections": {
+          "exam": {
+            "heading": "### 考场版（照这个写）",
+            "start": 10,
+            "bodyStart": 24,
+            "end": 404,
+            "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+            "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+            "bodySHA256": "92eebc98824df64ce609694ec64b75bb7e882d5812f753b3fbb2c409b68963e1",
+            "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。"
+          },
+          "examBlocks": [
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 10,
+              "bodyStart": 24,
+              "end": 404,
+              "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+              "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。\n\n",
+              "bodySHA256": "92eebc98824df64ce609694ec64b75bb7e882d5812f753b3fbb2c409b68963e1",
+              "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，固定总产量后选择分配。\n\n令\\(t=y_1\\)，则\\(y_2=y-t\\)、\\(0\\le t\\le y\\)，总成本为\\(g(t)=\\frac{t^2}{4}+y-t\\)。\n\n\\(g\\prime(t)=\\frac{t}{2}-1\\)、\\(g\\prime\\prime(t)=\\frac12>0\\)，故可行区间内唯一最低点为\\(t^*=\\min\\{y,2\\}\\)。\n\n\\[C(y)=\\begin{cases}\\frac{y^2}{4},&0\\le y\\le2,\\\\y-1,&y\\ge2。\\end{cases}\\]\n\n相应配置为\\((y,0)\\)与\\((2,y-2)\\)，均非负且合计为\\(y\\)。\n\n经济上，第一厂边际成本升至第二厂的1之前全部由第一厂生产，之后新增产量交第二厂。"
+            },
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 414,
+              "bodyStart": 428,
+              "end": 778,
+              "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n",
+              "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。\n\n",
+              "bodySHA256": "589749746127a0f77acefe52e2f9c963a46d2659e8268add4d017cc7f6d3151d",
+              "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)；令\\(t=y_1\\in[0,y]\\)。\n\n总成本为\\(g(t)=\\sqrt t+4\\sqrt{y-t}\\)。\n\n\\[g\\prime\\prime(t)=-\\frac{1}{4t^{\\frac32}}-\\frac{1}{(y-t)^{\\frac32}}<0\\qquad(0<t<y)。\\]\n\n\\(y>0\\)时\\(g\\)严格凹，内部值高于端点连线，故最低值在端点取得。\n\n\\[g(y)=\\sqrt y\\le g(0)=4\\sqrt y\\ \\Longrightarrow\\ (y_1^*,y_2^*)=(y,0),\\quad C(y)=\\sqrt y。\\]\n\n经济上，递减边际成本使集中生产较省钱，本题由第一厂集中生产。"
+            },
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 788,
+              "bodyStart": 802,
+              "end": 1141,
+              "raw": "### 考场版（照这个写）\n\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n",
+              "rawBody": "\n设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。\n\n",
+              "bodySHA256": "755b16e584407f7cd5593cdb0cb6d7697d4f3934e05a39f4d2ee55f2750422ef",
+              "comparisonBody": "设\\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)，两厂成本分别为\\(y_1^2\\)、\\(2y_2^2\\)。\n\n联立共同边际成本与总量：\\(2y_1=4y_2\\)、\\(y_1+y_2=y\\)。\n\n\\[y_1^*=\\frac{2y}{3},\\qquad y_2^*=\\frac y3。\\]\n\n消元后的总成本\\(g(t)=t^2+2(y-t)^2\\)满足\\(g\\prime\\prime(t)=6>0\\)，该可行解是唯一全局最低点。\n\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac y3\\right)^2=\\frac{2y^2}{3}。\\]\n\n经济上，边际成本上升较慢的第一厂承担第二厂两倍的产量。"
+            }
+          ],
+          "full": {
+            "heading": "### 完整论证（教师核对用，不必照抄）",
+            "start": 1141,
+            "bodyStart": 1162,
+            "end": 2290,
+            "raw": "### 完整论证（教师核对用，不必照抄）\n\n#### 第1问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 第2问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt{t}+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt{y}>g(y)=\\sqrt{y}\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt{y}\\)。\n\n#### 第3问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n",
+            "rawBody": "\n#### 第1问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 第2问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt{t}+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt{y}>g(y)=\\sqrt{y}\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt{y}\\)。\n\n#### 第3问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。\n\n",
+            "bodySHA256": "6403fe816badb6ad73453d230d3edca7a8cabb3ff48fb962883582d660c84249",
+            "comparisonBody": "#### 第1问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。令 \\(t=y_1\\)，则 \\(0\\le t\\le y\\)，\n\\[\n\\begin{gathered}\ng(t)=\\frac{t^2}{4}+y-t，\\\\\ng'(t)=\\frac{t}{2}-1，\\\\\ng''(t)=\\frac{1}{2}>0。\n\\end{gathered}\n\\]\n候选 \\(t=2\\)；由导数符号及可行区间得 \\(t^*=\\min\\{y,2\\}\\)，故\n\\[C(y)=\\begin{cases}\\frac{y^2}{4}，&0\\le y\\le2，\\\\ y-1，&y\\ge2。\\end{cases}\\]\n最优配置分别为 \\((y,0)\\)、\\((2,y-2)\\)，均非负且合计为 \\(y\\)。\\(y=2\\) 两段同为1；\\(y=0\\) 为全零。\n\n#### 第2问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y=0\\) 时成本为0。\\(y>0\\) 时令 \\(t=y_1\\)，\n\\[\n\\begin{gathered}\ng(t)=\\sqrt{t}+4\\sqrt{y-t}，\\\\\n0\\le t\\le y，\\\\\ng''(t)=-\\frac{1}{4t^{\\frac{3}{2}}}-\\frac{1}{(y-t)^{\\frac{3}{2}}}<0\\\\\n(0<t<y)。\n\\end{gathered}\n\\]\n\\(g\\) 在闭区间连续且严格凹，内部值严格高于两端点连线，不可能是最小值。\\(g(0)=4\\sqrt{y}>g(y)=\\sqrt{y}\\)，故唯一最优配置为 \\((y_1^*,y_2^*)=(y,0)\\)，成本函数 \\(C(y)=\\sqrt{y}\\)。\n\n#### 第3问\n\n采用 \\(y\\ge0\\)、\\(y_1,y_2\\ge0\\)、\\(y_1+y_2=y\\)。\\(y>0\\) 时，边际成本为 \\(MC_1=2y_1\\)、\\(MC_2=4y_2\\)。联立\n\\[2y_1=4y_2，\\qquad y_1+y_2=y\\]\n得 \\(y_1^*=\\frac{2y}{3}\\)、\\(y_2^*=\\frac{y}{3}\\)。消元目标 \\(g(t)=t^2+2(y-t)^2\\) 满足 \\(g''(t)=6>0\\)，候选在 \\([0,y]\\) 内，故为唯一最小值点。\n\\[C(y)=\\left(\\frac{2y}{3}\\right)^2+2\\left(\\frac{y}{3}\\right)^2=\\frac{2y^2}{3}。\\]\n配置非负、合计 \\(y\\)；\\(y=0\\) 时仅全零，上式仍成立。"
+          },
+          "marking": {
+            "heading": "### 阅卷提示（非官方，不写入答卷）",
+            "start": 2290,
+            "bodyStart": 2310,
+            "end": 2480,
+            "raw": "### 阅卷提示（非官方，不写入答卷）\n\n#### 第1问\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。\n\n#### 第2问\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。\n\n#### 第3问\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+            "rawBody": "\n#### 第1问\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。\n\n#### 第2问\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。\n\n#### 第3问\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。",
+            "bodySHA256": "600cfaf91cb1096c44e978293308be3fb8b8cfacf153c8667d414e53605d481e",
+            "comparisonBody": "#### 第1问\n\n写总量和非负约束；用导数与可行区间求配置；交完整分段成本函数；核分段接点及零产量。\n\n#### 第2问\n\n写完整可行区间；用严格凹性说明不能取内部驻点为最低；比较两端成本并给最优配置和成本函数；单独核零产量。\n\n#### 第3问\n\n以边际成本及总量求候选；用严格凸性核全局最低；回代总成本并检查配置非负、总量及零产量。"
+          }
+        },
+        "perScope": [
+          {
+            "scopeId": "index-2018-micro-2:scope-1",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "92eebc98824df64ce609694ec64b75bb7e882d5812f753b3fbb2c409b68963e1"
+          },
+          {
+            "scopeId": "index-2018-micro-2:scope-2",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "589749746127a0f77acefe52e2f9c963a46d2659e8268add4d017cc7f6d3151d"
+          },
+          {
+            "scopeId": "index-2018-micro-2:scope-3",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "755b16e584407f7cd5593cdb0cb6d7697d4f3934e05a39f4d2ee55f2750422ef"
+          }
+        ],
+        "rawOwnArgumentPreservationRequired": true,
+        "note": "仅确定性文本对照。旧独立完整论证可与主R3不同，不得因此用主R3全值覆盖。"
+      },
+      "preservationBoundary": "保存本字段原独立正文。尤其entries/23现未作为正文发布，不得把原留存旧合并全文误当当前学生出口；实际出口以注册effectiveDelivery为准。"
+    },
+    {
+      "entryIndex": 14,
+      "id": "ORIGINAL-DELIVERY-15",
+      "activityId": "TEACH:W-M01-L07",
+      "plannedDay": 6,
+      "requestedTargetScope": "index-2021-micro-5:scope-1",
+      "allScopesInThisCombinedField": [
+        "index-2021-micro-5:scope-1",
+        "index-2021-micro-5:scope-2"
+      ],
+      "sourceFile": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+      "pointer": "/entries/14/answerMarkdown",
+      "sourceSHA256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+      "valueSHA256": "72ee13576499811ba9ec145d9d6616c86afa9b3d2493410d001496f556f98bb2",
+      "originalIndependentAnswerMarkdown": "## 本轮第1问\n\n### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n## 本轮第2问\n\n### 考场版（照这个写）\n\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n### 完整论证（教师核对用，不必照抄）\n\n#### 第1问\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt{n}}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 第2问\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt{n}\\) 时 \\(l^*=0\\)；\\(w>\\sqrt{n}\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{c}}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n### 阅卷提示（非官方，不写入答卷）\n\n#### 第1问\n\n约束、参与门槛、合法内点、全局最优与边界分段。\n\n#### 第2问\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+      "scopeSegmentsByExistingHeadingOrder": [
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第1问",
+          "start": 860,
+          "end": 1569,
+          "raw": "#### 第1问\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt{n}}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n",
+          "sha256": "a7287ee0b2c77b4ba05b246c5fc5322c0f06297c0a197cb8f4792e3522ad395f"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第2问",
+          "start": 1569,
+          "end": 2045,
+          "raw": "#### 第2问\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt{n}\\) 时 \\(l^*=0\\)；\\(w>\\sqrt{n}\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{c}}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n### 阅卷提示（非官方，不写入答卷）\n\n",
+          "sha256": "4e216ee5979c5f322c75e6d27695d600166af2e7e43b2f25d7942ff463a662be"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第1问",
+          "start": 2045,
+          "end": 2080,
+          "raw": "#### 第1问\n\n约束、参与门槛、合法内点、全局最优与边界分段。\n\n",
+          "sha256": "3efb521a1e36f1d0d4d08282f0491e5c80d4c4aaaf09ae78cfef446083ced106"
+        },
+        {
+          "declaredScopeByOrder": null,
+          "heading": "#### 第2问",
+          "start": 2080,
+          "end": 2116,
+          "raw": "#### 第2问\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+          "sha256": "133b5517076e2ac94b18c417e506d00cc82c0e6445eb375875c369f94d36fa99"
+        }
+      ],
+      "mainR3": {
+        "index-2021-micro-5:scope-1": {
+          "scopeId": "index-2021-micro-5:scope-1",
+          "firstPlannedDay": 6,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2021-micro-5:scope-1/answerMarkdown",
+          "mainValueSHA256": "37d4c6ff210ea572daec3de9a0fc573e04db0922cfb5da5a1723f18e3b776a77",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt n}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 备查（从考场版移入）\n\n参与时\\(0<l^*<1\\)，严格凹性给唯一全局最大；\\(n=0\\)也属内点，\\(l^*=\\frac{w}{1+w}\\)。\n\n\\(l\\to1^-\\)时边际效用差趋负无穷，故不取全劳动端点。\n\n### 阅卷提示（非官方，不写入答卷）\n\n约束、参与门槛、合法内点、全局最优与边界分段。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 423,
+              "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+              "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+              "bodySHA256": "c20c0e1e6980633ed7cfb23ac5aa2eef7fb1c69eea82104ef12658cda0b2f6bc",
+              "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 423,
+                "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+                "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+                "bodySHA256": "c20c0e1e6980633ed7cfb23ac5aa2eef7fb1c69eea82104ef12658cda0b2f6bc",
+                "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 423,
+              "bodyStart": 444,
+              "end": 1256,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt n}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 备查（从考场版移入）\n\n参与时\\(0<l^*<1\\)，严格凹性给唯一全局最大；\\(n=0\\)也属内点，\\(l^*=\\frac{w}{1+w}\\)。\n\n\\(l\\to1^-\\)时边际效用差趋负无穷，故不取全劳动端点。\n\n",
+              "rawBody": "\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt n}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 备查（从考场版移入）\n\n参与时\\(0<l^*<1\\)，严格凹性给唯一全局最大；\\(n=0\\)也属内点，\\(l^*=\\frac{w}{1+w}\\)。\n\n\\(l\\to1^-\\)时边际效用差趋负无穷，故不取全劳动端点。\n\n",
+              "bodySHA256": "12566b880aa3f570066ae41c5ef75e0e96fc4b5fe47aaa4719050c316c6220d5",
+              "comparisonBody": "采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt n}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 备查（从考场版移入）\n\n参与时\\(0<l^*<1\\)，严格凹性给唯一全局最大；\\(n=0\\)也属内点，\\(l^*=\\frac{w}{1+w}\\)。\n\n\\(l\\to1^-\\)时边际效用差趋负无穷，故不取全劳动端点。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 1256,
+              "bodyStart": 1276,
+              "end": 1300,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n约束、参与门槛、合法内点、全局最优与边界分段。",
+              "rawBody": "\n约束、参与门槛、合法内点、全局最优与边界分段。",
+              "bodySHA256": "c0991bba74f68cbea0c07b09029624434b1a63ff78f902cd010d2944751842fb",
+              "comparisonBody": "约束、参与门槛、合法内点、全局最优与边界分段。"
+            }
+          },
+          "givenConditions": [
+            "效用与消费\\(c\\)和闲暇时间\\(h\\)有关，\\(u(c,h)=\\sqrt c+\\sqrt h\\)。",
+            "工资率\\(w\\)，非劳动收入\\(n\\)，劳动时间\\(l\\)；总时间（劳动与闲暇之和）标准化为1。"
+          ],
+          "scopeConditions": [],
+          "completeTask": "求最佳劳动时间l*",
+          "outputKeys": [
+            "index-2021-micro-5:scope-1:o1",
+            "index-2021-micro-5:scope-1:o2"
+          ]
+        },
+        "index-2021-micro-5:scope-2": {
+          "scopeId": "index-2021-micro-5:scope-2",
+          "firstPlannedDay": 6,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2021-micro-5:scope-2/answerMarkdown",
+          "mainValueSHA256": "8fc78057d0abd868cdbf8f2c57f036506197f3e8ecb1404044c84ec029ff582f",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n### 完整论证（教师核对用，不必照抄）\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt n\\) 时 \\(l^*=0\\)；\\(w>\\sqrt n\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt c}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n#### 备查（从考场版移入）\n\n\\(n>0\\)时在\\(w=\\sqrt n\\)连续但一般有折点；\\(n=0\\)时\\(l^*=\\frac{w}{1+w}\\)，对所有正工资严格增加。\n\n### 阅卷提示（非官方，不写入答卷）\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 395,
+              "raw": "### 考场版（照这个写）\n\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n",
+              "rawBody": "\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n",
+              "bodySHA256": "5128c3c2a050ef3a69ca5bd60240f80029c3578f006ae745a0588d05d6275199",
+              "comparisonBody": "固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 395,
+                "raw": "### 考场版（照这个写）\n\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n",
+                "rawBody": "\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n",
+                "bodySHA256": "5128c3c2a050ef3a69ca5bd60240f80029c3578f006ae745a0588d05d6275199",
+                "comparisonBody": "固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 395,
+              "bodyStart": 416,
+              "end": 950,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt n\\) 时 \\(l^*=0\\)；\\(w>\\sqrt n\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt c}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n#### 备查（从考场版移入）\n\n\\(n>0\\)时在\\(w=\\sqrt n\\)连续但一般有折点；\\(n=0\\)时\\(l^*=\\frac{w}{1+w}\\)，对所有正工资严格增加。\n\n",
+              "rawBody": "\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt n\\) 时 \\(l^*=0\\)；\\(w>\\sqrt n\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt c}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n#### 备查（从考场版移入）\n\n\\(n>0\\)时在\\(w=\\sqrt n\\)连续但一般有折点；\\(n=0\\)时\\(l^*=\\frac{w}{1+w}\\)，对所有正工资严格增加。\n\n",
+              "bodySHA256": "b4f69690579927ee180ebddbd41e622ab89eac0c0a815fca0ce1772e2d522e0b",
+              "comparisonBody": "固定 \\(n\\ge0\\)。\\(w\\le\\sqrt n\\) 时 \\(l^*=0\\)；\\(w>\\sqrt n\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt c}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n#### 备查（从考场版移入）\n\n\\(n>0\\)时在\\(w=\\sqrt n\\)连续但一般有折点；\\(n=0\\)时\\(l^*=\\frac{w}{1+w}\\)，对所有正工资严格增加。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 950,
+              "bodyStart": 970,
+              "end": 997,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+              "rawBody": "\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+              "bodySHA256": "4327759627f34d5fb97d3f9f13c1350fc39d891a305815215d4ee094c7f12fbe",
+              "comparisonBody": "非参与与参与区分、正确导数、门槛接合、边际得失机制。"
+            }
+          },
+          "givenConditions": [
+            "效用与消费\\(c\\)和闲暇时间\\(h\\)有关，\\(u(c,h)=\\sqrt c+\\sqrt h\\)。",
+            "工资率\\(w\\)，非劳动收入\\(n\\)，劳动时间\\(l\\)；总时间（劳动与闲暇之和）标准化为1。"
+          ],
+          "scopeConditions": [
+            "w上升。"
+          ],
+          "completeTask": "w上升，l*如何变化？为什么",
+          "outputKeys": [
+            "index-2021-micro-5:scope-2:o1",
+            "index-2021-micro-5:scope-2:o2",
+            "index-2021-micro-5:scope-2:o3"
+          ]
+        }
+      },
+      "actualPublished": true,
+      "actualEndpoints": [
+        {
+          "publicationIdentity": {
+            "materialId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK::all-output-answer",
+            "activityId": "TEACH:W-M01-L07",
+            "stageId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK",
+            "audience": "teacher",
+            "role": "original-answer",
+            "requiresFrozenDraft": "TEACH:W-M01-L07#R5-FULL-SCOPE12-FREEZE",
+            "requiresAllFrozenDrafts": null,
+            "day": 6,
+            "sourceProjection": null,
+            "explicitTeachingDeliveryRefs": false,
+            "explicitAnswerDeliveryRefs": true,
+            "publicationChannel": "primary:answer"
+          },
+          "materialPointer": "/materials/1122",
+          "material": {
+            "materialId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK::all-output-answer",
+            "activityId": "TEACH:W-M01-L07",
+            "stageId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK",
+            "role": "original-answer",
+            "audience": "teacher",
+            "contentType": "answer",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/10/uniqueOriginalDelivery/originalParts/0/teacherChecks",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "2177a3f024e643738f56f7ad98573ef024ec9ba4f14191b8c33cdf4d73cf3d59",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+              }
+            ],
+            "directStudentRelease": false,
+            "requiresFrozenDraft": "TEACH:W-M01-L07#R5-FULL-SCOPE12-FREEZE",
+            "requiredDraftBinding": {
+              "version": 1,
+              "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M01-L07#R5-FULL-SCOPE12-WRITE",
+              "freezeMilestoneId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-FREEZE"
+            },
+            "reviewEvidence": {
+              "candidate": "全原输出规范核答逐问保留"
+            },
+            "plannedDay": 6,
+            "answerDeliverySourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/14/answerMarkdown",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "72ee13576499811ba9ec145d9d6616c86afa9b3d2493410d001496f556f98bb2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ]
+          },
+          "effectiveDelivery": {
+            "selectedKey": "answerDeliverySourceRefs",
+            "keyExistencePrecedence": true,
+            "sourceProjection": null,
+            "primaryRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/14/answerMarkdown",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "72ee13576499811ba9ec145d9d6616c86afa9b3d2493410d001496f556f98bb2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "afterFeedbackRefs": []
+          }
+        }
+      ],
+      "registeredMaterial": {
+        "materialId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK::all-output-answer",
+        "activityId": "TEACH:W-M01-L07",
+        "stageId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-CHECK",
+        "role": "original-answer",
+        "audience": "teacher",
+        "contentType": "answer",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/10/uniqueOriginalDelivery/originalParts/0/teacherChecks",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "2177a3f024e643738f56f7ad98573ef024ec9ba4f14191b8c33cdf4d73cf3d59",
+            "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+          }
+        ],
+        "directStudentRelease": false,
+        "requiresFrozenDraft": "TEACH:W-M01-L07#R5-FULL-SCOPE12-FREEZE",
+        "requiredDraftBinding": {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M01-L07#R5-FULL-SCOPE12-WRITE",
+          "freezeMilestoneId": "TEACH:W-M01-L07#R5-FULL-SCOPE12-FREEZE"
+        },
+        "reviewEvidence": {
+          "candidate": "全原输出规范核答逐问保留"
+        },
+        "plannedDay": 6,
+        "answerDeliverySourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/14/answerMarkdown",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "72ee13576499811ba9ec145d9d6616c86afa9b3d2493410d001496f556f98bb2",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ]
+      },
+      "registeredEffectiveDelivery": {
+        "selectedKey": "answerDeliverySourceRefs",
+        "keyExistencePrecedence": true,
+        "sourceProjection": null,
+        "primaryRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/14/answerMarkdown",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "72ee13576499811ba9ec145d9d6616c86afa9b3d2493410d001496f556f98bb2",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "afterFeedbackRefs": []
+      },
+      "textComparison": {
+        "currentSections": {
+          "exam": {
+            "heading": "### 考场版（照这个写）",
+            "start": 10,
+            "bodyStart": 24,
+            "end": 433,
+            "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+            "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+            "bodySHA256": "c20c0e1e6980633ed7cfb23ac5aa2eef7fb1c69eea82104ef12658cda0b2f6bc",
+            "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。"
+          },
+          "examBlocks": [
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 10,
+              "bodyStart": 24,
+              "end": 433,
+              "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+              "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。\n\n",
+              "bodySHA256": "c20c0e1e6980633ed7cfb23ac5aa2eef7fb1c69eea82104ef12658cda0b2f6bc",
+              "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l\\le1\\)，且\\(c=n+wl\\)、\\(h=1-l\\)。\n\n沿预算最大化\\(F(l)=\\sqrt{n+wl}+\\sqrt{1-l}\\)，其\\(F\\prime(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}\\)。\n\n内部\\(F\\prime\\prime<0\\)，一阶条件给\\(w^2(1-l)=n+wl\\)；由此及非负劳动约束得到\n\n\\[l^*=\\begin{cases}0,&n\\ge w^2,\\\\\\frac{w^2-n}{w^2+w},&0\\le n<w^2。\\end{cases}\\]\n\n参与时\\(h^*=\\frac{w+n}{w^2+w}>0\\)、\\(c^*=w^2h^*>0\\)，最优消费与闲暇满足原约束。\n\n经济上，非劳动收入达到\\(w^2\\)时不工作；收入较少时，以消费边际收益与闲暇边际损失平衡确定劳动。"
+            },
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 443,
+              "bodyStart": 457,
+              "end": 838,
+              "raw": "### 考场版（照这个写）\n\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n",
+              "rawBody": "\n固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。\n\n",
+              "bodySHA256": "5128c3c2a050ef3a69ca5bd60240f80029c3578f006ae745a0588d05d6275199",
+              "comparisonBody": "固定\\(n\\ge0\\)，设\\(w>0\\)；\\(w\\le\\sqrt n\\)时\\(l^*=0\\)，\\(w>\\sqrt n\\)时\\(l^*=\\frac{w^2-n}{w^2+w}\\)。\n\n\\[\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0\\qquad(w>\\sqrt n)。\\]\n\n因此工资提高时劳动供给整体弱增：未参与区间不变，跨门槛后增加，参与区间严格增加。\n\n固定参与处的\\(l\\)且\\(c=n+wl>0\\)，有\\(\\frac{\\partial}{\\partial w}\\frac{w}{2\\sqrt c}=\\frac{2n+wl}{4c^{\\frac32}}>0\\)。\n\n经济上，工资提高使同一劳动量的消费边际收益增加，闲暇边际损失不变；因\\(F\\prime\\prime<0\\)，新的边际平衡移向更高劳动。"
+            }
+          ],
+          "full": {
+            "heading": "### 完整论证（教师核对用，不必照抄）",
+            "start": 838,
+            "bodyStart": 859,
+            "end": 2024,
+            "raw": "### 完整论证（教师核对用，不必照抄）\n\n#### 第1问\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt{n}}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 第2问\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt{n}\\) 时 \\(l^*=0\\)；\\(w>\\sqrt{n}\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{c}}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n",
+            "rawBody": "\n#### 第1问\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt{n}}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 第2问\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt{n}\\) 时 \\(l^*=0\\)；\\(w>\\sqrt{n}\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{c}}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。\n\n",
+            "bodySHA256": "3efc566db8d159af11ad812c062e02a864c28633e110b845b2cd3c98d0168aa1",
+            "comparisonBody": "#### 第1问\n\n采用 \\(w>0,n\\ge0\\)，令 \\(c=n+wl\\)、\\(h=1-l\\)，\\(l\\in[0,1]\\)。沿预算\n\\[\n\\begin{gathered}\nF(l)=\\sqrt{n+wl}+\\sqrt{1-l}，\\\\\nF'(l)=\\frac{w}{2\\sqrt{n+wl}}-\\frac{1}{2\\sqrt{1-l}}。\n\\end{gathered}\n\\]\n内部有\n\\[\n\\begin{gathered}\nF''(l)=-\\frac{w^2}{4(n+wl)^{\\frac{3}{2}}}\\\\\n-\\frac{1}{4(1-l)^{\\frac{3}{2}}}<0。\n\\end{gathered}\n\\]\n\n\\(n>0\\) 且 \\(n\\ge w^2\\) 时，\\(F'(0)=\\frac{w}{2\\sqrt{n}}-\\frac{1}{2}\\le0\\)，故 \\(l^*=0\\)。\\(n<w^2\\) 时，令 \\(F'=0\\)，两边为正，平方得\n\\[\nw^2(1-l)=n+wl，\\qquad l_0=\\frac{w^2-n}{w^2+w}。\n\\]\n此时 \\(0<l_0<1\\)，由严格凹性知为唯一全局最大。\\(n=0\\) 时起点右导数趋正无穷，仍属此内点分支；\\(l\\to1^-\\) 时导数趋负无穷。\n\n因此\n\\[\nl^*=\\begin{cases}0，&n\\ge w^2，\\\\[2pt]\\frac{w^2-n}{w^2+w}，&n<w^2。\\end{cases}\n\\]\n内点 \\(h=\\frac{w+n}{w^2+w}>0\\)、\\(c=w^2h>0\\)，并满足 \\(l+h=1\\)、\\(c=n+wl\\)。\n\n#### 第2问\n\n固定 \\(n\\ge0\\)。\\(w\\le\\sqrt{n}\\) 时 \\(l^*=0\\)；\\(w>\\sqrt{n}\\) 时\n\\[\n\\begin{gathered}\nl^*=\\frac{w^2-n}{w^2+w}，\\\\\n\\frac{dl^*}{dw}=\\frac{w^2+n(2w+1)}{(w^2+w)^2}>0。\n\\end{gathered}\n\\]\n故整体弱增，参与后严格增。\\(n>0\\) 时门槛处连续但一般有折点；\\(n=0\\) 时 \\(l^*=\\frac{w}{1+w}\\)，对全部 \\(w>0\\) 严格增。\n\n在固定 \\(l\\)、\\(c=n+wl>0\\) 的参与处，\n\\[\n\\frac{\\partial}{\\partial w}\\left(\\frac{w}{2\\sqrt{c}}\\right)\n=\\frac{2n+wl}{4c^{\\frac{3}{2}}}>0。\n\\]\n工资提高增加同一劳动量下的消费边际增益，而闲暇边际损失不变。又因总导数随劳动严格下降，新的边际平衡移向更多劳动。"
+          },
+          "marking": {
+            "heading": "### 阅卷提示（非官方，不写入答卷）",
+            "start": 2024,
+            "bodyStart": 2044,
+            "end": 2116,
+            "raw": "### 阅卷提示（非官方，不写入答卷）\n\n#### 第1问\n\n约束、参与门槛、合法内点、全局最优与边界分段。\n\n#### 第2问\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+            "rawBody": "\n#### 第1问\n\n约束、参与门槛、合法内点、全局最优与边界分段。\n\n#### 第2问\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。",
+            "bodySHA256": "e38a09da48a3054fb16a2fd798e59fa5ed190b23e3105e19e586f0ba4b64aaf2",
+            "comparisonBody": "#### 第1问\n\n约束、参与门槛、合法内点、全局最优与边界分段。\n\n#### 第2问\n\n非参与与参与区分、正确导数、门槛接合、边际得失机制。"
+          }
+        },
+        "perScope": [
+          {
+            "scopeId": "index-2021-micro-5:scope-1",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "c20c0e1e6980633ed7cfb23ac5aa2eef7fb1c69eea82104ef12658cda0b2f6bc"
+          },
+          {
+            "scopeId": "index-2021-micro-5:scope-2",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "main-exam-text-contained-in-composite-exam-block",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "5128c3c2a050ef3a69ca5bd60240f80029c3578f006ae745a0588d05d6275199"
+          }
+        ],
+        "rawOwnArgumentPreservationRequired": true,
+        "note": "仅确定性文本对照。旧独立完整论证可与主R3不同，不得因此用主R3全值覆盖。"
+      },
+      "preservationBoundary": "保存本字段原独立正文。尤其entries/23现未作为正文发布，不得把原留存旧合并全文误当当前学生出口；实际出口以注册effectiveDelivery为准。"
+    },
+    {
+      "entryIndex": 9,
+      "id": "ORIGINAL-DELIVERY-10",
+      "activityId": "TEACH:W-M01-L07",
+      "plannedDay": 6,
+      "requestedTargetScope": "index-2021-micro-5:scope-3",
+      "allScopesInThisCombinedField": [
+        "index-2021-micro-5:scope-3"
+      ],
+      "sourceFile": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+      "pointer": "/entries/9/answerMarkdown",
+      "sourceSHA256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+      "valueSHA256": "22f2a029fd140b04e0d46ee500a8933e2253e7595bfc2c9a5130b9edb23a6046",
+      "originalIndependentAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt{w}\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt{w}\\) 时，内部边际条件给 \\(c=\\sqrt{w}\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt{w}-n}{w+\\sqrt{w}}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt{w}\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt{w}}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n### 阅卷提示（非官方，不写入答卷）\n\n新效用正域、参与阈值、全部增减区间、经济原因及等号边界。",
+      "scopeSegmentsByExistingHeadingOrder": [],
+      "mainR3": {
+        "index-2021-micro-5:scope-3": {
+          "scopeId": "index-2021-micro-5:scope-3",
+          "firstPlannedDay": 6,
+          "mainFile": "资料/教学备课/规范答卷逐问审定R3.json",
+          "mainPointer": "/answers/index-2021-micro-5:scope-3/answerMarkdown",
+          "mainValueSHA256": "b34965eda1c025e88a4263f90f874e97111b420fb07421ac3337b8a651eaa95c",
+          "mainAnswerMarkdown": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt w\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt w\\) 时，内部边际条件给 \\(c=\\sqrt w\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt w\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt w}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n#### 备查（从考场版移入）\n\n\\(n=0\\)时零劳动不合法。\n\n参与门槛处连续。\n\n经济上不能断言工资越高劳动越多；有限工资变化若跨越峰值，须比较两端的\\(l^*\\)。\n\n### 阅卷提示（非官方，不写入答卷）\n\n新效用正域、参与阈值、全部增减区间、经济原因及等号边界。",
+          "mainSections": {
+            "exam": {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 707,
+              "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+              "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+              "bodySHA256": "b07f1732eb19766930df53803033c31e4aaa9a0146ff97ced017acb364c198ac",
+              "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。"
+            },
+            "examBlocks": [
+              {
+                "heading": "### 考场版（照这个写）",
+                "start": 0,
+                "bodyStart": 14,
+                "end": 707,
+                "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+                "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+                "bodySHA256": "b07f1732eb19766930df53803033c31e4aaa9a0146ff97ced017acb364c198ac",
+                "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。"
+              }
+            ],
+            "full": {
+              "heading": "### 完整论证（教师核对用，不必照抄）",
+              "start": 707,
+              "bodyStart": 728,
+              "end": 1689,
+              "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt w\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt w\\) 时，内部边际条件给 \\(c=\\sqrt w\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt w\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt w}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n#### 备查（从考场版移入）\n\n\\(n=0\\)时零劳动不合法。\n\n参与门槛处连续。\n\n经济上不能断言工资越高劳动越多；有限工资变化若跨越峰值，须比较两端的\\(l^*\\)。\n\n",
+              "rawBody": "\n采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt w\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt w\\) 时，内部边际条件给 \\(c=\\sqrt w\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt w\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt w}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n#### 备查（从考场版移入）\n\n\\(n=0\\)时零劳动不合法。\n\n参与门槛处连续。\n\n经济上不能断言工资越高劳动越多；有限工资变化若跨越峰值，须比较两端的\\(l^*\\)。\n\n",
+              "bodySHA256": "e9a5916e12efca804a1cde3e7aed08dddfe3cc26283b24fef62ce2769886f38e",
+              "comparisonBody": "采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt w\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt w\\) 时，内部边际条件给 \\(c=\\sqrt w\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt w\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt w}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n#### 备查（从考场版移入）\n\n\\(n=0\\)时零劳动不合法。\n\n参与门槛处连续。\n\n经济上不能断言工资越高劳动越多；有限工资变化若跨越峰值，须比较两端的\\(l^*\\)。"
+            },
+            "marking": {
+              "heading": "### 阅卷提示（非官方，不写入答卷）",
+              "start": 1689,
+              "bodyStart": 1709,
+              "end": 1738,
+              "raw": "### 阅卷提示（非官方，不写入答卷）\n\n新效用正域、参与阈值、全部增减区间、经济原因及等号边界。",
+              "rawBody": "\n新效用正域、参与阈值、全部增减区间、经济原因及等号边界。",
+              "bodySHA256": "6ed0721d029ecdfdf04c75b003ee97be188e3c7a43f825839ba9febd4e393e5d",
+              "comparisonBody": "新效用正域、参与阈值、全部增减区间、经济原因及等号边界。"
+            }
+          },
+          "givenConditions": [
+            "效用与消费\\(c\\)和闲暇时间\\(h\\)有关，\\(u(c,h)=\\sqrt c+\\sqrt h\\)。",
+            "工资率\\(w\\)，非劳动收入\\(n\\)，劳动时间\\(l\\)；总时间（劳动与闲暇之和）标准化为1。"
+          ],
+          "scopeConditions": [
+            "改用u(c,h)=−1/c−1/h；w上升。"
+          ],
+          "completeTask": "若效用函数u(c,h)=−1/c−1/h，若w上升，l*如何变化？为什么",
+          "outputKeys": [
+            "index-2021-micro-5:scope-3:o1",
+            "index-2021-micro-5:scope-3:o2",
+            "index-2021-micro-5:scope-3:o3"
+          ]
+        }
+      },
+      "actualPublished": true,
+      "actualEndpoints": [
+        {
+          "publicationIdentity": {
+            "materialId": "TEACH:W-M01-L07#R5-FULL-CHECK::all-output-answer",
+            "activityId": "TEACH:W-M01-L07",
+            "stageId": "TEACH:W-M01-L07#R5-FULL-CHECK",
+            "audience": "teacher",
+            "role": "original-answer",
+            "requiresFrozenDraft": "TEACH:W-M01-L07#R5-FULL-FREEZE",
+            "requiresAllFrozenDrafts": null,
+            "day": 6,
+            "sourceProjection": null,
+            "explicitTeachingDeliveryRefs": false,
+            "explicitAnswerDeliveryRefs": true,
+            "publicationChannel": "primary:answer"
+          },
+          "materialPointer": "/materials/168",
+          "material": {
+            "materialId": "TEACH:W-M01-L07#R5-FULL-CHECK::all-output-answer",
+            "activityId": "TEACH:W-M01-L07",
+            "stageId": "TEACH:W-M01-L07#R5-FULL-CHECK",
+            "role": "original-answer",
+            "audience": "teacher",
+            "contentType": "answer",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/10/uniqueOriginalDelivery/originalParts/1/teacherChecks",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "2c4a68065ca7a5d4a8826500fb6ddb898d91c627195404bd18f841ae4cfb11a4",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/10/summaryAfterExchange",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "directStudentRelease": false,
+            "requiresFrozenDraft": "TEACH:W-M01-L07#R5-FULL-FREEZE",
+            "requiredDraftBinding": {
+              "version": 1,
+              "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M01-L07#R5-FULL-WRITE",
+              "freezeMilestoneId": "TEACH:W-M01-L07#R5-FULL-FREEZE"
+            },
+            "reviewEvidence": {
+              "candidate": "全原输出规范核答逐问保留"
+            },
+            "plannedDay": 6,
+            "afterFeedbackSummaryRef": {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/10/summaryAfterExchange",
+              "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+              "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "actualDeliveryOrder": [
+              "读取本次真实冻结稿，对照本范围全部原输出反馈并展示规范答案。",
+              "按当前条件说明本类方法及不能套用的变化；已有规范框架直接复用。",
+              "读本课具体短小结，结合本次已见作答说明仍需补哪一步；未发生的错不填写。"
+            ],
+            "summaryCostPolicy": "使用当前核答阶段已含的总结动作；不要求抄写、不加题、不另讲整课。实际核答或追问超时照实记入300分钟总占用。",
+            "answerDeliverySourceRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/9/answerMarkdown",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "22f2a029fd140b04e0d46ee500a8933e2253e7595bfc2c9a5130b9edb23a6046",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/10/summaryAfterExchange",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ]
+          },
+          "effectiveDelivery": {
+            "selectedKey": "answerDeliverySourceRefs",
+            "keyExistencePrecedence": true,
+            "sourceProjection": null,
+            "primaryRefs": [
+              {
+                "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+                "jsonPointer": "/entries/9/answerMarkdown",
+                "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+                "valueSHA256": "22f2a029fd140b04e0d46ee500a8933e2253e7595bfc2c9a5130b9edb23a6046",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+                "jsonPointer": "/plans/10/summaryAfterExchange",
+                "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+                "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "afterFeedbackRefs": []
+          }
+        }
+      ],
+      "registeredMaterial": {
+        "materialId": "TEACH:W-M01-L07#R5-FULL-CHECK::all-output-answer",
+        "activityId": "TEACH:W-M01-L07",
+        "stageId": "TEACH:W-M01-L07#R5-FULL-CHECK",
+        "role": "original-answer",
+        "audience": "teacher",
+        "contentType": "answer",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/10/uniqueOriginalDelivery/originalParts/1/teacherChecks",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "2c4a68065ca7a5d4a8826500fb6ddb898d91c627195404bd18f841ae4cfb11a4",
+            "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/10/summaryAfterExchange",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directStudentRelease": false,
+        "requiresFrozenDraft": "TEACH:W-M01-L07#R5-FULL-FREEZE",
+        "requiredDraftBinding": {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-M01-L07#R5-FULL-WRITE",
+          "freezeMilestoneId": "TEACH:W-M01-L07#R5-FULL-FREEZE"
+        },
+        "reviewEvidence": {
+          "candidate": "全原输出规范核答逐问保留"
+        },
+        "plannedDay": 6,
+        "afterFeedbackSummaryRef": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/10/summaryAfterExchange",
+          "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+          "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        "actualDeliveryOrder": [
+          "读取本次真实冻结稿，对照本范围全部原输出反馈并展示规范答案。",
+          "按当前条件说明本类方法及不能套用的变化；已有规范框架直接复用。",
+          "读本课具体短小结，结合本次已见作答说明仍需补哪一步；未发生的错不填写。"
+        ],
+        "summaryCostPolicy": "使用当前核答阶段已含的总结动作；不要求抄写、不加题、不另讲整课。实际核答或追问超时照实记入300分钟总占用。",
+        "answerDeliverySourceRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/9/answerMarkdown",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "22f2a029fd140b04e0d46ee500a8933e2253e7595bfc2c9a5130b9edb23a6046",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/10/summaryAfterExchange",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ]
+      },
+      "registeredEffectiveDelivery": {
+        "selectedKey": "answerDeliverySourceRefs",
+        "keyExistencePrecedence": true,
+        "sourceProjection": null,
+        "primaryRefs": [
+          {
+            "file": "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json",
+            "jsonPointer": "/entries/9/answerMarkdown",
+            "sha256": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+            "valueSHA256": "22f2a029fd140b04e0d46ee500a8933e2253e7595bfc2c9a5130b9edb23a6046",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/10/summaryAfterExchange",
+            "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+            "valueSHA256": "d8af8a9f1caed5e77b1b57c8e7477e6f8d73b07d6d04cb2b62c434998938c277",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "afterFeedbackRefs": []
+      },
+      "textComparison": {
+        "currentSections": {
+          "exam": {
+            "heading": "### 考场版（照这个写）",
+            "start": 0,
+            "bodyStart": 14,
+            "end": 707,
+            "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+            "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+            "bodySHA256": "b07f1732eb19766930df53803033c31e4aaa9a0146ff97ced017acb364c198ac",
+            "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。"
+          },
+          "examBlocks": [
+            {
+              "heading": "### 考场版（照这个写）",
+              "start": 0,
+              "bodyStart": 14,
+              "end": 707,
+              "raw": "### 考场版（照这个写）\n\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+              "rawBody": "\n设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。\n\n",
+              "bodySHA256": "b07f1732eb19766930df53803033c31e4aaa9a0146ff97ced017acb364c198ac",
+              "comparisonBody": "设\\(w>0,n\\ge0\\)、\\(0\\le l<1\\)、\\(c=n+wl>0\\)、\\(h=1-l>0\\)，效用为\\(G(l)=-\\frac1c-\\frac1h\\)。\n\n\\[G\\prime(l)=\\frac{w}{c^2}-\\frac1{h^2},\\qquad G\\prime\\prime(l)=-\\frac{2w^2}{c^3}-\\frac2{h^3}<0。\\]\n\n\\(n>0\\)且\\(w\\le n^2\\)时\\(G\\prime(0)\\le0\\)，故\\(l^*=0\\)；\\(w>n^2\\)时内点条件为\\(c=\\sqrt w\\,h\\)。\n\n\\[l^*=\\frac{\\sqrt w-n}{w+\\sqrt w}\\in(0,1),\\quad \\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2},\\quad z=\\sqrt w。\\]\n\n\\(n=0\\)时\\(l^*=\\frac1{1+\\sqrt w}\\)，随工资严格下降；\\(n>0\\)时记\\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\\(w\\le n^2\\)劳动为0，\\(n^2<w<\\overline w\\)严格增加，\\(w=\\overline w\\)达峰值，之后严格减少。\n\n固定\\(l\\)时\\(\\frac{\\partial}{\\partial w}\\frac{w}{c^2}=\\frac{n-wl}{c^3}\\)，工资回报提高与消费边际效用降低两种作用相抵，净符号决定劳动方向。\n\n经济上，工资提高的劳动回报与消费增加带来的边际效用下降相互作用，劳动供给可以先升后降。"
+            }
+          ],
+          "full": {
+            "heading": "### 完整论证（教师核对用，不必照抄）",
+            "start": 707,
+            "bodyStart": 728,
+            "end": 1608,
+            "raw": "### 完整论证（教师核对用，不必照抄）\n\n采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt{w}\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt{w}\\) 时，内部边际条件给 \\(c=\\sqrt{w}\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt{w}-n}{w+\\sqrt{w}}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt{w}\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt{w}}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n",
+            "rawBody": "\n采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt{w}\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt{w}\\) 时，内部边际条件给 \\(c=\\sqrt{w}\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt{w}-n}{w+\\sqrt{w}}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt{w}\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt{w}}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。\n\n",
+            "bodySHA256": "2ec2b4c3a7a436a65ac279548c80f170627a29a1e9bbd667d5c8fa4698a27955",
+            "comparisonBody": "采用 \\(w>0,n\\ge0,c=n+wl>0,h=1-l>0\\)。\n\\[\n\\begin{gathered}\nG(l)=-\\frac{1}{c}-\\frac{1}{h}，\\\\\nG'(l)=\\frac{w}{c^2}-\\frac{1}{h^2}，\\\\\nG''(l)=-\\frac{2w^2}{c^3}-\\frac{2}{h^3}<0。\n\\end{gathered}\n\\]\n\\(n>0\\)、\\(n\\ge\\sqrt{w}\\) 时，\\(G'(0)=\\frac{w}{n^2}-1\\le0\\)，故 \\(l^*=0\\)。\\(n<\\sqrt{w}\\) 时，内部边际条件给 \\(c=\\sqrt{w}\\,h\\)，从而\n\\[\nl^*=\\frac{\\sqrt{w}-n}{w+\\sqrt{w}}\\in(0,1)。\n\\]\n由严格凹性为唯一最大；\\(n=0\\) 时零劳动不合法，仍取该内点。\n\n令 \\(z=\\sqrt{w}\\)，参与段有\n\\[\n\\frac{dl^*}{dw}=\\frac{n(2z+1)-z^2}{2z(z^2+z)^2}。\n\\]\n\\(n=0\\) 时 \\(l^*=\\frac{1}{1+\\sqrt{w}}\\)，严格下降。\\(n>0\\) 时记 \\(\\overline w=(n+\\sqrt{n^2+n})^2\\)：\n\\[\n\\begin{array}{c|c}\n工资范围&劳动变化\\\\\nw\\le n^2&l^*=0\\\\\nn^2<w<\\overline w&劳动严格增加\\\\\nw=\\overline w&劳动达到峰值\\\\\nw>\\overline w&劳动严格减少\n\\end{array}\n\\]\n参与门槛处连续但一般有折点。\n\n固定 \\(l\\) 时，消费边际收益 \\(\\frac{w}{c^2}\\) 的工资导数为 \\(\\frac{n-wl}{c^3}\\)；代最优劳动后\n\\[\nn-wl^*=\\frac{n(2z+1)-z^2}{z+1}。\n\\]\n工资提高同时增加每小时收入并降低消费边际效用，净作用由上述分子决定，不能断言劳动总增加。跨峰值的有限工资变化须比较两端劳动量。"
+          },
+          "marking": {
+            "heading": "### 阅卷提示（非官方，不写入答卷）",
+            "start": 1608,
+            "bodyStart": 1628,
+            "end": 1657,
+            "raw": "### 阅卷提示（非官方，不写入答卷）\n\n新效用正域、参与阈值、全部增减区间、经济原因及等号边界。",
+            "rawBody": "\n新效用正域、参与阈值、全部增减区间、经济原因及等号边界。",
+            "bodySHA256": "6ed0721d029ecdfdf04c75b003ee97be188e3c7a43f825839ba9febd4e393e5d",
+            "comparisonBody": "新效用正域、参与阈值、全部增减区间、经济原因及等号边界。"
+          }
+        },
+        "perScope": [
+          {
+            "scopeId": "index-2021-micro-5:scope-3",
+            "mainHasExam": true,
+            "currentHasExam": true,
+            "status": "exam-body-exact-ignoring-only-outer-newlines",
+            "entireAnswerEqualsMain": false,
+            "mainExamBodySHA256": "b07f1732eb19766930df53803033c31e4aaa9a0146ff97ced017acb364c198ac"
+          }
+        ],
+        "rawOwnArgumentPreservationRequired": true,
+        "note": "仅确定性文本对照。旧独立完整论证可与主R3不同，不得因此用主R3全值覆盖。"
+      },
+      "preservationBoundary": "保存本字段原独立正文。尤其entries/23现未作为正文发布，不得把原留存旧合并全文误当当前学生出口；实际出口以注册effectiveDelivery为准。"
+    }
+  ],
+  "sourceWrites": false,
+  "gitInvoked": false
+}

@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewedPatchSHA256s": [
+    "bac0d2ee77ac8362a04e67c185069154b39ee55722f4c886fc03adda4639db15",
+    "6b26365a5832d8fd7e75f1cd590d72dc9fedf37daddb25e3c9db66f66ffe2ab9"
+  ],
+  "reviews": [
+    {
+      "patchFile": "/tmp/831-r13-b4-week1-micro/候选补丁-原工具封装.json",
+      "patchSHA256": "bac0d2ee77ac8362a04e67c185069154b39ee55722f4c886fc03adda4639db15",
+      "rawCandidate": {
+        "file": "/tmp/831-r13-b4-week1-micro/候选补丁.json",
+        "sha256": "20a3769e5c95f76bd19e754806e3b691d657a73fa0ab4e363e172d823f8d3417"
+      },
+      "originalContentReview": {
+        "file": "/tmp/831-r13-preaudit-review-micro/审查.json",
+        "sha256": "30839b0573705ee1b988800ccdd34392803139f43216b61bca92a0e2f7e81650"
+      },
+      "ops": 15,
+      "checks": {
+        "originalSHAUnchanged": true,
+        "originalReviewSHAUnchanged": true,
+        "wrapperSHAExpected": true,
+        "wrapperNativeOpsObject": true,
+        "opsObjectDeepEqual": true,
+        "noOtherWrapperKeys": true,
+        "oldReviewApprovesExactOriginal": true
+      },
+      "approvalScope": "仅原工具JSON外壳schema及旧内容审查的逐对象精确绑定；复用原数学实审，不新增或扩大数学/工具可执行/准入批准。"
+    },
+    {
+      "patchFile": "/tmp/831-r13-b4-weekly-micro/周练微观补丁-原工具封装.json",
+      "patchSHA256": "6b26365a5832d8fd7e75f1cd590d72dc9fedf37daddb25e3c9db66f66ffe2ab9",
+      "rawCandidate": {
+        "file": "/tmp/831-r13-b4-weekly-micro/周练微观补丁.json",
+        "sha256": "536c43c0a26cf2d13a73629631d09f6fd40dc6105fb8b14cc2e64051dba08147"
+      },
+      "originalContentReview": {
+        "file": "/tmp/831-r13-preaudit-review-weekly-micro/审查.json",
+        "sha256": "7d1b672dee01f20ab2a3a8cac01eb29d3cc826712ac824d90f0972be6aa12338"
+      },
+      "ops": 4,
+      "checks": {
+        "originalSHAUnchanged": true,
+        "originalReviewSHAUnchanged": true,
+        "wrapperSHAExpected": true,
+        "wrapperNativeOpsObject": true,
+        "opsObjectDeepEqual": true,
+        "noOtherWrapperKeys": true,
+        "oldReviewApprovesExactOriginal": true
+      },
+      "approvalScope": "仅原工具JSON外壳schema及旧内容审查的逐对象精确绑定；复用原数学实审，不新增或扩大数学/工具可执行/准入批准。"
+    }
+  ],
+  "mutation": "仅写本新报告；原候选/旧签/root均不改。"
+}
