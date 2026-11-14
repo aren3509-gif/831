@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "831-r13-preaudit-rule-oneclick-exact-bundle-review-v1",
+  "at": "2026-11-14T08:44:17.501481+00:00",
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "bundleSHA256": "d224df72c58b51108a0105c5399325d59966fad0f564c0e016ab5a20284a791e",
+  "runnerSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+  "reviewedPatchSHA256s": [
+    "d224df72c58b51108a0105c5399325d59966fad0f564c0e016ab5a20284a791e"
+  ],
+  "reviewer": "/root/r13_acceptance_review",
+  "baseCommit": "ef527fe85b89e3eda82d83304a1855e8dcef3ea4",
+  "wrapperSHA256": "b6db314fd04c6810f387e1dcc008a006f44dabff55ca44c0f4146a1fbe3ca0d3",
+  "scope": "仅本次Q4规则接入精确bundle接线、既有源签完整性与外置包装器本次用途；未作者本候选。",
+  "checks": [
+    {
+      "name": "bundle/runner/base/actor精确",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ROOT及PREP为指定base",
+      "passed": true,
+      "detail": [
+        "ef527fe85b89e3eda82d83304a1855e8dcef3ea4",
+        "ef527fe85b89e3eda82d83304a1855e8dcef3ea4"
+      ]
+    },
+    {
+      "name": "全部13直接ref实际SHA精确",
+      "passed": true,
+      "detail": [
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+          "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+        },
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+          "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+        },
+        {
+          "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+          "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+        },
+        {
+          "file": "方案/课堂执行/核验R12当前接续.py",
+          "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+        },
+        {
+          "file": "手机仓库核验.py",
+          "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+        },
+        {
+          "file": "协作同步.py",
+          "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+          "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/补丁/规则接入补丁.json",
+          "sha256": "76bb7d30bd25c6c29d417bdbe2de7decb3259670d3e32b80cf120190924ea582"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/补丁/当前维护版本指针.json",
+          "sha256": "5fa14ef31968824f0169b5165669216eb829272758c1e1c802d465343f3a2345"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/封签说明.json",
+          "sha256": "b2e35eb1a18d4b54c743852d97075009e59a78b75f7c778b85b87ac5b8a48f6d"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/改前回放.json",
+          "sha256": "0299aa8d57d6306a44c0727b5799cac7f07f33c0089d54941f82b86d629f95b1"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+          "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4"
+        },
+        {
+          "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+          "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8"
+        }
+      ]
+    },
+    {
+      "name": "7pub与当前逐文件precondition完全闭合",
+      "passed": true,
+      "detail": {
+        "831-base-manifest.json": "6c28b309db914595002eba7f6d6e3e2285534f2caea123b9578ec8e86662d84b",
+        "协作入口.md": "c38ee4494d3d715fc3f8de2ec86a6ae5e7a7e2868f7611643705dbc02534ca98",
+        "开课简报.py": "4a1ee0d0ae195276bf68e7fb0c74b67fcd81d0f538065868548dfd9aa23c3790",
+        "当前版本.json": "766abb4e76b789f9e903b03fa82f538b51995443ea239aae837bc0057aab46ae",
+        "手机删除记录.json": "a1d698f7510cf2e6b291e07774f7c157b9c920ffedfc62688521874f68de4479",
+        "方案/课堂执行/R5当前升级准入.json": "ba964b1b1cd8a6793471a6554ea7c5a2cd38918253b786f9831bd82b0e1fb41f",
+        "方案/课堂执行/第13轮提分规则.md": "f097ceac46818ffffeac48a3b5505aa3112ceeeb32393fa06b4ee68f0d91c769"
+      }
+    },
+    {
+      "name": "恰2已审补丁且无传播",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原文唯一且准备树精确重放:方案/课堂执行/第13轮提分规则.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原文唯一且准备树精确重放:开课简报.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原文唯一且准备树精确重放:协作入口.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "当前版本恰单叶actualCheck",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "6current证据schema/base及实际SHA",
+      "passed": true,
+      "detail": {
+        "adoptedPatches": {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/采用补丁清单.json",
+          "sha256": "cbced95135273deef978f8d4faba3f1d91b86a163a35956a2f7c7c55eea9d91e"
+        },
+        "independentReviewSummary": {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/内容非作者审查汇总.json",
+          "sha256": "c3a90274b21e1131c37f5552547f275b59c5ce69f2b42b33916461853a463bcc"
+        },
+        "migration": {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/引用迁移证明.json",
+          "sha256": "82ab60588494d627274b38a66f7c312b7d5ffec64f74951a7d3a898bfcfeedd6"
+        },
+        "preservation": {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/保真核验.json",
+          "sha256": "abb8f50aa0933620e4fe00860fb3f471ef21eadfe37d4c99c4493e42e22db409"
+        },
+        "fullReadback": {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/装后核验.json",
+          "sha256": "d75614439e1dad77f850cca4030bc299cbb13e2c156c301a7566225b14fe8aeb"
+        },
+        "week1Materials": {
+          "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/第一周材料静态核验.json",
+          "sha256": "a5cb05ac7ec1a89cd1d6db2bdfa3b8adb43fa28f6d0d17add203102f3fe84671"
+        }
+      }
+    },
+    {
+      "name": "2采用原非作者精确签链且汇总仅索引",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "26approved/base源与25after排除INSTALL自指闭合",
+      "passed": true,
+      "detail": {
+        "afterBad": [],
+        "nonPublicationSourceBad": [],
+        "sources": 26,
+        "after": 25
+      }
+    },
+    {
+      "name": "安装原stages及本次准备原件未改史",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "控制账只待原一键采用:831-base-manifest.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "控制账只待原一键采用:手机删除记录.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "控制账只待原一键采用:方案/课堂执行/R5当前升级准入.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ROOT/PREP全部可见文件差恰7pub",
+      "passed": true,
+      "detail": [
+        "831-base-manifest.json",
+        "协作入口.md",
+        "开课简报.py",
+        "当前版本.json",
+        "手机删除记录.json",
+        "方案/课堂执行/R5当前升级准入.json",
+        "方案/课堂执行/第13轮提分规则.md"
+      ]
+    },
+    {
+      "name": "3546精确双角色强基线与真实原verify零差分",
+      "passed": true,
+      "detail": {
+        "keys": 3546,
+        "readbackSHA256": "d75614439e1dad77f850cca4030bc299cbb13e2c156c301a7566225b14fe8aeb",
+        "rawAfterResultsCollected": false,
+        "proof": "已审原verify对before|after所有key逐list比较零差分；不另跑replay。"
+      }
+    },
+    {
+      "name": "11保真原实测与9学习/343活动/分钟冻结",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "首周72/505/538/41实测且源签当前",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "5510出站完整列表逐值同B3且文件/值SHA当前",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原引用HEAD/current0且完整位置无新增",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "52数值/374非除法原签精确复用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PREP真实原接续24项全过且只读不写学生事实",
+      "passed": true,
+      "detail": {
+        "sha256": "0d97a36d4964f25bb589f6df2e5af02f676dce62dd3110a7b4788c115663e97b",
+        "currentDay": 1,
+        "liveReceipt": {
+          "status": "actual-snapshot-review-required",
+          "day": 1,
+          "pending": 68
+        }
+      }
+    },
+    {
+      "name": "不静态钉bundle/本签/live接口且不授课堂或摘要权",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "本次包装输出精确复制候选证据且未含7pub after或造通过",
+      "passed": true,
+      "detail": {
+        "overlayFiles": 23,
+        "receiptSHA256": "fd9c7657d6651106bcdc3a095662cc4727f933b387c822e83f5cd81e776fa65a"
+      }
+    },
+    {
+      "name": "包装器精确SHA及本用途只读装配实审",
+      "passed": true,
+      "detail": {
+        "sha256": "b6db314fd04c6810f387e1dcc008a006f44dabff55ca44c0f4146a1fbe3ca0d3",
+        "sourceReview": "完整实读283行：仅git rev-parse/ls-files与原r12 fmt/dump；原报告raw拷贝/真实非作者索引；write仅新外置overlay/回执，无pipeline/准入/课堂/摘要调用。",
+        "planSHA256": "d384aca7bcd1866a26ae18fd6e6f21056bad79942b27f1b0d8761060f66aaae3"
+      }
+    }
+  ],
+  "boundaries": [
+    "未写ROOT或PREP；未运行原一键/全批验收/课堂事务。",
+    "未重算旧数学；52/374原精确审查在5510值未变范围复用。",
+    "本单不表示真实ROOT已采用；实际采用、fresh-checkout相对开课简报及远端读回由主控完成。",
+    "未运行或批准Claude摘要复核；Q1/Q2/Q3另批，D8—11等待用户开始改授权。"
+  ]
+}

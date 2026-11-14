@@ -1,0 +1,80 @@
+{
+  "schema": "831-r13-reviewed-edit-bundle-v1",
+  "baseCommit": "ef527fe85b89e3eda82d83304a1855e8dcef3ea4",
+  "actor": "GPT",
+  "tools": {
+    "r12": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    "reference": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    "extractor": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    "continuity": {
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    "phone": {
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    "sync": {
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    "acceptance": {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+      "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+    }
+  },
+  "patches": [
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/补丁/规则接入补丁.json",
+      "sha256": "76bb7d30bd25c6c29d417bdbe2de7decb3259670d3e32b80cf120190924ea582"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/补丁/当前维护版本指针.json",
+      "sha256": "5fa14ef31968824f0169b5165669216eb829272758c1e1c802d465343f3a2345"
+    }
+  ],
+  "propagate": [],
+  "admitSpec": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/封签说明.json",
+    "sha256": "b2e35eb1a18d4b54c743852d97075009e59a78b75f7c778b85b87ac5b8a48f6d"
+  },
+  "baseline": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/改前回放.json",
+    "sha256": "0299aa8d57d6306a44c0727b5799cac7f07f33c0089d54941f82b86d629f95b1"
+  },
+  "numericReview": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+    "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4"
+  },
+  "slashReview": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+    "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8"
+  },
+  "publishPaths": [
+    "831-base-manifest.json",
+    "协作入口.md",
+    "开课简报.py",
+    "当前版本.json",
+    "手机删除记录.json",
+    "方案/课堂执行/R5当前升级准入.json",
+    "方案/课堂执行/第13轮提分规则.md"
+  ],
+  "preconditions": {
+    "831-base-manifest.json": "6c28b309db914595002eba7f6d6e3e2285534f2caea123b9578ec8e86662d84b",
+    "协作入口.md": "c38ee4494d3d715fc3f8de2ec86a6ae5e7a7e2868f7611643705dbc02534ca98",
+    "开课简报.py": "4a1ee0d0ae195276bf68e7fb0c74b67fcd81d0f538065868548dfd9aa23c3790",
+    "当前版本.json": "766abb4e76b789f9e903b03fa82f538b51995443ea239aae837bc0057aab46ae",
+    "手机删除记录.json": "a1d698f7510cf2e6b291e07774f7c157b9c920ffedfc62688521874f68de4479",
+    "方案/课堂执行/R5当前升级准入.json": "ba964b1b1cd8a6793471a6554ea7c5a2cd38918253b786f9831bd82b0e1fb41f",
+    "方案/课堂执行/第13轮提分规则.md": "f097ceac46818ffffeac48a3b5505aa3112ceeeb32393fa06b4ee68f0d91c769"
+  }
+}

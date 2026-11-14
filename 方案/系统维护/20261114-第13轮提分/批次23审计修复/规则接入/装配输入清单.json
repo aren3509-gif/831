@@ -1,0 +1,71 @@
+{
+  "schema": "831-r13-seal-input-plan-v1",
+  "baseCommit": "ef527fe85b89e3eda82d83304a1855e8dcef3ea4",
+  "batchDir": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入",
+  "stageName": "第13轮批次23审计修复：问题4规则接入",
+  "scope": "仅用户新审计问题4：规则第一节指定原句、执行说明RULE_FILES与开课必读；必要封签指针配套；不含Q1/Q2/Q3答案或第8—11天改稿",
+  "historyKey": "R13HistoricalBeforeAuditRuleWiring",
+  "tools": {
+    "r12": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    "reference": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    "extractor": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    "continuity": {
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    "phone": {
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    "sync": {
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    "acceptance": {
+      "file": "方案/系统维护/20261114-第13轮提分/批次1/工具/只读验收.py",
+      "sha256": "ab03ca2f66999a25cf5364cf4a41630110852005bcab1709e5274b7b67c6dfa7"
+    }
+  },
+  "candidates": [
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/补丁/规则接入补丁.json",
+      "role": "apply",
+      "reviewRef": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/审查/规则与元补丁非作者.json",
+        "sha256": "a3b35207a3679040a94fac611d8c39b25b97a87980bdd31dcd324e197fda8db7"
+      }
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/补丁/当前维护版本指针.json",
+      "role": "apply",
+      "reviewRef": {
+        "file": "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/审查/规则与元补丁非作者.json",
+        "sha256": "a3b35207a3679040a94fac611d8c39b25b97a87980bdd31dcd324e197fda8db7"
+      }
+    }
+  ],
+  "supportFiles": [
+    "方案/系统维护/20261114-第13轮提分/批次23审计修复/规则接入/规则改动原值与新值.json"
+  ],
+  "numericReview": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次2/数值逐字段审查.json",
+    "sha256": "d4c1535c9bfd5fdfa27d316634eea0e53d361fa5612e4b652bc6ee0d4482cac4"
+  },
+  "slashReview": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次2/非除法逐项审查.json",
+    "sha256": "c0608c429dd324ed9f73ce3866749fd7f4a641322e41aa9aede3fd22ff8bd3e8"
+  },
+  "remainingBatches": [
+    "本次先完成Q1/Q2/Q3审计修复后停止",
+    "第8—11天及后续，待用户重新说开始改授权"
+  ]
+}

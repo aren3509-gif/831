@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "831-q4-nonauthor-content-and-metadata-review-v1",
+  "reviewerAgent": "/root/r13_acceptance_engineering",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "reviewedAtUTC": "2026-11-14T08:31:24.483483+00:00",
+  "baseCommit": "ef527fe85b89e3eda82d83304a1855e8dcef3ea4",
+  "reviewedPatchSHA256s": [
+    "76bb7d30bd25c6c29d417bdbe2de7decb3259670d3e32b80cf120190924ea582",
+    "5fa14ef31968824f0169b5165669216eb829272758c1e1c802d465343f3a2345"
+  ],
+  "patchFiles": {
+    "规则接入补丁.json": "76bb7d30bd25c6c29d417bdbe2de7decb3259670d3e32b80cf120190924ea582",
+    "当前维护版本指针.json": "5fa14ef31968824f0169b5165669216eb829272758c1e1c802d465343f3a2345"
+  },
+  "checks": {
+    "候选原件SHA：规则接入补丁.json": true,
+    "候选原件SHA：当前维护版本指针.json": true,
+    "规则补丁恰3项且只含指定文件": true,
+    "工作树仍为审查base：方案/课堂执行/第13轮提分规则.md": true,
+    "原文匹配与唯一md_replace：方案/课堂执行/第13轮提分规则.md": true,
+    "候选after与内存精确重放一致：方案/课堂执行/第13轮提分规则.md": true,
+    "工作树仍为审查base：开课简报.py": true,
+    "原文匹配与唯一md_replace：开课简报.py": true,
+    "候选after与内存精确重放一致：开课简报.py": true,
+    "工作树仍为审查base：协作入口.md": true,
+    "原文匹配与唯一md_replace：协作入口.md": true,
+    "候选after与内存精确重放一致：协作入口.md": true,
+    "用户原句逐字且只追加于第一节落后项之后": true,
+    "入口保原必读句并追加执行说明必读": true,
+    "引用的执行说明实际存在": true,
+    "RULE_FILES原序原项不动且只追加执行说明": true,
+    "除RULE_FILES追加外Python全AST相同": true,
+    "工作树仍为审查base：当前版本.json": true,
+    "metadata恰单叶actualCheck、旧值相符且新值本批路径": true,
+    "只读审查期间观察到的ROOT源未变": true
+  },
+  "rootSourceSHA256sObserved": {
+    "方案/课堂执行/第13轮提分规则.md": "f097ceac46818ffffeac48a3b5505aa3112ceeeb32393fa06b4ee68f0d91c769",
+    "开课简报.py": "4a1ee0d0ae195276bf68e7fb0c74b67fcd81d0f538065868548dfd9aa23c3790",
+    "协作入口.md": "c38ee4494d3d715fc3f8de2ec86a6ae5e7a7e2868f7611643705dbc02534ca98",
+    "当前版本.json": "766abb4e76b789f9e903b03fa82f538b51995443ea239aae837bc0057aab46ae"
+  },
+  "userInstructionSource": "主控转交本轮实时用户Q4原话：在第一条末尾追加指定原句、监控RULE_FILES、入口必读、单独提交后pending，批准留Claude",
+  "verifiedExactUserQuote": "具体能否执行、怎么执行，以《第13轮开头练与周限时练执行.md》为准。",
+  "scope": "仅Q4三规则的精确正文/全AST差分与单叶版本指针；审查者未作者这两候选，未执行候选或写ROOT。",
+  "metadataAdoptionPrecondition": "仅在本阶段真实装后报告存在，全部原verify检查通过且双角色回放严格零差分后apply；这份候选审查不表示报告已存在或已装入。",
+  "exclusions": [
+    "不审包装脚本或最终bundle",
+    "不批准摘要免读，不运行复核通过",
+    "不批准数学或Q1/Q2/Q3改动",
+    "不替代八项实测/新检出/推送验收"
+  ],
+  "diffEvidence": "精确差分.json"
+}
