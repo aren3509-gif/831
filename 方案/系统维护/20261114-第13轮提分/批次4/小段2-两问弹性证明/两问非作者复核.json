@@ -1,0 +1,570 @@
+{
+  "passed": true,
+  "errors": [],
+  "nonAuthor": true,
+  "reviewer": "非作者独审代理 /root/small_elasticity_review；未参与候选编写或教学源安装",
+  "reviewedAtUTC": "2026-11-15T17:05:34.095370+00:00",
+  "scope": "仅2025微观第2题scope-1、scope-2两处answerMarkdown的指定候选文本；不批准整批或在用树。",
+  "patchFile": "方案/系统维护/20261114-第13轮提分/批次4/小段2-两问弹性证明/两问候选修正.json",
+  "patchSHA256": "7d8455861c295ddfb04f8fecdc79e7e712ba0f9de587136ba2188c1fc6f81215",
+  "dependsOnCandidate": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次4/暂停收口/作者候选/微观作者候选.json",
+    "sha256": "b1c6206774b6ce5b73bbc1dbdf6cc24f5596db2135bcbd30ae536a8623f9dd9c"
+  },
+  "candidateDependencySHA256Verified": true,
+  "sourceReadBinding": {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b"
+  },
+  "notStandaloneInstallPatch": true,
+  "evidenceBindings": [
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段2-两问弹性证明/两问候选修正.json",
+      "sha256": "7d8455861c295ddfb04f8fecdc79e7e712ba0f9de587136ba2188c1fc6f81215"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段2-两问弹性证明/逐字段保真与排版依据.json",
+      "sha256": "88343d363ed4a97d9721a6a30046e6bede647e56df241868ec9f283ea403145e"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段2-两问弹性证明/弹性恒等式交叉核算.json",
+      "sha256": "600dae6ce46cd028639c55a3408430b902f2b2056a104682c50e74b19dcd9974"
+    }
+  ],
+  "evidenceMetadataIndependentlyRecomputed": true,
+  "reviewMethod": "独立读题设、给定弹性定义、源旧文、依赖候选及修正版；对6行考场版和19/17行完整论证逐行重推，单独审新阅卷提示，再用标准库作字节与有理数交叉核算。一般证明审查为主要依据，有限例不代证明。",
+  "resolvedFindings": [
+    {
+      "scopeId": "index-2025-micro-2:scope-1",
+      "initialFinding": "新增阅卷提示的“再取原点值”易误指t=0。",
+      "resolution": "作者已改为“再取\\(t=1\\)处的值（原价格收入点）”；本报告绑定修后补丁SHA，不批准旧补丁。",
+      "verifiedClosed": true
+    }
+  ],
+  "fields": [
+    {
+      "scopeId": "index-2025-micro-2:scope-1",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-micro-2:scope-1/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "d2d99e0cfa55bdf3c586b3695c4a88a7f3da9de31ef2a70402687a5a05270cec",
+      "beforeCandidateValueSHA256": "fd4db6331cde9b0bff609fa00d0eb568acc173f90080607aacdca77985e24ce7",
+      "originalAnswerSHA256": "07abaef0988b970a6635843f9c66408e5d8f5ca1d52ad20412e0f0b6a0aefb95",
+      "completeArgumentSHA256": "07abaef0988b970a6635843f9c66408e5d8f5ca1d52ad20412e0f0b6a0aefb95",
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "examNonemptyLines": 6,
+      "examAndCompleteArgumentExactlyUnchangedFromDependencyCandidate": true,
+      "originalHadReviewHints": false,
+      "completeArgumentEqualsOriginalWithOnlyAuthorizedFormatting": true,
+      "formattingChanges": [],
+      "onlyChangeFromDependencyCandidate": "仅新增阅卷提示由空泛核验句改为该问具体证明要点；考场版与完整论证逐字相同。",
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "f547b867e657e2c1bfda06a46104bf91e3878e012ed65c0f1eae6fc579ca77c7",
+          "passed": true,
+          "basis": "先列固定偏好、正价格收入、可微和x_i>0及唯一/一致选择，满足后续齐次与弹性定义条件。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "6c099acd107a2283b508eddbe2682f1ae7c9f016538d4fe328efe1fed262af93",
+          "passed": true,
+          "basis": "对正t写同实物预算集等价，结论x_i(tp,tI)=x_i(p,I)有前行一致选择支撑。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "057e51543ad8fe2228a7990e23ed9e970a8e25236033d6e9ca655b47ba918e9b",
+          "passed": true,
+          "basis": "链式法则对共同缩放路径求导，明确取t=1，得到全价格加收入的未除式。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "a17650cc5585b446fae088035edb792dd2fadd8e36de4dbac1b122f6ff53fd62",
+          "passed": true,
+          "basis": "正需求时除以x_i，各因子与弹性定义吻合，未漏价格或收入系数。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "a3927b6d95f19d4cb357ea9c3f823040bc1a2a03a4cf4c66e3e27e0931e44d74",
+          "passed": true,
+          "basis": "所有价格弹性含自身和交叉，收入弹性相加为0；零需求点仅保未除式。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "b08e53ffe13299f699c8648177dc22ab8fb4a987f9b418ab83531af6c8353641",
+          "passed": true,
+          "basis": "同比名义变动保实物预算集，弹性局部效应抵消，经济含义与证明一致。"
+        }
+      ],
+      "completeArgumentLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "005db896c7a43afef90636ebfff6ce8700077c8cfa658adff9eb3e480d0f613d",
+          "passed": true,
+          "basis": "采用域在求导和除法前给出：固定偏好、标准非负消费、正价格收入、邻域可微；首问只需该商品正需求，次问全部弹性要求各商品正需求。未把题面未明写的条件伪作题面已给。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "57b9b915c8990f0317100d0454851870de2af3b367cf6dfc49f0046ad27e14e3",
+          "passed": true,
+          "basis": "同一预算集与固定偏好只先保证最优集合相同；唯一解或同预算集一致选择才保证单值需求相同，已排除跨等价问题任意选不同最优点的漏洞。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "7c0901caa1e7ff36e7c170efba3ce77418379ba1f3cbafde837dbcd66cccc697",
+          "passed": true,
+          "basis": "次问明确假定邻域预算用尽。局部非饱和在标准消费集与正价格下为充分条件：有预算余量时可选足够近的严格更优消费束且仍可支付，构成反证。没有把局部非饱和写成必要条件。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "2d0f02d64e5c8cb3f9d8efb77945cc9e13fcff3a0aecfbb67b36eaf7ee646cf7",
+          "passed": true,
+          "basis": "局部非饱和定义及严格单调的充分关系正确；饱和偏好不自动用尽预算。只在一个点观察等式，不能直接当作邻域恒等式求导；这里采用的是明确更强的邻域条件。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "75f82e369b0ca0710c511fff15d2880fb18477135cfbecdd193ac0ccf65efe6e",
+          "passed": true,
+          "basis": "明确要证明共同零次齐次引出的弹性恒等式，以缩放路径把多变量函数化为一变量，未把待证结论当前提。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "6ee24518cd7cd1b5dff447510a5e13af10fa9963d672a79bd7c86fd2f10a2a6a",
+          "passed": true,
+          "basis": "用z表示任意消费束、x表示最优需求，预算集合比较的量词和对象正确。"
+        },
+        {
+          "nonemptyLine": 7,
+          "statementSHA256": "82fcded10fd6af75b3408948b04d2e95f49614a05bb32618ed3a50fe80acb264",
+          "passed": true,
+          "basis": "对t>0两边同除t，不等号方向保持，非负消费集不变，故两预算集严格相同。"
+        },
+        {
+          "nonemptyLine": 8,
+          "statementSHA256": "5dec1ba16c14e61202a2cb16c6f125dc7872257b7292486924747422e98b4d62",
+          "passed": true,
+          "basis": "固定偏好且选择唯一或一致时，同一预算集导出同一需求；结论适用于所有正缩放。"
+        },
+        {
+          "nonemptyLine": 9,
+          "statementSHA256": "d8faee5e11799fe05335c90d54cc0c5a7c302f25c7cde5e73fc1e846022c221c",
+          "passed": true,
+          "basis": "齐次式左侧同时缩放每一价格及收入，右侧为原需求，无遗漏输入。"
+        },
+        {
+          "nonemptyLine": 10,
+          "statementSHA256": "873e51db30e722bfc459ccc9b32fa6a2727c2dbb92a99c11762527e73fd0235e",
+          "passed": true,
+          "basis": "零次齐次解释为数量不变正确；只涨价格而收入不变通常改变预算集，未误称单独价格齐次。"
+        },
+        {
+          "nonemptyLine": 11,
+          "statementSHA256": "44f8c4269c4430b7fdfa6bc734661209a6dea2a3b2991f36549bf8a3ee2a70ce",
+          "passed": true,
+          "basis": "固定原价格收入，只让t变；右侧常数导数为0，左侧须对每条输入路径使用链式法则。"
+        },
+        {
+          "nonemptyLine": 12,
+          "statementSHA256": "8125bff73daca10f15eed78c48120bc67e0bbb02e8355669b6fd43585b8e7472",
+          "passed": true,
+          "basis": "每个价格输入tp_j对t的导数为p_j，收入输入tI的导数为I；偏导在(tp,tI)处求值，链式求和正确。"
+        },
+        {
+          "nonemptyLine": 13,
+          "statementSHA256": "283f7b26552bbbfe3401d8fcb8693896b331c39b9efaa6ef9af8466b388dcd4b",
+          "passed": true,
+          "basis": "明确取t=1回原价格收入点；只需该点邻域可微，没有在t=0或零价格处求导。"
+        },
+        {
+          "nonemptyLine": 14,
+          "statementSHA256": "2624fa65c3cd0c0cdc18a7b77f8d61fe9e7dd0e7d1b3f74f8ff362d12f747468",
+          "passed": true,
+          "basis": "取值后得到未除需求的Euler式，所有价格项及收入项系数正确，右端0。"
+        },
+        {
+          "nonemptyLine": 15,
+          "statementSHA256": "c610c42a577a943113d3317c6fbe95e505e32dc80621527493a26986120cc55b",
+          "passed": true,
+          "basis": "在x_i>0条件下才除以x_i；未把正需求条件埋到操作之后。"
+        },
+        {
+          "nonemptyLine": 16,
+          "statementSHA256": "8d68e663a58815f6efeee9d0cc0be5903c8a99704641b43492da43cff8f9a41c",
+          "passed": true,
+          "basis": "各项分别除以同一个x_i，重排为偏导乘相应价格/需求及收入/需求，等号保持。"
+        },
+        {
+          "nonemptyLine": 17,
+          "statementSHA256": "7dffb8ed8ef11cd84d14d390d95be9d0cb124165d8d24fd04105a5e1e8e273f0",
+          "passed": true,
+          "basis": "逐项识别为给定弹性；e_{i,j}与e_{ij}、e_{i,I}与e_{iI}是同一下标记法，不改变求和范围。"
+        },
+        {
+          "nonemptyLine": 18,
+          "statementSHA256": "4cceeb0115f2d8de91a0f212fb02d854098e1c4795d821edd5b6aa04aa407372",
+          "passed": true,
+          "basis": "结论对每个弹性有定义的商品成立；全部名义量同比变化保实物购买能力，各路局部百分比效应抵消，经济含义正确。"
+        },
+        {
+          "nonemptyLine": 19,
+          "statementSHA256": "7dffa3fd6187c7f765a8d2c97863ef254cbcf055b3ce602d31e8dc43b245e71c",
+          "passed": true,
+          "basis": "两商品展开包含自身价格及交叉价格；x_i=0时弹性未定义，保未除式而不擅填0，边界处理正确。"
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "193fcd35b3ed7d191bf228b3ebcde39a5cc28465ea8af7d5db4b333d45393d77",
+        "passed": true,
+        "basis": [
+          "比较同一实物预算集、固定偏好与唯一/一致选择，是证明单值需求零次齐次的具体关键。",
+          "共同缩放参数求导后明确取t=1原价格收入点，已消除初稿“原点值”可能误指t=0的歧义。",
+          "在正需求下除法并逐项识别弹性，有可执行检查点。",
+          "价格和含自身与交叉项，覆盖最易漏项。",
+          "购买能力不变与各路抵消的含义正确，不是空泛“核验条件、推导”。"
+        ]
+      },
+      "givenConditionsOutputsAndHistoricalSignaturesUntouched": "该补丁只有两个answerMarkdown set操作，未触及givenConditions/outputKeys/原authorLineChecks/旧签字及历史；源文件仍保持审前字节。"
+    },
+    {
+      "scopeId": "index-2025-micro-2:scope-2",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2025-micro-2:scope-2/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "651724f96d874acd0e2177e45fbf469e55d2bf47c506f04ff51fe2600b015057",
+      "beforeCandidateValueSHA256": "a2d75e865d55385011b07219c3d4073e601a02aed1ec8da93c74494705a65764",
+      "originalAnswerSHA256": "bb249f306ae9155a132c6d883a98bfef189a3ee08b669cac7830b29906fe16c1",
+      "completeArgumentSHA256": "2cae6c3234c3154f3128f3525a5b70b8d9417b0d5651e393226e106de36a2943",
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "examNonemptyLines": 6,
+      "examAndCompleteArgumentExactlyUnchangedFromDependencyCandidate": true,
+      "originalHadReviewHints": false,
+      "completeArgumentEqualsOriginalWithOnlyAuthorizedFormatting": true,
+      "formattingChanges": [
+        {
+          "old": "p_i\\partial x_i/\\partial I",
+          "new": "p_i\\frac{\\partial x_i}{\\partial I}",
+          "occurrences": 2
+        },
+        {
+          "old": "x_i/I",
+          "new": "\\frac{x_i}{I}",
+          "occurrences": 1
+        },
+        {
+          "old": "I/x_i",
+          "new": "\\frac{I}{x_i}",
+          "occurrences": 1
+        }
+      ],
+      "onlyChangeFromDependencyCandidate": "仅新增阅卷提示由空泛核验句改为该问具体证明要点；考场版与完整论证逐字相同。",
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "4e35090c953d55110487d52fc29d589c25a235bc5cae6baa59e7e96679e322bc",
+          "passed": true,
+          "basis": "在操作前列正价格收入、邻域可微、各需求为正及邻域预算用尽，并把局部非饱和限定为充分条件。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "75f79f714b9fc87ef5a535616ce1c99bfc10ec1774b1bf27c095a6d0f4cdd775",
+          "passed": true,
+          "basis": "邻域总支出等于收入，固定价格对收入求导的起式正确。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "7d0f2d807c5507d38cc9e08c0a829379e0526919d62441adf4aa090f58bef836",
+          "passed": true,
+          "basis": "各价格为常数，左边逐项需求偏导乘价格，右边为1。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "9119640cebe4781b0324d6b50b812b4b5af1117c11294c9bba8dd03924325a92",
+          "passed": true,
+          "basis": "按给定定义每项边际支出等于份额乘收入弹性，正域条件足够且无符号遗漏。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "8ac1c1fc481a86395774c9ed39e42dacde6dfc3e3884a723c1c5d5de7643c04b",
+          "passed": true,
+          "basis": "由边际支出和为1推出加权收入弹性和为1，明确不能删权重。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "6bf701a3b4ca364aa12dca242f34a65a6559fbda8f7d0fcaa77fa923e3badc5c",
+          "passed": true,
+          "basis": "总支出随边际收入变化1元，允许某商品需求下降，经济含义没有误加所有商品均正常品条件。"
+        }
+      ],
+      "completeArgumentLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "005db896c7a43afef90636ebfff6ce8700077c8cfa658adff9eb3e480d0f613d",
+          "passed": true,
+          "basis": "采用域在求导和除法前给出：固定偏好、标准非负消费、正价格收入、邻域可微；首问只需该商品正需求，次问全部弹性要求各商品正需求。未把题面未明写的条件伪作题面已给。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "57b9b915c8990f0317100d0454851870de2af3b367cf6dfc49f0046ad27e14e3",
+          "passed": true,
+          "basis": "同一预算集与固定偏好只先保证最优集合相同；唯一解或同预算集一致选择才保证单值需求相同，已排除跨等价问题任意选不同最优点的漏洞。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "7c0901caa1e7ff36e7c170efba3ce77418379ba1f3cbafde837dbcd66cccc697",
+          "passed": true,
+          "basis": "次问明确假定邻域预算用尽。局部非饱和在标准消费集与正价格下为充分条件：有预算余量时可选足够近的严格更优消费束且仍可支付，构成反证。没有把局部非饱和写成必要条件。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "2d0f02d64e5c8cb3f9d8efb77945cc9e13fcff3a0aecfbb67b36eaf7ee646cf7",
+          "passed": true,
+          "basis": "局部非饱和定义及严格单调的充分关系正确；饱和偏好不自动用尽预算。只在一个点观察等式，不能直接当作邻域恒等式求导；这里采用的是明确更强的邻域条件。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "5777caf4c1e539b905914cf3e03cf72b8f9d815ad94212cc244106fd3269917f",
+          "passed": true,
+          "basis": "明确本问改变收入且全部价格固定，需识别支出份额加权收入弹性。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "5ec46ec5a858079d09496db0150506f6570a8be7d06a9b0df1b67b25269d1db1",
+          "passed": true,
+          "basis": "先以已声明的邻域预算用尽条件引出总支出等于收入，未从最优本身无条件推出预算用尽。"
+        },
+        {
+          "nonemptyLine": 7,
+          "statementSHA256": "effb72ce494d887f6d9456d8b9bf7036847ce2ae50dadb9fafe321042be4af6d",
+          "passed": true,
+          "basis": "预算恒等式包含全部n种商品并在邻域成立，满足后续对收入求导的条件。"
+        },
+        {
+          "nonemptyLine": 8,
+          "statementSHA256": "c5d804209ac51a495f34c8eccb925aae43b98f19f53fd2458e58c3ffc3d40219",
+          "passed": true,
+          "basis": "固定价格对收入求偏导，每个p_i作为常数；右侧收入对自身求导为1。"
+        },
+        {
+          "nonemptyLine": 9,
+          "statementSHA256": "5149754eb342d9d113ed9968dade55a7e81859e0161dcdd7e06f1b766b99ef78",
+          "passed": true,
+          "basis": "正确得到总边际支出为1，未误写为0或遗漏商品。"
+        },
+        {
+          "nonemptyLine": 10,
+          "statementSHA256": "866d3bf2ae1a312a4163e99151d4142c2ab8dfd3f1f7666937a640819a50f3bb",
+          "passed": true,
+          "basis": "总支出对收入的导数为1不要求每种商品需求都上升；允许劣等品边际需求为负，解释正确。"
+        },
+        {
+          "nonemptyLine": 11,
+          "statementSHA256": "3922039714402fcf3fb122a50f41c22d74220d3030b1e3748ce8c45503a27716",
+          "passed": true,
+          "basis": "在I>0及x_i>0下乘以互为倒数的x_i/I与I/x_i是乘1，未更改原值。"
+        },
+        {
+          "nonemptyLine": 12,
+          "statementSHA256": "ac9f7cb265e2e97a99a49d1f747b5e1a7002ffdcbd3d01f4b41b569d87c71777",
+          "passed": true,
+          "basis": "按代数约消，(p_ix_i/I)(∂x_i/∂I)(I/x_i)=p_i∂x_i/∂I，恰等于s_i e_{i,I}。"
+        },
+        {
+          "nonemptyLine": 13,
+          "statementSHA256": "d2a8f11d5c0e26dca50e3d88a91cdc2327a0b33034af34d160ec12185e7619d8",
+          "passed": true,
+          "basis": "明确第一因子为支出份额、第二因子为收入弹性，并提醒依赖正域；不是任意拆分微分符号。"
+        },
+        {
+          "nonemptyLine": 14,
+          "statementSHA256": "217e64df1043e3d0226182ea631b94bb52800913c157ada7161b3157523b9d1d",
+          "passed": true,
+          "basis": "对每个i作同样恒等替换，合法保留全部商品求和。"
+        },
+        {
+          "nonemptyLine": 15,
+          "statementSHA256": "8f039fc9ab6b6ec87e4d02c74fcfaa93b4f15888659e8a3d6372e9b824d916db",
+          "passed": true,
+          "basis": "替换前的和为1，因此份额加权收入弹性之和为1，权重未遗漏。"
+        },
+        {
+          "nonemptyLine": 16,
+          "statementSHA256": "824a99b42d13b109be8fc37f44bcf8eecc294255e3e2e211e5a27e2a41f55c42",
+          "passed": true,
+          "basis": "结论带预算用尽和弹性有定义条件；明确不得删去份额改成收入弹性直接相加。"
+        },
+        {
+          "nonemptyLine": 17,
+          "statementSHA256": "ad9145470449d36be38213d747fe50931a493b106eacffc512abea6172ae5b47",
+          "passed": true,
+          "basis": "反乘检查恢复边际支出并保右端1；与首问的0分别来自预算收入导数与需求缩放不变，来源区分正确。"
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "bbfe608cc4e6abce3b006d62850af54c96b37c4c28d55a8d972307f5826ca05c",
+        "passed": true,
+        "basis": [
+          "邻域预算用尽及局部非饱和的充分地位写明。",
+          "固定价格对收入求导，右端1的来源明确。",
+          "在正收入正需求下按定义识别份额乘弹性，避免漏权重。",
+          "加权求和为1且明确不能漏份额。",
+          "解释总支出而不要求每个需求上升，经济含义准确。"
+        ]
+      },
+      "givenConditionsOutputsAndHistoricalSignaturesUntouched": "该补丁只有两个answerMarkdown set操作，未触及givenConditions/outputKeys/原authorLineChecks/旧签字及历史；源文件仍保持审前字节。"
+    }
+  ],
+  "independentRationalCrossCheck": {
+    "passed": true,
+    "method": "Python标准库fractions.Fraction，显式解析需求和偏导后精确约分。",
+    "parameters": {
+      "alpha": [
+        "1/2",
+        "1/3",
+        "1/6"
+      ],
+      "prices": [
+        "2",
+        "3",
+        "5"
+      ],
+      "StoneGearyGamma": [
+        "1",
+        "1/2",
+        "1/3"
+      ]
+    },
+    "analyticDemand": "x_i=gamma_i+alpha_i*(I-sum_j p_j*gamma_j)/p_i；Cobb-Douglas取gamma=0。",
+    "analyticPartials": "dx_i/dI=alpha_i/p_i；dx_i/dp_j=-alpha_i*gamma_j/p_i-delta_ij*alpha_i*(I-sum_k p_k*gamma_k)/p_i^2。",
+    "cases": [
+      {
+        "model": "Cobb-Douglas",
+        "income": "20",
+        "demand": [
+          "5",
+          "20/9",
+          "2/3"
+        ],
+        "rowPricePlusIncomeElasticity": [
+          "0",
+          "0",
+          "0"
+        ],
+        "weightedIncomeElasticity": "1",
+        "budgetIdentity": true
+      },
+      {
+        "model": "Cobb-Douglas",
+        "income": "30",
+        "demand": [
+          "15/2",
+          "10/3",
+          "1"
+        ],
+        "rowPricePlusIncomeElasticity": [
+          "0",
+          "0",
+          "0"
+        ],
+        "weightedIncomeElasticity": "1",
+        "budgetIdentity": true
+      },
+      {
+        "model": "Cobb-Douglas",
+        "income": "60",
+        "demand": [
+          "15",
+          "20/3",
+          "2"
+        ],
+        "rowPricePlusIncomeElasticity": [
+          "0",
+          "0",
+          "0"
+        ],
+        "weightedIncomeElasticity": "1",
+        "budgetIdentity": true
+      },
+      {
+        "model": "Stone-Geary",
+        "income": "20",
+        "demand": [
+          "113/24",
+          "58/27",
+          "149/180"
+        ],
+        "rowPricePlusIncomeElasticity": [
+          "0",
+          "0",
+          "0"
+        ],
+        "weightedIncomeElasticity": "1",
+        "budgetIdentity": true
+      },
+      {
+        "model": "Stone-Geary",
+        "income": "30",
+        "demand": [
+          "173/24",
+          "88/27",
+          "209/180"
+        ],
+        "rowPricePlusIncomeElasticity": [
+          "0",
+          "0",
+          "0"
+        ],
+        "weightedIncomeElasticity": "1",
+        "budgetIdentity": true
+      },
+      {
+        "model": "Stone-Geary",
+        "income": "60",
+        "demand": [
+          "353/24",
+          "178/27",
+          "389/180"
+        ],
+        "rowPricePlusIncomeElasticity": [
+          "0",
+          "0",
+          "0"
+        ],
+        "weightedIncomeElasticity": "1",
+        "budgetIdentity": true
+      }
+    ],
+    "limits": "自行披露参数的独立六例；作者核算文件未列参数，不声称重现其未披露参数。仅交叉核算，不替代两问一般证明，不生成任何学习事实。"
+  },
+  "authorityBoundary": {
+    "candidateTextOnly": true,
+    "wholeBatchApproved": false,
+    "liveTreeApproved": false,
+    "installationPerformed": false,
+    "classroomOperationsPerformed": false,
+    "admissionChanged": false,
+    "studentRecordsWritten": false,
+    "historicalSignaturesRewritten": false,
+    "writeScope": [
+      "方案/系统维护/20261114-第13轮提分/批次4/小段2-两问弹性证明/两问非作者复核.json"
+    ],
+    "currentContext": "主控明确当前用R12增量维护接续核验；旧R11模型政策核验的安装/676历史基线差异不作为本小段候选结论，也未修旧门或扩展复核。"
+  },
+  "observedControlAndSourceReadOnlyHashes": {
+    "资料/教学备课/规范答卷逐问审定R3.json": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+    "方案/课堂执行/R5当前升级准入.json": "be0e449b6be0c8391e1ee727b0bd2559e12d3b3000c10b422547c0599f182dc1",
+    "方案/课堂执行/正式课堂运行证据R5.json": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+    "系统状态.json": "2921d0dc74c0d197898fbddc3a79820f8aef8c8d5334c81d2d622a7f444699a8",
+    "当前版本.json": "e242869757d2b4604d8aa21e17ceff11337a96979ec05b85a3881e026ae5c042",
+    "学习记录/个人档案/学习卡点与教学响应.json": "06fbb6ae97b4a8046a9bc92871e3b643a921603c2c7e05021d0ca93a5d7ac11a"
+  }
+}
