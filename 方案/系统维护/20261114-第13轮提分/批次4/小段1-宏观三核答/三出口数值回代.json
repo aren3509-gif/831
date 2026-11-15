@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "只核本次3出口的原结果；不是整批验收或学习结果",
+  "checks": {
+    "twoCountryPositiveSteadyStates": true,
+    "zeroSteadyStateSubstitution": true,
+    "fixedNaturalRate5Percent": true,
+    "stableInflationNotZeroInflation": true,
+    "historicalRateUsesTwoPriorPeriods": true
+  },
+  "cases": [
+    {
+      "case": "A",
+      "s": 0.1,
+      "k": 0.3535533905932738,
+      "y": 0.7071067811865476,
+      "c": 0.6363961030678928,
+      "investmentEqualsDepreciation": true,
+      "consumptionMatchesSavingRule": true
+    },
+    {
+      "case": "B",
+      "s": 0.3,
+      "k": 1.8371173070873832,
+      "y": 1.224744871391589,
+      "c": 0.8573214099741122,
+      "investmentEqualsDepreciation": true,
+      "consumptionMatchesSavingRule": true
+    }
+  ],
+  "patchSHA256": "ba0cfd9b143676086d81700118007e7e284b13cefb41bf2c54648900061e08e5"
+}
