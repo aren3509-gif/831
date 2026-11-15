@@ -1,0 +1,587 @@
+{
+  "passed": true,
+  "errors": [],
+  "nonAuthor": true,
+  "reviewer": "非作者独审代理 /root/small_elasticity_review；未参与本段候选编写或教学源安装",
+  "reviewedAtUTC": "2026-11-15T17:17:56.872863+00:00",
+  "scope": "仅2021微观第2题scope-1小风险补偿二阶近似、scope-2固定金额风险CARA精确财富无关反例的两处answerMarkdown候选；不批准整批或在用树。",
+  "patchFile": "方案/系统维护/20261114-第13轮提分/批次4/小段3-两问风险补偿/两问候选修正.json",
+  "patchSHA256": "1f97b77a18247678655d02e40690d1b1e5fb81f3f2de956eeb854b6ad723378a",
+  "dependsOnCandidate": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次4/暂停收口/作者候选/微观作者候选.json",
+    "sha256": "b1c6206774b6ce5b73bbc1dbdf6cc24f5596db2135bcbd30ae536a8623f9dd9c"
+  },
+  "candidateDependencySHA256Verified": true,
+  "sourceReadBinding": {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b"
+  },
+  "notStandaloneInstallPatch": true,
+  "evidenceBindings": [
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段3-两问风险补偿/两问候选修正.json",
+      "sha256": "1f97b77a18247678655d02e40690d1b1e5fb81f3f2de956eeb854b6ad723378a"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段3-两问风险补偿/逐字段保真与排版依据.json",
+      "sha256": "b2ced3490d6947d181a4f55bcd22a46b564106b9ee6e307eccdc66c7c26e9a99"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段3-两问风险补偿/风险补偿交叉核算.json",
+      "sha256": "6791c5e91dc7156e00cd9ffcc0313281760c95c837f85fdd7e6e7e53e29946e3"
+    }
+  ],
+  "evidenceMetadataIndependentlyRecomputed": true,
+  "reviewMethod": "复用已读适用政策与当前R12接续边界；独立读真实题设、原R3旧文、依赖候选与本段修正版。逐行实审各6行考场版、15/8行完整论证和新增提示；字节核对只接受六处frac等义花括号，数值例仅辅助。",
+  "fields": [
+    {
+      "scopeId": "index-2021-micro-2:scope-1",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-2:scope-1/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "f083feb389f89e706f3f09bde6740ad437c421db27538123e2e8a48f47c0ce9d",
+      "beforeCandidateValueSHA256": "b34be38ce791c1bf967ea62d022be5c21a91331056088a6e5dfe6daa4a8fdbee",
+      "oldMainAnswerSHA256": "fc452a511e84ab4939c7ffa19f3b40b997b1c615862f297133ac1021f92cabab",
+      "completeArgumentSHA256": "a4fdd5e93031e37b99c8bb35341f7f78f8d7e3d9767c51c5cb639ce0b71cc865",
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "examNonemptyLines": 6,
+      "examAndCompleteArgumentExactlyUnchangedFromDependencyCandidate": true,
+      "originalHadReviewHints": false,
+      "completeArgumentEqualsOriginalWithOnlyAuthorizedFormatting": true,
+      "formattingChanges": [
+        {
+          "old": "\\frac12",
+          "new": "\\frac{1}{2}",
+          "occurrences": 5
+        }
+      ],
+      "onlyChangeFromDependencyCandidate": "仅将候选新增的空泛阅卷提示具体化；考场版与完整论证逐字相同。",
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "e0c4df4d639abd0e5b1c9c637e836a83b9a65828f561ee223809fbca9f84883f",
+          "passed": true,
+          "basis": "先列精确定义、固定有界零均值Z、C2、u′(W)>0及小风险财富留域；邻域正斜率由连续性可取，条件足以启动展开。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "74a3145a69a165ec846a1eb3942a28cb0a6554d82f759dff4372622ed7ead58e",
+          "passed": true,
+          "basis": "C2二阶展开保o(t²)，二阶系数1/2正确。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "f85c0d100dcb729ce5f6deffe99aca9363dccd79c16f72d1308e7b6c9070735f",
+          "passed": true,
+          "basis": "有界Z控制统一余项，期望一次项由EZ=0消失，剩二阶项及o(ε²)。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "704cdbce852cac7dfd8427196f80c09a097fd19bb1cf1540dbb3facfab9ecfa0",
+          "passed": true,
+          "basis": "前行期望效用变化趋0，局部反函数先给p→0，再以中值定理与斜率下界得p=O(ε²)，此后才处理p²。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "483e0431ebdc0bf0ce9da5986802bd018c09cc800e8f449ec51bbf237338168b",
+          "passed": true,
+          "basis": "左端-u′p+O(p²)和右端匹配，除以正u′并用Var(h)=ε²EZ²，得含余项的风险补偿二阶式及正确A符号。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "e480e9b466d1e6589308a8932ec670b400a19cd2aa51116f68cb6ce9ebcdcf45",
+          "passed": true,
+          "basis": "明确一般仅二阶近似；凹效用下A≥0，近似避险支付随方差与绝对风险厌恶增大，经济解释限在近似语境。"
+        }
+      ],
+      "completeArgumentLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "b7b92400e012328f8b75cbdbb1a2c8e5164b56257de4255f9fae22995d7a873f",
+          "passed": true,
+          "basis": "支付p后确定财富为W-p，与参与公平赌局的W+h比较，精确无差异式和A=-u″/u′的符号正确；明确原题一般只能受控近似，没有伪证一般精确等号。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "fcb2d43a8c89a1967f28eec382ccefe66a7dfde15a908cf2ba1d46b1e3d14ee8",
+          "passed": true,
+          "basis": "把先证明p的阶、保余项及斜率下界列作关键顺序，避免先丢p²后循环证明其小。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "f85b99c5ff75948e55b9370b71e8df1dcc8e40a7a16b286098e8f15336f38be7",
+          "passed": true,
+          "basis": "固定W和Z，h=εZ、EZ=0、Z有界；局部C2和正斜率及全部财富留域保证小风险展开、有限期望及局部可逆。条件明确标为推导补充，而非原题明示。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "5ae0d78e8a557d1ca96556659dc2d146783c56a6afbf6ee7acbed309dc98936c",
+          "passed": true,
+          "basis": "先解释二阶展开由常数、切线、曲率和余项组成，后续未把误差当0。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "fa273cbd4e756d7b0c057ce61574eeb7a4f7187d24258f3a4efa0b65fb7a95a5",
+          "passed": true,
+          "basis": "C2给Peano二阶余项r(t)=o(t²)，一次、二次系数正确；t=0可令r(0)=0。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "7ee81c5b607c89f768b60e0a682efc533f5b8f6b73f8eff57e003c9f73a5c5dd",
+          "passed": true,
+          "basis": "设|Z|≤M，统一余项界|r(εZ)|≤η(ε)ε²Z²且η(ε)→0，取期望得|E r|≤η(ε)ε²EZ²=o(ε²)。有界Z同时保证EZ²有限，不需未经证明交换极限与期望。"
+        },
+        {
+          "nonemptyLine": 7,
+          "statementSHA256": "a8dc9044d5330dbb3f8db67f35080e5166975b441f46f6d96db916efa1068adc",
+          "passed": true,
+          "basis": "公平性只使εu′EZ消失，并未将随机h本身置0；EZ=0时EZ²等于Var(Z)。"
+        },
+        {
+          "nonemptyLine": 8,
+          "statementSHA256": "2adf69027f2e02e551901ab7aa912384585869cf00a0b02a14a478a410e41c1d",
+          "passed": true,
+          "basis": "期望展开为u(W)+二阶曲率项+o(ε²)，余项和量纲正确，故期望效用变化为O(ε²)。"
+        },
+        {
+          "nonemptyLine": 9,
+          "statementSHA256": "ed90398ff317305176b254a26e5a4dff9d1a3fb53a049680899c5ec4c7668834",
+          "passed": true,
+          "basis": "局部严格递增连续的u在邻域可唯一反解；有界风险的效用落在u(W-|ε|M)与u(W+|ε|M)间，期望也落其间，邻近确定性等值存在并趋W，先得p→0。"
+        },
+        {
+          "nonemptyLine": 10,
+          "statementSHA256": "6dc8a23d76e6c7e9f37fb7a88e91df208514df29d579261883c5df39e1771f11",
+          "passed": true,
+          "basis": "中值定理给ΔU=-u′(ξ)p；由u′连续且u′(W)>0，邻域有固定下界m>0，故|p|≤|ΔU|/m=O(ε²)。未用待证近似预设p的阶。"
+        },
+        {
+          "nonemptyLine": 11,
+          "statementSHA256": "db0ebc3ce063441d3468c690a754c1d33eb62f0026b65bc866780ec16806147c",
+          "passed": true,
+          "basis": "在已知p→0后C2保证左展开误差O(p²)；已证p=O(ε²)才推出p²=O(ε4)=o(ε²)，截断顺序合法。"
+        },
+        {
+          "nonemptyLine": 12,
+          "statementSHA256": "43110450566e3c9de2aa0c6fb2e7c50a3318234d0565faa1fc5d66f2ea5a61a2",
+          "passed": true,
+          "basis": "左右常数约去且左二阶误差吸入o(ε²)，负号和二阶系数正确。"
+        },
+        {
+          "nonemptyLine": 13,
+          "statementSHA256": "876166f92f6d43532681f72fb30b4cf0bf17453a48828f2cb8db420151948493",
+          "passed": true,
+          "basis": "除以非零正斜率并识别A，得到p=(1/2)A Var(h)+o(ε²)；近似符号与带余项的等式并列，未冒充一般精确公式。"
+        },
+        {
+          "nonemptyLine": 14,
+          "statementSHA256": "e3785c3856f4bbe1c945574d6714898cfef0f12babb6a3fe68cc455e3ef0ac9b",
+          "passed": true,
+          "basis": "Var(h)=ε²EZ²由固定零均值Z得出；说明一般是二阶关系而特殊效用、分布才可能精确，保留题目条件不足的边界。"
+        },
+        {
+          "nonemptyLine": 15,
+          "statementSHA256": "adeb6218fab3b34e5fba94ed17a16c7648a4360f5f95700c0a0ac0812c50c2f9",
+          "passed": true,
+          "basis": "公平一次期望消失不等于h=0；凹效用下A≥0给非负二阶项，精确补偿亦可由局部Jensen及递增性核符号。零风险p=0；大风险、域边界或余项失控时回精确定义，限制合理。"
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "fe3e96b5c409e7ccf78cae54d8c96c9e3d40483ad7b238547501f93c98244e70",
+        "passed": true,
+        "basis": [
+          "具体列精确无差异条件和公平零均值，不是泛称核条件。",
+          "列有界小风险、C2、正斜率和财富域，覆盖统一余项和合法反解的采用条件。",
+          "二阶展开后消一次期望且保余项，防止把近似当精确。",
+          "明确先证p二阶，再处理p²，覆盖最关键非循环步骤。",
+          "识别A与方差、声明一般近似及凹效用非负，结论边界和经济含义正确。"
+        ]
+      },
+      "sourceConditionsAndOutputsRead": {
+        "givenConditions": [
+          "设公平赌局\\(h\\)，期望\\(E(h)=0\\)；参与该赌局与支付\\(p\\)不参与赌局两选择无差异。",
+          "参与人初始财富\\(W\\)，VNM效用函数\\(u(x)\\)，风险厌恶程度为\\(A(x)\\)，\\(x\\)为当时财富水平。"
+        ],
+        "completeTask": "证明：p=0.5Var(h)A(W)",
+        "outputKeys": [
+          "index-2021-micro-2:scope-1:o1",
+          "index-2021-micro-2:scope-1:o2"
+        ]
+      },
+      "givenConditionsOutputsAndHistoricalSignaturesUntouched": "候选仅有两个answerMarkdown set；不改题面、原outputKeys、旧authorLineChecks、旧签字或历史。"
+    },
+    {
+      "scopeId": "index-2021-micro-2:scope-2",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-2:scope-2/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "001ef9d543c844471fc07cda198bca7d2a4bb124f42b48a6854fce8bbbf20a84",
+      "beforeCandidateValueSHA256": "78e2ef8018038f74b9fe0a96e29916fb6777fa468d75a0c162ede3a6c8104410",
+      "oldMainAnswerSHA256": "7df475da91d44b69c23b129739dd04abb85ef81202ef00cfec933ebca11b5c38",
+      "completeArgumentSHA256": "f809ee54f5d491088a579fe4b23f1d51ec7507e67b8eaa1549df386def946e21",
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "examNonemptyLines": 6,
+      "examAndCompleteArgumentExactlyUnchangedFromDependencyCandidate": true,
+      "originalHadReviewHints": false,
+      "completeArgumentEqualsOriginalWithOnlyAuthorizedFormatting": true,
+      "formattingChanges": [
+        {
+          "old": "\\frac1a",
+          "new": "\\frac{1}{a}",
+          "occurrences": 1
+        }
+      ],
+      "onlyChangeFromDependencyCandidate": "仅将候选新增的空泛阅卷提示具体化；考场版与完整论证逐字相同。",
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "c2d3a75a69c745004fe12ed6e4c89412c6b378b47ca29a44fadc484131ff2cd9",
+          "passed": true,
+          "basis": "直接回答不一定，选a>0的指数效用，固定同一风险并要求有限指数期望，构造合法反例。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "eb606b44b4df134bdaccef08c297bce398bae6d2c2b1700d4f97dc43798960ca",
+          "passed": true,
+          "basis": "一二阶导数及A=a核算正确，效用递增且凹。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "7743c8778f1014a3e8d89cda941009f6ad6ac7d28503b60b9dbf1bd0a86aa2d5",
+          "passed": true,
+          "basis": "从精确无差异式写指数等式，未套小风险公式。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "b41948966144b9629c5f429d97a5aec076576a954a0f19e878198662bb767b1a",
+          "passed": true,
+          "basis": "约去非零财富因子后右端为有限严格正量，取log得精确p=(1/a)ln Eexp(-ah)。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "600993dc4ff63f2e936bc519e61d8415cf2eed1e39c05936d0486a77f499bab6",
+          "passed": true,
+          "basis": "公式无W；固定a与风险分布时财富变动可不改p，否定一定相关。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "2e777f46b76cd369f050a96d76c1c5d2f14c01fba79f66928749a3406d8478a2",
+          "passed": true,
+          "basis": "经济含义为固定金额风险下CARA精确避险支付可以财富无关，明确无需风险小。"
+        }
+      ],
+      "completeArgumentLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "bdb65c1d5244da829efbe7d85b19b9819750ad6b8823ad3966525dff14e90225",
+          "passed": true,
+          "basis": "普遍性问题只需一个合法精确反例；先固定风险再约非零财富因子，正量取log，论证路线有效。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "c537d2a32a735c468888a2d16104ca7345239432b2422777a34b510f0d90ea17",
+          "passed": true,
+          "basis": "选择实数财富域上的CARA效用，a>0、固定同一金额风险h且0<Eexp(-ah)<∞，确保精确支付有有限实数解；原题公平性继续保留，后文等概率±1给出具体公平风险。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "a204673ef04656d5753eade49eea07b8fc647f63249f4eec99d1db3a7ece6255",
+          "passed": true,
+          "basis": "导数u′=a exp(-ax)>0、u″=-a² exp(-ax)<0，所以-u″/u′=a；未仅凭常系数近似就断言精确财富无关。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "36e07b13aeb693e99b35cea99380ad09f5514583c36538cc281201c3365b0b1c",
+          "passed": true,
+          "basis": "以线性期望和固定W、a抽出共同财富因子，精确无差异式两侧及符号正确。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "03e64e6c2b13a0d6cd91a8b58afb09223ee03c9eef3d6ce5fbd6860892e9452b",
+          "passed": true,
+          "basis": "左侧拆因子正确；除以共同负但非零因子后得到正数等式exp(ap)=Eexp(-ah)，再取log且除以a>0，避免对负效用取log。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "bcb980c81c2ebbb57e2fa371fc81ac4b4974b394c2001b55b51ab392100a325b",
+          "passed": true,
+          "basis": "精确公式p=(1/a)ln Eexp(-ah)来自原定义且不含W，未用小风险展开。"
+        },
+        {
+          "nonemptyLine": 7,
+          "statementSHA256": "36a07613818d7b8f2d0500eb544b3363ecee81913da05b6751d2c09baee1219c",
+          "passed": true,
+          "basis": "固定a及整个同一风险分布时改变W，精确p不变；明确同时改风险分布不属于单独财富效应，反例满足题目否定普遍性的要求。"
+        },
+        {
+          "nonemptyLine": 8,
+          "statementSHA256": "3949d2820753842d5c172b9744ddbfc950ac9d844cabd20faa8f4436c5e752ff",
+          "passed": true,
+          "basis": "a=1、h等概率±1确为公平风险，精确ln cosh(1)≈0.43378083而(1/2)A Var(h)=0.5，反驳一般等号。CARA配正态公平风险可由正态指数期望得精确aσ²/2，未把该特殊结论推广所有分布。"
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "df14e010b09585f06c4a63b389d4fe0eb77b85acf321a8fc810fd96b9c18bbad",
+        "passed": true,
+        "basis": [
+          "回答不一定，并固定同一风险分布和效用参数，排除比较对象偷换。",
+          "指数效用正斜率、常绝对风险厌恶及有限指数期望逐项可核。",
+          "由精确无差异条件约共同非零因子，不依赖首问近似。",
+          "只在正量等式上取log，得到合法精确补偿。",
+          "指出公式无财富，明确不能用小风险近似替代精确反例，提示具体而有效。"
+        ]
+      },
+      "sourceConditionsAndOutputsRead": {
+        "givenConditions": [
+          "设公平赌局\\(h\\)，期望\\(E(h)=0\\)；参与该赌局与支付\\(p\\)不参与赌局两选择无差异。",
+          "参与人初始财富\\(W\\)，VNM效用函数\\(u(x)\\)，风险厌恶程度为\\(A(x)\\)，\\(x\\)为当时财富水平。"
+        ],
+        "completeTask": "p是否一定和W相关？为什么",
+        "outputKeys": [
+          "index-2021-micro-2:scope-2:o1",
+          "index-2021-micro-2:scope-2:o2"
+        ]
+      },
+      "givenConditionsOutputsAndHistoricalSignaturesUntouched": "候选仅有两个answerMarkdown set；不改题面、原outputKeys、旧authorLineChecks、旧签字或历史。"
+    }
+  ],
+  "independentNumericalCrossCheck": {
+    "passed": true,
+    "method": "Python标准库decimal，60位精度，固定Z等概率±1，独立使用精确CARA式ln(cosh(aε))/a回代。",
+    "smallRiskCases": [
+      {
+        "a": "0.5",
+        "epsilon": "0.5",
+        "exactPremium60Digit": "0.0618596072403227429115304672459883633601921206152151741602854",
+        "secondOrderApproximation": "0.0625",
+        "relativeDifferenceOverApproximation": "0.0102462841548361134155125240641861862369260701565572134354336",
+        "premiumOverEpsilonSquared": "0.247438428961290971646121868983953453440768482460860696641142",
+        "passed": true
+      },
+      {
+        "a": "0.5",
+        "epsilon": "0.25",
+        "exactPremium60Digit": "0.0155844786377965055812080204002827480293499101461381402056649",
+        "secondOrderApproximation": "0.015625",
+        "relativeDifferenceOverApproximation": "0.0025933671810236428026866943819041261216057506471590268374464",
+        "premiumOverEpsilonSquared": "0.249351658204744089299328326404523968469598562338210243290638",
+        "passed": true
+      },
+      {
+        "a": "0.5",
+        "epsilon": "0.125",
+        "exactPremium60Digit": "0.00390370951444751365276458838212486659811201889869236154110498",
+        "secondOrderApproximation": "0.00390625",
+        "relativeDifferenceOverApproximation": "0.00065036430143650489226537417603415088332316193475544547712512",
+        "premiumOverEpsilonSquared": "0.249837408924640873776933656455991462279169209516311138630719",
+        "passed": true
+      },
+      {
+        "a": "0.5",
+        "epsilon": "0.0625",
+        "exactPremium60Digit": "0.000976403595660446308946634486149786971390320881970183489092452",
+        "secondOrderApproximation": "0.0009765625",
+        "relativeDifferenceOverApproximation": "0.000162718043702979638646286182618141296311416862532107169329152",
+        "premiumOverEpsilonSquared": "0.249959320489074255090338428454345464675922145784366973207668",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "epsilon": "0.5",
+        "exactPremium60Digit": "0.120114506958277524631763373509679073839779951310093120598378",
+        "secondOrderApproximation": "0.125",
+        "relativeDifferenceOverApproximation": "0.039083944333779802945893011922567409281760389519255035212976",
+        "premiumOverEpsilonSquared": "0.480458027833110098527053494038716295359119805240372482393512",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "epsilon": "0.25",
+        "exactPremium60Digit": "0.0309298036201613714557652336229941816800960603076075870801427",
+        "secondOrderApproximation": "0.03125",
+        "relativeDifferenceOverApproximation": "0.0102462841548361134155125240641861862369260701565572134354336",
+        "premiumOverEpsilonSquared": "0.494876857922581943292243737967906906881536964921721393282283",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "epsilon": "0.125",
+        "exactPremium60Digit": "0.00779223931889825279060401020014137401467495507306907010283245",
+        "secondOrderApproximation": "0.0078125",
+        "relativeDifferenceOverApproximation": "0.0025933671810236428026866943819041261216057506471590268374464",
+        "premiumOverEpsilonSquared": "0.498703316409488178598656652809047936939197124676420486581277",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "epsilon": "0.0625",
+        "exactPremium60Digit": "0.00195185475722375682638229419106243329905600944934618077055249",
+        "secondOrderApproximation": "0.001953125",
+        "relativeDifferenceOverApproximation": "0.00065036430143650489226537417603415088332316193475544547712512",
+        "premiumOverEpsilonSquared": "0.499674817849281747553867312911982924558338419032622277261437",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "epsilon": "0.5",
+        "exactPremium60Digit": "0.21689041524151359351324734245006393167941646422405155171473",
+        "secondOrderApproximation": "0.250",
+        "relativeDifferenceOverApproximation": "0.13243833903394562594701063019974427328233414310379379314108",
+        "premiumOverEpsilonSquared": "0.86756166096605437405298936980025572671766585689620620685892",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "epsilon": "0.25",
+        "exactPremium60Digit": "0.060057253479138762315881686754839536919889975655046560299189",
+        "secondOrderApproximation": "0.06250",
+        "relativeDifferenceOverApproximation": "0.039083944333779802945893011922567409281760389519255035212976",
+        "premiumOverEpsilonSquared": "0.960916055666220197054106988077432590718239610480744964787024",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "epsilon": "0.125",
+        "exactPremium60Digit": "0.0154649018100806857278826168114970908400480301538037935400714",
+        "secondOrderApproximation": "0.0156250",
+        "relativeDifferenceOverApproximation": "0.0102462841548361134155125240641861862369260701565572134354304",
+        "premiumOverEpsilonSquared": "0.989753715845163886584487475935813813763073929843442786564570",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "epsilon": "0.0625",
+        "exactPremium60Digit": "0.00389611965944912639530200510007068700733747753653453505141622",
+        "secondOrderApproximation": "0.003906250",
+        "relativeDifferenceOverApproximation": "0.00259336718102364280268669438190412612160575064715902683744768",
+        "premiumOverEpsilonSquared": "0.997406632818976357197313305618095873878394249352840973162552",
+        "passed": true
+      }
+    ],
+    "wealthInvarianceCases": [
+      {
+        "a": "0.5",
+        "W": "5.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.0618596072403227429115304672459883633601921206152151741602854",
+        "indifferenceRelativeResidual60Digit": "5.90572970331959618281712101774776364002930237828198301737949E-60",
+        "passed": true
+      },
+      {
+        "a": "0.5",
+        "W": "10.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.0618596072403227429115304672459883633601921206152151741602854",
+        "indifferenceRelativeResidual60Digit": "2.87786065776952385702064116488282333568090088976457968554443E-60",
+        "passed": true
+      },
+      {
+        "a": "0.5",
+        "W": "50.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.0618596072403227429115304672459883633601921206152151741602854",
+        "indifferenceRelativeResidual60Digit": "6.28307022775004381723535582346446964916763143286403441341668E-59",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "W": "5.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.120114506958277524631763373509679073839779951310093120598378",
+        "indifferenceRelativeResidual60Digit": "5.26462368487279996859596238201255153680154630250709352302300E-60",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "W": "10.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.120114506958277524631763373509679073839779951310093120598378",
+        "indifferenceRelativeResidual60Digit": "7.81339432558219972399036936387166928670326372885306022869040E-60",
+        "passed": true
+      },
+      {
+        "a": "1.0",
+        "W": "50.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.120114506958277524631763373509679073839779951310093120598378",
+        "indifferenceRelativeResidual60Digit": "1.37936843117251791846118533858495076967841632355759616034093E-59",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "W": "5.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.21689041524151359351324734245006393167941646422405155171473",
+        "indifferenceRelativeResidual60Digit": "2.85486905840717657866481452013013947265278388607639565847329E-60",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "W": "10.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.21689041524151359351324734245006393167941646422405155171473",
+        "indifferenceRelativeResidual60Digit": "3.77296053981946398343485636787131469128974741208441367886868E-59",
+        "passed": true
+      },
+      {
+        "a": "2.0",
+        "W": "50.0",
+        "epsilon": "0.5",
+        "premium60Digit": "0.21689041524151359351324734245006393167941646422405155171473",
+        "indifferenceRelativeResidual60Digit": "6.09716030652083348171333470707404344720033469675734489043170E-59",
+        "passed": true
+      }
+    ],
+    "originalCounterexample": {
+      "a": 1,
+      "risk": "等概率-1或1",
+      "exactPremium60Digit": "0.433780830483027187026494684900127863358832928448103103429460",
+      "varianceApproximation": "0.5",
+      "notEqual": true
+    },
+    "reportedTableComparison": {
+      "maxPremiumAbsoluteDifference": "1.3434723541161787513340188798110130763845889502E-16",
+      "maxSmallRiskRatioAbsoluteDifference": "8.6554061353713817381858703688583137467892830670848E-14",
+      "maxIndependentWealthIndifferenceRelativeResidual": "6.28307022775004381723535582346446964916763143286403441341668E-59",
+      "premiumAbsoluteTolerance": "1e-14",
+      "ratioAbsoluteTolerance": "1e-12",
+      "toleranceBasis": "作者表为双精度计算；相对差值用近似值作分母，小数差的相减会放大浮点舍入。最高差异约8.66e-14，未影响二阶收敛或财富无关结论。",
+      "sourceTableLeftUnchanged": true
+    },
+    "limits": "12个小风险例与9个财富例仅作交叉核算；不代替C2统一余项和先证p阶的一般证明，也不代替CARA精确反例。未产生学习事实。"
+  },
+  "authorityBoundary": {
+    "candidateTextOnly": true,
+    "wholeBatchApproved": false,
+    "liveTreeApproved": false,
+    "installationPerformed": false,
+    "classroomOperationsPerformed": false,
+    "maintenanceLockAcquired": false,
+    "pushPerformed": false,
+    "admissionChanged": false,
+    "studentRecordsWritten": false,
+    "historicalSignaturesRewritten": false,
+    "writeScope": [
+      "方案/系统维护/20261114-第13轮提分/批次4/小段3-两问风险补偿/两问非作者复核.json"
+    ],
+    "currentContext": "当前由主控持维护权；本审不新领权、不发题、不操作课堂、不更新真实准入或记录。"
+  },
+  "observedControlAndSourceReadOnlyHashes": {
+    "资料/教学备课/规范答卷逐问审定R3.json": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+    "方案/课堂执行/R5当前升级准入.json": "be0e449b6be0c8391e1ee727b0bd2559e12d3b3000c10b422547c0599f182dc1",
+    "方案/课堂执行/正式课堂运行证据R5.json": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+    "系统状态.json": "2921d0dc74c0d197898fbddc3a79820f8aef8c8d5334c81d2d622a7f444699a8",
+    "当前版本.json": "e242869757d2b4604d8aa21e17ceff11337a96979ec05b85a3881e026ae5c042",
+    "学习记录/个人档案/学习卡点与教学响应.json": "06fbb6ae97b4a8046a9bc92871e3b643a921603c2c7e05021d0ca93a5d7ac11a"
+  }
+}

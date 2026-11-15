@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "smallRiskCases": [
+    {
+      "a": 0.5,
+      "epsilon": 0.5,
+      "exactPremium": 0.06185960724032277,
+      "secondOrderApproximation": 0.0625,
+      "relativeDifference": 0.010246284154835639
+    },
+    {
+      "a": 0.5,
+      "epsilon": 0.25,
+      "exactPremium": 0.015584478637796563,
+      "secondOrderApproximation": 0.015625,
+      "relativeDifference": 0.00259336718101999
+    },
+    {
+      "a": 0.5,
+      "epsilon": 0.125,
+      "exactPremium": 0.003903709514447648,
+      "secondOrderApproximation": 0.00390625,
+      "relativeDifference": 0.0006503643014020843
+    },
+    {
+      "a": 0.5,
+      "epsilon": 0.0625,
+      "exactPremium": 0.0009764035956603618,
+      "secondOrderApproximation": 0.0009765625,
+      "relativeDifference": 0.0001627180437895337
+    },
+    {
+      "a": 1.0,
+      "epsilon": 0.5,
+      "exactPremium": 0.12011450695827745,
+      "secondOrderApproximation": 0.125,
+      "relativeDifference": 0.039083944333780374
+    },
+    {
+      "a": 1.0,
+      "epsilon": 0.25,
+      "exactPremium": 0.030929803620161386,
+      "secondOrderApproximation": 0.03125,
+      "relativeDifference": 0.010246284154835639
+    },
+    {
+      "a": 1.0,
+      "epsilon": 0.125,
+      "exactPremium": 0.007792239318898281,
+      "secondOrderApproximation": 0.0078125,
+      "relativeDifference": 0.00259336718101999
+    },
+    {
+      "a": 1.0,
+      "epsilon": 0.0625,
+      "exactPremium": 0.001951854757223824,
+      "secondOrderApproximation": 0.001953125,
+      "relativeDifference": 0.0006503643014020843
+    },
+    {
+      "a": 2.0,
+      "epsilon": 0.5,
+      "exactPremium": 0.21689041524151356,
+      "secondOrderApproximation": 0.25,
+      "relativeDifference": 0.13243833903394575
+    },
+    {
+      "a": 2.0,
+      "epsilon": 0.25,
+      "exactPremium": 0.06005725347913873,
+      "secondOrderApproximation": 0.0625,
+      "relativeDifference": 0.039083944333780374
+    },
+    {
+      "a": 2.0,
+      "epsilon": 0.125,
+      "exactPremium": 0.015464901810080693,
+      "secondOrderApproximation": 0.015625,
+      "relativeDifference": 0.010246284154835639
+    },
+    {
+      "a": 2.0,
+      "epsilon": 0.0625,
+      "exactPremium": 0.0038961196594491407,
+      "secondOrderApproximation": 0.00390625,
+      "relativeDifference": 0.00259336718101999
+    }
+  ],
+  "wealthInvarianceCases": [
+    {
+      "a": 0.5,
+      "W": 5.0,
+      "epsilon": 0.5,
+      "premium": 0.06185960724032277,
+      "indifferenceRelativeResidual": 1.6391692734595277e-16
+    },
+    {
+      "a": 0.5,
+      "W": 10.0,
+      "epsilon": 0.5,
+      "premium": 0.06185960724032277,
+      "indifferenceRelativeResidual": 2.4961462218114245e-16
+    },
+    {
+      "a": 0.5,
+      "W": 50.0,
+      "epsilon": 0.5,
+      "premium": 0.06185960724032277,
+      "indifferenceRelativeResidual": 3.3836158070989406e-16
+    },
+    {
+      "a": 1.0,
+      "W": 5.0,
+      "epsilon": 0.5,
+      "premium": 0.12011450695827745,
+      "indifferenceRelativeResidual": 2.283166574583093e-16
+    },
+    {
+      "a": 1.0,
+      "W": 10.0,
+      "epsilon": 0.5,
+      "premium": 0.12011450695827745,
+      "indifferenceRelativeResidual": 3.9709214541947503e-16
+    },
+    {
+      "a": 1.0,
+      "W": 50.0,
+      "epsilon": 0.5,
+      "premium": 0.12011450695827745,
+      "indifferenceRelativeResidual": 3.242879597091792e-15
+    },
+    {
+      "a": 2.0,
+      "W": 5.0,
+      "epsilon": 0.5,
+      "premium": 0.21689041524151356,
+      "indifferenceRelativeResidual": 3.869069044108384e-16
+    },
+    {
+      "a": 2.0,
+      "W": 10.0,
+      "epsilon": 0.5,
+      "premium": 0.21689041524151356,
+      "indifferenceRelativeResidual": 3.9011497630828325e-16
+    },
+    {
+      "a": 2.0,
+      "W": 50.0,
+      "epsilon": 0.5,
+      "premium": 0.21689041524151356,
+      "indifferenceRelativeResidual": 3.1221439602416367e-15
+    }
+  ],
+  "originalCounterexample": {
+    "a": 1,
+    "h": "等概率-1或1",
+    "exactPremium": 0.4337808304830271,
+    "varianceFormula": 0.5,
+    "generalEqualityDoesNotHold": true
+  },
+  "scope": "有限指数效用公平两点风险回代，只辅助两问一般证明及反例实审，不产生学习记录。",
+  "patchSHA256": "1f97b77a18247678655d02e40690d1b1e5fb81f3f2de956eeb854b6ad723378a"
+}
