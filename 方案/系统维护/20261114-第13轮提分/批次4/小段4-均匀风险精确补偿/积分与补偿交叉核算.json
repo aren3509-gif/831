@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "scope": "原期望积分与闭式回验；有限数值不替代全域证明，不产生学习记录",
+  "cases": [
+    {
+      "W": 3.5,
+      "closedFormExpectedUtility": 1.0855479566900526,
+      "independentSimpsonExpectedUtility": 1.0855479566900526,
+      "absoluteDifference": 0.0,
+      "exactPremium": 0.5389380920362878,
+      "secondOrderApproximation": 0.42857142857142855,
+      "indifferenceResidual": 0.0
+    },
+    {
+      "W": 4.0,
+      "closedFormExpectedUtility": 1.2702285072311987,
+      "independentSimpsonExpectedUtility": 1.2702285072311985,
+      "absoluteDifference": 2.220446049250313e-16,
+      "exactPremium": 0.43833366411172126,
+      "secondOrderApproximation": 0.375,
+      "indifferenceResidual": 0.0
+    },
+    {
+      "W": 10.0,
+      "closedFormExpectedUtility": 2.2871617672687976,
+      "independentSimpsonExpectedUtility": 2.287161767268797,
+      "absoluteDifference": 4.440892098500626e-16,
+      "exactPremium": 0.15304995367344532,
+      "secondOrderApproximation": 0.15,
+      "indifferenceResidual": 0.0
+    },
+    {
+      "W": 100.0,
+      "closedFormExpectedUtility": 4.605020145470728,
+      "independentSimpsonExpectedUtility": 4.605020145470724,
+      "absoluteDifference": 3.552713678800501e-15,
+      "exactPremium": 0.015002926184834564,
+      "secondOrderApproximation": 0.015,
+      "indifferenceResidual": 0.0
+    }
+  ],
+  "boundary": {
+    "adoptedConvention": "仅几乎处处正财富、反常积分",
+    "transformedIntegral": "J=ln(6)+4\\int_0^1 s ln(s)ds=ln(6)-1",
+    "expectedUtility": 0.791759469228055,
+    "premium": 0.792723352971346,
+    "pointwiseAllPositiveConventionAdmitsW3": false,
+    "WLessThan3RealLogEvaluationAdmissible": false
+  },
+  "patchSHA256": "82ae3eb439cea780b710bb9cf21e7bf57f9173057868787812dd06107919e9bc"
+}

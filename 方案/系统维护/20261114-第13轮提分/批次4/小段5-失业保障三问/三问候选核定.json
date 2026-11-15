@@ -1,0 +1,28 @@
+{
+  "status": "小段5三问候选核定，未装入",
+  "dependsOnCandidate": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次4/暂停收口/作者候选/微观作者候选.json",
+    "sha256": "b1c6206774b6ce5b73bbc1dbdf6cc24f5596db2135bcbd30ae536a8623f9dd9c"
+  },
+  "notStandaloneInstallPatch": true,
+  "ops": [
+    {
+      "op": "set",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-4:scope-1/answerMarkdown",
+      "value": "### 考场版（照这个写）\n\n采用 \\(0<\\theta<1\\)、\\(w>0\\)及两状态正消费；预算给 \\(\\alpha(t)=\\frac{(1-\\theta)w}{\\theta}t\\)，故 \\(0<t<1\\)。\n代入期望效用 \\(H(t)=\\theta\\ln\\alpha(t)+(1-\\theta)\\ln[(1-t)w]\\)。\n按 \\((\\ln f)'=\\frac{f'}{f}\\)，有 \\(H'(t)=(1-\\theta)w[\\frac{1}{\\alpha}-\\frac{1}{(1-t)w}]\\)，零点给 \\(\\alpha=(1-t)w\\)。\n代回 \\(\\theta\\alpha=(1-\\theta)tw\\)得 \\(t^*=\\theta\\)、\\(\\alpha^*=(1-\\theta)w\\)。\n\\(H''=-\\frac{\\theta}{t^2}-\\frac{1-\\theta}{(1-t)^2}<0\\)，所以该可行点为唯一全域最大；两消费均为 \\((1-\\theta)w\\)，预算两侧相等。\n最优政策平滑两状态消费；\\(\\theta=0\\)时 \\(t=0\\)、保障金不唯一，\\(\\theta=1\\)时实际消费0不属对数定义域。\n\n### 完整论证（教师核对用，不必照抄）\n\n采用\\(0<\\theta<1\\)、\\(w>0\\)、\\(0\\le t\\le1\\)及两状态正消费。期望效用为\n\\[\n\\theta\\ln\\alpha+(1-\\theta)\\ln[(1-t)w]。\n\\]\n由预算得 \\(\\alpha(t)=\\frac{(1-\\theta)w}{\\theta}t\\)。正消费给 \\(0<t<1\\)，代入期望效用并求导，得：\n\\[\nH'(t)=(1-\\theta)w\\left[\\frac{1}{\\alpha(t)}-\\frac{1}{(1-t)w}\\right]。\n\\]\n由\\(H'(t)=0\\)得\\(\\alpha=(1-t)w\\)。代入预算\\(\\theta\\alpha=(1-\\theta)tw\\)，有\n\\[\n\\theta(1-t)w=(1-\\theta)tw\n\\quad\\Longrightarrow\\quad\n\\theta-\\theta t=t-\\theta t\n\\quad\\Longrightarrow\\quad\n t^*=\\theta,\\qquad\\alpha^*=(1-\\theta)w。\n\\]\n又因\n\\[\nH''(t)=-\\frac{\\theta}{t^2}-\\frac{1-\\theta}{(1-t)^2}<0\\qquad(0<t<1)，\n\\]\n该可行内点是唯一全域最大点。此时两消费均为\\((1-\\theta)w>0\\)，\\(0<t^*<1\\)，预算两侧均为\\(\\theta(1-\\theta)w\\)。保障金等于税后工资。\n\n另证：预算固定平均消费\\(\\theta\\alpha+(1-\\theta)(1-t)w=(1-\\theta)w\\)，对数凹性给\\(\\theta\\ln\\alpha+(1-\\theta)\\ln[(1-t)w]\\le\\ln[(1-\\theta)w]\\)。\n当且仅当\\(\\alpha=(1-t)w\\)时，等号成立；上述政策满足该条件，也达到全域上界。\n\n\\(\\theta=0\\)时预算使\\(t=0\\)，不发生的失业状态不使\\(\\alpha\\)唯一；\\(\\theta=1\\)时预算使\\(\\alpha=0\\)，实际消费不在对数定义域，无有限对数效用最优政策。\n\n### 阅卷提示（非官方，不写入答卷）\n\n预算代入和求导；严格凹、固定均值及取等；政策、预算及正消费可行性；概率端点。"
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-4:scope-2/answerMarkdown",
+      "value": "### 考场版（照这个写）\n\n在 \\(0<\\theta<1\\)、\\(w>0\\)且工资固定时，沿用 \\(t^*(\\theta)=\\theta\\)、\\(\\alpha^*(\\theta)=(1-\\theta)w\\)。\n对 \\(\\theta\\)求导得 \\(\\frac{dt^*}{d\\theta}=1>0\\)。\n同理 \\(\\frac{d\\alpha^*}{d\\theta}=-w<0\\)。\n所以失业概率上升使最优税率提高、每位失业者的保障金降低；两端仍在主域的有限变化为 \\(\\Delta t^*=\\Delta\\theta\\)、\\(\\Delta\\alpha^*=-w\\Delta\\theta\\)。\n若工资也变化，则 \\(d\\alpha^*=-w\\,d\\theta+(1-\\theta)\\,dw\\)，方向须合并判断。\n经济上，失业者增多且缴税者减少，可平滑的平均消费 \\((1-\\theta)w\\)下降。\n\n### 完整论证（教师核对用，不必照抄）\n\n在\\(0<\\theta<1\\)、\\(w>0\\)且\\(w\\)固定时，\n\\[\nt^*(\\theta)=\\theta,\\qquad\\alpha^*(\\theta)=(1-\\theta)w,\n\\]\n所以\n\\[\n\\frac{dt^*}{d\\theta}=1>0,\\qquad\n\\frac{d\\alpha^*}{d\\theta}=-w<0。\n\\]\n因此失业概率提高使最优税率上升、每位失业者的保障金下降。失业者增多、纳税者减少，使可平滑的平均消费\\((1-\\theta)w\\)下降。\n\n有限变化满足\\(\\Delta t^*=\\Delta\\theta\\)、\\(\\Delta\\alpha^*=-w\\Delta\\theta\\)，前提是两端概率均在主域；若\\(w\\)也变，则\\(d\\alpha^*=-w\\,d\\theta+(1-\\theta)\\,dw\\)，方向须另判。\n\n### 阅卷提示（非官方，不写入答卷）\n\n固定工资与概率主域；税率、保障金两个方向；有限变化与平均消费；工资共同变化边界。"
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-4:scope-3/answerMarkdown",
+      "value": "### 考场版（照这个写）\n\n对 \\(u(x)=x^\\delta\\)、\\(0<\\delta<1\\)，在 \\(x>0\\)上，有 \\(u'=\\delta x^{\\delta-1}>0\\)、\\(u''=\\delta(\\delta-1)x^{\\delta-2}<0\\)，故边际效用严格递减。\n主域 \\(0<\\theta<1,w>0\\)中，预算仍给 \\(\\alpha(t)=\\frac{(1-\\theta)w}{\\theta}t\\)。\n期望效用导数为 \\(H'(t)=(1-\\theta)w\\{u'(\\alpha)-u'[(1-t)w]\\}\\)，零点仍给两消费相等。\n联预算得 \\(t^*=\\theta\\)、\\(\\alpha^*=(1-\\theta)w\\)；严格凹且此点可行，故为唯一全域最优。\n所以第（1）问政策及工资固定时第（2）问 \\(\\frac{dt^*}{d\\theta}=1\\)、\\(\\frac{d\\alpha^*}{d\\theta}=-w\\)均不变，依据是严格凹与可行的等消费。\n\\(\\theta=0\\)仍为 \\(t=0\\)、保障金不唯一；\\(\\theta=1\\)时幂效用允许实际消费0，与对数端点不同。经济上，严格凹偏好仍奖励消费平滑。\n\n### 完整论证（教师核对用，不必照抄）\n\n对\\(u(x)=x^\\delta\\)、\\(0<\\delta<1\\)，在\\(x>0\\)上有\n\\[\nu'(x)=\\delta x^{\\delta-1}>0,\\qquad\nu''(x)=\\delta(\\delta-1)x^{\\delta-2}<0。\n\\]\n连续延伸到0后仍严格凹。预算代入仍为 \\(\\alpha(t)=\\frac{(1-\\theta)w}{\\theta}t\\)。在主域内，\n\\[\nH'(t)=(1-\\theta)w\\{u'[\\alpha(t)]-u'[(1-t)w]\\}。\n\\]\n可微严格凹使边际严格递减，故一阶条件仍给 \\(\\alpha=(1-t)w\\)，政策和主域比较静态不变。固定均值下的凹性不等式适用于全部可行选择：\n\n财政预算保持平均消费为\\((1-\\theta)w\\)，故在\\(0<\\theta<1,w>0\\)下，\n\\[\n\\theta\\alpha^\\delta+(1-\\theta)[(1-t)w]^\\delta\n\\le[(1-\\theta)w]^\\delta。\n\\]\n当且仅当\\(\\alpha=(1-t)w\\)时，等号成立。与预算联立仍得\\(t^*=\\theta\\)、\\(\\alpha^*=(1-\\theta)w\\)，所以第(1)问政策与第(2)问比较静态均不改变。\n\n原因是严格凹、平均消费固定且等消费可行；不能用“任意单调变换不改变彩票期望效用排序”作理由。\\(\\theta=0\\)仍为\\(t=0\\)、\\(\\alpha\\)不唯一；\\(\\theta=1\\)时幂效用允许\\(\\alpha=0\\)，实际效用0，任意可行\\(t\\)不影响结果，与对数端点的定义域不同。\n\n### 阅卷提示（非官方，不写入答卷）\n\n严格凹的依据；预算代入及边际效用比较；固定均值全域证明；政策与比较静态两项；概率端点区别。"
+    }
+  ]
+}

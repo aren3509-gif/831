@@ -1,0 +1,811 @@
+{
+  "passed": true,
+  "errors": [],
+  "nonAuthor": true,
+  "reviewer": "非作者独审代理 /root/small_elasticity_review；未参与本段候选编写或教学源安装",
+  "reviewedAtUTC": "2026-11-15T17:33:51.371401+00:00",
+  "scope": "仅本小段3处answerMarkdown候选文本；不批准整批或在用树。",
+  "patchFile": "方案/系统维护/20261114-第13轮提分/批次4/小段5-失业保障三问/三问候选核定.json",
+  "patchSHA256": "ec29fc86f625fe038663403ecf3e50bea9d37a53e79ed986efc8a4ed20e52b48",
+  "dependsOnCandidate": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次4/暂停收口/作者候选/微观作者候选.json",
+    "sha256": "b1c6206774b6ce5b73bbc1dbdf6cc24f5596db2135bcbd30ae536a8623f9dd9c"
+  },
+  "candidateDependencySHA256Verified": true,
+  "sourceReadBinding": {
+    "file": "资料/教学备课/规范答卷逐问审定R3.json",
+    "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b"
+  },
+  "notStandaloneInstallPatch": true,
+  "reviewMethod": "复用已读适用政策与当前R12接续边界；独立读取主R3题设、输出、旧文、暂停候选及本段候选，逐行重推考场版和全部完整论证，再核保真及辅助数值。",
+  "authorityBoundary": {
+    "candidateTextOnly": true,
+    "wholeBatchApproved": false,
+    "liveTreeApproved": false,
+    "installationPerformed": false,
+    "classroomOperationsPerformed": false,
+    "maintenanceLockAcquired": false,
+    "pushPerformed": false,
+    "admissionChanged": false,
+    "studentRecordsWritten": false,
+    "historicalSignaturesRewritten": false,
+    "writeScope": [
+      "方案/系统维护/20261114-第13轮提分/批次4/小段5-失业保障三问/非作者复核.json"
+    ],
+    "currentContext": "主控持维护权；本审不领权、不操作课堂、不更新真实准入或记录。"
+  },
+  "observedControlAndSourceReadOnlyHashes": {
+    "资料/教学备课/规范答卷逐问审定R3.json": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+    "方案/课堂执行/R5当前升级准入.json": "be0e449b6be0c8391e1ee727b0bd2559e12d3b3000c10b422547c0599f182dc1",
+    "方案/课堂执行/正式课堂运行证据R5.json": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+    "系统状态.json": "2921d0dc74c0d197898fbddc3a79820f8aef8c8d5334c81d2d622a7f444699a8",
+    "当前版本.json": "e242869757d2b4604d8aa21e17ceff11337a96979ec05b85a3881e026ae5c042",
+    "学习记录/个人档案/学习卡点与教学响应.json": "06fbb6ae97b4a8046a9bc92871e3b643a921603c2c7e05021d0ca93a5d7ac11a"
+  },
+  "fields": [
+    {
+      "scopeId": "index-2021-micro-4:scope-1",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-4:scope-1/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "996e992bbeaec2d902b36f585540274a882edaece53f7f968081e38fe250e4b0",
+      "beforeCandidateValueSHA256": "996e992bbeaec2d902b36f585540274a882edaece53f7f968081e38fe250e4b0",
+      "candidateValueIdentical": true,
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "sourceConditionsAndOutputsRead": {
+        "givenConditions": [
+          "工人失业概率\\(\\theta\\)，失业后获得失业保障金\\(\\alpha\\)；继续工作则工资为\\((1-t)w\\)。",
+          "\\(t\\)为支付失业保障税率，\\(w\\)为工资；政府平衡预算约束\\(\\theta\\alpha=(1-\\theta)tw\\)；工人效用函数\\(u(x)=\\ln x\\)。"
+        ],
+        "scopeConditions": [],
+        "completeTask": "求期望效用最大化下的t和α",
+        "outputKeys": [
+          "index-2021-micro-4:scope-1:o1",
+          "index-2021-micro-4:scope-1:o2"
+        ]
+      },
+      "sourceConditionsOutputsAndOldSignaturesUntouched": true,
+      "examNonemptyLines": 6,
+      "examChangedLinesFromDependencyCandidate": [],
+      "completeArgumentRawUnchangedFromDependencyCandidateAndMain": true,
+      "originalReviewHintsRawUnchangedFromDependencyCandidateAndMain": true,
+      "completeArgumentRawSHA256": "ce67d793049ac4a92e7bf22f6b4492e09cd410516f352d429473cac2f6cb744d",
+      "originalReviewHintsRawSHA256": "50cc48e3945bf19e1e062e77353eab8f8c55e118f782cdbddd0f7faff89d7789",
+      "formattingChanges": [],
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "606e29d99b99ee45f560e417f558fda673b080405cc10f4fce8ce71913dacddb",
+          "passed": true,
+          "basis": "0<θ<1、w>0及两状态正消费在求导前声明；预算解alpha=(1-θ)wt/θ，正消费给0<t<1。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "07068d0d491e3969133705031099f4767b40dfbce2c23d6aa03db3c8ec9e07e4",
+          "passed": true,
+          "basis": "期望效用按状态概率加权log消费，代预算后仅以t为决策量。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "cc795bef4de7ec6b9854118907de77215ea5a5d1b1fb5f50583201d0ae227d30",
+          "passed": true,
+          "basis": "链式法则导数为(1-θ)w[1/alpha-1/((1-t)w)]；零点等价两消费相等。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "24c333f12155ec7d7fdcf33256f74f0259d4deee3d46a515ca2dc76ddfe336a4",
+          "passed": true,
+          "basis": "等消费与原预算联立，约去正w得θ=t，alpha=(1-θ)w。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "9f9179adfe948e55dd11080a90e5dbc86487a8b8a64c5b44944223264a4b72f9",
+          "passed": true,
+          "basis": "H″=-θ/t²-(1-θ)/(1-t)²<0，严格凹使驻点为唯一全域最大；政策主域可行且预算相等。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "f4b7cfce1ded3ad5037766dc5924d32d87ea49f696829fc7b791703d6506c952",
+          "passed": true,
+          "basis": "经济含义为状态消费平滑；θ=0约束t=0且alpha不唯一，θ=1实际alpha=0无法用log，端点没有藏。"
+        }
+      ],
+      "completeArgumentBlockReviews": [
+        {
+          "paragraphWithDisplayedFormula": 1,
+          "statementSHA256": "b74d75c7be58cdc769c60f80d479b083e55b09b66147baf6cb29aedc6637b936",
+          "passed": true,
+          "basis": [
+            "主域与正消费先列，alpha(t)=(1-θ)wt/θ，由0<t<1得所有分母合法。",
+            "H′按theta*alpha′/alpha减(1-theta)/(1-t)独立核算，等于所写因式式。",
+            "FOC给alpha=(1-t)w；代预算θ(1-t)w=(1-θ)tw，严格推出t*=θ与alpha*=(1-θ)w。",
+            "独立展开H=常数+θ ln t+(1-θ)ln(1-t)，二阶导为-θ/t²-(1-θ)/(1-t)²<0，驻点唯一全域最大。",
+            "最优t在(0,1)，两消费为正，预算两边均θ(1-θ)w。"
+          ]
+        },
+        {
+          "paragraphWithDisplayedFormula": 2,
+          "statementSHA256": "232ddba50bcd852c2132481b6416f1b653942ed1be1962ed2e4c651e660eb6c2",
+          "passed": true,
+          "basis": [
+            "预算给期望消费恒为(1-θ)w；Jensen和log严格凹给期望效用≤log均值。",
+            "0<θ<1下等号仅两消费相等，最优政策可达等号，再证全域最优。"
+          ]
+        },
+        {
+          "paragraphWithDisplayedFormula": 3,
+          "statementSHA256": "12128b666ce277253bd062367e1c9c9eed42c5b497ade3bfbe827ba3cbd8f034",
+          "passed": true,
+          "basis": [
+            "θ=0预算令t=0，失业状态不发生所以alpha不被目标识别；θ=1预算令alpha=0，实际log消费非法，无有限log最优政策。"
+          ]
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "50cc48e3945bf19e1e062e77353eab8f8c55e118f782cdbddd0f7faff89d7789",
+        "passed": true,
+        "basis": "原有提示原字节保留；已逐项核其条件、预算、凹性/比较静态及概率端点与本问正文一致。"
+      },
+      "preservationConclusion": "前两问保留正确候选，不虚构改动；第三问仅新考场版补x>0及固定工资。三问旧完整论证与旧提示未改。"
+    },
+    {
+      "scopeId": "index-2021-micro-4:scope-2",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-4:scope-2/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "eb29217c05f689dc49f281ae519122975782d157fa9d514e72b731e892e26da3",
+      "beforeCandidateValueSHA256": "eb29217c05f689dc49f281ae519122975782d157fa9d514e72b731e892e26da3",
+      "candidateValueIdentical": true,
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "sourceConditionsAndOutputsRead": {
+        "givenConditions": [
+          "工人失业概率\\(\\theta\\)，失业后获得失业保障金\\(\\alpha\\)；继续工作则工资为\\((1-t)w\\)。",
+          "\\(t\\)为支付失业保障税率，\\(w\\)为工资；政府平衡预算约束\\(\\theta\\alpha=(1-\\theta)tw\\)；工人效用函数\\(u(x)=\\ln x\\)。"
+        ],
+        "scopeConditions": [
+          "θ上升。"
+        ],
+        "completeTask": "若θ上升，t和α将如何变化",
+        "outputKeys": [
+          "index-2021-micro-4:scope-2:o1",
+          "index-2021-micro-4:scope-2:o2"
+        ]
+      },
+      "sourceConditionsOutputsAndOldSignaturesUntouched": true,
+      "examNonemptyLines": 6,
+      "examChangedLinesFromDependencyCandidate": [],
+      "completeArgumentRawUnchangedFromDependencyCandidateAndMain": true,
+      "originalReviewHintsRawUnchangedFromDependencyCandidateAndMain": true,
+      "completeArgumentRawSHA256": "dd6a56da5759a75eebf0101bf3ae581a311d1aca8835bb610733c4a5f80f0394",
+      "originalReviewHintsRawSHA256": "ce3fa98b588e1419f2dcb68587f2453937326035b5096fcb300f20f488700727",
+      "formattingChanges": [],
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "ca00c039841af710b3ac82f635ca4f16f2b8612c65c9e8ca3b5b8b98a94f1552",
+          "passed": true,
+          "basis": "主域0<θ<1、w>0且固定工资，沿用第一问最优政策，比较对象明确。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "76fa5730b20213b8873ad20995ea6728b8844e405ecdca749cc2abe68879c761",
+          "passed": true,
+          "basis": "dt*/dθ=1>0，税率随失业概率提高。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "8d5b8ccad0386f108f9dee86201599a8bdf2a1cf9c2d49a4ac1e7d63e0c3772b",
+          "passed": true,
+          "basis": "dalpha*/dθ=-w<0，固定工资下每位失业者保障下降。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "5987259acd226adc305745825414e79945d172024084c3e1dc0893d967f7e01b",
+          "passed": true,
+          "basis": "税率和保障方向与精确有限变化一致，两端仍在主域条件保留。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "9a3d43aef2ae11603b6d5ec991086cfce3176589c6f5973344a32ef3dfcf5d62",
+          "passed": true,
+          "basis": "工资共同变动时全微分dalpha=-w dθ+(1-θ)dw，方向须另判，没有无条件沿用负号。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "83476df175073fb77d15338d2aa1b415d836a8efe8402adf5ce1ff8cc10e356e",
+          "passed": true,
+          "basis": "平均消费(1-θ)w在固定w下降，失业者多、纳税者少的解释正确。"
+        }
+      ],
+      "completeArgumentBlockReviews": [
+        {
+          "paragraphWithDisplayedFormula": 1,
+          "statementSHA256": "5889b4641ca80303c0ede6cc715239b3ab1cea1f268ba89b5cd4a54d2c514a82",
+          "passed": true,
+          "basis": [
+            "固定工资与内点概率域先声明；最优政策导数独立核算为1和-w。",
+            "失业概率升高使税率升、单人保障降，固定w下平均消费下降，含义正确。"
+          ]
+        },
+        {
+          "paragraphWithDisplayedFormula": 2,
+          "statementSHA256": "826228f6c5583caca7e9fd97168df7259fc958c579f08aa5d2b79b141e0ba97f",
+          "passed": true,
+          "basis": [
+            "线性政策的有限变化精确为Δt=Δθ、Δalpha=-wΔθ，要求两端都处主域。",
+            "若w也变，正确产品全微分为-w dθ+(1-θ)dw，不能单判保障金下降。"
+          ]
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "ce3fa98b588e1419f2dcb68587f2453937326035b5096fcb300f20f488700727",
+        "passed": true,
+        "basis": "原有提示原字节保留；已逐项核其条件、预算、凹性/比较静态及概率端点与本问正文一致。"
+      },
+      "preservationConclusion": "前两问保留正确候选，不虚构改动；第三问仅新考场版补x>0及固定工资。三问旧完整论证与旧提示未改。"
+    },
+    {
+      "scopeId": "index-2021-micro-4:scope-3",
+      "file": "资料/教学备课/规范答卷逐问审定R3.json",
+      "pointer": "/answers/index-2021-micro-4:scope-3/answerMarkdown",
+      "passed": true,
+      "errors": [],
+      "newValueSHA256": "1c3162e60e1b5f40119cae8929d1e85f1ca17276829291a55e4e8a5420f70fb5",
+      "beforeCandidateValueSHA256": "fe0382c69891e865b18c1eab30249e194f52267839404c80d712095ef9cabb74",
+      "candidateValueIdentical": false,
+      "sectionsInRequiredOrder": [
+        "### 考场版（照这个写）",
+        "### 完整论证（教师核对用，不必照抄）",
+        "### 阅卷提示（非官方，不写入答卷）"
+      ],
+      "sourceConditionsAndOutputsRead": {
+        "givenConditions": [
+          "工人失业概率\\(\\theta\\)，失业后获得失业保障金\\(\\alpha\\)；继续工作则工资为\\((1-t)w\\)。",
+          "\\(t\\)为支付失业保障税率，\\(w\\)为工资；政府平衡预算约束\\(\\theta\\alpha=(1-\\theta)tw\\)；工人效用函数\\(u(x)=\\ln x\\)。"
+        ],
+        "scopeConditions": [
+          "改为u(x)=x^δ，δ∈(0,1)。"
+        ],
+        "completeTask": "若效用函数变为u(x)=x^δ，δ∈(0,1)，(1)、(2)中的结论会变化吗？为什么",
+        "outputKeys": [
+          "index-2021-micro-4:scope-3:o1",
+          "index-2021-micro-4:scope-3:o2",
+          "index-2021-micro-4:scope-3:o3"
+        ]
+      },
+      "sourceConditionsOutputsAndOldSignaturesUntouched": true,
+      "examNonemptyLines": 6,
+      "examChangedLinesFromDependencyCandidate": [
+        1,
+        5
+      ],
+      "completeArgumentRawUnchangedFromDependencyCandidateAndMain": true,
+      "originalReviewHintsRawUnchangedFromDependencyCandidateAndMain": true,
+      "completeArgumentRawSHA256": "dede0ef0b6de961f9cd1ae47d0e8a3dd0c0fd2857c3be2fa269ff6c3a7068e03",
+      "originalReviewHintsRawSHA256": "ee9054757eab86558c0af9aa2c4f5eceaafe697047b3580919b04294e214024e",
+      "formattingChanges": [],
+      "examLineReviews": [
+        {
+          "nonemptyLine": 1,
+          "statementSHA256": "8ed6dbfe73a7fb747320c6a6ca3cdd83f4ac6bf1a95f59347b3cadb1edb27485",
+          "passed": true,
+          "basis": "新增x>0置于幂效用导数之前，0<δ<1给u′>0、u″<0及严格递减边际效用。"
+        },
+        {
+          "nonemptyLine": 2,
+          "statementSHA256": "eda1c562c5a2be4a7719a7b0f861a841afa1f6207fd70ba62bd79349dcfb609b",
+          "passed": true,
+          "basis": "在0<θ<1、w>0主域由原预算得到同一alpha(t)，未在概率端点除以θ。"
+        },
+        {
+          "nonemptyLine": 3,
+          "statementSHA256": "929f674bff51f9412f350105df0f2b7442aadbdbef8ee5ac0826cbfe8b3fbf58",
+          "passed": true,
+          "basis": "一般效用链式法则给H′=(1-θ)w[u′(alpha)-u′((1-t)w)]，边际严格递减使零点等价等消费。"
+        },
+        {
+          "nonemptyLine": 4,
+          "statementSHA256": "fd1948cf665cd287d39bd4dd351b0d625789509cc7e1928a068b3f1dd079f051",
+          "passed": true,
+          "basis": "等消费加预算仍得t*=θ、alpha*=(1-θ)w；严格凹及可行性给唯一全域最优。"
+        },
+        {
+          "nonemptyLine": 5,
+          "statementSHA256": "39139b55b77c4283a31a338702b2fe062abf527b306354c6a2a904db0f7c57c4",
+          "passed": true,
+          "basis": "新增工资固定限定比较静态，政策与dt*/dθ=1、dalpha*/dθ=-w不变的依据是严格凹与可行等消费。"
+        },
+        {
+          "nonemptyLine": 6,
+          "statementSHA256": "cf51313aed6f4aabcab8a91baac63eefc99fa4f6f11dc01d6c23749da58fb329",
+          "passed": true,
+          "basis": "θ=0保障不唯一；θ=1幂效用允许零消费而log不允许，差别明示，消费平滑解释正确。"
+        }
+      ],
+      "completeArgumentBlockReviews": [
+        {
+          "paragraphWithDisplayedFormula": 1,
+          "statementSHA256": "1f37cf8f15b56ee2b82d000747d7a2da9a6bbeced317f75290e8cef1789c0c18",
+          "passed": true,
+          "basis": [
+            "导数只在x>0声明；幂效用0<δ<1可连续延伸到0且仍严格凹，端点无需引用不存在的有限导数。",
+            "预算代入和一般u的链式H′正确，严格递减边际效用给等消费驻点。"
+          ]
+        },
+        {
+          "paragraphWithDisplayedFormula": 2,
+          "statementSHA256": "e26c0a3888a9041a4573b60587340ab08385069ea1c0786c663a5ee67bae4f98",
+          "passed": true,
+          "basis": [
+            "预算固定平均消费(1-θ)w；幂函数严格凹的Jensen不等式覆盖全部非负可行消费。",
+            "0<θ<1时等号仅等消费，联预算得同一唯一政策；固定工资下比较静态沿用原线性公式。"
+          ]
+        },
+        {
+          "paragraphWithDisplayedFormula": 3,
+          "statementSHA256": "ae6582605405bf03d14e156bc83470c2427527f220ae0b21168eeab0e94ea290",
+          "passed": true,
+          "basis": [
+            "不以任意单调变换保持期望效用排序作理由；采用严格凹、固定均值和可达等消费的正确理由。",
+            "θ=0 t=0且保障不唯一；θ=1 alpha=0且u(0)=0，任意可行t不影响发生状态，与log非法零消费端点区别正确。"
+          ]
+        }
+      ],
+      "reviewHintReview": {
+        "statementSHA256": "ee9054757eab86558c0af9aa2c4f5eceaafe697047b3580919b04294e214024e",
+        "passed": true,
+        "basis": "原有提示原字节保留；已逐项核其条件、预算、凹性/比较静态及概率端点与本问正文一致。"
+      },
+      "preservationConclusion": "前两问保留正确候选，不虚构改动；第三问仅新考场版补x>0及固定工资。三问旧完整论证与旧提示未改。"
+    }
+  ],
+  "independentNumericalCrossCheck": {
+    "passed": true,
+    "method": "标准库Fraction精确核预算、固定均值与Δθ=1/100的固定工资有限变化；直接将预算代入原log/幂效用目标，独立搜索k/1000，k=1..999。",
+    "cases": [
+      {
+        "theta": "1/10",
+        "w": "10",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "1/10",
+        "alphaStar": "9",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "1/10",
+        "alphaStar": "9",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "1/10",
+        "alphaStar": "9",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "1/10",
+        "alphaStar": "9",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "100",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "1/10",
+        "alphaStar": "90",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "1/10",
+        "alphaStar": "90",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "1/10",
+        "alphaStar": "90",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/10",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "1/10",
+        "alphaStar": "90",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "10",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "1/4",
+        "alphaStar": "15/2",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "1/4",
+        "alphaStar": "15/2",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "1/4",
+        "alphaStar": "15/2",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "1/4",
+        "alphaStar": "15/2",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "100",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "1/4",
+        "alphaStar": "75",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "1/4",
+        "alphaStar": "75",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "1/4",
+        "alphaStar": "75",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/4",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "1/4",
+        "alphaStar": "75",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "10",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "1/2",
+        "alphaStar": "5",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "1/2",
+        "alphaStar": "5",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "1/2",
+        "alphaStar": "5",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "1/2",
+        "alphaStar": "5",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "100",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "1/2",
+        "alphaStar": "50",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "1/2",
+        "alphaStar": "50",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "1/2",
+        "alphaStar": "50",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "1/2",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "1/2",
+        "alphaStar": "50",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "10",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "9/10",
+        "alphaStar": "1",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "9/10",
+        "alphaStar": "1",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "9/10",
+        "alphaStar": "1",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "10",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "9/10",
+        "alphaStar": "1",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "100",
+        "utility": "log",
+        "delta": null,
+        "taxStar": "9/10",
+        "alphaStar": "10",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.25,
+        "taxStar": "9/10",
+        "alphaStar": "10",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.5,
+        "taxStar": "9/10",
+        "alphaStar": "10",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      },
+      {
+        "theta": "9/10",
+        "w": "100",
+        "utility": "power",
+        "delta": 0.75,
+        "taxStar": "9/10",
+        "alphaStar": "10",
+        "budgetAndFixedMeanExact": true,
+        "fixedWageFiniteChangeDeltaTheta": "1/100",
+        "finiteChangeExact": true,
+        "maximumUtilityExcessOn999PointGrid": 0.0,
+        "passed": true
+      }
+    ],
+    "maximumGridExcessAcross32Cases": 0.0,
+    "objectiveFloatTolerance": "1e-11",
+    "limits": "32组有限网格与有理数代回仅辅助；不授全域最优。全域唯一性来自已逐行审查的严格凹驻点和固定均值Jensen取等证明，概率端点另核。"
+  },
+  "evidenceBindings": [
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段5-失业保障三问/三问候选核定.json",
+      "sha256": "ec29fc86f625fe038663403ecf3e50bea9d37a53e79ed986efc8a4ed20e52b48"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段5-失业保障三问/逐字段保真依据.json",
+      "sha256": "504d69fb3ab8680d5f1d653675e3d13f962086442e7ac7ab484478feb0b7be62"
+    },
+    {
+      "file": "方案/系统维护/20261114-第13轮提分/批次4/小段5-失业保障三问/预算最优与比较静态核算.json",
+      "sha256": "a19f11fb597be244095285c6848aeba7be4dc53f51a204786a1fe84a593f80c7"
+    }
+  ]
+}
