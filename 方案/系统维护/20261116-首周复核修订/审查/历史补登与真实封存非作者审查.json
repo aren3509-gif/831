@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "independent_review：非作者代码与原件实审",
+  "errors": [],
+  "scope": "第1项五份历史原稿补登与第2项原close真实时间封存脚本",
+  "reviewedHashes": {
+    "方案/课堂执行/第1天历史原稿补登.py": "b2c56e2f0e92335f28a49ec72374140c1f3e52167838e30dad2bb9cb6e5c7154",
+    "方案/系统维护/20261116-首周复核修订/历史补登清单.json": "7ce05e92170eb83989c542239ef46fb247245e583d118f7c5d7a5fc195c977da",
+    "方案/系统维护/20261116-首周复核修订/按真实结束封存第1天.py": "faf8e1704bf6f0a487abac83c51576d7c10f7d96930400d7571c013336b93cf9",
+    "方案/系统维护/20261116-首周复核修订/证据原件/补登前正式运行账.json": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81"
+  },
+  "methods": [
+    "实读五份原稿；view_image实际核读A3/B1原图，对照D1课堂时序和原11个已存讲解/核答阶段",
+    "实际执行transform纯函数，原freeze_trusted_learning_draft及check_final_frozen_submission/check_bound_learning_draft均核五稿",
+    "独立比对68→63，仅移除五个真实WRITE缺口；五ASSESSMENT身份仍保留，未授精确全输出核答或正确/独立/保持",
+    "逐键比对原occupiedClock、daySpentNet/OccupiedMinutes、stageSpentNetMinutes、stageTimingEvidence、checkpoint、formalResults、authorization、ordinaryBudgetReviews、normalTimeDebt不变；原11阶段及A1 attempt逐值不变",
+    "重复transform原账限制实测拒绝；读代码确认整轮准入前后重核、来源冻结、原atomic_runtime_update锁/CAS",
+    "实审封存脚本原clock-close-day、最后可信结束时间2026-11-11T14:36:40.866723Z，63pending原样、nextStartB2跟写；隔离副本实际调用原validate_close与close_occupied_day，新增0分钟、原观察前缀和暂停原样",
+    "修复后exact封存脚本main在临时根实际执行原commit_trusted_recovery(clock-close-day)，原锁/CAS/validate_close/close全部运行；只有整轮静态准入检查作明确测试桩，正式账字节未改；63欠项、0新增分钟、335.50174681666664总占用、day1和原观察前缀全部读回通过"
+  ],
+  "resolvedFindings": [
+    "A3原核答区间17:56—18:02曾误表单点checkedAt，已改为existingCheckTimeEvidence区间，未更改原事实",
+    "外层日结回执含条件深化展示额外键，不可作为原validate_close严格回执；脚本改原build形成dayReceipt并另核wrapped pending相同且活跃/条件深化为空，exact main隔离运行通过"
+  ],
+  "limitations": [
+    "纯函数及隔离协议检查未写正式运行账，主控须在当前静态准入完成后执行真实事务并读回",
+    "本审查不代Claude对规则/摘要的复核，不登记复核通过"
+  ],
+  "historyReconciliationPassed": true
+}

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "patchSHA256": "87461f11dec7017d550909a2cbf782c4c5b37bf5ee6d96c351a8665fc400d2ba",
+  "scope": "只审已完成三组独审源的精确机械封装；8目标和唯一版本actualCheck指针，运行事实不入patch",
+  "reviewedHashes": {
+    "方案/系统维护/20261116-首周复核修订/候选/01-规则与接续接线.json": "87461f11dec7017d550909a2cbf782c4c5b37bf5ee6d96c351a8665fc400d2ba",
+    "方案/系统维护/20261116-首周复核修订/候选/精确静态候选清单.json": "ca8df99b48d85a395b5763c5099fd676299760ace1fc46d0ba748bb43b05a480"
+  },
+  "methods": [
+    "逐write的UTF8字节等于已审candidate after；逐JSON set从精确HEAD before应用后结构等于已审after，无多余叶改动",
+    "8目标afterSHA逐个等于三份已完成非作者实审SHA，beforeSHA逐个等于baseCommit git show",
+    "仅额外修改当前版本maintenanceRound.actualCheck指向本轮装后核验，不改其他版本或正式状态字段",
+    "当前正式运行账仍为原SHA，不在patch操作目标；未执行arm/admit/写回"
+  ],
+  "reviewRefs": [
+    "历史补登与真实封存非作者审查.json",
+    "课程日接续可信接线非作者审查.json",
+    "规则摘要与历史迁移非作者审查.json"
+  ],
+  "limitations": [
+    "本结论不替代原一键实际执行、准入、正式运行事务和新检出读回",
+    "本结论不代Claude规则摘要复核"
+  ]
+}

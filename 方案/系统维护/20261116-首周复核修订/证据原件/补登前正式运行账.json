@@ -1,0 +1,577 @@
+{
+  "activeAttempts": {
+    "R5-FIRST:A1#WRITE": {
+      "activityId": "TOOL:T02.base:budget",
+      "actualStartAnchor": {
+        "atUTC": "2026-11-11T07:49:37.282090+00:00",
+        "attemptId": "WRITE:4460b80c29594e1eb1bb061f261915ce",
+        "clockFactSHA256": "824b39f5f13ddb1a9353e78f1c9d7c0fd188048b911ef122d80d1421f8d36056",
+        "day": 1,
+        "sequence": 1
+      },
+      "actualUsedMinutes": 7.27089115,
+      "attemptId": "WRITE:4460b80c29594e1eb1bb061f261915ce",
+      "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+      "startedEvidence": {
+        "actualSourceInspection": "首课逐轮发送投影 rounds/0/studentPrompt 原文照发",
+        "observedStart": "2026-11-11T07:49:43.746531+00:00",
+        "sourceMessageId": "Claude会话 15:48 学生“发吧”后发出A1净题"
+      },
+      "timingObservations": [
+        {
+          "actualNetMinutes": 7.27089115,
+          "actualTimerEvidence": "发题 2026-11-11T07:49:43.746531+00:00 至学生消息 2026-11-11T15:57:00+08:00",
+          "actualWorkEvidence": "学生作答原稿 手机课堂记录/D1-A1最终稿原文.txt",
+          "attemptId": "WRITE:4460b80c29594e1eb1bb061f261915ce",
+          "observationId": "OBS:056fd792891f4f27aca6526d15bee14e"
+        }
+      ],
+      "writeCloseEvidence": {
+        "activityId": "TOOL:T02.base:budget",
+        "actualSnapshotEvidence": "手机课堂记录/D1-A1最终稿原文.txt 学生消息2026-11-11T15:57:00+08:00",
+        "draftVersionId": "DRAFT:d400fd97ab364ddc99e7bace636ea383",
+        "helpLevel": "none",
+        "lastCorrectLine": "见日结逐输出核答",
+        "stageId": "R5-FIRST:A1#WRITE",
+        "teacherInputCorrection": "教师输入更正（同分钟）：学生已交最终稿，②漏判与①漏答属最终稿遗漏，不是待续写动作；原误填见手机课堂记录/D1课堂时序.md",
+        "unfinishedActions": "",
+        "usedNetMinutes": 7.27089115
+      },
+      "writeClosed": true,
+      "writeStageId": "R5-FIRST:A1#WRITE"
+    }
+  },
+  "actualNetMinutes": null,
+  "authorization": {
+    "explicitFormalStart": true,
+    "grantedAfterUpgrade": true,
+    "liveMessageRef": "Claude手机会话 session_019wV6krbx8oHNStMePtqqoF；用户消息2026-11-11 15:31北京时间，原文“正式开课”",
+    "sourceUserMessage": "正式开课"
+  },
+  "checkpoint": {
+    "activityId": "TOOL:T02.base:budget",
+    "actualSnapshotEvidence": "手机课堂记录/D1-A1最终稿原文.txt 学生消息2026-11-11T15:57:00+08:00",
+    "draftVersionId": "DRAFT:d400fd97ab364ddc99e7bace636ea383",
+    "helpLevel": "none",
+    "lastCorrectLine": "见日结逐输出核答",
+    "stageId": "R5-FIRST:A1#WRITE",
+    "teacherInputCorrection": "教师输入更正（同分钟）：学生已交最终稿，②漏判与①漏答属最终稿遗漏，不是待续写动作；原误填见手机课堂记录/D1课堂时序.md",
+    "unfinishedActions": "",
+    "usedNetMinutes": 7.27089115
+  },
+  "completeBaselines": {},
+  "completeTaskBaselines": {},
+  "completedStages": {
+    "R5-FIRST:A1#CHECK": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "A1核答15:58当面逐输出完成：o2o3对；o1部分（选择量误为x−1、U未答）；o4第二买法漏答；o5对；o6只给数字例；o7式子在③中给出。随后16:02—16:08答学生四个读题追问。结果：受助后完成首轮，非独立通过",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:4e8ea77d4fe940e1acbafa9c178189ae",
+        "observedAtUTC": "2026-11-11T08:16:01.577176+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:A1#TEACH": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "A1讲解15:32发出，15:34—15:47按学生反馈两次重排并答四个问题（零头购买、只要未说整份、限制条件、多买的钱），15:48学生回“发吧”",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:c7b15594b89c40ed8bad83f8b8836f54",
+        "observedAtUTC": "2026-11-11T07:49:37.282090+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:A2#ROUND": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "A2跟写17:21交（②③对，①漏两种都买前提），17:22当面反馈",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:d570a2fb6f784856bd59c280755cf69d",
+        "observedAtUTC": "2026-11-11T09:23:58.092010+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:A2#ROUND#EXPLAIN": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "A2讲解17:08发出",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:6344e77097874843bb4f196dfb8663cc",
+        "observedAtUTC": "2026-11-11T09:23:57.744842+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:A3#ROUND": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "A3跟写17:55照片交（四项交齐，单位“份/杯”与“不超过10”主语两处小问题），17:56—18:02核答并发规范答卷、同类框架、复盘",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:513a535c635546c5bee36d8304117b75",
+        "observedAtUTC": "2026-11-11T10:03:56.103870+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:A3#ROUND#EXPLAIN": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "A3讲解17:24发，17:32—17:37按表达反馈重发三次，17:43—17:48答“10从哪来”并补发图",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:e9eeff180c64438fa0371dfe16ba630d",
+        "observedAtUTC": "2026-11-11T10:03:53.696164+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:B1#ROUND": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "B1跟写18:39照片交，三项全对、单位答“都是钱、题未指定币种”正确，18:40当面反馈",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:edf9723c0df14625816a17d3bffc2169",
+        "observedAtUTC": "2026-11-11T10:41:34.898101+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:B1#ROUND#EXPLAIN": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "B1讲解18:33发",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:6a961f0ccbb7476ab439b80d860e2a72",
+        "observedAtUTC": "2026-11-11T10:39:32.251183+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "R5-FIRST:B2#ROUND#EXPLAIN": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "19:25 新会话按用户定型结构发两商品规范答案（两数不等式版）+三商品题目/思路/第1-3步（加权AM-GM与比较链）；见D1课堂时序19:17-19:25",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:25b952d6e38946c882505145a8b7e743",
+        "observedAtUTC": "2026-11-11T11:21:44.178098+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "TOOL:T08.base:powers#CURRENT-COMPLETE": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "T08跟写17:04交（三问全对，可看讲解，未写过程），17:05当面反馈并补过程行",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:90d421c18e6747c69fd53f3bf21b9eb1",
+        "observedAtUTC": "2026-11-11T09:07:21.953743+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    },
+    "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH": {
+      "actualCompletionDay": 1,
+      "actualEvidence": {
+        "evidence": "T08讲解16:16发，16:19按横线分式重发，16:21—16:22答8^(2/3)疑问",
+        "log": "手机课堂记录/D1课堂时序.md",
+        "observationId": "OBS:b40d27618a874eafbf11306f59913d6c",
+        "observedAtUTC": "2026-11-11T08:22:38.419333+00:00",
+        "purpose": "teach-demonstrate-delivered",
+        "wiring": "mobile-manual-teach-complete-v1"
+      },
+      "complete": true,
+      "formal": true
+    }
+  },
+  "continuationReviews": {},
+  "continuations": {},
+  "currentStageId": "R5-FIRST:A1#WRITE",
+  "day": 1,
+  "daySpentNetMinutes": {
+    "1": 7.27089115
+  },
+  "daySpentOccupiedMinutes": {
+    "1": 335.50174681666664
+  },
+  "deliveryRoundChecks": {},
+  "exposureRecords": [],
+  "formalEndDate": null,
+  "formalResults": [],
+  "formalStartDate": "2026-11-11",
+  "formalStarted": true,
+  "frozenDrafts": {},
+  "identity": "真实正式课堂运行空容器；隔离演练不写入",
+  "meaning": "空集合仅表示无正式记录；不否认既有课前接触史，未见身份仍须查trialHistoryRefs和原消息",
+  "normalTimeDebt": [],
+  "normalTimeDebtHistory": [
+    {
+      "debt": {
+        "actualDaySpentMinutes": 24.820634766666668,
+        "actualSnapshotEvidence": "手机课堂记录/D1-A1最终稿原文.txt 学生消息2026-11-11T15:57:00+08:00",
+        "actualUsedMinutes": 7.27089115,
+        "attemptId": "WRITE:4460b80c29594e1eb1bb061f261915ce",
+        "bookedMinutes": 7,
+        "day": 1,
+        "observationId": "OBS:056fd792891f4f27aca6526d15bee14e",
+        "status": "unsettled",
+        "writeStageId": "R5-FIRST:A1#WRITE"
+      },
+      "settlementReviewId": "REVIEW:f59147a022734d188b4f5a12c1a28ee8"
+    }
+  ],
+  "occupiedClock": {
+    "day": 1,
+    "lastObservedAtUTC": "2026-11-11T14:36:40.866723+00:00",
+    "observations": [
+      {
+        "elapsedMinutes": 17.442002933333335,
+        "evidence": "讲解阶段R5-FIRST:A1#TEACH：A1讲解15:32发出，15:34—15:47按学生反馈两次重排并答四个问题（零头购买、只要未说整份、限制条件、多买的钱），15:48学生回“发吧”",
+        "factSHA256": "824b39f5f13ddb1a9353e78f1c9d7c0fd188048b911ef122d80d1421f8d36056",
+        "fromUTC": "2026-11-11T07:32:10.761914+00:00",
+        "observationId": "OBS:c7b15594b89c40ed8bad83f8b8836f54",
+        "phase": "work",
+        "sequence": 1,
+        "toUTC": "2026-11-11T07:49:37.282090+00:00"
+      },
+      {
+        "elapsedMinutes": 7.378631833333333,
+        "evidence": "R5-FIRST:A1 作答：发题至学生提交消息",
+        "factSHA256": "5725c297d52683cc6caa614a779576ac71e3e32e300eb130354afa33e8fdf021",
+        "fromUTC": "2026-11-11T07:49:37.282090+00:00",
+        "observationId": "OBS:056fd792891f4f27aca6526d15bee14e",
+        "phase": "work",
+        "sequence": 2,
+        "toUTC": "2026-11-11T07:57:00+00:00"
+      },
+      {
+        "elapsedMinutes": 19.026286266666666,
+        "evidence": "讲解阶段R5-FIRST:A1#CHECK：A1核答15:58当面逐输出完成：o2o3对；o1部分（选择量误为x−1、U未答）；o4第二买法漏答；o5对；o6只给数字例；o7式子在③中给出。随后16:02—16:08答学生四个读题追问。结果：受助后完成首轮，非独立通过",
+        "factSHA256": "f3fcf24f9e14b2bdb897b3f4fb96d700b4c8c707b548e69a82b78057fd4c2478",
+        "fromUTC": "2026-11-11T07:57:00+00:00",
+        "observationId": "OBS:4e8ea77d4fe940e1acbafa9c178189ae",
+        "phase": "work",
+        "sequence": 3,
+        "toUTC": "2026-11-11T08:16:01.577176+00:00"
+      },
+      {
+        "elapsedMinutes": 6.61403595,
+        "evidence": "讲解阶段TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH：T08讲解16:16发，16:19按横线分式重发，16:21—16:22答8^(2/3)疑问",
+        "factSHA256": "c785ae36de4e970bc5b12cc3587f2a18845057228d26d04458981317a23d1022",
+        "fromUTC": "2026-11-11T08:16:01.577176+00:00",
+        "observationId": "OBS:b40d27618a874eafbf11306f59913d6c",
+        "phase": "work",
+        "sequence": 4,
+        "toUTC": "2026-11-11T08:22:38.419333+00:00"
+      },
+      {
+        "elapsedMinutes": 5.359677783333334,
+        "evidence": {
+          "review": {
+            "actualSourceInspection": "17:06用户补述发题后去吃饭；17:06又说“我也不知道多久，你就扣掉35分钟吧”。按用户指定扣35分：离开区间取16:28—17:03（用户估计，非实测）",
+            "pausePurpose": "user-left-class-for-unrelated-business",
+            "quotedEvidence": "我吃饭去了",
+            "sourceMessageId": "MSG:2026-11-11T17:06:00+08:00#a"
+          },
+          "userMessage": {
+            "messageId": "MSG:2026-11-11T17:06:00+08:00#a",
+            "text": "我吃饭去了"
+          }
+        },
+        "factSHA256": "bc39dfc123091c12bd35c5aaeb9513cfac51cd004814223a858409d7c7140c49",
+        "fromUTC": "2026-11-11T08:22:38.419333+00:00",
+        "observationId": "OBS:2bb73ac222864a72bb99a3e0bac22562",
+        "phase": "work",
+        "sequence": 5,
+        "toUTC": "2026-11-11T08:28:00+00:00"
+      },
+      {
+        "elapsedMinutes": 4.0,
+        "evidence": "17:03—17:07 交跟写、核答反馈、确认离开时长",
+        "factSHA256": "07c4efafaaa19ca337ae5423a56c1ef7e8e9f52cf5730b29f3d85adb4b6d790f",
+        "fromUTC": "2026-11-11T09:03:00+00:00",
+        "observationId": "OBS:3167c62a88ea415ba1f9645b60aa5252",
+        "phase": "work",
+        "sequence": 7,
+        "toUTC": "2026-11-11T09:07:00+00:00"
+      },
+      {
+        "elapsedMinutes": 0.36589571666666665,
+        "evidence": "讲解阶段TOOL:T08.base:powers#CURRENT-COMPLETE：T08跟写17:04交（三问全对，可看讲解，未写过程），17:05当面反馈并补过程行",
+        "factSHA256": "a9f22c23a24c2ee1bfe97b51a8ee82daabc174353ee8b1e1d914bb47672fa33d",
+        "fromUTC": "2026-11-11T09:07:00+00:00",
+        "observationId": "OBS:90d421c18e6747c69fd53f3bf21b9eb1",
+        "phase": "work",
+        "sequence": 8,
+        "toUTC": "2026-11-11T09:07:21.953743+00:00"
+      },
+      {
+        "elapsedMinutes": 16.596518316666668,
+        "evidence": "讲解阶段R5-FIRST:A2#ROUND#EXPLAIN：A2讲解17:08发出",
+        "factSHA256": "d3163898ffce7ab3c24fd5993459bae770030e59303d030c1823f2be8fe27935",
+        "fromUTC": "2026-11-11T09:07:21.953743+00:00",
+        "observationId": "OBS:6344e77097874843bb4f196dfb8663cc",
+        "phase": "work",
+        "sequence": 9,
+        "toUTC": "2026-11-11T09:23:57.744842+00:00"
+      },
+      {
+        "elapsedMinutes": 0.005786133333333333,
+        "evidence": "讲解阶段R5-FIRST:A2#ROUND：A2跟写17:21交（②③对，①漏两种都买前提），17:22当面反馈",
+        "factSHA256": "5bc4c713cac0a2190761da8cab80820c0ba48439e037589612dac0e8350fd29c",
+        "fromUTC": "2026-11-11T09:23:57.744842+00:00",
+        "observationId": "OBS:d570a2fb6f784856bd59c280755cf69d",
+        "phase": "work",
+        "sequence": 10,
+        "toUTC": "2026-11-11T09:23:58.092010+00:00"
+      },
+      {
+        "elapsedMinutes": 39.926735900000004,
+        "evidence": "讲解阶段R5-FIRST:A3#ROUND#EXPLAIN：A3讲解17:24发，17:32—17:37按表达反馈重发三次，17:43—17:48答“10从哪来”并补发图",
+        "factSHA256": "5b638467734692fdb3e265d334c13ac1cddfb0ae8b95527dc607043e42b008f6",
+        "fromUTC": "2026-11-11T09:23:58.092010+00:00",
+        "observationId": "OBS:e9eeff180c64438fa0371dfe16ba630d",
+        "phase": "work",
+        "sequence": 11,
+        "toUTC": "2026-11-11T10:03:53.696164+00:00"
+      },
+      {
+        "elapsedMinutes": 0.04012843333333334,
+        "evidence": "讲解阶段R5-FIRST:A3#ROUND：A3跟写17:55照片交（四项交齐，单位“份/杯”与“不超过10”主语两处小问题），17:56—18:02核答并发规范答卷、同类框架、复盘",
+        "factSHA256": "74a22abf116678a549907bffa6d2ebfee62220f7ec8151aed47a9a3eaeb2396c",
+        "fromUTC": "2026-11-11T10:03:53.696164+00:00",
+        "observationId": "OBS:513a535c635546c5bee36d8304117b75",
+        "phase": "work",
+        "sequence": 12,
+        "toUTC": "2026-11-11T10:03:56.103870+00:00"
+      },
+      {
+        "elapsedMinutes": 23.049912083333332,
+        "evidence": "18:03学生同意短休5分钟，18:26回“回来了，但是我好困”；未说明离开做别的事，全部计入",
+        "factSHA256": "60d967fd671b16b16ce7b71928b64ee7b59c68fdbd006e8f096f8d48bb5a639b",
+        "fromUTC": "2026-11-11T10:03:56.103870+00:00",
+        "observationId": "OBS:80975aabd4ab4c70b9b182c837119397",
+        "phase": "rest",
+        "sequence": 13,
+        "toUTC": "2026-11-11T10:26:59.098595+00:00"
+      },
+      {
+        "elapsedMinutes": 12.552543133333334,
+        "evidence": "讲解阶段R5-FIRST:B1#ROUND#EXPLAIN：B1讲解18:33发",
+        "factSHA256": "b292e9703958189b70903af0b0d25dba3e7f8758147ab2975435f0d4fc33473f",
+        "fromUTC": "2026-11-11T10:26:59.098595+00:00",
+        "observationId": "OBS:6a961f0ccbb7476ab439b80d860e2a72",
+        "phase": "work",
+        "sequence": 14,
+        "toUTC": "2026-11-11T10:39:32.251183+00:00"
+      },
+      {
+        "elapsedMinutes": 2.0441153,
+        "evidence": "讲解阶段R5-FIRST:B1#ROUND：B1跟写18:39照片交，三项全对、单位答“都是钱、题未指定币种”正确，18:40当面反馈",
+        "factSHA256": "816f4f1c56e8f25831415a8074416ffa3842e13c3e8cc23a6e918d9cab3fddc7",
+        "fromUTC": "2026-11-11T10:39:32.251183+00:00",
+        "observationId": "OBS:edf9723c0df14625816a17d3bffc2169",
+        "phase": "work",
+        "sequence": 15,
+        "toUTC": "2026-11-11T10:41:34.898101+00:00"
+      },
+      {
+        "elapsedMinutes": 40.15466661666667,
+        "evidence": "讲解阶段R5-FIRST:B2#ROUND#EXPLAIN：19:25 新会话按用户定型结构发两商品规范答案（两数不等式版）+三商品题目/思路/第1-3步（加权AM-GM与比较链）；见D1课堂时序19:17-19:25",
+        "factSHA256": "2806deb64b4fcd99712a051a7062eb60e440ed5684bc0fe869d56dd1b5d0f66f",
+        "fromUTC": "2026-11-11T10:41:34.898101+00:00",
+        "observationId": "OBS:25b952d6e38946c882505145a8b7e743",
+        "phase": "work",
+        "sequence": 16,
+        "toUTC": "2026-11-11T11:21:44.178098+00:00"
+      },
+      {
+        "elapsedMinutes": 4.263698366666667,
+        "evidence": {
+          "review": {
+            "actualSourceInspection": "19:26用户明说暂停离开休息（太困），按用户约定⑩“离开前说一声，暂停才不计时”停表；19:21:44—19:26为发考场版答卷与跟写等待，计入占用。",
+            "pausePurpose": "user-left-class-for-unrelated-business",
+            "quotedEvidence": "先暂停，我休息一下",
+            "sourceMessageId": "MSG:2026-11-11T19:26:00+08:00#a"
+          },
+          "userMessage": {
+            "messageId": "MSG:2026-11-11T19:26:00+08:00#a",
+            "text": "先暂停，我休息一下，我太困了"
+          }
+        },
+        "factSHA256": "61994fd2accce3f31012b03022da94691f85069d2e24296e49817175ec3bf80d",
+        "fromUTC": "2026-11-11T11:21:44.178098+00:00",
+        "observationId": "OBS:5f914d794cf44e4d83aa565622bad58c",
+        "phase": "work",
+        "sequence": 17,
+        "toUTC": "2026-11-11T11:26:00+00:00"
+      },
+      {
+        "elapsedMinutes": 136.68111205,
+        "evidence": "20:20回课至日结：两商品重讲与答卷/思路定型、①②③复习段、讲课框架共建、④上半段讲解（B2讲解重发）、方法讨论（见D1课堂时序20:20—22:33）；22:01学生明确继续，超时照实记",
+        "factSHA256": "5ed451b2522f4f3b381a87ff03aff1c2eac6097a3e89665ac77975d3018cde77",
+        "fromUTC": "2026-11-11T12:20:00+00:00",
+        "observationId": "OBS:7c8ef85b5e794f64979f90e6170a9519",
+        "phase": "work",
+        "sequence": 19,
+        "toUTC": "2026-11-11T14:36:40.866723+00:00"
+      }
+    ],
+    "occupiedMinutes": 335.50174681666664,
+    "overrunMinutes": 35.50174681666664,
+    "pauseIntervals": [
+      {
+        "factSHA256": "98144e503e8434449b03582c7db86a36880149b295494cd6dba33fd3722cceb6",
+        "fromUTC": "2026-11-11T08:28:00+00:00",
+        "resumeEvidence": "用户17:04交跟写稿，按用户指定扣35分，回到课堂取17:03",
+        "review": {
+          "actualSourceInspection": "17:06用户补述发题后去吃饭；17:06又说“我也不知道多久，你就扣掉35分钟吧”。按用户指定扣35分：离开区间取16:28—17:03（用户估计，非实测）",
+          "pausePurpose": "user-left-class-for-unrelated-business",
+          "quotedEvidence": "我吃饭去了",
+          "sourceMessageId": "MSG:2026-11-11T17:06:00+08:00#a"
+        },
+        "sequence": 6,
+        "toUTC": "2026-11-11T09:03:00+00:00",
+        "userMessage": {
+          "messageId": "MSG:2026-11-11T17:06:00+08:00#a",
+          "text": "我吃饭去了"
+        }
+      },
+      {
+        "factSHA256": "08f1a87f5646c3d3f4663dee916e6b88ecd522de66d542462be6febf4c8f7f53",
+        "fromUTC": "2026-11-11T11:26:00+00:00",
+        "resumeEvidence": "20:20用户发“继续”回到课堂（实时消息）",
+        "review": {
+          "actualSourceInspection": "19:26用户明说暂停离开休息（太困），按用户约定⑩“离开前说一声，暂停才不计时”停表；19:21:44—19:26为发考场版答卷与跟写等待，计入占用。",
+          "pausePurpose": "user-left-class-for-unrelated-business",
+          "quotedEvidence": "先暂停，我休息一下",
+          "sourceMessageId": "MSG:2026-11-11T19:26:00+08:00#a"
+        },
+        "sequence": 18,
+        "toUTC": "2026-11-11T12:20:00+00:00",
+        "userMessage": {
+          "messageId": "MSG:2026-11-11T19:26:00+08:00#a",
+          "text": "先暂停，我休息一下，我太困了"
+        }
+      }
+    ],
+    "paused": false,
+    "sequence": 19,
+    "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "startEvidence": "第1日开场：用户实时发送“正式开课”后，Claude端教师于本次运行时刻开始当天开场与总占用计时",
+    "startedAtUTC": "2026-11-11T07:32:10.761914+00:00",
+    "version": 1
+  },
+  "ordinaryBudgetAllocations": {
+    "REVIEW:f59147a022734d188b4f5a12c1a28ee8": {
+      "review": {
+        "actualProblemEvidence": "真实作答7.27分超登记0.27分",
+        "allocations": [
+          {
+            "additionalMinutes": 0.27089114999999975,
+            "concreteWork": "A1净题学生真实作答超出登记7分钟的已发生部分",
+            "stageId": "R5-FIRST:A1#WRITE"
+          }
+        ],
+        "alreadyIncurredMinutes": 0.27089114999999975,
+        "budgetSlotId": "R5:DAY:01:REPAIR",
+        "day": 1,
+        "debtSHA256": "79875346688254d8f02ecb13a183dee663a09ea8369fc73567319fdbf8bb76dc",
+        "downstreamAndRestReview": "超出量小，从当日公共池付；后续活动与短休不压缩",
+        "remainingWorkMinutes": 0,
+        "reviewId": "REVIEW:f59147a022734d188b4f5a12c1a28ee8",
+        "reviewerEvidence": "Claude教师按真实时钟核对",
+        "runtimeRecoveryRevision": 5,
+        "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+        "wiring": "mobile-manual-review-v1"
+      },
+      "reviewSHA256": "9cc481d372eadc82625191d395aeb436aef20a9a11ea94c9bdafb9c3ff75923e"
+    }
+  },
+  "ordinaryBudgetReviews": {
+    "REVIEW:f59147a022734d188b4f5a12c1a28ee8": {
+      "actualProblemEvidence": "真实作答7.27分超登记0.27分",
+      "allocations": [
+        {
+          "additionalMinutes": 0.27089114999999975,
+          "concreteWork": "A1净题学生真实作答超出登记7分钟的已发生部分",
+          "stageId": "R5-FIRST:A1#WRITE"
+        }
+      ],
+      "alreadyIncurredMinutes": 0.27089114999999975,
+      "budgetSlotId": "R5:DAY:01:REPAIR",
+      "day": 1,
+      "debtSHA256": "79875346688254d8f02ecb13a183dee663a09ea8369fc73567319fdbf8bb76dc",
+      "downstreamAndRestReview": "超出量小，从当日公共池付；后续活动与短休不压缩",
+      "remainingWorkMinutes": 0,
+      "reviewId": "REVIEW:f59147a022734d188b4f5a12c1a28ee8",
+      "reviewerEvidence": "Claude教师按真实时钟核对",
+      "runtimeRecoveryRevision": 5,
+      "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+      "wiring": "mobile-manual-review-v1"
+    }
+  },
+  "recoveredStageReadiness": {},
+  "recoveryActiveExecution": null,
+  "recoveryFailures": {},
+  "recoveryRevision": 23,
+  "remainingNetMinutes": 0,
+  "remainingNetMinutesMeaning": "legacy-key-mirrors-remaining-occupied-minutes-not-net-capacity",
+  "remainingOccupiedMinutes": 0,
+  "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+  "stageSpentNetMinutes": {
+    "R5-FIRST:A1#WRITE": 7.27089115
+  },
+  "stageTimingEvidence": {
+    "R5-FIRST:A1#WRITE": [
+      {
+        "actualNetMinutes": 7.27089115,
+        "actualTimerEvidence": "发题 2026-11-11T07:49:43.746531+00:00 至学生消息 2026-11-11T15:57:00+08:00",
+        "actualWorkEvidence": "学生作答原稿 手机课堂记录/D1-A1最终稿原文.txt",
+        "attemptId": "WRITE:4460b80c29594e1eb1bb061f261915ce",
+        "observationId": "OBS:056fd792891f4f27aca6526d15bee14e"
+      }
+    ]
+  },
+  "startedStages": [
+    "R5-FIRST:A1#TEACH",
+    "R5-FIRST:A1#WRITE",
+    "R5-FIRST:A1#CHECK",
+    "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH",
+    "TOOL:T08.base:powers#CURRENT-COMPLETE",
+    "R5-FIRST:A2#ROUND#EXPLAIN",
+    "R5-FIRST:A2#ROUND",
+    "R5-FIRST:A3#ROUND#EXPLAIN",
+    "R5-FIRST:A3#ROUND",
+    "R5-FIRST:B1#ROUND#EXPLAIN",
+    "R5-FIRST:B1#ROUND",
+    "R5-FIRST:B2#ROUND#EXPLAIN"
+  ],
+  "timeBasis": "occupied-wall-clock-v1",
+  "trialHistoryRefs": [
+    "学习记录/试学_未计入正式天数/20261105-06_本会话课前试教.json",
+    "学习记录/试学_未计入正式天数/完整卡点表小范围试教.json"
+  ]
+}

@@ -1,6 +1,7 @@
 """从真实快照整理结课引用；不核答、不授成果、不代教师确认未完。"""
 import copy
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -294,3 +295,9 @@ def install(api):
     rt.close_occupied_day = close
     rt._r11_day_receipt_installed = True
     api['read_r11_day_receipt'] = read_receipt
+    # 同课程日续课的新增可信事务；不改原回执与close校验逻辑。
+    spec = importlib.util.spec_from_file_location('course_day_continuation',
+        Path(__file__).with_name('课程日接续可信接线.py'))
+    continuation = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(continuation)
+    continuation.install(api)

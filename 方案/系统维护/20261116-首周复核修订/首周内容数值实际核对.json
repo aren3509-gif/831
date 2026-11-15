@@ -1,0 +1,133 @@
+{
+  "scope": "作者实际独算；最终采纳仍由主控非作者审内容与数值。新示范仅三段换数，其他六段保通式留最后计算。",
+  "newExamples": [
+    {
+      "source": "tasks/14",
+      "method": "甲",
+      "example": "1/3 ln(5−x), −e^(−3w)",
+      "answers": "对数域x<5；f′=−1/[3(5−x)]，f″=−1/[3(5−x)^2]；指数域R；v′=3e^(−3w)，v″=−9e^(−3w)。"
+    },
+    {
+      "source": "tasks/11",
+      "method": "甲",
+      "example": "X_0~N(2,1),Y_0=2X_0−1",
+      "answers": "均值3，方差4；−y−(y−3)^2/8=−(y+1)^2/8−1；完整归一密度积分1，故E[e^(−Y_0)]=e^(−1)。"
+    },
+    {
+      "source": "tasks/17",
+      "method": "甲",
+      "example": "g(z)=z²,z∈[−1,2]",
+      "answers": "任意z均满足|z|≤2，故g(z)≤4且z=2取得；g′(0)=0但g(0)=0<g(1)=1，反例两点合法。"
+    }
+  ],
+  "originalStudentAnswersPreserved": {
+    "tasks/8/0": "9x²−6x+2；f′(1)=5；R",
+    "tasks/8/1": "(x²+2x−2)/(x+1)²；g′(1)=1/4；x≠−1",
+    "tasks/11": "均值1，方差36，配方−(y+35)²/72+17，指数矩e^17",
+    "tasks/14": "x<4；−1/[4(4−x)]，−1/[4(4−x)^2]；指数域R；2e^(−2w)，−4e^(−2w)",
+    "tasks/16": "0.1；e^0.1−1≈10.517%；0.05",
+    "tasks/17": "全域界9在x=3取得；0驻点不最大，可用f(0)<f(1)反驳",
+    "tasks/20": "z=e^(−0.1t)(1+0.2t)，k=e^(−0.2t)(1+0.2t)^2，初值1，ODE残差0",
+    "tasks/21": "对手0最佳{1}，对手1最佳{0,1}；纯均衡(0,1),(1,0),(1,1)",
+    "tasks/9": "概率1−2^(−N)→1；奖金3[(3/2)^N−1]→∞；效用ln3[2−(N+2)/2^N]→2ln3"
+  },
+  "checks": [
+    {
+      "check": "示范log一阶",
+      "passed": true
+    },
+    {
+      "check": "示范log二阶",
+      "passed": true
+    },
+    {
+      "check": "示范exp一阶",
+      "passed": true
+    },
+    {
+      "check": "示范exp二阶",
+      "passed": true
+    },
+    {
+      "check": "示范正态线性均值",
+      "passed": true
+    },
+    {
+      "check": "示范正态线性方差",
+      "passed": true
+    },
+    {
+      "check": "示范正态配方恒等式",
+      "passed": true
+    },
+    {
+      "check": "示范正态指数矩",
+      "passed": true
+    },
+    {
+      "check": "示范全域上界端点",
+      "passed": true
+    },
+    {
+      "check": "示范仅有内点驻点是最小",
+      "passed": true
+    },
+    {
+      "check": "示范驻点反例合法",
+      "passed": true
+    },
+    {
+      "check": "原乘积导数",
+      "passed": true
+    },
+    {
+      "check": "原乘积点值",
+      "passed": true
+    },
+    {
+      "check": "原商导数",
+      "passed": true
+    },
+    {
+      "check": "原商点值",
+      "passed": true
+    },
+    {
+      "check": "原ODE完整路径代回",
+      "passed": true
+    },
+    {
+      "check": "原ODE初值",
+      "passed": true
+    },
+    {
+      "check": "原ODE平方变量",
+      "passed": true
+    },
+    {
+      "check": "原博弈纯均衡",
+      "passed": true
+    },
+    {
+      "check": "原三列有限和N=1",
+      "passed": true
+    },
+    {
+      "check": "原三列有限和N=2",
+      "passed": true
+    },
+    {
+      "check": "原三列有限和N=3",
+      "passed": true
+    },
+    {
+      "check": "原三列有限和N=7",
+      "passed": true
+    },
+    {
+      "check": "原三列有限和N=20",
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

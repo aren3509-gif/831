@@ -1,0 +1,57 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "reviewer": "GPT独立代理 /root/independent_review/pipeline_review",
+  "scope": "仅准备脚本精确字节、原runner/原封签装配器复用及隔离arm行为；尚未形成最终bundle，本单不授权最终bundle/arm/安装。不是Claude复核。",
+  "reviewedHashes": {
+    "方案/系统维护/20261116-首周复核修订/准备验收输入.py": "4881a3f525c1628811393a26db9f7548c2e6e1a3d967cae6cc88383fde73a453",
+    "方案/系统维护/20261114-第13轮提分/工具/一键改稿.py": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+    "方案/系统维护/20261116-首周讲课逐段修订/证据原件/封签装配器精确原件.txt": "12a5f40c36c88c58b1f6cf1386d77eab8973ceec8764bbd636500ebcd6bf2cd3"
+  },
+  "checks": {
+    "原runner及封签装配器与HEAD字节不变": true,
+    "明确目标与路径正规化拒绝越界链接及活记录": true,
+    "完整overlay和CAPTURE/script签单绑定": true,
+    "全量前置与逐文件CAS及失败回滚": true,
+    "原锁及HEAD运行账索引凭据前后校验": true,
+    "prepare只在新外置origin与prep树实际运行原工具链": true,
+    "不代造内容非作者签或最终bundle审批": true
+  },
+  "isolatedBehaviorTests": [
+    {
+      "name": "exact synthetic fixture parks candidate and retains full candidate bytes",
+      "passed": true
+    },
+    {
+      "name": "unsigned overlay extra file rejected before source writes",
+      "passed": true
+    },
+    {
+      "name": "changed captured candidate rejected before source writes",
+      "passed": true
+    },
+    {
+      "name": "changed overlay bytes rejected before source writes",
+      "passed": true
+    },
+    {
+      "name": "signed manifest still cannot write dotgit paths",
+      "passed": true
+    },
+    {
+      "name": "symlink input rejected before source writes",
+      "passed": true
+    },
+    {
+      "name": "injected second write failure restores own earlier candidate change",
+      "passed": true
+    }
+  ],
+  "productionArmExecuted": false,
+  "productionAdmissionExecuted": false,
+  "finalBundleReviewRequired": true,
+  "limit": "隔离夹具中模拟签单仅测试边界；未把夹具签单写入真实仓库。后续capture、内容候选、实测回放和最终bundle须另按精确SHA复核。",
+  "previousReviewedScriptSHA256": "c4e625b02e51891b9e00e688c2ec3a2a558006e379b5f03b996faae19f9b3869",
+  "incrementalReview": "相对c4e625b0仅stageName/scope两个元数据字符串准确描述本轮首周内容及规则接线范围；替回两字符串精确复得前审SHA。执行逻辑与arm路径未变，既有隔离夹具继续有效；最终plan、README、证据和安装记录须使用一致新metadata，真实工具证据不得重写。"
+}

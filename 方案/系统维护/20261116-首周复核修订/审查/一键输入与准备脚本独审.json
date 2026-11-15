@@ -1,0 +1,55 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "reviewer": "GPT独立代理 /root/independent_review/pipeline_review",
+  "scope": "最终4补丁精确装配、原工具链隔离实证、完整overlay停放清单与原一键输入；复用下列已实际独审内容签单，不替代Claude复核或实际原一键执行。",
+  "bundleSHA256": "ab2058219a4049e220e7a1dce1d7e0e84c2f3c83960f02a9be88e9608c872d56",
+  "runnerSHA256": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+  "armManifestSHA256": "585ecacca9ba70b166b25a99ce6a8ae5b7edf89da6bdbec8c867d70a8e9e6085",
+  "prepareScriptSHA256": "4881a3f525c1628811393a26db9f7548c2e6e1a3d967cae6cc88383fde73a453",
+  "checks": {
+    "完整62文件overlay及原根前置逐路径哈希正确": true,
+    "8个候选停放后44个publish前置正确且无runtime_config_classgate_学习记录_冻结源": true,
+    "原runner和R12工具及封签装配器字节不变": true,
+    "4补丁及出站数值斜线审查引用精确非作者通过": true,
+    "原verify修复后实际3546双角色严格零差分原字节入包": true,
+    "首次硬门失败原始回执保真未改为通过": true,
+    "原保真各实项和引用0对0及七日材料实测通过": true,
+    "原AST尾段从acceptance_rel原样续跑且脚本和审单已刷新": true,
+    "新stage_scope_证据及装入记录一致且旧安装阶段原值保留": true,
+    "新装入staticAfter逐文件SHA及bytes与实际源一致": true
+  },
+  "contentReviewRefs": [
+    {
+      "file": "方案/系统维护/20261116-首周复核修订/审查/静态候选精确封装.json",
+      "sha256": "507177613d923371e9ea4dede7f83630206b2e0a5c00ca1fa80bbf345b8fdf36"
+    },
+    {
+      "file": "方案/系统维护/20261116-首周复核修订/审查/首周内容非作者审查.json",
+      "sha256": "0111ac3e060d672e743dfe26fa246a5cefa1e23a5e994d167cda277c33bae882"
+    },
+    {
+      "file": "方案/系统维护/20261116-首周复核修订/审查/首周内容非作者审查.json",
+      "sha256": "0111ac3e060d672e743dfe26fa246a5cefa1e23a5e994d167cda277c33bae882"
+    },
+    {
+      "file": "方案/系统维护/20261116-首周复核修订/审查/R11当前引用补丁精确封装.json",
+      "sha256": "2701098cf87a4adf58b53f016cc9797dee187988a848d6c0ee45a209f9e38524"
+    }
+  ],
+  "evidence": {
+    "actualVerifySHA256": "a04fdfc81243125b7477af4bc76ae42f481345aac1c90da52fd8cffba0d05118",
+    "preservedFailedVerifySHA256": "21bc67242138300ffbacdc3e22a08f6534a570a354e340e96e8daaddb6ce8ca9",
+    "armManifest": "/tmp/831-review-prep-final/assembled/停放候选清单.json",
+    "detailRef": {
+      "file": "方案/系统维护/20261116-首周复核修订/审查/一键输入逐项核验.json",
+      "sha256": "6f6aa28a8bb13a56f9ff245e69d88f6f959ec16491bc6cceae66d48ce7e37437"
+    }
+  },
+  "productionArmExecuted": false,
+  "productionAdmissionExecuted": false,
+  "productionOneClickExecuted": false,
+  "approvedNextAction": "主控亲核后按准备脚本arm --review本单停放精确候选，然后原一键在内部新检出完整执行，通过并CAS发布后才采用。",
+  "boundary": "本单不登记Claude复核通过、不产生学习事实；补登和close仍须已审可信事务，最终新检出简报/保存释放另验。"
+}
