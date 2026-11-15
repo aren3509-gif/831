@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "831-teaching-prevention-two-concrete-first-nonauthor-review-v1",
+  "reviewer": "/root/r13_fraction_independent_a",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "c559805c7990b02bf9d9542f56a63b6dc317a4c48d30e26f9935ede23c06cfaa",
+  "reviewedPatchSHA256s": [
+    "c559805c7990b02bf9d9542f56a63b6dc317a4c48d30e26f9935ede23c06cfaa",
+    "a9ca690efc90f05101a38f77b5e9c2c44bae9f282e9d3a746712a90c202d6e12"
+  ],
+  "baseCommit": "88cd69807edcd27e7250e7f55fc11fc078eec990",
+  "sourceRoot": "/workspace/831",
+  "scope": "仅D1两字段具体例与一般式改序及2个全文逐字同步对；不照搬数学二内容，不核验其仓库或4616fdaf，不代后续安装、出版、数值/非除法/CAT或全批准入审。",
+  "records": [
+    {
+      "opIndex": 0,
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/0/teacherText",
+      "sourceFileSHA256": "0a04e62b047d8d971735d5104ff6d62d0574f14aa734add63a3457bab34e28af",
+      "oldValueSHA256": "69f0703ca7b76be9e289b6fd4fa3a60435e42284d2c36acbdb11fbf1f7867938",
+      "newValueSHA256": "3418a811ee981ccabedb9c2fa1ff77d9a1146531a0c17f5bba21d047be7bbe99",
+      "rootOldValueByteExact": true,
+      "resultConsistent": true,
+      "mathematicalAndQuestionBasis": [
+        "正底数8，分母3先开立方得到正数2；分子2再平方得到4，与旧式8^(2/3)=(cubeRoot8)^2=4精确同义。m、n为正整数且a>0的一般式随后给出，域与分组未变。",
+        "先算正幂2^3=8后取倒数1/8；负号属于指数而非结果符号。a>0时a^(−r)=1/a^r、零的正幂为0和零的负幂无定义均保留。",
+        "第3步及后续原字节保留：正底数下乘积/商/复合幂/同底数法则；正指数的零底数补充、非零分母、不可拆加法与非负根的保序及原效用刻度均未变。",
+        "接手仍为3^(−2)=1/9、27^(2/3)=9及0^(−1)无定义；讲例8与2没有替换净题3与27。必要输出o1/o2均保持。"
+      ],
+      "noForwardPrerequisiteCycleBasis": "具体例只用本段可见的整数乘方、开立方的具体数2、倒数，或两边加同一数/除正数；一般规则随后给出。没有借后课最优、导数、对数或同一待证一般结论启动。",
+      "unchangedSiblingFieldsSHA256": "c53c03f7f25de94969bbc536ba346b4f2ef7489da9c8b84faaf42971ac1737b8",
+      "studentPromptSHA256": "4a8fc2b346e02028f998628bf1150269a9fb5b8de0c0f1438dbc383c4a0849ef",
+      "teacherAnswerSHA256": "c099f86b6270343c39af1c8a28e1c030d0c2c41acb46e41799aae0e8a3fe4df8",
+      "requiredOutputsSHA256": "046fe84b120a68c43e2d0d7129230b354d966279958bd7753c0b46bfab9edd91",
+      "activity": {
+        "activityId": "TOOL:T08.base:powers",
+        "day": 1,
+        "order": 2,
+        "minutes": 13,
+        "stageIdsAndMinutes": [
+          [
+            "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH",
+            8
+          ],
+          [
+            "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-WRITE",
+            3
+          ],
+          [
+            "TOOL:T08.base:powers#CURRENT-COMPLETE",
+            2
+          ]
+        ],
+        "prerequisites": [
+          {
+            "id": "TOOL:T02.base:budget",
+            "gapDays": 0
+          }
+        ],
+        "registryActivityCanonicalSHA256": "a29f063487ba6b439b4e46a00c2289c981a8cea78c5550cfb5b2f285fa18553c"
+      },
+      "graphOrStageOrCostMutation": false
+    },
+    {
+      "opIndex": 1,
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/1/teacherText",
+      "sourceFileSHA256": "0a04e62b047d8d971735d5104ff6d62d0574f14aa734add63a3457bab34e28af",
+      "oldValueSHA256": "74ecf3723fca6874ebdde88a54effbdedf0d66f29986769dc4eff130e0b1cf4b",
+      "newValueSHA256": "28026a624fa966183225416cd1100775dd4ebe1b22cb029476f92801c6f4691e",
+      "rootOldValueByteExact": true,
+      "resultConsistent": true,
+      "mathematicalAndQuestionBasis": [
+        "c=2只是原cx≤6的一条正参数实例，2x≤6同除正数2得x≤3；3为上界且解集包括所有≤3的实数。随后c>0推广x≤6/c，与旧稿结果相同。",
+        "负参数段原字节保留：c=−2时−2x≤6等价−6≤2x等价x≥−3；令b=−c>0时x≥−6/b=6/c。负数除法反向由移项和正数除法给出，未循环借用待证方向规则。",
+        "零参数段原字节保留：c=0使0≤6恒真，全体实数；0x≤−1无解的对照说明零支须回原式，未让c=0进入6/c。",
+        "接手净题仍为ax≤4，保持a>0时x≤4/a、a<0时x≥4/a、a=0时全体实数及方向理由，未拿讲例右端6替换净题4。"
+      ],
+      "noForwardPrerequisiteCycleBasis": "正参数先用2x≤6的正数除法；负参数原用移项和正数除法说明方向，零支直接代入。无需尚未讲授的一般参数结论或后续解题结果。",
+      "unchangedSiblingFieldsSHA256": "11bf1d7f4f6cbfc1d20581136b6c9c12a471199be026a2797b4437f6d99b2260",
+      "studentPromptSHA256": "1bc0d460816d568c05dedfb633269490da55a4c6885680c73b545c1d35a8738b",
+      "teacherAnswerSHA256": "f4acb3c9edca9d7c3a2185f6b22a1d5d3d1828e14207b062e50951ecfc272b73",
+      "requiredOutputsSHA256": "d5a7e5181985982e2fd9b3c55266062500859d5e8b0f8d006d199fa93dc1957d",
+      "activity": {
+        "activityId": "TOOL:T02.base:parameter",
+        "day": 1,
+        "order": 10,
+        "minutes": 17.5,
+        "stageIdsAndMinutes": [
+          [
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH",
+            10
+          ],
+          [
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-WRITE",
+            4.5
+          ],
+          [
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+            3
+          ]
+        ],
+        "prerequisites": [
+          {
+            "id": "TOOL:T02.base:budget",
+            "gapDays": 0
+          }
+        ],
+        "registryActivityCanonicalSHA256": "f4a15aec28ecbaf0fafc3621f61d82340eb935d38e655afe1d56eda9f4e714eb"
+      },
+      "graphOrStageOrCostMutation": false
+    }
+  ],
+  "preservation": {
+    "onlyTwoTeacherTextSetFields": true,
+    "allOtherSourceObjectsExact": true,
+    "sameQuestionFrontMatterAndLaterStepsPreserved": true,
+    "studentCleanQuestionsAnswerTextsRequiredOutputsUnchanged": true,
+    "activitiesStagesGraphMinutesIdentityUnchanged": true,
+    "historicalSignatureAndFrozenSourceEdits": false
+  },
+  "propagationReview": {
+    "pairs": 2,
+    "pairSHA256": "a9ca690efc90f05101a38f77b5e9c2c44bae9f282e9d3a746712a90c202d6e12",
+    "uniqueOldKeys": 2,
+    "nativeCode": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+      "method": "只读重建binding_set范围和JSON精确值/MD子串匹配，不调用propagate或任何写入命令。"
+    },
+    "eligibleCurrentFiles": 582,
+    "oldKeyVsNewValueMatrix": [
+      {
+        "oldPairIndex": 0,
+        "newPairIndex": 0,
+        "oldWholeStringInsideNew": false,
+        "newEqualsOld": false
+      },
+      {
+        "oldPairIndex": 0,
+        "newPairIndex": 1,
+        "oldWholeStringInsideNew": false,
+        "newEqualsOld": false
+      },
+      {
+        "oldPairIndex": 1,
+        "newPairIndex": 0,
+        "oldWholeStringInsideNew": false,
+        "newEqualsOld": false
+      },
+      {
+        "oldPairIndex": 1,
+        "newPairIndex": 1,
+        "oldWholeStringInsideNew": false,
+        "newEqualsOld": false
+      }
+    ],
+    "noOldWholeTextInsideAnyNewText": true,
+    "noOverlappingOldKeys": true,
+    "markdownSecondPassChanges": [],
+    "currentExactMatchingLocations": [
+      {
+        "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+        "pointer": "/tasks/0/teacherText",
+        "kind": "json-exact-string",
+        "pairIndex": 0,
+        "sourceSHA256": "0a04e62b047d8d971735d5104ff6d62d0574f14aa734add63a3457bab34e28af",
+        "alreadyChangedByPrimarySet": true
+      },
+      {
+        "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+        "pointer": "/tasks/1/teacherText",
+        "kind": "json-exact-string",
+        "pairIndex": 1,
+        "sourceSHA256": "0a04e62b047d8d971735d5104ff6d62d0574f14aa734add63a3457bab34e28af",
+        "alreadyChangedByPrimarySet": true
+      },
+      {
+        "file": "资料/教学备课/逐日实施稿/第01天.md",
+        "kind": "markdown-native-substring",
+        "counts": [
+          1,
+          1
+        ],
+        "sourceSHA256": "8e2217f0b43010dd3dedcb01ae93282583da1741d3fa06b3b4eaedc0583f6df1",
+        "afterTextSHA256": "758ba461eef68a0a3a5c70b5312f7f3988b3e78d4b692d203741c762ca8e3cdb"
+      }
+    ],
+    "scopeBoundary": "逐字同步仅沿原工具当前绑定集合；旧史/retired/签字及7冻结源不在候选中。匹配盘点和幂等证明不冒实际传播完成。"
+  },
+  "noIntentionalNumericCorrection": true,
+  "newMathResults": false,
+  "writesPerformed": "Only /tmp review artifacts; no ROOT/PREP/Git/state changes or classroom transaction.",
+  "remainingEvidence": "主控应用PREP及实际rebind后另按最终PUB审本次实际变化主字段、原374非除法与可能变化的CAT；本单不提前签其精确来源。"
+}

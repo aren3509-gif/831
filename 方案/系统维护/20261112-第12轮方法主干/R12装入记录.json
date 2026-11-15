@@ -14739,6 +14739,557 @@
           }
         }
       }
+    },
+    {
+      "stage": "讲课质量预防与三表使用优化（新版20类教训）",
+      "baseCommit": "88cd69807edcd27e7250e7f55fc11fc078eec990",
+      "at": "2026-11-16T02:53:23+08:00",
+      "note": "本批实际隔离准备静态after；最终真实根采用须原一键回执与远端读回",
+      "patches": [
+        "方案/系统维护/20261116-讲课质量预防/采用补丁清单.json"
+      ],
+      "files": {
+        "协作入口.md": {
+          "before": {
+            "sha256": "6c543831363fc272a6cfa32bb9c9e7024f78b7c7b8173615d566f359d2c26e99",
+            "bytes": 16748
+          },
+          "after": {
+            "sha256": "feb4a921b136360a3bf0dc911c552e20bc420afdd4f4f9e526e8ac088b9aa4b9",
+            "bytes": 17284
+          }
+        },
+        "开课简报.py": {
+          "before": {
+            "sha256": "1451be1354b3677befe89e71bf65db462ecbf0dc03c97d4c1ad04836dcc5f720",
+            "bytes": 27846
+          },
+          "after": {
+            "sha256": "98c40e6a931002cebd031fec3f87ecd904c09aa67313a0ab6c50d2575b7d393b",
+            "bytes": 29298
+          }
+        },
+        "当前版本.json": {
+          "before": {
+            "sha256": "e242869757d2b4604d8aa21e17ceff11337a96979ec05b85a3881e026ae5c042",
+            "bytes": 3738
+          },
+          "after": {
+            "sha256": "4b6472e41c674ebede77ab6fffbd0c0446ebec705f2707a05d7d5f93bf2583ef",
+            "bytes": 3708
+          }
+        },
+        "手机课堂记录/831讲课框架.md": {
+          "before": {
+            "sha256": "c3cfd049d67ad32d8f96f0033666357b2017ba961a6b82996a129da70108471f",
+            "bytes": 14480
+          },
+          "after": {
+            "sha256": "c3f2f58ca4364d908e56856db67cc92acc830bb4f10a73aad4cea4f633e43674",
+            "bytes": 22962
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/README.md": {
+          "before": null,
+          "after": {
+            "sha256": "aca177a023120aab4dfa3102b41a07e4f701762bdd321e9e3a91c756282e016c",
+            "bytes": 643
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/14类与6组风险映射.json": {
+          "before": null,
+          "after": {
+            "sha256": "daf90f3465f967170824be9aa16ea7103d9aeb7bde64333d06172ed6a39bff95",
+            "bytes": 31790
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/三表作者保原字节核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "eaf7ed7c6b8b78d6628d05a3181b47188f4b8dd928e2dbd04145a15e62634270",
+            "bytes": 3413
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/优化v2-仅新增v2字段清单.json": {
+          "before": null,
+          "after": {
+            "sha256": "9b5f9e07d85035318fb4da59dcd050304a3eaf64e443be6f943abbece08fc21a",
+            "bytes": 1338
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/优化v2-优化设计v2.json": {
+          "before": null,
+          "after": {
+            "sha256": "17922e201ededcfedfe75c8aa37b1b1026f79906a86444d636a88e66bd79976e",
+            "bytes": 41674
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/优化v2-候选清单与保留核验v2.json": {
+          "before": null,
+          "after": {
+            "sha256": "5c462d79a03300a5d122d560eaf431b9a52bd5845c48f4a25d52ed81d14d374f",
+            "bytes": 2982
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/优化v2-新增六类与速用索引设计.json": {
+          "before": null,
+          "after": {
+            "sha256": "300a399f71f01d28d5a62160239e418c871e0bc5ee11506251f7abb8127264a1",
+            "bytes": 9647
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/优化v3-机械修名核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "c3e93928bac31790029651fd5c486e9229e63673c4c58c0a46718408dbc0dddf",
+            "bytes": 908
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/未采用优化v2候选.json": {
+          "before": null,
+          "after": {
+            "sha256": "465c7a0a4bbd0b0c59fd2c4b0237f5c10eb9c53a3b26ec6e6f5926695bbc9689",
+            "bytes": 62078
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/未采用优化v2语义审查.json": {
+          "before": null,
+          "after": {
+            "sha256": "3ddaaf56fbc79411bc5b862647689aa33d455aeae069faf81e19235b91a6d0e8",
+            "bytes": 6852
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/本轮范围与取舍.md": {
+          "before": null,
+          "after": {
+            "sha256": "d10527942d74957487c1689f8f746881f2d197a0606724aef90acf30a4854711",
+            "bytes": 1239
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/条件深化目录逐叶差分.json": {
+          "before": null,
+          "after": {
+            "sha256": "bcde5bfa93f0c6c9387bd57d466321c2c49b6a17f6a6a3ccf3a538c069560ae8",
+            "bytes": 10469
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/用户上传反思原件.md": {
+          "before": null,
+          "after": {
+            "sha256": "0e9f8bfd31e1ddb9f242fd0eaf60e1d728da736f3215ef8debb913f5bcdf3575",
+            "bytes": 9177
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/用户上传反思最新原件.md": {
+          "before": null,
+          "after": {
+            "sha256": "5d2ada10a327e4dd54ee78f7e1f2a18995738db2e8d970f6de639fd2d56fa313",
+            "bytes": 12252
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/依据/隔离候选命名拦截.md": {
+          "before": null,
+          "after": {
+            "sha256": "ad7f5f64d522b362ce20a05ff640ddceb050c528f0718a1407059345650e83ac",
+            "bytes": 801
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/保真核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "a8a735f7351cdef6a79dca7da2eaf5c9cf27bc7e607a5d1e61bb5209f01d341e",
+            "bytes": 1866
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/内容非作者审查汇总.json": {
+          "before": null,
+          "after": {
+            "sha256": "89ac52c7c7b0412e8543161b19310d2546fb924ae44b22e860d9ee994390ce2b",
+            "bytes": 3921
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/三表使用优化v3非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "861c06ebcbb6f182c5316b787d7f267f3ce63fb14c506243ccd84f2e783a5c83",
+            "bytes": 2506
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/三表原覆盖非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "5e770ceef78eaffd1408a181a9a2e1282e2d8218a56c961b69a5306e0674ca47",
+            "bytes": 8059
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/两处讲法非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "9e9bf00fc1401c4d3f6a19d796429ce06eeb95dd6d1c93378700c8f3a4f3d5cd",
+            "bytes": 9324
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/入口与框架非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "a00f41ac97ae9dccc821f113c0e42764a1d606ed3d921645450ca5ad083e32c4",
+            "bytes": 6253
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/外置装配单路径非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "77c9cc680a1c0270b833e900c13c25044aaa074c7a94ad4b002464c0eeedc496",
+            "bytes": 4101
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/当前条件深化接线非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "46af5640494778fb68080325c6fe25cb34c4ecfb9292825543c46a9590074880",
+            "bytes": 5176
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/当前维护指针非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "a82d7f5133ad212083ab5c1ef9b52136a7e0ccd61bcb773195c8b3053a235c65",
+            "bytes": 2125
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/新版入口非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "7fc8bceb2624c0adee6ca334f5d4375995de2e7a83ff1ba4e3cfc1345b2a826e",
+            "bytes": 6228
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/既有条目视图索引非作者.json": {
+          "before": null,
+          "after": {
+            "sha256": "c1aaca72f68a5ff12e6136f61f4413c63b0a03513dcbe74eb83adaa7ff0057f5",
+            "bytes": 6746
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/最终发布字段清单.json": {
+          "before": null,
+          "after": {
+            "sha256": "a561cdcb5a2e242d650b28550b54b3437619113364dce1e523028ebb4da9eee3",
+            "bytes": 7597055
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/审查/条件深化当前目录精确独审.json": {
+          "before": null,
+          "after": {
+            "sha256": "50e66bbc2597fffbb466844a1fa4f55de8179f233f62e8b2039064489bec6c89",
+            "bytes": 568244
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/封签说明.json": {
+          "before": null,
+          "after": {
+            "sha256": "2d41e130375d48feb7581d02a74d291c01b2e8e013006002d4b2cdb767e467cd",
+            "bytes": 36061
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/引用迁移证明.json": {
+          "before": null,
+          "after": {
+            "sha256": "c7c6797ea0964a5e1de6d2ecd9ccab8707c16e1ff6cc62d8708719a9531e79f0",
+            "bytes": 464
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/接续证据.json": {
+          "before": null,
+          "after": {
+            "sha256": "c03c72856feb1e7052f2280d6e6fb55251cced9e3ad1cca24090215addf95ccb",
+            "bytes": 1902
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/改前回放.json": {
+          "before": null,
+          "after": {
+            "sha256": "21172c422c8556f3d956d71b2988fe414133b8f24466e5cd092d3f5cc2960ec4",
+            "bytes": 1458145
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/数值逐字段审查.json": {
+          "before": null,
+          "after": {
+            "sha256": "8c380cf53f456f5c3c87f50b17fa2c52959d1fd4239a13a5ecca70a519ea4aa3",
+            "bytes": 6156
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/第一周材料静态核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "835a43865b3bb83937ef36b9e0cac31e22a8dbd3edc6f7407847a8a72581e44a",
+            "bytes": 1091252
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/01-入口与框架.json": {
+          "before": null,
+          "after": {
+            "sha256": "b68d96b9fede807b65b3a095e01a31fe43945b8373514bfe19e22634b4e72a3f",
+            "bytes": 16181
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/02-两处具体先行.json": {
+          "before": null,
+          "after": {
+            "sha256": "c559805c7990b02bf9d9542f56a63b6dc317a4c48d30e26f9935ede23c06cfaa",
+            "bytes": 8793
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/03-三表当前预防覆盖.json": {
+          "before": null,
+          "after": {
+            "sha256": "d043fe5d1dfb6f59d8932ba9d6800b5c6469a25eca0d9d0fdfe03ba0f8adc128",
+            "bytes": 195405
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/04-新版附件与使用优化入口.json": {
+          "before": null,
+          "after": {
+            "sha256": "72dcf586360860c97ec7e969f579149d7936be4cda53633f7709374c229e3c55",
+            "bytes": 7598
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/05-三表使用优化v3.json": {
+          "before": null,
+          "after": {
+            "sha256": "fbcccb06436b744404129d2c7c47f676fd8dc00594d28b5758d3e0353c4bd461",
+            "bytes": 62083
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/06-当前条件深化见证接线.json": {
+          "before": null,
+          "after": {
+            "sha256": "a678c9ac0148caa7c09a2b7eb4a9b2688185904be4bb4cd598ffad226d95eac6",
+            "bytes": 1449
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/07-当前维护指针.json": {
+          "before": null,
+          "after": {
+            "sha256": "2a743c6f396bc258b72e288741f3c2a047145ee608fc6da85fbe5523e2941285",
+            "bytes": 476
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/08-既有条目视图索引.json": {
+          "before": null,
+          "after": {
+            "sha256": "61784c0c74e953f5a9906ba9d9f3a28c58663b412b336ee88198e41d66ab12ab",
+            "bytes": 4779
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/补丁/两处逐字同步.json": {
+          "before": null,
+          "after": {
+            "sha256": "a9ca690efc90f05101a38f77b5e9c2c44bae9f282e9d3a746712a90c202d6e12",
+            "bytes": 8306
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/装后核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "772d53d2cfcb0cc5c0998e46610dc80ad1e1197ce4d1525a89b3275c8316fccb",
+            "bytes": 1545
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/装配输入清单.json": {
+          "before": null,
+          "after": {
+            "sha256": "31a6ac0c056123133505c1beb88dba7f6653a8b3a5832a1781e28ecd98298e11",
+            "bytes": 7692
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/证据原件/完整引用位置.json": {
+          "before": null,
+          "after": {
+            "sha256": "72df0a1e060d059e1a9bf98d29d9114a240b07cc11a836db138c454041f0c2e7",
+            "bytes": 34
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/证据原件/引用HEAD.json": {
+          "before": null,
+          "after": {
+            "sha256": "fe72f7cf2050a00a838d027c6ab99db322d8660c0ab054376954006fed639d53",
+            "bytes": 72
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/证据原件/引用当前.json": {
+          "before": null,
+          "after": {
+            "sha256": "c361fa3baf261441cd232fcee204680d7dfd37d6fab661d7fd841500c3abfeee",
+            "bytes": 76
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/采用补丁清单.json": {
+          "before": null,
+          "after": {
+            "sha256": "2c18f75bdb128fc0bbf27be7412a4b895393ee04fea202d3bc22c9bd3073082f",
+            "bytes": 2677
+          }
+        },
+        "方案/系统维护/20261116-讲课质量预防/非除法逐项审查.json": {
+          "before": null,
+          "after": {
+            "sha256": "a5243cbeae0f24b50a6cf2d245fd03cc63004ebcfa0c515a078942686b4b71d4",
+            "bytes": 230268
+          }
+        },
+        "方案/课堂执行/已审课堂活动登记R5.json": {
+          "before": {
+            "sha256": "4c61d1519d58c29280b742dd55d3a19a8ff2d5ec030a6f65e8003a7f55bd6d8c",
+            "bytes": 18739089
+          },
+          "after": {
+            "sha256": "dee13dfdddee23f6002a121a47e80420fa487e1734272c4096ddc0f2a17e3f92",
+            "bytes": 18739056
+          }
+        },
+        "方案/课堂执行/教师判读核答与课堂走查.md": {
+          "before": {
+            "sha256": "744ac95c80b8b356a14927b3a6f703f3145877fd94af3555c9cc2f34979ce3ca",
+            "bytes": 24970
+          },
+          "after": {
+            "sha256": "c2a4da2d1dd81187bac1af876da44460d0cbc08d48227ef9466108e89c637273",
+            "bytes": 25461
+          }
+        },
+        "方案/课堂执行/系统教师问题闭环/实际执行说明.md": {
+          "before": {
+            "sha256": "b983f5df4e7024a1759f410259139cfa24be7b608fec6be0ea97e3bf4ef9c07f",
+            "bytes": 4868
+          },
+          "after": {
+            "sha256": "beaa9473779dfdef2a584f5aa0254276fa32cc3fc98e8d34473c8b8e59319838",
+            "bytes": 7776
+          }
+        },
+        "方案/课堂执行/系统教师问题闭环/教师问题与预防表.json": {
+          "before": {
+            "sha256": "5d55689c0b83769ffd2ce1013b74addcdca67a1bb59816735c648e0077da6cdf",
+            "bytes": 969105
+          },
+          "after": {
+            "sha256": "4e9ca3aa94089b5f05fd82390f650781d4e859e228c0497249460ef69fff9871",
+            "bytes": 1045618
+          }
+        },
+        "方案/课堂执行/系统教师问题闭环/教师问题与预防表.md": {
+          "before": {
+            "sha256": "7ff93d50e07639095a3086e5ac1e5f9610edb8e62fc6bd72f68d325d7c376272",
+            "bytes": 53972
+          },
+          "after": {
+            "sha256": "0ee7c839ec126a6921118a35540e6815e5f462c18dcd8a479aa937b67b5dbb77",
+            "bytes": 71787
+          }
+        },
+        "方案/课堂执行/系统教师问题闭环/用户卡点逐条关联与预防.json": {
+          "before": {
+            "sha256": "4fca444782b5eef8a65a04829b64af6b11c283f9e132dcbe4cecc26534fa805b",
+            "bytes": 181158
+          },
+          "after": {
+            "sha256": "db011e4e12b770ba6704f30c505b1022289773ac2089e973135780178b732752",
+            "bytes": 249618
+          }
+        },
+        "方案/课堂执行/系统教师问题闭环/系统问题与预防表.json": {
+          "before": {
+            "sha256": "f6d95d3e84f0fff777004afc2dd2cef60ace4bf8293fdd40f6c889fc77b7e83d",
+            "bytes": 794680
+          },
+          "after": {
+            "sha256": "af700eb4aa44fcd654e40b12e46c5555cacd684f467e999ab82f9bdb70f61f6b",
+            "bytes": 848076
+          }
+        },
+        "方案/课堂执行/系统教师问题闭环/系统问题与预防表.md": {
+          "before": {
+            "sha256": "270512a027133cf7b1ae87c46eed29d29d9456e29aeccee952eaa66085d33714",
+            "bytes": 50031
+          },
+          "after": {
+            "sha256": "1df5060817b48470b7ee2e7570bed83989da3633de090d70ad884f35c93bd711",
+            "bytes": 64324
+          }
+        },
+        "资料/教学备课/R11条件深化/十单元条件深化.json": {
+          "before": {
+            "sha256": "6d4575e8a7905c6e60dcdc7c9b2462c3e84fbf9d86169cc34a50bcd239014f56",
+            "bytes": 351896
+          },
+          "after": {
+            "sha256": "730d60f36b3e8282d619d3c22349cb668a9a71f4b47225112f7a72b268807e86",
+            "bytes": 351896
+          }
+        },
+        "资料/教学备课/R12学生显示/第一周当前净题等义排版.json": {
+          "before": {
+            "sha256": "8bc274db23a6e90eb16986cedb85dbfabe297a102da179c118288a2d74a53b4c",
+            "bytes": 66202
+          },
+          "after": {
+            "sha256": "a57f0f88ca445bbf409339c5fccfb38a60d3b1838fe8c8372cbc6d38e2a675a3",
+            "bytes": 66202
+          }
+        },
+        "资料/教学备课/R5完整复验/工具逐段发送投影.json": {
+          "before": {
+            "sha256": "0a04e62b047d8d971735d5104ff6d62d0574f14aa734add63a3457bab34e28af",
+            "bytes": 188454
+          },
+          "after": {
+            "sha256": "b682e019bc59f92aa29917923689fcd8ee31e322981d3d9307ec5f551fab5848",
+            "bytes": 188831
+          }
+        },
+        "资料/教学备课/R5完整复验/活动与子阶段登记.json": {
+          "before": {
+            "sha256": "4c61d1519d58c29280b742dd55d3a19a8ff2d5ec030a6f65e8003a7f55bd6d8c",
+            "bytes": 18739089
+          },
+          "after": {
+            "sha256": "dee13dfdddee23f6002a121a47e80420fa487e1734272c4096ddc0f2a17e3f92",
+            "bytes": 18739056
+          }
+        },
+        "资料/教学备课/R5完整复验/逐日学生净题分组.json": {
+          "before": {
+            "sha256": "032e385c5d24f7cb1faf168c7750bbdd1d1f1bc8fe6d53a7eb3e565d647e19ec",
+            "bytes": 941749
+          },
+          "after": {
+            "sha256": "fcc9fdd965d3ffe21dda99c868d4703e2b71f3be9af36e4c9ddc7176e7cd98b5",
+            "bytes": 941749
+          }
+        },
+        "资料/教学备课/逐日实施稿/第01天.md": {
+          "before": {
+            "sha256": "8e2217f0b43010dd3dedcb01ae93282583da1741d3fa06b3b4eaedc0583f6df1",
+            "bytes": 86755
+          },
+          "after": {
+            "sha256": "758ba461eef68a0a3a5c70b5312f7f3988b3e78d4b692d203741c762ca8e3cdb",
+            "bytes": 87113
+          }
+        },
+        "逐日正文精确来源与段落映射.json": {
+          "before": {
+            "sha256": "5afa1472af350a86a46e5664e6220065123434cf201f89f55b769006b102c91e",
+            "bytes": 3362553
+          },
+          "after": {
+            "sha256": "4c5b140f172dcaa265abefd9020029dc0468ff574cdc3667dbc60a3084eeeb8a",
+            "bytes": 3362553
+          }
+        }
+      }
     }
   ]
 }

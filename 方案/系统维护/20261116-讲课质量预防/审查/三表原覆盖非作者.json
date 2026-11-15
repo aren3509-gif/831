@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "831-teaching-prevention-tables-nonauthor-v1",
+  "at": "2026-11-15T18:21:31.138873+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "d043fe5d1dfb6f59d8932ba9d6800b5c6469a25eca0d9d0fdfe03ba0f8adc128",
+  "reviewedPatchSHA256s": [
+    "d043fe5d1dfb6f59d8932ba9d6800b5c6469a25eca0d9d0fdfe03ba0f8adc128"
+  ],
+  "checks": [
+    {
+      "name": "精确SHA及3meta set+2MD尾追加/5指定源",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "仅meta添加当前层且旧items全值/原片段不变:教师问题与预防表.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "仅meta添加当前层且旧items全值/原片段不变:系统问题与预防表.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "仅meta添加当前层且旧items全值/原片段不变:用户卡点逐条关联与预防.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MD仅尾追加并保全部旧字节:教师问题与预防表.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MD仅尾追加并保全部旧字节:系统问题与预防表.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "附件14类与6组合风险三处原样相符",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "附件来源SHA/身份分离且无外系统批准复用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "所有关联ID均属原52T/46S/216项",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "teacher按既有ID反向索引精确且旧关单不代本层",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "system按既有ID反向索引精确且旧关单不代本层",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "92既有学习项只关联原身份/owners无新诊断",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "实际入口已有本次精确非作者签且未仅填列表",
+      "passed": true,
+      "detail": {
+        "entryReviewSHA256": "a00f41ac97ae9dccc821f113c0e42764a1d606ed3d921645450ca5ad083e32c4",
+        "entryPatchSHA256": "b68d96b9fede807b65b3a095e01a31fe43945b8373514bfe19e22634b4e72a3f"
+      }
+    },
+    {
+      "name": "具体执行原文/登记/两处实物指针均存在",
+      "passed": true,
+      "detail": [
+        "手机课堂记录/831讲课框架.md",
+        "方案/课堂执行/已审课堂活动登记R5.json",
+        "方案/课堂执行/教师判读核答与课堂走查.md",
+        "方案/课堂执行/系统教师问题闭环/实际执行说明.md",
+        "方案/课堂执行/课堂准入核验R5.py（沿原只读准入，不改源码）",
+        "资料/教学备课/R5完整复验/工具逐段发送投影.json#/tasks/0/teacherText",
+        "资料/教学备课/R5完整复验/工具逐段发送投影.json#/tasks/1/teacherText"
+      ]
+    },
+    {
+      "name": "两处物理缺陷仅识别且精确绑定另审候选",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "备课/发送/读稿/卡住/换目标/日结六时点三层一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MD新层含全部对应动作与组合风险:教师问题与预防表.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MD新层含全部对应动作与组合风险:系统问题与预防表.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "通用XLSX与源表只读原SHA匹配",
+      "passed": true,
+      "detail": [
+        {
+          "file": "资料/卡点表/831学习卡点与解决方法.xlsx",
+          "sha256": "5baddd6be60571925d31f98d131bc76228d45aa71e819cf2e34bff52cdd59ec6"
+        },
+        {
+          "file": "资料/卡点表/源表.json",
+          "sha256": "45f351b1e516664eaa42fae1bd102e82b75cdc6baac4d519533de73439a93260"
+        }
+      ]
+    },
+    {
+      "name": "ROOT五源起止观察不漂移",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "actualSemanticReview": [
+    {
+      "scope": "附件1—4",
+      "finding": "具体先行、同一对象/主法连贯、目的—信号—操作及明确交回均有具体触发/教师动作/系统拦截/返回点；不借例子替证明或由答案倒推起笔。"
+    },
+    {
+      "scope": "附件5—7",
+      "finding": "范围只补当前接手必需处；可靠快法先演示、无快法直做；起点先基本意思，当前必要边界仍讲，保原选择标准。"
+    },
+    {
+      "scope": "附件8、13",
+      "finding": "明确目标内依原TEACH/WRITE/FREEZE/CHECK推进，下一完整目标前才核全部讲写冻核与续讲，不以未来CHECK阻WRITE。"
+    },
+    {
+      "scope": "附件9—10",
+      "finding": "必要条件/量词/采用域需核；手写不清只澄清相关符号，清楚部分保留，误判更正保原链。"
+    },
+    {
+      "scope": "附件11—12、14",
+      "finding": "短句与图示不删除原题表、收益矩阵、必要小对照/证明/经济含义；必要术语可保留并释义；最多两项只限交互，不删数学输出/真实计时冻结。"
+    },
+    {
+      "scope": "组合风险1—4",
+      "finding": "填空只受助补桥后回完整任务；不假省时；稳定教师主线不排斥正确异解；图/快法仍受原独立与保护释放门约束。"
+    },
+    {
+      "scope": "组合风险5—6",
+      "finding": "外系统号/历史/4616fdaf批准不移植；旧关闭不批准新预防，复发沿原ID重开；有实际入口、差分非作者和装后证据才采纳。"
+    },
+    {
+      "scope": "831边界",
+      "finding": "原日表、费用、原任务/全输出、真实帮助/曝光/停点和学习判定保留；不从新增规则造学生事实或声称全30天逐字重审。"
+    }
+  ],
+  "rawPreservationEvidence": [
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/教师问题与预防表.json",
+      "beforeSHA256": "5d55689c0b83769ffd2ce1013b74addcdca67a1bb59816735c648e0077da6cdf",
+      "afterSHA256": "ec1b1b47c0d18d8bab48e2f0a0dde6de2eb068975ef4f309f7e08a9d0b154b6c",
+      "itemsCount": 52,
+      "itemsRawSHA256": "927ca233b0b3bd3576da4c00cd8602c9a082d7ec40ece3745857813738fd9373",
+      "itemsRawExact": true
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/系统问题与预防表.json",
+      "beforeSHA256": "f6d95d3e84f0fff777004afc2dd2cef60ace4bf8293fdd40f6c889fc77b7e83d",
+      "afterSHA256": "a0e515c11d9b335c450c3b9d18a16e264dfa59aa191329688f524fdc301964bd",
+      "itemsCount": 46,
+      "itemsRawSHA256": "334ebf28c7d82d1ded773ab97a18fb5151d7cc7a044aa216320d35c87cd7598d",
+      "itemsRawExact": true
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/用户卡点逐条关联与预防.json",
+      "beforeSHA256": "4fca444782b5eef8a65a04829b64af6b11c283f9e132dcbe4cecc26534fa805b",
+      "afterSHA256": "372f0383396ed16d1dcb20ce7235f8b69203f33830e6ed1d55c0934a53417bb7",
+      "itemsCount": 216,
+      "itemsRawSHA256": "3cc5f48f7b22dcb6c4e526c81de3a8ae8bec05bd54309376176cf4e340be7774",
+      "itemsRawExact": true
+    }
+  ],
+  "scope": "仅本次三JSON/meta新增当前覆盖层及两MD尾追加；不作者候选，不重审未变数学。",
+  "boundaries": [
+    "52T/46S/216原条目全值及items片段原字节保留，原状态/历史/签字未改；两MD完整旧字节为前缀。",
+    "14类与6组合风险是教师/系统预防，92关联是选择索引，非学生新诊断或已发生831错误。",
+    "入口差分引用精确原签；两处当前body候选仅核SHA及指针存在，数学/改序内容采用取其另份独审。",
+    "本审只读ROOT；未执行课堂事务、全批验收、实际采用、摘要批准或数二仓库核验。",
+    "最终bundle、准入、安装与装后读回须另审/实测，本单不代整个系统完成。"
+  ]
+}

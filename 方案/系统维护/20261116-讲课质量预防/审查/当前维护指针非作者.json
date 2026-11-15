@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "831-teaching-prevention-version-pointer-nonauthor-v1",
+  "at": "2026-11-15T18:31:13.282612+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "2a743c6f396bc258b72e288741f3c2a047145ee608fc6da85fbe5523e2941285",
+  "reviewedPatchSHA256s": [
+    "2a743c6f396bc258b72e288741f3c2a047145ee608fc6da85fbe5523e2941285"
+  ],
+  "checks": [
+    {
+      "name": "metadata补丁精确SHA且唯一actualCheck set",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原值等于当前ROOT真实维护指针",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "仅指针一叶改变执行合同与当前正式状态均不动",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ROOT版本起止原字节不漂移",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "sourceVersionSHA256": "e242869757d2b4604d8aa21e17ceff11337a96979ec05b85a3881e026ae5c042",
+  "oldValue": "方案/系统维护/20261114-第13轮提分/批次23审计修复/内容修复/装后核验.json",
+  "newValue": "方案/系统维护/20261116-讲课质量预防/装后核验.json",
+  "targetReportObserved": {
+    "root": false,
+    "prep": false
+  },
+  "applicationAllowedNow": false,
+  "applicationPreconditions": [
+    "本批目标路径必须已有真实原verify原字节报告，全部原强制检查通过。",
+    "3546精确双角色baseline规范、原verify逐key逐list零差分；lostAllowed/exceptions/removedRequests全空。",
+    "最终精确bundle另审，旧值/CAS仍与执行时实际来源一致。",
+    "只由原维护流程apply/rebind/admit及保史接续，不能自签报告、改旧史或以候选签替真实读回。"
+  ],
+  "meaning": "通过只批准单叶metadata设计及旧值身份；观察时目标实际报告尚未就绪，不批准现在应用，不说明已安装或已验收。",
+  "boundaries": [
+    "不改ROOT/PREP/运行/课堂授权/摘要批准。",
+    "实际报告固定后由最终bundle审核再核路径/报告原字节及所有采用条件。"
+  ]
+}

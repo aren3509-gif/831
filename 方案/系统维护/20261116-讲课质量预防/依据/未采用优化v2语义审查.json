@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "831-teaching-prevention-table-optimization-v2-nonauthor-v1",
+  "at": "2026-11-15T18:35:41.563047+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "465c7a0a4bbd0b0c59fd2c4b0237f5c10eb9c53a3b26ec6e6f5926695bbc9689",
+  "reviewedPatchSHA256s": [
+    "465c7a0a4bbd0b0c59fd2c4b0237f5c10eb9c53a3b26ec6e6f5926695bbc9689"
+  ],
+  "requiredPriorPatchSHA256": "d043fe5d1dfb6f59d8932ba9d6800b5c6469a25eca0d9d0fdfe03ba0f8adc128",
+  "replacesUnadoptedOptimizationSHA256": "d7ccc2cb236a371bb04a3e734c56eee5ea78097c5ab763c81452fd1c52e39f27",
+  "priorV1ReviewSHA256": "0afb03d3026fccc2b3ee7256949e8f9418404fe4ae0aa113e6c36541cadbb341",
+  "checks": [
+    {
+      "name": "精确v2且直接接d043并替代未采用v1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "复用原精确审单原件仍一致",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "仍为原5源/3set-new同一路径+2MD",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原d043全对象/items字节及v1字段均保留:教师问题与预防表.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原d043全对象/items字节及v1字段均保留:系统问题与预防表.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原d043全对象/items字节及v1字段均保留:用户卡点逐条关联与预防.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MD旧全字节前缀与v1新增短尾均保留:教师问题与预防表.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MD旧全字节前缀与v1新增短尾均保留:系统问题与预防表.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "既有14加新增15至20共20且原6风险只引用",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "两附件源SHA真实且原14正文逐段不变",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "新增六类责任只映射既有ID",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "系统与关联六类精确指向教师原则/责任",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "28新增关联均为原项且17/19/20不强造学生卡点",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "9环节/9信号只索引有效case且环节覆盖20类",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workingIndex反向索引与20类完整相符:byExistingTeacherId",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workingIndex反向索引与20类完整相符:byExistingSystemId",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workingIndex反向索引与20类完整相符:byRelatedExistingLearnerId",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "重点清单空/日结四步/各表仅共享中心索引",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "最新入口新增15至20有精确独审接续",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "actualSemanticReview": [
+    {
+      "case": 15,
+      "finding": "严格保831三门五序、理解与稳定优先；只有当前适用且清楚稳健才续用核心关系，有限比较不机械刷路线、不承诺绝对最优、认可合法更稳异解。"
+    },
+    {
+      "case": 16,
+      "finding": "一个主要新核心对象，相关已知复用；原条件/完整自足任务/全部输出保留，不造隐形活动或缩句冒完成。"
+    },
+    {
+      "case": 17,
+      "finding": "首次四字正式开课/之后真实日号停点/同一获准课堂正常续讲分别处理；管理回复和权利领取不授课，误发保曝光，不造授权或重置事实。"
+    },
+    {
+      "case": 18,
+      "finding": "核答/小结/图后续文新词也解释；等义替换保量词/域，明确不把附近机械变正区间或局部变全域。"
+    },
+    {
+      "case": 19,
+      "finding": "同因一次选择，继续后教；300分钟/完整目标停点、材料依赖、额度上下文实质新风险仍照原规则，不催不构成越界许可。"
+    },
+    {
+      "case": 20,
+      "finding": "必读与实际材料未完列缺口停相应依赖并继续读取；新范围须明确指令但口头同意不冒已读或准入，不假写读回或摘要复核。"
+    },
+    {
+      "scope": "9信号与日结",
+      "finding": "信号仅查找不是诊断；结果不符后改写先问原行与依据，允许合理自查/识别等解释，不预判凑答案；日结先事实、分责任、接原ID/实物/下一步、更新真实重点。"
+    },
+    {
+      "scope": "重点/编号",
+      "finding": "无真实统计focus空，不硬套Top5/两天/三天；多表同事件不复发，不同事件不合并；未进重点的本题必要风险仍查，原14+6/52T/46S/216及92索引不改。"
+    }
+  ],
+  "rawPreservationEvidence": [
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/教师问题与预防表.json",
+      "beforeSHA256": "ec1b1b47c0d18d8bab48e2f0a0dde6de2eb068975ef4f309f7e08a9d0b154b6c",
+      "afterSHA256": "437b4e3bb3db1ec36d25d2ff1b5f0df398aad32dbbeab30a7f64d0681193cf88",
+      "itemsRawSHA256": "927ca233b0b3bd3576da4c00cd8602c9a082d7ec40ece3745857813738fd9373",
+      "oldItemCount": 52
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/系统问题与预防表.json",
+      "beforeSHA256": "a0e515c11d9b335c450c3b9d18a16e264dfa59aa191329688f524fdc301964bd",
+      "afterSHA256": "b0ae14f5649d8ac2b68bb1a9d380184bdd4f24701a80a58bb201fc2b458f625e",
+      "itemsRawSHA256": "334ebf28c7d82d1ded773ab97a18fb5151d7cc7a044aa216320d35c87cd7598d",
+      "oldItemCount": 46
+    },
+    {
+      "file": "方案/课堂执行/系统教师问题闭环/用户卡点逐条关联与预防.json",
+      "beforeSHA256": "372f0383396ed16d1dcb20ce7235f8b69203f33830e6ed1d55c0934a53417bb7",
+      "afterSHA256": "db011e4e12b770ba6704f30c505b1022289773ac2089e973135780178b732752",
+      "itemsRawSHA256": "3cc5f48f7b22dcb6c4e526c81de3a8ae8bec05bd54309376176cf4e340be7774",
+      "oldItemCount": 216
+    }
+  ],
+  "scope": "v2仅新增15—20/双附件来源/环节信号与真实重点索引；v1全字段和短尾精确保留范围复用原审，不重跑旧14+6或数学/工程。",
+  "boundaries": [
+    "本v2直接接d043，替代未采用v1；两者都set-new同一路径，不得叠加执行。",
+    "只读候选/既有签和ID来源，所有产物仅/tmp；ROOT/PREP/学习事实/原签不改。",
+    "非作者差分签不表示已装入、实际行为/效果已验证；最终bundle及实际准入/装后另核。"
+  ]
+}
