@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "patchFile": "/tmp/831-week1-teaching-revision/author-day1_2/补充核后术语候选补丁-v2.json",
+  "patchSHA256": "88bbead1091e6458a38c2ba8b7934eb72b59e3c8bf4ee586233c415081cbe2dd",
+  "reviewedPatchSHA256s": [
+    "88bbead1091e6458a38c2ba8b7934eb72b59e3c8bf4ee586233c415081cbe2dd"
+  ],
+  "approvedFieldCount": 3,
+  "full184Approval": false,
+  "scope": "独立补充3字段v2，和29字段v3无重叠；只补原核答术语前讲/等义核后措辞，不改净题/原答案/考场版/完整论证/Guide。",
+  "perField": [
+    {
+      "opIndex": 0,
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/2/actualTeachingText",
+      "ownerDay": 2,
+      "oldValue": "## 用财富和剩余工作期解释消费\n这一段把五期例子的资源账写成一般关系，用来解释消费与当期收入为何不总同比变。承接总资源决定平滑消费。\n\n### 题目与采用条件\n采用零利率、可借贷、无遗赠和确定寿命，剩余生活 \\(T>0\\) 期，其中还工作 \\(0\\le R\\le T\\) 期，工作时每期收入 \\(Y>0\\)，现有财富 \\(W\\ge0\\)。问：（1）平滑消费及平均消费倾向怎样表示？（2）怎样解释短期、截面与长期事实？退休收入为0时另作边界核对。\n\n### 思路\n现有财富和未来工作收入一起支持消费\n↓\n相同资源分到剩余生活期，形成每期消费\n↓\n把消费与当期收入比较，检查财富收入比和年龄结构怎样影响比例\n\n### 第1步　用资源账求消费（对应1）\n工作共带来 \\(RY\\)，加现有财富为 \\(W+RY\\)。没有利率和遗赠，且可平滑消费，故\n\\[\nTC=W+RY，\\qquad C=\\frac{W}{T}+\\frac{R}{T}Y。\n\\]\n经济含义：消费既由工资支持，也能由过去积累的财富支持，不只看眼前工资。\n\n### 第2步　将消费除以当期收入（对应1）\n平均消费倾向表示每单位收入对应的消费，且这里 \\(Y>0\\)，因此\n\\[\nAPC=\\frac{C}{Y}=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n经济含义：当期工资高低相同以外，财富和剩余工作、生活期数也会改变消费收入比。\n\n### 第3步　逐类核对比较条件（对应2）\n短期固定 \\(W>0,T,R\\) 而 \\(Y\\) 增加，\\(\\frac{W}{TY}\\) 下降，故平均消费倾向下降。若 \\(W=0\\)，这个简单模型中的比例不随 \\(Y\\) 变。\n跨家庭比较还须年龄系数可比，且高收入组的 \\(\\frac{W}{Y}\\) 较低，不能从公式断言所有高收入家庭的平均消费倾向都低。\n长期若 \\(\\frac{W}{Y}\\) 及年龄结构近似稳定，则平均消费倾向可以近似稳定。退休收入为0时，\\(\\frac{C}{Y}\\) 无定义，不能除以0；这不妨碍消费由财富支撑。",
+      "value": "## 用财富和剩余工作期解释消费\n这一段把五期例子的资源账写成一般关系，用来解释消费与当期收入为何不总同比变。承接总资源决定平滑消费。\n\n### 题目与采用条件\n采用零利率、可借贷、无遗赠和确定寿命，剩余生活 \\(T>0\\) 期，其中还工作 \\(0\\le R\\le T\\) 期，工作时每期收入 \\(Y>0\\)，现有财富 \\(W\\ge0\\)。问：（1）平滑消费及平均消费倾向怎样表示？（2）怎样解释短期、截面与长期事实？退休收入为0时另作边界核对。\n\n### 思路\n现有财富和未来工作收入一起支持消费\n↓\n相同资源分到剩余生活期，形成每期消费\n↓\n把消费与当期收入比较，检查财富收入比和年龄结构怎样影响比例\n\n### 第1步　用资源账求消费（对应1）\n工作共带来 \\(RY\\)，加现有财富为 \\(W+RY\\)。没有利率和遗赠，且可平滑消费，故\n\\[\nTC=W+RY，\\qquad C=\\frac{W}{T}+\\frac{R}{T}Y。\n\\]\n经济含义：消费既由工资支持，也能由过去积累的财富支持，不只看眼前工资。\n\n### 第2步　将消费除以当期收入（对应1）\n平均消费倾向表示每单位收入对应的消费，且这里 \\(Y>0\\)，因此\n\\[\nAPC=\\frac{C}{Y}=\\frac{W}{TY}+\\frac{R}{T}。\n\\]\n经济含义：当期工资高低相同以外，财富和剩余工作、生活期数也会改变消费收入比。\n\n这里也能从同一消费式读出“收入再多一点，消费多多少”。这里的\\(Y\\)是每个剩余工作期相同的每期收入；本次把这\\(R\\)期的每期收入都同增1单位，财富\\(W\\)、剩余生活期\\(T\\)和工作期\\(R\\)保持不变。一生资源就多\\(R\\)单位，平均到\\(T\\)个生活期，每期消费多\\(\\frac RT\\)单位。当前只讨论这个共同收入参数的变化；这个变化比例叫边际消费倾向，记作\\(MPC=\\frac RT\\)。它与“全部消费除以全部当期收入”的\\(APC\\)不是同一个比例。\n\n当固定财富\\(W>0\\)且\\(Y>0\\)时，\\(APC=MPC+\\frac{W}{TY}>MPC\\)；财富为0时，两者在这个简化模型中才相等。核答中的\\(MPC\\)和这条比较就来自这里。\n\n### 第3步　逐类核对比较条件（对应2）\n短期固定 \\(W>0,T,R\\) 而 \\(Y\\) 增加，\\(\\frac{W}{TY}\\) 下降，故平均消费倾向下降。若 \\(W=0\\)，这个简单模型中的比例不随 \\(Y\\) 变。\n跨家庭比较还须年龄系数可比，且高收入组的 \\(\\frac{W}{Y}\\) 较低，不能从公式断言所有高收入家庭的平均消费倾向都低。\n长期若 \\(\\frac{W}{Y}\\) 及年龄结构近似稳定，则平均消费倾向可以近似稳定。退休收入为0时，\\(\\frac{C}{Y}\\) 无定义，不能除以0；这不妨碍消费由财富支撑。",
+      "oldValueSHA256": "87cdd887d0757090b0eb6d90bd4c6448967aff65d38a63f2502dc2900054a7e2",
+      "newValueSHA256": "96bd595a41871ee6907a549b82a58f9af5c5f3eed59d56af8567c6900a3f0ac8",
+      "checks": {
+        "currentCASExact": true,
+        "inventoryCASExact": true,
+        "oldSHAExact": true,
+        "newSHAExact": true,
+        "ownerDay1or2": true,
+        "notFrozenSource": true
+      },
+      "actualEvidence": "原C=W/T+(R/T)Y、APC=C/Y和W≥0/R∈[0,T]域不变。此Y明确为所有R工作期的共同每期收入参数，W,T,R固定，每期同时增1令总资源增R、每期C增R/T，所以MPC=R/T不是仅某一期临时收入冲击的1/T。W>0,Y>0时APC−MPC=W/(TY)>0，W0才等。实际旧核答的考场及全文已各声明W>0比较，原输出/结果相容，不改答案。",
+      "originalContextRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/41/teachingRounds/2/actualTeachingText",
+          "inventoryIndex": 109
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/41/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+          "inventoryIndex": 28
+        },
+        {
+          "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+          "pointer": "/items/40/payload",
+          "inventoryIndex": 110
+        }
+      ]
+    },
+    {
+      "opIndex": 1,
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/9/afterFeedbackFramework/2",
+      "ownerDay": 2,
+      "oldValue": "用两行动净收益差判断，不把开工净现金流直接当相对优势。",
+      "value": "用两行动净收益差判断；开工本身的收入减新增支出，还须与不开工所得比较。",
+      "oldValueSHA256": "b07243b0d4b782c34f19a506719823994a0b2cb891002e1b2ded051a58ae54b4",
+      "newValueSHA256": "ffc7c6eba92cbafc6dc209d731f3097dc90c39da4becb4e8bdf0ca702a3f00f3",
+      "checks": {
+        "currentCASExact": true,
+        "inventoryCASExact": true,
+        "oldSHAExact": true,
+        "newSHAExact": true,
+        "ownerDay1or2": true,
+        "notFrozenSource": true
+      },
+      "actualEvidence": "原已讲两行动为开工200−90=110与出租80，真实优势差110−80=30。用收入减新增支出解释净现金流，同时明确仍须减对照行动所得，与原机会成本/沉没成本和长期租费处理完全相同；仅核后框架等义换词。",
+      "originalContextRefs": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/9/deliveryRounds/0/teacherText/0",
+          "inventoryIndex": 35
+        },
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/9/deliveryRounds/0/teacherText/1",
+          "inventoryIndex": 36
+        },
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/9/deliveryRounds/0/studentPrompt",
+          "inventoryIndex": 37
+        },
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/9/deliveryRounds/0/teacherAnswer/0",
+          "inventoryIndex": 38
+        }
+      ]
+    },
+    {
+      "opIndex": 2,
+      "file": "资料/教学备课/宏观课程实施候选.json",
+      "pointer": "/lessons/0/goals/3/teacherAfterAnswerSummary",
+      "ownerDay": 1,
+      "oldValue": "### 小总结\n\n经济含义：记账恒等式核总量，行为关系描述人怎样选择。\n\n认出它：题目问“能否推出”，先查有没有足够行为与闭合条件。\n\n骨架：列已知 → 区分恒等式与行为 → 固定条件下比较新旧 → 说明不能外推之处。\n\n边界：固定产出的局部消费变化不能直接作为一般均衡产出变化。\n\n易错：GDP用途恒等式不包含货币市场，不推出实际货币余额等于产出。",
+      "value": "### 小总结\n\n经济含义：记账恒等式核总量，行为关系描述人怎样选择。\n\n认出它：题目问“能否推出”，先查有没有足够行为与闭合条件。\n\n骨架：列已知 → 区分恒等式与行为 → 固定条件下比较新旧 → 说明不能外推之处。\n\n边界：在产出暂固定条件下算出的消费变化，不能直接当作整个经济的产出变化。\n\n易错：GDP用途恒等式不包含货币市场，不推出实际货币余额等于产出。",
+      "oldValueSHA256": "f5732583764b194ce89c66f58d7c38e87a6f9950349e5621adee8484e52a6b11",
+      "newValueSHA256": "96cf229ee832fbce528c1d835481284dfbd01656de1fee1613a8507ddd576636",
+      "checks": {
+        "currentCASExact": true,
+        "inventoryCASExact": true,
+        "oldSHAExact": true,
+        "newSHAExact": true,
+        "ownerDay1or2": true,
+        "notFrozenSource": true
+      },
+      "actualEvidence": "固定Y下减税10使消费增8只来自原线性消费函数与固定条件，不能据此决定全部经济Y。用已讲对象替“局部/一般均衡”，未把全经济均衡条件误换成单一模型无条件结论；其余五行内容原字节不动。",
+      "originalContextRefs": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/0/goals/3/teacherLanguage",
+          "inventoryIndex": 115
+        },
+        {
+          "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+          "pointer": "/items/23/payload",
+          "inventoryIndex": 75
+        },
+        {
+          "file": "资料/教学备课/宏观课内净题面/A0-T4.json",
+          "pointer": "/teacherAnswer",
+          "inventoryIndex": 82
+        }
+      ]
+    }
+  ],
+  "authorBasis": {
+    "file": "/tmp/831-week1-teaching-revision/author-day1_2/补充核后术语逐字段依据-v2.json",
+    "sha256": "db90f7eca50c56cbc6503f8f1a11f1cd2b7c344ef7186d5a2260d5e713bc4875"
+  },
+  "versionBoundary": "原a18afa…补充v1未由本报告批准。v2明确共同收入参数口径后才按本精确新值审；原候选和原签不改。",
+  "mathematicsChecks": {
+    "incomeCommonAcrossRWorkingPeriods": true,
+    "deltaLifetimeResourcesForCommonDeltaY1": "R",
+    "deltaCForCommonDeltaY1": "R/T",
+    "APCMinusMPC": "W/(T*Y)",
+    "cashFlowAndAdvantage": "200−90=110;110−80=30",
+    "fixedYConsumptionDelta": "0.8*10=8"
+  },
+  "rootWrites": 0,
+  "prepWrites": 0
+}

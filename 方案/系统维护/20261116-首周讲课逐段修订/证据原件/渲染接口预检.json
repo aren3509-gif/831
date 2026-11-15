@@ -1,0 +1,441 @@
+{
+  "kind": "831现有渲染/运行接口只读工程预检，非迁移候选或采用批准",
+  "at": "2026-11-15T20:23:19.832389+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "rootWritten": false,
+  "prepWritten": false,
+  "authorCandidateWritten": false,
+  "contentApproved": false,
+  "bundleApproved": false,
+  "codeEvidence": [
+    {
+      "file": "方案/课堂执行/当前任务只读索引R6.py",
+      "sha256": "c5cb4b2d1b1d155f9e898708edf5d6dc85af79e035d401cc3d85095deee92db3",
+      "functions": {
+        "material_refs": 45,
+        "check_ref": 67,
+        "build": 91
+      }
+    },
+    {
+      "file": "方案/课堂执行/R11深化可信接线.py",
+      "sha256": "aabfb91b3b28667629d26d0d0656f8f2a05359d8b20dcfb291572839ab10952a",
+      "functions": {
+        "digest": 12,
+        "apply_candidate": 46,
+        "validate_sources": 94
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+      "functions": {
+        "binding_set": 184,
+        "cmd_apply": 259,
+        "rebind_json": 431,
+        "cmd_rebind": 479,
+        "cmd_propagate": 628,
+        "derive_walk": 693,
+        "derive_once": 723
+      }
+    },
+    {
+      "file": "方案/系统维护/20261107-112条增量实质整改/负荷与运行核查/投影当前日表与全部课堂消费者.py",
+      "sha256": "a60293b211fa450ab83e45af7cb78434ede80fb19ccb068084010f05f10f5433",
+      "functions": {
+        "prose": 41,
+        "material_text": 70
+      }
+    },
+    {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+      "functions": {
+        "main": 33
+      }
+    },
+    {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "sha256": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8",
+      "functions": {
+        "check_request": 2527
+      }
+    },
+    {
+      "file": "831_mobile.py",
+      "sha256": "53968175fdb0830f5784f4ea6c57e14513b2c0268d9cbbb5ce04d332061c19cc",
+      "functions": {
+        "index": 130
+      }
+    }
+  ],
+  "priorityAndFormat": {
+    "teachingDeliverySourceRefs": "R6.material_refs：contentType==teaching时，key存在即取teachingDeliverySourceRefs；缺key才取sourceRefs。空数组不回退；null也不回退并会使后继遍历失败，不用null表示缺省。",
+    "answerDeliverySourceRefs": "contentType==answer时同样按key存在优先；其它contentType仍取sourceRefs。",
+    "frameworkAfterFeedbackSourceRefs": "当前抽取器main在主refs后单独追加after-feedback-framework通道；R6.build没有自动列出此字段，现行框架规定教师在合法核后另读另发。字段名本身没有冻结或CHECK自动授权，须只挂已允许的原CHECK材料并保原requiresFrozenDraft/阶段/分钟/ID。",
+    "newStringRefShape": {
+      "file": "仓库相对新JSON路径（由主控选定）",
+      "jsonPointer": "/明确容器/明确字符串字段",
+      "sha256": "实际整个JSON文件原字节SHA256",
+      "valueSHA256": "该原字符串UTF8字节SHA256",
+      "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+    },
+    "jsonPointerPreference": "用jsonPointer；R6.check_ref与抽取器实际读jsonPointer。R12重绑支持pointer/jsonPointer别名但双写不一致拒绝，不能据此推断R6接受只有pointer。",
+    "sourceProjection": "抽取器允许直接字符串ref即已选叶，旧sourceProjection存在时直接字符串也可解析；结构对象投影必须逐键存在。R6索引不渲染/不应用投影，只验源位置。"
+  },
+  "privateFlags": {
+    "teacherOnly": "不是通用自动过滤门。R6 material_refs/check_ref以及旧prose都不因teacherOnly:true过滤；不可只加此布尔值后把控制串留在被选refs中。",
+    "sendToStudent": "抽取器collect对目标对象或子对象的sendToStudent:false停收；不是引用对象上的通用放行控制。直接选中的字符串没有可继承的teacherOnly过滤。teacherOnlyDeliveryNote指针会被抽取器显式排除。",
+    "safeSeparation": "当前源/私注可留教师准备索引；真正学生正文用专用delivery refs精确指向干净字符串。独立题和保护材料仍先过原准入，不能靠标记隐藏已选答案或假称已展示图。"
+  },
+  "runtimeVsRendering": {
+    "R6": "教师私用只读位置索引，bodyIncluded=false且audience!=teacher拒绝，不发送正文；831_mobile.index仅适配根后调用同一build。",
+    "originalGate": "课堂准入check_request核阶段、材料、实审、真实冻结/保护/预算；教学材料跨teacher→student只有plannedTeachingBeforeIndependent且非空teachingDeliverySourceRefs等原条件才走教学例外。它不把任意delivery refs渲染成消息。",
+    "legacyPureRenderer": "旧prose可取JSON字符串，teaching material_text优先teachingDeliverySourceRefs；answer仍只用sourceRefs（并对original-answer限制主R3），不识别answerDeliverySourceRefs/frameworkAfterFeedbackSourceRefs，也无通用teacherOnly/sendToStudent过滤。不把整套旧生成器重跑当作本批当前接口，它还生成配置/日表等。",
+    "noUnverifiedClaim": "未找到当前统一自动学生消息发送器支持全部四类标记；已证实的是索引优先refs、抽取器通道和人工执行合同，不宣称旧renderer会自动执行新规则。"
+  },
+  "R11Migration": {
+    "sourceRefsMustContainNewDisplay": false,
+    "criticalInvariant": "R11深化可信接线.validate_sources要求每一个m.sourceRefs解析值==m.payload；此路径同时保payloadSHA256=digest(payload)、sourceRefs和figureDisplays。R11新显示不能加入sourceRefs，否则原门正确拒绝。",
+    "minimumExistingInterface": "原维护文件/REG.payload/sourceRefs/reviewEvidence.reviewedPayloadSHA256s及后台控制原字节保留；新R13显示JSON存当前可见串。teaching材新增/改teachingDeliverySourceRefs，answer材新增/改answerDeliverySourceRefs，只选新可见串；保原conditionalRecoveryOnly/活动/阶段/冻结/费用合同。",
+    "hashDistinction": "ref.valueSHA256对字符串是UTF8原串；R11 reviewedPayloadSHA256s/payloadSHA256的digest是canonical JSON序列化（字符串含JSON引号/转义），不能混为一个哈希或为显示迁移重签旧payload。",
+    "propagationRisk": "这9个R11旧payload串不得进入通用propagate：原源在HISTORY_PREFIXES下虽被binding_set排除，REG内payload仍是可被完全等串替换的当前值。显示迁移只用主控明确新增源/专用refs/定点MD同步，保控制payload。",
+    "selectedNineBoundary": "主控要求D1_2七串与D3_4两串，但本次任务未给这9个精确file/pointer清单；本预检不猜选哪9条，最终迁移候选到齐时再逐条核原payload保留及显示一对一。"
+  },
+  "macroFrameworkMigration": {
+    "actualFiveCheckMaterials": [
+      {
+        "materialId": "R5-MAC-CORE-01:R1#CHECK::necessary-task-answer",
+        "registryPointer": "/materials/454",
+        "stageId": "R5-MAC-CORE-01:R1#CHECK",
+        "day": 2,
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/rounds/0/teacherAnswer",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "a887550ba44ea216b49fe99111df019cafbe4a086a01dee617186f9d150637e7",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/8",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "420107b7f87b62eba834060b7b2c2806f786f3f4033b3a0d042a9a2ddf704385",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "currentAnswerDeliverySourceRefs": null,
+        "currentFrameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/framework",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "25255d897fbf3e7595fa6189ff62a1dad034001e97a099a0b30eb9cf1e4a0d35",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "requiresFrozenDraft": "R5-MAC-CORE-01:R1#WRITE#END-FROZEN",
+        "sourceMappingRows": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/rounds/0/teacherAnswer",
+            "materialId": "R5-MAC-CORE-01:R1#CHECK::necessary-task-answer"
+          }
+        ]
+      },
+      {
+        "materialId": "R5-MAC-CORE-01:R2#CHECK::necessary-task-answer",
+        "registryPointer": "/materials/457",
+        "stageId": "R5-MAC-CORE-01:R2#CHECK",
+        "day": 2,
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/rounds/1/teacherAnswer",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "88201c92825e6d36701c6633647096a79ca4ae63fb57ea7bdc1675cb1242ddc7",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/framework/orderedSteps",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "ecb0d7204f25f1378289f755c3033743af2cb6f131fa6594d0e9ac5dc09deb58",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/9",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "dea4ca2c620880b00c1cb69e2d685fc72233b670209f3b1b7191c02988095a44",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "currentAnswerDeliverySourceRefs": null,
+        "currentFrameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/framework",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "25255d897fbf3e7595fa6189ff62a1dad034001e97a099a0b30eb9cf1e4a0d35",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "requiresFrozenDraft": "R5-MAC-CORE-01:R2#WRITE#END-FROZEN",
+        "sourceMappingRows": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/rounds/1/teacherAnswer",
+            "materialId": "R5-MAC-CORE-01:R2#CHECK::necessary-task-answer"
+          },
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/0/framework/orderedSteps",
+            "materialId": "R5-MAC-CORE-01:R2#CHECK::necessary-task-answer"
+          }
+        ]
+      },
+      {
+        "materialId": "R5-MAC-CORE-02:R1#CHECK::necessary-task-answer",
+        "registryPointer": "/materials/460",
+        "stageId": "R5-MAC-CORE-02:R1#CHECK",
+        "day": 2,
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/rounds/0/teacherAnswer",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "50a68482ae9c6c2625f1e1e607735b3d27790aaa12e2760f501cc73c67466bcc",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/10",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "66fc010f0ef74dd26f35386dd730dba2ddaf1ce7bfb08e68c5898b7b9608d16e",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "currentAnswerDeliverySourceRefs": null,
+        "currentFrameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/framework",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "requiresFrozenDraft": "R5-MAC-CORE-02:R1#WRITE#END-FROZEN",
+        "sourceMappingRows": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/rounds/0/teacherAnswer",
+            "materialId": "R5-MAC-CORE-02:R1#CHECK::necessary-task-answer"
+          }
+        ]
+      },
+      {
+        "materialId": "R5-MAC-CORE-02:R2#CHECK::necessary-task-answer",
+        "registryPointer": "/materials/463",
+        "stageId": "R5-MAC-CORE-02:R2#CHECK",
+        "day": 2,
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/rounds/1/teacherAnswer",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "dedb37eb344393188205556ef511593622e95785a3a2638bacbc0924783b9871",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/11",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "66536a1b290e5d961bcf31a65d9b5b9100a3e91754b1e4cdcf20b8470ccf12b2",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "currentAnswerDeliverySourceRefs": null,
+        "currentFrameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/framework",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "requiresFrozenDraft": "R5-MAC-CORE-02:R2#WRITE#END-FROZEN",
+        "sourceMappingRows": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/rounds/1/teacherAnswer",
+            "materialId": "R5-MAC-CORE-02:R2#CHECK::necessary-task-answer"
+          }
+        ]
+      },
+      {
+        "materialId": "R5-MAC-CORE-02:R3#CHECK::necessary-task-answer",
+        "registryPointer": "/materials/466",
+        "stageId": "R5-MAC-CORE-02:R3#CHECK",
+        "day": 2,
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/rounds/2/teacherAnswer",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "58d9a74175f63811e3514402ed631bb9b9827b409051d9137d3f77b63181900f",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/framework/orderedSteps",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "5e9eef682213cd944fa1584717f3450926f94fcb737d064cb1f71ed84ccda2bc",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/12",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "8b65b988accddf11244b826c3716087ee607591e8e401385e056f4b4425bf4c2",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "currentAnswerDeliverySourceRefs": null,
+        "currentFrameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/framework",
+            "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+            "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "requiresFrozenDraft": "R5-MAC-CORE-02:R3#WRITE#END-FROZEN",
+        "sourceMappingRows": [
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/rounds/2/teacherAnswer",
+            "materialId": "R5-MAC-CORE-02:R3#CHECK::necessary-task-answer"
+          },
+          {
+            "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+            "jsonPointer": "/units/1/framework/orderedSteps",
+            "materialId": "R5-MAC-CORE-02:R3#CHECK::necessary-task-answer"
+          }
+        ]
+      }
+    ],
+    "minimumExistingInterface": "每个CHECK明确answerDeliverySourceRefs仅选本轮teacherAnswer；frameworkAfterFeedbackSourceRefs分别指向本轮新框架字符串。保原整章框架文件字节；勿在本轮primary answer refs或after-framework里继续挂/units/0|1/framework整章。",
+    "primaryLeakToAvoid": "R2及R3末CHECK的旧sourceRefs还含整章framework/orderedSteps；只改after框架refs不够，answer无专用覆盖仍从sourceRefs发送旧整章。",
+    "sourceRefsForNonR11": "普通非R11材料可在sourceRefs保旧原文/教师私注，并补列新显示/核后框架ref以让R12当前源核验覆盖；同时使用专用answer refs防primary混入。此建议不适用于R11每个sourceRef必须等于payload的强约束。"
+  },
+  "phillipsGraphMigration": {
+    "observed": {
+      "explainStageId": "R5-W-A04-L02-TEACH-03#EXPLAIN",
+      "explainSource": {
+        "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+        "jsonPointer": "/plans/40/teachingRounds/2/actualTeachingText"
+      },
+      "existingAllowedCheckMaterial": "R5-W-A04-L02-TEACH-03::guided-task-answer",
+      "existingCheckStageId": "R5-W-A04-L02-TEACH-03",
+      "requiresFrozenDraft": "R5-W-A04-L02-TEACH-03#GUIDED-WRITE#END-FROZEN",
+      "currentAnswerDeliverySourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/40/teachingRounds/2/teacherKey",
+          "sha256": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+          "valueSHA256": "444222bac57eee154641c0a396464c95a3da7233d29091efbbf069c9e7f921f4",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "existingFigureReleaseInstruction": {
+        "file": "资料/教学备课/图解库/必要补图/菲利普斯缺口对应.png",
+        "path": "资料/教学备课/图解库/必要补图/菲利普斯缺口对应.png",
+        "sha256": "24c17629c3c4de91fc2bb066464e1a8547c7103ea4e9a400f7877d2d7eb57e31",
+        "release": "仅在本材料原完整稿冻结并进入核答后实际展示；不提前给独立净题含结果图。元数据与路径不发给学生。",
+        "releaseStageId": "R5-W-A04-L02-TEACH-03",
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "sourceRef": {
+          "file": "资料/教学备课/课堂图示实际取用.json",
+          "jsonPointer": "/items/65/displayFiles/0",
+          "sha256": "97a4931e191cadce0c1f25d9b4171ca3ea7d9e2f6023c045298ae227886253bc",
+          "valueSHA256": "2460d3bb4da0adf220cd1c709f072eeb17661912db700353f3016fa64058586a",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        "requiresFrozenDraft": "R5-W-A04-L02-TEACH-03#GUIDED-WRITE#END-FROZEN"
+      },
+      "imageBytesMatchExistingSeal": true,
+      "day": 6
+    },
+    "minimumExistingInterface": "将EXPLAIN里当前核答后图的具体解读整段移到该既有guided-task-answer原CHECK的teacherKey后续或其frameworkAfterFeedbackSourceRefs新字符串；保现有figureReleaseInstructions.releaseStageId、图SHA及requiresFrozenDraft，不新增stage/材料/时间。EXPLAIN保必要奥肯关系和推导，但不提前讲该答案图的具体点/数值。",
+    "displayBoundary": "figureReleaseInstructions的teacherOnly/sendToStudent:false是定位元数据，教师到原允许CHECK后应实际展示并解释图；元数据/路径不可当成已经展示。"
+  },
+  "sourceAndHashSteps": [
+    "主控固定新显示正文并精确实审；原R12 apply已有write操作可用UTF8 content创建新JSON，默认拒绝覆盖已有文件（不要为求通过设overwrite覆盖旧源）。新显示文件最终必须进入当前批准/BASE binding集合，原R12.binding_set只处理已列入BASE.files或Gate.approvedSourceHashes的非历史当前JSON/MD，新文件不会仅因落盘就自动加入。",
+    "在同一候选迁移中改专用delivery refs和需要的当前materialSources定位；保持两份活动登记一致。原sourceRefs中R11控制源不加新显示；普通材料可同时列新ref供原当前源核查，但不能因此混入primary发送。",
+    "新ref写真实文件SHA/valueSHA；原R12 rebind_json按实际file+jsonPointer刷新当前sha256/valueSHA256，保历史/退役/旧签字段；cmd_rebind同时derive_once重算条件深化stageContract/sourceTaskView/sourceRouteView/unitsSHA并镜像REGCOPY。",
+    "R10可信接线materialObjectSHA256是登记时对整个材料对象计算，R11是旧payload/control绑定，不能当普通文件哈希统一替换；已有真实runtime审单/帮助/冻结不手工改哈希追新源。",
+    "最后由原admit保史接准入/BASE，实际verify3546严格零差异、全引用位置、新发布列表/首周投影与图时点及非作者数值/图CAT闭合；本预检不执行这些事务。"
+  ],
+  "mappingAndMarkdown": {
+    "currentMappingStatus": "materialSources当前file/pointer/来源指纹按实际登记定位；renderedSHA256、paragraphSHA256与dayParagraphs保原renderer生成时历史快照，不作当前发送权威。当前发送只按登记实际priority refs和sourceProjection；本次不重做30日正文。",
+    "currentLocatorUpdate": "materialSources只把受影响materialId对应当前file/jsonPointer、sourceRef、sourceFileSHA256/valueSHA256按新实际引用定点同步。新增核后框架通道如旧map无行，不假称旧renderer已经渲染；主控明确新映射行用途/阶段并核。",
+    "oldSnapshots": "renderedSHA256、paragraphSHA256、dayParagraphs目前被status明确为历史生成快照，不自动当当前发送权威；不为了通过核验无差别重算旧快照。",
+    "MD": "按stageId/materialId定位现有D1—7对应段，逐字旧串或独特段界CAS替换/移动并读回；图解从EXPLAIN只去对应图段，在原CHECK后明确加入。原R12 rebind只换SHA文本不生成新正文；通用propagate只适合已审长整串，不能代段内移图或R11控制隔离。",
+    "conditionalR11": "旧renderer排conditionalRecoveryOnly，先核每个被迁移payload在日稿是否实际存在；不存在不把条件回补无端追加成日常教学。不可按后台sourceRefs整包渲染。"
+  },
+  "isolatedTests": [
+    {
+      "test": "material_refs key-existence precedence",
+      "observed": {
+        "absentFallsBack": true,
+        "presentOverrides": true,
+        "emptyDoesNotFallBack": true,
+        "nullDoesNotFallBack": true
+      }
+    },
+    {
+      "test": "new JSON string exact file/value seal through real R6 check_ref",
+      "observed": {
+        "verifiedNewStringRef": true,
+        "bodyIncludedFalse": true,
+        "wrongValueSHARejected": true
+      }
+    },
+    {
+      "test": "real R11 control-source invariants",
+      "observed": {
+        "displayOverrideDoesNotAlterControlBindings": true,
+        "addingDisplayToSourceRefsRejected": true,
+        "controlPayloadHashIsCanonicalJSONStringDigest": true
+      }
+    }
+  ],
+  "sourceSHA256sObserved": {
+    "方案/课堂执行/当前任务只读索引R6.py": "c5cb4b2d1b1d155f9e898708edf5d6dc85af79e035d401cc3d85095deee92db3",
+    "方案/课堂执行/R11深化可信接线.py": "aabfb91b3b28667629d26d0d0656f8f2a05359d8b20dcfb291572839ab10952a",
+    "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+    "方案/系统维护/20261107-112条增量实质整改/负荷与运行核查/投影当前日表与全部课堂消费者.py": "a60293b211fa450ab83e45af7cb78434ede80fb19ccb068084010f05f10f5433",
+    "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133",
+    "方案/课堂执行/课堂准入核验R5.py": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8",
+    "831_mobile.py": "53968175fdb0830f5784f4ea6c57e14513b2c0268d9cbbb5ce04d332061c19cc",
+    "方案/课堂执行/已审课堂活动登记R5.json": "dee13dfdddee23f6002a121a47e80420fa487e1734272c4096ddc0f2a17e3f92",
+    "逐日正文精确来源与段落映射.json": "4c5b140f172dcaa265abefd9020029dc0468ff574cdc3667dbc60a3084eeeb8a"
+  },
+  "boundary": "本报告仅现有接口实查与最小工程建议；未撰写被签迁移候选，未写ROOT/PREP/Git/课堂，未批准迁移内容或运行放行。未来精确候选仍可由本非作者审核。"
+}

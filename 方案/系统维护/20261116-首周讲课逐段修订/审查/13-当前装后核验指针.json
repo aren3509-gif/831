@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "831-week1-current-actualcheck-pointer-candidate-review",
+  "at": "2026-11-15T21:06:28.919824+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "9fc61fe96b6dcf5233ebee9d61c59edbaf0d12c38bde45072c75aeb0071be4d3",
+  "reviewedPatchSHA256s": [
+    "9fc61fe96b6dcf5233ebee9d61c59edbaf0d12c38bde45072c75aeb0071be4d3"
+  ],
+  "scope": "仅审核单叶当前维护报告指针候选与原值/保护边界；不证明本批实际装后核验已完成或通过。",
+  "checks": [
+    {
+      "name": "精确SHA/仅一叶且当前ROOT与PREP旧值精确吻合",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原保护判断通过及序列化仅原路径串替换不动旧签/版本/学习状态",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "目标路径为本批相对报告，不是课堂/运行/配置/授权源",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "审查明确不伪造尚未产生的实际verify结论",
+      "passed": true,
+      "detail": {
+        "targetExistsAtReview": {
+          "/workspace/831": false,
+          "/tmp/831-week1-teaching-revision-preparation": false
+        },
+        "actualVerifyReviewed": false,
+        "candidateOnly": true
+      }
+    },
+    {
+      "name": "ROOT/PREP原字节未变",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "sourceSHA256": "4b6472e41c674ebede77ab6fffbd0c0446ebec705f2707a05d7d5f93bf2583ef",
+  "originalApplyHelperSHA256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+  "applicationAuthorizedNow": false,
+  "applyOnlyAfter": {
+    "report": "方案/系统维护/20261116-首周讲课逐段修订/装后核验.json",
+    "requiredActualExecution": "未改原R12 verify已在本批实际安装内容生成真实报告，不复用旧批/拼接报告。",
+    "checksCount": 6,
+    "eachCheckPassedIsTrue": true,
+    "replayRequests": 3546,
+    "replayDifferences": {},
+    "exceptions": [],
+    "lostAllowed": [],
+    "removedRequests": [],
+    "currentEvidenceMustMatchFinalInstalledSources": true
+  },
+  "actualVerifyReviewed": false,
+  "finalBundleApproved": false,
+  "rootOrPrepWritten": false
+}

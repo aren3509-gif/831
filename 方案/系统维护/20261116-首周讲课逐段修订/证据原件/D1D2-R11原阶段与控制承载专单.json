@@ -1,0 +1,755 @@
+{
+  "records": [
+    {
+      "inventoryIndex": 168,
+      "materialId": "R11:DEPTH:B2:bridge",
+      "source": {
+        "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "pointer": "/materials/1/payload"
+      },
+      "currentBoundStageId": "R5-FIRST:B2#ROUND",
+      "currentSourceHasBoundTeacherOnlyDeliveryNote": false,
+      "currentProtocolCarrier": "当前整串payload里，与实际教学正文混发；另有R11DepthRecoverySpecs actions合同承担同一冻结/费用/返回责任。",
+      "originalExecutionSpecUnchanged": {
+        "taskId": "R11-DEPTH-B2",
+        "sourceTaskId": "GUIDED:R5-FIRST:B2#ROUND",
+        "day": 1,
+        "originStageId": "R5-FIRST:B2#ROUND",
+        "minutes": 16,
+        "sourceActivityId": "TEACH:W-M01-L01",
+        "originalWriteStageId": "R5-FIRST:B2#ROUND#GUIDED-WRITE",
+        "originalFreezeMilestoneId": "R5-FIRST:B2#ROUND#GUIDED-WRITE#END-FROZEN",
+        "originalOutputKeys": [
+          "GUIDED:R5-FIRST:B2#ROUND:batch"
+        ],
+        "beforeEventId": "R5-FIRST:B3#TEACH",
+        "budgetSlotId": "R5:DAY:01:REPAIR",
+        "branchCondition": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导固定另一量）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用",
+        "actions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:B2:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:B2:bridge",
+            "remainingMinutes": 4.75,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:B2:write",
+            "remainingMinutes": 5,
+            "plannedWorkMinutes": 5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "B2-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:B2:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:B2:check",
+            "remainingMinutes": 3.75,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:B2:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "defaultActivatedMinutes": 0,
+        "independentCredit": false,
+        "retentionCredit": false,
+        "transferCredit": false,
+        "localDraftMilestoneId": "R11:LOCAL:B2:FROZEN",
+        "localAnswerDraftBinding": {
+          "version": 1,
+          "originWriteStageId": "R5-FIRST:B2#ROUND",
+          "studentMaterialId": "R11:DEPTH:B2:write",
+          "freezeMilestoneId": "R11:LOCAL:B2:FROZEN",
+          "outputKeys": [
+            "GUIDED:R5-FIRST:B2#ROUND:batch"
+          ]
+        },
+        "newOwnCompleteDraftRequired": true,
+        "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+        "actualReservations": [],
+        "actualExecutionVerified": false,
+        "figureDisplays": [],
+        "paidInspectCarryover": null,
+        "sameDayGeneralWaitMinutesAdditional": 5,
+        "R12HistoricalBeforeRewrite": {
+          "branchCondition": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用"
+        }
+      },
+      "originalSourcePrecedingAndReturn": {
+        "originStageId": "R5-FIRST:B2#ROUND",
+        "originalWriteStageId": "R5-FIRST:B2#ROUND#GUIDED-WRITE",
+        "originalFreezeMilestoneId": "R5-FIRST:B2#ROUND#GUIDED-WRITE#END-FROZEN",
+        "beforeEventId": "R5-FIRST:B3#TEACH"
+      },
+      "studentTextCandidateFile": "R11学生正文候选补丁-需主控先保控制绑定.json",
+      "teacherProtocolPreservationFile": "R11教师控制迁移专单.json",
+      "requiredEngineeringPairing": "先把原完整payload的角色判读、触发分支、冻结/逐输出核答/真实费用/帮助与原后继责任按原角色绑入teacherOnlyDeliveryNote或现有可信教师路径，再只以显式teachingDeliverySourceRefs发学生正文。绝不单装删除协议。"
+    },
+    {
+      "inventoryIndex": 172,
+      "materialId": "R11:DEPTH:B3:bridge",
+      "source": {
+        "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "pointer": "/materials/7/payload"
+      },
+      "currentBoundStageId": "R5-FIRST:B3#CHECK",
+      "currentSourceHasBoundTeacherOnlyDeliveryNote": false,
+      "currentProtocolCarrier": "当前整串payload里，与实际教学正文混发；另有R11DepthRecoverySpecs actions合同承担同一冻结/费用/返回责任。",
+      "originalExecutionSpecUnchanged": {
+        "taskId": "R11-DEPTH-B3",
+        "sourceTaskId": "R5-FIRST:B3",
+        "day": 1,
+        "originStageId": "R5-FIRST:B3#CHECK",
+        "minutes": 20,
+        "sourceActivityId": "TEACH:W-M01-L01",
+        "originalWriteStageId": "R5-FIRST:B3#WRITE",
+        "originalFreezeMilestoneId": "R5-FIRST:B3#WRITE#END-FROZEN",
+        "originalOutputKeys": [
+          "R5-FIRST:B3:o1",
+          "R5-FIRST:B3:o2",
+          "R5-FIRST:B3:o3",
+          "R5-FIRST:B3:o4",
+          "R5-FIRST:B3:o5"
+        ],
+        "beforeEventId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
+        "budgetSlotId": "R5:DAY:01:REPAIR",
+        "branchCondition": "B2已核清，原B3完整稿最早失于三商品边际效用化简、由每元边际效用相等解出支出比例、需求数量还原或代回求题给原刻度V；保完整五输出单独复作，不回改首次稿或预授独立、保持、迁移",
+        "actions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:B3:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:B3:bridge",
+            "remainingMinutes": 5.25,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 1.25,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "01-首课B2教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:B3:write",
+            "remainingMinutes": 7,
+            "plannedWorkMinutes": 7,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "B3-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:B3:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:B3:check",
+            "remainingMinutes": 5.25,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 1.25,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:B3:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "defaultActivatedMinutes": 0,
+        "independentCredit": false,
+        "retentionCredit": false,
+        "transferCredit": false,
+        "localDraftMilestoneId": "R11:LOCAL:B3:FROZEN",
+        "localAnswerDraftBinding": {
+          "version": 1,
+          "originWriteStageId": "R5-FIRST:B3#CHECK",
+          "studentMaterialId": "R11:DEPTH:B3:write",
+          "freezeMilestoneId": "R11:LOCAL:B3:FROZEN",
+          "outputKeys": [
+            "R5-FIRST:B3:o1",
+            "R5-FIRST:B3:o2",
+            "R5-FIRST:B3:o3",
+            "R5-FIRST:B3:o4",
+            "R5-FIRST:B3:o5"
+          ]
+        },
+        "newOwnCompleteDraftRequired": true,
+        "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+        "actualReservations": [],
+        "actualExecutionVerified": false,
+        "figureDisplays": [],
+        "paidInspectCarryover": null,
+        "sameDayGeneralWaitMinutesAdditional": 5,
+        "R12HistoricalBeforeRewrite": {
+          "branchCondition": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作"
+        }
+      },
+      "originalSourcePrecedingAndReturn": {
+        "originStageId": "R5-FIRST:B3#CHECK",
+        "originalWriteStageId": "R5-FIRST:B3#WRITE",
+        "originalFreezeMilestoneId": "R5-FIRST:B3#WRITE#END-FROZEN",
+        "beforeEventId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE"
+      },
+      "studentTextCandidateFile": "R11学生正文候选补丁-需主控先保控制绑定.json",
+      "teacherProtocolPreservationFile": "R11教师控制迁移专单.json",
+      "requiredEngineeringPairing": "先把原完整payload的角色判读、触发分支、冻结/逐输出核答/真实费用/帮助与原后继责任按原角色绑入teacherOnlyDeliveryNote或现有可信教师路径，再只以显式teachingDeliverySourceRefs发学生正文。绝不单装删除协议。"
+    },
+    {
+      "inventoryIndex": 176,
+      "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+      "source": {
+        "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "pointer": "/materials/13/payload"
+      },
+      "currentBoundStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "currentSourceHasBoundTeacherOnlyDeliveryNote": false,
+      "currentProtocolCarrier": "当前整串payload里，与实际教学正文混发；另有R11DepthRecoverySpecs actions合同承担同一冻结/费用/返回责任。",
+      "originalExecutionSpecUnchanged": {
+        "taskId": "R11-DEPTH-T03-CHAIN",
+        "sourceTaskId": "R5-TOOL:T03.base:rate-power-chain-second",
+        "day": 2,
+        "originStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "minutes": 16,
+        "sourceActivityId": "TOOL:T03.base:rate-power-chain-second",
+        "originalWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-WRITE",
+        "originalFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+        "originalOutputKeys": [
+          "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "R5-TOOL:T03.base:rate-power-chain-second:o4"
+        ],
+        "beforeEventId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+        "budgetSlotId": "R5:DAY:02:REPAIR",
+        "branchCondition": "第一轮局部率/有限差实际核清，第二轮在域、逐次乘内层或二阶定义的最早断点",
+        "actions": [
+          {
+            "actionId": "inspect",
+            "materialId": "R11:DEPTH:T03-CHAIN:inspect",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+            "sourceTextLocation": "02-第2天工具教师稿.md"
+          },
+          {
+            "actionId": "bridge",
+            "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+            "remainingMinutes": 4.75,
+            "plannedWorkMinutes": 4,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "02-第2天工具教师稿.md"
+          },
+          {
+            "actionId": "write",
+            "materialId": "R11:DEPTH:T03-CHAIN:write",
+            "remainingMinutes": 5,
+            "plannedWorkMinutes": 5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+            "sourceTextLocation": "T03-学生净题.md"
+          },
+          {
+            "actionId": "freeze",
+            "materialId": "R11:DEPTH:T03-CHAIN:freeze",
+            "remainingMinutes": 0.5,
+            "plannedWorkMinutes": 0.5,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "check",
+            "materialId": "R11:DEPTH:T03-CHAIN:check",
+            "remainingMinutes": 3.75,
+            "plannedWorkMinutes": 3,
+            "includedModelWaitMinutes": 0.75,
+            "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          },
+          {
+            "actionId": "return",
+            "materialId": "R11:DEPTH:T03-CHAIN:return",
+            "remainingMinutes": 1,
+            "plannedWorkMinutes": 1,
+            "includedModelWaitMinutes": 0,
+            "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+            "sourceTextLocation": "04-冻结后核答与返回.md"
+          }
+        ],
+        "defaultActivatedMinutes": 0,
+        "independentCredit": false,
+        "retentionCredit": false,
+        "transferCredit": false,
+        "localDraftMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+        "localAnswerDraftBinding": {
+          "version": 1,
+          "originWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+          "studentMaterialId": "R11:DEPTH:T03-CHAIN:write",
+          "freezeMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+          "outputKeys": [
+            "R5-TOOL:T03.base:rate-power-chain-second:o3",
+            "R5-TOOL:T03.base:rate-power-chain-second:o4"
+          ]
+        },
+        "newOwnCompleteDraftRequired": true,
+        "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+        "actualReservations": [],
+        "actualExecutionVerified": false,
+        "figureDisplays": [],
+        "paidInspectCarryover": null,
+        "sameDayGeneralWaitMinutesAdditional": 5
+      },
+      "originalSourcePrecedingAndReturn": {
+        "originStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "originalWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-WRITE",
+        "originalFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+        "beforeEventId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH"
+      },
+      "studentTextCandidateFile": "R11学生正文候选补丁-需主控先保控制绑定.json",
+      "teacherProtocolPreservationFile": "R11教师控制迁移专单.json",
+      "requiredEngineeringPairing": "先把原完整payload的角色判读、触发分支、冻结/逐输出核答/真实费用/帮助与原后继责任按原角色绑入teacherOnlyDeliveryNote或现有可信教师路径，再只以显式teachingDeliverySourceRefs发学生正文。绝不单装删除协议。"
+    }
+  ],
+  "allRelevantSpecs": [
+    {
+      "taskId": "R11-DEPTH-B2",
+      "sourceTaskId": "GUIDED:R5-FIRST:B2#ROUND",
+      "day": 1,
+      "originStageId": "R5-FIRST:B2#ROUND",
+      "minutes": 16,
+      "sourceActivityId": "TEACH:W-M01-L01",
+      "originalWriteStageId": "R5-FIRST:B2#ROUND#GUIDED-WRITE",
+      "originalFreezeMilestoneId": "R5-FIRST:B2#ROUND#GUIDED-WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "GUIDED:R5-FIRST:B2#ROUND:batch"
+      ],
+      "beforeEventId": "R5-FIRST:B3#TEACH",
+      "budgetSlotId": "R5:DAY:01:REPAIR",
+      "branchCondition": "实际B2接手稿已写出边际效用或预算，最早失于求导（指数减1、偏导固定另一量）、每元边际效用相等（漏除价格、比值写反）或钱花完与边界理由；实际B1若尚未建立，只有本桥足以接回时适用",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:B2:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:B2:bridge",
+          "remainingMinutes": 4.75,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:B2:write",
+          "remainingMinutes": 5,
+          "plannedWorkMinutes": 5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "B2-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:B2:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:B2:check",
+          "remainingMinutes": 3.75,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:B2:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:B2:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B2#ROUND",
+        "studentMaterialId": "R11:DEPTH:B2:write",
+        "freezeMilestoneId": "R11:LOCAL:B2:FROZEN",
+        "outputKeys": [
+          "GUIDED:R5-FIRST:B2#ROUND:batch"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5,
+      "R12HistoricalBeforeRewrite": {
+        "branchCondition": "实际B2稿有非负金额与预算，最早失于构造输入、规则条件或两个等号；实际B1若尚未建立，只有本桥足以接回时适用"
+      }
+    },
+    {
+      "taskId": "R11-DEPTH-B3",
+      "sourceTaskId": "R5-FIRST:B3",
+      "day": 1,
+      "originStageId": "R5-FIRST:B3#CHECK",
+      "minutes": 20,
+      "sourceActivityId": "TEACH:W-M01-L01",
+      "originalWriteStageId": "R5-FIRST:B3#WRITE",
+      "originalFreezeMilestoneId": "R5-FIRST:B3#WRITE#END-FROZEN",
+      "originalOutputKeys": [
+        "R5-FIRST:B3:o1",
+        "R5-FIRST:B3:o2",
+        "R5-FIRST:B3:o3",
+        "R5-FIRST:B3:o4",
+        "R5-FIRST:B3:o5"
+      ],
+      "beforeEventId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
+      "budgetSlotId": "R5:DAY:01:REPAIR",
+      "branchCondition": "B2已核清，原B3完整稿最早失于三商品边际效用化简、由每元边际效用相等解出支出比例、需求数量还原或代回求题给原刻度V；保完整五输出单独复作，不回改首次稿或预授独立、保持、迁移",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:B3:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:B3:bridge",
+          "remainingMinutes": 5.25,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 1.25,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "01-首课B2教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:B3:write",
+          "remainingMinutes": 7,
+          "plannedWorkMinutes": 7,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "B3-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:B3:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:B3:check",
+          "remainingMinutes": 5.25,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 1.25,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:B3:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:B3:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "R5-FIRST:B3#CHECK",
+        "studentMaterialId": "R11:DEPTH:B3:write",
+        "freezeMilestoneId": "R11:LOCAL:B3:FROZEN",
+        "outputKeys": [
+          "R5-FIRST:B3:o1",
+          "R5-FIRST:B3:o2",
+          "R5-FIRST:B3:o3",
+          "R5-FIRST:B3:o4",
+          "R5-FIRST:B3:o5"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5,
+      "R12HistoricalBeforeRewrite": {
+        "branchCondition": "B2已核清，原B3完整稿失于K原刻度、两等号解或数量还原；保完整五输出独立复作"
+      }
+    },
+    {
+      "taskId": "R11-DEPTH-T03-CHAIN",
+      "sourceTaskId": "R5-TOOL:T03.base:rate-power-chain-second",
+      "day": 2,
+      "originStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+      "minutes": 16,
+      "sourceActivityId": "TOOL:T03.base:rate-power-chain-second",
+      "originalWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-WRITE",
+      "originalFreezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
+      "originalOutputKeys": [
+        "R5-TOOL:T03.base:rate-power-chain-second:o3",
+        "R5-TOOL:T03.base:rate-power-chain-second:o4"
+      ],
+      "beforeEventId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "budgetSlotId": "R5:DAY:02:REPAIR",
+      "branchCondition": "第一轮局部率/有限差实际核清，第二轮在域、逐次乘内层或二阶定义的最早断点",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:T03-CHAIN:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+          "remainingMinutes": 4.75,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:T03-CHAIN:write",
+          "remainingMinutes": 5,
+          "plannedWorkMinutes": 5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "T03-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:T03-CHAIN:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:T03-CHAIN:check",
+          "remainingMinutes": 3.75,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:T03-CHAIN:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
+        "studentMaterialId": "R11:DEPTH:T03-CHAIN:write",
+        "freezeMilestoneId": "R11:LOCAL:T03-CHAIN:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T03.base:rate-power-chain-second:o3",
+          "R5-TOOL:T03.base:rate-power-chain-second:o4"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5
+    },
+    {
+      "taskId": "R11-DEPTH-T04-FIXED",
+      "sourceTaskId": "R5-TOOL:T04.base#GOAL-1",
+      "day": 2,
+      "originStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+      "minutes": 16,
+      "sourceActivityId": "TOOL:T04.base",
+      "originalWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "originalFreezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
+      "originalOutputKeys": [
+        "R5-TOOL:T04.base:o1"
+      ],
+      "beforeEventId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "budgetSlotId": "R5:DAY:02:REPAIR",
+      "branchCondition": "本日T03两轮的单变量幂求导与常数因子实际已核清，第一轮在只动一个对象、同一点取值或一阶近似处未建立；更早的一元求导缺口不冒本分支。不要求尚未讲的两个变因子的乘积法则。",
+      "actions": [
+        {
+          "actionId": "inspect",
+          "materialId": "R11:DEPTH:T04-FIXED:inspect",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "读取本轮真实稿、教师实际发送与附件，核最早原因和当前范围；H02费用包含旧A1已查不适用的0.5，先付部分只补差额",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "bridge",
+          "materialId": "R11:DEPTH:T04-FIXED:bridge",
+          "remainingMinutes": 4.75,
+          "plannedWorkMinutes": 4,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "只释放本分支教师讲稿段，连续解释原断点并完成该段互动；H02-C按图登记真实展示和解释。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "02-第2天工具教师稿.md"
+        },
+        {
+          "actionId": "write",
+          "materialId": "R11:DEPTH:T04-FIXED:write",
+          "remainingMinutes": 5,
+          "plannedWorkMinutes": 5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "撤教师桥、答案、样图及新增提示，仅发当前自足净题，交齐本轮全部原输出及必要真实附件",
+          "sourceTextLocation": "T04-学生净题.md"
+        },
+        {
+          "actionId": "freeze",
+          "materialId": "R11:DEPTH:T04-FIXED:freeze",
+          "remainingMinutes": 0.5,
+          "plannedWorkMinutes": 0.5,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "冻结本CID新稿、真实消息/版本/图附件及帮助；旧稿保留",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "check",
+          "materialId": "R11:DEPTH:T04-FIXED:check",
+          "remainingMinutes": 3.75,
+          "plannedWorkMinutes": 3,
+          "includedModelWaitMinutes": 0.75,
+          "concreteWork": "按该轮规范核答逐全部原输出与图附件核；错误稿也保存，本段不提前泄答案。本动作含模型等待预算，按实际时钟记录；若无等待，工作完成后按原边界退未耗部分。",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        },
+        {
+          "actionId": "return",
+          "materialId": "R11:DEPTH:T04-FIXED:return",
+          "remainingMinutes": 1,
+          "plannedWorkMinutes": 1,
+          "includedModelWaitMinutes": 0,
+          "concreteWork": "把本次新稿具体位置接回原所求和准确后继；给同型框架及小结，未过仍阻断",
+          "sourceTextLocation": "04-冻结后核答与返回.md"
+        }
+      ],
+      "defaultActivatedMinutes": 0,
+      "independentCredit": false,
+      "retentionCredit": false,
+      "transferCredit": false,
+      "localDraftMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+      "localAnswerDraftBinding": {
+        "version": 1,
+        "originWriteStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
+        "studentMaterialId": "R11:DEPTH:T04-FIXED:write",
+        "freezeMilestoneId": "R11:LOCAL:T04-FIXED:FROZEN",
+        "outputKeys": [
+          "R5-TOOL:T04.base:o1"
+        ]
+      },
+      "newOwnCompleteDraftRequired": true,
+      "authority": "本版材料已独审；只有当前R11实际安装及课堂准入通过、已有真实断点且当天足额方可执行。",
+      "actualReservations": [],
+      "actualExecutionVerified": false,
+      "figureDisplays": [],
+      "paidInspectCarryover": null,
+      "sameDayGeneralWaitMinutesAdditional": 5
+    }
+  ],
+  "unchangedT04PrivateReference": {
+    "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+    "pointer": "/materials/1/teacherOnlyDeliveryNote",
+    "readIn": "原教师私注与图时点.json note33"
+  },
+  "proofBoundary": "本作者仅改/tmp正文，主控负责现有支持refs的分离和工程候选独审；无活动/阶段/分钟/前置/原题/原规范数学变更。"
+}

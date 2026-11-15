@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "831-week1-final-display-wording-nonauthor-review",
+  "at": "2026-11-15T21:27:18.230277+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "f6c77292185be1f20ed8c10314bc4054575d21e90f5272c83fa5626af7548b55",
+  "reviewedPatchSHA256s": [
+    "f6c77292185be1f20ed8c10314bc4054575d21e90f5272c83fa5626af7548b55"
+  ],
+  "scope": "只审该2ops当前原值/原始MD、同义措辞与数学字符不变；不重审原数学，不批准本批最终整体验收。",
+  "checks": [
+    {
+      "name": "精确候选SHA/仅原JSON字段与D3日稿两操作",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PREP当前oldValue与MD原始块字节精确匹配",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "唯一改变为同义输入措辞且原串其余字节完整保持",
+      "passed": true,
+      "detail": {
+        "oldPhrase": "题内对数装入的是",
+        "newPhrase": "题内对数的输入是",
+        "semanticReview": "原句将4-x作为ln的自变量，改为“输入”仍指相同4-x；定义域、链式法则和所有导数式未变。",
+        "oldValueSHA256": "e86eb2dfbad8baf9a7efb98c10134fd9b01e7aeb0a851008914ce931819fd463",
+        "newValueSHA256": "9ab023256be6e13253b4cb597add1b85a95eaf9b4b4795d06dfefadf06dadf90"
+      }
+    },
+    {
+      "name": "全部TeX数学块与题面/所求/阶段/分钟原字节相同",
+      "passed": true,
+      "detail": {
+        "mathBlocks": 25
+      }
+    },
+    {
+      "name": "原保护检查通过且原JSON字节只有同一句替换",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原失败证据为该单处装入命中，不改扫描/不增豁免",
+      "passed": true,
+      "detail": {
+        "failureReportSHA256": "9056357888f674f1f4f642635ae99c6df471ab6bad5dbc3a09093018d7a687b6",
+        "failure": [
+          {
+            "kind": "后台用语",
+            "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+            "pointer": "/tasks/14/teacherText",
+            "offset": 203,
+            "token": "装入",
+            "valueSHA256": "e86eb2dfbad8baf9a7efb98c10134fd9b01e7aeb0a851008914ce931819fd463"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ROOT/PREP及原候选起止不变",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "finalBundleApproved": false,
+  "actualPostFixScanReviewed": false,
+  "requiredFollowUp": "原apply/rebind后用最终源重跑原扫描/verify/引用/保真/PUB；CAT若漂移按实际SHA增量续签。",
+  "rootOrPrepWritten": false
+}

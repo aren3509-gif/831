@@ -1,0 +1,286 @@
+"""只读已实际装入的prep，装配原一键入口所需候选；不执行原工具链、不改源树。
+
+所有内容/派生/接线和最终人审必须已经完成。输出新的外置overlay与回执，
+作者仅索引真实非作者签单；最终bundle审批、一键实际运行及协作保存另做。
+"""
+import argparse
+import hashlib
+import importlib.util
+import json
+import re
+import subprocess
+from pathlib import Path, PurePosixPath
+
+VERSION = '当前版本.json'
+INSTALL = '方案/系统维护/20261112-第12轮方法主干/R12装入记录.json'
+GATE = '方案/课堂执行/R5当前升级准入.json'
+BASE = '831-base-manifest.json'
+REMOVALS = '手机删除记录.json'
+REGISTRY = '方案/课堂执行/已审课堂活动登记R5.json'
+RUNTIME = '方案/课堂执行/正式课堂运行证据R5.json'
+CONFIG = '方案/30天任务配置.json'
+CLASS_GATE = '方案/课堂执行/课堂准入核验R5.py'
+CONTROL = {GATE, BASE, REMOVALS}
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+def relative(rel):
+    p = PurePosixPath(rel)
+    need(isinstance(rel, str) and rel and not p.is_absolute() and '\\' not in rel
+         and all(s not in ('.', '..', '.git') for s in p.parts) and p.as_posix() == rel, '须为规范仓库相对路径：' + str(rel))
+    return rel
+
+
+def git(root, *args):
+    return subprocess.check_output(['git', '--no-optional-locks', *args], cwd=root)
+
+
+def names(root):
+    return {relative(s) for s in git(root, 'ls-files', '--cached', '--others', '--exclude-standard', '-z').decode().split('\0') if s}
+
+
+def live(rel):
+    # 本轮唯一例外是已封签的教学框架；它是教学规则，不是课堂事实。
+    if rel in {'手机课堂记录/831讲课框架.md', '手机课堂记录/系统改进约定.md'}:
+        return False
+    return rel.startswith(('学习记录/', '手机课堂记录/')) or rel in {
+        RUNTIME, CONFIG, CLASS_GATE, '授课权.json', '持有端.json', '开课简报基准.json', '交接状态.md'}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    for flag in ['prep', 'origin', 'base', 'out', 'plan', 'baseline', 'readback', 'preservation',
+                 'ref-current', 'ref-head', 'reference-positions', 'published-fields', 'week1']:
+        ap.add_argument('--' + flag, required=True)
+    a = ap.parse_args()
+    prep, origin, out = Path(a.prep).resolve(), Path(a.origin).resolve(), Path(a.out).absolute()
+    need(re.fullmatch('[0-9a-f]{40}', a.base), 'base须为本批真实基准完整提交号')
+    need(not out.exists() and not out.resolve().is_relative_to(prep)
+         and not out.resolve().is_relative_to(origin), 'out须为新的外置目录')
+    need(all(git(r, 'rev-parse', 'HEAD').decode().strip() == a.base for r in [prep, origin]), 'prep/origin基准不一致')
+    files = {}
+
+    def read(root, rel):
+        p = root / relative(rel)
+        need(p.resolve().is_relative_to(root), '源路径逃逸：' + rel)
+        return p.read_bytes() if p.is_file() else None
+
+    def raw(rel):
+        value = read(prep, rel)
+        need(value is not None, 'prep源缺失：' + rel)
+        return value
+
+    def add(rel, value):
+        relative(rel)
+        need(not live(rel) and rel not in CONTROL, '不得静态装配活记录或控制账：' + rel)
+        data = value if isinstance(value, bytes) else encode(value)
+        need(rel not in files or files[rel] == data, '产物路径冲突：' + rel)
+        files[rel] = data
+
+    def get(rel):
+        return files[rel] if rel in files else raw(rel)
+
+    def ref(rel):
+        return {'file': rel, 'sha256': sha(get(rel))}
+
+    def original_ref(value):
+        need(isinstance(value, dict) and set(value) == {'file', 'sha256'}
+             and sha(raw(value['file'])) == value['sha256'], '原件ref失配：' + str(value))
+        return value
+
+    plan = json.loads(raw(relative(a.plan)))
+    need(plan.get('baseCommit') == a.base, 'plan基准不符')
+    batch = relative(plan['batchDir']) + '/'
+    need(batch.startswith('方案/系统维护/'), 'batchDir须在系统维护目录')
+    stage, scope = plan['stageName'], plan['scope']
+    need(stage and scope and plan['historyKey'], '缺stageName/scope/historyKey')
+    need(relative(a.plan).startswith(batch), 'plan须在本批目录，作为精确预置输入')
+    add(a.plan, raw(a.plan))
+    version, new_version = json.loads(read(origin, VERSION)), json.loads(raw(VERSION))
+    expected_version = json.loads(json.dumps(version))
+    expected_version['maintenanceRound']['actualCheck'] = batch + '装后核验.json'
+    need(new_version == expected_version, 'prep版本文件须且仅改本批actualCheck')
+
+    catalog = {'base': a.base, 'scope': scope, 'patches': []}
+    summary = {'schemaVersion': '831-r12-independent-review-summary-v1', 'passed': True,
+               'nonAuthor': True, 'errors': [], 'patchReviews': [], 'meaning': '仅索引下列真实非作者原签单，不代签内容审批'}
+    candidates, apply_refs, propagate_refs, derived = plan['candidates'], [], [], set()
+    need(isinstance(candidates, list) and candidates, '采用候选不能为空')
+    seen = set()
+    pointer_ops = []
+    for candidate in candidates:
+        rel, role = relative(candidate['file']), candidate['role']
+        need(role in ['apply', 'propagate', 'support', 'derived'] and rel not in seen, '候选角色非法或重复')
+        seen.add(rel)
+        signature = original_ref(candidate['reviewRef'])
+        review = json.loads(raw(signature['file']))
+        h = sha(raw(rel))
+        need(review.get('passed') is True and review.get('nonAuthor') is True and review.get('errors') == []
+             and (review.get('patchSHA256') == h or h in review.get('reviewedPatchSHA256s', [])), '非作者原签单未精确绑定：' + rel)
+        add(signature['file'], raw(signature['file']))
+        if role == 'derived':
+            derived.add(rel)  # 实际派生输出只封签，不从prep复制去真实根。
+        else:
+            need(rel.startswith(batch), '可预置候选须在本批目录；派生正文请标derived')
+            add(rel, raw(rel))
+        catalog['patches'].append({'repositoryFile': rel, 'sha256': h, 'adopted': True})
+        summary['patchReviews'].append({'patchSHA256': h, 'passed': True, 'nonAuthor': True, 'reviewRef': signature})
+        if role == 'apply':
+            apply_refs.append(ref(rel))
+            pointer_ops += [op for op in json.loads(raw(rel))['ops']
+                            if op.get('file') == VERSION and op.get('pointer') == '/maintenanceRound/actualCheck']
+        if role == 'propagate':
+            propagate_refs.append(ref(rel))
+    need(apply_refs and len(pointer_ops) == 1 and pointer_ops[0].get('op') == 'set'
+         and pointer_ops[0].get('value') == batch + '装后核验.json', '缺唯一actualCheck实际set补丁')
+    add(batch + '采用补丁清单.json', catalog)
+    add(batch + '内容非作者审查汇总.json', summary)
+    for rel in plan.get('supportFiles', []):
+        need(relative(rel).startswith(batch), 'supportFiles只放本批输入/证据，禁止预置课堂输出')
+        add(rel, raw(rel))
+
+    numeric, slash = (original_ref(plan[k]) for k in ['numericReview', 'slashReview'])
+    for item, key in [(numeric, 'coveredFields'), (slash, 'entries')]:
+        review = json.loads(raw(item['file']))
+        need(review.get('passed') is True and review.get('nonAuthor') is True and review.get('errors') == []
+             and isinstance(review.get(key), list), '缺最终出站精确非作者审单')
+        add(item['file'], raw(item['file']))
+    if plan.get('originalTermReview'):
+        original_ref(plan['originalTermReview'])
+        add(plan['originalTermReview']['file'], raw(plan['originalTermReview']['file']))
+    for tool in plan['tools'].values():
+        original_ref(tool)
+        need(read(origin, tool['file']) == raw(tool['file']), '不得用此封包改工具：' + tool['file'])
+
+    baseline_raw, rb_raw = Path(a.baseline).read_bytes(), Path(a.readback).read_bytes()
+    results, rb = json.loads(baseline_raw)['results'], json.loads(rb_raw)
+    registry = json.loads(raw(REGISTRY))
+    mids = [m['materialId'] for m in registry['materials']]
+    keys = {m + '|' + role for m in mids for role in ['student', 'teacher']}
+    need(len(keys) == 2 * len(mids) and set(results) == keys and all(
+        isinstance(v, list) and all(isinstance(s, str) and not s.startswith('EXC:') for s in v)
+        and v == sorted(set(v)) for v in results.values()), '原始本批改前回放schema/双角色不全')
+    replay = rb['checks']['全部材料准入回放']
+    need(rb['checks'] and all(v.get('passed') is True for v in rb['checks'].values())
+         and replay.get('requests') == len(keys) and replay.get('differences') == {}
+         and all(replay.get(k) == [] for k in ['lostAllowed', 'exceptions', 'removedRequests']), '本批真实原verify未全部通过或非严格零差分')
+    add(batch + '改前回放.json', baseline_raw)
+    add(batch + '装后核验.json', rb_raw)
+    preservation_raw = Path(a.preservation).read_bytes()
+    preservation = json.loads(preservation_raw)
+    need(preservation.get('passed') is True and preservation.get('checks')
+         and all(v is True for v in preservation['checks'].values()), '本批真实保真失败')
+    add(batch + '保真核验.json', preservation_raw)
+    current_raw, head_raw = Path(a.ref_current).read_bytes(), Path(a.ref_head).read_bytes()
+    positions_raw = Path(a.reference_positions).read_bytes()
+    current, head, positions = json.loads(current_raw), json.loads(head_raw), json.loads(positions_raw)
+    key = lambda v: json.dumps(v, ensure_ascii=False, sort_keys=True)
+    old = {key(v) for v in positions['head']}
+    added = [v for v in positions['current'] if key(v) not in old]
+    need(current['mismatchedRefs'] == len(positions['current']) <= len(positions['head']) == head['mismatchedRefs']
+         and not added, '本批真实引用有新位置或数量增加')
+    publication_raw = Path(a.published_fields).read_bytes()
+    publication = json.loads(publication_raw)
+    need(isinstance(publication, list) and publication, '本批实际出站不能为空')
+    migration = {'passed': True, 'headMismatches': head['mismatchedRefs'], 'currentMismatches': current['mismatchedRefs'],
+        'newMismatchPositions': added, 'actualPublishedFields': len(publication),
+        'proof': '本批实际原引用工具输出及完整位置比较；所有传播/接线后的实际发布列表由最终原一键再次提取扫描',
+        'positionsSHA256': sha(positions_raw), 'publicationSHA256': sha(publication_raw)}
+    add(batch + '引用迁移证明.json', migration)
+    for name, data in [('引用当前.json', current_raw), ('引用HEAD.json', head_raw), ('完整引用位置.json', positions_raw)]:
+        add(batch + '证据原件/' + name, data)
+    add(batch + '审查/最终发布字段清单.json', publication_raw)
+    week1_raw = Path(a.week1).read_bytes()
+    week1 = json.loads(week1_raw)
+    need(week1.get('passed') is True and week1.get('registrySHA256') == sha(raw(REGISTRY)), '新第一周实际证明未绑定当前登记')
+    add(batch + '第一周材料静态核验.json', week1_raw)
+    add(batch + 'README.md', (stage + '\n\n' + scope + '\n\n'
+        '仅采用本批精确候选及最终实际派生/出站审单。旧签字、历史和冻结原源保持原字节。\n'
+        '本包基准：' + a.base + '。隔离准备证据不冒真实根已采用；最终结果取原一键回执、亲核与协作save远端读回。\n').encode())
+    evidence = {'schemaVersion': '831-r12-maintenance-continuity-v1', 'maintenanceRound': 'R12',
+        'executionVersion': version['executionVersion'], 'passed': True, 'baseCommit': a.base,
+        'stageName': stage, 'scope': scope + '；本批真实隔离准备证据，真实采用仍待原一键',
+        'evidence': {k: ref(batch + n) for k, n in [
+            ('adoptedPatches', '采用补丁清单.json'), ('independentReviewSummary', '内容非作者审查汇总.json'),
+            ('migration', '引用迁移证明.json'), ('preservation', '保真核验.json'),
+            ('fullReadback', '装后核验.json'), ('week1Materials', '第一周材料静态核验.json')]}}
+    add(batch + '接续证据.json', evidence)
+
+    # Git可见工作树加显式候选；不遍历真实根ignored副本。所有运行输出留为最终apply/rebind的产物。
+    all_names = names(prep) | names(origin) | derived | set(files)
+    delta = {rel for rel in all_names if read(prep, rel) != read(origin, rel)}
+    need(not any(live(rel) for rel in delta), 'prep触碰活记录/冻结控制/课堂门；停止，不装配')
+    immutable_inputs = set(files)
+    outputs = delta - immutable_inputs - CONTROL - {INSTALL}
+    need(all(read(prep, rel) is not None for rel in outputs), '本批源删除须另审，不在最小装配范围')
+    frozen = {u['sourceRef']['file'] for u in json.loads(raw(CONFIG))['R5NecessaryUnits']}
+    need(not outputs & frozen, '内容delta含冻结构造原源')
+    gate = json.loads(read(origin, GATE))
+    spec_rel = batch + '封签说明.json'
+    sources = sorted(set(files) | outputs | {INSTALL, spec_rel})
+    fields = {'status': stage + '隔离准备实测通过；真实采用待一键事务与远端读回', 'admissionScope': scope,
+        'currentIncrementWork': batch + 'README.md', 'currentFinalActualCheck': batch + '装后核验.json',
+        'currentMaintenanceEvidenceRef': ref(batch + '接续证据.json'),
+        'rootAdoption': {'version': stage + '（R12封装、R11执行合同不变）', 'review': batch + '内容非作者审查汇总.json',
+                        'installation': INSTALL, 'actualCheck': batch + '装后核验.json', 'recovery': None,
+                        'status': '本批真实隔离回放及精确实审；真实根结果另取原一键回执'},
+        'currentEvidenceFiles': list(dict.fromkeys(gate.get('currentEvidenceFiles', []) + sources)),
+        'pendingR13MaintenanceBatches': plan.get('remainingBatches', gate.get('pendingR13MaintenanceBatches', []))}
+    spec = {'historyKey': plan['historyKey'], 'historyFields':
+        ['status', 'admissionScope', 'rootAdoption', 'currentMaintenanceEvidenceRef', 'currentFinalActualCheck', 'currentEvidenceFiles'],
+        'addApproved': sources, 'addBase': sources, 'gateFields': fields,
+        'contentReview': ref(batch + '内容非作者审查汇总.json')}
+    add(spec_rel, spec)
+    # 原工具纯格式函数保安装记录格式；不调用任何cmd_*、不执行流水线。
+    module_spec = importlib.util.spec_from_file_location('original_r12_format', prep / plan['tools']['r12']['file'])
+    r12 = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(r12)
+    record, fmt = r12.fmt_of(read(origin, INSTALL))
+    need(all(row.get('stage') != stage for row in record['stages']), 'stage已经存在，不能重复追加')
+    static_files = {}
+    for rel in sources:
+        if rel == INSTALL:
+            continue
+        before, after = read(origin, rel), get(rel)
+        static_files[rel] = {'before': {'sha256': sha(before), 'bytes': len(before)} if before is not None else None,
+                             'after': {'sha256': sha(after), 'bytes': len(after)}}
+    record['stages'].append({'stage': stage, 'baseCommit': a.base, 'at': rb['at'],
+        'note': '本批实际隔离准备静态after；最终真实根采用须原一键回执与远端读回',
+        'patches': [batch + '采用补丁清单.json'], 'files': static_files})
+    add(INSTALL, r12.dump(record, fmt))
+    publish = sorted(outputs | CONTROL)
+    bundle = {'schema': '831-r13-reviewed-edit-bundle-v1', 'baseCommit': a.base, 'actor': 'GPT',
+        'tools': plan['tools'], 'patches': apply_refs, 'propagate': propagate_refs,
+        'admitSpec': ref(spec_rel), 'baseline': ref(batch + '改前回放.json'),
+        'numericReview': numeric, 'slashReview': slash, 'publishPaths': publish,
+        'preconditions': {rel: sha(read(origin, rel)) if read(origin, rel) is not None else None for rel in publish}}
+    if plan.get('originalTermReview'):
+        bundle['originalTermReview'] = plan['originalTermReview']
+    add(batch + '流水线输入.json', bundle)
+    out.mkdir(parents=True, exist_ok=False)
+    for rel, data in files.items():
+        target = out / 'overlay' / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    (out / '装配回执.json').write_bytes(encode({'assembled': True, 'formalRootWritten': False,
+        'originalCommandChainExecuted': False, 'selfApprovalIssued': False, 'baseCommit': a.base,
+        'bundleSHA256': sha(files[batch + '流水线输入.json']), 'publishPaths': publish, 'staticSources': sources,
+        'counts': {'apply': len(apply_refs), 'propagate': len(propagate_refs), 'derivedReviewed': len(derived),
+                   'replayRequests': len(keys), 'actualPublishedFields': len(publication)},
+        'next': '非作者精确审最终bundle；主控亲核仅复制overlay，然后运行原一键。禁止复制prep数学after及控制账。'}))
+
+
+if __name__ == '__main__':
+    main()

@@ -6,7 +6,7 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/0/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
         "valueSHA256": "31c62eccc55b6de52c2d3b32178a5d8f031d4a309e1218a2d89b7ef3ca288b34",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -17,10 +17,10 @@
         "identity": "原框架仅等义显示，同scope核答后发送；原索引/历史/旧签字保原字节"
       },
       "framework": {
-        "courseMainLine": "最低生活量参数的含义：先逐项读\\((x-a)\\)、\\((y-b)\\)、\\((z-c)\\)，说明\\(x,y,z\\)是总消费而括号是超过最低量的消费 → 分别解释a、b、c为对应商品的最低或习惯消费基准 → 写最低开支\\(p_x a+p_y b+p_z c\\)，说明收入须覆盖它才有非负剩余预算 → 用\\(x=a\\)时x剩余量为0检查单位和对象",
+        "courseMainLine": "最低生活量参数的含义：先逐项读\\((x-a)\\)、\\((y-b)\\)、\\((z-c)\\)，说明\\(x,y,z\\)是总消费而括号是超过最低量的消费 → 分别解释a、b、c为对应商品的最低消费量 → 写最低开支\\(p_x a+p_y b+p_z c\\)，说明收入须覆盖它才有非负剩余预算 → 用\\(x=a\\)时x剩余量为0检查单位和对象",
         "writtenAnswerOrder": [
           "先逐项读\\((x-a)\\)、\\((y-b)\\)、\\((z-c)\\)，说明\\(x,y,z\\)是总消费而括号是超过最低量的消费。",
-          "分别解释a、b、c为对应商品的最低或习惯消费基准；正指数有效域要求各剩余量非负，严格正效用要求均为正。",
+          "按本题采用的最低消费域，分别解释\\(a,b,c\\)为对应商品的最低消费量，\\(x-a,y-b,z-c\\)为各自额外消费量；三者均为正时原乘积效用才严格为正。",
           "写最低开支\\(p_x a+p_y b+p_z c\\)，说明收入须覆盖它才有非负剩余预算。",
           "用\\(x=a\\)时x剩余量为0检查单位和对象；a不是价格、效用指数或额外支出，不省略b、c。"
         ],
@@ -36,7 +36,7 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/2/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
         "valueSHA256": "24757ca2b7e76b2b34fa91193482d108f9b2e848fa5052670d1a8a80de1268f7",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -47,10 +47,10 @@
         "identity": "原框架仅等义显示，同scope核答后发送；原索引/历史/旧签字保原字节"
       },
       "framework": {
-        "courseMainLine": "最低消费平移后的三用途预算分配：原题已给\\(m>\\text{最低消费费用}\\)，故\\(R=m-p_xa-p_yb-p_zc>0\\) → 边界上\\(U=0\\)，最优点\\(x>a\\)、\\(y>b\\)、\\(z>c\\)，边际效用\\(MU_x=\\frac{\\beta U}{x-a}\\)等均为正，预算用尽 → 每元边际效用相等给\\[\\frac{p_x(x-a)}{\\beta}=\\frac{p_y(y-b)}{\\gamma}=\\frac{p_z(z-c)}{\\eta}=k\\]，代预算得\\(k=R\\) → 交\\[\\begin{aligned}x^*&=a+\\frac{\\beta R}{p_x},\\\\y^*&=b+\\frac{\\gamma R}{p_y},\\\\z^*&=c+\\frac{\\eta R}{p_z}.\\end{aligned}\\]，代回原U得\\[V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta R}{p_x^\\beta p_y^\\gamma p_z^\\eta}.\\]",
+        "courseMainLine": "最低消费平移后的三用途预算分配。这里“平移”就是先扣最低消费费用，再分剩余的钱。\n\n题给收入超过最低费用，先记\n\\[\nR=m-p_xa-p_yb-p_zc>0。\n\\]\n↓\n任一商品仅买到最低量就使乘积效用为0；而\\(R>0\\)允许三种额外消费都为正，故存在正效用买法。最优因此不在零额外量边界上。\n↓\n在三种额外量均正处求边际效用，再比较每元边际效用。它们为正，余钱还能改善，所以预算用尽。\n↓\n三种每元边际效用相等，等价于\n\\[\n\\frac{p_x(x-a)}{\\beta}\n=\\frac{p_y(y-b)}{\\gamma}\n=\\frac{p_z(z-c)}{\\eta}=k。\n\\]\n代预算得\\((\\beta+\\gamma+\\eta)k=R\\)，故\\(k=R\\)。\n↓\n还原三种总消费量，说明最大值存在且满足条件的内点唯一，再代回题给原\\(U\\)求\\(V\\)：\n\\[\n\\begin{aligned}\nx^*&=a+\\frac{\\beta R}{p_x},\\\\\ny^*&=b+\\frac{\\gamma R}{p_y},\\\\\nz^*&=c+\\frac{\\eta R}{p_z}。\n\\end{aligned}\n\\]\n\\[\nV=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta R}\n{p_x^\\beta p_y^\\gamma p_z^\\eta}。\n\\]",
         "writtenAnswerOrder": [
           "原题已给\\(m>\\text{最低消费费用}\\)，故\\(R=m-p_xa-p_yb-p_zc>0\\)；本问另给\\(\\beta+\\gamma+\\eta=1\\)，采用三价正、指数正、数量达到最低量。",
-          "边界上某商品只买最低量时\\(U=0\\)，故最优点各商品都多于最低量；三个边际效用\\(MU_x=\\frac{\\beta U}{x-a}\\)等均为正，最优时预算用尽。",
+          "某商品只买最低量时\\(U=0\\)；但\\(R>0\\)允许三种额外消费同时为正，存在\\(U>0\\)的可行买法，故最优点各商品都多于最低量；三个边际效用\\(MU_x=\\frac{\\beta U}{x-a}\\)等均为正，最优时预算用尽。",
           "每元边际效用相等：\\[\\frac{p_x(x-a)}{\\beta}=\\frac{p_y(y-b)}{\\gamma}=\\frac{p_z(z-c)}{\\eta}=k\\]；代入预算\\((\\beta+\\gamma+\\eta)k=R\\)，得\\(k=R\\)。",
           "交\\[\\begin{aligned}x^*&=a+\\frac{\\beta R}{p_x},\\\\y^*&=b+\\frac{\\gamma R}{p_y},\\\\z^*&=c+\\frac{\\eta R}{p_z}.\\end{aligned}\\]；说明最大值存在、在内部、候选唯一；回代预算为\\(\\text{最低费用}+R=m\\)；代回原U得\\[V=\\frac{\\beta^\\beta\\gamma^\\gamma\\eta^\\eta R}{p_x^\\beta p_y^\\gamma p_z^\\eta}.\\]。"
         ],
@@ -67,7 +67,7 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/114/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
         "valueSHA256": "303d0effd7a9a629eade29cd7ab0da743eae4ba8270472124f393f4cb800e8bb",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -96,7 +96,7 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/115/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
         "valueSHA256": "9494518d0370fde5f1af8171950fc5706ce87a9479c898f90c8adf8997473739",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -125,7 +125,7 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/116/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
         "valueSHA256": "3320a42b07f597b03e2dd4f8db5167f2e2dfc4df63fa149bab18952d5c9c3f39",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
@@ -155,8 +155,8 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/139/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
-        "valueSHA256": "2b3c62238493bd6d67ee1ab4e3e08188e9fb52c6fb4fa4af9a798dd77e861a0c",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+        "valueSHA256": "db1701aae4584c30e983e4ed066333df6897408d56f7f5d88bb9252b31447633",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "teacherOnlyDeliveryNote": {
@@ -166,12 +166,12 @@
         "identity": "原框架仅等义显示，同scope核答后发送；原索引/历史/旧签字保原字节"
       },
       "framework": {
-        "courseMainLine": "先声明正域、λ不变和利率未定。 → 普通年度按新旧需求倍率保留利率倍率。 → 另列利率不变时年度精确值。 → 连续口径由对数导数另得5%条件式；持有量另需市场均衡。",
+        "courseMainLine": "先写明\\(Y,i,P,\\lambda>0\\)，且\\(\\lambda\\)固定、利率是否改变尚未知 → 把普通年度收入增长10%写成新收入是原来的1.10倍，计算新旧需求之比时保留利率的新旧比 → 只有另取利率不变，才给普通年度的精确数值 → 若10%指连续增长率，另作对数求导，利率不变时才为5%；若问持有量还须采用货币市场均衡",
         "writtenAnswerOrder": [
-          "先声明正域、λ不变和利率未定。",
+          "先说明\\(Y,i,P,\\lambda\\)均为正，\\(\\lambda\\)在同一路径固定；题面未给利率不变，不能先替它固定。",
           "普通年度按新旧需求倍率保留利率倍率。",
           "另列利率不变时年度精确值。",
-          "连续口径由对数导数另得5%条件式；持有量另需市场均衡。"
+          "若10%指连续增长率，再对对数随时间求导；利率不变时才得5%。从货币需求改说实际持有量时，还要写明采用\\(M=M^d\\)。"
         ],
         "mustDeliverInThisScope": [
           "Y增长10%时实际货币增长率",
@@ -184,8 +184,8 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/140/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
-        "valueSHA256": "30ca15d414720a8df453bee003a4b8e93161634d3793764911368a052b54138a",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+        "valueSHA256": "752daeb0e85dae510c7d59fc88d0ddda5848ebe0aa780bc035eb4ae7f2147049",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "teacherOnlyDeliveryNote": {
@@ -195,12 +195,12 @@
         "identity": "原框架仅等义显示，同scope核答后发送；原索引/历史/旧签字保原字节"
       },
       "framework": {
-        "courseMainLine": "声明正域及市场均衡。 → 写\\(V=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}\\)。 → 代需求并逐步约分得到速度函数。 → 乘回实际余额验Y，单列原式奇点。",
+        "courseMainLine": "先列正的收入、利率、价格与参数，并采用\\(M=M^d\\) → 流通速度是收入除以实际持币，写\\(V=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}\\) → 代入题给需求再约分 → 把所得速度乘回实际余额应得Y；若i=0，先回原需求式看分母，不能把简化式的0当有效速度",
         "writtenAnswerOrder": [
-          "声明正域及市场均衡。",
+          "先写\\(Y,i,\\lambda,P>0\\)，并说明用货币均衡\\(M=M^d\\)把题给需求当实际持有量。",
           "写\\(V=\\frac{PY}{M}=\\frac{Y}{\\frac{M}{P}}\\)。",
           "代需求并逐步约分得到速度函数。",
-          "乘回实际余额验Y，单列原式奇点。"
+          "把速度乘回\\(\\frac{M}{P}\\)应得到Y；i=0时原需求的分母已为0，不能只代最后简化式并报速度为0。"
         ],
         "mustDeliverInThisScope": [
           "货币流通速度\\(V(Y,i,\\lambda)\\)"
@@ -212,8 +212,8 @@
       "originalFrameworkRef": {
         "file": "资料/教学备课/教师全量训练任务索引.json",
         "jsonPointer": "/members/141/framework",
-        "sha256": "54ddec2a3f3de2010d4bfbc57842b3e83d6717badd4f0cd3a9241e1e65687f07",
-        "valueSHA256": "dd898225b954ded89f5d28f43d71a7287ccd707afd84cfd371a018f719d1f215",
+        "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+        "valueSHA256": "327f0e93577bd46664d8d89eee52be8a3b8b640689670ea53827bfce4d1e4023",
         "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
       },
       "teacherOnlyDeliveryNote": {
@@ -223,12 +223,12 @@
         "identity": "原框架仅等义显示，同scope核答后发送；原索引/历史/旧签字保原字节"
       },
       "framework": {
-        "courseMainLine": "先声明正域、均衡和固定i,Y。 → 用偏导或两情景倍率判断λ的直接作用。 → 解释余额需求下降与速度上升。 → 若i,Y同变，列总变化边界，不把偏导冒总效应。",
+        "courseMainLine": "先保\\(i,Y,\\lambda>0\\)及货币均衡，本次比较只改\\(\\lambda\\)，i和Y不变 → 在\\(V=i\\lambda\\sqrt Y\\)中看\\(\\lambda\\)的系数，或比较两情景的速度之比 → 对照实际余额需求下降、速度上升 → 若i、Y也一起变，就要把它们的变化保留，不能用只改\\(\\lambda\\)的方向代总变化",
         "writtenAnswerOrder": [
-          "先声明正域、均衡和固定i,Y。",
+          "采用正的i、Y、\\(\\lambda\\)及货币均衡；跨参数情景只改\\(\\lambda\\)，i、Y保持不变。",
           "用偏导或两情景倍率判断λ的直接作用。",
           "解释余额需求下降与速度上升。",
-          "若i,Y同变，列总变化边界，不把偏导冒总效应。"
+          "若利率i和收入Y也随\\(\\lambda\\)变化，须把这两条作用一起计入；只固定它们求出的偏导方向，不能直接说成全部变化的方向。"
         ],
         "mustDeliverInThisScope": [
           "λ增大时货币流通速度的变化",

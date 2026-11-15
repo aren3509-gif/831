@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "831-week1-current-cat-review-ref-engineering-review",
+  "at": "2026-11-15T21:07:40.234510+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "2eca215a7cfe9c71d7b84d079ead5bd58a7c88618c2787d6a9bfb6592ddf24af",
+  "reviewedPatchSHA256s": [
+    "2eca215a7cfe9c71d7b84d079ead5bd58a7c88618c2787d6a9bfb6592ddf24af"
+  ],
+  "scope": "只签双登记当前CAT专业审单接线与精确源签完整性，复用CAT专业审，不重复数学/费/图内容审查。",
+  "checks": [
+    {
+      "name": "候选精确SHA且仅双登记当前reportRef",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "实际非作者专业报告存在/原字节SHA/通过/绑定当前CAT",
+      "passed": true,
+      "detail": {
+        "file": "方案/系统维护/20261116-首周讲课逐段修订/审查/条件深化当前目录精确独审.json",
+        "sha256": "dde97a2e7b49df3a8388ee2abcf8d7820ca13339b1ef5d60c515d7542442b99f",
+        "catalogSHA256": "d53ce2f6c1c0fcf4e0b85eeb385d74269819a0146a9204fccb1e741da6c57499",
+        "reviewer": "/root/r13_fraction_independent_a"
+      }
+    },
+    {
+      "name": "报告专业构造出口CAT/SVG原件SHA均对应实际当前源",
+      "passed": true,
+      "detail": {
+        "bad": [],
+        "bindings": [
+          {
+            "file": "资料/教学备课/R11条件深化/十单元条件深化.json",
+            "sha256": "d53ce2f6c1c0fcf4e0b85eeb385d74269819a0146a9204fccb1e741da6c57499"
+          },
+          {
+            "file": "资料/教学备课/R11条件深化/U05A-教师示范.svg",
+            "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+          }
+        ]
+      }
+    },
+    {
+      "name": "旧专业签原件SHA仍有效且不被覆盖",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "双登记oldValue吻合，仅2ref变化，历史原签及其原始片段保持",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "引用既有报告权限边界不授课堂/运行/全系统准入",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "当前原源报告与CAT起止SHA全部不变",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "relatedConditionalActualCheckPointerReview": {
+    "file": "/tmp/831-week1-teaching-revision-review/current-actualcheck-pointer-review.json",
+    "sha256": "d4cf93c9d344269658ab270bb3ec3abb763e1d65785256f7ee08defd14b37bf1",
+    "patchSHA256": "9fc61fe96b6dcf5233ebee9d61c59edbaf0d12c38bde45072c75aeb0071be4d3",
+    "applyCondition": "原verify真实六项passed/3546零diff后才apply，不能随本2refs提前装。"
+  },
+  "afterApplyRequirement": "原rebind后CAT必须仍精确d53ce2f6c1c0fcf4e0b85eeb385d74269819a0146a9204fccb1e741da6c57499；最终实际验收及bundle另审。",
+  "contentApproved": false,
+  "runtimeApproved": false,
+  "formalClassAuthorized": false,
+  "rootOrPrepWritten": false,
+  "finalBundleApproved": false
+}

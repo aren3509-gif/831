@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "831-week1-final-current-cat-review-ref-nonauthor-review",
+  "at": "2026-11-15T21:34:02.698409+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "dc21a7413c9664797f86fde93f0abb42cb8e3f5e52b9235d6097e682ae1f25ef",
+  "reviewedPatchSHA256s": [
+    "dc21a7413c9664797f86fde93f0abb42cb8e3f5e52b9235d6097e682ae1f25ef"
+  ],
+  "scope": "只签末核两当前reportRef机械接线，精确复用v2专业审单，不重审目录内容、原数学/费用/图或旧规则。",
+  "checks": [
+    {
+      "name": "精确SHA/仅双登记当前reportRef且双操作同值",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "实际v2专业单原SHA/通过/当前CAT精确绑定",
+      "passed": true,
+      "detail": {
+        "reviewer": "/root/r13_fraction_independent_a",
+        "catalogSHA256": "777bf049a82dcf05ca559329a3da79f5fed7f80214b93969fe7aa98afff43370"
+      }
+    },
+    {
+      "name": "原dde9专业单原字节保留且v2精确引用原d53链",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CAT与原图构造出口实际源签无漂移",
+      "passed": true,
+      "detail": {
+        "bad": [],
+        "bindings": [
+          {
+            "file": "资料/教学备课/R11条件深化/十单元条件深化.json",
+            "sha256": "777bf049a82dcf05ca559329a3da79f5fed7f80214b93969fe7aa98afff43370"
+          },
+          {
+            "file": "资料/教学备课/R11条件深化/U05A-教师示范.svg",
+            "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+          }
+        ]
+      }
+    },
+    {
+      "name": "仅2当前ref变化，现行oldValue/双登记原字节同及历史原签片段保真",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "专业签权限边界保留，不授课堂/运行/全系统准入",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "所有现行源/原签/PREP起止SHA保持，ROOT无写入",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "rootOrPrepWritten": false,
+  "contentApproved": false,
+  "finalBundleApproved": false,
+  "afterApplyRequirement": "原apply/rebind后CAT仍精确777bf049a82dcf05ca559329a3da79f5fed7f80214b93969fe7aa98afff43370；随后实际原verify与最终bundle另审。"
+}

@@ -1,0 +1,1692 @@
+{
+  "kind": "微观R1框架/H02-C图时点及R11同型源错配只读工程补充，非修复补丁或采用签单",
+  "at": "2026-11-15T20:30:58.657159+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "rootWritten": false,
+  "prepWritten": false,
+  "candidateWritten": false,
+  "contentApproved": false,
+  "sourceCode": {
+    "file": "方案/课堂执行/R11深化可信接线.py",
+    "sha256": "aabfb91b3b28667629d26d0d0656f8f2a05359d8b20dcfb291572839ab10952a",
+    "validate_sourcesLine": 94,
+    "installFinishLine": 299
+  },
+  "R11ActualPureReadback": {
+    "materialsChecked": 42,
+    "matching": 27,
+    "rejected": 15,
+    "extraPrivateRefCases": 13,
+    "payloadObjectMismatchCases": 2,
+    "all42": [
+      {
+        "registryIndex": 1715,
+        "materialId": "R11:DEPTH:B2:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/0/payload",
+              "valueSHA256": "969dfb70bf737fa9149211999e1f003aea29f72207f05d0e756213f16be1820f"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "d07d8d5ccf7c621823f9b6665df4158845d369f711049fba691223000ffc2dea",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1716,
+        "materialId": "R11:DEPTH:B2:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/1/payload",
+              "valueSHA256": "549dcb9fc268c76fa5de6b313845f038b91b860defbf402866166c69918a5d4c"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "96b347797603cb2cc66aedd2a9837b10d64678b5dd04110f188c162e26865dd2",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1717,
+        "materialId": "R11:DEPTH:B2:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/2/payload",
+              "valueSHA256": "840313e687fccef4c7f5fabccc19316bc2e8a3fdcd187e5fe60783faee06e316"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "d5fe8f9459f1ba351a4c1db7de6fc5472b7fd43988ff579e197a9ab8e6057fa7",
+        "allPayloadMatchingRefsCount": 0,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/2/payload",
+            "valueSHA256": "840313e687fccef4c7f5fabccc19316bc2e8a3fdcd187e5fe60783faee06e316"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": "no currently matching payload reference; not tested with an empty list"
+      },
+      {
+        "registryIndex": 1718,
+        "materialId": "R11:DEPTH:B2:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/3/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1719,
+        "materialId": "R11:DEPTH:B2:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/4/payload",
+              "valueSHA256": "89201217b72ee5a771b2f3de35910025d4eec356c9b50559936797c7a9408762"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "e7bffbbfae41f2851a56e2db0fc1ea7e8a85fa4cb5baeed70bf88cae6d4c3d4f",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1720,
+        "materialId": "R11:DEPTH:B2:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/5/payload",
+              "valueSHA256": "1136beeb6a3fc1930f77e44d3212cd155fd512a901aa34927a8d4f986d0af887"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "9b3949231ddbf8cfa78f4c35814d763e92c6334e52536398c7dc0bc3efc58a7f",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1721,
+        "materialId": "R11:DEPTH:B3:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/6/payload",
+              "valueSHA256": "e6a9f2a6274a1c60113512938b965307f2e7def7855999fd8023a74d11898709"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "213e758a34d0c4b6f4a799c47e2dec968525fc754d96072c33c928fc2e1ac6a0",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1722,
+        "materialId": "R11:DEPTH:B3:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/7/payload",
+              "valueSHA256": "e1906d1c70ab972480d3cdb7f798c2a8540f77363e5a75f4ac1728493df92305"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "ffe2df6f245746a4a2ecc62ce175c13e92a6b2ba4a8eaf9fc28d6bb9a6d9319b",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1723,
+        "materialId": "R11:DEPTH:B3:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/8/payload",
+              "valueSHA256": "b0dc85628df07f27e3456ede127be35edd931b7f38ed8716726bc1b1cf679024"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "b0dc85628df07f27e3456ede127be35edd931b7f38ed8716726bc1b1cf679024",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1724,
+        "materialId": "R11:DEPTH:B3:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/9/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1725,
+        "materialId": "R11:DEPTH:B3:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/10/payload",
+              "valueSHA256": "2cec37ee72d71fc3162863ae1e7ac20cba58527a6ec40eb8ba3f16d9acca31d0"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "bc32d62e08909129ebaea23beb52db0017322e2d2421af8eeb4f4c49d392da72",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1726,
+        "materialId": "R11:DEPTH:B3:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/11/payload",
+              "valueSHA256": "a75907deb2ba6b0be9e1442f7140f70c7d70015cbec02175eab7d3ac08660122"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "d6f174027a9819a931a3b53ac413971c9a6950efd817dc7361c4fe07101888cf",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1727,
+        "materialId": "R11:DEPTH:T03-CHAIN:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/12/payload",
+              "valueSHA256": "5d20fdb909c142cb7228085d9cef7d517b8edb44dfb644bdb6ad73a5f04e8013"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "bdc7fdc074e1d43b9ea682f4cb9465a8e275892e2badeb7e736cd8ed0a19674f",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1728,
+        "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/13/payload",
+              "valueSHA256": "a85248279dedf2d896da301809fbc1da8f2ad7198f0b782d0373ed7162b6ac0e"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "ea30fd63f79048dcfb39b29c3fb53f9b02111608a8ceb26666b5423943555e41",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1729,
+        "materialId": "R11:DEPTH:T03-CHAIN:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/14/payload",
+              "valueSHA256": "e3d992c5e6465bade08af6579ee42a3b366d02f6bc2866667fe70071f35ef337"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "0a4cde213a35c41ce55a31ee48d292730730f0579e831874614f292d0ed9f523",
+        "allPayloadMatchingRefsCount": 0,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/14/payload",
+            "valueSHA256": "e3d992c5e6465bade08af6579ee42a3b366d02f6bc2866667fe70071f35ef337"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": "no currently matching payload reference; not tested with an empty list"
+      },
+      {
+        "registryIndex": 1730,
+        "materialId": "R11:DEPTH:T03-CHAIN:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/15/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1731,
+        "materialId": "R11:DEPTH:T03-CHAIN:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/16/payload",
+              "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/16/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "5ea409ee6ac7a08c47c1afd657b70e81fcd8876c6029ee2643d579c321216a8e",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "ac88030c0e6e35affa025fd95a21683a04f830eb7c12fdba9a1564933e65c7fe",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/16/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "5ea409ee6ac7a08c47c1afd657b70e81fcd8876c6029ee2643d579c321216a8e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1732,
+        "materialId": "R11:DEPTH:T03-CHAIN:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/17/payload",
+              "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/17/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "2e247f46f3708c2c65911484a605809a714f1b88d6849bb52a58ec05dd646f5e",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "ac88030c0e6e35affa025fd95a21683a04f830eb7c12fdba9a1564933e65c7fe",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/17/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "2e247f46f3708c2c65911484a605809a714f1b88d6849bb52a58ec05dd646f5e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1733,
+        "materialId": "R11:DEPTH:T04-FIXED:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+              "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+              "jsonPointer": "/materials/0/payload",
+              "valueSHA256": "f09b768e5e766378a154d1a1f6c068eff53ce0227c821f786cef1cdc941fa056"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "146e67302a3ca842a23a782ca255021812e5ee2f943bb881d0a5dc008eb4c2b7",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1734,
+        "materialId": "R11:DEPTH:T04-FIXED:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+              "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+              "jsonPointer": "/materials/1/payload",
+              "valueSHA256": "a3ed07c2dd214ac3350ef100bdb2130d3dc705b64a87016cf4f60f8796448e32"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+              "jsonPointer": "/materials/1/teacherOnlyDeliveryNote",
+              "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+              "valueSHA256": "25e1aa43c2d2a83777f1c78d33b14a20ed3931aa70eed2e9dd35f8f1f40d73c3",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f13678efeed3c753d0a462915b76d0215657824d55c7d904b6707a071ad2c834",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+            "jsonPointer": "/materials/1/teacherOnlyDeliveryNote",
+            "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+            "valueSHA256": "25e1aa43c2d2a83777f1c78d33b14a20ed3931aa70eed2e9dd35f8f1f40d73c3",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1735,
+        "materialId": "R11:DEPTH:T04-FIXED:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/20/payload",
+              "valueSHA256": "132fc65dc6d7dfcca1608be5fd3503e78e8d1500da8778f277d947fbcfe94b03"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "132fc65dc6d7dfcca1608be5fd3503e78e8d1500da8778f277d947fbcfe94b03",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1736,
+        "materialId": "R11:DEPTH:T04-FIXED:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/21/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1737,
+        "materialId": "R11:DEPTH:T04-FIXED:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/22/payload",
+              "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/22/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "6bb39df52b949a2c93d45e75fc29ab2c0c3a1b3fa1bca51ce7748fd6995c0f58",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "d305587ffa4d4c1b281367d8fd2cf59798bdc9b5d5c7489dc460c0bbbee6970e",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/22/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "6bb39df52b949a2c93d45e75fc29ab2c0c3a1b3fa1bca51ce7748fd6995c0f58",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1738,
+        "materialId": "R11:DEPTH:T04-FIXED:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/23/payload",
+              "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/23/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "1fcabe52abf1c933907734aa16f5475685d6d5ebca2807fbf71553ad69d60328",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "d305587ffa4d4c1b281367d8fd2cf59798bdc9b5d5c7489dc460c0bbbee6970e",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/23/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "1fcabe52abf1c933907734aa16f5475685d6d5ebca2807fbf71553ad69d60328",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1739,
+        "materialId": "R11:DEPTH:H02-A:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/24/payload",
+              "valueSHA256": "a185e96984449946a8449cba55c9eb5700ee9c387f4e1ff582cbd2e27a754ad9"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "4119ba0c0c9a7dc12699c3eb5cbba96ecf2fbe522e8e77c9c6e859aa4bbd2c4a",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1740,
+        "materialId": "R11:DEPTH:H02-A:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/25/payload",
+              "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "4d0b97ee62c452bd84c56142853a6f07cd7ef1de96e7f9c8404bd1e48c2a0173",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1741,
+        "materialId": "R11:DEPTH:H02-A:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/26/payload",
+              "valueSHA256": "87d2d13a337353dc9b2ab9307f8e96682f04eaf8d571df527176ef95c8ab1e13"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "87d2d13a337353dc9b2ab9307f8e96682f04eaf8d571df527176ef95c8ab1e13",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1742,
+        "materialId": "R11:DEPTH:H02-A:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/27/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1743,
+        "materialId": "R11:DEPTH:H02-A:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/28/payload",
+              "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/28/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "24a6d067323fa4b1e09defd742056e41fdde26a973261637bf3473f78b29a6dc",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/28/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1744,
+        "materialId": "R11:DEPTH:H02-A:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/29/payload",
+              "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/29/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "24a6d067323fa4b1e09defd742056e41fdde26a973261637bf3473f78b29a6dc",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/29/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1745,
+        "materialId": "R11:DEPTH:H02-B:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/30/payload",
+              "valueSHA256": "4a6c909991549040488c732e3623b6b17de9847196f3441f7cc9f9b051e02bd4"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "ea62dad65ce8d4281eb2a133719b53a29f9fba8db77adae2d578d3a849b4946d",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1746,
+        "materialId": "R11:DEPTH:H02-B:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/31/payload",
+              "valueSHA256": "3fa65f5286a48469cdcd3f80806ca59494af7e5224e96e0d80ca8eae2dfcd410"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/31/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "5c1161ee40c6666443b268de39c6d709760517356e48c31e3c654b9b5891a4cd",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "37f6e1a705372ac3294d7ab048e081fbf3fbbc260729d35333c391b0cfebfe4d",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/31/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "5c1161ee40c6666443b268de39c6d709760517356e48c31e3c654b9b5891a4cd",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1747,
+        "materialId": "R11:DEPTH:H02-B:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/32/payload",
+              "valueSHA256": "2994bf8954d6f3ebba40626c8ec895783b862a4c7958c4d0230a41e654ef35e9"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "2994bf8954d6f3ebba40626c8ec895783b862a4c7958c4d0230a41e654ef35e9",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1748,
+        "materialId": "R11:DEPTH:H02-B:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/33/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1749,
+        "materialId": "R11:DEPTH:H02-B:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/34/payload",
+              "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/34/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "24a6d067323fa4b1e09defd742056e41fdde26a973261637bf3473f78b29a6dc",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/34/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1750,
+        "materialId": "R11:DEPTH:H02-B:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/35/payload",
+              "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/35/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "24a6d067323fa4b1e09defd742056e41fdde26a973261637bf3473f78b29a6dc",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/35/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1751,
+        "materialId": "R11:DEPTH:H02-C:inspect",
+        "role": "recovery-inspect",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/36/payload",
+              "valueSHA256": "cd32cc55da7e40a0dc529e2dfa6001c53d9f3177246819dbea143fbf3a095ad4"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "cc218ff598a6faf9a648af824cf4161f62c24d39633bef366aed4a50c35db13d",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1752,
+        "materialId": "R11:DEPTH:H02-C:bridge",
+        "role": "recovery-bridge",
+        "sourceRefCount": 4,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/37/payload",
+              "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/37/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "786a04a5eeaad91604ecfaf14bd1197c654c1539db618f517bbf16df5edf262d",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 2,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/0",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "fb1b41825801972819f29731924769ee990921924e819b2df7c07ba71a96a194",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 3,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/1",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "f9ffd8a4923eb82a70d7159b6255bf46b2befd6b571d263237e66659fcbe489f",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "82d22e9d82e274b4dc696701ee7cce4eadf922cfc62edb0a3903817607d957ef",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "786a04a5eeaad91604ecfaf14bd1197c654c1539db618f517bbf16df5edf262d",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/0",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "fb1b41825801972819f29731924769ee990921924e819b2df7c07ba71a96a194",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/1",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "f9ffd8a4923eb82a70d7159b6255bf46b2befd6b571d263237e66659fcbe489f",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1753,
+        "materialId": "R11:DEPTH:H02-C:write",
+        "role": "recovery-local-task",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/38/payload",
+              "valueSHA256": "2994bf8954d6f3ebba40626c8ec895783b862a4c7958c4d0230a41e654ef35e9"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "2994bf8954d6f3ebba40626c8ec895783b862a4c7958c4d0230a41e654ef35e9",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1754,
+        "materialId": "R11:DEPTH:H02-C:freeze",
+        "role": "recovery-freeze",
+        "sourceRefCount": 1,
+        "actualPureValidatorError": null,
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/39/payload",
+              "valueSHA256": "ab3109bcd5c1a3a9acb8c1a12f975885642511085e016f7c6f6aabc75dc232dc"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "f98d12ed5b9a467de608ff3f96ddd8dfaaeb9f482b1ec33347c61b4f5def6c68",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1755,
+        "materialId": "R11:DEPTH:H02-C:check",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/40/payload",
+              "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/40/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "24a6d067323fa4b1e09defd742056e41fdde26a973261637bf3473f78b29a6dc",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/40/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      },
+      {
+        "registryIndex": 1756,
+        "materialId": "R11:DEPTH:H02-C:return",
+        "role": "recovery-local-answer-return",
+        "sourceRefCount": 2,
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "refEvidence": [
+          {
+            "index": 0,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "jsonPointer": "/materials/41/payload",
+              "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+            },
+            "valueType": "str",
+            "equalsRegisteredPayload": true,
+            "expectedValueHashMatches": true
+          },
+          {
+            "index": 1,
+            "ref": {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "jsonPointer": "/materials/41/teacherOnlyDeliveryNote",
+              "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+              "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+              "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+            },
+            "valueType": "dict",
+            "equalsRegisteredPayload": false,
+            "expectedValueHashMatches": true
+          }
+        ],
+        "payloadDigest": "24a6d067323fa4b1e09defd742056e41fdde26a973261637bf3473f78b29a6dc",
+        "allPayloadMatchingRefsCount": 1,
+        "privateOrMismatchedRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/41/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "normalizedSourceRefsOnlyTest": null
+      }
+    ],
+    "selectedNineReadFromAuthorInputs": [
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/1/payload",
+        "materialId": "R11:DEPTH:B2:bridge",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/4/payload",
+        "materialId": "R11:DEPTH:B2:check",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/5/payload",
+        "materialId": "R11:DEPTH:B2:return",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/7/payload",
+        "materialId": "R11:DEPTH:B3:bridge",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/10/payload",
+        "materialId": "R11:DEPTH:B3:check",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/11/payload",
+        "materialId": "R11:DEPTH:B3:return",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day1_2/R11学生正文候选补丁-v3-仅迁新显示源.json",
+        "inputSHA256": "c6d8f29fe6e3d5c548b90a04a4b04df936f739fe6bc5219a4ec762693032fa5e",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/13/payload",
+        "materialId": "R11:DEPTH:T03-CHAIN:bridge",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day3_4/候选补丁.json",
+        "inputSHA256": "e6c23d8c81973e0050d6e3abbfa966da2f874defd88e0d1fe286aa06ce283c25",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/25/payload",
+        "materialId": "R11:DEPTH:H02-A:bridge",
+        "actualPureValidatorError": null,
+        "sourceRefCount": 1
+      },
+      {
+        "inputFile": "/tmp/831-week1-teaching-revision/author-day3_4/候选补丁.json",
+        "inputSHA256": "e6c23d8c81973e0050d6e3abbfa966da2f874defd88e0d1fe286aa06ce283c25",
+        "sourceFile": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+        "sourcePointer": "/materials/37/payload",
+        "materialId": "R11:DEPTH:H02-C:bridge",
+        "actualPureValidatorError": "ValueError: R11深化：payload与当前源指针不符",
+        "sourceRefCount": 4
+      }
+    ],
+    "selectedNineRejected": [
+      "R11:DEPTH:H02-C:bridge"
+    ],
+    "selectedInputBoundary": "仅按候选目标指针定位九串，没有读取/批准其改稿内容；作者后续版本以最终清单再核。",
+    "runtimeExistingR11DepthMaterialsPaths": []
+  },
+  "minimalMetadataPlan": [
+    "13项同型私注混入可保每项唯一payload同值ref作为sourceRefs，旧私注/图refs逐对象搬到独立teacherOnlyDeliveryNote.sourceRefs或已明确的教师私注/provenance字段；原源文件、REG.payload、旧reviewedPayloadSHA256s、figureDisplays/图SHA、ID/阶段/费用/运行/历史不改。内存移除非payload引用后13项原纯校验均通过。",
+    "新学生教学/核答串仍只用明确teachingDeliverySourceRefs或answerDeliverySourceRefs；不将新显示串加回控制sourceRefs，不把这9个旧payload串纳入全仓propagate。私注搬到独立字段后R6旧build不自动列该新字段，教师执行约定/当前备课入口须明确另读它及其sourceRefs，不能只搬数据后声称备课仍自动覆盖。",
+    "2个WRITE另属已有payload对象不同值，不能按移私注归类掩盖。可新建独立当前控制快照，完整复制现有REG.payload（连其中已有历史子树保原值），sourceRefs只指这个同值对象；不指REG自身以免文件自签循环，不覆盖旧源/旧签。该数据接线候选需另精确审查。",
+    "T03-CHAIN:write只因REG.payload带R12HistoricalBeforeRewrite而原源不带：新的同值控制快照加sourceProjection只取studentPrompt可保当前实际净题字节不变。",
+    "B2:write只差分式LaTeX写法：REG.payload为\\frac13/\\frac23，实际原源为\\frac{1}{3}/\\frac{2}{3}。新同值快照+studentPrompt投影会改变当前可见净题字符串，不能冒零变化。现有netQuestion无专用delivery覆盖且原校验要求sourceRefs值==payload；若坚持payload和实际净题字节都完全不变，不能靠metadata同时满足，需要明确报告范围/判定冲突；不擅改守门或payload。",
+    "当前运行未发现R11DepthMaterials持久审单；仍保原运行字节。若后续出现真实CID旧绑定，metadata变动不能通过改runtime历史追哈希，须按原当前身份/CAS规则处理。"
+  ],
+  "writeObjectDifferences": [
+    {
+      "materialId": "R11:DEPTH:B2:write",
+      "registeredPayloadKeys": [
+        "studentPrompt",
+        "exposureRule"
+      ],
+      "sourcePayloadKeys": [
+        "studentPrompt",
+        "exposureRule"
+      ],
+      "differentTopKeys": [
+        "studentPrompt"
+      ],
+      "publicStudentPromptAlreadyEqual": false,
+      "registeredStudentPromptSHA256": "4fb864e92d9b9e9118db3ab8162842d8b8cf801a4313388f43b35e1b945c5dd6",
+      "actualCurrentSourceStudentPromptSHA256": "5c61074bbdf8100807d6af7a67fbd199d175a80f4a0c7403779afacc694a8cd4",
+      "payloadObjectMustRemainUnchanged": true
+    },
+    {
+      "materialId": "R11:DEPTH:T03-CHAIN:write",
+      "registeredPayloadKeys": [
+        "studentPrompt",
+        "exposureRule",
+        "R12HistoricalBeforeRewrite"
+      ],
+      "sourcePayloadKeys": [
+        "studentPrompt",
+        "exposureRule"
+      ],
+      "differentTopKeys": [
+        "R12HistoricalBeforeRewrite"
+      ],
+      "publicStudentPromptAlreadyEqual": true,
+      "registeredStudentPromptSHA256": "422896c2b5f1d5b95a90335e11ed241b3a0a0d1392212285921690417770033f",
+      "actualCurrentSourceStudentPromptSHA256": "422896c2b5f1d5b95a90335e11ed241b3a0a0d1392212285921690417770033f",
+      "payloadObjectMustRemainUnchanged": true
+    }
+  ],
+  "microR1Framework": {
+    "current": [
+      {
+        "materialId": "R5-PREFERENCE-CONDITIONS:R1#CHECK::necessary-task-answer",
+        "registryIndex": 322,
+        "stageId": "R5-PREFERENCE-CONDITIONS:R1#CHECK",
+        "requiresFrozenDraft": "R5-PREFERENCE-CONDITIONS:R1#WRITE#END-FROZEN",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+            "jsonPointer": "/units/0/deliveryRounds/0/teacherAnswer",
+            "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+            "valueSHA256": "8523522e2c263f89b47f3bd1c42e23b01ff45b8fc4283b96a5c0d0393ede1311",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/0",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "e3050112f95d7172be3d5228ab3ee2b7bb0e5734f14f448862ce363713c82073",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "frameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+            "jsonPointer": "/units/0/afterFeedbackFramework",
+            "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+            "valueSHA256": "9bf537e5c9440be9da73b2dbd6c51dafb88d0582ddbbc0d644c6dc4d9ed62a35",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ]
+      },
+      {
+        "materialId": "R5-PREFERENCE-CONDITIONS:R2#CHECK::necessary-task-answer",
+        "registryIndex": 325,
+        "stageId": "R5-PREFERENCE-CONDITIONS:R2#CHECK",
+        "requiresFrozenDraft": "R5-PREFERENCE-CONDITIONS:R2#WRITE#END-FROZEN",
+        "sourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+            "jsonPointer": "/units/0/deliveryRounds/1/teacherAnswer",
+            "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+            "valueSHA256": "4271d5826c9065b9ab636a5ccace09a769e43f75f7b1e1252e962727f4d11893",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+            "jsonPointer": "/units/0/afterFeedbackFramework",
+            "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+            "valueSHA256": "9bf537e5c9440be9da73b2dbd6c51dafb88d0582ddbbc0d644c6dc4d9ed62a35",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+            "jsonPointer": "/notes/1",
+            "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83",
+            "valueSHA256": "fc35478cb928d4f72deb96af9e4de632c272b8ad8f182df675d0b7d934a086cd",
+            "valueHashEncoding": "对象为ensure_ascii=False/sort_keys/compact JSON",
+            "teacherOnly": true,
+            "sendToStudent": false
+          }
+        ],
+        "frameworkAfterFeedbackSourceRefs": [
+          {
+            "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+            "jsonPointer": "/units/0/afterFeedbackFramework",
+            "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+            "valueSHA256": "9bf537e5c9440be9da73b2dbd6c51dafb88d0582ddbbc0d644c6dc4d9ed62a35",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ]
+      }
+    ],
+    "minimum": "R1当前sourceRefs没有整章框架，仅teacherAnswer和私注，所以只把R1 frameworkAfterFeedbackSourceRefs改指作者另审R1专属5行新字符串即可；R2原整套原串与refs保留。两轮原WRITE冻结/阶段/输出/分钟不变；新框架不得提前到R1净题前，也不因5行模板删本轮必要内容。",
+    "noNewCandidateAuthored": true
+  },
+  "H02CGraphTiming": {
+    "originStageId": "R5-W-M05-L06-TEACH-02",
+    "materialStageId": "R5-W-M05-L06-TEACH-02",
+    "conditionalRecoveryOnly": true,
+    "oldReleaseStageIds": [
+      "R5-W-M05-L06-TEACH-02",
+      "R5-W-M05-L06-TEACH-02"
+    ],
+    "actualControlledFigureDisplays": [
+      {
+        "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-供给.png",
+        "sha256": "9b8c2c8c6862f4e6d14d46f82282dab1c79a0167b6b500cfe51bbd9f54e71610",
+        "displayPhase": "bridge",
+        "displayOrder": 1,
+        "withinPaidBridgeMinutes": 6,
+        "explanation": "先示范同价4时供给由4增8，再展示新交点(6,2)及固定需求",
+        "studentWriteMustHide": true
+      },
+      {
+        "file": "方案/系统维护/20261110-评价闭环R11/深化施工/H02桥图-需求.png",
+        "sha256": "c2e1e78227362397a65682952ffe17ad97b81ba7ac3fe1e3bae3b0b01cbec3a5",
+        "displayPhase": "bridge",
+        "displayOrder": 2,
+        "withinPaidBridgeMinutes": 6,
+        "explanation": "另起图示范同价4时需求由4减2，再展示新交点(3,3)及固定供给",
+        "studentWriteMustHide": true
+      }
+    ],
+    "ordinaryRequestErrorsFromActualBeforeReplay": [
+      "剩余净分钟不足或用时未知，须先明确重排",
+      "条件回补材料必须有本次真实断点与已登记有价续接，不作正常额外作业",
+      "活动不在当前日；需要先形成有预算的正式重排",
+      "缺真实正式前置：R5-W-M05-L06-TEACH-02#GUIDED-WRITE"
+    ],
+    "ordinaryReleaseConclusion": "现有课堂门在无execution/CID时因conditionalRecoveryOnly拒绝普通TEACH释放；releaseStageId是原origin定位，不是单独授图权限。",
+    "minimum": "保origin/material stageId、figureDisplays及原图SHA/顺序；可在教师私注明确仅当前已登记且付费CID的bridge执行展示两图，普通TEACH不发、后续WRITE隐藏。release文字可澄清，不造新stage/课序或改费。该说明不能代修sourceRefs错配，也不构成图已展示。",
+    "trustedFinishEvidence": "原install.finish在H02-C且当前chunk.actionId==bridge且chunkCompletion时，要求两图file/SHA按spec次序相符并各有actualDisplayEvidence和actualExplanationEvidence，否则不能结束bridge。真实注册/语义/预算/计时仍由前驱原守门负责。",
+    "isolatedOriginalFinishGuardTests": [
+      {
+        "case": "missing both",
+        "expectedGuardAllows": false,
+        "observedGuardAllows": false,
+        "matchesExpected": true,
+        "error": "R11深化：C桥须按实际图顺序展示并解释，两图未显不能结束桥"
+      },
+      {
+        "case": "missing explanation",
+        "expectedGuardAllows": false,
+        "observedGuardAllows": false,
+        "matchesExpected": true,
+        "error": "R11深化：C桥须按实际图顺序展示并解释，两图未显不能结束桥"
+      },
+      {
+        "case": "reverse order",
+        "expectedGuardAllows": false,
+        "observedGuardAllows": false,
+        "matchesExpected": true,
+        "error": "R11深化：C桥须按实际图顺序展示并解释，两图未显不能结束桥"
+      },
+      {
+        "case": "two ordered complete synthetic witnesses",
+        "expectedGuardAllows": true,
+        "observedGuardAllows": true,
+        "matchesExpected": true,
+        "error": null
+      }
+    ],
+    "testBoundary": "测试执行原nested finish图证据分支，registered/semantic与old_finish为显式合成替身，只证明该分支条件，不证明真实CID生命周期通过。"
+  },
+  "factsUnchanged": true,
+  "sourceSHA256sObserved": {
+    "方案/课堂执行/已审课堂活动登记R5.json": "dee13dfdddee23f6002a121a47e80420fa487e1734272c4096ddc0f2a17e3f92",
+    "方案/课堂执行/正式课堂运行证据R5.json": "dbc7e83226e618d2700768ef13d10dec93d214a7d07fe4cf4796f69747b28e81",
+    "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+    "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650"
+  },
+  "boundary": "只读接口复现和最小方案；未写任何迁移候选，不改逻辑/白名单/旧签，不授课堂或图实际已发。主控完成精确候选后本代理仍可非作者工程实审。"
+}

@@ -1,0 +1,841 @@
+{
+  "schemaVersion": "831-week1-sync86-v2-delta-nonauthor-review",
+  "at": "2026-11-15T21:00:42.085616+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "548b3d03f51e811d8afc0ff74a40fdafd925bbdbbc6a4fca855d4c79c27a4423",
+  "reviewedPatchSHA256s": [
+    "548b3d03f51e811d8afc0ff74a40fdafd925bbdbbc6a4fca855d4c79c27a4423",
+    "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  ],
+  "basisSHA256": "6ed40f870955ca996765c027993de63f3d2b2f623af64b3f19b80ca1b9e78da6",
+  "generatorObservedSHA256": "bf21188a2e0d92b63e9a9443fe8411e183c0aea4c4ba949642be21a3357e65c5",
+  "priorFailedReview": {
+    "file": "/tmp/831-week1-teaching-revision-review/sync86-engineering-review.json",
+    "sha256": "84651e0f73d7ee2e10c04480ae6e452fc4ec7641d2dc9472114a5d990759367a",
+    "reuse": "仅复用精确未变的85ops和原有范围已通过核对，不将v1失败结果称通过。",
+    "reusedPassedChecks": [
+      {
+        "name": "前置补丁清单SHA 1",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 2",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 3",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 4",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 5",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 6",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 7",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "前置补丁清单SHA 8",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "1至9原序精确重建与PREP当前字节全吻合",
+        "passed": true,
+        "detail": {
+          "cas": [],
+          "mismatches": [],
+          "files": 30,
+          "chain": [
+            {
+              "order": 1,
+              "file": "/tmp/831-week1-teaching-revision/author-day1_2/首批可独立候选补丁-v4.json",
+              "sha256": "3c5c76cc3177f28b6b1cc94d46f00d259f16beb82d38533347deb2c186c4bf9e",
+              "ops": 29
+            },
+            {
+              "order": 2,
+              "file": "/tmp/831-week1-teaching-revision/author-day1_2/差商记号增量候选.json",
+              "sha256": "dffc6e2280262991088be45d03335f157c718ce971cef60578a63e8bc0cf8fad",
+              "ops": 1
+            },
+            {
+              "order": 3,
+              "file": "/tmp/831-week1-teaching-revision/author-day1_2/补充核后术语候选补丁-v2.json",
+              "sha256": "88bbead1091e6458a38c2ba8b7934eb72b59e3c8bf4ee586233c415081cbe2dd",
+              "ops": 3
+            },
+            {
+              "order": 4,
+              "file": "/tmp/831-week1-teaching-revision/root-candidates/D3D4当前源前17项.json",
+              "sha256": "6761721df5cd8306c9a6c1baa1c9020b1175390fe56a3b1821858c70b846db09",
+              "ops": 17
+            },
+            {
+              "order": 5,
+              "file": "/tmp/831-week1-teaching-revision/author-day5_7/候选补丁.json",
+              "sha256": "0bf2678e2eb15ceb4136852156b3d8d988b64dc9af79ddad64da8830e783fbfa",
+              "ops": 50
+            },
+            {
+              "order": 6,
+              "file": "/tmp/831-week1-teaching-revision/root-candidates/新版反思规则与三表接入-v2-保原换行.json",
+              "sha256": "f0bb6c032b5d2d1aaabae54ef02fe3cccf960324271c17e3072fca14759436ce",
+              "ops": 7
+            },
+            {
+              "order": 7,
+              "file": "/tmp/831-week1-teaching-revision/root-candidates/课程日与三方日结分工-v2.json",
+              "sha256": "79c4d59a67b81c855941bc113d1ed3ded1cb895c39e3eacbcf12693950d42513",
+              "ops": 12
+            },
+            {
+              "order": 8,
+              "file": "/tmp/831-week1-teaching-revision/root-candidates/首周分阶段显示与控制引用迁移-v2.json",
+              "sha256": "3d3941ac2143a76ed0a0759009190cf16c9e787f3fb236d5c21994ec3409feae",
+              "ops": 130
+            },
+            {
+              "order": 9,
+              "file": "/tmp/831-week1-teaching-revision/root-candidates/五步三方日结闭环.json",
+              "sha256": "8edbbf5b95591f22d314aea3ff5218718a8edfa36d482ab7cdc99f0b423ac7b8",
+              "ops": 12
+            }
+          ]
+        }
+      },
+      {
+        "name": "86ops精确SHA/78副本/7日稿/1定位及空传播原字节",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "86项oldValue及MD原字节CAS全部符合链后状态",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "78副本每个新值均为99唯一已审主源对的整串同值",
+        "passed": true,
+        "detail": {
+          "badOps": [],
+          "copies": [
+            {
+              "file": "方案/课堂执行/已审课堂活动登记R5.json",
+              "pointer": "/activities/68/currentPaidRepairTemplate/sourceActions/1/content",
+              "oldSHA256": "480e351b0ce98c2e48feeadad3af3bc69de0d1ac24335346cbc1d16b0fa67bc7",
+              "newSHA256": "62aa7a77eae0f5e91f037697ddc2ed751ada489722a591c68c6bc6d7eb645f41"
+            },
+            {
+              "file": "方案/课堂执行/已审课堂活动登记R5.json",
+              "pointer": "/activities/68/currentPaidRepairTemplate/sourceActions/5/action",
+              "oldSHA256": "0bb83abc64c67f193979cad7c4a85e66cb1e73534ed99705f336a891116ba268",
+              "newSHA256": "c1ab2e3a4123e7afc1209522277cd5926c46705955450936c2bf9ae86c782660"
+            },
+            {
+              "file": "方案/课堂执行/已审课堂活动登记R5.json",
+              "pointer": "/materials/1706/payload",
+              "oldSHA256": "7df156ca3e1ae83427d254ee60326e4c1efcafdf43ee0ed8807db5064bcb9539",
+              "newSHA256": "ba5dcaebec516ec7dca7fa3abb64ccc8fc314d9b8379855cd7f2cb05ab17a646"
+            },
+            {
+              "file": "方案/课堂执行/已审课堂活动登记R5.json",
+              "pointer": "/materials/1712/payload/patchScope/2",
+              "oldSHA256": "044a675816eec96970856ef70dbbe3b103396b09bee17a8f958c6e036e530199",
+              "newSHA256": "f908fe4ff5bdd6297d4f17d4e18664501112f98f813e9e67a52ac82abedb4f38"
+            },
+            {
+              "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+              "pointer": "/units/0/teacherText/1",
+              "oldSHA256": "764352022c3bc88292cea7f9172bed83d30d4a663353f170700ba44b0f8a0944",
+              "newSHA256": "61ce1e8a875f37b17e32cd3d8249dcba115106c80487cfa28f9b2240dc53af36"
+            },
+            {
+              "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+              "pointer": "/units/0/teacherText/3",
+              "oldSHA256": "b148af826e95f0f58aa58699833e4a5272a48f03d0e5241e84f712bebfe51b44",
+              "newSHA256": "513fdd19f74169e5eb33dc1f30711fb18770686a86378eb627ae8bf6254c4e95"
+            },
+            {
+              "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+              "pointer": "/units/0/teacherText/4",
+              "oldSHA256": "3a6312f8d6aa5483cf392e167f4c209b9960e234fb56e2592850c87761a6df61",
+              "newSHA256": "1fae69c751d8ab3561935a2d69ca994471f0c1e4681bb42364533d3f14bd8e93"
+            },
+            {
+              "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+              "pointer": "/units/0/teacherText/9",
+              "oldSHA256": "92e801acc34b39b40f44ea5057feaf20b9903aa6b0a5fd89b9c1d6c35fb79989",
+              "newSHA256": "4d8dddaf3ae5494dea54435e31d8a2f9aafa92873aa8c4a47933f7ddf4133d02"
+            },
+            {
+              "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+              "pointer": "/units/1/teacherText/3",
+              "oldSHA256": "520549a574d26e45b614717ac2dbc046ca0b546bb9575ab17601500e6f10f24b",
+              "newSHA256": "4c97d01b1878d4d1553f0664e814a141f0b26d8729c1e4b2433b381ec972e744"
+            },
+            {
+              "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+              "pointer": "/units/5/teacherText/4",
+              "oldSHA256": "a4ccca9deceb00816f28c7b9e5200c2affea9a5cb657172e18ae9875b217e750",
+              "newSHA256": "9821b34aa6161f3d7e6bb6107bcc5f6ac056e3bb5bcf28f1e0900761e528952e"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/具体回补/W-M02-L06-hx-实际接线.json",
+              "pointer": "/actions/5/concreteWork",
+              "oldSHA256": "0bb83abc64c67f193979cad7c4a85e66cb1e73534ed99705f336a891116ba268",
+              "newSHA256": "c1ab2e3a4123e7afc1209522277cd5926c46705955450936c2bf9ae86c782660"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/工具完整小目标分轮R5.json",
+              "pointer": "/changes/0/deliveryRounds/0/teacherText",
+              "oldSHA256": "00d98e3ec334c86bf71f4cf243747de2b2009ec1cf2ae1649a551f91e30356d5",
+              "newSHA256": "1e98959881544fdf5091cb97f469aa2ce1853d8881d11f56fcf1c574801a7096"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/工具完整小目标分轮R5.json",
+              "pointer": "/changes/0/deliveryRounds/1/teacherText",
+              "oldSHA256": "2f3698215ec5eb8c828ae3129e6f16716c2a74dff4c6431b9b0229010e03d4d3",
+              "newSHA256": "f70a54b33f9f5362c9577eedd626d417e1262c2debba9fe155a894fc3e2e2e5d"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/工具完整小目标分轮R5.json",
+              "pointer": "/changes/1/deliveryRounds/0/teacherText",
+              "oldSHA256": "0134cdc14cdd61c8d587912eb79e67097af4a6921981ceef086d4d388dd2425c",
+              "newSHA256": "f2aa4c1836393c7935555dfaf06ca98dbd9bda73aa9fca7c6b1c4845d0729917"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/工具完整小目标分轮R5.json",
+              "pointer": "/changes/1/deliveryRounds/1/teacherText",
+              "oldSHA256": "207a75f8eef3e313e720d23b05bdf0deb499a3d163a3cb43970e75abdad54ffb",
+              "newSHA256": "ac70e51b14171be8cae38967b5b84f2e68dec20f2dc33e19055944c2b6e39bb7"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+              "pointer": "/activities/68/currentPaidRepairTemplate/sourceActions/1/content",
+              "oldSHA256": "480e351b0ce98c2e48feeadad3af3bc69de0d1ac24335346cbc1d16b0fa67bc7",
+              "newSHA256": "62aa7a77eae0f5e91f037697ddc2ed751ada489722a591c68c6bc6d7eb645f41"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+              "pointer": "/activities/68/currentPaidRepairTemplate/sourceActions/5/action",
+              "oldSHA256": "0bb83abc64c67f193979cad7c4a85e66cb1e73534ed99705f336a891116ba268",
+              "newSHA256": "c1ab2e3a4123e7afc1209522277cd5926c46705955450936c2bf9ae86c782660"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+              "pointer": "/materials/1706/payload",
+              "oldSHA256": "7df156ca3e1ae83427d254ee60326e4c1efcafdf43ee0ed8807db5064bcb9539",
+              "newSHA256": "ba5dcaebec516ec7dca7fa3abb64ccc8fc314d9b8379855cd7f2cb05ab17a646"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+              "pointer": "/materials/1712/payload/patchScope/2",
+              "oldSHA256": "044a675816eec96970856ef70dbbe3b103396b09bee17a8f958c6e036e530199",
+              "newSHA256": "f908fe4ff5bdd6297d4f17d4e18664501112f98f813e9e67a52ac82abedb4f38"
+            },
+            {
+              "file": "资料/教学备课/任务类型与条件选法R5.json",
+              "pointer": "/members/139/specificFramework/courseMainLine",
+              "oldSHA256": "ac0542e7cdc8c2c3fb986883b2698fe2284362d3c624743634d4198310511889",
+              "newSHA256": "2f05f21cd53c95cdff53cd6f0edb541de4332d410589bf05f19dd0f2b3313f3d"
+            },
+            {
+              "file": "资料/教学备课/任务类型与条件选法R5.json",
+              "pointer": "/members/141/specificFramework/courseMainLine",
+              "oldSHA256": "3462e72a5bbfd1c50627f8b610d5e6a82a15ab3fe9af7f81afa2e39cd74e5a30",
+              "newSHA256": "e7b4fd6c1f97e0afdf066fffd6ecea341a0c89f77e960cbc93c11152f262d5a9"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/1/goals/2/teacherLanguage",
+              "oldSHA256": "87cdd887d0757090b0eb6d90bd4c6448967aff65d38a63f2502dc2900054a7e2",
+              "newSHA256": "96bd595a41871ee6907a549b82a58f9af5c5f3eed59d56af8567c6900a3f0ac8"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/4/goals/2/teacherLanguage",
+              "oldSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+              "newSHA256": "7c1cf8f3a2b60cff9797c9d78de751431b6c1480b3a8b83c59a05c42a5852eff"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/4/goals/2/conditionsAndUse/localSource/0",
+              "oldSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+              "newSHA256": "7c1cf8f3a2b60cff9797c9d78de751431b6c1480b3a8b83c59a05c42a5852eff"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/4/goals/2/whyThisStep/currentObstacleAndReason/0",
+              "oldSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+              "newSHA256": "7c1cf8f3a2b60cff9797c9d78de751431b6c1480b3a8b83c59a05c42a5852eff"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/4/goals/2/continuousTeachingSteps/0",
+              "oldSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+              "newSHA256": "7c1cf8f3a2b60cff9797c9d78de751431b6c1480b3a8b83c59a05c42a5852eff"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/4/goals/2/withdrawalRecheck/priorTeachingChecks/reasonAndBoundary",
+              "oldSHA256": "ff19bb05eec4c610aa397af40e28be22151634e3bf428ddfe6e92a1194bc19de",
+              "newSHA256": "7c1cf8f3a2b60cff9797c9d78de751431b6c1480b3a8b83c59a05c42a5852eff"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/4/goals/3/teacherLanguage",
+              "oldSHA256": "fe20a6d6efdb36298cc6f5c96a5b93167648f6f07e7cbb1b8e7095f47808375a",
+              "newSHA256": "2307617dc32250ea0fe8a168b013599a3994bf0e088cd78c6be848b90a38e046"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/6/goals/2/teacherLanguage",
+              "oldSHA256": "2a7b232e082c52083254f5c305e884c7cfbcc6166580fe22148622a61e6ab089",
+              "newSHA256": "19031912976ec4de303b0b68ff92124bf8ad8d0b89a22b070d7007d5056ad8c1"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/6/goals/2/continuousTeachingSteps/0",
+              "oldSHA256": "2a7b232e082c52083254f5c305e884c7cfbcc6166580fe22148622a61e6ab089",
+              "newSHA256": "19031912976ec4de303b0b68ff92124bf8ad8d0b89a22b070d7007d5056ad8c1"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/6/goals/2/withdrawalRecheck/priorTeachingChecks/reasonAndBoundary",
+              "oldSHA256": "2a7b232e082c52083254f5c305e884c7cfbcc6166580fe22148622a61e6ab089",
+              "newSHA256": "19031912976ec4de303b0b68ff92124bf8ad8d0b89a22b070d7007d5056ad8c1"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/10/goals/1/teacherLanguage",
+              "oldSHA256": "e603209e081b4be2631594b613c53b13906037f90be6046a609d700db1dcb564",
+              "newSHA256": "00bdd11c216a8ae2bd605cab2b18525e30e91f062fa845f7418fc7ae393949a7"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/10/goals/3/teacherLanguage",
+              "oldSHA256": "57083bc07ff95a4456f8bda090f7dd5ed0666cd7a617f4c9080c9c1260764b5e",
+              "newSHA256": "454457ee3a4b0b91ea5987449e449e6a52d0e99df415acd91b69b892bfa02ed3"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/20/goals/3/teacherLanguage",
+              "oldSHA256": "4929a63f24cc2c2aca0f9094dd61c3fe680ebefd626b37c031b6cb6ac1c41527",
+              "newSHA256": "8a82f9f43e239a616c4c202471f7cd1238a4b94c8f2c70c5ea1544854490b5e0"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/23/goals/0/teacherLanguage",
+              "oldSHA256": "b8b14fe2bde070edca5062f450dd09a4222041f4a99f72fb16c8edbbbfe532b5",
+              "newSHA256": "7a5455e38fe13fa5c33196b71d93ce181ac6bcaa3532536b779e18e517c458cc"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/23/goals/1/teacherLanguage",
+              "oldSHA256": "28f8ed34c9168941313543c710c94c88d9c5112088ccac3bd09aca04b2733d41",
+              "newSHA256": "cd4a921786f7857af6504e9660046df11cf7f684e8848151fd280c079e1e26bf"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/24/goals/2/teacherLanguage/5",
+              "oldSHA256": "8f8c38dafb14aae3cd23d844322f52520fe66b0cc872186b6d8b67265706d9e7",
+              "newSHA256": "cfe24d0c81c2e9078ab0d83d1c5a40ba4436d90866e0f26e09e5e87b2de88682"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/29/goals/2/continuousTeachingSteps/0",
+              "oldSHA256": "054d8e3f708a155213cedd477c9bab8cc0586cfb40337c74e09a72509acc737a",
+              "newSHA256": "7f9528d60156de5b72b37e3612d84cf337d0d96238cba9f45c2ea4f74b278aa6"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/bridgeSegments/5/goals/0/teacherLanguage/4",
+              "oldSHA256": "bd7fd15387a70cdafe3e023d75e5ed4ed8ff013293459fc604d7b8476fa7652c",
+              "newSHA256": "fba799e670db96e767f8766da18853207f5e1e55ba0fa7b056bfb9b4d5fd6ad5"
+            },
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/bridgeSegments/5/goals/1/teacherLanguage/3",
+              "oldSHA256": "57880a4d66949b6ef1b821a2b24abef187bb47c6abb4bcb031d8125b622a5ad9",
+              "newSHA256": "4db60ad6f0dce19b210a1ff0c3a3e234ad133be6d3db4cbd83eef698be3bc0f1"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/6/teacherLanguage",
+              "oldSHA256": "157722545ed6c4821b7d2bade2f26ee0e21d580405b155605d40f1b1a34d4496",
+              "newSHA256": "210f5a56089f3ef0985b175eb589987dfc1be9982e5f5d2b3ae221bed1284656"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/7/teacherLanguage",
+              "oldSHA256": "9ba3b9f6ec17fff5016f7842b59072d276f452994c0e13360f5932e1d3873412",
+              "newSHA256": "bd075401db70cc21a510c7329aad576f1d9e04625edf09cc93a8a0779cc1a430"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/8/teacherLanguage",
+              "oldSHA256": "198d99bc9442c8500e6ba003481e99f25cd8da55cc22dcf6ab5a2331dc96b4f4",
+              "newSHA256": "01286e23277f9aca1c71752862f177064534c147bf5e07d1ded507866f43cec8"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/9/teacherLanguage",
+              "oldSHA256": "0b3bd593b94dd3f6e07b93f335250547bfa9f394e4dd030418a154b6569ae146",
+              "newSHA256": "8ac9a82fc4c18226b83ffd34030c962a43391cab8b64e45ea9a8a8e2f2773ca3"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/11/teacherLanguage",
+              "oldSHA256": "6952146e83dda72fc327408e99905c117bbfee33c718b5eca0ef89f4cd5d9c45",
+              "newSHA256": "8cc29b18f8b4c405e696f29b64f0ba756a56f01055367a7654b49f3839e3e9b2"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/12/deliveryRounds/0/teacherText",
+              "oldSHA256": "a6b90a7a7a7e3851bd996037e5c12390014db2ad8851a1bc56aaafd2f138b0b9",
+              "newSHA256": "3983d834de5aec35bd5da7e9d5e70f46cacf39ed301d8f732a797bdfc2f5a575"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/12/deliveryRounds/1/teacherText",
+              "oldSHA256": "844afcbe83231cda9b4b4ae281bf4e6f48a584548417ed78048290021e5f9be9",
+              "newSHA256": "280d17f323fd8a21d26e69ae06714c0601b8bd53926458d6097b80cb2b322ba0"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/13/teacherLanguage",
+              "oldSHA256": "e4dd02b4944c29c8305ec7bf8d289aa4deca68d7ea569dc34d2c27c051709ebe",
+              "newSHA256": "1943093fad631d6bd47500996d0a1b2a98b7fbd36e661283e2f8a823d9439960"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/14/teacherLanguage",
+              "oldSHA256": "9bd14dcebcff4bf9283f802df3b710fb80404466c362d2cf0c0e657410aed89b",
+              "newSHA256": "90cc0fa02b7f13c87bbab4d85674d3fd02da1f7a22b5f2605b486266e76ecd29"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/16/teacherLanguage",
+              "oldSHA256": "f38601d707a68c14f81231f75bc0a926ee569156088ac6761901a63dff757641",
+              "newSHA256": "5929487eaf4f712f581e93357663d4aec6e1b3ef8c6702d9c0e2c38cee3e9c55"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/19/teacherLanguage",
+              "oldSHA256": "56314a237653b9752cd4006ed997918e7cf1df68f19ebfca939af3e68fb85fb7",
+              "newSHA256": "f34f9314586462fd8e84a8140a700b8486885bd6aa932047b498231b1b49c31c"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/22/teacherLanguage",
+              "oldSHA256": "5c3aa9e3f54158883cb06889e3ca3754ecabf9a2e0a58bbb586d98729450decb",
+              "newSHA256": "36309a88f18b239d5b18bd9b0eae82c0e91a8df7846f8a76e07da88fa5b3d497"
+            },
+            {
+              "file": "资料/教学备课/工具就地实施候选.json",
+              "pointer": "/cards/23/teacherLanguage",
+              "oldSHA256": "0bf848999ef2670d11b85dba39bd38aca1fb984972eadbee6f70b911999baa1c",
+              "newSHA256": "dcc7f327b537edbee4f758e7822a9982ce469faf17f3f00810bfd15bece7d2b0"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/0/R5DeliveryRounds/4/teacherMarkdown",
+              "oldSHA256": "c98b2dac20b41b7d26f226d18ee0838aac521c0ed80dc12724cdd6f7bb01a306",
+              "newSHA256": "13fdd824c50af9d575e97eaeb6bd4781620adcc4a90110c9e5598e5b2a9424f9"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/0/R5DeliveryRounds/5/teacherMarkdown",
+              "oldSHA256": "f82fa119219be4b403e556da9cf503f0639d3a399ab280268342acd713d6cd2c",
+              "newSHA256": "027c3be352bbef3e99f71da2431b7e7c0309b375541672c8a14d6509d5ce336f"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/1/segments/2/say",
+              "oldSHA256": "7efaa8a40fb0d4a16c86dfdb7066f9108c7d04e73c539dc5099b8cefbc7d0c64",
+              "newSHA256": "9f4d9cfd87d2b3220c0fcd9281c0d6c305e01bc4220782d28746e63dc56a29ee"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/5/segments/0/say",
+              "oldSHA256": "185f719edb35a86e82a3a6cf1cf1ed596c69653a743e4533611dcb7bf4a07297",
+              "newSHA256": "96eda0e1ad127123bc67ec3c2b3f03e03cf2a064150af8b34455ede90a899427"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/5/segments/1/say",
+              "oldSHA256": "efa33935c6debe5fe5b7953ce70891bf6bc1f3ae07203ece2877d461c0e678c0",
+              "newSHA256": "1b8dcbbdd63a95cf42893a81e1e739c64567ad36aeaddd4eaab639110362dfb0"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/12/segments/1/say",
+              "oldSHA256": "984338b31f5b566a514d2c32a654156700bd66b21c6502518d516222d254f8f8",
+              "newSHA256": "e3b3c0215f8e24b0c8cc3fd9a62fd27fe97fe205935ec25c17b42b361960e4b4"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/12/segments/2/say",
+              "oldSHA256": "3745b83c2bf8a31e79a2f2108b7da988325635f82b037b805e8bde42ad2d9e21",
+              "newSHA256": "5302e1bb002f53ba44038f0f9ce4b21a39809fbb5ced03c8124ba37fe6dba026"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/18/segments/2/say",
+              "oldSHA256": "61d987e597433559d90c8dac617581ea203c78a19f034fdc89134264a258ba40",
+              "newSHA256": "2bcda1053c5273b5eda83ebe35ac29e74de13998eed0c75926c655feb61edabc"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/18/segments/3/say",
+              "oldSHA256": "ede2b444ba14c364dc84cb46562b3e2b35549f1da93b03c646b43db37c95eb75",
+              "newSHA256": "1c73498e13e78955b908cc812f66bbd37ecda136135ec209d11fe9da7dc895cf"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/19/segments/2/say",
+              "oldSHA256": "55a0740a585eb6b30aef03d22c9fb81823c52c56f745dca4ce7aa172a2ebd1d2",
+              "newSHA256": "907a46aea1d32bb6dba6446f3f256c15353587f8c7a5ca5fd3ce4ac6333a4caa"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/19/segments/3/say",
+              "oldSHA256": "6c28f82a6ce10286160611a8d75c308694b002ce64c4d1bcc4243c721b5f8bd5",
+              "newSHA256": "db675654dc5c3fe8440d22660deadd8459bc4cac47b0dfbd18045f2bb53cef7c"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/20/segments/0/say",
+              "oldSHA256": "7391800d65d67945b72af8848a5fa4a266601586c4581c37fd6796436f029a5a",
+              "newSHA256": "780fc93cc48a55b6d688c1d7317a939349516cd51fcc375e27cbaf29e5f41b1b"
+            },
+            {
+              "file": "资料/教学备课/微观课程实施候选.json",
+              "pointer": "/lessons/20/segments/2/say",
+              "oldSHA256": "a59d2fdf79b8a4cf6e6fdeaf76f1be719d7b77f34f03f2ecdaf80933fcba7a12",
+              "newSHA256": "7b1ec8e24f217aaeb8e1e10c354cecd2ca05e2459f4ba8436bb6412c19fffe58"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/139/framework/courseMainLine",
+              "oldSHA256": "ac0542e7cdc8c2c3fb986883b2698fe2284362d3c624743634d4198310511889",
+              "newSHA256": "2f05f21cd53c95cdff53cd6f0edb541de4332d410589bf05f19dd0f2b3313f3d"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/139/framework/writtenAnswerOrder/0",
+              "oldSHA256": "c081551e69f2415f0e34477ad6455f9c026630f619c8d39a1e4fa8cfaf493216",
+              "newSHA256": "244fa353d564595f18def11b1c3c54bc4547bbb6ae7795dad42b2f1816c6f974"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/139/framework/writtenAnswerOrder/3",
+              "oldSHA256": "de2be2dd8e7773a29e6831e4179184e9506adcbe1c49a5e4f51c266873993eb1",
+              "newSHA256": "863bade238246a9bbf6486a3c7f5093808fd6f50afe53d50692a45ad07fadd49"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/140/framework/writtenAnswerOrder/0",
+              "oldSHA256": "ce15ac205a2258a2c35fee3bf8914ee8f0d5a355109b6c0c9704fea28c56d2bc",
+              "newSHA256": "7a1ac727f18acb5a2d96cff701c93f7a34e2837b6bffa8e102386e0b4a661737"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/140/framework/writtenAnswerOrder/3",
+              "oldSHA256": "e6580b86fd08e825bb36ed02374005a944d6cb287d7bf4924236d9f252e4b227",
+              "newSHA256": "ab2f35ce45d5b9049e1d9dd59ea4023f9e669bed9fda38a5b3a1a1484353856c"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/141/framework/courseMainLine",
+              "oldSHA256": "3462e72a5bbfd1c50627f8b610d5e6a82a15ab3fe9af7f81afa2e39cd74e5a30",
+              "newSHA256": "e7b4fd6c1f97e0afdf066fffd6ecea341a0c89f77e960cbc93c11152f262d5a9"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/141/framework/writtenAnswerOrder/0",
+              "oldSHA256": "5ce0d90238c77ccec924b07108b2821a97d6677be807f29d65984f914b2e8c13",
+              "newSHA256": "f6788ec8f5ca138fd60bf775190ae2687aea0a3d0689a196bdfbf1fa0e0099f6"
+            },
+            {
+              "file": "资料/教学备课/教师全量训练任务索引.json",
+              "pointer": "/members/141/framework/writtenAnswerOrder/3",
+              "oldSHA256": "ede4bbaee444045f91ef1461d34fb0c51f9a01c6ac10d62c4b11176457427754",
+              "newSHA256": "eaab58facc28aff0411845d461ce91e3673cb57c70d6e9fdf4cc16abc08bac29"
+            },
+            {
+              "file": "资料/教学备课/教材考点逐条实审R3.json",
+              "pointer": "/rows/19/existingEvidence/1/actualTeaching",
+              "oldSHA256": "9ba3b9f6ec17fff5016f7842b59072d276f452994c0e13360f5932e1d3873412",
+              "newSHA256": "bd075401db70cc21a510c7329aad576f1d9e04625edf09cc93a8a0779cc1a430"
+            },
+            {
+              "file": "资料/教学备课/教材考点逐条实审R3.json",
+              "pointer": "/rows/68/existingEvidence/1/actualTeaching",
+              "oldSHA256": "9ba3b9f6ec17fff5016f7842b59072d276f452994c0e13360f5932e1d3873412",
+              "newSHA256": "bd075401db70cc21a510c7329aad576f1d9e04625edf09cc93a8a0779cc1a430"
+            },
+            {
+              "file": "资料/教学备课/教材考点逐条实审R3.json",
+              "pointer": "/rows/85/existingEvidence/0/actualTeaching",
+              "oldSHA256": "0bf848999ef2670d11b85dba39bd38aca1fb984972eadbee6f70b911999baa1c",
+              "newSHA256": "dcc7f327b537edbee4f758e7822a9982ce469faf17f3f00810bfd15bece7d2b0"
+            },
+            {
+              "file": "资料/教学备课/教材考点逐条实审R3.json",
+              "pointer": "/rows/107/existingEvidence/0/actualTeaching",
+              "oldSHA256": "9bd14dcebcff4bf9283f802df3b710fb80404466c362d2cf0c0e657410aed89b",
+              "newSHA256": "90cc0fa02b7f13c87bbab4d85674d3fd02da1f7a22b5f2605b486266e76ecd29"
+            }
+          ]
+        }
+      },
+      {
+        "name": "副本依据78项逐位置原值新值SHA精确对应",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "双登记新字节一致且42个R11控制payload完整不变",
+        "passed": true,
+        "detail": {
+          "registryPayloadCopyIds": [
+            "R10:GROUP:H02:bridge",
+            "R10:GROUP:H03:write"
+          ]
+        }
+      },
+      {
+        "name": "不写冻结7源/运行账/课表/规范答卷/历史/逻辑或课堂事务",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "七日日稿由原始稿单次最大匹配+8个原CHECK块精确组成，日表阶段分钟及换行不变",
+        "passed": true,
+        "detail": {
+          "bad": [],
+          "days": [
+            {
+              "day": 1,
+              "beforeSHA256": "758ba461eef68a0a3a5c70b5312f7f3988b3e78d4b692d203741c762ca8e3cdb",
+              "afterSHA256": "c2fd25fd9f7c02bb678edefe5c71032a85dbfab744e693cc2d0fa3b8df5b5eed",
+              "matchedSourceBlocks": 20,
+              "specialCheckBlocks": [
+                "TEACH:W-A01-L06#R5-SAFE-TEACH-1::guided-answer"
+              ],
+              "lineEnding": "LF"
+            },
+            {
+              "day": 2,
+              "beforeSHA256": "220a1f931a683a8254190f96c3b2be9634aae6c8964f5988dac1d4af11cfe6ff",
+              "afterSHA256": "b30351b63a7afcbcd8a698430e6900abe6d9cd5b2c2d10eca142c491a32882a6",
+              "matchedSourceBlocks": 11,
+              "specialCheckBlocks": [
+                "R5-MAC-CORE-01:R1#CHECK::necessary-task-answer",
+                "R5-MAC-CORE-01:R2#CHECK::necessary-task-answer",
+                "R5-MAC-CORE-02:R1#CHECK::necessary-task-answer",
+                "R5-MAC-CORE-02:R2#CHECK::necessary-task-answer",
+                "R5-MAC-CORE-02:R3#CHECK::necessary-task-answer"
+              ],
+              "lineEnding": "LF"
+            },
+            {
+              "day": 3,
+              "beforeSHA256": "8d812369f672b2116249eac9ebe52ff5e1dc72ee883a33b87e7b5d614e4239e6",
+              "afterSHA256": "1ef64d915f6d6006c6c9b88b5a9a911bbe5ce580f5f1671e16eacb1a2bd47c41",
+              "matchedSourceBlocks": 5,
+              "specialCheckBlocks": [],
+              "lineEnding": "LF"
+            },
+            {
+              "day": 4,
+              "beforeSHA256": "de47d9cb8691325c061bb9bd18ae461a2563c81c1d145187e5f6b6c380c05fee",
+              "afterSHA256": "ce58545f3fe86c020da24636f27ecdca52eef6b11a8ae14c5fefc3174b21254c",
+              "matchedSourceBlocks": 10,
+              "specialCheckBlocks": [],
+              "lineEnding": "LF"
+            },
+            {
+              "day": 5,
+              "beforeSHA256": "0f5c6cff311fdf55f9294768713c4e8fb0e041ae56f88e72ae7e1e5b1453ba3e",
+              "afterSHA256": "ce74f527185c5625d754734dc1d74aec23ac146207a5475d9ae850d2dcf8c295",
+              "matchedSourceBlocks": 19,
+              "specialCheckBlocks": [
+                "R5-PREFERENCE-CONDITIONS:R1#CHECK::necessary-task-answer"
+              ],
+              "lineEnding": "LF"
+            },
+            {
+              "day": 6,
+              "beforeSHA256": "909b61f77899a81d8c4376382fb16f770c9c01221038a159c87d24886991ec0b",
+              "afterSHA256": "c699beb042b1600cbf8b2c98f14da7bf7d39e42ec54e4dfc695068b7c214f76f",
+              "matchedSourceBlocks": 11,
+              "specialCheckBlocks": [
+                "R5-W-A04-L02-TEACH-03::guided-task-answer"
+              ],
+              "lineEnding": "LF"
+            },
+            {
+              "day": 7,
+              "beforeSHA256": "8e0a278cf4c5524840059d098ae37b86e8b653ffd669f535ff7a158dea191870",
+              "afterSHA256": "ff7964dd42ce7bcb412b25438f443460e3052ccfa7bac89c1f08c4703caf3feb",
+              "matchedSourceBlocks": 12,
+              "specialCheckBlocks": [],
+              "lineEnding": "LF"
+            }
+          ]
+        }
+      },
+      {
+        "name": "菲利普斯原CHECK块内先lead再原PNG再reading且原图哈希/冻稿门保留",
+        "passed": true,
+        "detail": [
+          {
+            "file": "资料/教学备课/图解库/必要补图/菲利普斯缺口对应.png",
+            "sha256": "24c17629c3c4de91fc2bb066464e1a8547c7103ea4e9a400f7877d2d7eb57e31",
+            "materialId": "R5-W-A04-L02-TEACH-03::guided-task-answer",
+            "stageId": "R5-W-A04-L02-TEACH-03",
+            "requiresFrozenDraft": "R5-W-A04-L02-TEACH-03#GUIDED-WRITE#END-FROZEN"
+          }
+        ]
+      },
+      {
+        "name": "MAP原materialSources/dayParagraphs与所有原字段完整保留",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "D8以后无日稿候选变化",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "受保护历史/旧签字原始片段逐字节完整保留",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "原propagate([])实际零替换且隔离全部源字节不变",
+        "passed": true,
+        "detail": {
+          "returncode": 0,
+          "stdout": "{\n \"pairs\": 0,\n \"files\": {}\n}\n",
+          "stderr": "",
+          "emptyPairsSHA256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "reason": "所有同步已显式78 set及7整文件MD；不再全仓替换，更不传播9条原R11控制payload。空table按原函数本身不会替换任何现有绑定文件。",
+          "fixtureBoundFilesAreSubset": true
+        }
+      },
+      {
+        "name": "ROOT/PREP所有已读文件起止SHA不变且本审查无写入",
+        "passed": true,
+        "detail": []
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "v1原失败证据及v2候选精确SHA/空清单未变",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "其余85ops及scope原字节同值无变更",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "仅475 locator refs七键投影及逐材料当前sourceProjection，原登记refs完整保留",
+      "passed": true,
+      "detail": {
+        "badIndices": [],
+        "allowedRefKeys": [
+          "file",
+          "jsonPointer",
+          "sha256",
+          "valueSHA256",
+          "valueHashEncoding",
+          "teacherOnly",
+          "sendToStudent"
+        ],
+        "conditionalMaterialsRemainOutsideLocator": 63
+      }
+    },
+    {
+      "name": "原is_hist/保护前沿逻辑不变且新定位保留字路径31清零",
+      "passed": true,
+      "detail": {
+        "remainingProtectedPaths": []
+      }
+    },
+    {
+      "name": "原失败夹具全部源仍与当前PREP前置字节吻合",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "未改原apply在新独立Git夹具86项实际通过",
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "{\"applied\": 86, \"files\": [\"方案/课堂执行/已审课堂活动登记R5.json\", \"资料/教学备课/R12现行共同课/微观必要二十二单元.json\", \"资料/教学备课/R5完整复验/具体回补/W-M02-L06-hx-实际接线.json\", \"资料/教学备课/R5完整复验/工具完整小目标分轮R5.json\", \"资料/教学备课/R5完整复验/活动与子阶段登记.json\", \"资料/教学备课/任务类型与条件选法R5.json\", \"资料/教学备课/宏观课程实施候选.json\", \"资料/教学备课/工具就地实施候选.json\", \"资料/教学备课/微观课程实施候选.json\", \"资料/教学备课/教师全量训练任务索引.json\", \"资料/教学备课/教材考点逐条实审R3.json\", \"资料/教学备课/逐日实施稿/第01天.md\", \"资料/教学备课/逐日实施稿/第02天.md\", \"资料/教学备课/逐日实施稿/第03天.md\", \"资料/教学备课/逐日实施稿/第04天.md\", \"资料/教学备课/逐日实施稿/第05天.md\", \"资料/教学备课/逐日实施稿/第06天.md\", \"资料/教学备课/逐日实施稿/第07天.md\", \"逐日正文精确来源与段落映射.json\"], \"rewrites\": 0}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "全部86前置与原生产字节符合独立预演，七稿/78副本无额外变化",
+      "passed": true,
+      "detail": {
+        "CAS": [],
+        "mismatch": []
+      }
+    },
+    {
+      "name": "原propagate空表实际0pairs/0files且全部夹具源字节不变",
+      "passed": true,
+      "detail": {
+        "returncode": 0,
+        "stdout": "{\n \"pairs\": 0,\n \"files\": {}\n}\n",
+        "stderr": "",
+        "emptyPairsSHA256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "reason": "78明确set/7原稿精确MD已含全部拟同步，空传播避免再次全仓替换及误改9条原R11控制payload；原函数空table无替换。",
+        "boundFilesAreFixtureSubset": true
+      }
+    },
+    {
+      "name": "原失败报告/原候选/PREP/ROOT原工具起止不变",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "fixture": "/tmp/831-week1-teaching-revision-review/sync86-v2-native-l657uii8",
+  "originalToolSHA256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+  "scope": "只新增MAP索引七键投影/sourceProjection机械差分与原apply/空propagate实际重跑；其余已审同步范围按精确原SHA复用。",
+  "contentApproved": false,
+  "finalBundleApproved": false,
+  "boundaries": [
+    "不写ROOT/PREP；不修改原is_hist/准入/课堂门/历史或旧签字。",
+    "475常规材料定位，63条件材料继续由原登记/运行门管理；不冒已讲或学生输出事实。",
+    "本步通过仅为候选apply/同步工程通过；随后必须原rebind更新当前文件SHA并由主控完成实际验收，最终封包另审。"
+  ]
+}

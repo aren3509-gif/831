@@ -1,0 +1,174 @@
+{
+  "kind": "首周库存与责任范围只读独立机械核对，非内容或采用审单",
+  "at": "2026-11-15T19:41:27.975007+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "inventoryChecksPassed": true,
+  "errors": [],
+  "contentApproved": false,
+  "bundleApproved": false,
+  "rootWritten": false,
+  "baseCommit": "ed1c11767cb1ba683d8ecddbc2e893d419babdda",
+  "masterSHA256": "ad92552372a2a891a1d2c55f8506ab3cbcc2cd35c3d0a01fc061e0b8639fb17e",
+  "checks": [
+    {
+      "name": "指定base只读核对",
+      "checked": true,
+      "detail": "ed1c11767cb1ba683d8ecddbc2e893d419babdda"
+    },
+    {
+      "name": "首周829唯一叶精确覆盖上批5510按实际day筛选",
+      "checked": true,
+      "detail": {
+        "publicationSHA256": "a561cdcb5a2e242d650b28550b54b3437619113364dce1e523028ebb4da9eee3",
+        "fields": 829
+      }
+    },
+    {
+      "name": "每叶文本/源签/全部首周使用日与最早ownerDay精确",
+      "checked": true,
+      "detail": []
+    },
+    {
+      "name": "三组184/232/413不交叠且829全覆盖",
+      "checked": true,
+      "detail": {
+        "day1_2": {
+          "file": "day1_2-inventory.json",
+          "sha256": "6d68e85c409bbb3c232206b25b2074fd0284f7e9b97b5bb0276f353fba0f3993",
+          "fields": 184,
+          "ownerDayCounts": {
+            "1": 96,
+            "2": 88
+          },
+          "sharedAcrossFirstWeekDays": 0
+        },
+        "day3_4": {
+          "file": "day3_4-inventory.json",
+          "sha256": "32c27c76952f6e46ff455a1b748893e2466aaa8eb2089c406089f930236a48de",
+          "fields": 232,
+          "ownerDayCounts": {
+            "4": 97,
+            "3": 135
+          },
+          "sharedAcrossFirstWeekDays": 0
+        },
+        "day5_7": {
+          "file": "day5_7-inventory.json",
+          "sha256": "86f9a7a7606c6e5536685558200d68c0af4525575a1a35e7799282abb7dfe3d1",
+          "fields": 413,
+          "ownerDayCounts": {
+            "5": 150,
+            "6": 138,
+            "7": 125
+          },
+          "sharedAcrossFirstWeekDays": 0
+        }
+      }
+    },
+    {
+      "name": "各组记录与主库存完全一致/只写最早责任日",
+      "checked": true,
+      "detail": []
+    },
+    {
+      "name": "contextMaterials逐键对应当前登记真实原引用/投影/图时点",
+      "checked": true,
+      "detail": []
+    },
+    {
+      "name": "829源叶及源文件SHA均实际读回当前ROOT吻合",
+      "checked": true,
+      "detail": []
+    },
+    {
+      "name": "7冻结源清单与现行配置一致",
+      "checked": true,
+      "detail": null
+    },
+    {
+      "name": "当前首周登记72活动/505阶段/538材料",
+      "checked": true,
+      "detail": {
+        "activities": 72,
+        "stages": 505,
+        "materials": 538
+      }
+    },
+    {
+      "name": "读到的ROOT来源起止无漂移",
+      "checked": true,
+      "detail": []
+    }
+  ],
+  "groups": {
+    "day1_2": {
+      "file": "day1_2-inventory.json",
+      "sha256": "6d68e85c409bbb3c232206b25b2074fd0284f7e9b97b5bb0276f353fba0f3993",
+      "fields": 184,
+      "ownerDayCounts": {
+        "1": 96,
+        "2": 88
+      },
+      "sharedAcrossFirstWeekDays": 0
+    },
+    "day3_4": {
+      "file": "day3_4-inventory.json",
+      "sha256": "32c27c76952f6e46ff455a1b748893e2466aaa8eb2089c406089f930236a48de",
+      "fields": 232,
+      "ownerDayCounts": {
+        "4": 97,
+        "3": 135
+      },
+      "sharedAcrossFirstWeekDays": 0
+    },
+    "day5_7": {
+      "file": "day5_7-inventory.json",
+      "sha256": "86f9a7a7606c6e5536685558200d68c0af4525575a1a35e7799282abb7dfe3d1",
+      "fields": 413,
+      "ownerDayCounts": {
+        "5": 150,
+        "6": 138,
+        "7": 125
+      },
+      "sharedAcrossFirstWeekDays": 0
+    }
+  },
+  "uniqueLeaves": 829,
+  "frozenConstructionLeaves": [],
+  "crossDayFields": [],
+  "sourceSHA256sObserved": {
+    "方案/系统维护/20261116-讲课质量预防/审查/最终发布字段清单.json": "a561cdcb5a2e242d650b28550b54b3437619113364dce1e523028ebb4da9eee3",
+    "方案/课堂执行/已审课堂活动登记R5.json": "dee13dfdddee23f6002a121a47e80420fa487e1734272c4096ddc0f2a17e3f92",
+    "资料/教学备课/R5完整复验/保护范围安全基线.json": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+    "资料/教学备课/R12学生显示/第一周当前净题等义排版.json": "a57f0f88ca445bbf409339c5fccfb38a60d3b1838fe8c8372cbc6d38e2a675a3",
+    "资料/教学备课/规范答卷逐问审定R3.json": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+    "资料/教学备课/R12学生显示/第一周其余原问核后完整框架.json": "232926da349c3849d0cf8ea615c809e6bb0b070a7c3e15a1aec025660093e8cd",
+    "资料/教学备课/R5完整复验/原问学生规范核答精练R5.json": "6c096e376a435cdc54773c3c63db16ec234b0b2b0962826e4e851f3b28aaa490",
+    "资料/教学备课/R5完整复验/非保护完整基线.json": "9b774099ec1bcd8db970ef97590305586cc42bf3af1ac49501436cd10fbb8bad",
+    "资料/教学备课/R12学生显示/2022微观2核后完整框架.json": "1b41ce1bd2b24a81d7bca80fe7027aec1baab2e227d9cae064918a32a046b738",
+    "资料/教学备课/R12现行共同课/微观必要二十二单元.json": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+    "资料/教学备课/R12现行共同课/宏观后续十一单元.json": "c69c69fdb582f122127dc6605d422756cc8b2625437a15acbef66410f1787683",
+    "资料/教学备课/R12现行共同课/宏观基础十单元.json": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+    "资料/教学备课/R5完整复验/首课逐轮发送投影.json": "1cdecf0f4085bfc3680a11b8d4e559cb52beb09e5a25495ad51118e1ed428a99",
+    "资料/教学备课/宏观首教净题面/W-A01-L09.json": "386210573be535b4c5b7c76331aa2ad2365d1ef4ad65d62ac967adaead1343f1",
+    "资料/教学备课/宏观课内净题面/A0-PRICE.json": "a68063c4a388b3adc6d32857e9426e9662433a1a22e599608adef9b8239cf901",
+    "资料/教学备课/宏观首教净题面/教师完整核答.json": "031bbf5b353ea07e4ae620c69b2c87ef14692e606e787e99401e719cce9b9451",
+    "资料/教学备课/宏观课程实施候选.json": "6f695649a0c4c0c959bab4ed33a230e7b573135ab809be9d55d90f7cc49c19b3",
+    "资料/教学备课/宏观课内净题面/A0-GUIDE.json": "fa469c1942863608bdfea7385a87b4de2e3f65fcd3ea90bca63ff3ece024544f",
+    "资料/教学备课/宏观课内净题面/A0-T4.json": "148fec2a04fdb4b43295460deab070aca8c2ddffc62f499bca2d77176bd15439",
+    "资料/教学备课/R5完整复验/工具逐段发送投影.json": "b682e019bc59f92aa29917923689fcd8ee31e322981d3d9307ec5f551fab5848",
+    "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+    "资料/教学备课/R5完整复验/具体回补/W-M02-L06-hx.json": "98e5b2ccceca06570e338285a617ae6c2e85acb461146c2b8cad1626012a909a",
+    "资料/教学备课/R5完整复验/具体回补/D5-LM.json": "309a107a2b00dbc2fa0b2317975c29d467855dc2c480cfad73f10b158422b7a2",
+    "资料/教学备课/R6完整复验/48范围完整任务.json": "5591c35f24daa4b8b673e696a17dc6656eeb31277ff248dd2e1f5459cd15ff9e",
+    "资料/教学备课/R10教学接续/共同最早原因补救.json": "85b645066f261ac371b08acaafe763312de9627d3fa1eee6f01993b839b94357",
+    "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+    "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+    "方案/30天任务配置.json": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2"
+  },
+  "boundaries": [
+    "未读改候选或签数学/图/教学内容通过；只核给定实际库存和当前来源、责任分组。",
+    "不写ROOT/PREP，不执行课堂事务或新包装器；最终作者覆盖/实际安装范围和bundle待候选及真实报告固定后另审。",
+    "第8天以后和批次4全面改稿仍暂停；跨日共享字段只由最早责任作者提稿，受影响同步由主控集中核。"
+  ]
+}

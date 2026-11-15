@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "831-week1-briefing-remove-temporary-status-nonauthor-review",
+  "at": "2026-11-15T21:30:56.327983+00:00",
+  "reviewer": "/root/r13_acceptance_review",
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "patchSHA256": "93b2fd12fe5a083aa5e997c655da17e37ea657d70267fbd4c32b36099f11a778",
+  "reviewedPatchSHA256s": [
+    "93b2fd12fe5a083aa5e997c655da17e37ea657d70267fbd4c32b36099f11a778"
+  ],
+  "scope": "仅单op常驻DIGEST删除本次临时施工状态；AST及所有其余源字节相同。",
+  "checks": [
+    {
+      "name": "精确SHA/单op/PREP原始匹配唯一",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "唯一源字节变化为删除临时施工状态句",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "AST仅DIGEST常量值变化，无函数/分支/字段/学习记录逻辑变化",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "常驻课程日及用户日结分工/授权冲突规则原文完整保留",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PREP实际源/ROOT实际源均未写入，本审查不执行摘要批准",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "currentPrepSourceSHA256": "d4a6a30e7e5e2e198b1a6ce62db4e633717b422f9cce16127c0abc3b0c29908b",
+  "proposedSourceSHA256": "4cbe520307cf14618894e568074daf4f0b4c0128d8f2f31bbb33dea902ef72b1",
+  "oldDigestSHA256": "f47e4fd075335f4851e93c77124b84995dff344ef5cd34fb7474aa3368a4933f",
+  "newDigestSHA256": "c4dce18eb354a36418a40ede7aa46fc4da3c6cf76c9b444475ec3bfd150aff0a",
+  "summaryReviewApproved": false,
+  "rootOrPrepWritten": false,
+  "finalBundleApproved": false,
+  "boundaries": [
+    "不运行开课/摘要复核/课堂事务，摘要原门与用户指定复核责任均保留。",
+    "最终fresh checkout相对简报入口由主控真实运行留原始输出。"
+  ]
+}

@@ -1,0 +1,2727 @@
+{
+  "scope": "首周分阶段显示、真实核后框架/图解和R11同值控制源归位；不改原可信逻辑、活动/阶段/费/配置/运行事实、历史/原签。B2现行控制payload只对齐既有净题分式格式，净题发出串仍原字节；其余R11 payload保原。",
+  "ops": [
+    {
+      "op": "write",
+      "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+      "content": "{\n  \"schemaVersion\": \"831-r13-week1-current-student-views-v1\",\n  \"scope\": \"首周原阶段的当前学生正文；教师原控制/私注留后台，独立净题和核答仍走原门。\",\n  \"items\": [\n    {\n      \"key\": \"R11:DEPTH:B2:bridge\",\n      \"studentText\": \"## 把求导、每元比较和预算接成同一条推理\\n\\n这一段接回原两商品题中当前卡住的一步，让计算能从这一行继续连到完整答案。仍沿用原效用、价格和预算，不换经济情境。\\n\\n### 从固定另一种商品求边际效用\\n\\n先看\\\\(U=x^{\\\\frac13}y^{\\\\frac23}\\\\)。只改\\\\(x\\\\)时，\\\\(y^{\\\\frac23}\\\\)是固定系数。对正的\\\\(x\\\\)，幂公式\\\\((x^n)'=nx^{n-1}\\\\)先给\\n\\\\[\\n\\\\left(x^{\\\\frac13}\\\\right)'=\\\\frac13x^{-\\\\frac23}，\\n\\\\]\\n再把固定的\\\\(y^{\\\\frac23}\\\\)放回，得到关于\\\\(x\\\\)的偏导。反过来只改\\\\(y\\\\)时，把\\\\(x^{\\\\frac13}\\\\)留在原处。请按同一方法写出关于\\\\(y\\\\)的偏导；这一小步核清后，再接回原来断点的下一行。含负幂的求导和约分只在\\\\(x,y>0\\\\)处用，零数量回原效用比较。\\n\\n### 把变化率都折成每美元\\n\\n本例\\\\(p_x=1,p_y=2\\\\)。同样一笔很小的钱，用于\\\\(x\\\\)能买的数量是用于\\\\(y\\\\)的两倍；所以要比较\\\\(\\\\frac{MU_x}{1}\\\\)和\\\\(\\\\frac{MU_y}{2}\\\\)，而不是直接比\\\\(MU_x,MU_y\\\\)。它们是当前买法处按每美元计的效用变化率，不是多花整1元的精确效用差。\\n\\n若前者更大，从\\\\(y\\\\)移出足够小的一笔钱改买\\\\(x\\\\)，使两数量仍正且总支出不变，效用便能提高。反过来也一样，故两种都买的最优点必须每元相等。\\n\\n将这个同一条件交叉整理为\\\\(\\\\frac{MU_x}{MU_y}=\\\\frac{p_x}{p_y}\\\\)，只是为了约去共同因子。系数\\\\(\\\\frac13\\\\div\\\\frac23=\\\\frac12\\\\)，\\\\(x\\\\)的指数相减为\\\\(-1\\\\)，\\\\(y\\\\)的指数相减为1，因此左侧化成\\\\(\\\\frac{y}{2x}\\\\)。\\n\\n### 把最优性理由接回原预算\\n\\n题中\\\\((1,1)\\\\)只花\\\\(1+2=3\\\\le12\\\\)，效用为1；而某种商品为0时效用为0，所以最优两数量均正。此时边际效用都正，若仍留钱还能增加效用，预算才可写成等号。\\n\\n预算允许的数量有上限且包括边界，原效用连续，所以能达到最大值。它必须在内部，并满足刚才的每元等式与预算等式；满足条件的点只有一个，才可确认候选是最优。回原题时把求导、同一边际条件、预算和原效用连成完整一稿。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:B2:check\",\n      \"studentText\": \"**规范答案**\\n\\n（1）先在 \\\\(x,y>0\\\\) 的内部求边际效用；零数量边界另回原效用比较。\\n\\\\[\\nMU_x=\\\\frac{\\\\partial U}{\\\\partial x}=\\\\frac{1}{3}x^{-\\\\frac{2}{3}}y^{\\\\frac{2}{3}}，\\\\qquad\\nMU_y=\\\\frac{\\\\partial U}{\\\\partial y}=\\\\frac{2}{3}x^{\\\\frac{1}{3}}y^{-\\\\frac{1}{3}}\\n\\\\]\\n\\n（2）当 \\\\(x=0\\\\) 或 \\\\(y=0\\\\) 时 \\\\(U=0\\\\)；\\\\(x,y>0\\\\) 时 \\\\(U>0\\\\)，故最优点满足 \\\\(x,y>0\\\\)。此时 \\\\(MU_x>0\\\\)、\\\\(MU_y>0\\\\)，最优时预算用尽：\\n\\\\[\\nx+2y=12\\n\\\\]\\n最优点满足\\n\\\\[\\n\\\\frac{MU_x}{p_x}=\\\\frac{MU_y}{p_y}，\\\\quad\\\\text{即}\\\\quad\\n\\\\frac{MU_x}{MU_y}=\\\\frac{y}{2x}=\\\\frac{p_x}{p_y}=\\\\frac{1}{2}，\\n\\\\]\\n得 \\\\(y=x\\\\)。代入预算得 \\\\(3x=12\\\\)，故\\n\\\\[\\nx^*=4，\\\\qquad y^*=4\\n\\\\]\\n预算集有界闭、\\\\(U\\\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\\\((4,4)\\\\) 为最优消费。\\n\\n（3）\\n\\\\[\\nU_{\\\\max}=4^{\\\\frac{1}{3}}\\\\times4^{\\\\frac{2}{3}}=4\\n\\\\]\\n\\n### 核后的同型框架\\n\\n先在正数量处求两个边际效用 → 比较每元边际效用 → 说明预算用尽并联立 → 用边界与唯一性确认最优 → 代回题给原效用。\\n\\n本题要交齐两个边际效用、两个最优数量和最大效用，条件及理由分别跟在所用式子前。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:B2:return\",\n      \"studentText\": \"**规范答案**\\n\\n（1）先在 \\\\(x,y>0\\\\) 的内部求边际效用；零数量边界另回原效用比较。\\n\\\\[\\nMU_x=\\\\frac{\\\\partial U}{\\\\partial x}=\\\\frac{1}{3}x^{-\\\\frac{2}{3}}y^{\\\\frac{2}{3}}，\\\\qquad\\nMU_y=\\\\frac{\\\\partial U}{\\\\partial y}=\\\\frac{2}{3}x^{\\\\frac{1}{3}}y^{-\\\\frac{1}{3}}\\n\\\\]\\n\\n（2）当 \\\\(x=0\\\\) 或 \\\\(y=0\\\\) 时 \\\\(U=0\\\\)；\\\\(x,y>0\\\\) 时 \\\\(U>0\\\\)，故最优点满足 \\\\(x,y>0\\\\)。此时 \\\\(MU_x>0\\\\)、\\\\(MU_y>0\\\\)，最优时预算用尽：\\n\\\\[\\nx+2y=12\\n\\\\]\\n最优点满足\\n\\\\[\\n\\\\frac{MU_x}{p_x}=\\\\frac{MU_y}{p_y}，\\\\quad\\\\text{即}\\\\quad\\n\\\\frac{MU_x}{MU_y}=\\\\frac{y}{2x}=\\\\frac{p_x}{p_y}=\\\\frac{1}{2}，\\n\\\\]\\n得 \\\\(y=x\\\\)。代入预算得 \\\\(3x=12\\\\)，故\\n\\\\[\\nx^*=4，\\\\qquad y^*=4\\n\\\\]\\n预算集有界闭、\\\\(U\\\\) 连续，最大值存在且在内部取得，满足上述条件的点唯一，故 \\\\((4,4)\\\\) 为最优消费。\\n\\n（3）\\n\\\\[\\nU_{\\\\max}=4^{\\\\frac{1}{3}}\\\\times4^{\\\\frac{2}{3}}=4\\n\\\\]\\n\\n### 核后的同型框架\\n\\n先在正数量处求两个边际效用 → 比较每元边际效用 → 说明预算用尽并联立 → 用边界与唯一性确认最优 → 代回题给原效用。\\n\\n本题要交齐两个边际效用、两个最优数量和最大效用，条件及理由分别跟在所用式子前。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:B3:bridge\",\n      \"studentText\": \"## 从三笔支出求共同值，再代回原效用\\n\\n这一段把原三商品题的边际式接到支出与预算，再把数量代回原效用。沿用同一每元边际方法，重点看共同值怎样确定。\\n\\n沿用已经讲过的每元边际方法。本例为\\n\\\\[\\nU=x^{\\\\frac12}y^{\\\\frac14}z^{\\\\frac14}，\\n\\\\]\\n\\\\[\\np_x=2，\\\\quad p_y=1，\\\\quad p_z=4，\\\\quad m=16。\\n\\\\]\\n\\n### 先把边际效用写成“原效用除数量”\\n\\n对\\\\(x>0\\\\)，\\\\(x^{-\\\\frac12}=\\\\frac{x^{\\\\frac12}}x\\\\)，所以\\n\\\\[\\nMU_x=\\\\frac12x^{-\\\\frac12}y^{\\\\frac14}z^{\\\\frac14}\\n=\\\\frac{U}{2x}。\\n\\\\]\\n同样得到\\\\(MU_y=\\\\frac{U}{4y}\\\\)、\\\\(MU_z=\\\\frac{U}{4z}\\\\)。三种数量均正处，才使用这些含分母的式子。\\n\\n### 把每元相等改写成三笔支出\\n\\n各自再除单价，约去同一个正\\\\(U\\\\)并取倒数：\\n\\\\[\\n\\\\frac{2x}{\\\\frac12}\\n=\\\\frac{y}{\\\\frac14}\\n=\\\\frac{4z}{\\\\frac14}=k。\\n\\\\]\\n\\\\(k\\\\)是三项共同值；因此三笔支出分别为\\\\(\\\\frac12k,\\\\frac14k,\\\\frac14k\\\\)。预算用尽时相加为16，得到\\n\\\\[\\n\\\\left(\\\\frac12+\\\\frac14+\\\\frac14\\\\right)k=16，\\n\\\\qquad k=16。\\n\\\\]\\n于是\\\\(2x=8,y=4,4z=4\\\\)，还原数量为\\\\(x=4,y=4,z=1\\\\)。\\n\\n### 用数量回到题给的效用\\n\\n\\\\[\\nU=4^{\\\\frac12}\\\\times4^{\\\\frac14}\\\\times1^{\\\\frac14}\\n=2\\\\sqrt2。\\n\\\\]\\n16是收入和共同值，不是效用分数；原效用必须用刚求出的数量计算。\\n\\n回到原三商品题，本例的\\\\(\\\\frac12,\\\\frac14,\\\\frac14\\\\)在一般题中分别写成效用指数\\\\(\\\\beta,\\\\gamma,\\\\eta\\\\)；沿原题\\\\(\\\\beta,\\\\gamma,\\\\eta>0\\\\)且\\\\(\\\\beta+\\\\gamma+\\\\eta=1\\\\)。再按同一关系逐项对照：\\\\(p_xx=\\\\beta k\\\\)等，三式相加后\\\\((\\\\beta+\\\\gamma+\\\\eta)k=m\\\\)，故\\\\(k=m\\\\)。代回原效用为\\n\\\\[\\nV=\\\\frac{\\\\beta^\\\\beta\\\\gamma^\\\\gamma\\\\eta^\\\\eta}\\n{p_x^\\\\beta p_y^\\\\gamma p_z^\\\\eta}\\\\,m。\\n\\\\]\\n这里\\\\(m^{\\\\beta+\\\\gamma+\\\\eta}=m\\\\)，前面的指数与价格系数仍保留；完整稿还要保原先的边界、唯一性和预算回验。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:B3:check\",\n      \"studentText\": \"**规范答案**\\n\\n（1）当 \\\\(x,y,z\\\\) 中有一个为0时 \\\\(U=0\\\\)；\\\\(x,y,z>0\\\\) 时 \\\\(U>0\\\\)，故最优点满足 \\\\(x,y,z>0\\\\)。此时\\n\\\\[\\nMU_x=\\\\beta x^{\\\\beta-1}y^\\\\gamma z^\\\\eta=\\\\frac{\\\\beta U}{x}，\\\\quad\\nMU_y=\\\\frac{\\\\gamma U}{y}，\\\\quad\\nMU_z=\\\\frac{\\\\eta U}{z}，\\n\\\\]\\n均为正，最优时预算用尽：\\\\(p_xx+p_yy+p_zz=m\\\\)。最优点满足\\n\\\\[\\n\\\\frac{MU_x}{p_x}=\\\\frac{MU_y}{p_y}=\\\\frac{MU_z}{p_z}，\\n\\\\]\\n即\\n\\\\[\\n\\\\frac{p_xx}{\\\\beta}=\\\\frac{p_yy}{\\\\gamma}=\\\\frac{p_zz}{\\\\eta}=k。\\n\\\\]\\n代入预算得 \\\\((\\\\beta+\\\\gamma+\\\\eta)k=m\\\\)，\\\\(k=m\\\\)，故需求函数为\\n\\\\[\\nx^*=\\\\frac{\\\\beta m}{p_x}，\\\\qquad y^*=\\\\frac{\\\\gamma m}{p_y}，\\\\qquad z^*=\\\\frac{\\\\eta m}{p_z}。\\n\\\\]\\n\\n（2）\\n\\\\[\\nV(p_x,p_y,p_z,m)=\\\\left(\\\\frac{\\\\beta m}{p_x}\\\\right)^\\\\beta\\\\left(\\\\frac{\\\\gamma m}{p_y}\\\\right)^\\\\gamma\\\\left(\\\\frac{\\\\eta m}{p_z}\\\\right)^\\\\eta\\n=\\\\frac{\\\\beta^\\\\beta\\\\gamma^\\\\gamma\\\\eta^\\\\eta}{p_x^\\\\beta p_y^\\\\gamma p_z^\\\\eta}\\\\,m。\\n\\\\]\\n\\n（3）预算集有界闭、\\\\(U\\\\) 连续，最大值存在；边界上 \\\\(U=0\\\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\\\((x^*,y^*,z^*)\\\\) 为最优消费。检验：\\\\(x^*,y^*,z^*>0\\\\)，且\\n\\\\[\\np_xx^*+p_yy^*+p_zz^*=(\\\\beta+\\\\gamma+\\\\eta)m=m，\\n\\\\]\\n满足预算。\\n\\n### 核后的同型框架\\n\\n先求三种边际效用并化成原效用除数量 → 比较三种每元边际效用 → 将共同值k代入预算 → 核边界与唯一性 → 交三条需求、原V和预算回验。\\n\\n共同值由三笔支出相加求出；收入不是效用，回到原效用时保留指数与价格的系数。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:B3:return\",\n      \"studentText\": \"**规范答案**\\n\\n（1）当 \\\\(x,y,z\\\\) 中有一个为0时 \\\\(U=0\\\\)；\\\\(x,y,z>0\\\\) 时 \\\\(U>0\\\\)，故最优点满足 \\\\(x,y,z>0\\\\)。此时\\n\\\\[\\nMU_x=\\\\beta x^{\\\\beta-1}y^\\\\gamma z^\\\\eta=\\\\frac{\\\\beta U}{x}，\\\\quad\\nMU_y=\\\\frac{\\\\gamma U}{y}，\\\\quad\\nMU_z=\\\\frac{\\\\eta U}{z}，\\n\\\\]\\n均为正，最优时预算用尽：\\\\(p_xx+p_yy+p_zz=m\\\\)。最优点满足\\n\\\\[\\n\\\\frac{MU_x}{p_x}=\\\\frac{MU_y}{p_y}=\\\\frac{MU_z}{p_z}，\\n\\\\]\\n即\\n\\\\[\\n\\\\frac{p_xx}{\\\\beta}=\\\\frac{p_yy}{\\\\gamma}=\\\\frac{p_zz}{\\\\eta}=k。\\n\\\\]\\n代入预算得 \\\\((\\\\beta+\\\\gamma+\\\\eta)k=m\\\\)，\\\\(k=m\\\\)，故需求函数为\\n\\\\[\\nx^*=\\\\frac{\\\\beta m}{p_x}，\\\\qquad y^*=\\\\frac{\\\\gamma m}{p_y}，\\\\qquad z^*=\\\\frac{\\\\eta m}{p_z}。\\n\\\\]\\n\\n（2）\\n\\\\[\\nV(p_x,p_y,p_z,m)=\\\\left(\\\\frac{\\\\beta m}{p_x}\\\\right)^\\\\beta\\\\left(\\\\frac{\\\\gamma m}{p_y}\\\\right)^\\\\gamma\\\\left(\\\\frac{\\\\eta m}{p_z}\\\\right)^\\\\eta\\n=\\\\frac{\\\\beta^\\\\beta\\\\gamma^\\\\gamma\\\\eta^\\\\eta}{p_x^\\\\beta p_y^\\\\gamma p_z^\\\\eta}\\\\,m。\\n\\\\]\\n\\n（3）预算集有界闭、\\\\(U\\\\) 连续，最大值存在；边界上 \\\\(U=0\\\\)，最大值在内部取得，必满足上述条件，而满足条件的点唯一，故 \\\\((x^*,y^*,z^*)\\\\) 为最优消费。检验：\\\\(x^*,y^*,z^*>0\\\\)，且\\n\\\\[\\np_xx^*+p_yy^*+p_zz^*=(\\\\beta+\\\\gamma+\\\\eta)m=m，\\n\\\\]\\n满足预算。\\n\\n### 核后的同型框架\\n\\n先求三种边际效用并化成原效用除数量 → 比较三种每元边际效用 → 将共同值k代入预算 → 核边界与唯一性 → 交三条需求、原V和预算回验。\\n\\n共同值由三笔支出相加求出；收入不是效用，回到原效用时保留指数与价格的系数。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:T03-CHAIN:bridge\",\n      \"studentText\": \"## 每求一次导数，都重新接上内层变化\\n\\n这一段用已讲的幂求导规则，先求一次，再把得到的导函数继续求一次。重点看每次都要保留的固定系数与内层变化，随后回原题写完整两阶。\\n\\n先用本段原示范\\n\\\\[\\nf(t)=(6-2t)^{\\\\frac12}，\\\\qquad t<3。\\n\\\\]\\n\\\\(t<3\\\\)使内层\\\\(6-2t>0\\\\)，两次幂求导都在这个正输入域里做。\\n\\n先只看里面：\\\\(t\\\\)多一点，\\\\(6-2t\\\\)就向下变两倍，内层导数是\\\\(-2\\\\)。外层根号的变化率为\\\\(\\\\frac12(6-2t)^{-\\\\frac12}\\\\)，还要乘这一个\\\\(-2\\\\)，因此\\n\\\\[\\nf'(t)=-(6-2t)^{-\\\\frac12}。\\n\\\\]\\n现在求的是这条新规则的变化率。式首\\\\(-1\\\\)是固定系数，当前指数为\\\\(-\\\\frac12\\\\)，内层仍是\\\\(6-2t\\\\)。第二次的系数要把三者重新相乘：\\n\\\\[\\n(-1)\\\\left(-\\\\frac12\\\\right)(-2)=-1。\\n\\\\]\\n指数再减1，故\\n\\\\[\\nf''(t)=-(6-2t)^{-\\\\frac32}。\\n\\\\]\\n二阶是再求一次导，不是一阶平方。请用一句话说清得到本例二阶时的三个因子：固定系数、当前指数与内层导数。\\n\\n核清后回到原来的\\\\(w<4\\\\)那道题，保题给域，按同一顺序在一份稿里交一阶与二阶；每次求导都重新乘内层变化率。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:H02-A:bridge\",\n      \"studentText\": \"## 把原图的市场与合并结论接起来\\n\\n先看这两条线交易什么：本轮是可出售的住房，买卖图横轴写“购房交易量 Q”，纵轴写“购房价格 P”；租金留在租赁市场的图中。\\n\\n再分别沿原图核两次变化。供给增加时，需求线保持原样，数量增加、价格下降；需求减少时，供给线保持原样，数量减少、价格下降。曲线整体移动与旧交点到新交点的移动要分开说。\\n\\n最后在同一个买卖市场合并：价格的两股作用都向下，数量一增一减，未给力度就保留数量不定。把这句写回原稿对应的合并结论处。\\n\\n下面停止示范。请在自己的原两图中修订真实有误的轴和必要正文，已经正确的图、市场及示意身份说明保留，交回包含两张图和合并文字的完整稿。\"\n    },\n    {\n      \"key\": \"R11:DEPTH:H02-C:bridge\",\n      \"studentText\": \"## 分开观察两种供需变化\\n\\n先看供给桥图，认清两轴。\\n\\n**看图：供给右移，需求固定。**\\n\\n用区别于原两张图的自编线 \\\\(D_0=8-P,S_0=P\\\\)。每个字母在这一句都是在某个购房价格下的交易意愿数量，横轴购房交易量 \\\\(Q\\\\)，纵轴购房价格 \\\\(P\\\\)。原两线在 \\\\(8-P=P\\\\) 相遇，故 \\\\((Q,P)=(4,4)\\\\)。画两条线及这个交点。添可出售房源，先把价格留在 4，新供给 \\\\(S_1=P+4\\\\) 此时给 8 套，原供给只给 4 套；因此同一高度的新供给线在右边。需求这一整条不动。求新交点 \\\\(8-P=P+4\\\\)，得到 \\\\((6,2)\\\\)，沿未动需求线下行到右侧的均衡，和供给线整体右移是图上两个不同动作。\\n\\n第二次另起图，显示需求桥图，从原两线出发。\\n\\n**看图：需求左移，供给固定。**\\n\\n购房需求减少时，价格先留在 4，新需求 \\\\(D_1=6-P\\\\) 只要 2 套，原来要 4 套；同一高度新需求线在左边，供给线完整保留。联立 \\\\(6-P=P\\\\) 得 \\\\((3,3)\\\\)。请分别指出：哪条线移动？旧点到新点是在未动的哪条线上？如果把需求式改写成“价格随数量变化”的形式，仍固定同一价格、横向比较愿购数量；两种写法对应同一条线。\\n\\n合并比较只在同一个买卖市场。按通常向右上、右下的曲线和本轮两项移动，原价格处新供给更大、新需求更少，出现过剩。下降价格令供给量减、需求量增，从而在更低价格重新相等；数量大小需要相对幅度。自编线可验算：把供给在同一价格下多出的数量记为 \\\\(a\\\\)，需求少要的数量记为 \\\\(b\\\\)，取 \\\\(a,b\\\\ge0\\\\)。于是 \\\\(Q_S=P+a,\\\\ Q_D=8-P-b\\\\)，在正的内部交点有 \\\\(P'=4-\\\\frac{a+b}{2},\\\\quad Q'=4+\\\\frac{a-b}{2}\\\\)。仅用于说明如果 \\\\(a>b,a<b,a=b\\\\)，量可以增、减、相等；原政策没有给 \\\\(a,b\\\\)，不把这些线或点当真实数据。\\n\\n接下来分别画出两张图，写两组单面变化与同一市场的合并结论。\\n\"\n    },\n    {\n      \"key\": \"R5-MAC-CORE-01:R1#CHECK::necessary-task-answer\",\n      \"studentText\": \"**同型框架**\\n\\n1. 先定研究对象、时期和量的口径。\\n2. 分清行为关系、核算关系和采用条件，标给定量与待求量。\\n3. 在同一组条件下联立求解，再代回核对。\\n4. 政策指定产出时，重新说明由哪个工具量调整。\"\n    },\n    {\n      \"key\": \"R5-MAC-CORE-01:R2#CHECK::necessary-task-answer\",\n      \"studentText\": \"**同型框架**\\n\\n1. 分清一句话是在简化对象、规定行为，还是要求计划相容。\\n2. 把有条件的事实预测与带价值目标的政策主张分开。\\n3. 证据对准要检的命题：行为目标与模型预测分别核。\\n4. 现实不符时，先核保持条件和测量，再据可信证据评价模型。\"\n    },\n    {\n      \"key\": \"R5-MAC-CORE-02:R1#CHECK::necessary-task-answer\",\n      \"studentText\": \"**同型框架**\\n\\n1. 定本期国内最终生产的范围。\\n2. 名义量用各期自己的价格，实际量用同一基期价格。\\n3. 指数以基期100作比较，涨幅另算；用增加值加总回核。\\n4. 排除既有资产转手和转移支付，说明GDP不等于完整福利。\"\n    },\n    {\n      \"key\": \"R5-MAC-CORE-02:R2#CHECK::necessary-task-answer\",\n      \"studentText\": \"**同型框架**\\n\\n1. 先固定消费篮的数量。\\n2. 分别用两期价格算同一篮的成本，再取成本比。\\n3. 把基期100的指数与价格涨幅分开。\\n4. 用商品范围、数量权重和消费替代解释与GDP平减指数的差别及局限。\"\n    },\n    {\n      \"key\": \"R5-MAC-CORE-02:R3#CHECK::necessary-task-answer\",\n      \"studentText\": \"**同型框架**\\n\\n1. 把人分为就业、失业和不参与，先核各自定义。\\n2. 失业率用劳动力作分母，参与率用适龄人口作分母。\\n3. 退出时同时重算分子与分母，再看就业人数是否改变。\\n4. 跨期比较核季节与统计口径；政策因果还要核其他冲击和机制。\"\n    },\n    {\n      \"key\": \"R5-PREFERENCE-CONDITIONS:R1#CHECK::necessary-task-answer\",\n      \"studentText\": \"经济含义：同一对消费束的比较要前后一致，无差异也是一种可比较的结论。\\n\\n认出它：给出两两比较记录，问是否循环、能否用实数效用表示，或问无差异与完备的关系。\\n\\n骨架：读A、B、C的原记录→区分无差异和不可比→接严格比较链→用同一实数大小检验能否表示。\\n\\n边界：本例的严格循环不能由实数效用表示；这个反例不代证一般表示定理。\\n\\n易错：把同样喜欢当作不能比较，或以为仅换评分形式就能消除原比较记录的严格循环。\"\n    },\n    {\n      \"key\": \"money-fixed-ratios-answer-summary\",\n      \"studentText\": \"央行购债用新发行的准备金或通货支付，基础货币B上升；若公众通货与存款之比和银行准备金与存款之比保持不变，货币乘数不变，所以M增加。不额外假定公众与银行行为必定不变；若比例改变，须重新计算乘数与M。\\n\\n\\n\\n---\\n\\n**阅卷提示（非官方，不写入答卷）**\\n\\n当前净题各问交齐；条件在使用前列清；比率分母、固定量与边界不混。\\n\\n### 小总结\\n\\n经济含义：央行基础货币和公众货币供给是不同口径。\\n\\n认出它：央行购债题先找支付产生的通货或准备金。\\n\\n骨架：两套加总 → 购债先改基础货币 → 查比例 → 推货币供给。\\n\\n边界：本题以两比率固定保证乘数不变；比例改变时须按两者新值重算。\\n\\n易错：存款不全部是基础货币，不把两种加总再相加。\"\n    },\n    {\n      \"key\": \"phillips-after-frozen-check-lead\",\n      \"studentText\": \"**看图：固定预期下，通胀意外怎样对应失业缺口。**\"\n    },\n    {\n      \"key\": \"phillips-after-frozen-check-reading\",\n      \"studentText\": \"横轴是失业率 \\\\(u\\\\)（%），纵轴是通胀率 \\\\(\\\\pi\\\\)（%）。图中自编预期通胀2%、自然失业率6%、斜率−0.5；自然点为(6,2)，失业率4%处通胀3%，即失业缺口−2个百分点对应通胀意外+1个百分点。它不是产出轴图，产出与失业缺口异号须由前述另采用的奥肯关系判断。刻度不冒原题参数；固定预期才沿同一短期关系比较，预期改变使关系移动，不能据此宣称永久政策交换。\"\n    }\n  ]\n}\n"
+    },
+    {
+      "op": "write",
+      "file": "资料/教学备课/R13当前控制/深化材料同值来源.json",
+      "content": "{\n  \"schemaVersion\": \"831-r13-current-control-source-v1\",\n  \"scope\": \"既有登记payload的精确同值来源，不新造稿/尝试/帮助/学习事实；旧原题源不覆盖。\",\n  \"materials\": [\n    {\n      \"materialId\": \"R11:DEPTH:T03-CHAIN:write\",\n      \"payload\": {\n        \"studentPrompt\": \"题给 \\\\(w<4\\\\)，\\\\(u(w)=(4-w)^{\\\\frac{1}{3}}\\\\)。写本题采用的域，并求一阶、二阶导数。\\n\\n\",\n        \"exposureRule\": \"只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留\",\n        \"R12HistoricalBeforeRewrite\": {\n          \"studentPrompt\": \"题给 \\\\(w<4\\\\)，\\\\(u(w)=(4-w)^{1/3}\\\\)。写本题采用的域，并求一阶、二阶导数。\\n\\n\"\n        }\n      }\n    }\n  ]\n}\n"
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/454/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/rounds/0/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "a887550ba44ea216b49fe99111df019cafbe4a086a01dee617186f9d150637e7",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/454/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/rounds/0/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "a887550ba44ea216b49fe99111df019cafbe4a086a01dee617186f9d150637e7",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/457/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/rounds/1/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "88201c92825e6d36701c6633647096a79ca4ae63fb57ea7bdc1675cb1242ddc7",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/457/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/rounds/1/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "88201c92825e6d36701c6633647096a79ca4ae63fb57ea7bdc1675cb1242ddc7",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/460/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/rounds/0/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "50a68482ae9c6c2625f1e1e607735b3d27790aaa12e2760f501cc73c67466bcc",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/460/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/rounds/0/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "50a68482ae9c6c2625f1e1e607735b3d27790aaa12e2760f501cc73c67466bcc",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/463/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/rounds/1/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "dedb37eb344393188205556ef511593622e95785a3a2638bacbc0924783b9871",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/463/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/rounds/1/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "dedb37eb344393188205556ef511593622e95785a3a2638bacbc0924783b9871",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/466/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/rounds/2/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "58d9a74175f63811e3514402ed631bb9b9827b409051d9137d3f77b63181900f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/466/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/rounds/2/teacherAnswer",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "58d9a74175f63811e3514402ed631bb9b9827b409051d9137d3f77b63181900f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/40/teachingRounds/2/actualTeachingText",
+      "oldValue": "## 用另采用的奥肯关系换成失业缺口\n这一段补上原AS没有直接给出的就业桥，接上已推出的通胀产出关系。\n\n### 题目与条件\n采用 \\(Y_t-\\bar Y_t=-\\kappa(u_t-u_t^n)\\)、\\(\\kappa>0\\)。\\(u_t\\) 是失业率，\\(u_t^n\\) 是自然失业率；\\(\\kappa\\) 单位须与这里的绝对产出缺口及失业单位相容。本段交菲利普斯式、桥梁身份和自然失业处的检验。\n\n### 思路\n通胀式还含产出缺口，目标却是失业\n↓\n必须另给一条连接两种缺口的关系\n↓\n核负号和单位后代入，才得到同一条件下的通胀失业式\n\n### 第1步　解释额外桥梁\n失业高于自然水平通常伴随产出低于自然水平，因此奥肯式负号表示缺口异号。此关系和 \\(\\kappa>0\\) 是本解另采用，不能称原AS已经给出；相对产出缺口需重新定义系数。\n\n### 第2步　代入并核系数\n\\[\n\\pi_t=\\pi_t^e-\\frac{\\kappa}{a}(u_t-u_t^n)。\n\\]\n系数 \\(\\frac{\\kappa}{a}>0\\)，不是 \\(\\kappa a\\)。若 \\(u_t=u_t^n\\)，通胀等于预期；若失业低于自然率，则通胀高于预期。不编原题没有的 \\(\\kappa\\) 数值，也不添供给冲击到主答案。\n\n### 第3步　把图中的缺口和文字对应\n核答后嵌入既有菲利普斯关系图：横轴是失业率 \\(u\\)（%），纵轴是通胀率 \\(\\pi\\)（%）。图中自编预期通胀2%、自然失业率6%、斜率−0.5；自然点为(6,2)，失业率4%处通胀3%，即失业缺口−2个百分点对应通胀意外+1个百分点。它不是产出轴图，产出与失业缺口异号须由前述另采用的奥肯关系判断。刻度不冒原题参数；固定预期才沿同一短期关系比较，预期改变使关系移动，不能据此宣称永久政策交换。",
+      "value": "## 用另采用的奥肯关系换成失业缺口\n这一段补上原AS没有直接给出的就业桥，接上已推出的通胀产出关系。\n\n### 题目与条件\n采用 \\(Y_t-\\bar Y_t=-\\kappa(u_t-u_t^n)\\)、\\(\\kappa>0\\)。\\(u_t\\) 是失业率，\\(u_t^n\\) 是自然失业率；\\(\\kappa\\) 单位须与这里的绝对产出缺口及失业单位相容。本段交菲利普斯式、桥梁身份和自然失业处的检验。\n\n### 思路\n通胀式还含产出缺口，目标却是失业\n↓\n必须另给一条连接两种缺口的关系\n↓\n核负号和单位后代入，才得到同一条件下的通胀失业式\n\n### 第1步　解释额外桥梁\n失业高于自然水平通常伴随产出低于自然水平，因此奥肯式负号表示缺口异号。此关系和 \\(\\kappa>0\\) 是本解另采用，不能称原AS已经给出；相对产出缺口需重新定义系数。\n\n### 第2步　代入并核系数\n\\[\n\\pi_t=\\pi_t^e-\\frac{\\kappa}{a}(u_t-u_t^n)。\n\\]\n系数 \\(\\frac{\\kappa}{a}>0\\)，不是 \\(\\kappa a\\)。若 \\(u_t=u_t^n\\)，通胀等于预期；若失业低于自然率，则通胀高于预期。不编原题没有的 \\(\\kappa\\) 数值，也不添供给冲击到主答案。"
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1716/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/0/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "60119cd79d7a79a1f270ab47b9d77abe0a5f77beac511a5c87af0afd1d6d8716",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "549dcb9fc268c76fa5de6b313845f038b91b860defbf402866166c69918a5d4c"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1716/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/0/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "60119cd79d7a79a1f270ab47b9d77abe0a5f77beac511a5c87af0afd1d6d8716",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "549dcb9fc268c76fa5de6b313845f038b91b860defbf402866166c69918a5d4c"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1719/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/1/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "1496474079160ddd25738a1cecf4bd4727065089e6dd3cd9bcd044489d3ffde2",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1719/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/1/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "1496474079160ddd25738a1cecf4bd4727065089e6dd3cd9bcd044489d3ffde2",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1720/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/2/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "1496474079160ddd25738a1cecf4bd4727065089e6dd3cd9bcd044489d3ffde2",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1720/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/2/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "1496474079160ddd25738a1cecf4bd4727065089e6dd3cd9bcd044489d3ffde2",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1722/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/3/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "c2d552b4e0d29d6eb6fbac0a8080f49144984c046eb8cfe5dd66754d0f4def3a",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/7/payload",
+          "valueSHA256": "e1906d1c70ab972480d3cdb7f798c2a8540f77363e5a75f4ac1728493df92305"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1722/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/3/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "c2d552b4e0d29d6eb6fbac0a8080f49144984c046eb8cfe5dd66754d0f4def3a",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/7/payload",
+          "valueSHA256": "e1906d1c70ab972480d3cdb7f798c2a8540f77363e5a75f4ac1728493df92305"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1725/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/4/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "45ffcfde255cf76b12992a502c4293e7ff6016a80be016387be4ef621f6f9d2f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1725/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/4/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "45ffcfde255cf76b12992a502c4293e7ff6016a80be016387be4ef621f6f9d2f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1726/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/5/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "45ffcfde255cf76b12992a502c4293e7ff6016a80be016387be4ef621f6f9d2f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1726/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/5/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "45ffcfde255cf76b12992a502c4293e7ff6016a80be016387be4ef621f6f9d2f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1728/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/6/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "6478359a48191f91deeaef727acfcd56f8896d8d7867f806063f06a084be050b",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/13/payload",
+          "valueSHA256": "a85248279dedf2d896da301809fbc1da8f2ad7198f0b782d0373ed7162b6ac0e"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1728/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/6/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "6478359a48191f91deeaef727acfcd56f8896d8d7867f806063f06a084be050b",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/13/payload",
+          "valueSHA256": "a85248279dedf2d896da301809fbc1da8f2ad7198f0b782d0373ed7162b6ac0e"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1740/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/7/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "82ad0b9603ffadb76f94ba9f5ad997dc977f17f7c992d62a13479c2961aa7e90",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/25/payload",
+          "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1740/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/7/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "82ad0b9603ffadb76f94ba9f5ad997dc977f17f7c992d62a13479c2961aa7e90",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/25/payload",
+          "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1752/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/8/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "2a71780ab726e9e568b45eb0ed831412d2b55dd7779091771be86d362d050bc7",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1752/teachingDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/8/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "2a71780ab726e9e568b45eb0ed831412d2b55dd7779091771be86d362d050bc7",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/454/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/9/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "87c2d5698bf357c2b6580f3febf92bd58b2a8f26c6c380995dd354dcc612f3db",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "25255d897fbf3e7595fa6189ff62a1dad034001e97a099a0b30eb9cf1e4a0d35",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/454/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/9/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "87c2d5698bf357c2b6580f3febf92bd58b2a8f26c6c380995dd354dcc612f3db",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "25255d897fbf3e7595fa6189ff62a1dad034001e97a099a0b30eb9cf1e4a0d35",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/457/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/10/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "95bf23adcc0a70e49a9b6aa41ef7d59fd0a99e6f0ee75d9a42e2178689bf1d70",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "25255d897fbf3e7595fa6189ff62a1dad034001e97a099a0b30eb9cf1e4a0d35",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/457/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/10/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "95bf23adcc0a70e49a9b6aa41ef7d59fd0a99e6f0ee75d9a42e2178689bf1d70",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/0/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "25255d897fbf3e7595fa6189ff62a1dad034001e97a099a0b30eb9cf1e4a0d35",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/460/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/11/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "409958dda80cdd0f5c16ca6228cb41ce5a749cbf85d566592f3b6c429852841f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/460/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/11/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "409958dda80cdd0f5c16ca6228cb41ce5a749cbf85d566592f3b6c429852841f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/463/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/12/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "a47d30c29209818807bd254169997aee505aeae219539e996a28c4c9e6dc8774",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/463/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/12/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "a47d30c29209818807bd254169997aee505aeae219539e996a28c4c9e6dc8774",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/466/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/13/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "cb6c959b3864bc5c7f6c03c7c519a741311745316398518d939a5494e11d28f4",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/466/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/13/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "cb6c959b3864bc5c7f6c03c7c519a741311745316398518d939a5494e11d28f4",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "jsonPointer": "/units/1/framework",
+          "sha256": "c8edc67feef052b95d86d86ac72a6f820d734ef5d4e94f50c46e62aca95c9db5",
+          "valueSHA256": "3a47f94f7e70118382a629e7aa8fd1ec077899e3501cef5317d7c744650cc052",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/322/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/14/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "c52a5a22194669a82f78cb6a906223231eca29fb994f4d55ebab182b836d6277",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "jsonPointer": "/units/0/afterFeedbackFramework",
+          "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+          "valueSHA256": "9bf537e5c9440be9da73b2dbd6c51dafb88d0582ddbbc0d644c6dc4d9ed62a35",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/322/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/14/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "c52a5a22194669a82f78cb6a906223231eca29fb994f4d55ebab182b836d6277",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "jsonPointer": "/units/0/afterFeedbackFramework",
+          "sha256": "c685970d91b7611d92954067f008446249cc32bb98dce274610cc93badfe10dc",
+          "valueSHA256": "9bf537e5c9440be9da73b2dbd6c51dafb88d0582ddbbc0d644c6dc4d9ed62a35",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1191/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/15/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "cc6e3feaf725e6b5e8cbc46a9771c3a51bd3a8bd38fb4f89bd177d6682b05c44",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "jsonPointer": "/goals/4/teacherAnswer",
+          "sha256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+          "valueSHA256": "314feb8b744428c46847646d08ee676eef20432be1dc4aa232408132d7b7a744",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1191/answerDeliverySourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/15/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "cc6e3feaf725e6b5e8cbc46a9771c3a51bd3a8bd38fb4f89bd177d6682b05c44",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "jsonPointer": "/goals/4/teacherAnswer",
+          "sha256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+          "valueSHA256": "314feb8b744428c46847646d08ee676eef20432be1dc4aa232408132d7b7a744",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1005/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/16/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "de51840dc6c8a7f5e7a42af5c19fd91b7292e22231a0e010fa0ad9b20cfa7770",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/17/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "8a08591b7cda04f81b1f559740e3399ae760511e3eeb5ffde4dedd8b647fdf8c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1005/frameworkAfterFeedbackSourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/16/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "de51840dc6c8a7f5e7a42af5c19fd91b7292e22231a0e010fa0ad9b20cfa7770",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+          "jsonPointer": "/items/17/studentText",
+          "sha256": "8e6b94e9ec080c0d2b1ea50815887598a085f461efbf5a97fcf8770c00310c49",
+          "valueSHA256": "8a08591b7cda04f81b1f559740e3399ae760511e3eeb5ffde4dedd8b647fdf8c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1717/payload",
+      "value": {
+        "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac{1}{3}}y^{\\frac{2}{3}}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "oldValue": {
+        "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      }
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1717/payload",
+      "value": {
+        "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac{1}{3}}y^{\\frac{2}{3}}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      },
+      "oldValue": {
+        "studentPrompt": "已知某消费者的效用函数为\n\\[\nU(x,y)=x^{\\frac13}y^{\\frac23}，\n\\]\n商品 \\(x\\)、\\(y\\) 的价格分别为 \\(p_x=1\\)、\\(p_y=2\\)，收入 \\(m=12\\)，购买量可取非负实数。\n\n（1）求两种商品的边际效用 \\(MU_x\\)、\\(MU_y\\)；\n\n（2）求该消费者的最优消费量；\n\n（3）求最大效用。\n\n要交：① \\(MU_x\\)、\\(MU_y\\) 的式子；② \\(x\\)、\\(y\\) 的最优值，写出所用的条件和钱花完的理由；③ 最大效用的值。\n\n",
+        "exposureRule": "只发本净题；教师桥图和答案收起；真实历史帮助与曝光保留"
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1717/sourceProjection",
+      "value": [
+        "studentPrompt"
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1717/sourceProjection",
+      "value": [
+        "studentPrompt"
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1729/sourceProjection",
+      "value": [
+        "studentPrompt"
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1729/sourceProjection",
+      "value": [
+        "studentPrompt"
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1731/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/16/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/16/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/16/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "5ea409ee6ac7a08c47c1afd657b70e81fcd8876c6029ee2643d579c321216a8e",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1731/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/16/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/16/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/16/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "5ea409ee6ac7a08c47c1afd657b70e81fcd8876c6029ee2643d579c321216a8e",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1732/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/17/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/17/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/17/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "2e247f46f3708c2c65911484a605809a714f1b88d6849bb52a58ec05dd646f5e",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1732/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/17/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/17/payload",
+          "valueSHA256": "f671b0784829240f6904ae7dd309421701c405126a1bf2e99aa4e8ddf322a6c9"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/17/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "2e247f46f3708c2c65911484a605809a714f1b88d6849bb52a58ec05dd646f5e",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1734/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+          "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "a3ed07c2dd214ac3350ef100bdb2130d3dc705b64a87016cf4f60f8796448e32"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+          "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "a3ed07c2dd214ac3350ef100bdb2130d3dc705b64a87016cf4f60f8796448e32"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+          "jsonPointer": "/materials/1/teacherOnlyDeliveryNote",
+          "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+          "valueSHA256": "25e1aa43c2d2a83777f1c78d33b14a20ed3931aa70eed2e9dd35f8f1f40d73c3",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1734/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+          "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "a3ed07c2dd214ac3350ef100bdb2130d3dc705b64a87016cf4f60f8796448e32"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+          "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+          "jsonPointer": "/materials/1/payload",
+          "valueSHA256": "a3ed07c2dd214ac3350ef100bdb2130d3dc705b64a87016cf4f60f8796448e32"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+          "jsonPointer": "/materials/1/teacherOnlyDeliveryNote",
+          "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+          "valueSHA256": "25e1aa43c2d2a83777f1c78d33b14a20ed3931aa70eed2e9dd35f8f1f40d73c3",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1737/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/22/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/22/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/22/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "6bb39df52b949a2c93d45e75fc29ab2c0c3a1b3fa1bca51ce7748fd6995c0f58",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1737/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/22/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/22/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/22/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "6bb39df52b949a2c93d45e75fc29ab2c0c3a1b3fa1bca51ce7748fd6995c0f58",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1738/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/23/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/23/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/23/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "1fcabe52abf1c933907734aa16f5475685d6d5ebca2807fbf71553ad69d60328",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1738/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/23/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/23/payload",
+          "valueSHA256": "d4621aa764b22223e37da8b2ed34213a13f29a823354645431c3a89ff3445cfe"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/23/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "1fcabe52abf1c933907734aa16f5475685d6d5ebca2807fbf71553ad69d60328",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1743/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/28/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/28/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/28/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1743/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/28/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/28/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/28/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1744/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/29/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/29/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/29/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1744/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/29/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/29/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/29/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1746/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/31/payload",
+          "valueSHA256": "3fa65f5286a48469cdcd3f80806ca59494af7e5224e96e0d80ca8eae2dfcd410"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/31/payload",
+          "valueSHA256": "3fa65f5286a48469cdcd3f80806ca59494af7e5224e96e0d80ca8eae2dfcd410"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/31/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "5c1161ee40c6666443b268de39c6d709760517356e48c31e3c654b9b5891a4cd",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1746/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/31/payload",
+          "valueSHA256": "3fa65f5286a48469cdcd3f80806ca59494af7e5224e96e0d80ca8eae2dfcd410"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/31/payload",
+          "valueSHA256": "3fa65f5286a48469cdcd3f80806ca59494af7e5224e96e0d80ca8eae2dfcd410"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/31/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "5c1161ee40c6666443b268de39c6d709760517356e48c31e3c654b9b5891a4cd",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1749/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/34/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/34/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/34/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1749/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/34/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/34/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/34/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1750/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/35/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/35/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/35/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1750/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/35/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/35/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/35/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1752/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/37/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "786a04a5eeaad91604ecfaf14bd1197c654c1539db618f517bbf16df5edf262d",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/0",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "fb1b41825801972819f29731924769ee990921924e819b2df7c07ba71a96a194",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/1",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "f9ffd8a4923eb82a70d7159b6255bf46b2befd6b571d263237e66659fcbe489f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1752/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/37/payload",
+          "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/37/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "786a04a5eeaad91604ecfaf14bd1197c654c1539db618f517bbf16df5edf262d",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/0",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "fb1b41825801972819f29731924769ee990921924e819b2df7c07ba71a96a194",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/1",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "f9ffd8a4923eb82a70d7159b6255bf46b2befd6b571d263237e66659fcbe489f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1755/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/40/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/40/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/40/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1755/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/40/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/40/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/40/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1756/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/41/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/41/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/41/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1756/sourceRefs",
+      "value": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/41/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/41/payload",
+          "valueSHA256": "0c547e6248b79ec478475dda884e0b20138d1096938e1f321d282fb06847b21a"
+        },
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "jsonPointer": "/materials/41/teacherOnlyDeliveryNote",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1729/sourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13当前控制/深化材料同值来源.json",
+          "jsonPointer": "/materials/0/payload",
+          "sha256": "f9931b55fbd8eb889d72ff2ad1f9ce9be81f5a8f8d8b73594e54bad7d24e8eb6",
+          "valueSHA256": "0a4cde213a35c41ce55a31ee48d292730730f0579e831874614f292d0ed9f523",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/14/payload",
+          "valueSHA256": "e3d992c5e6465bade08af6579ee42a3b366d02f6bc2866667fe70071f35ef337"
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1729/sourceRefs",
+      "value": [
+        {
+          "file": "资料/教学备课/R13当前控制/深化材料同值来源.json",
+          "jsonPointer": "/materials/0/payload",
+          "sha256": "f9931b55fbd8eb889d72ff2ad1f9ce9be81f5a8f8d8b73594e54bad7d24e8eb6",
+          "valueSHA256": "0a4cde213a35c41ce55a31ee48d292730730f0579e831874614f292d0ed9f523",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "oldValue": [
+        {
+          "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+          "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+          "jsonPointer": "/materials/14/payload",
+          "valueSHA256": "e3d992c5e6465bade08af6579ee42a3b366d02f6bc2866667fe70071f35ef337"
+        }
+      ]
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1716/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/1/payload",
+            "valueSHA256": "549dcb9fc268c76fa5de6b313845f038b91b860defbf402866166c69918a5d4c"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1716/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/1/payload",
+            "valueSHA256": "549dcb9fc268c76fa5de6b313845f038b91b860defbf402866166c69918a5d4c"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1719/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/4/payload",
+            "valueSHA256": "89201217b72ee5a771b2f3de35910025d4eec356c9b50559936797c7a9408762"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1719/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/4/payload",
+            "valueSHA256": "89201217b72ee5a771b2f3de35910025d4eec356c9b50559936797c7a9408762"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1720/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/5/payload",
+            "valueSHA256": "1136beeb6a3fc1930f77e44d3212cd155fd512a901aa34927a8d4f986d0af887"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1720/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/5/payload",
+            "valueSHA256": "1136beeb6a3fc1930f77e44d3212cd155fd512a901aa34927a8d4f986d0af887"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1722/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/7/payload",
+            "valueSHA256": "e1906d1c70ab972480d3cdb7f798c2a8540f77363e5a75f4ac1728493df92305"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1722/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/7/payload",
+            "valueSHA256": "e1906d1c70ab972480d3cdb7f798c2a8540f77363e5a75f4ac1728493df92305"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1725/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/10/payload",
+            "valueSHA256": "2cec37ee72d71fc3162863ae1e7ac20cba58527a6ec40eb8ba3f16d9acca31d0"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1725/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/10/payload",
+            "valueSHA256": "2cec37ee72d71fc3162863ae1e7ac20cba58527a6ec40eb8ba3f16d9acca31d0"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1726/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/11/payload",
+            "valueSHA256": "a75907deb2ba6b0be9e1442f7140f70c7d70015cbec02175eab7d3ac08660122"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1726/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/11/payload",
+            "valueSHA256": "a75907deb2ba6b0be9e1442f7140f70c7d70015cbec02175eab7d3ac08660122"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1728/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/13/payload",
+            "valueSHA256": "a85248279dedf2d896da301809fbc1da8f2ad7198f0b782d0373ed7162b6ac0e"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1728/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/13/payload",
+            "valueSHA256": "a85248279dedf2d896da301809fbc1da8f2ad7198f0b782d0373ed7162b6ac0e"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1740/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/25/payload",
+            "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1740/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/25/payload",
+            "valueSHA256": "e65f5cb2ecee3645e169f5401435445c800516d88a7e2bbae1efe044437fbc41"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1752/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/37/payload",
+            "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "786a04a5eeaad91604ecfaf14bd1197c654c1539db618f517bbf16df5edf262d",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/0",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "fb1b41825801972819f29731924769ee990921924e819b2df7c07ba71a96a194",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/1",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "f9ffd8a4923eb82a70d7159b6255bf46b2befd6b571d263237e66659fcbe489f",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。",
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。",
+          "只在该原R11分支的真实CID付费bridge动作内，按原figureDisplays顺序实际展示并解释两图；原releaseStageId仅定位原断点，conditionalRecoveryOnly不允许在普通TEACH阶段提前发桥图。后续WRITE收起图、示范与答案；finish仍须原真实展示/解释证据，不预填。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1752/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/37/payload",
+            "valueSHA256": "ca310ee171f168d5335b55085ea60fa03e7178ad0008cb9627933b0e362eeda0"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "786a04a5eeaad91604ecfaf14bd1197c654c1539db618f517bbf16df5edf262d",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/0",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "fb1b41825801972819f29731924769ee990921924e819b2df7c07ba71a96a194",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          },
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/37/teacherOnlyDeliveryNote/teacherImageRefs/1",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "f9ffd8a4923eb82a70d7159b6255bf46b2befd6b571d263237e66659fcbe489f",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "按本分支原适用范围核真实最早断点、帮助和返回。原payload仅作教师控制及旧数学依据，不整包发送。",
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。",
+          "只在该原R11分支的真实CID付费bridge动作内，按原figureDisplays顺序实际展示并解释两图；原releaseStageId仅定位原断点，conditionalRecoveryOnly不允许在普通TEACH阶段提前发桥图。后续WRITE收起图、示范与答案；finish仍须原真实展示/解释证据，不预填。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1005/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [],
+        "directions": [
+          "仅本材料原完整稿真实冻结并进入原CHECK后：先核原答案，再发看图引句，紧接实际展示figureReleaseInstructions的原菲利普斯图，随后发读图说明。图和数值、原CHECK1分钟不变；讲解EXPLAIN不提前发此图解，未展示不登记已展示。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1005/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [],
+        "directions": [
+          "仅本材料原完整稿真实冻结并进入原CHECK后：先核原答案，再发看图引句，紧接实际展示figureReleaseInstructions的原菲利普斯图，随后发读图说明。图和数值、原CHECK1分钟不变；讲解EXPLAIN不提前发此图解，未展示不登记已展示。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1717/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [],
+        "directions": [
+          "现行控制payload的分式花括号与既有当前净题源逐字对齐；学生仍读原sourceRefs的同一完整净题，发出字节不变。原审单/归档不改，本次控制格式差分另由当前非作者签单批准。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1717/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [],
+        "directions": [
+          "现行控制payload的分式花括号与既有当前净题源逐字对齐；学生仍读原sourceRefs的同一完整净题，发出字节不变。原审单/归档不改，本次控制格式差分另由当前非作者签单批准。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1729/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/14/payload",
+            "valueSHA256": "e3d992c5e6465bade08af6579ee42a3b366d02f6bc2866667fe70071f35ef337"
+          }
+        ],
+        "directions": [
+          "控制来源取同值payload快照；原源及其原字节保留教师可读。学生只取同一studentPrompt，不发exposureRule或任何历史字段。题干、公式、参数及所求不变。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1729/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "jsonPointer": "/materials/14/payload",
+            "valueSHA256": "e3d992c5e6465bade08af6579ee42a3b366d02f6bc2866667fe70071f35ef337"
+          }
+        ],
+        "directions": [
+          "控制来源取同值payload快照；原源及其原字节保留教师可读。学生只取同一studentPrompt，不发exposureRule或任何历史字段。题干、公式、参数及所求不变。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1731/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/16/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "5ea409ee6ac7a08c47c1afd657b70e81fcd8876c6029ee2643d579c321216a8e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1731/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/16/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "5ea409ee6ac7a08c47c1afd657b70e81fcd8876c6029ee2643d579c321216a8e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1732/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/17/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "2e247f46f3708c2c65911484a605809a714f1b88d6849bb52a58ec05dd646f5e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1732/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/17/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "2e247f46f3708c2c65911484a605809a714f1b88d6849bb52a58ec05dd646f5e",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1734/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+            "jsonPointer": "/materials/1/teacherOnlyDeliveryNote",
+            "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+            "valueSHA256": "25e1aa43c2d2a83777f1c78d33b14a20ed3931aa70eed2e9dd35f8f1f40d73c3",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1734/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/T04实际前置角色源.json",
+            "jsonPointer": "/materials/1/teacherOnlyDeliveryNote",
+            "sha256": "5fdf5273fa4f3014ffe2fb6e29ea894f93155324655c23ec4451980bf7a0c650",
+            "valueSHA256": "25e1aa43c2d2a83777f1c78d33b14a20ed3931aa70eed2e9dd35f8f1f40d73c3",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1737/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/22/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "6bb39df52b949a2c93d45e75fc29ab2c0c3a1b3fa1bca51ce7748fd6995c0f58",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1737/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/22/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "6bb39df52b949a2c93d45e75fc29ab2c0c3a1b3fa1bca51ce7748fd6995c0f58",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1738/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/23/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "1fcabe52abf1c933907734aa16f5475685d6d5ebca2807fbf71553ad69d60328",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1738/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/23/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "1fcabe52abf1c933907734aa16f5475685d6d5ebca2807fbf71553ad69d60328",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1743/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/28/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1743/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/28/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1744/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/29/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1744/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/29/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1746/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/31/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "5c1161ee40c6666443b268de39c6d709760517356e48c31e3c654b9b5891a4cd",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。",
+          "只在该原R11分支的真实CID付费bridge动作内，按原figureDisplays顺序实际展示并解释两图；原releaseStageId仅定位原断点，conditionalRecoveryOnly不允许在普通TEACH阶段提前发桥图。后续WRITE收起图、示范与答案；finish仍须原真实展示/解释证据，不预填。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1746/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/31/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "5c1161ee40c6666443b268de39c6d709760517356e48c31e3c654b9b5891a4cd",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。",
+          "只在该原R11分支的真实CID付费bridge动作内，按原figureDisplays顺序实际展示并解释两图；原releaseStageId仅定位原断点，conditionalRecoveryOnly不允许在普通TEACH阶段提前发桥图。后续WRITE收起图、示范与答案；finish仍须原真实展示/解释证据，不预填。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1749/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/34/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1749/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/34/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1750/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/35/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1750/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/35/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1755/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/40/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1755/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/40/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "e8db32caeff959d4e3ca9d1f121f04abc23ee052a4b8a3d4445044f120eb9579",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1756/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/41/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1756/teacherOnlyDeliveryNote",
+      "value": {
+        "sendToStudent": false,
+        "use": "先读本材料原控制payload、教师私注和原实际图门；学生正文只取当前专用发出refs。本次不改变原CID/原稿/帮助/付费/冻结/全部输出核答和返回责任。",
+        "sourceRefs": [
+          {
+            "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+            "jsonPointer": "/materials/41/teacherOnlyDeliveryNote",
+            "sha256": "bf9b7841fce74608a25f919fe65f13eadf880f51907bf26594b594d84372fde3",
+            "valueSHA256": "a63d5c83408a5e8875654b9d21484bea49f31991d6308e5446a6efa76e67074c",
+            "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+          }
+        ],
+        "directions": [
+          "原sourceRefs混入的私注/图引用全部在此保留，备课逐项读；不能将它们当控制payload或学生正文。"
+        ]
+      }
+    },
+    {
+      "op": "md_replace",
+      "file": "手机课堂记录/831讲课框架.md",
+      "old": "每次讲解或核答前，还要逐项读取同一材料 sourceRefs 中的 teacherOnlyDeliveryNote 及其他标明 teacherOnly:true 或 sendToStudent:false 的教师私注，并检查 figureReleaseInstructions 的原释放时点与实际图像定位；",
+      "new": "每次讲解或核答前，还要读取材料自身 teacherOnlyDeliveryNote 及其中 sourceRefs 的全部原教师私注，并逐项读取同一材料 sourceRefs 中的 teacherOnlyDeliveryNote 及其他标明 teacherOnly:true 或 sendToStudent:false 的教师私注，检查 figureReleaseInstructions 的原释放时点与实际图像定位；R11控制 sourceRefs 只绑定同值payload，迁出的私注/图引用从材料自身 teacherOnlyDeliveryNote 读取，不能漏读；",
+      "count": 1
+    }
+  ]
+}

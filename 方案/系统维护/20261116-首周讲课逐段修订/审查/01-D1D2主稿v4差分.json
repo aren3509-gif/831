@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewKind": "精确v4最小逻辑补正差分见证",
+  "patchFile": "/tmp/831-week1-teaching-revision/author-day1_2/首批可独立候选补丁-v4.json",
+  "patchSHA256": "3c5c76cc3177f28b6b1cc94d46f00d259f16beb82d38533347deb2c186c4bf9e",
+  "reviewedPatchSHA256s": [
+    "3c5c76cc3177f28b6b1cc94d46f00d259f16beb82d38533347deb2c186c4bf9e"
+  ],
+  "fieldCountInCandidate": 29,
+  "reviewedDeltaIndices": [
+    18
+  ],
+  "previous29FieldReadEvidence": {
+    "file": "/tmp/831-week1-teaching-revision-review/day1_2-first-field-evidence.json",
+    "sha256": "985e89192ea31343a2d0701bfc2fee37b5dd32b07fdc3d4a43863ad320740d0f"
+  },
+  "previousReportPreservedRaw": {
+    "file": "/tmp/831-week1-teaching-revision-review/day1_2-first-review.json",
+    "sha256": "089308768fb6a461f4552395b1bfd6285ba3f96d1d984a4f61999e4a1432ce94"
+  },
+  "adoptionSupersession": "v3审单保原字节；其中保留的必要条件误写现已发现，v3不得单独充最终采用依据。当前v4由既有29字段全文实读加本次唯一逻辑差分复核构成，尚不覆盖新增34类适配或184叶总体。",
+  "sourceBaseFromParent": "ed1c11767cb1ba683d8ecddbc2e893d419babdda",
+  "field": {
+    "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+    "pointer": "/goals/4/teacherText",
+    "actualSourceFileSHA256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+    "oldValueMatchesCurrentRoot": true,
+    "oldValueSHA256": "408233bf8d700d29fd9ce03b9ee4ba7f4d1a6481e6287cdace6f65803eac4f18",
+    "v3ValueSHA256": "bb0c934c1cb073ce94cb33aace44792c33ff775517c28c392ec656d0c60d2da4",
+    "v4ValueSHA256": "de18296616f137e4173bc7833fdc3c22f520d19e0a1b4dd91aef5bd3400f5131",
+    "before": "公众通货存款比与银行准备金存款比都不变时，乘数才不变。",
+    "after": "在题给两比率都固定的条件下，乘数保持不变。",
+    "evidence": "m=(C/D+1)/(C/D+R/D)。题给D>0、B>0及两比率都固定保证m固定，是充分条件而非一般必要条件；合法比率(0,1/2)与(1,0)各得m=2，故原“才”不成立。新句只陈述本题给定固定比例下结果，保C20/D80/R10→M100/B30、购债B增加及固定m时M增加的原关系。"
+  },
+  "unchangedOther28Objects": true,
+  "unchangedOp18OutsideExactSentence": true,
+  "fullDay1To2Approval": false,
+  "rootWrites": 0,
+  "prepWrites": 0
+}
