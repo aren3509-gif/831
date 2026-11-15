@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "/root/content_review",
+  "scope": "六项共同课核答与后置框架引用去重操作的只读独审；不冒已装入或整批验收",
+  "patch": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次4/补丁/07-共同课核答与后置框架去重.json",
+    "sha256": "eb50b2a8dec7dd4574e0fc336049c6c95e75f65877210f08a760e6ce647fabf5"
+  },
+  "errors": [],
+  "reviewedOperations": [
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/331/answerDeliverySourceRefs",
+      "materialId": "R5-EXPENDITURE-CONCAVITY:R1#CHECK::necessary-task-answer",
+      "addedValueSHA256": "750a13a7c05d90ec6bf2d56da9ac3a12fc7456cd1597ceedb3acbd47b506ec7c",
+      "basis": "新增显式answerDeliverySourceRefs恰取原sourceRefs第一项teacherAnswer；R6 material_refs按contentType=answer优先该字段，原sourceRefs及after-feedback框架引用未变，从而正文与框架各仅一通道。不改活动/阶段/受众/任务/输出/前置/分钟/保护条件。最终rebind哈希与真实抽取通道另由装后读回核。"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/343/answerDeliverySourceRefs",
+      "materialId": "R5-GAME-DOMINANCE:R1#CHECK::necessary-task-answer",
+      "addedValueSHA256": "a12dfb315c67119a75772e7d460cee3e1600894bd446271899be07800f5fc8f7",
+      "basis": "新增显式answerDeliverySourceRefs恰取原sourceRefs第一项teacherAnswer；R6 material_refs按contentType=answer优先该字段，原sourceRefs及after-feedback框架引用未变，从而正文与框架各仅一通道。不改活动/阶段/受众/任务/输出/前置/分钟/保护条件。最终rebind哈希与真实抽取通道另由装后读回核。"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/394/answerDeliverySourceRefs",
+      "materialId": "R5-RISK-RELATIVE:R1#CHECK::necessary-task-answer",
+      "addedValueSHA256": "2e8d99264d8c878922b83de28a267cc1b2414814d9be7d16c7058d636d061cab",
+      "basis": "新增显式answerDeliverySourceRefs恰取原sourceRefs第一项teacherAnswer；R6 material_refs按contentType=answer优先该字段，原sourceRefs及after-feedback框架引用未变，从而正文与框架各仅一通道。不改活动/阶段/受众/任务/输出/前置/分钟/保护条件。最终rebind哈希与真实抽取通道另由装后读回核。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/331/answerDeliverySourceRefs",
+      "materialId": "R5-EXPENDITURE-CONCAVITY:R1#CHECK::necessary-task-answer",
+      "addedValueSHA256": "750a13a7c05d90ec6bf2d56da9ac3a12fc7456cd1597ceedb3acbd47b506ec7c",
+      "basis": "新增显式answerDeliverySourceRefs恰取原sourceRefs第一项teacherAnswer；R6 material_refs按contentType=answer优先该字段，原sourceRefs及after-feedback框架引用未变，从而正文与框架各仅一通道。不改活动/阶段/受众/任务/输出/前置/分钟/保护条件。最终rebind哈希与真实抽取通道另由装后读回核。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/343/answerDeliverySourceRefs",
+      "materialId": "R5-GAME-DOMINANCE:R1#CHECK::necessary-task-answer",
+      "addedValueSHA256": "a12dfb315c67119a75772e7d460cee3e1600894bd446271899be07800f5fc8f7",
+      "basis": "新增显式answerDeliverySourceRefs恰取原sourceRefs第一项teacherAnswer；R6 material_refs按contentType=answer优先该字段，原sourceRefs及after-feedback框架引用未变，从而正文与框架各仅一通道。不改活动/阶段/受众/任务/输出/前置/分钟/保护条件。最终rebind哈希与真实抽取通道另由装后读回核。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/394/answerDeliverySourceRefs",
+      "materialId": "R5-RISK-RELATIVE:R1#CHECK::necessary-task-answer",
+      "addedValueSHA256": "2e8d99264d8c878922b83de28a267cc1b2414814d9be7d16c7058d636d061cab",
+      "basis": "新增显式answerDeliverySourceRefs恰取原sourceRefs第一项teacherAnswer；R6 material_refs按contentType=answer优先该字段，原sourceRefs及after-feedback框架引用未变，从而正文与框架各仅一通道。不改活动/阶段/受众/任务/输出/前置/分钟/保护条件。最终rebind哈希与真实抽取通道另由装后读回核。"
+    }
+  ],
+  "sourceBasis": "方案/课堂执行/当前任务只读索引R6.py material_refs第45—51行；三实际materials索引331、343、394及两份登记同值核对。",
+  "requiredReadback": "装后按实际发送抽取：primary:answer仅teacherAnswer；framework仅after-feedback-framework；实际当前refs哈希均匹配；3546零差异。"
+}

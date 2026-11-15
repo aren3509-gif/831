@@ -1,0 +1,77 @@
+{
+  "scope": "按同一完整原题增加显式学生发送字段；比较口径留教师私用，既有讲解位置与所有阶段/分钟不变",
+  "ops": [
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+      "pointer": "/bridges/6/teacherOnlyDeliveryNote",
+      "value": {
+        "teacherOnly": true,
+        "sendToStudent": false,
+        "instruction": "学生净题只取 studentPrompt.originalTask；studentPrompt.teacherAdoptedConditions 是教师比较口径，保留备课查读，仅在本桥原有讲解位置使用，不随学生净题发送。",
+        "adoptedConditionPointer": "/bridges/6/studentPrompt/teacherAdoptedConditions",
+        "originalTaskPointer": "/bridges/6/studentPrompt/originalTask"
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/659/sourceProjection",
+      "value": [
+        "originalTask"
+      ]
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/657/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "jsonPointer": "/bridges/6/teacherOnlyDeliveryNote",
+        "sha256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+        "valueSHA256": "5f7d28f8b032f481d9bb749a9a3b1fd89a1ba6807af32f483e0fbdfe140a3e23"
+      }
+    },
+    {
+      "op": "append",
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/658/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "jsonPointer": "/bridges/6/teacherOnlyDeliveryNote",
+        "sha256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+        "valueSHA256": "5f7d28f8b032f481d9bb749a9a3b1fd89a1ba6807af32f483e0fbdfe140a3e23"
+      }
+    },
+    {
+      "op": "set-new",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/659/sourceProjection",
+      "value": [
+        "originalTask"
+      ]
+    },
+    {
+      "op": "append",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/657/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "jsonPointer": "/bridges/6/teacherOnlyDeliveryNote",
+        "sha256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+        "valueSHA256": "5f7d28f8b032f481d9bb749a9a3b1fd89a1ba6807af32f483e0fbdfe140a3e23"
+      }
+    },
+    {
+      "op": "append",
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/658/sourceRefs",
+      "value": {
+        "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+        "jsonPointer": "/bridges/6/teacherOnlyDeliveryNote",
+        "sha256": "c29f4449f95598d10ecd62d27ce5be63e72d3a6c39f1fddbdf59d3e612af6936",
+        "valueSHA256": "5f7d28f8b032f481d9bb749a9a3b1fd89a1ba6807af32f483e0fbdfe140a3e23"
+      }
+    }
+  ]
+}

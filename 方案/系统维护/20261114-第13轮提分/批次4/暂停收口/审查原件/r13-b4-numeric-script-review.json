@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "reviewer": "GPT子代理 /root/macro_review，非作者代码及数学实审",
+  "script": {
+    "file": "方案/系统维护/20261114-第13轮提分/批次4/工具/数值交叉核对.py",
+    "sha256": "57063ba72855bb934231374582d866dc8d7b22aa312aac27414efe4fe36663ca"
+  },
+  "errors": [],
+  "checks": [
+    {
+      "name": "无教学源或运行事实写入",
+      "passed": true,
+      "basis": "只构造本地数值、输出stdout JSON；标准库依赖；无文件写入/导入当前课堂模块。"
+    },
+    {
+      "name": "整数博弈BR及两点混合",
+      "passed": true,
+      "basis": "整数BR逐对支付与完整离散候选比较10201对；四组两点混合×双方×1001报告=8008；Fraction确保边界概率与支付精确，另外各支持点验证收益。连续/全部CDF完备性未冒称由网格证明。"
+    },
+    {
+      "name": "CES及贝叶斯",
+      "passed": true,
+      "basis": "7参数域×2×2×2=56 CES正/负/线性/凸情形，各原产出/费用代回、999预算点搜索；不等价于完整原始三投入任意域证明，说明中明确另审。8 Bayesian参数组全为Fraction，逐类型/期望BR及产量差精确回代，自身二阶导-2正确。"
+    },
+    {
+      "name": "保障/风险积分",
+      "passed": true,
+      "basis": "8组保障预算与999税率点；Simpson复合积分n=20000为正偶数、区间[-3,3]权重1/4/2正确且再除6为均匀密度，三财富4/10/100满足全支撑正域；J、CE、p回代比较合法。"
+    },
+    {
+      "name": "Phillips递推",
+      "passed": true,
+      "basis": "两d值各30期，从v0=0,v1=2d按二阶平均递推；各期闭式4d/3[1-(-1/2)^t]及累计和精确Fraction核验，计60例正确，不混用SR基准。"
+    },
+    {
+      "name": "IS-LM及增长",
+      "passed": true,
+      "basis": "正h、l、负b、a>0条件按题面；D非零时原两条线性式回代且di符号与D等价，奇异点明确排除另审。增长16例检查正稳态方程、原生产对数恒等式及人均率，条件alpha+beta<1、s和有效折旧正均满足。"
+    },
+    {
+      "name": "有限核算边界",
+      "passed": true,
+      "basis": "每项说明及总limits均区分有限数值/子域与逐字段全域数学实审，不声称实际新稿全部数学或学习效果已通过；父流水线仍需在新clone相对路径实际运行。"
+    }
+  ],
+  "actualCommand": "python3 -I -B 方案/系统维护/20261114-第13轮提分/批次4/工具/数值交叉核对.py",
+  "actualExitCode": 0,
+  "actualAggregateChecks": 9,
+  "newCloneRelativeRunStillRequired": true
+}

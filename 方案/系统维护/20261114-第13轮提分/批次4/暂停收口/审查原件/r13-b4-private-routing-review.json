@@ -1,0 +1,2058 @@
+{
+  "schema": "831-r13-b4-private-route-nonauthor-review-v1",
+  "passed": false,
+  "nonAuthor": true,
+  "reviewer": "common_author (not route patch author)",
+  "patchFile": "方案/系统维护/20261114-第13轮提分/批次4/补丁/08-教师备查私注可达路由.json",
+  "patchSHA256": "135fa202a5775acc336d6e0461a2f87dce56c08d7e2111091f83e8f5c0337c6f",
+  "evidenceFile": "方案/系统维护/20261114-第13轮提分/批次4/证据原件/教师私注可达性逐位置.json",
+  "evidenceSHA256": "aa5cb96c224b1719258a88639d63297130fc9f99c9e1f2a194e3ed089bc342e0",
+  "reviewedPreparationRoot": "/tmp/r13-b4-prep",
+  "checks": [
+    {
+      "name": "exact operations limited to private source append and explicit outgoing-ref defaults",
+      "passed": true,
+      "operations": 180
+    },
+    {
+      "name": "private objects and affected teacher material counts",
+      "passed": false,
+      "privateNotes": 41,
+      "teacherMaterialsPerRegistry": 67
+    },
+    {
+      "name": "both registries same route operations and current material bytes",
+      "passed": true
+    },
+    {
+      "name": "all current note refs exact after normal rebind; effective outgoing refs preserved; no note in outgoing list",
+      "passed": false,
+      "positions": 134
+    },
+    {
+      "name": "activity, stage, time and historical field paths untouched by patch",
+      "passed": true
+    }
+  ],
+  "errors": [
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/628",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/629",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/651",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/660",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1256",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1259",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1262",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1267",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1318",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1323",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/628",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/629",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/651",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/660",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1256",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1259",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1262",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1267",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1318",
+      "error": "effective outgoing references changed by private routing"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1323",
+      "error": "effective outgoing references changed by private routing"
+    }
+  ],
+  "positions": [
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/47",
+      "materialId": "R5-W-A03-L05-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/3/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/71",
+      "materialId": "R5-W-A05-L02-TEACH-02::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/72",
+      "materialId": "R5-W-A05-L02-TEACH-03::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/73",
+      "materialId": "R5-W-A05-L02-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/3/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/79",
+      "materialId": "R5-W-A05-L07-TEACH-01::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/80",
+      "materialId": "R5-W-A05-L07-TEACH-02::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/81",
+      "materialId": "R5-W-A05-L07-TEACH-03::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/82",
+      "materialId": "R5-W-A05-L07-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/3/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/136",
+      "materialId": "R5-W-M02-L05-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/22/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/197",
+      "materialId": "R5-W-M07-L04-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/12/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/212",
+      "materialId": "R5-RISK-01#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/0/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/214",
+      "materialId": "R5-RISK-01#feedbackAndFramework::tool-answer-framework",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/0/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/215",
+      "materialId": "R5-RISK-02#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/1/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/216",
+      "materialId": "R5-RISK-03#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/2/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/217",
+      "materialId": "R5-RISK-04-LOG#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/219",
+      "materialId": "R5-RISK-04-LOG#feedbackAndFramework::tool-answer-framework",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/220",
+      "materialId": "R5-RISK-05-UNIFORM#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/4/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/329",
+      "materialId": "R5-EXPENDITURE-CONCAVITY:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/2/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/331",
+      "materialId": "R5-EXPENDITURE-CONCAVITY:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/2/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/341",
+      "materialId": "R5-GAME-DOMINANCE:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/6/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/343",
+      "materialId": "R5-GAME-DOMINANCE:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/6/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/392",
+      "materialId": "R5-RISK-RELATIVE:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/20/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/394",
+      "materialId": "R5-RISK-RELATIVE:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/20/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/449",
+      "materialId": "R5-MACRO-CLOSURES:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+          "pointer": "/units/10/deliveryRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/451",
+      "materialId": "R5-MACRO-CLOSURES:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+          "pointer": "/units/10/deliveryRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/488",
+      "materialId": "R5-MAC-CORE-06:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/490",
+      "materialId": "R5-MAC-CORE-06:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/491",
+      "materialId": "R5-MAC-CORE-06:R2#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/493",
+      "materialId": "R5-MAC-CORE-06:R2#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/494",
+      "materialId": "R5-MAC-CORE-06:R3#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/496",
+      "materialId": "R5-MAC-CORE-06:R3#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/557",
+      "materialId": "R5-MIC-NGOODS:A1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/559",
+      "materialId": "R5-MIC-NGOODS:A1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/563",
+      "materialId": "R5-MIC-NGOODS:B#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/2/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/565",
+      "materialId": "R5-MIC-NGOODS:B#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/2/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/566",
+      "materialId": "R5-MIC-NGOODS:C#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/3/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/568",
+      "materialId": "R5-MIC-NGOODS:C#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/3/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/628",
+      "materialId": "TOOL:T07.conditional#CURRENT-COMPLETE::tool-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/23/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/629",
+      "materialId": "TOOL:T12.bayes#CURRENT-COMPLETE::tool-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/24/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/648",
+      "materialId": "BRIDGE:FIN-SYSTEM-1#TEACH::teacherRounds:0",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/4/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/649",
+      "materialId": "BRIDGE:FIN-SYSTEM-1#TEACH::teacherRounds:1",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/4/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/651",
+      "materialId": "BRIDGE:FIN-SYSTEM-1#CHECK::teacherAnswer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/4/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/660",
+      "materialId": "BRIDGE:GAP-COMPOSITE-N6Q3#CHECK::teacherAnswer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/6/teacherOnlyDeliveryNote"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/913",
+      "materialId": "R5-W-A05-L02-TEACH-01#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/915",
+      "materialId": "R5-W-A05-L02-TEACH-01::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1042",
+      "materialId": "R5-W-A03-L05-TEACH-01#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1044",
+      "materialId": "R5-W-A03-L05-TEACH-01::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1045",
+      "materialId": "R5-W-A03-L05-TEACH-02#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1047",
+      "materialId": "R5-W-A03-L05-TEACH-02::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1048",
+      "materialId": "R5-W-A03-L05-TEACH-03#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1050",
+      "materialId": "R5-W-A03-L05-TEACH-03::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1132",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-ACCIDENT-BOUNDARIES#EXPLAIN::teacher",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/9/uniqueOriginalDelivery/teacherSections/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1134",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-SOCIAL-BOUNDARIES#EXPLAIN::teacher",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/9/uniqueOriginalDelivery/teacherSections/1/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1256",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/28/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1257",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/28/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1259",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G2#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/29/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1260",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/29/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1262",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G3#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/30/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1263",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/30/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1265",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/31/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1267",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/31/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1318",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE#G3#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/86/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1319",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/86/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1321",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/87/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1323",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/87/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1509",
+      "materialId": "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/23/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "方案/课堂执行/已审课堂活动登记R5.json",
+      "pointer": "/materials/1531",
+      "materialId": "TOOL:T12.bayes#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/24/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/47",
+      "materialId": "R5-W-A03-L05-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/3/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/71",
+      "materialId": "R5-W-A05-L02-TEACH-02::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/72",
+      "materialId": "R5-W-A05-L02-TEACH-03::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/73",
+      "materialId": "R5-W-A05-L02-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/3/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/79",
+      "materialId": "R5-W-A05-L07-TEACH-01::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/80",
+      "materialId": "R5-W-A05-L07-TEACH-02::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/81",
+      "materialId": "R5-W-A05-L07-TEACH-03::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/82",
+      "materialId": "R5-W-A05-L07-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/50/teachingRounds/3/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/136",
+      "materialId": "R5-W-M02-L05-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/22/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/197",
+      "materialId": "R5-W-M07-L04-TEACH-04::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/12/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/212",
+      "materialId": "R5-RISK-01#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/0/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/214",
+      "materialId": "R5-RISK-01#feedbackAndFramework::tool-answer-framework",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/0/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/215",
+      "materialId": "R5-RISK-02#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/1/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/216",
+      "materialId": "R5-RISK-03#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/2/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/217",
+      "materialId": "R5-RISK-04-LOG#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/219",
+      "materialId": "R5-RISK-04-LOG#feedbackAndFramework::tool-answer-framework",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/220",
+      "materialId": "R5-RISK-05-UNIFORM#explainAndDemonstrate::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/7/teachingRounds/4/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/329",
+      "materialId": "R5-EXPENDITURE-CONCAVITY:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/2/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/331",
+      "materialId": "R5-EXPENDITURE-CONCAVITY:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/2/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/341",
+      "materialId": "R5-GAME-DOMINANCE:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/6/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/343",
+      "materialId": "R5-GAME-DOMINANCE:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/6/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/392",
+      "materialId": "R5-RISK-RELATIVE:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/20/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/394",
+      "materialId": "R5-RISK-RELATIVE:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+          "pointer": "/units/20/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/449",
+      "materialId": "R5-MACRO-CLOSURES:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+          "pointer": "/units/10/deliveryRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/451",
+      "materialId": "R5-MACRO-CLOSURES:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观后续十一单元.json",
+          "pointer": "/units/10/deliveryRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/488",
+      "materialId": "R5-MAC-CORE-06:R1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/490",
+      "materialId": "R5-MAC-CORE-06:R1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/491",
+      "materialId": "R5-MAC-CORE-06:R2#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/493",
+      "materialId": "R5-MAC-CORE-06:R2#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/494",
+      "materialId": "R5-MAC-CORE-06:R3#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/496",
+      "materialId": "R5-MAC-CORE-06:R3#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+          "pointer": "/units/5/rounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/557",
+      "materialId": "R5-MIC-NGOODS:A1#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/559",
+      "materialId": "R5-MIC-NGOODS:A1#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/0/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/563",
+      "materialId": "R5-MIC-NGOODS:B#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/2/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/565",
+      "materialId": "R5-MIC-NGOODS:B#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/2/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/566",
+      "materialId": "R5-MIC-NGOODS:C#TEACH::teacher-necessary-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/3/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/568",
+      "materialId": "R5-MIC-NGOODS:C#CHECK::necessary-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R12现行共同课/微观补缺教学卡.json",
+          "pointer": "/cards/66/deliveryRounds/3/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/628",
+      "materialId": "TOOL:T07.conditional#CURRENT-COMPLETE::tool-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/23/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/629",
+      "materialId": "TOOL:T12.bayes#CURRENT-COMPLETE::tool-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/24/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/648",
+      "materialId": "BRIDGE:FIN-SYSTEM-1#TEACH::teacherRounds:0",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/4/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/649",
+      "materialId": "BRIDGE:FIN-SYSTEM-1#TEACH::teacherRounds:1",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/4/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/651",
+      "materialId": "BRIDGE:FIN-SYSTEM-1#CHECK::teacherAnswer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/4/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/660",
+      "materialId": "BRIDGE:GAP-COMPOSITE-N6Q3#CHECK::teacherAnswer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/bridges/6/teacherOnlyDeliveryNote"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/913",
+      "materialId": "R5-W-A05-L02-TEACH-01#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/915",
+      "materialId": "R5-W-A05-L02-TEACH-01::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/30/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1042",
+      "materialId": "R5-W-A03-L05-TEACH-01#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1044",
+      "materialId": "R5-W-A03-L05-TEACH-01::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/0/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1045",
+      "materialId": "R5-W-A03-L05-TEACH-02#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1047",
+      "materialId": "R5-W-A03-L05-TEACH-02::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/1/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1048",
+      "materialId": "R5-W-A03-L05-TEACH-03#EXPLAIN::teacher-guided-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1050",
+      "materialId": "R5-W-A03-L05-TEACH-03::guided-task-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/46/teachingRounds/2/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1132",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-ACCIDENT-BOUNDARIES#EXPLAIN::teacher",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/9/uniqueOriginalDelivery/teacherSections/3/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1134",
+      "materialId": "TEACH:W-M03-L04#UNIQUE-SOCIAL-BOUNDARIES#EXPLAIN::teacher",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "pointer": "/plans/9/uniqueOriginalDelivery/teacherSections/1/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1256",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/28/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1257",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/28/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1259",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G2#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/29/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1260",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/29/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1262",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G3#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/30/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1263",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/30/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1265",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/31/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1267",
+      "materialId": "TEACH:W-A05-L05#CURRENT-COMPLETE::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/31/R13TeacherReference"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1318",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE#G3#CHECK::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/86/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1319",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/86/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1321",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/87/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1323",
+      "materialId": "TEACH:W-M01-L05#CURRENT-COMPLETE::guided-answer",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/87/R13Batch4TeacherOnly"
+        }
+      ],
+      "outgoingRefKey": "answerDeliverySourceRefs",
+      "outgoingRefsPreserved": false,
+      "errors": [
+        "effective outgoing references changed by private routing"
+      ]
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1509",
+      "materialId": "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/23/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/活动与子阶段登记.json",
+      "pointer": "/materials/1531",
+      "materialId": "TOOL:T12.bayes#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+      "notes": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/24/teacherOnlyReference"
+        }
+      ],
+      "outgoingRefKey": "teachingDeliverySourceRefs",
+      "outgoingRefsPreserved": true,
+      "errors": []
+    }
+  ],
+  "boundary": "独审仅批准08来源可达和发送隔离。补丁中的原来源hash按原rebind更新；本审核当前prep实物全部私注引用与源值一致，不代正文独审或真实课堂准入。"
+}
