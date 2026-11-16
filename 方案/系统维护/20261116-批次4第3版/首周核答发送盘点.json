@@ -1,0 +1,2450 @@
+{
+  "task": "第3版指令0.2第一件事：首周六个核答阶段真实发送盘点",
+  "head": "370b1f75514609799864f77cdab60059f5a11390",
+  "instructionFile": "/tmp/codex-remote-attachments/6af94c53-dda0-8191-9e8f-66efd97bf017/1183bcd8-48a2-4689-9d60-0892a0bcef0b/1-给GPT的831批次4及以后修改指令.md",
+  "instructionReadCompletely": true,
+  "readOnlyAudit": true,
+  "sourceFilesChanged": false,
+  "installed": false,
+  "classroomActionsPerformed": false,
+  "inputsSHA256BeforeAndAfter": {
+    "方案/课堂执行/已审课堂活动登记R5.json": "88141afe14386b73bad45420d337cd1470e245bb907392b08a2366aeafa94575",
+    "资料/教学备课/规范答卷逐问审定R3.json": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+    "资料/教学备课/R5完整复验/非保护完整基线.json": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+    "资料/教学备课/R5完整复验/保护范围安全基线.json": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+    "方案/课堂执行/正式课堂运行证据R5.json": "045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529",
+    "方案/课堂执行/课堂准入核验R5.py": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8",
+    "方案/课堂执行/R5当前升级准入.json": "ac4ede9da2f41249c3f226961765f0539256d2d703de0a273879225c6989008d",
+    "方案/30天任务配置.json": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2"
+  },
+  "currentRuntimeObservation": {
+    "runtimeFile": "方案/课堂执行/正式课堂运行证据R5.json",
+    "day": 1,
+    "formalStarted": true,
+    "papers": {},
+    "remainingNetMinutes": 0,
+    "meaning": "只读真实现状；不建立合成稿、授权、时钟或结果。"
+  },
+  "actualCurrentAdmission": {
+    "allowed": true,
+    "reasons": [],
+    "readOnly": true,
+    "studentFactsWritten": 0,
+    "limit": "自动检查只拦明确规则与字节/归属冲突；表达、数学与时间估计仍需真实内容审查和课堂实测。未接到登记的自由输出不受此程序自动拦截，教师仍须执行发送前审查。"
+  },
+  "ruleReferences": [
+    {
+      "file": "最新第3版指令",
+      "item": "0.2(1)—(4)、4.3、第二部分第7条",
+      "rule": "按真实发送字段判断；保护答案此时不发则不改并列依据；第1天续W-A01-L06若需改必须先获用户同意。"
+    },
+    {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "lines": [
+        537,
+        570
+      ],
+      "item": "check_request真实日号、前置、已登记材料身份",
+      "rule": "请求必须对应当前真实活动、阶段、材料；同活动比较scope不自动成为已发送原问。"
+    },
+    {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "lines": [
+        579,
+        602
+      ],
+      "item": "教师核答冻结绑定及protection",
+      "rule": "教师核答向学生释放须核最终稿与任务绑定；保护answer/method/answerGraph须entirePaperFrozen并通过check_protected_paper_final。"
+    },
+    {
+      "file": "方案/课堂执行/课堂准入核验R5.py",
+      "lines": [
+        1005,
+        1027
+      ],
+      "item": "check_protected_paper_final",
+      "rule": "须当前整卷真实尝试、计时、限时/续稿身份及逐题全部10题最终提交，不认单一布尔值或单题稿。"
+    },
+    {
+      "file": "方案/课堂执行/第13轮开头练与周限时练执行.md",
+      "item": "一表③、二(1)(2)(4)、四",
+      "rule": "本问本轮已审CHECK须逐次满足真实最终稿、任务、费用与保护；2019第25日180分钟加44分钟续稿、2023第27日180分钟加9分钟续稿。"
+    },
+    {
+      "file": "方案/带学规则.md",
+      "item": "复验的通用证据类别段、运行入口段",
+      "rule": "保护卷180分钟稿和续稿分版本；释放必须核真实来源、前置、保护、身份及预算。"
+    }
+  ],
+  "summary": {
+    "stageCount": 6,
+    "listedProtectedScopeCount": 11,
+    "protectedOriginalAnswersDeliveredByTheseStages": 0,
+    "needChange": 0,
+    "noChange": 6,
+    "conflicts": 0,
+    "actualNonprotectedNormativeCopyCount": 7,
+    "actualNonprotectedCopiesHaveExamAndMatchMaster": true,
+    "currentStageStudentReleaseAllowedCount": 0,
+    "day1NeedsUserConsentBeforeInstallIfChanged": true,
+    "day1ChangeProposed": false,
+    "laterBatchBoundary": "这些保护原问的规范答案仍需按其真正CHECK所在批次补考场版，不把本次无需改理解为永久不改。",
+    "conflictsScope": "仅0.2六stage的发送路径与保护规则，不包括整批后续流水线或验收冲突。"
+  },
+  "stages": [
+    {
+      "day": 2,
+      "activityId": "TEACH:W-A01-L01",
+      "stageId": "TEACH:W-A01-L01#R5-FULL-CHECK",
+      "registryStagePointer": "/activities/17/stages/12",
+      "stageScopeIds": [
+        "index-2021-macro-5:scope-1"
+      ],
+      "stageLearningTaskIds": [
+        "R5-SAFE-LIFECYCLE-2021"
+      ],
+      "comparisonTargetScopeIds": [
+        "index-2019-macro-1:scope-1"
+      ],
+      "stageSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/formalCompleteBaseline",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "0dada08f5401645cd30cee6eccb62b280e55b1b047503e61bc38735950775c84",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/2",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "c4847418dc08636f7065ac62fc5911985938f59729df5b80c67eb61daa75b30d",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "stageSourceHashChecks": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/formalCompleteBaseline",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "0dada08f5401645cd30cee6eccb62b280e55b1b047503e61bc38735950775c84",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/2",
+          "fileSHA256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "c4847418dc08636f7065ac62fc5911985938f59729df5b80c67eb61daa75b30d",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        }
+      ],
+      "materialId": "TEACH:W-A01-L01#R5-FULL-CHECK::all-output-answer",
+      "registryMaterialPointer": "/materials/153",
+      "materialAudience": "teacher",
+      "directStudentRelease": false,
+      "materialSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/formalCompleteBaseline/teacherChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "da5e01bb29a57b5bf429162315773fdfb44f781661b21f2e64b585dd2cd060e4",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/2/teacherAnswerForFeedback",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "cc05d4dcc973c3ef8377963042ba2e188eb9f1f896f43fe8301ef6e4518b6a2c",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/summaryAfterExchange",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "7907984703ba5ffa706dd0fc12d525413a1463193bc7ac164fe8ad988cd64bf5",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "materialAnswerDeliverySourceRefsPresent": false,
+      "materialAnswerDeliverySourceRefs": null,
+      "deliverySelectionBasis": "优先answerDeliverySourceRefs；无该字段时逐项读sourceRefs并区分答案、总结与教师私用字段；未将整个对象当学生正文。",
+      "actualDeliveryFields": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/formalCompleteBaseline/teacherChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "da5e01bb29a57b5bf429162315773fdfb44f781661b21f2e64b585dd2cd060e4",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/41/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/2/teacherAnswerForFeedback",
+          "fileSHA256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "cc05d4dcc973c3ef8377963042ba2e188eb9f1f896f43fe8301ef6e4518b6a2c",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+              "jsonPointer": "/tasks/2/teacherAnswerForFeedback",
+              "learningTaskId": "R5-SAFE-LIFECYCLE-2021",
+              "isProtectedOriginalCopy": false
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/summaryAfterExchange",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "7907984703ba5ffa706dd0fc12d525413a1463193bc7ac164fe8ad988cd64bf5",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "str",
+          "answerLeaves": []
+        }
+      ],
+      "actualNonprotectedNormativeCopies": [
+        {
+          "scopeId": "index-2021-macro-5:scope-1",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/41/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2021-macro-5:scope-1/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        }
+      ],
+      "requiredDraftBinding": {
+        "version": 1,
+        "learningTaskId": "ORIGINAL-WRITE:TEACH:W-A01-L01#R5-FULL-WRITE",
+        "freezeMilestoneId": "TEACH:W-A01-L01#R5-FULL-FREEZE"
+      },
+      "requiredDraftBindings": null,
+      "requiresAllFrozenDrafts": null,
+      "requiresFrozenDraft": "TEACH:W-A01-L01#R5-FULL-FREEZE",
+      "materialProtection": null,
+      "safeTaskRules": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/2",
+        "taskId": "R5-SAFE-LIFECYCLE-2021",
+        "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+        "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+        "conditionChangeInProtectedOriginal": "两个原问没有新增所求，仅表述不同；这一条是全输出等价复用，不由同章/关键词授关系。",
+        "studentTaskDelivery": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/41/formalCompleteBaseline/studentPackets",
+          "studentTextField": "studentPrompt",
+          "rule": "只发实际学生题面，不发送“复用107”维护文字；同份原稿另按本任务完整产物核验一次，不再收费。"
+        },
+        "learningTaskIdentity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。"
+      },
+      "protectedOriginals": [
+        {
+          "scopeId": "index-2019-macro-1:scope-1",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-macro-1:scope-1/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/103",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2019-macro-1",
+            "writeStageId": "ORIGINAL:index-2019-macro-1#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2019-macro-1#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2019-macro-1#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2019-macro-1",
+            "checkStageId": "CHECK:index-2019-macro-1#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 25,
+            "plannedCheckDay": 25,
+            "plannedCheckOccupiedEnd": 267.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/255",
+            "materialId": "CHECK:index-2019-macro-1#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2019-macro-1#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/24/activities/12",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "cff024bce04d83d878115b3aa04f99910d409fdc991dcdb902008fff2c77d24e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/103",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "5000152b7b5a7112c4a178b816a8b286dc83d8f1ee2c77285492065cffd844b0",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-1:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "175376c82a0d3e0f0c1713e4b1d3c5d68d60ede24a029c21b252ac533360b89a",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2019",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2019-macro-1#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2019-macro-1",
+            "stageId": "CHECK:index-2019-macro-1#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2019-macro-1#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2019-macro-1#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        }
+      ],
+      "currentStudentReleaseRequest": {
+        "activityId": "TEACH:W-A01-L01",
+        "stageId": "TEACH:W-A01-L01#R5-FULL-CHECK",
+        "materialId": "TEACH:W-A01-L01#R5-FULL-CHECK::all-output-answer",
+        "action": "release",
+        "audience": "student"
+      },
+      "currentStudentReleaseGate": {
+        "allowed": false,
+        "reasons": [
+          "活动不在当前日；需要先形成有预算的正式重排",
+          "缺真实正式前置：TEACH:W-A01-L01#R5-FULL-FREEZE",
+          "缺实际冻结原稿/附件及版本",
+          "冻结内容指纹缺失或与原文/附件不一致",
+          "须先判读实际意图：final/help/draft/critique",
+          "缺实际学生消息或附件，不能凭教师代填提交意图",
+          "意图判读未绑定本条真实消息及具体理由",
+          "缺实际原话或附件判读依据",
+          "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+          "最终提交判读未绑定该条真实消息与这份具体原稿",
+          "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+          "剩余净分钟不足或用时未知，须先明确重排",
+          "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+        ]
+      },
+      "decision": "无需改",
+      "decisionScope": "仅本版0.2列明的保护原问及其首周实际发送副本；不是对安全任务格式或后续批次全部内容作合格认定。",
+      "reason": "此stage发其他非保护原问及安全任务核答；列明的保护scope仅作比较目标，未从其规范答案字段发送。非保护规范副本已有考场版且与主文件一致。依0.2(3)本批不改这些保护原问，也不因其比较映射给安全任务新增考场版。",
+      "day1Hold": {
+        "applies": false,
+        "requiresChangeNow": false,
+        "installationApproved": false,
+        "rule": "最新指令0.2(4)：W-A01-L06如需改须单独报告，经用户同意才装入；本次不改，若后续拟改该课仍须先单独请求用户同意。"
+      }
+    },
+    {
+      "day": 3,
+      "activityId": "TEACH:W-A02-L01",
+      "stageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
+      "registryStagePointer": "/activities/24/stages/14",
+      "stageScopeIds": [
+        "index-2020-macro-1:scope-1",
+        "index-2020-macro-1:scope-2",
+        "index-2026-macro-2:scope-1"
+      ],
+      "stageLearningTaskIds": [
+        "R5-SAFE-BALANCED-MULTIPLIERS"
+      ],
+      "comparisonTargetScopeIds": [
+        "index-2019-macro-2:scope-1"
+      ],
+      "stageSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/actualSequentialSubstages/4",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "48c1f65763fc32f7fecc65c5afe047d89242f4cd76145ef67133b013bbd3d2b2",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "stageSourceHashChecks": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/actualSequentialSubstages/4",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "48c1f65763fc32f7fecc65c5afe047d89242f4cd76145ef67133b013bbd3d2b2",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        }
+      ],
+      "materialId": "TEACH:W-A02-L01#R5-FULL-CHECK::joint-all-output-answer",
+      "registryMaterialPointer": "/materials/9",
+      "materialAudience": "teacher",
+      "directStudentRelease": false,
+      "materialSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "d01307c76ad6bb507304e5806198bafaf2513c391fd613b2a6005e7e20652d70",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/teacherSafeChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "16f0f09425c56c186187e5b1d4c1be7030c240fd92fe28e29d4899c20342e9f1",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/summaryAfterExchange",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "652c14f3f2eadf50a0a70f83f17fb43913b3a8941dc6441e8eb759c21f81c580",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "materialAnswerDeliverySourceRefsPresent": false,
+      "materialAnswerDeliverySourceRefs": null,
+      "deliverySelectionBasis": "优先answerDeliverySourceRefs；无该字段时逐项读sourceRefs并区分答案、总结与教师私用字段；未将整个对象当学生正文。",
+      "actualDeliveryFields": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "d01307c76ad6bb507304e5806198bafaf2513c391fd613b2a6005e7e20652d70",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/1/answerMarkdown"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/2/answerMarkdown"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/teacherSafeChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "16f0f09425c56c186187e5b1d4c1be7030c240fd92fe28e29d4899c20342e9f1",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/32/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer",
+              "learningTaskId": "R5-SAFE-BALANCED-MULTIPLIERS",
+              "isProtectedOriginalCopy": false
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/summaryAfterExchange",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "652c14f3f2eadf50a0a70f83f17fb43913b3a8941dc6441e8eb759c21f81c580",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "str",
+          "answerLeaves": []
+        }
+      ],
+      "actualNonprotectedNormativeCopies": [
+        {
+          "scopeId": "index-2020-macro-1:scope-1",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2020-macro-1:scope-1/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        },
+        {
+          "scopeId": "index-2020-macro-1:scope-2",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/1/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2020-macro-1:scope-2/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        },
+        {
+          "scopeId": "index-2026-macro-2:scope-1",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/32/formalCompleteBaseline/teacherChecks/2/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2026-macro-2:scope-1/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        }
+      ],
+      "requiredDraftBinding": null,
+      "requiredDraftBindings": [
+        {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-A02-L01#R5-FULL-WRITE-P1",
+          "freezeMilestoneId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P1"
+        },
+        {
+          "version": 1,
+          "learningTaskId": "R5-SAFE-BALANCED-MULTIPLIERS",
+          "freezeMilestoneId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P2"
+        }
+      ],
+      "requiresAllFrozenDrafts": [
+        "TEACH:W-A02-L01#R5-FULL-FREEZE-P1",
+        "TEACH:W-A02-L01#R5-FULL-FREEZE-P2"
+      ],
+      "requiresFrozenDraft": "TEACH:W-A02-L01#R5-FULL-FREEZE-P2",
+      "materialProtection": null,
+      "safeTaskRules": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/3",
+        "taskId": "R5-SAFE-BALANCED-MULTIPLIERS",
+        "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+        "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+        "conditionChangeInProtectedOriginal": "保护题采用简单三部门交叉口径；先前固定i模型的相同商品市场闭合下全输出等价，不能把另一固定M/P分支混用。",
+        "studentTaskDelivery": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/32/formalCompleteBaseline/studentPackets/2/studentPrompt",
+          "needsPriorFrozenOriginalPacketIndices": [
+            0,
+            1
+          ],
+          "sharedOriginalPacketIndex": 1
+        },
+        "learningTaskIdentity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。"
+      },
+      "protectedOriginals": [
+        {
+          "scopeId": "index-2019-macro-2:scope-1",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-macro-2:scope-1/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/104",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2019-macro-2",
+            "writeStageId": "ORIGINAL:index-2019-macro-2#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2019-macro-2#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2019-macro-2#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2019-macro-2",
+            "checkStageId": "CHECK:index-2019-macro-2#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 25,
+            "plannedCheckDay": 25,
+            "plannedCheckOccupiedEnd": 294.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/261",
+            "materialId": "CHECK:index-2019-macro-2#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2019-macro-2#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/24/activities/14",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "ddc675b938b45e28eefba7df0df54c30d49b95a0c2a7a9de807910bb091c6ba2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/104",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "bdd52d7520ee02082566e72f64ceb572416d8f977f8203dfcde55ed1fc6ea84b",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-2:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "2731b476146762dcce3b2d4f9317de0e3fef44bdd3547d610d01c801dad9f6e3",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/105",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "b5fcfbc02742c962c876a52e4c4b819e67bfd7034ba1f4ff637529ff119c8027",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-2:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "0abbfb76edd580071b7663f67a83380396ec5040087a842d47fce836bbdd5238",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/106",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "8df3667f32b4ad28d05e8dcef79705fdc3fce329fd3dd15183bb58d389c3b527",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-2:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "15856f0680b295789e3e2adc6a7ec4614a36def74980991ef5b1589ff507ce1c",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2019",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2019-macro-2#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2019-macro-2",
+            "stageId": "CHECK:index-2019-macro-2#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2019-macro-2#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2019-macro-2#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        }
+      ],
+      "currentStudentReleaseRequest": {
+        "activityId": "TEACH:W-A02-L01",
+        "stageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
+        "materialId": "TEACH:W-A02-L01#R5-FULL-CHECK::joint-all-output-answer",
+        "action": "release",
+        "audience": "student"
+      },
+      "currentStudentReleaseGate": {
+        "allowed": false,
+        "reasons": [
+          "活动不在当前日；需要先形成有预算的正式重排",
+          "缺真实正式前置：TEACH:W-A02-L01#R5-FULL-FREEZE-P2",
+          "缺实际冻结原稿/附件及版本",
+          "冻结内容指纹缺失或与原文/附件不一致",
+          "须先判读实际意图：final/help/draft/critique",
+          "缺实际学生消息或附件，不能凭教师代填提交意图",
+          "意图判读未绑定本条真实消息及具体理由",
+          "缺实际原话或附件判读依据",
+          "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+          "最终提交判读未绑定该条真实消息与这份具体原稿",
+          "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+          "剩余净分钟不足或用时未知，须先明确重排",
+          "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+        ]
+      },
+      "decision": "无需改",
+      "decisionScope": "仅本版0.2列明的保护原问及其首周实际发送副本；不是对安全任务格式或后续批次全部内容作合格认定。",
+      "reason": "此stage发其他非保护原问及安全任务核答；列明的保护scope仅作比较目标，未从其规范答案字段发送。非保护规范副本已有考场版且与主文件一致。依0.2(3)本批不改这些保护原问，也不因其比较映射给安全任务新增考场版。",
+      "day1Hold": {
+        "applies": false,
+        "requiresChangeNow": false,
+        "installationApproved": false,
+        "rule": "最新指令0.2(4)：W-A01-L06如需改须单独报告，经用户同意才装入；本次不改，若后续拟改该课仍须先单独请求用户同意。"
+      }
+    },
+    {
+      "day": 3,
+      "activityId": "TEACH:W-A03-L02",
+      "stageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+      "registryStagePointer": "/activities/26/stages/16",
+      "stageScopeIds": [
+        "index-2020-macro-2:scope-1"
+      ],
+      "stageLearningTaskIds": [
+        "R5-SAFE-WORLD-SAVING"
+      ],
+      "comparisonTargetScopeIds": [
+        "index-2023-macro-2:scope-1",
+        "index-2023-macro-2:scope-2",
+        "index-2023-macro-2:scope-3"
+      ],
+      "stageSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/actualSequentialSubstages/4",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "b0481c4a1ac6ee1a6c58d413e8539816e8013e38c95a7aaf29e1d4539b345fd8",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "stageSourceHashChecks": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/actualSequentialSubstages/4",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "b0481c4a1ac6ee1a6c58d413e8539816e8013e38c95a7aaf29e1d4539b345fd8",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        }
+      ],
+      "materialId": "TEACH:W-A03-L02#R5-FULL-CHECK::joint-all-output-answer",
+      "registryMaterialPointer": "/materials/17",
+      "materialAudience": "teacher",
+      "directStudentRelease": false,
+      "materialSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/teacherChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "8a69b14d2fec87591e232adb6743826def0bd46b135311efccb85b74b3d1c434",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "aa55e97e078303fd5c8ad0769b77342a4652c61d38f9831ad702b33ac3b7638f",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/summaryAfterExchange",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "ab421c187f04a6987326ee712c83a1325024baa9f2e86c5e929f19d025fcc6c8",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "materialAnswerDeliverySourceRefsPresent": false,
+      "materialAnswerDeliverySourceRefs": null,
+      "deliverySelectionBasis": "优先answerDeliverySourceRefs；无该字段时逐项读sourceRefs并区分答案、总结与教师私用字段；未将整个对象当学生正文。",
+      "actualDeliveryFields": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/teacherChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "8a69b14d2fec87591e232adb6743826def0bd46b135311efccb85b74b3d1c434",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/34/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "aa55e97e078303fd5c8ad0769b77342a4652c61d38f9831ad702b33ac3b7638f",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/34/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer",
+              "learningTaskId": "R5-SAFE-WORLD-SAVING",
+              "isProtectedOriginalCopy": false
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/summaryAfterExchange",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "ab421c187f04a6987326ee712c83a1325024baa9f2e86c5e929f19d025fcc6c8",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "str",
+          "answerLeaves": []
+        }
+      ],
+      "actualNonprotectedNormativeCopies": [
+        {
+          "scopeId": "index-2020-macro-2:scope-1",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/34/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2020-macro-2:scope-1/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        }
+      ],
+      "requiredDraftBinding": null,
+      "requiredDraftBindings": [
+        {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-A03-L02#R5-FULL-WRITE-P1",
+          "freezeMilestoneId": "TEACH:W-A03-L02#R5-FULL-FREEZE-P1"
+        },
+        {
+          "version": 1,
+          "learningTaskId": "R5-SAFE-WORLD-SAVING",
+          "freezeMilestoneId": "TEACH:W-A03-L02#R5-FULL-FREEZE-P2"
+        }
+      ],
+      "requiresAllFrozenDrafts": [
+        "TEACH:W-A03-L02#R5-FULL-FREEZE-P1",
+        "TEACH:W-A03-L02#R5-FULL-FREEZE-P2"
+      ],
+      "requiresFrozenDraft": "TEACH:W-A03-L02#R5-FULL-FREEZE-P2",
+      "materialProtection": null,
+      "safeTaskRules": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/9",
+        "taskId": "R5-SAFE-WORLD-SAVING",
+        "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+        "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+        "conditionChangeInProtectedOriginal": "保护题改为国外投资补贴且以其他收入维持税收；必须判断冲击投资需求而非直接照搬储蓄左移。短期固定汇率模型不可混用。",
+        "studentTaskDelivery": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/34/formalCompleteBaseline/studentPackets/1/studentPrompt",
+          "needsPriorFrozenOriginalPacketIndices": [
+            0
+          ]
+        },
+        "learningTaskIdentity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。"
+      },
+      "protectedOriginals": [
+        {
+          "scopeId": "index-2023-macro-2:scope-1",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-2:scope-1/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/147",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-2",
+            "writeStageId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-2",
+            "checkStageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 29,
+            "plannedCheckOccupiedEnd": 248.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/291",
+            "materialId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/28/activities/10",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "c64f816c15a5d534108014ee12d7a29068db049886098c808a6796fa08d192ba",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/147",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "5810e02a4ae8e846121cd1c8be6a4a68a9c8ff484c7e7feec9140bd698b46a23",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "b9898fc34e5f8bd026e7f62d05bde70ca9d2982e6beb82348b3fac80ffbc797e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/148",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "871019dd9a1d487c1151bbf1f7619ceb40c8d1ad9f945c148e8714b4239ee928",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "a3629aca9f8b6405b3ff0e358a336fd0cf848b3f5c34e8d5cf04431d20efd72d",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/149",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "4b8907edef9322918fcdeeca95fb004ba90d7453766ac407bb5876ef5059a409",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "ce9c1acd6530871aad0ec8b97cfad183e5803f5dfff8f7ca3c604772296935b1",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-2",
+            "stageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        },
+        {
+          "scopeId": "index-2023-macro-2:scope-2",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-2:scope-2/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/148",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-2",
+            "writeStageId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-2",
+            "checkStageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 29,
+            "plannedCheckOccupiedEnd": 248.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/291",
+            "materialId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/28/activities/10",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "c64f816c15a5d534108014ee12d7a29068db049886098c808a6796fa08d192ba",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/147",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "5810e02a4ae8e846121cd1c8be6a4a68a9c8ff484c7e7feec9140bd698b46a23",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "b9898fc34e5f8bd026e7f62d05bde70ca9d2982e6beb82348b3fac80ffbc797e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/148",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "871019dd9a1d487c1151bbf1f7619ceb40c8d1ad9f945c148e8714b4239ee928",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "a3629aca9f8b6405b3ff0e358a336fd0cf848b3f5c34e8d5cf04431d20efd72d",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/149",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "4b8907edef9322918fcdeeca95fb004ba90d7453766ac407bb5876ef5059a409",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "ce9c1acd6530871aad0ec8b97cfad183e5803f5dfff8f7ca3c604772296935b1",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-2",
+            "stageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        },
+        {
+          "scopeId": "index-2023-macro-2:scope-3",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-2:scope-3/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/149",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-2",
+            "writeStageId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-2",
+            "checkStageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 29,
+            "plannedCheckOccupiedEnd": 248.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/291",
+            "materialId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/28/activities/10",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "c64f816c15a5d534108014ee12d7a29068db049886098c808a6796fa08d192ba",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/147",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "5810e02a4ae8e846121cd1c8be6a4a68a9c8ff484c7e7feec9140bd698b46a23",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "b9898fc34e5f8bd026e7f62d05bde70ca9d2982e6beb82348b3fac80ffbc797e",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/148",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "871019dd9a1d487c1151bbf1f7619ceb40c8d1ad9f945c148e8714b4239ee928",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "a3629aca9f8b6405b3ff0e358a336fd0cf848b3f5c34e8d5cf04431d20efd72d",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/149",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "4b8907edef9322918fcdeeca95fb004ba90d7453766ac407bb5876ef5059a409",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-2:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "ce9c1acd6530871aad0ec8b97cfad183e5803f5dfff8f7ca3c604772296935b1",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-2",
+            "stageId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-2#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-2#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        }
+      ],
+      "currentStudentReleaseRequest": {
+        "activityId": "TEACH:W-A03-L02",
+        "stageId": "TEACH:W-A03-L02#R5-FULL-CHECK",
+        "materialId": "TEACH:W-A03-L02#R5-FULL-CHECK::joint-all-output-answer",
+        "action": "release",
+        "audience": "student"
+      },
+      "currentStudentReleaseGate": {
+        "allowed": false,
+        "reasons": [
+          "活动不在当前日；需要先形成有预算的正式重排",
+          "缺真实正式前置：TEACH:W-A03-L02#R5-FULL-FREEZE-P2",
+          "缺实际冻结原稿/附件及版本",
+          "冻结内容指纹缺失或与原文/附件不一致",
+          "须先判读实际意图：final/help/draft/critique",
+          "缺实际学生消息或附件，不能凭教师代填提交意图",
+          "意图判读未绑定本条真实消息及具体理由",
+          "缺实际原话或附件判读依据",
+          "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+          "最终提交判读未绑定该条真实消息与这份具体原稿",
+          "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+          "剩余净分钟不足或用时未知，须先明确重排",
+          "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+        ]
+      },
+      "decision": "无需改",
+      "decisionScope": "仅本版0.2列明的保护原问及其首周实际发送副本；不是对安全任务格式或后续批次全部内容作合格认定。",
+      "reason": "此stage发其他非保护原问及安全任务核答；列明的保护scope仅作比较目标，未从其规范答案字段发送。非保护规范副本已有考场版且与主文件一致。依0.2(3)本批不改这些保护原问，也不因其比较映射给安全任务新增考场版。",
+      "day1Hold": {
+        "applies": false,
+        "requiresChangeNow": false,
+        "installationApproved": false,
+        "rule": "最新指令0.2(4)：W-A01-L06如需改须单独报告，经用户同意才装入；本次不改，若后续拟改该课仍须先单独请求用户同意。"
+      }
+    },
+    {
+      "day": 3,
+      "activityId": "TEACH:W-A02-L04",
+      "stageId": "TEACH:W-A02-L04#R5-FULL-CHECK",
+      "registryStagePointer": "/activities/31/stages/12",
+      "stageScopeIds": [
+        "index-2021-macro-2:scope-1",
+        "index-2021-macro-2:scope-2"
+      ],
+      "stageLearningTaskIds": [
+        "R5-SAFE-INTEREST-FEEDBACK"
+      ],
+      "comparisonTargetScopeIds": [
+        "index-2019-macro-3:scope-1",
+        "index-2019-macro-3:scope-2"
+      ],
+      "stageSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/actualSequentialSubstages/4",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "706dfb4beb1f2349a60a813258593289502215a68fb8ac6214c2df7a2f1b7ace",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "stageSourceHashChecks": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/actualSequentialSubstages/4",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "706dfb4beb1f2349a60a813258593289502215a68fb8ac6214c2df7a2f1b7ace",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        }
+      ],
+      "materialId": "TEACH:W-A02-L04#R5-FULL-CHECK::joint-all-output-answer",
+      "registryMaterialPointer": "/materials/22",
+      "materialAudience": "teacher",
+      "directStudentRelease": false,
+      "materialSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "161a2480f725a4dbc9820119f96dc25c22f1784f1004232ce7d610102e8a12ac",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/teacherSafeChecks",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "d555e1cc7e2626ca4e143c7fb492b64e5c16cef98d1f6731b594f9654018a351",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/summaryAfterExchange",
+          "sha256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "3ca30fedd9c509cfea5dda5983e18f5ea7e4cbec6d805d1e63c501aae41f6bc2",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "materialAnswerDeliverySourceRefsPresent": false,
+      "materialAnswerDeliverySourceRefs": null,
+      "deliverySelectionBasis": "优先answerDeliverySourceRefs；无该字段时逐项读sourceRefs并区分答案、总结与教师私用字段；未将整个对象当学生正文。",
+      "actualDeliveryFields": [
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "161a2480f725a4dbc9820119f96dc25c22f1784f1004232ce7d610102e8a12ac",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+            },
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks/1/answerMarkdown"
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/teacherSafeChecks",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "d555e1cc7e2626ca4e143c7fb492b64e5c16cef98d1f6731b594f9654018a351",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+              "jsonPointer": "/plans/38/formalCompleteBaseline/teacherSafeChecks/0/completeAnswer",
+              "learningTaskId": "R5-SAFE-INTEREST-FEEDBACK",
+              "isProtectedOriginalCopy": false
+            }
+          ]
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/summaryAfterExchange",
+          "fileSHA256": "21ff13e2d3ff8ef7e7654fec4747dc301bea4c05389f68eb3df0d86559f8bb96",
+          "valueSHA256": "3ca30fedd9c509cfea5dda5983e18f5ea7e4cbec6d805d1e63c501aae41f6bc2",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "str",
+          "answerLeaves": []
+        }
+      ],
+      "actualNonprotectedNormativeCopies": [
+        {
+          "scopeId": "index-2021-macro-2:scope-1",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks/0/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2021-macro-2:scope-1/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        },
+        {
+          "scopeId": "index-2021-macro-2:scope-2",
+          "actualDelivery": {
+            "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+            "jsonPointer": "/plans/38/formalCompleteBaseline/teacherChecks/1/answerMarkdown"
+          },
+          "master": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2021-macro-2:scope-2/answerMarkdown"
+          },
+          "hasExamVersion": true,
+          "sameAsMaster": true
+        }
+      ],
+      "requiredDraftBinding": null,
+      "requiredDraftBindings": [
+        {
+          "version": 1,
+          "learningTaskId": "ORIGINAL-WRITE:TEACH:W-A02-L04#R5-FULL-WRITE-P1",
+          "freezeMilestoneId": "TEACH:W-A02-L04#R5-FULL-FREEZE-P1"
+        },
+        {
+          "version": 1,
+          "learningTaskId": "R5-SAFE-INTEREST-FEEDBACK",
+          "freezeMilestoneId": "TEACH:W-A02-L04#R5-FULL-FREEZE-P2"
+        }
+      ],
+      "requiresAllFrozenDrafts": [
+        "TEACH:W-A02-L04#R5-FULL-FREEZE-P1",
+        "TEACH:W-A02-L04#R5-FULL-FREEZE-P2"
+      ],
+      "requiresFrozenDraft": "TEACH:W-A02-L04#R5-FULL-FREEZE-P2",
+      "materialProtection": null,
+      "safeTaskRules": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/4",
+        "taskId": "R5-SAFE-INTEREST-FEEDBACK",
+        "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+        "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+        "conditionChangeInProtectedOriginal": "保护题改为严格利率盯住，取消对收入的反馈。LM形状必须据新政策重判；AD的价格独立性仍需商品市场和货币适应共同核。",
+        "studentTaskDelivery": {
+          "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+          "jsonPointer": "/plans/38/formalCompleteBaseline/studentPackets/1/studentPrompt",
+          "needsPriorFrozenOriginalPacketIndices": [
+            0
+          ]
+        },
+        "learningTaskIdentity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。"
+      },
+      "protectedOriginals": [
+        {
+          "scopeId": "index-2019-macro-3:scope-1",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-macro-3:scope-1/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/107",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2019-macro-3",
+            "writeStageId": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2019-macro-3",
+            "checkStageId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 25,
+            "plannedCheckDay": 26,
+            "plannedCheckOccupiedEnd": 99.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/258",
+            "materialId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/25/activities/5",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "d1c6776df24dd2bf642a131fcde2aa3073d6d1e8b5bb40e1187aa828ef72ce64",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/107",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "cdd0f34750f43b3c7eba8ace0088f62e69189fb32e1721be61f91a34a87f0aaf",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-3:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "c407970eed0e40b4246e255f3f019e5578572c0ac7f4ffccc4340df45dd533f2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/108",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "24ec8308d63baa2e7f432afab535dc57eb256346be0eb2cbcc191d74bf996073",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-3:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "bbf68e3ec036ec92100da43284066faeac4bc34f8bdd0bd7369433593ffe8b08",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2019",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2019-macro-3",
+            "stageId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        },
+        {
+          "scopeId": "index-2019-macro-3:scope-2",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2019-macro-3:scope-2/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/108",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2019-macro-3",
+            "writeStageId": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2019-macro-3",
+            "checkStageId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 25,
+            "plannedCheckDay": 26,
+            "plannedCheckOccupiedEnd": 99.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/258",
+            "materialId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/25/activities/5",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "d1c6776df24dd2bf642a131fcde2aa3073d6d1e8b5bb40e1187aa828ef72ce64",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/107",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "cdd0f34750f43b3c7eba8ace0088f62e69189fb32e1721be61f91a34a87f0aaf",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-3:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "c407970eed0e40b4246e255f3f019e5578572c0ac7f4ffccc4340df45dd533f2",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/108",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "24ec8308d63baa2e7f432afab535dc57eb256346be0eb2cbcc191d74bf996073",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2019-macro-3:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "bbf68e3ec036ec92100da43284066faeac4bc34f8bdd0bd7369433593ffe8b08",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2019",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2019-macro-3",
+            "stageId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2019-macro-3#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2019-macro-3#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        }
+      ],
+      "currentStudentReleaseRequest": {
+        "activityId": "TEACH:W-A02-L04",
+        "stageId": "TEACH:W-A02-L04#R5-FULL-CHECK",
+        "materialId": "TEACH:W-A02-L04#R5-FULL-CHECK::joint-all-output-answer",
+        "action": "release",
+        "audience": "student"
+      },
+      "currentStudentReleaseGate": {
+        "allowed": false,
+        "reasons": [
+          "活动不在当前日；需要先形成有预算的正式重排",
+          "缺真实正式前置：TEACH:W-A02-L04#R5-FULL-FREEZE-P2",
+          "缺实际冻结原稿/附件及版本",
+          "冻结内容指纹缺失或与原文/附件不一致",
+          "须先判读实际意图：final/help/draft/critique",
+          "缺实际学生消息或附件，不能凭教师代填提交意图",
+          "意图判读未绑定本条真实消息及具体理由",
+          "缺实际原话或附件判读依据",
+          "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+          "最终提交判读未绑定该条真实消息与这份具体原稿",
+          "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+          "剩余净分钟不足或用时未知，须先明确重排",
+          "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+        ]
+      },
+      "decision": "无需改",
+      "decisionScope": "仅本版0.2列明的保护原问及其首周实际发送副本；不是对安全任务格式或后续批次全部内容作合格认定。",
+      "reason": "此stage发其他非保护原问及安全任务核答；列明的保护scope仅作比较目标，未从其规范答案字段发送。非保护规范副本已有考场版且与主文件一致。依0.2(3)本批不改这些保护原问，也不因其比较映射给安全任务新增考场版。",
+      "day1Hold": {
+        "applies": false,
+        "requiresChangeNow": false,
+        "installationApproved": false,
+        "rule": "最新指令0.2(4)：W-A01-L06如需改须单独报告，经用户同意才装入；本次不改，若后续拟改该课仍须先单独请求用户同意。"
+      }
+    },
+    {
+      "day": 1,
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+      "registryStagePointer": "/activities/8/stages/14",
+      "stageScopeIds": [],
+      "stageLearningTaskIds": [
+        "R5-SAFE-MONEY-MIXED-RATIOS"
+      ],
+      "comparisonTargetScopeIds": [
+        "index-2023-macro-3:scope-1",
+        "index-2023-macro-3:scope-2",
+        "index-2023-macro-3:scope-3"
+      ],
+      "stageSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/10",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "e15b579a4c7c528cb45505326cb55a49aec67f46e50be6a3e1230d7e5f2436b0",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "stageSourceHashChecks": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/10",
+          "fileSHA256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "e15b579a4c7c528cb45505326cb55a49aec67f46e50be6a3e1230d7e5f2436b0",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        }
+      ],
+      "materialId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK::safe-task-answer",
+      "registryMaterialPointer": "/materials/1",
+      "materialAudience": "teacher",
+      "directStudentRelease": false,
+      "materialSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/10/teacherAnswerForFeedback",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "fbd077d8aa8191cdd5ab5edbc1d73c0b457a9d19410fd51f93907f13541d5f05",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "materialAnswerDeliverySourceRefsPresent": false,
+      "materialAnswerDeliverySourceRefs": null,
+      "deliverySelectionBasis": "优先answerDeliverySourceRefs；无该字段时逐项读sourceRefs并区分答案、总结与教师私用字段；未将整个对象当学生正文。",
+      "actualDeliveryFields": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/10/teacherAnswerForFeedback",
+          "fileSHA256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "fbd077d8aa8191cdd5ab5edbc1d73c0b457a9d19410fd51f93907f13541d5f05",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+              "jsonPointer": "/tasks/10/teacherAnswerForFeedback",
+              "learningTaskId": "R5-SAFE-MONEY-MIXED-RATIOS",
+              "isProtectedOriginalCopy": false
+            }
+          ]
+        }
+      ],
+      "actualNonprotectedNormativeCopies": [],
+      "requiredDraftBinding": {
+        "version": 1,
+        "learningTaskId": "R5-SAFE-MONEY-MIXED-RATIOS",
+        "freezeMilestoneId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE"
+      },
+      "requiredDraftBindings": null,
+      "requiresAllFrozenDrafts": [
+        "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE"
+      ],
+      "requiresFrozenDraft": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE",
+      "materialProtection": null,
+      "safeTaskRules": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/10",
+        "taskId": "R5-SAFE-MONEY-MIXED-RATIOS",
+        "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+        "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+        "conditionChangeInProtectedOriginal": "保护题开始给的是通货占总货币的份额，变化只改现金比例且准备金率不变；不能沿用本例同时改两率。",
+        "studentTaskDelivery": {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/10/studentPrompt",
+          "onlyStudentFields": true
+        },
+        "learningTaskIdentity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。"
+      },
+      "protectedOriginals": [
+        {
+          "scopeId": "index-2023-macro-3:scope-1",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-3:scope-1/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/150",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-3",
+            "writeStageId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-3",
+            "checkStageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 28,
+            "plannedCheckOccupiedEnd": 178.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/286",
+            "materialId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/27/activities/8",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "bfdb134693954d113263cf7d5dcfbd8ae522a140e9105b3e1ce30ae2768c9ffc",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/150",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "4991d712afa42077f566b7e3ba0ddfadbd8d8a2e2e159637d5d7516814d67d36",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "68f08f0d0ed15088c892d12ae3ef313c7e4f7477f5fd40ee91c370bbfd576cf8",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/151",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "728ce8429772b41c6600304356d05afca286c1388f667db49f4297ab04f61e45",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "f0bbc4459c7e69ea471e9d8305552a897a72c16d7285400c95ce92b54fa5fe3d",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/152",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "8cd628f9a94644b1c50f36daaa5132e18b0cab8512c823a732bf45ab770a0ae4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "bf02bbf03fcde7f9a886ff035d525b7a6dc7bc17546d8992974720fab6a7adaa",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-3",
+            "stageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        },
+        {
+          "scopeId": "index-2023-macro-3:scope-2",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-3:scope-2/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/151",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-3",
+            "writeStageId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-3",
+            "checkStageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 28,
+            "plannedCheckOccupiedEnd": 178.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/286",
+            "materialId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/27/activities/8",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "bfdb134693954d113263cf7d5dcfbd8ae522a140e9105b3e1ce30ae2768c9ffc",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/150",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "4991d712afa42077f566b7e3ba0ddfadbd8d8a2e2e159637d5d7516814d67d36",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "68f08f0d0ed15088c892d12ae3ef313c7e4f7477f5fd40ee91c370bbfd576cf8",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/151",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "728ce8429772b41c6600304356d05afca286c1388f667db49f4297ab04f61e45",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "f0bbc4459c7e69ea471e9d8305552a897a72c16d7285400c95ce92b54fa5fe3d",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/152",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "8cd628f9a94644b1c50f36daaa5132e18b0cab8512c823a732bf45ab770a0ae4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "bf02bbf03fcde7f9a886ff035d525b7a6dc7bc17546d8992974720fab6a7adaa",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-3",
+            "stageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        },
+        {
+          "scopeId": "index-2023-macro-3:scope-3",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-3:scope-3/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/152",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-3",
+            "writeStageId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-3",
+            "checkStageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 28,
+            "plannedCheckOccupiedEnd": 178.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/286",
+            "materialId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/27/activities/8",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "bfdb134693954d113263cf7d5dcfbd8ae522a140e9105b3e1ce30ae2768c9ffc",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/150",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "4991d712afa42077f566b7e3ba0ddfadbd8d8a2e2e159637d5d7516814d67d36",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "68f08f0d0ed15088c892d12ae3ef313c7e4f7477f5fd40ee91c370bbfd576cf8",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/151",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "728ce8429772b41c6600304356d05afca286c1388f667db49f4297ab04f61e45",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-2",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "f0bbc4459c7e69ea471e9d8305552a897a72c16d7285400c95ce92b54fa5fe3d",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/152",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "8cd628f9a94644b1c50f36daaa5132e18b0cab8512c823a732bf45ab770a0ae4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-3:scope-3",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "bf02bbf03fcde7f9a886ff035d525b7a6dc7bc17546d8992974720fab6a7adaa",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-3",
+            "stageId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-3#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-3#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        }
+      ],
+      "currentStudentReleaseRequest": {
+        "activityId": "TEACH:W-A01-L06",
+        "stageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+        "materialId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK::safe-task-answer",
+        "action": "release",
+        "audience": "student"
+      },
+      "currentStudentReleaseGate": {
+        "allowed": false,
+        "reasons": [
+          "缺真实正式前置：TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE",
+          "缺实际冻结原稿/附件及版本",
+          "冻结内容指纹缺失或与原文/附件不一致",
+          "须先判读实际意图：final/help/draft/critique",
+          "缺实际学生消息或附件，不能凭教师代填提交意图",
+          "意图判读未绑定本条真实消息及具体理由",
+          "缺实际原话或附件判读依据",
+          "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+          "最终提交判读未绑定该条真实消息与这份具体原稿",
+          "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+          "剩余净分钟不足或用时未知，须先明确重排",
+          "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+        ]
+      },
+      "decision": "无需改",
+      "decisionScope": "仅本版0.2列明的保护原问及其首周实际发送副本；不是对安全任务格式或后续批次全部内容作合格认定。",
+      "reason": "此stage发其他非保护原问及安全任务核答；列明的保护scope仅作比较目标，未从其规范答案字段发送。非保护规范副本已有考场版且与主文件一致。依0.2(3)本批不改这些保护原问，也不因其比较映射给安全任务新增考场版。",
+      "day1Hold": {
+        "applies": true,
+        "requiresChangeNow": false,
+        "installationApproved": false,
+        "rule": "最新指令0.2(4)：W-A01-L06如需改须单独报告，经用户同意才装入；本次不改，若后续拟改该课仍须先单独请求用户同意。"
+      }
+    },
+    {
+      "day": 4,
+      "activityId": "TEACH:W-A01-L07",
+      "stageId": "TEACH:W-A01-L07#INFLATION-COSTS-CHECK",
+      "registryStagePointer": "/activities/37/stages/12",
+      "stageScopeIds": [],
+      "stageLearningTaskIds": [
+        "R5-SAFE-INFLATION-COSTS"
+      ],
+      "comparisonTargetScopeIds": [
+        "index-2023-macro-4:scope-1"
+      ],
+      "stageSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "8b5898558371941b0ba9b2da42144f4bb1626354c9bd2c158408a7026fc70b05",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "stageSourceHashChecks": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11",
+          "fileSHA256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "8b5898558371941b0ba9b2da42144f4bb1626354c9bd2c158408a7026fc70b05",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true
+        }
+      ],
+      "materialId": "TEACH:W-A01-L07#INFLATION-COSTS-CHECK::safe-task-answer",
+      "registryMaterialPointer": "/materials/109",
+      "materialAudience": "teacher",
+      "directStudentRelease": false,
+      "materialSourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11/teacherAnswerForFeedback",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "7fa26c878cc2e7fad2307b350cb95beea00012552a62212c0404789d2496bae4",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        },
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11/teacherOnlyDeliveryNote",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "989e54e850229f406b8f71647c8a505e48ca32ea382e99ac086a3ea0c8e57c24",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "materialAnswerDeliverySourceRefsPresent": true,
+      "materialAnswerDeliverySourceRefs": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11/teacherAnswerForFeedback",
+          "sha256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "7fa26c878cc2e7fad2307b350cb95beea00012552a62212c0404789d2496bae4",
+          "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+        }
+      ],
+      "deliverySelectionBasis": "优先answerDeliverySourceRefs；无该字段时逐项读sourceRefs并区分答案、总结与教师私用字段；未将整个对象当学生正文。",
+      "actualDeliveryFields": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11/teacherAnswerForFeedback",
+          "fileSHA256": "079c50e4734a3c9c83d4bb5798fc69d9f1ce47b7789661d7615b51b22f8ac01c",
+          "valueSHA256": "7fa26c878cc2e7fad2307b350cb95beea00012552a62212c0404789d2496bae4",
+          "matchesRegisteredFileHash": true,
+          "matchesRegisteredValueHash": true,
+          "valueType": "list",
+          "answerLeaves": [
+            {
+              "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+              "jsonPointer": "/tasks/11/teacherAnswerForFeedback",
+              "learningTaskId": "R5-SAFE-INFLATION-COSTS",
+              "isProtectedOriginalCopy": false
+            }
+          ]
+        }
+      ],
+      "actualNonprotectedNormativeCopies": [],
+      "requiredDraftBinding": {
+        "version": 1,
+        "learningTaskId": "R5-SAFE-INFLATION-COSTS",
+        "freezeMilestoneId": "TEACH:W-A01-L07#INFLATION-COSTS-FREEZE"
+      },
+      "requiredDraftBindings": null,
+      "requiresAllFrozenDrafts": [
+        "TEACH:W-A01-L07#INFLATION-COSTS-FREEZE"
+      ],
+      "requiresFrozenDraft": "TEACH:W-A01-L07#INFLATION-COSTS-FREEZE",
+      "materialProtection": null,
+      "safeTaskRules": {
+        "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+        "jsonPointer": "/tasks/11",
+        "taskId": "R5-SAFE-INFLATION-COSTS",
+        "identity": "正式安全完整任务基线→保护卷中完整任务类型保持/指定条件适配；不是提前做保护原问，不冒纯未见或同原问再次恢复。",
+        "releaseGate": "仅正式完整教学后，撤提示交净稿并冻结，再给完整核答。此前已见/提示史保留，试课不建基线。原卷至少在这份完整基线与核答后2日，且原卷保护门禁另满足。",
+        "conditionChangeInProtectedOriginal": "本正式基线已经撤掉案例/分类提示，测试完整公共知识短答；原卷仍须无提示写完整。该常见理论目标已明确曝光，不宣称纯未见，但不提前发原卷题面或来源定位。",
+        "studentTaskDelivery": {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "jsonPointer": "/tasks/11/studentPrompt",
+          "onlyStudentFields": true
+        },
+        "learningTaskIdentity": "本任务自身完整产物；保护原问尚未作答，保护scope仅比较目标，不写原题完成或掌握。"
+      },
+      "protectedOriginals": [
+        {
+          "scopeId": "index-2023-macro-4:scope-1",
+          "isOnlyComparisonTargetHere": true,
+          "normativeAnswer": {
+            "file": "资料/教学备课/规范答卷逐问审定R3.json",
+            "jsonPointer": "/answers/index-2023-macro-4:scope-1/answerMarkdown",
+            "hasExamVersion": false
+          },
+          "routePointer": "方案/课堂执行/已审课堂活动登记R5.json#/scopeRoutes/153",
+          "completeBaselineIdentity": "安全完整任务类型基线，未做该保护原问",
+          "recordsProtectedOriginalFirst": false,
+          "originalFirst": {
+            "activityId": "ORIGINAL:index-2023-macro-4",
+            "writeStageId": "ORIGINAL:index-2023-macro-4#CURRENT-COMPLETE",
+            "freezeStageId": "ORIGINAL:index-2023-macro-4#CURRENT-COMPLETE",
+            "freezeMilestoneId": "ORIGINAL:index-2023-macro-4#CURRENT-COMPLETE#END-FROZEN",
+            "checkActivityId": "CHECK:index-2023-macro-4",
+            "checkStageId": "CHECK:index-2023-macro-4#CURRENT-COMPLETE",
+            "identity": "实际完整原问首稿；曾见/帮助史保留",
+            "plannedDay": 27,
+            "plannedCheckDay": 28,
+            "plannedCheckOccupiedEnd": 184.25
+          },
+          "actualOriginalAnswerMaterial": {
+            "registryPointer": "/materials/287",
+            "materialId": "CHECK:index-2023-macro-4#CURRENT-COMPLETE::original-answer",
+            "stageId": "CHECK:index-2023-macro-4#CURRENT-COMPLETE",
+            "sourceRefs": [
+              {
+                "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+                "jsonPointer": "/days/27/activities/9",
+                "sha256": "02c9505474d9f91d34bfc81060c0a790d85cad188d6074f39b53d846affbb693",
+                "valueSHA256": "fe36f7569f9ba28d8ef7c8b07ab1d25359b6b0bd9aaa0becbfba5fd55c947fd4",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "现行R4活动归属，日期和旧文本不作R5批准",
+                "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
+                "R6IdentityRepair": "按本活动ID修复旧位置引用；字节封签稍后统一，未借哈希授内容批准"
+              },
+              {
+                "file": "资料/教学备课/教师全量训练任务索引.json",
+                "jsonPointer": "/members/153",
+                "sha256": "4fef45b19fc5c481acd59027ffbebb9971cee6d778759741bd4081a132e2993e",
+                "valueSHA256": "ac99181050633bad9b1c588a4574702f8239e58398d5b6dad3e8bae34cf11c99",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
+                "identity": "原问条件/全部所求/来源；教师框架与核答不随净题发"
+              },
+              {
+                "file": "资料/教学备课/规范答卷逐问审定R3.json",
+                "jsonPointer": "/answers/index-2023-macro-4:scope-1",
+                "sha256": "da96d0cc87bc0f8c7373168a7869bf344bc1c33e77cfb1b60d2296e8c7db5f5b",
+                "valueSHA256": "c01827ffeba49cd8492716efdb6224cf062525604bb8a67243459a97b9cd25d0",
+                "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
+              }
+            ],
+            "answerDeliverySourceRefs": null,
+            "protection": {
+              "paperId": "PAPER:2023",
+              "content": "answer"
+            },
+            "requiresFrozenDraft": "ORIGINAL:index-2023-macro-4#CURRENT-COMPLETE#END-FROZEN"
+          },
+          "currentProtectedAnswerRequest": {
+            "activityId": "CHECK:index-2023-macro-4",
+            "stageId": "CHECK:index-2023-macro-4#CURRENT-COMPLETE",
+            "materialId": "CHECK:index-2023-macro-4#CURRENT-COMPLETE::original-answer",
+            "action": "release",
+            "audience": "student"
+          },
+          "currentProtectedAnswerGate": {
+            "allowed": false,
+            "reasons": [
+              "活动不在当前日；需要先形成有预算的正式重排",
+              "缺真实正式前置：ORIGINAL:index-2023-macro-4#CURRENT-COMPLETE",
+              "缺实际冻结原稿/附件及版本",
+              "冻结内容指纹缺失或与原文/附件不一致",
+              "须先判读实际意图：final/help/draft/critique",
+              "缺实际学生消息或附件，不能凭教师代填提交意图",
+              "意图判读未绑定本条真实消息及具体理由",
+              "缺实际原话或附件判读依据",
+              "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+              "最终提交判读未绑定该条真实消息与这份具体原稿",
+              "保护卷未整卷冻结，答案/方法/答案图禁止释放",
+              "保护卷缺本次整卷尝试与真实计时依据",
+              "保护卷稿未绑定当前整卷、限时/续稿身份及本次尝试",
+              "整卷最终稿必须保留对应180分钟限时版本，不能回填限时稿",
+              "保护卷最终稿没有逐题包含全部10题提交位置；单题不能代整卷",
+              "剩余净分钟不足或用时未知，须先明确重排",
+              "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+            ]
+          }
+        }
+      ],
+      "currentStudentReleaseRequest": {
+        "activityId": "TEACH:W-A01-L07",
+        "stageId": "TEACH:W-A01-L07#INFLATION-COSTS-CHECK",
+        "materialId": "TEACH:W-A01-L07#INFLATION-COSTS-CHECK::safe-task-answer",
+        "action": "release",
+        "audience": "student"
+      },
+      "currentStudentReleaseGate": {
+        "allowed": false,
+        "reasons": [
+          "活动不在当前日；需要先形成有预算的正式重排",
+          "缺真实正式前置：TEACH:W-A01-L07#INFLATION-COSTS-FREEZE",
+          "缺实际冻结原稿/附件及版本",
+          "冻结内容指纹缺失或与原文/附件不一致",
+          "须先判读实际意图：final/help/draft/critique",
+          "缺实际学生消息或附件，不能凭教师代填提交意图",
+          "意图判读未绑定本条真实消息及具体理由",
+          "缺实际原话或附件判读依据",
+          "只冻结了半稿/求助，尚非最终提交；不得释放完整核答",
+          "最终提交判读未绑定该条真实消息与这份具体原稿",
+          "核答稿未绑定当前任务、阶段与本次尝试；不能借前轮或旧尝试稿",
+          "剩余净分钟不足或用时未知，须先明确重排",
+          "本日已封存；有未完须按第1天续可信开场，不可直接发课"
+        ]
+      },
+      "decision": "无需改",
+      "decisionScope": "仅本版0.2列明的保护原问及其首周实际发送副本；不是对安全任务格式或后续批次全部内容作合格认定。",
+      "reason": "此stage发其他非保护原问及安全任务核答；列明的保护scope仅作比较目标，未从其规范答案字段发送。非保护规范副本已有考场版且与主文件一致。依0.2(3)本批不改这些保护原问，也不因其比较映射给安全任务新增考场版。",
+      "day1Hold": {
+        "applies": false,
+        "requiresChangeNow": false,
+        "installationApproved": false,
+        "rule": "最新指令0.2(4)：W-A01-L06如需改须单独报告，经用户同意才装入；本次不改，若后续拟改该课仍须先单独请求用户同意。"
+      }
+    }
+  ]
+}
