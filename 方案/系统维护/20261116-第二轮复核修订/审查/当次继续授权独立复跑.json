@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "scope": "候选与TEST内存/临时根；未新增真实开场、继续授权、学习分钟或结果",
+  "checks": [
+    "授权记录不能脱离原观察改签分钟/时间",
+    "300分钟用尽无当次继续拒绝",
+    "原11-11授时不可借入",
+    "有当前肯定原话+时间+出处+续段绑定后真实B2净题全部准入通过",
+    "原占用链不重置、超额保真、旧钱包/后日配置不变",
+    "缺消息时间拒绝",
+    "无时区时间拒绝",
+    "旧续段编号拒绝",
+    "旧开场绑定拒绝",
+    "旧封存来源拒绝",
+    "旧消息早于本次最近观察拒绝",
+    "未来消息晚于当前观察拒绝",
+    "否定继续拒绝",
+    "条件继续拒绝",
+    "08:38政策甲不授分钟",
+    "缺消息出处拒绝",
+    "重复同条消息拒绝",
+    "不提前领取第二次分钟",
+    "当次30分钟授权用尽后真实B2净题准入再次拒绝，不能无限沿用",
+    "有效当次授权下原B2 start→observe→finish→freeze→普通核答释放完整通过，真实超额与阶段计时保留",
+    "无当次继续、真实阶段超耗、既有旧债均保债且不闭写，不作授权总占用分类",
+    "阶段净耗仍在原预算内但当前授权已用尽时，仍保债不闭写",
+    "新增操作在临时根经原锁/CAS原子写入，旧SHA和重复消息失败不改文件"
+  ],
+  "policyA": {
+    "selectedByUser": "甲",
+    "selectedAt": "2026-11-16 08:38 +08:00",
+    "policyItselfGrantsMinutes": false,
+    "noCurrentContinueAllowed": false,
+    "currentAffirmativeWithTimestampAllowed": true,
+    "B2RequestErrorsAfterGrant": []
+  },
+  "policyB": {
+    "scope": "未选乙的对照：300用尽且未登记当次继续时拒绝",
+    "at300WithoutCurrentGrantAllowed": false,
+    "requestErrors": [
+      "剩余净分钟不足或用时未知，须先明确重排",
+      "第1天续当前上限已用尽，先报告未完；须用户当次明确继续及真实时间证据才放宽"
+    ]
+  },
+  "clockWasNotReset": true,
+  "oldWalletUnchanged": true,
+  "officialFilesUnchanged": true,
+  "B2CompleteWriteFreezeFeedbackAfterCurrentGrant": true,
+  "B2FeedbackReleaseErrors": {
+    "R5-FIRST:B2#ROUND::guided-answer": []
+  },
+  "candidateSHA256": "fd49e51e7f33a293c6f47fe410ceeb021b4f9b8a68365256c0df25b14b4f0327"
+}

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "scope": "只对A1原七输出的历史核答归档；其他四稿无同等逐输出旧证据，不据重讲/答案展示补签",
+  "originalRuntimeSHA256": "876d71e5072b60b4252147f12b6ba93e2c893987f482a934c3ef3d88c6855848",
+  "sourceHashes": {
+    "手机课堂记录/D1课堂时序.md": "126dabf53d5ba3812e6f2be511d8467443f5201fdd2beb325513956d54295103",
+    "手机课堂记录/D1-A1最终稿原文.txt": "131c7ae4d54bdc536a7691289d916b0f6ba6e9349b526c68009c647c9fcded72"
+  },
+  "existingCheck": {
+    "actualCompletionDay": 1,
+    "actualEvidence": {
+      "evidence": "A1核答15:58当面逐输出完成：o2o3对；o1部分（选择量误为x−1、U未答）；o4第二买法漏答；o5对；o6只给数字例；o7式子在③中给出。随后16:02—16:08答学生四个读题追问。结果：受助后完成首轮，非独立通过",
+      "log": "手机课堂记录/D1课堂时序.md",
+      "observationId": "OBS:4e8ea77d4fe940e1acbafa9c178189ae",
+      "observedAtUTC": "2026-11-11T08:16:01.577176+00:00",
+      "purpose": "teach-demonstrate-delivered",
+      "wiring": "mobile-manual-teach-complete-v1"
+    },
+    "complete": true,
+    "formal": true
+  },
+  "expectedRecord": {
+    "schema": "d1-historical-feedback-binding-v1",
+    "taskId": "R5-FIRST:A1",
+    "checkStageId": "R5-FIRST:A1#CHECK",
+    "freezeMilestoneId": "R5-FIRST:A1#WRITE#END-FROZEN",
+    "frozenRecordSHA256": "35fab03b3ca3b073e5931b5c53dca3729f0f28a93f3fa6a77139f40b99cd309c",
+    "draftVersionId": "DRAFT:d400fd97ab364ddc99e7bace636ea383",
+    "draftContentSHA256": "b0dbe0a1edf50c374f04fa3966a3d7e4e62e583359f89f040eafe1da8a85ee8b",
+    "attemptId": "WRITE:4460b80c29594e1eb1bb061f261915ce",
+    "existingCheckSHA256": "aeffd618d78b9640ba24383aa79c1f84724317dfae00706fd732a2597512924d",
+    "sourceConfigSHA256": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "feedbackPerformed": true,
+    "allOutputsCorrect": false,
+    "independentCreditGranted": false,
+    "retentionCreditGranted": false,
+    "transferCreditGranted": false,
+    "learningCreditGranted": false,
+    "additionalMinutes": 0,
+    "identity": "仅补登旧课堂逐输出核答已发生；错漏和受助身份保留，非全对或独立通过",
+    "actualFeedbackTimeEvidence": "旧CHECK证据：2026-11-11 15:58当面逐输出；16:16登记完成，非新计时",
+    "outputReviews": [
+      {
+        "outputKey": "R5-FIRST:A1:o1",
+        "historicalStatus": "partial",
+        "historicalFinding": "原核答：选择量误为x−1、U未答。原稿第1项为“X-1+y是可选择的量，X-1的1给定的量”。"
+      },
+      {
+        "outputKey": "R5-FIRST:A1:o2",
+        "historicalStatus": "historically-marked-correct",
+        "historicalFinding": "原核答o2对。原稿第2项：米总量3千克，超过最低的数量3−1=2千克。"
+      },
+      {
+        "outputKey": "R5-FIRST:A1:o3",
+        "historicalStatus": "historically-marked-correct",
+        "historicalFinding": "原核答o3对。原稿第2项：最低米费2元、总米费6元、总花费10元≤12元。"
+      },
+      {
+        "outputKey": "R5-FIRST:A1:o4",
+        "historicalStatus": "partial",
+        "historicalFinding": "原核答：第二买法漏答；原稿只核一组买法可行性，不补第二买法。"
+      },
+      {
+        "outputKey": "R5-FIRST:A1:o5",
+        "historicalStatus": "historically-marked-correct",
+        "historicalFinding": "原核答o5对。原稿第3项：2(x−1)+y≤10，x≥1，y≥0。"
+      },
+      {
+        "outputKey": "R5-FIRST:A1:o6",
+        "historicalStatus": "partial",
+        "historicalFinding": "原核答：只给数字例。原稿第4项写额外数量2千克、额外支出4元，不擅补一般定义。"
+      },
+      {
+        "outputKey": "R5-FIRST:A1:o7",
+        "historicalStatus": "present-not-regraded",
+        "historicalFinding": "原核答：o7式子在③中给出。原稿第3项已有扣最低费用后的等价预算；旧核答没有另写“对”，本次不补正确标签。"
+      }
+    ]
+  },
+  "insufficientEvidence": [
+    "原手工CHECK只有observationId而没有原付费协议clockObservationIds、stageSpent CHECK及actualAssessment请求，不能调用archive_original_assessment补造付费链。",
+    "T08、A2、A3、B1只有整体核答描述，不能凭重讲或规范答案展示补逐问核答。",
+    "原A1有错漏、受助，已核答不能记成all correct或独立/保持。"
+  ]
+}

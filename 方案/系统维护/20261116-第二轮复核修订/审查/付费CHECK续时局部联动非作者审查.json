@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "patchSHA256": "5da9d77bb9eb580710fe785c77033d86e2b2bb0aefd9b83e072d23fcd4e71db9",
+  "scope": "原R11 finish_original_check当前续段时间限额及精确grant-other局部联动，其它原代码不变",
+  "reviewedHashes": {
+    "方案/系统维护/20261116-第二轮复核修订/候选/03-付费CHECK续时上限兼容.json": "5da9d77bb9eb580710fe785c77033d86e2b2bb0aefd9b83e072d23fcd4e71db9",
+    "方案/系统维护/20261116-第二轮复核修订/候选/R11条件深化可信接线.py": "ab643ca6f476683d3fe5285be2c49ee29c94c6bc243866a2f13873ecc8573843",
+    "方案/系统维护/20261116-第二轮复核修订/候选/03-改前R11条件深化可信接线.py": "998e2c1e7ccfcc84f72f4e0c4b06c073f1e8e2f4283db2443dbcc99ce2303fcc"
+  },
+  "methods": [
+    "独立AST核除finish_original_check外全部结构相同；完整diff仅paid-phase和day1 continuationSession1当前有效日限额分支",
+    "完整grant链及obsId/start/原封存/grantedAt/sourceReview精确匹配的other可计费；任意other/纯等待仍拒，其它日仍原300",
+    "stage ceiling/重复观察/旧债/逐请求准入/同稿全输出唯一覆盖/完成失败/归档原逻辑全保",
+    "独立完整四候选/tmp集成实际付费CHECK begin→2.9work+0.1grant-other→finish→请求准入/同稿全输出/完成/归档通过；stage3不超/总330超30保真；实际再work0.1超stage仍保normalTimeDebt"
+  ],
+  "limitations": [
+    "精确组合fd49续时+7a23/de8补核下验证；正式部署仍须原一键和装后读回",
+    "TEST协议夹具不是实际作答/成绩，不代Claude复核"
+  ]
+}

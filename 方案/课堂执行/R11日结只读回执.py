@@ -33,6 +33,12 @@ def task_feedback_issues(registry, runtime, task, api, multigoals):
         frozen = runtime.get('frozenDrafts', {}).get(task['freezeMilestoneId'], {})
         issues = api['check_bound_learning_draft'](registry, runtime, {'requiredDraftBinding': dict(
             version=1, learningTaskId=task['taskId'], freezeMilestoneId=task['freezeMilestoneId'])})
+        historical_or_paid = api.get('check_d1_recorded_feedback_completion')
+        if historical_or_paid is not None:
+            completion_issues = historical_or_paid(registry, runtime, task)
+            if completion_issues is not None:
+                # 仅五份精确第1天旧稿的核答已发生，错漏原样保留；不授全对或独立。
+                return list(dict.fromkeys(issues + completion_issues))
         sid = task['checkStageId']
         proof = runtime.get('completedStages', {}).get(sid, {}).get('actualEvidence', {})
         assessment = proof.get('actualAssessment', {}) if isinstance(proof, dict) else {}
@@ -194,6 +200,13 @@ def build(registry, runtime, source_hashes, api=None):
             add('OVERRUN:' + key, 'unsettled-time', key, '真实超时未结')
     for debt in runtime.get('normalTimeDebt', []):
         add('NORMAL-TIME-DEBT:' + digest(debt), 'unsettled-time', debt.get('writeStageId'), '普通阶段真实时间债未结')
+    supplemental = runtime.get('supplementalFeedbackActiveExecution')
+    if supplemental:
+        add('SUPPLEMENTAL-FEEDBACK-ACTIVE:' + supplemental['checkId'], 'open-feedback',
+            supplemental.get('taskId'), {'meaning': '旧冻稿补核尚在执行；不冒已核清', 'activeEvidence': copy.deepcopy(supplemental)})
+    for key, debt in runtime.get('supplementalFeedbackTimeDebts', {}).items():
+        add('SUPPLEMENTAL-FEEDBACK-DEBT:' + key, 'unsettled-time', debt.get('taskId'),
+            {'meaning': '补核实际超耗或当次授时待结；可原样封存，不能删除清欠或换日', 'debtEvidence': copy.deepcopy(debt)})
     for paper_id, debt in runtime.get('paperTimeDebt', {}).items():
         add('PAPER-TIME-DEBT:' + digest(debt), 'unsettled-time', paper_id, '整卷真实时间债未结')
     valid_papers, valid_mixed = set(), set()
@@ -238,6 +251,9 @@ def build(registry, runtime, source_hashes, api=None):
             resolved = key[6:] in valid_papers
         elif key.startswith('MIXED:'):
             resolved = key[6:] in valid_mixed
+        elif key.startswith(('SUPPLEMENTAL-FEEDBACK-ACTIVE:', 'SUPPLEMENTAL-FEEDBACK-DEBT:')):
+            resolver = api.get('d1_feedback_carried_pending_resolved') if api else None
+            resolved = bool(resolver and resolver(registry, runtime, key, item))
         elif key.startswith('NORMAL-TIME-DEBT:'):
             resolved = any(digest(row.get('debt')) == key.split(':', 1)[1] and row.get('settlementReviewId')
                            for row in runtime.get('normalTimeDebtHistory', [])) and key not in pending_ids
@@ -342,3 +358,8 @@ def install(api):
     continuation = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(continuation)
     continuation.install(api)
+    feedback_spec = importlib.util.spec_from_file_location('d1_feedback_supplement',
+        Path(__file__).with_name('第1天原稿补核答可信接线.py'))
+    feedback = importlib.util.module_from_spec(feedback_spec)
+    feedback_spec.loader.exec_module(feedback)
+    feedback.install(api)

@@ -1,0 +1,351 @@
+{
+  "scope": "isolated clone original clock/wallet/receipt and atomic CAS; fixture only, source runtime untouched",
+  "positiveChecks": [
+    {
+      "check": "A1 append only",
+      "passed": true
+    },
+    {
+      "check": "A1 record clears feedback despite partial",
+      "passed": true
+    },
+    {
+      "check": "A1 does not grant correct",
+      "passed": true
+    },
+    {
+      "check": "A1 repeated archive rejected",
+      "passed": true
+    },
+    {
+      "check": "other old feedback still pending R5-TOOL:T08.base:powers",
+      "passed": true
+    },
+    {
+      "check": "other old feedback still pending GUIDED:R5-FIRST:A2#ROUND",
+      "passed": true
+    },
+    {
+      "check": "other old feedback still pending GUIDED:R5-FIRST:A3#ROUND",
+      "passed": true
+    },
+    {
+      "check": "other old feedback still pending GUIDED:R5-FIRST:B1#ROUND",
+      "passed": true
+    },
+    {
+      "check": "original answer material exists R5-TOOL:T08.base:powers",
+      "passed": true
+    },
+    {
+      "check": "cannot begin before continuation",
+      "passed": true
+    },
+    {
+      "check": "cross draft rejected",
+      "passed": true
+    },
+    {
+      "check": "cannot spend pool beyond balance",
+      "passed": true
+    },
+    {
+      "check": "begin preserves old check and clock",
+      "passed": true
+    },
+    {
+      "check": "missing subquestion rejected",
+      "passed": true
+    },
+    {
+      "check": "wrong and unanswered still mean feedback performed R5-TOOL:T08.base:powers",
+      "passed": true
+    },
+    {
+      "check": "old frozen originals and check signatures unchanged R5-TOOL:T08.base:powers",
+      "passed": true
+    },
+    {
+      "check": "old sealed63 original snapshot unchanged R5-TOOL:T08.base:powers",
+      "passed": true
+    },
+    {
+      "check": "no all-correct/independent grant R5-TOOL:T08.base:powers",
+      "passed": true
+    },
+    {
+      "check": "original answer material exists GUIDED:R5-FIRST:A2#ROUND",
+      "passed": true
+    },
+    {
+      "check": "begin preserves old check and clock",
+      "passed": true
+    },
+    {
+      "check": "wrong and unanswered still mean feedback performed GUIDED:R5-FIRST:A2#ROUND",
+      "passed": true
+    },
+    {
+      "check": "old frozen originals and check signatures unchanged GUIDED:R5-FIRST:A2#ROUND",
+      "passed": true
+    },
+    {
+      "check": "old sealed63 original snapshot unchanged GUIDED:R5-FIRST:A2#ROUND",
+      "passed": true
+    },
+    {
+      "check": "no all-correct/independent grant GUIDED:R5-FIRST:A2#ROUND",
+      "passed": true
+    },
+    {
+      "check": "original answer material exists GUIDED:R5-FIRST:A3#ROUND",
+      "passed": true
+    },
+    {
+      "check": "begin preserves old check and clock",
+      "passed": true
+    },
+    {
+      "check": "wrong and unanswered still mean feedback performed GUIDED:R5-FIRST:A3#ROUND",
+      "passed": true
+    },
+    {
+      "check": "old frozen originals and check signatures unchanged GUIDED:R5-FIRST:A3#ROUND",
+      "passed": true
+    },
+    {
+      "check": "old sealed63 original snapshot unchanged GUIDED:R5-FIRST:A3#ROUND",
+      "passed": true
+    },
+    {
+      "check": "no all-correct/independent grant GUIDED:R5-FIRST:A3#ROUND",
+      "passed": true
+    },
+    {
+      "check": "original answer material exists GUIDED:R5-FIRST:B1#ROUND",
+      "passed": true
+    },
+    {
+      "check": "begin preserves old check and clock",
+      "passed": true
+    },
+    {
+      "check": "wrong and unanswered still mean feedback performed GUIDED:R5-FIRST:B1#ROUND",
+      "passed": true
+    },
+    {
+      "check": "old frozen originals and check signatures unchanged GUIDED:R5-FIRST:B1#ROUND",
+      "passed": true
+    },
+    {
+      "check": "old sealed63 original snapshot unchanged GUIDED:R5-FIRST:B1#ROUND",
+      "passed": true
+    },
+    {
+      "check": "no all-correct/independent grant GUIDED:R5-FIRST:B1#ROUND",
+      "passed": true
+    },
+    {
+      "check": "A1 current receipt 63 to62",
+      "passed": true
+    },
+    {
+      "check": "four paid feedback current receipt 62 to58",
+      "passed": true
+    },
+    {
+      "check": "only five exact assessment IDs disappear",
+      "passed": true
+    }
+  ],
+  "edgeChecks": [
+    {
+      "check": "over reservation saves debt and raw clock",
+      "passed": true
+    },
+    {
+      "check": "debt does not clear assessment",
+      "passed": true
+    },
+    {
+      "check": "budget not automatically stretched",
+      "passed": true
+    },
+    {
+      "check": "settle pays native wallet shortage",
+      "passed": true
+    },
+    {
+      "check": "settle keeps first record and timing history",
+      "passed": true
+    },
+    {
+      "check": "settled wrong answer counts checked only",
+      "passed": true
+    },
+    {
+      "check": "pure model wait rejected",
+      "passed": true
+    },
+    {
+      "check": "already claimed original observation rejected",
+      "passed": true
+    },
+    {
+      "check": "unclear records stay pending",
+      "passed": true
+    },
+    {
+      "check": "paid pending original can resume without rewriting",
+      "passed": true
+    },
+    {
+      "check": "resumed pending preserves paid first evidence",
+      "passed": true
+    },
+    {
+      "check": "B2 before four checks is explicitly stopped",
+      "passed": true
+    },
+    {
+      "check": "day table4 before four checks is explicitly stopped",
+      "passed": true
+    },
+    {
+      "check": "historical correct inflation rejected",
+      "passed": true
+    },
+    {
+      "check": "historical cross version rejected",
+      "passed": true
+    },
+    {
+      "check": "unrelated task does not gain feedback compatibility",
+      "passed": true
+    },
+    {
+      "check": "stale original atomic CAS rejected",
+      "passed": true
+    },
+    {
+      "check": "CAS rejected fixture stays byte identical",
+      "passed": true
+    },
+    {
+      "check": "unadmitted helper cannot commit real fixture record",
+      "passed": true
+    },
+    {
+      "check": "admission refusal leaves fixture runtime byte identical",
+      "passed": true
+    }
+  ],
+  "allPassed": true,
+  "grantInteractionChecks": [
+    {
+      "check": "only exact native session grant-other is accepted",
+      "passed": true
+    },
+    {
+      "check": "native grant-other does not permanently block finish",
+      "passed": true
+    },
+    {
+      "check": "grant observation time is fully counted and not free",
+      "passed": true
+    },
+    {
+      "check": "overtime grant does not pay beyond reserved pool",
+      "passed": true
+    },
+    {
+      "check": "unrelated other observation rejected",
+      "passed": true
+    }
+  ],
+  "grantFixtureTimeBasis": "纯函数虚拟UTC观察用于跨300协议验证，无真实课堂或用户未来事实；费用不足仍保存债，未冒核清",
+  "contextCombinationChecks": [
+    {
+      "check": "valid current grant after300 permits new paid begin",
+      "passed": true
+    },
+    {
+      "check": "after300 future budget not invented as incurred",
+      "passed": true
+    },
+    {
+      "check": "after300 legacy remaining mirror unchanged0",
+      "passed": true
+    },
+    {
+      "check": "after300 native pool still charged exact3",
+      "passed": true
+    },
+    {
+      "check": "all four completed paid records survive day2 readback",
+      "passed": true
+    },
+    {
+      "check": "cross300 grant-other record actually settles old pool",
+      "passed": true
+    },
+    {
+      "check": "history grant-other keeps paid feedback valid on day2",
+      "passed": true
+    }
+  ],
+  "virtualClockDisclosure": "仅跨边界begin夹具调用原occupied_remaining_now(runtime,已记录UTC)作为确定性测试时钟，随即恢复；其余原检查/真实钱包/观察/封存原值均未模拟放宽。day2只是纯函数历史读回上下文，不执行真实换日。",
+  "stopAndCloseChecks": [
+    {
+      "check": "unsettled supplement debt is a separate current pending row",
+      "passed": true
+    },
+    {
+      "check": "original close accepts stopped supplement with debt",
+      "passed": true
+    },
+    {
+      "check": "supplement debt carried verbatim in sealed pending",
+      "passed": true
+    },
+    {
+      "check": "debt and actual pending prevent day2 advance",
+      "passed": true
+    },
+    {
+      "check": "active supplement is a separate current pending row",
+      "passed": true
+    },
+    {
+      "check": "fixture runtime restored byte identical",
+      "passed": true
+    }
+  ],
+  "carriedResolutionChecks": [
+    {
+      "check": "deleting debt key cannot clear carried debt",
+      "passed": true
+    },
+    {
+      "check": "exact paid finish resolves carried active snapshot",
+      "passed": true
+    },
+    {
+      "check": "exact added settlement resolves carried debt snapshot",
+      "passed": true
+    },
+    {
+      "check": "carried original snapshots themselves remain unchanged",
+      "passed": true
+    }
+  ],
+  "artifactSHA256": {
+    "候选/第1天原稿补核答可信接线.py": "7a230af276dfd6d53ad9c1ca97a3b14f49d0ddcc00c2c744288ec0301e247ead",
+    "候选/R11日结只读回执.py": "de8e6147b7871814d6e3cd0da16b242b4e3b6dca9b19c62609c4b510da192433",
+    "候选/01-A1历史核答与四稿有价补核.json": "0f1a2e5aff5c08e417075ad389d334f25f32c4e47d55c67d0bc4a91a6b71d16d",
+    "A1历史逐输出核答证据附录.json": "3f7d4cc41b2004059fce865746f0af8b4c7d94fea81244f303f8928a1ccda6cb",
+    "验收/旧稿补核原API夹具核验.py": "3e8c61f4b13add17c7c601a766c0569c6ca6b068de26d98a59ad8ef324d9a923"
+  },
+  "formalRuntimeSHA256": "876d71e5072b60b4252147f12b6ba93e2c893987f482a934c3ef3d88c6855848",
+  "formalRuntimeUnchanged": true
+}

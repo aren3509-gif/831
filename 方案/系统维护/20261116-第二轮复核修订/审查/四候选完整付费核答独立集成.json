@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "完整候选+原API的TEST虚拟UTC集成；无正式课堂/作答/成绩/分钟写入",
+  "timeInjection": "仅原occupied_remaining_now公开observed_at_utc参数；材料门、钱包、稿件、逐输出、CHECK及归档未桩替",
+  "checks": [
+    "四稿未补核时B2由新顺序门明确拦截",
+    "四稿经原钱包实付逐问补核后B2门放行；错漏不被改成全对，旧五稿/旧CHECK不动",
+    "A1历史归档及四稿补核只消五个核答ID：原封存63仍保留，当前回执58",
+    "先完成四稿后300用尽，B2确由时间门拒绝",
+    "当次肯定原话/时间/出处和session绑定授权后，同一真实B2材料门全通过",
+    "300后经原start/observe/finish/freeze实际API收下TEST稿，阶段预算不变、原超额不抹",
+    "真正付费CHECK原begin/observe/finish完成：含精确当次grant-other 0.1分照付，总3分不超阶段预算，330分超额保真",
+    "原逐请求准入、同稿输出覆盖、完成登记及archive_original_assessment均实际执行，不只答案释放",
+    "无精确当次授权匹配的任意other仍拒绝",
+    "纯等待+授权消息无实际核答工作仍拒绝",
+    "缺完整逐输出核答仍拒绝",
+    "真实CHECK阶段超耗仍保normalTimeDebt，不被日继续授权豁免"
+  ],
+  "pendingAfterA1AndFour": 58,
+  "noGrantB2Errors": [
+    "剩余净分钟不足或用时未知，须先明确重排",
+    "第1天续当前上限已用尽，先报告未完；须用户当次明确继续及真实时间证据才放宽"
+  ],
+  "paidCheckActuallyFinished": true,
+  "answerReleaseOnlyIsNotClaimedAsPaidCheck": true,
+  "currentGrantOtherCountedMinutes": 0.1,
+  "paidCheckOccupiedMinutes": 3,
+  "paidCheckWorkMinutes": 2.9,
+  "totalContinuationOccupiedMinutes": 330,
+  "overrunMinutes": 30,
+  "officialFilesUnchanged": true,
+  "candidateHashes": {
+    "R11日结只读回执.py": "de8e6147b7871814d6e3cd0da16b242b4e3b6dca9b19c62609c4b510da192433",
+    "课程日接续可信接线.py": "fd49e51e7f33a293c6f47fe410ceeb021b4f9b8a68365256c0df25b14b4f0327",
+    "第1天原稿补核答可信接线.py": "7a230af276dfd6d53ad9c1ca97a3b14f49d0ddcc00c2c744288ec0301e247ead",
+    "R11条件深化可信接线.py": "ab643ca6f476683d3fe5285be2c49ee29c94c6bc243866a2f13873ecc8573843"
+  }
+}

@@ -1,0 +1,35 @@
+--- 方案/课堂执行/R11条件深化可信接线.py (before)
++++ 方案/课堂执行/R11条件深化可信接线.py (after)
+@@ -146,7 +146,22 @@
+          all(a['toUTC']==b['fromUTC'] for a,b in zip(observations,observations[1:])),'原CHECK真实连续观察缺失')
+     occupied=sum(o['elapsedMinutes'] for o in observations)
+     need(abs(clock['occupiedMinutes']-active['occupiedMinutes']-occupied)<EPS,'原CHECK占用差额不守恒')
+-    need(occupied>0 and all(o['phase'] in ('work','model-wait') for o in observations) and any(o['phase']=='work' and o['elapsedMinutes']>0 for o in observations),'纯等待/短休不能冒实际核答')
++    def paid_phase(observation):
++        if observation.get('phase') in ('work','model-wait'):
++            return True
++        if observation.get('phase')!='other' or runtime.get('day')!=1 or clock.get('continuationSession')!=1:
++            return False
++        # 仅当前续段完整核清的当次继续消息观察；原观察时间照付，不把任意other当核答。
++        rt.user_overtime_grant_minutes(runtime)
++        matches=[grant for grant in runtime.get('continuationOvertimeGrants',[])
++                 if grant.get('observationId')==observation.get('observationId')]
++        return len(matches)==1 and all((
++            matches[0].get('continuationSession')==clock['continuationSession'],
++            matches[0].get('continuationStartedAtUTC')==clock['startedAtUTC'],
++            matches[0].get('previousClosedSHA256')==clock['continuationSourceClosedSHA256'],
++            matches[0].get('grantedAtUTC')==observation.get('toUTC'),
++            matches[0].get('sourceReview')==observation.get('evidence')))
++    need(occupied>0 and all(paid_phase(o) for o in observations) and any(o['phase']=='work' and o['elapsedMinutes']>0 for o in observations),'纯等待/短休或非当次继续观察不能冒实际核答')
+     need(all(r.get('stageId')==sid and r.get('activityId')==active['activityId'] and r.get('materialId') in active['materialIds'] for r in requests),'联合CHECK各请求必须本次已释放材料集合/阶段')
+     need(len({digest(r) for r in requests})==len(requests),'重复核答请求')
+     ids=[o['observationId'] for o in observations]
+@@ -162,7 +177,7 @@
+     new.setdefault('dayTimingEvidence',{})[str(runtime['day'])]=dict(actualLearningMinutes=work,actualOccupiedMinutes=occupied,clockObservationIds=ids,actualAssessmentRequestsSHA256=digest(requests))
+     stage=rt.stage_index(registry)[sid][1]
+     ceiling=stage['minutes']+rt.ordinary_stage_allowance(runtime,sid)
+-    if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+EPS:
++    if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+(rt.user_overtime_grant_minutes(runtime) if runtime.get('day')==1 and clock.get('continuationSession')==1 else 0)+EPS:
+         new.setdefault('normalTimeDebt',[]).append(dict(writeStageId=sid,actualMinutes=occupied,actualEvidence=copy.deepcopy(checkpoint),status='pending-original-check'))
+         return new
+     for req in requests:
