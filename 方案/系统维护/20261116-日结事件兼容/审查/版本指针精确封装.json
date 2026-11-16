@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "patchSHA256": "34d7d9b33e034bb1070b6acc2077eb7f3221bccb0bb53c93ae88e57c3254ce83",
+  "scope": "仅当前版本maintenanceRound.actualCheck指向本批装后核验的单叶精确封装",
+  "reviewedHashes": {
+    "方案/系统维护/20261116-日结事件兼容/候选/01-本批版本指针.json": "34d7d9b33e034bb1070b6acc2077eb7f3221bccb0bb53c93ae88e57c3254ce83"
+  },
+  "methods": [
+    "完整读补丁，确认只有一条set指令及预期精确目标/路径和值，无源码或运行事实改动",
+    "capture清单源码targets为空，baseCommit=当前HEAD0b18198f，正式运行账SHA与capture同为876d71e5"
+  ],
+  "limitations": [
+    "本签单只覆盖该单叶补丁；事件兼容代码沿另一份完整叶补丁69d5ea96及其独审",
+    "不代原一键实际安装、准入和新检出读回，不代Claude复核"
+  ]
+}

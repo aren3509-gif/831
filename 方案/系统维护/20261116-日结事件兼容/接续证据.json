@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "831-r12-maintenance-continuity-v1",
+  "maintenanceRound": "R12",
+  "executionVersion": "831-R11-20261110",
+  "passed": true,
+  "baseCommit": "0b18198f24e1403a99c018d806fe1a1a8ff4c917",
+  "stageName": "日结本日核答事件兼容与真实事实基线",
+  "scope": "只为日结任务调用原事件resolver补齐读取字段，不改登记、教学正文、分钟或任何学习事实。以已可信补登封存的第1天63项原账为本批保真基线；原pending、封存、旧签字及原11项保真标准全部保留，首周未变材料与数值按精确字节复用；第8天及以后内容不修改；本批真实隔离准备证据，真实采用仍待原一键",
+  "evidence": {
+    "adoptedPatches": {
+      "file": "方案/系统维护/20261116-日结事件兼容/采用补丁清单.json",
+      "sha256": "8942e554add24c2b8ea89915725f3b46ba3561d6eb6b548fb02a3b1538fc6810"
+    },
+    "independentReviewSummary": {
+      "file": "方案/系统维护/20261116-日结事件兼容/内容非作者审查汇总.json",
+      "sha256": "a3dd8b7b90329ce118b41d72046425e6a881b5a6898aa48d2ce1ba9bf811ad4e"
+    },
+    "migration": {
+      "file": "方案/系统维护/20261116-日结事件兼容/引用迁移证明.json",
+      "sha256": "c52ce8ae8fefda263a9fab3bfb100f9b9a35b9b926519e4426ba38557465337b"
+    },
+    "preservation": {
+      "file": "方案/系统维护/20261116-日结事件兼容/保真核验.json",
+      "sha256": "2f003c1bcdf3a7094d1a463bfe4e3bcdef6f6672e926e034a2251857d6fa9712"
+    },
+    "fullReadback": {
+      "file": "方案/系统维护/20261116-日结事件兼容/装后核验.json",
+      "sha256": "da10a5e3a901e2b48d08f1fa6ba58cf4880c76ca06f9232b3add4a2d9afa69fb"
+    },
+    "week1Materials": {
+      "file": "方案/系统维护/20261116-日结事件兼容/第一周材料静态核验.json",
+      "sha256": "651683690a10d9d469e1224debba6dad5d9502a7ed9486bcb21984446963a2ce"
+    }
+  }
+}

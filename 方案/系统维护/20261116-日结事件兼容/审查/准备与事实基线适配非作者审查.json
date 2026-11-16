@@ -1,0 +1,50 @@
+{
+  "nonAuthor": true,
+  "passed": true,
+  "errors": [],
+  "reviewer": "GPT独立代理 /root/independent_review/pipeline_review",
+  "acceptanceSHA256": "936ec1a5a74df4c3da7e49dce89b287bc4df7f0b544a3392d31dceae1f620012",
+  "scope": "新批准备脚本的窄事件维护与真实事实基线适配、仅manifest凭据及生成器；原11项保真函数和旧runner/旧ZIP不变。未签最终bundle，未执行正式arm/admit。非Claude复核。",
+  "reviewedHashes": {
+    "方案/系统维护/20261116-日结事件兼容/准备验收输入.py": "8cc1b0c680bfb7eb6517ce60ec463868649de68530afa53db0602275feeee4fb",
+    "方案/系统维护/20261116-日结事件兼容/工具/原验收事实基线适配.py": "936ec1a5a74df4c3da7e49dce89b287bc4df7f0b544a3392d31dceae1f620012",
+    "方案/系统维护/20261116-日结事件兼容/生成事实基线.py": "5817fcc4bb901d9c71ed0e463888fd328377723a456c76b8a9715b1bf7939b5a",
+    "方案/系统维护/20261116-日结事件兼容/真实事实基线保真证明.json": "10cbf02834a50c366e34c01b8859369a4b5251628f204012ccd434e2bd6e43c5",
+    "方案/系统维护/20261116-日结事件兼容/证据原件/本批真实事实基线.zip": "4afe4bed9b62d8c62b921fb74b78fe96d6a0cbeb5a2020d48a2eae1f91953ddf"
+  },
+  "checks": {
+    "原11项保真完整函数未修改且独立实跑全真": true,
+    "新ZIP只有manifest不含旧候选或恢复payload": true,
+    "新运行账基线876d与两可信事务链和单列原件绑定": true,
+    "旧时钟旧阶段旧attempt及全部其他顶层事实逐项保留": true,
+    "坏ZIP及坏原账原件被拒绝": true,
+    "原runner收紧模板实测仍拒无句号套话且全局恢复": true,
+    "原runner原验收器旧ZIP原件不改": true,
+    "prepare先核精确适配器及非作者签才导入": true,
+    "新临时与最终historyKey独立不冒旧历史": true,
+    "原arm_CAS_路径_完整overlay签名_回滚_AST逐字不变": true,
+    "首周证明36个非控制输入精确相同可复用且旧运行H0标历史": true
+  },
+  "prepareFunctionASTChangedOnly": [
+    "capture",
+    "prepare"
+  ],
+  "reusedWeek1Static": {
+    "file": "方案/系统维护/20261116-首周复核修订/第一周材料静态核验.json",
+    "sha256": "651683690a10d9d469e1224debba6dad5d9502a7ed9486bcb21984446963a2ce",
+    "unchangedInputs": 36,
+    "excludedHistoricalControlKeys": [
+      "831-base-manifest.json",
+      "方案/课堂执行/R5当前升级准入.json",
+      "方案/课堂执行/正式课堂运行证据R5.json"
+    ]
+  },
+  "independentTestRef": {
+    "file": "方案/系统维护/20261116-日结事件兼容/审查/事实基线适配独立实跑.json",
+    "sha256": "b97ca9ecaab68fc69e184c0c3740add9bb4a82981861dee53dbf12f6d11eadd4"
+  },
+  "productionArmExecuted": false,
+  "productionAdmissionExecuted": false,
+  "finalBundleReviewRequired": true,
+  "limit": "原快照旧期望的失败仍原样保留；新基线只证明本批静态施工不改已真实封存事实，不授新学习结果、开课或恢复。最终bundle及当前回放、原一键实际链另审另验。"
+}

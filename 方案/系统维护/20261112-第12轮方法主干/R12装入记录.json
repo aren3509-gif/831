@@ -17520,6 +17520,485 @@
           }
         }
       }
+    },
+    {
+      "stage": "日结本日核答事件兼容与真实事实基线",
+      "baseCommit": "0b18198f24e1403a99c018d806fe1a1a8ff4c917",
+      "at": "2026-11-16T08:15:13+08:00",
+      "note": "本批实际隔离准备静态after；最终真实根采用须原一键回执与远端读回",
+      "patches": [
+        "方案/系统维护/20261116-日结事件兼容/采用补丁清单.json"
+      ],
+      "files": {
+        "当前版本.json": {
+          "before": {
+            "sha256": "bac3e626c349886a12a259b1b9efae4c370633d74dd4aff6746cb919202e657d",
+            "bytes": 3708
+          },
+          "after": {
+            "sha256": "efe8c5272c345786be50a49614ab4f37134eb51e49b89749a8f08ae8e5bb887c",
+            "bytes": 3708
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/README.md": {
+          "before": null,
+          "after": {
+            "sha256": "19637a44a71f44de1a976e29eb7bb5b40d1a800456ffc47c55414f677310cefe",
+            "bytes": 684
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/事实基线适配机械核验.json": {
+          "before": {
+            "sha256": "f36590147b349077e881f0bb689095ac78de33341554251d4de5ed19588780aa",
+            "bytes": 4402
+          },
+          "after": {
+            "sha256": "f36590147b349077e881f0bb689095ac78de33341554251d4de5ed19588780aa",
+            "bytes": 4402
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/保真核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "2f003c1bcdf3a7094d1a463bfe4e3bcdef6f6672e926e034a2251857d6fa9712",
+            "bytes": 2433
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/01-本批版本指针.json": {
+          "before": {
+            "sha256": "34d7d9b33e034bb1070b6acc2077eb7f3221bccb0bb53c93ae88e57c3254ce83",
+            "bytes": 329
+          },
+          "after": {
+            "sha256": "34d7d9b33e034bb1070b6acc2077eb7f3221bccb0bb53c93ae88e57c3254ce83",
+            "bytes": 329
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/R11日结只读回执.py": {
+          "before": {
+            "sha256": "d98d9b1a375a374726714dae24993af52c36576dd9dd2554e6ca439e3650d9a9",
+            "bytes": 20748
+          },
+          "after": {
+            "sha256": "d98d9b1a375a374726714dae24993af52c36576dd9dd2554e6ca439e3650d9a9",
+            "bytes": 20748
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/before-after.diff": {
+          "before": {
+            "sha256": "e077713ecebdff89fdc8712b1b6f2f2aaaf411c518dd129aa76a9a588c6aa3a5",
+            "bytes": 3812
+          },
+          "after": {
+            "sha256": "e077713ecebdff89fdc8712b1b6f2f2aaaf411c518dd129aa76a9a588c6aa3a5",
+            "bytes": 3812
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/原R12代码写入封装.json": {
+          "before": {
+            "sha256": "10f2cc3a612dca1a165fca8f1c9dd434ed34b615051020c6bb1b159e01ebff9b",
+            "bytes": 21689
+          },
+          "after": {
+            "sha256": "10f2cc3a612dca1a165fca8f1c9dd434ed34b615051020c6bb1b159e01ebff9b",
+            "bytes": 21689
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/完整叶补丁.json": {
+          "before": {
+            "sha256": "69d5ea96d90c00675981baf14971020950b26c6d2e1f2c340dadf32211b92f1d",
+            "bytes": 40470
+          },
+          "after": {
+            "sha256": "69d5ea96d90c00675981baf14971020950b26c6d2e1f2c340dadf32211b92f1d",
+            "bytes": 40470
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/改前R11日结只读回执.py": {
+          "before": {
+            "sha256": "091e4f30cad07439075e0410933c1ea9f54b0a12d61d3d52fb972f5dc7fe9025",
+            "bytes": 18671
+          },
+          "after": {
+            "sha256": "091e4f30cad07439075e0410933c1ea9f54b0a12d61d3d52fb972f5dc7fe9025",
+            "bytes": 18671
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/候选/精确静态候选清单.json": {
+          "before": {
+            "sha256": "e1278fba5999cb5fc4ad07c22de678f07d750f7e110316405ffc141c0642e02d",
+            "bytes": 252
+          },
+          "after": {
+            "sha256": "e1278fba5999cb5fc4ad07c22de678f07d750f7e110316405ffc141c0642e02d",
+            "bytes": 252
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/内容非作者审查汇总.json": {
+          "before": null,
+          "after": {
+            "sha256": "a3dd8b7b90329ce118b41d72046425e6a881b5a6898aa48d2ce1ba9bf811ad4e",
+            "bytes": 965
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/准备验收输入.py": {
+          "before": {
+            "sha256": "8cc1b0c680bfb7eb6517ce60ec463868649de68530afa53db0602275feeee4fb",
+            "bytes": 22339
+          },
+          "after": {
+            "sha256": "8cc1b0c680bfb7eb6517ce60ec463868649de68530afa53db0602275feeee4fb",
+            "bytes": 22339
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/事实基线适配独立实跑.json": {
+          "before": {
+            "sha256": "b97ca9ecaab68fc69e184c0c3740add9bb4a82981861dee53dbf12f6d11eadd4",
+            "bytes": 833
+          },
+          "after": {
+            "sha256": "b97ca9ecaab68fc69e184c0c3740add9bb4a82981861dee53dbf12f6d11eadd4",
+            "bytes": 833
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/准备与事实基线适配非作者审查.json": {
+          "before": {
+            "sha256": "b0bc210804f7384e8d6628e139d9c0ebae515f5c3eb77224baa235371292c9be",
+            "bytes": 3090
+          },
+          "after": {
+            "sha256": "b0bc210804f7384e8d6628e139d9c0ebae515f5c3eb77224baa235371292c9be",
+            "bytes": 3090
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/原R12代码封装非作者审查.json": {
+          "before": {
+            "sha256": "b1f225cf80f1381d79d5c62cd80560402208c78b49ba6db07bdda22d816cd186",
+            "bytes": 1012
+          },
+          "after": {
+            "sha256": "b1f225cf80f1381d79d5c62cd80560402208c78b49ba6db07bdda22d816cd186",
+            "bytes": 1012
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/最终发布字段清单.json": {
+          "before": null,
+          "after": {
+            "sha256": "4d673ae3fab0bad62025cc63066d7dfa9250c3ca20104da9f1da9f73b224833f",
+            "bytes": 7605301
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/本日核答事件兼容非作者审查.json": {
+          "before": {
+            "sha256": "ac8d658c8109261dc52a926858c58b1573f27c3b5faf0d9ceecc2a5ada565596",
+            "bytes": 2833
+          },
+          "after": {
+            "sha256": "ac8d658c8109261dc52a926858c58b1573f27c3b5faf0d9ceecc2a5ada565596",
+            "bytes": 2833
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/版本指针精确封装.json": {
+          "before": {
+            "sha256": "fe79b3b571de5501bee782bd942008d095a7f85db544ed635ca89512ebe46d05",
+            "bytes": 900
+          },
+          "after": {
+            "sha256": "fe79b3b571de5501bee782bd942008d095a7f85db544ed635ca89512ebe46d05",
+            "bytes": 900
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/独立本日事件核验.json": {
+          "before": {
+            "sha256": "b14b50b3c8645fb11a45fb67cba1147f184ca7eef2b400c3a6310a4d3a8540b9",
+            "bytes": 533
+          },
+          "after": {
+            "sha256": "b14b50b3c8645fb11a45fb67cba1147f184ca7eef2b400c3a6310a4d3a8540b9",
+            "bytes": 533
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/审查/独立本日事件核验.py": {
+          "before": {
+            "sha256": "6dc0d3f7ae4374579dda3ed5ca858e6815df4164d8e42e61dee584b363dc1866",
+            "bytes": 5259
+          },
+          "after": {
+            "sha256": "6dc0d3f7ae4374579dda3ed5ca858e6815df4164d8e42e61dee584b363dc1866",
+            "bytes": 5259
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/封签说明.json": {
+          "before": null,
+          "after": {
+            "sha256": "d3a0d95ac0bfd225418b50aca23a843cef6b162eb5e0941e9b19b5ffd8705848",
+            "bytes": 54784
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/工具/原验收事实基线适配.py": {
+          "before": {
+            "sha256": "936ec1a5a74df4c3da7e49dce89b287bc4df7f0b544a3392d31dceae1f620012",
+            "bytes": 2812
+          },
+          "after": {
+            "sha256": "936ec1a5a74df4c3da7e49dce89b287bc4df7f0b544a3392d31dceae1f620012",
+            "bytes": 2812
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/引用迁移证明.json": {
+          "before": null,
+          "after": {
+            "sha256": "c52ce8ae8fefda263a9fab3bfb100f9b9a35b9b926519e4426ba38557465337b",
+            "bytes": 464
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/接续证据.json": {
+          "before": null,
+          "after": {
+            "sha256": "3ab6eb6e4ff80aa519df08455a97214b221f6c040caecba348332b76f7abbb99",
+            "bytes": 1943
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/改前回放.json": {
+          "before": null,
+          "after": {
+            "sha256": "eed3ecf5339320dc66d927587d3892f76f79a82204e103360bed3552616b330a",
+            "bytes": 1827857
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/数值逐字段审查.json": {
+          "before": {
+            "sha256": "3ef1423a8d2a6d19acd53e923aeee7acdb55cb680a6fdfc0a16e2c8dc8cbdfed",
+            "bytes": 460950
+          },
+          "after": {
+            "sha256": "3ef1423a8d2a6d19acd53e923aeee7acdb55cb680a6fdfc0a16e2c8dc8cbdfed",
+            "bytes": 460950
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/生成事实基线.py": {
+          "before": {
+            "sha256": "5817fcc4bb901d9c71ed0e463888fd328377723a456c76b8a9715b1bf7939b5a",
+            "bytes": 5838
+          },
+          "after": {
+            "sha256": "5817fcc4bb901d9c71ed0e463888fd328377723a456c76b8a9715b1bf7939b5a",
+            "bytes": 5838
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/真实事实基线保真证明.json": {
+          "before": {
+            "sha256": "10cbf02834a50c366e34c01b8859369a4b5251628f204012ccd434e2bd6e43c5",
+            "bytes": 1648
+          },
+          "after": {
+            "sha256": "10cbf02834a50c366e34c01b8859369a4b5251628f204012ccd434e2bd6e43c5",
+            "bytes": 1648
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/第一周材料静态核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "651683690a10d9d469e1224debba6dad5d9502a7ed9486bcb21984446963a2ce",
+            "bytes": 1084253
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/装后核验.json": {
+          "before": null,
+          "after": {
+            "sha256": "da10a5e3a901e2b48d08f1fa6ba58cf4880c76ca06f9232b3add4a2d9afa69fb",
+            "bytes": 1447
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/装配输入清单.json": {
+          "before": {
+            "sha256": "bf2c68a732cf7729759e3f1c7e75166b2c85d929dc34fd5566509d863c517be1",
+            "bytes": 6251
+          },
+          "after": {
+            "sha256": "bf2c68a732cf7729759e3f1c7e75166b2c85d929dc34fd5566509d863c517be1",
+            "bytes": 6251
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/五份原稿正式补登回执.json": {
+          "before": {
+            "sha256": "d990529ed62c80288c1dc76de6b0b02341b0426ac1d121c838beb2f026d51889",
+            "bytes": 2296
+          },
+          "after": {
+            "sha256": "d990529ed62c80288c1dc76de6b0b02341b0426ac1d121c838beb2f026d51889",
+            "bytes": 2296
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/完整引用位置.json": {
+          "before": null,
+          "after": {
+            "sha256": "72df0a1e060d059e1a9bf98d29d9114a240b07cc11a836db138c454041f0c2e7",
+            "bytes": 34
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/引用HEAD.json": {
+          "before": null,
+          "after": {
+            "sha256": "fe72f7cf2050a00a838d027c6ab99db322d8660c0ab054376954006fed639d53",
+            "bytes": 72
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/引用当前.json": {
+          "before": null,
+          "after": {
+            "sha256": "c361fa3baf261441cd232fcee204680d7dfd37d6fab661d7fd841500c3abfeee",
+            "bytes": 76
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/本批原始封存运行账.json": {
+          "before": {
+            "sha256": "876d71e5072b60b4252147f12b6ba93e2c893987f482a934c3ef3d88c6855848",
+            "bytes": 112141
+          },
+          "after": {
+            "sha256": "876d71e5072b60b4252147f12b6ba93e2c893987f482a934c3ef3d88c6855848",
+            "bytes": 112141
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/本批真实事实基线.zip": {
+          "before": {
+            "sha256": "4afe4bed9b62d8c62b921fb74b78fe96d6a0cbeb5a2020d48a2eae1f91953ddf",
+            "bytes": 744
+          },
+          "after": {
+            "sha256": "4afe4bed9b62d8c62b921fb74b78fe96d6a0cbeb5a2020d48a2eae1f91953ddf",
+            "bytes": 744
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/第1天真实封存回执.json": {
+          "before": {
+            "sha256": "a5e24f336af8fe3b699d3dab1155889e8bd03e244357426b60c8bbc35659db0c",
+            "bytes": 702
+          },
+          "after": {
+            "sha256": "a5e24f336af8fe3b699d3dab1155889e8bd03e244357426b60c8bbc35659db0c",
+            "bytes": 702
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/继续准备原驱动.py": {
+          "before": {
+            "sha256": "968b446b45239cd2f87e77cb66b2199a96a9fef0c9521a7a9482fc7e662da437",
+            "bytes": 2062
+          },
+          "after": {
+            "sha256": "968b446b45239cd2f87e77cb66b2199a96a9fef0c9521a7a9482fc7e662da437",
+            "bytes": 2062
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/首次代码封装格式失败.stderr.txt": {
+          "before": {
+            "sha256": "37b3f35bde156ff57da004fba06e62a5b357eaa92e08d0e1512d76e27a25d8ad",
+            "bytes": 481
+          },
+          "after": {
+            "sha256": "37b3f35bde156ff57da004fba06e62a5b357eaa92e08d0e1512d76e27a25d8ad",
+            "bytes": 481
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/证据原件/首次代码封装格式失败.stdout.txt": {
+          "before": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "after": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/采用补丁清单.json": {
+          "before": null,
+          "after": {
+            "sha256": "8942e554add24c2b8ea89915725f3b46ba3561d6eb6b548fb02a3b1538fc6810",
+            "bytes": 892
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/非除法逐项审查.json": {
+          "before": {
+            "sha256": "b97c01c33a6247f275c8d4bb5bb1ed717d7eadb3d9b73d4e84addd2bd37709b5",
+            "bytes": 262208
+          },
+          "after": {
+            "sha256": "b97c01c33a6247f275c8d4bb5bb1ed717d7eadb3d9b73d4e84addd2bd37709b5",
+            "bytes": 262208
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/验收/事实基线适配原始核验.json": {
+          "before": {
+            "sha256": "877d2abfb5734776ce30777553646f845b5985be7ebdf54a986e0b053d587e8b",
+            "bytes": 5427
+          },
+          "after": {
+            "sha256": "877d2abfb5734776ce30777553646f845b5985be7ebdf54a986e0b053d587e8b",
+            "bytes": 5427
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/验收/事实基线适配原始核验.stderr.txt": {
+          "before": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "after": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/验收/最终封存与简报核验.py": {
+          "before": {
+            "sha256": "c3ab7f0c3e5499c74c9dfe9b3efdc073a90665b3d893934b577b73e16ef40e2a",
+            "bytes": 7081
+          },
+          "after": {
+            "sha256": "c3ab7f0c3e5499c74c9dfe9b3efdc073a90665b3d893934b577b73e16ef40e2a",
+            "bytes": 7081
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/验收/本日核答事件单元核验.json": {
+          "before": {
+            "sha256": "a05015523aac5f85988e3c70be5b42da858c2508720bffd4a0a4498aef69dfaa",
+            "bytes": 935
+          },
+          "after": {
+            "sha256": "a05015523aac5f85988e3c70be5b42da858c2508720bffd4a0a4498aef69dfaa",
+            "bytes": 935
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/验收/本日核答事件单元核验.py": {
+          "before": {
+            "sha256": "250c4fc58a9547a4dc61f91c2149ee2b50945ca54c8af797af843f42bb42b94f",
+            "bytes": 9197
+          },
+          "after": {
+            "sha256": "250c4fc58a9547a4dc61f91c2149ee2b50945ca54c8af797af843f42bb42b94f",
+            "bytes": 9197
+          }
+        },
+        "方案/系统维护/20261116-日结事件兼容/验收/核验事实基线适配.py": {
+          "before": {
+            "sha256": "1c9e1fb98263aab30cdd7d945639bd861118749daafd7cb4c5aaa08e9c10e196",
+            "bytes": 2198
+          },
+          "after": {
+            "sha256": "1c9e1fb98263aab30cdd7d945639bd861118749daafd7cb4c5aaa08e9c10e196",
+            "bytes": 2198
+          }
+        },
+        "方案/课堂执行/R11日结只读回执.py": {
+          "before": {
+            "sha256": "091e4f30cad07439075e0410933c1ea9f54b0a12d61d3d52fb972f5dc7fe9025",
+            "bytes": 18671
+          },
+          "after": {
+            "sha256": "d98d9b1a375a374726714dae24993af52c36576dd9dd2554e6ca439e3650d9a9",
+            "bytes": 20748
+          }
+        }
+      }
     }
   ]
 }

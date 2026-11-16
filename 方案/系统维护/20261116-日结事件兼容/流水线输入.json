@@ -1,0 +1,76 @@
+{
+  "schema": "831-r13-reviewed-edit-bundle-v1",
+  "baseCommit": "0b18198f24e1403a99c018d806fe1a1a8ff4c917",
+  "actor": "GPT",
+  "tools": {
+    "r12": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    "reference": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    "extractor": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    "continuity": {
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    "phone": {
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    "sync": {
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    "acceptance": {
+      "file": "方案/系统维护/20261116-日结事件兼容/工具/原验收事实基线适配.py",
+      "sha256": "936ec1a5a74df4c3da7e49dce89b287bc4df7f0b544a3392d31dceae1f620012"
+    }
+  },
+  "patches": [
+    {
+      "file": "方案/系统维护/20261116-日结事件兼容/候选/01-本批版本指针.json",
+      "sha256": "34d7d9b33e034bb1070b6acc2077eb7f3221bccb0bb53c93ae88e57c3254ce83"
+    },
+    {
+      "file": "方案/系统维护/20261116-日结事件兼容/候选/原R12代码写入封装.json",
+      "sha256": "10f2cc3a612dca1a165fca8f1c9dd434ed34b615051020c6bb1b159e01ebff9b"
+    }
+  ],
+  "propagate": [],
+  "admitSpec": {
+    "file": "方案/系统维护/20261116-日结事件兼容/封签说明.json",
+    "sha256": "d3a0d95ac0bfd225418b50aca23a843cef6b162eb5e0941e9b19b5ffd8705848"
+  },
+  "baseline": {
+    "file": "方案/系统维护/20261116-日结事件兼容/改前回放.json",
+    "sha256": "eed3ecf5339320dc66d927587d3892f76f79a82204e103360bed3552616b330a"
+  },
+  "numericReview": {
+    "file": "方案/系统维护/20261116-日结事件兼容/数值逐字段审查.json",
+    "sha256": "3ef1423a8d2a6d19acd53e923aeee7acdb55cb680a6fdfc0a16e2c8dc8cbdfed"
+  },
+  "slashReview": {
+    "file": "方案/系统维护/20261116-日结事件兼容/非除法逐项审查.json",
+    "sha256": "b97c01c33a6247f275c8d4bb5bb1ed717d7eadb3d9b73d4e84addd2bd37709b5"
+  },
+  "publishPaths": [
+    "831-base-manifest.json",
+    "当前版本.json",
+    "手机删除记录.json",
+    "方案/课堂执行/R11日结只读回执.py",
+    "方案/课堂执行/R5当前升级准入.json"
+  ],
+  "preconditions": {
+    "831-base-manifest.json": "a18c5c9dfc50e0341aeff47ceccd7a10084ad787a0e96be3de3b2afa4ee102f5",
+    "当前版本.json": "bac3e626c349886a12a259b1b9efae4c370633d74dd4aff6746cb919202e657d",
+    "手机删除记录.json": "599ec12ef48a29120adeadcaa87f019e5c302f08936f4929418330ff9a3c9d70",
+    "方案/课堂执行/R11日结只读回执.py": "091e4f30cad07439075e0410933c1ea9f54b0a12d61d3d52fb972f5dc7fe9025",
+    "方案/课堂执行/R5当前升级准入.json": "1ce726d5bda79bd08c7dbc4a576d4456d2feab4d95b7311a72dc8ee986373a40"
+  }
+}

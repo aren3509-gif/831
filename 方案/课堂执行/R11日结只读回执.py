@@ -75,6 +75,46 @@ def task_feedback_issues(registry, runtime, task, api, multigoals):
         return ['原核答引用或完整性未核清：' + str(exc)]
 
 
+
+def resolve_day_feedback_tasks(registry, runtime, api):
+    """只读派生本日核答事件；沿原解析器选准确稿键，不回写登记或事实。"""
+    tasks = {t['taskId']: copy.deepcopy(t) for t in registry['learningTasks']}
+    current, issues = set(), {}
+    day = runtime.get('day')
+    day_stage_tasks = {tid for activity in registry['activities'] if activity.get('day') == day
+                       for stage in activity.get('stages', []) for tid in stage.get('learningTaskIds', [])}
+    for key, task in list(tasks.items()):
+        events = task.get('executionEvents')
+        if events:
+            matches = [event for event in events
+                       if event.get('plannedCheckDay', event.get('plannedDay')) == day]
+            if not matches:
+                if task.get('plannedDay') == day or key in day_stage_tasks:
+                    current.add(key)
+                    issues[key] = ['本日核答执行事件缺失，须核原登记；不将缺事件当完成']
+                continue
+            current.add(key)
+            if len(matches) != 1:
+                issues[key] = ['本日核答执行事件不唯一，须核原登记；不任取其他日旧稿']
+                continue
+            stage_id = matches[0].get('checkStageId')
+        else:
+            if task.get('plannedDay') != day and key not in day_stage_tasks:
+                continue
+            current.add(key)
+            stage_id = task.get('checkStageId')
+        if api is None:
+            # 无原可信解析器时仍保欠项，不把派生位置当已完成。
+            continue
+        try:
+            require(stage_id, '本日事件缺准确核答阶段')
+            tasks[key] = api['resolve_learning_task_event'](
+                registry, runtime, key, stage_id=stage_id)
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            issues[key] = ['本日原核答事件未核清：' + str(exc)]
+    return tasks, current, issues
+
+
 def build(registry, runtime, source_hashes, api=None):
     """纯函数；保留缺失与未知，不以计划或冻结代替实际执行/正确。"""
     result = dict(version=1, readOnly=True, runtimeDigest=digest(runtime),
@@ -90,13 +130,14 @@ def build(registry, runtime, source_hashes, api=None):
     require(clock and runtime.get('timeBasis') == 'occupied-wall-clock-v1', '缺真实占用时钟')
     require(not clock.get('closed'), '本日已封存')
     stages = {s['stageId']: (a, s) for a in registry['activities'] for s in a['stages']}
-    tasks = {t['taskId']: t for t in registry['learningTasks']}
+    tasks, day_task_ids, event_issues = resolve_day_feedback_tasks(registry, runtime, api)
     multigoals = api['current_multigoal_specs'](registry) if api else {}
     feedback_issues = {}
 
     def feedback(key):
         if key not in feedback_issues:
-            feedback_issues[key] = task_feedback_issues(registry, runtime, tasks[key], api, multigoals)
+            feedback_issues[key] = (event_issues[key] if key in event_issues else
+                task_feedback_issues(registry, runtime, tasks[key], api, multigoals))
         return feedback_issues[key]
     pending, recorded, draft_refs, assessment_refs = [], [], [], []
     pending_ids = set()
@@ -116,7 +157,7 @@ def build(registry, runtime, source_hashes, api=None):
         else:
             add('STAGE:' + sid, 'unconfirmed-stage', sid, '未见本目标完整执行证据；未答不记错误')
     for key, task in tasks.items():
-        if task.get('plannedDay') != day:
+        if key not in day_task_ids:
             continue
         issues = feedback(key)
         if issues:

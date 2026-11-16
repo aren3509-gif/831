@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "patchSHA256": "10f2cc3a612dca1a165fca8f1c9dd434ed34b615051020c6bb1b159e01ebff9b",
+  "scope": "原R12标准单write封装：恰为已审d98d9b1a候选源，不增加内容改动",
+  "reviewedHashes": {
+    "方案/系统维护/20261116-日结事件兼容/候选/原R12代码写入封装.json": "10f2cc3a612dca1a165fca8f1c9dd434ed34b615051020c6bb1b159e01ebff9b"
+  },
+  "methods": [
+    "完整解析标准ops schema，仅1op write+overwrite=true且唯一目标R11日结只读回执.py",
+    "content UTF8逐字等于既有已审候选d98d9b1a，已有非作者源审通过且精确SHA匹配",
+    "基准提交0b18198f旧目标SHA091e4f30符合作者before，未改运行事实"
+  ],
+  "limitations": [
+    "自定完整叶补丁缺ops的首次apply失败须保原件；本签单不把该失败改成通过",
+    "只覆盖机械标准封装，源码实审沿本日核答事件兼容非作者审查；仍须原一键实际执行、新检出读回"
+  ]
+}
