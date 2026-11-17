@@ -19,12 +19,14 @@ def check(r, sid):
     x=copy.deepcopy(r); x['upgradeFullyAdmitted']=True
     return api['check_request'](reg,x,req(sid))
 def ts(minutes_ago): return (datetime.now(timezone.utc)-timedelta(minutes=minutes_ago)).strftime('%Y-%m-%dT%H:%M:%SZ')
-def open_session(r, msg, at):
+def open_review(r, msg, at, ref=None, evidence=None, msg_at=None):
     c=r['occupiedClock']
-    review=dict(sourceConfigSHA256=reg.get('sourceConfigSHA256'),previousClosedSHA256=c['closedSHA256'],
-        pendingWorkCarried=c['closeEvidence']['pendingWork'],sourceUserMessage=msg,liveMessageRef='测试-'+at,
-        actualContinuationOpeningEvidence={'测试':True,'at':at},remainingScheduleReview={'测试':True})
-    return api['continue_occupied_course_day'](reg,r,at,review)
+    return dict(sourceConfigSHA256=reg.get('sourceConfigSHA256'),previousClosedSHA256=c['closedSHA256'],
+        pendingWorkCarried=c['closeEvidence']['pendingWork'],sourceUserMessage=msg,liveMessageRef=ref or '测试-'+at,
+        userMessageAtUTC=msg_at or at,
+        actualContinuationOpeningEvidence=evidence or {'测试':True,'at':at},remainingScheduleReview={'测试':True})
+def open_session(r, msg, at, **kw):
+    return api['continue_occupied_course_day'](reg,r,at,open_review(r,msg,at,**kw))
 results=[]
 def T(name, ok, detail=''):
     results.append((name, bool(ok))); print(('通过 ' if ok else '失败 ')+name, detail)
@@ -145,6 +147,50 @@ if first:
     finally:
         api['check_request']=outer
 e=check(s1,'R5-FIRST:B3#TEACH'); T('17b 正常闸门下补核前B3讲解被拒', bool(e), e[:1])
+
+# ===== 第3版（GPT第2版审查发现的2项）=====
+def rejected(fn):
+    try: fn(); return False, ''
+    except Exception as ex: return True, str(ex)[:70]
+ok18,m=rejected(lambda: rec(reg, d1, ts(36.5), dreq('R5-FIRST:A1#TEACH','测试-发A1讲解')))
+T('18 同一发送消息推迟登记时刻也不能再登记', ok18, m)
+ok18b,m=rejected(lambda: rec(reg, d1, ts(36.5), dict(dreq('R5-FIRST:A1#TEACH','测试-发A1讲解'), actualDeliveryEvidence={'测试':'换说法'})))
+T('18b 同一消息换发送依据也不能再登记', ok18b, m)
+api['check_request']=lambda R,X,Q: []
+try:
+    f1=rec(reg, s1, ts(35), dreq('R5-FIRST:B3#TEACH','测试-首讲B3'))
+    ok18c,m=rejected(lambda: rec(reg, f1, ts(34), dreq('R5-FIRST:B3#TEACH','测试-首讲B3')))
+finally:
+    api['check_request']=outer
+T('18c 首次讲完的同一消息不能再记为复习', ok18c, m)
+prev=g1c['occupiedContinuationHistory']['1'][-1]['continuationOpeningReview']
+ok19,m=rejected(lambda: api['continue_occupied_course_day'](reg,g1c,ts(10),dict(open_review(g1c,'开始今天的课',ts(10)),liveMessageRef=prev['liveMessageRef'],actualContinuationOpeningEvidence=prev['actualContinuationOpeningEvidence'],userMessageAtUTC=prev['userMessageAtUTC'])))
+T('19 沿用首段口令出处、开场证据和时间不能开第2续段', ok19, m)
+ok19b,m=rejected(lambda: open_session(g1c,'开始今天的课',ts(10),ref=prev['liveMessageRef']))
+T('19b 只沿用首段消息出处也不能开', ok19b, m)
+ok19c,m=rejected(lambda: open_session(g1c,'开始今天的课',ts(10),evidence=prev['actualContinuationOpeningEvidence']))
+T('19c 只沿用首段开场证据也不能开', ok19c, m)
+ok19d,m=rejected(lambda: open_session(g1c,'开始今天的课',ts(10),msg_at=ts(26)))
+T('19d 口令时间早于上一段结束不能开', ok19d, m)
+ok19e,m=rejected(lambda: api['continue_occupied_course_day'](reg,g1c,ts(10),{k:v for k,v in open_review(g1c,'开始今天的课',ts(10)).items() if k!='userMessageAtUTC'}))
+T('19e 缺口令时间不能开', ok19e, m)
+ok19f,m=rejected(lambda: open_session(g1c,'开始今天的课',ts(10),ref='测试-继续'))
+T('19f 用续时消息出处冒充开课口令不能开', ok19f, m)
+
+# 20 第2续段打开后，第1续段补核里的续时观察仍按第1段自己的历史与授权核
+if ok:
+    src=g2['occupiedContinuationHistory']['1'][1]['clock']
+    gobs=[o for o in src['observations'] if o.get('phase')=='other']
+    try:
+        view=fb.historical_clock_view(g2, src)
+        T('20 前段补核的续时观察在第2续段仍可核', len(gobs)==1 and fb.feedback_phase_allowed(api, view, gobs[0]) is True and view['occupiedContinuationHistory']['1']==g2['occupiedContinuationHistory']['1'][:1])
+    except Exception as ex:
+        T('20 前段补核的续时观察在第2续段仍可核', False, str(ex)[:100])
+    old_view=copy.deepcopy(g2); old_view['occupiedClock']=copy.deepcopy(src)
+    bad,m=rejected(lambda: fb.feedback_phase_allowed(api, old_view, gobs[0]))
+    T('20b 对照：不截历史的旧投影会报错（即本次修的问题）', bad, m)
+    cur=fb.historical_clock_view(g2, g2['occupiedClock'])
+    T('20c 当前续段的投影与运行账一致', cur['occupiedContinuationHistory']==g2['occupiedContinuationHistory'] and cur['continuationOvertimeGrants']==g2['continuationOvertimeGrants'])
 # real runtime untouched
 T('运行账原对象未被修改', hashlib.sha256(json.dumps(run,sort_keys=True,ensure_ascii=False).encode()).hexdigest()==orig_sha)
 print(json.dumps({'passed':all(ok for _,ok in results),'results':results},ensure_ascii=False))
