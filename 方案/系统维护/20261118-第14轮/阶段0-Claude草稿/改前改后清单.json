@@ -1,21 +1,24 @@
 {
- "baseCommit": "daf663fa2047c5d5b31083667495c500877d32d4",
+ "version": 2,
+ "baseCommit": "32c948236e8fc2a4bb1c276cd1d254d8645d885e",
  "patchFile": "方案/系统维护/20261118-第14轮/阶段0-Claude草稿/草稿补丁-R12格式.json",
- "patchSHA256": "6618a5051f142ea55a51c0bc13311c73e965e20743cea434b80f19eff546c9dc",
+ "patchSHA256": "5c76eb88abcedfa8e339a4bd0161ae1cc19b382656269c82279a2c677e676993",
+ "supersedesPatchSHA256": "6618a5051f142ea55a51c0bc13311c73e965e20743cea434b80f19eff546c9dc",
+ "note": "改前SHA为baseCommit中的当前版本（交接状态.md含“第14轮阶段0待装”说明，安装时被整体替换）。",
  "files": {
   "交接状态.md": {
    "beforeSHA256": "379143ec7f640be062b264c5ab89f16adb793746d9d0a5284454da10ccc351a8",
    "beforeBytes": 2420,
-   "afterSHA256": "c00faaffb0ab1faa9ed23b9f200580d8e8cf935e1914afff5ccaf6dfa2567690",
-   "afterBytes": 4512,
+   "afterSHA256": "5001a817477749ab6ebffa9b902bf7e8c2e7885b410293c30ae29a6101ca7905",
+   "afterBytes": 5330,
    "inBaseManifest": false,
    "inApprovedSourceHashes": false
   },
   "协作入口.md": {
    "beforeSHA256": "31d41428d3363902b34a141b084fe290a45801ee69a67de63c6277ccbe912e8a",
    "beforeBytes": 19829,
-   "afterSHA256": "0f15c698fa26ab22a282c3eb47cad60bcc65d3468cc4c951899984bf20642325",
-   "afterBytes": 19922,
+   "afterSHA256": "587c84d05426175f83d6f3752bbe4ba8e05b350533fceada1a8bd5d7c7a07ecc",
+   "afterBytes": 20179,
    "inBaseManifest": true,
    "inApprovedSourceHashes": true
   },
@@ -38,24 +41,24 @@
   "手机课堂记录/系统改进约定.md": {
    "beforeSHA256": "9bbbcf43c0e966e07e9b1ddd396a3beecf759e81244ff03ffb0e81610e79c11d",
    "beforeBytes": 19285,
-   "afterSHA256": "2dde45de554549cd9d3f35795059ca6fa0c80d2d161ad0cebf5103c94d2f28c6",
-   "afterBytes": 22153,
+   "afterSHA256": "414f7b9f493f16a3af1ae522b772fec8b3e912a3533afcbe97fd24da22a2bcdd",
+   "afterBytes": 23146,
    "inBaseManifest": true,
    "inApprovedSourceHashes": true
   },
   "方案/带学规则.json": {
    "beforeSHA256": "35b300cf8510eaaa6ba1c950a3cb1150180155f13e485401a7dcfa66c9d5219b",
    "beforeBytes": 137254,
-   "afterSHA256": "6f7499cb70fdb0829486430a288bb8e5fa8e5938f74e77818edecdab9557b103",
-   "afterBytes": 140650,
+   "afterSHA256": "12c8644eadebb16c22e21d884f8f7ae68a53d17fea53201eb1ed88f6eb03d7b1",
+   "afterBytes": 141600,
    "inBaseManifest": true,
    "inApprovedSourceHashes": true
   },
   "方案/带学规则.md": {
    "beforeSHA256": "cf299d206fb81fa6d88c5ccf1a4cba7d8915ae4049e1089ff83b979d9425b33c",
    "beforeBytes": 20416,
-   "afterSHA256": "ad6b9f0581bbfdcd899fcbe786dd35eb3f5db74253342336eee1c9471674eee7",
-   "afterBytes": 23556,
+   "afterSHA256": "e33dfa33e3c55671c01a36f6c456cc53a4240a191613aa73f4dfebd439c4b2ea",
+   "afterBytes": 24506,
    "inBaseManifest": true,
    "inApprovedSourceHashes": true
   },
@@ -78,8 +81,8 @@
   "方案/课堂执行/课程日接续可信接线.py": {
    "beforeSHA256": "fd49e51e7f33a293c6f47fe410ceeb021b4f9b8a68365256c0df25b14b4f0327",
    "beforeBytes": 25056,
-   "afterSHA256": "8dc22c50ac058be419ef921c0f517dd4241fdfcc701f0cbfaffe57e1a06a486f",
-   "afterBytes": 28669,
+   "afterSHA256": "c159f00311db343a21f8de0e5adf9f3ead774c4bd28ba5a12d0bab390c85787f",
+   "afterBytes": 37725,
    "inBaseManifest": true,
    "inApprovedSourceHashes": true
   },
@@ -115,6 +118,5 @@
    "inBaseManifest": true,
    "inApprovedSourceHashes": true
   }
- },
- "note": "baseCommit之后只改了交接状态.md（加“第14轮阶段0待装”说明），其改前SHA按本提交版本记录；其余13个文件改前即baseCommit版本。补丁对交接状态.md整体覆盖为草稿版本。"
+ }
 }

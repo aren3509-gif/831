@@ -1,0 +1,25 @@
+通过 1 用“重启第1天”开续段 
+通过 2 重讲B2之前5个已完成讲解阶段放行 {}
+通过 2b 检查不改运行账 
+通过 3a 补核前重讲B2讲解被拒（重启顺序先补核） ['先对已冻结原稿补核答，再进B2及后续：R5-TOOL:T08.base:powers、GUIDED:R5-FIRST:A2#ROUND、GUIDED:R5-FIRST:A3#ROUND、GUIDED:R5-FIRST:B1#ROUND']
+通过 3 补核前请求B2跟写被拒 ['先对已冻结原稿补核答，再进B2及后续：R5-TOOL:T08.base:powers、GUIDED:R5-FIRST:A2#ROUND、GUIDED:R5-FIRST:A3#ROUND、GUIDED:R5-FIRST:B1#ROUND']
+通过 5 第2天活动被拒 ['活动不在当前日；需要先形成有预算的正式重排']
+通过 7 未交稿的2018真题核答被拒 ['先对已冻结原稿补核答，再进B2及后续：R5-TOOL:T08.base:powers、GUIDED:R5-FIRST:A2#ROUND、GUIDED:R5-FIRST:A3#ROUND、GUIDED:R5-FIRST:B1#ROUND']
+通过 7b 已完成写作阶段不按重讲放行 ['第1天续只接原封存未完阶段，不重开已完成内容或挤入第2天；第1天重启只额外允许重讲第1天已讲过的讲解阶段']
+通过 6 封存后开第2个续段 
+通过 6b 第2续段时钟链一致 []
+通过 9a 第2续段仍可重讲 {}
+通过 10 第2续段补核前B2仍被拒 ['先对已冻结原稿补核答，再进B2及后续：R5-TOOL:T08.base:powers、GUIDED:R5-FIRST:A2#ROUND、GUIDED:R5-FIRST:A3#ROUND、GUIDED:R5-FIRST:B1#ROUND']
+通过 9b 第2续段补核开段条件成立 
+通过 1b 旧口令也进入重启 
+通过 11a 续时内封存时钟一致 []
+失败 11 续时后封存（305.0分）再开第2续段 第1天续：新续课时钟一致性未通过
+失败 12 A1已核答的核答可复习重发 ['已开始阶段缺真实已耗分钟，不能按0重算']
+通过 12b 待补核旧稿核答不能借复习发：R5-FIRST:A2#ROUND ['已开始阶段缺真实已耗分钟，不能按0重算']
+通过 12b 待补核旧稿核答不能借复习发：owers#CURRENT-COMPLETE ['已开始阶段缺真实已耗分钟，不能按0重算']
+通过 12b 待补核旧稿核答不能借复习发：R5-FIRST:B1#ROUND ['已开始阶段缺真实已耗分钟，不能按0重算']
+Traceback (most recent call last):
+  File "/home/claude/831/方案/系统维护/20261118-第14轮/阶段0-Claude草稿/测试/test_restart.py", line 114, in <module>
+    rec=api['record_day1_restart_delivery']
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'record_day1_restart_delivery'

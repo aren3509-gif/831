@@ -70,6 +70,81 @@ try:
 except Exception as ex: T('9b 第2续段补核开段条件成立', False, str(ex)[:120])
 # legacy message still accepted & label
 s1x=open_session(run,'开始第1天',ts(40)); T('1b 旧口令也进入重启', s1x['occupiedClock']['continuationLabel']=='第1天重启')
+
+# ===== 第二轮（GPT非作者审查发现的问题）=====
+def gr(r, msg_ago, at_ago, extra=10, ref='测试-继续'):
+    c=r['occupiedClock']
+    review=dict(continuationSession=c['continuationSession'],continuationStartedAtUTC=c['startedAtUTC'],
+        previousClosedSHA256=c['continuationSourceClosedSHA256'],sourceUserMessage='继续',
+        userMessageAtUTC=ts(msg_ago),liveMessageRef=ref,actualSourceInspection={'测试':True},extraOccupiedMinutes=extra)
+    return api['grant_occupied_continuation_overtime'](reg,r,ts(at_ago),review)
+# 11 续时10分钟、305分钟封存后再开第2续段
+g1=open_session(run,'重启第1天',ts(330))
+g1=rt.observe_occupied_time(g1, ts(28), 'OBS:测试-到300', 'work', {'测试':True})
+g1=gr(g1, 27.5, 27)
+g1=rt.observe_occupied_time(g1, ts(26), 'OBS:测试-续时内', 'work', {'测试':True})
+occ=g1['occupiedClock']['occupiedMinutes']
+# 原close_occupied_day的封存动作（日结回执外层需真实文件锁，测试副本按原函数体执行同样的观察+封存）
+g1c=rt.observe_occupied_time(g1, ts(25), 'OBS:测试-封存', 'work', {'测试':True})
+_c=g1c['occupiedClock']; _c['closed']=True
+_c['closeEvidence']={'actualEndEvidence':{'测试':True},'pendingWork':copy.deepcopy(run['occupiedClock']['closeEvidence']['pendingWork'])}
+_c['closedSHA256']=rt.object_sha({k:v for k,v in _c.items() if k!='closedSHA256'})
+T('11a 续时内封存时钟一致', not rt.check_occupied_clock(g1c, allow_overrun=True), rt.check_occupied_clock(g1c, allow_overrun=True)[:1])
+grant_before=copy.deepcopy(g1c['continuationOvertimeGrants'])
+try:
+    g2=open_session(g1c,'开始今天的课',ts(10)); ok=True; msg=''
+except Exception as ex:
+    ok=False; msg=str(ex)[:160]
+T('11 续时后封存（%.1f分）再开第2续段'%(occ+1), ok and g2['occupiedClock']['continuationSession']==2, msg)
+if ok:
+    T('11b 第2续段时钟一致、前段授权不计入本段', not rt.check_occupied_clock(g2, allow_overrun=True) and rt.user_overtime_grant_minutes(g2)==0 and g2['continuationOvertimeGrants']==grant_before)
+    g2=rt.observe_occupied_time(g2, ts(9), 'OBS:测试-第2段', 'work', {'测试':True})
+    T('11c 第2续段可继续记时', not rt.check_occupied_clock(g2, allow_overrun=True))
+    try:
+        gr(g2, 8.5, 8, ref='测试-继续'); T('11d 前段的同条继续消息不能在第2续段再用', False)
+    except Exception as ex: T('11d 前段的同条继续消息不能在第2续段再用', True, str(ex)[:60])
+# 12 A1核答复习可发；待补核旧稿核答不能借复习提前发
+e=check(s1,'R5-FIRST:A1#CHECK'); T('12 A1已核答的核答可复习重发', not e, e[:2])
+for sid in ('R5-FIRST:A2#ROUND','TOOL:T08.base:powers#CURRENT-COMPLETE','R5-FIRST:B1#ROUND'):
+    e=check(s1,sid); T('12b 待补核旧稿核答不能借复习发：'+sid[-22:], bool(e), e[:1])
+# 13 发送登记：复习只追加记录
+def dreq(sid, ref):
+    q=req(sid); m=[x['materialId'] for x in mats[sid]]
+    return dict(request=q, materialIds=[q['materialId']], deliveredMessageRef=ref, actualDeliveryEvidence={'测试':'发出'+sid})
+rec=api['record_day1_restart_delivery']
+keys=('completedStages','startedStages','stageSpentNetMinutes','stageTimingEvidence','frozenDrafts','historicalFeedbackBindings','exposureRecords','occupiedContinuationHistory')
+snap={k:copy.deepcopy(s1.get(k)) for k in keys}
+occ0=s1['occupiedClock']['occupiedMinutes']
+d1=rec(reg, s1, ts(38), dreq('R5-FIRST:A1#TEACH','测试-发A1讲解'))
+rows=d1.get('day1RestartReviewDeliveries',[])
+T('13 重讲A1讲解只追加一条复习记录', len(rows)==1 and rows[0]['identity']=='丙型复习重讲' and rows[0]['continuationSession']==1 and rows[0]['stageId']=='R5-FIRST:A1#TEACH' and rows[0]['materialIds'] and rows[0]['observedAtUTC'] and rows[0]['recordSHA256']==rt.object_sha({k:v for k,v in rows[0].items() if k!='recordSHA256'}))
+T('13b 旧完成、已耗、冻结稿、帮助、曝光逐项不变', all(d1.get(k)==v for k,v in snap.items()))
+T('13c 重讲时间计入本续段时钟且时钟一致', d1['occupiedClock']['occupiedMinutes']>occ0 and not rt.check_occupied_clock(d1, allow_overrun=True))
+try: rec(reg, d1, ts(38), dreq('R5-FIRST:A1#TEACH','测试-发A1讲解')); T('13d 同一发送不能重复登记', False)
+except Exception as ex: T('13d 同一发送不能重复登记', True, str(ex)[:50])
+d2=rec(reg, d1, ts(37), dreq('R5-FIRST:A1#CHECK','测试-发A1核答'))
+T('14 A1核答复习重发登记', len(d2['day1RestartReviewDeliveries'])==2 and d2['day1RestartReviewDeliveries'][0]==rows[0] and all(d2.get(k)==v for k,v in snap.items()))
+for sid in ('R5-FIRST:A2#ROUND','R5-FIRST:B2#ROUND#EXPLAIN','R5-FIRST:A1#WRITE'):
+    try: rec(reg, d2, ts(36), dreq(sid,'测试-'+sid)); T('15 不该登记的被拒：'+sid[-20:], False)
+    except Exception as ex: T('15 不该登记的被拒：'+sid[-20:], True, str(ex)[:70])
+# 16 第2续段里重讲登记，续段编号为2
+if ok:
+    d3=rec(reg, g2, ts(7), dreq('TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH','测试-第2段发T08'))
+    T('16 第2续段重讲登记续段编号为2', d3['day1RestartReviewDeliveries'][-1]['continuationSession']==2 and not rt.check_occupied_clock(d3, allow_overrun=True))
+# 17 续段内首次讲完登记的机制（只为验证结构，临时绕过补核闸门，不代表课堂顺序）
+outer=api['check_request']
+first=[x['reference'] for x in run['occupiedClock']['closeEvidence']['pendingWork'] if x.get('reference')=='R5-FIRST:B3#TEACH']
+if first:
+    import types
+    inner=[v for v in (getattr(outer,'__closure__',None) or []) ]
+    api['check_request']=lambda R,X,Q: []
+    try:
+        f1=rec(reg, s1, ts(35), dreq('R5-FIRST:B3#TEACH','测试-首讲B3'))
+        cs=f1['completedStages']['R5-FIRST:B3#TEACH']
+        T('17 续段首次讲完按原完成结构登记且旧完成不变', cs['complete'] and cs['actualEvidence']['wiring']=='day1-continuation-trusted-delivery-v1' and all(f1['completedStages'][k]==v for k,v in s1['completedStages'].items()) and 'R5-FIRST:B3#TEACH' in f1['startedStages'] and not f1.get('day1RestartReviewDeliveries'))
+    finally:
+        api['check_request']=outer
+e=check(s1,'R5-FIRST:B3#TEACH'); T('17b 正常闸门下补核前B3讲解被拒', bool(e), e[:1])
 # real runtime untouched
 T('运行账原对象未被修改', hashlib.sha256(json.dumps(run,sort_keys=True,ensure_ascii=False).encode()).hexdigest()==orig_sha)
 print(json.dumps({'passed':all(ok for _,ok in results),'results':results},ensure_ascii=False))
