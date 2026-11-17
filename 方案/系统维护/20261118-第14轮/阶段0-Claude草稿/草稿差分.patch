@@ -1,0 +1,632 @@
+diff --git a/交接状态.md b/交接状态.md
+index e30e060..fa2cdcf 100644
+--- a/交接状态.md
++++ b/交接状态.md
+@@ -1,4 +1,20 @@
+-# 第二轮复核：两处课堂接续修订（2026-11-16，仅维护）
++# 第1天重启（2026-11-18，用户决定）
++
++
++用户原话：“我打算重启第一天，从开场白开始重新教我”（2026-11-18 05:27）。
++
++1. 用户说“开始第1天”“重启第1天”或“开始今天的课”时，从第1天开场白开始，按重启教稿完整重教。开场白单独一条，发完等用户回复，再进入正式教学。
++2. 讲解按“学生没学过”组织，自足连贯；学生正文不写“上次讲过”“补充一下”“原来那句改成”。
++3. 已有记录全部保留：第1天封存的335.5017分钟、63项封存快照、A1原稿及核答、T08/A2/A3/B1冻结原稿、B2已发未交、帮助与接触记录，字节不变。
++4. 课堂顺序：开场白 → 预算（A1讲解；A1已核答，不重做）→ 乘方（T08讲解）→ T08冻结原稿补核答 → A2讲解 → A2冻结原稿补核答 → A3讲解 → A3冻结原稿补核答 → B1讲解 → B1冻结原稿补核答 → B2讲解、跟写、冻结、核答 → B3讲解、净题、冻结、核答 → 原日表第4—11项按登记顺序（含2018年真题独写与核答）。
++5. 冻结原稿不要求重抄：补核答这一段只核原稿逐问、给估计得分率和丢分原因，补核段内不重讲、不让重写。用户主动要求重写的，用原 `restart_trusted_learning_attempt` 另起新稿，记受助完成，旧稿入不可改历史。
++6. 2018微观第1题尚未发出净题，继续净题保护：独写前不发思路、提示、读题要点。
++7. 时间：按真实时钟单独记录，照实记，不使用第2天的300分钟；每个续段到300分钟停在完整目标处报告，由用户当次决定是否继续。一次上不完时，用户下次开课再开下一个续段，按时间顺序追加，旧续段记录不改。后续课程整体顺延。
++8. 运行接线：仍用 `commit_trusted_recovery('clock-continue-day', ...)`，`review.sourceUserMessage` 为当次实时口令原文（“重启第1天”“开始第1天”“开始今天的课”等）。`课程日接续可信接线.py` 记录重启政策，续段标签为“第1天重启”；重启续段内允许重讲第1天已讲过的讲解阶段（teach-demonstrate），准入按该讲解阶段原分钟在只读视图中重新计价，真实运行账旧记录不改；写作、冻结、核答阶段不能借“重讲”再放行。补核答完成前，B2及第1天第4项以后的内容仍不放行。
++9. 重启续段只能由上课端在用户真实发出开课口令后用可信运行事务开启；维护时不得预开、预填时间或造授权。第1天全部未完项真实完成、欠时核清并封存后，才用原 `advance_occupied_day` 进入第2天。
++
++
++# 第二轮复核：两处课堂接续修订（2026-11-16，仅维护；其中第1天续的课堂顺序已由上方“第1天重启”取代，原文保留）
+ 
+ 用户原话“甲”（06:26）表示先学完“第1天续”再开第2天；第二轮问题2原话“甲”（08:38）表示到300分钟停在完整目标处报告，由用户当次决定是否继续，超时照实记且不占后日300分钟。08:38是政策选择，不代下次课现场继续的原话、时间与出处。
+ 
+diff --git a/协作入口.md b/协作入口.md
+index ca8cbc0..c4e6526 100644
+--- a/协作入口.md
++++ b/协作入口.md
+@@ -92,7 +92,7 @@ R12已分段维护后，接手按本入口start，再运行 `python3 -I -B 方
+ 全新会话（不是两个固定上课会话之间的切换）不享受免读：先完整读所有监控规则文件、当天全部材料原文，再开课。用户原话要求“把系统全部读一遍”，以上是必读下限，不是把全系统缩成这些文件；实际无法逐字读完全部系统文件时，先列拟读范围请用户确认，不自行缩小范围。只有固定两个授课会话之间切换才可使用已复核摘要免读。
+ 
+ 每次开课必读 `方案/课堂执行/第13轮提分规则.md`。
+-每次开课还必读 `手机课堂记录/系统改进约定.md` 的最新课程日与日结分工：第1天未完先上第1天续，不自动换日；每天反查全系统相关内容，授课端日结只直接写已验证有效讲法和当天真实记录，其余系统修改含错别字都写七项指令交GPT。
++每次开课还必读 `手机课堂记录/系统改进约定.md` 的最新课程日与日结分工：第1天按“第1天重启”从开场白开始完整重教（规则见 `方案/带学规则.md` 同名节），第1天未完不自动换日；每天反查全系统相关内容，授课端日结只直接写已验证有效讲法和当天真实记录，其余系统修改含错别字都写七项指令交GPT。
+ 每次开课也必读 `方案/课堂执行/第13轮开头练与周限时练执行.md`，按该说明核对开头练与周限时练的实际放行路径和真实时间。
+ 每次开课还必读 `手机课堂记录/831讲课框架.md` 和 `方案/课堂执行/系统教师问题闭环/实际执行说明.md` 的现行三表分工与发送防错动作。按本任务筛学习卡点、教师T项、系统S项及已有逐条关联索引；每段发出前实际核内容，学生卡住先查教师/材料/显示，日结登记真实证据。三表旧关闭不替代当前新增防线验收，独立题不提前发防错提示；数学二经验须按831任务取舍，不搬用其编号、预算或学习状态。
+ 
+diff --git a/开课简报.py b/开课简报.py
+index c54c53a..4e338d8 100644
+--- a/开课简报.py
++++ b/开课简报.py
+@@ -57,7 +57,7 @@ DIGEST = """\
+ 17. 框架与异解（带学规则.md 对应条款）：同型框架要教识别条件、第一笔、逐步产物、失效分支和本类检查，不能用几句口号；异解按条件和推理审，不要求照抄主解；没有官方评分依据时不编分数，不称官方满分答案。用户要求把已尝试题完整重讲并附答卷时直接响应。
+ 18. 模型（模型与强度切换规则.md、CLAUDE.md）：只推荐当前软件实际能选的模型和强度；GPT 端默认 GPT-6.1 Sol＋High，Claude 端用能稳定达到原质量的常用模型，不把一端的型号套到另一端。遇阻先诊断教师表达和题面，再考虑升级；切换前说明“建议切换到什么、原因、本轮范围、何时换回”，完成后主动提醒换回；未见切换证据不说已切换。切换不产生节余或学习结果，课堂内切换时间计入300分钟。
+ 19. 提分规则（第13轮提分规则.md）：每天开头错题间隔重写、文字题回忆、读题快练；动笔前写读题三行；讲少练多，备查段默认不讲；求导先写公式、解完代回；核答给估计得分率和丢分原因；超时按优先级移入回补池并记录；第7、14、21、28天周复盘。
+-20. 课程日与日结分工（系统改进约定.md、带学规则.md/json）：用户原话“甲”（2026-11-16 06:26）选第1天续学完再第2天；下一起点为补核答（当前回执列项：T08乘方、A2、A3、B1等）→B2跟写→B3→原日表4—11，补核只核冻结原稿、给得分率和丢分原因，不重讲不重写且计时。第二轮问题2原话“甲”（2026-11-16 08:38）选到300分钟停完整目标报告，当次明确继续才可信续时，超时照实记、不占后日300分钟；政策选择不代现场继续证据。clock-continue-day保day=1、旧封存及公共池账，原欠项实核清且续段封存后才用advance_occupied_day进2。“开始今天的课／开始第1天”都接续；“开始第2天”但仍有欠项时先报告请确认，不自动换日。授课端只直接写框架已验证有效做法和当天真实记录，其余系统文件含小修改写七项指令交GPT；大小只参考优先级，已有授权不反复问，真实冲突先报告。
++20. 课程日与日结分工（系统改进约定.md、带学规则.md/json）：用户2026-11-18 05:27原话“我打算重启第一天，从开场白开始重新教我”，第1天按“第1天重启”从开场白完整重教（取代2026-11-16“甲”所定第1天续的课堂顺序）：开场白→A1讲解（不重做）→T08讲解→各冻结原稿在对应位置补核答（只核原稿、给得分率和丢分原因，不重抄）→A2/A3/B1讲解与补核→B2→B3→原日表4—11；已有记录全部保留，重讲记复习、旧证据和时间不变，可分多次续段上完。第二轮问题2原话“甲”（2026-11-16 08:38）选到300分钟停完整目标报告，当次明确继续才可信续时，超时照实记、不占后日300分钟；政策选择不代现场继续证据。clock-continue-day保day=1、旧封存及公共池账，原欠项实核清且续段封存后才用advance_occupied_day进2。“开始今天的课／开始第1天”都接续；“开始第2天”但仍有欠项时先报告请确认，不自动换日。授课端只直接写框架已验证有效做法和当天真实记录，其余系统文件含小修改写七项指令交GPT；大小只参考优先级，已有授权不反复问，真实冲突先报告。
+ 21. 讲课预防与三表（831讲课框架.md、系统教师问题闭环/实际执行说明.md）：按任务及真实信号筛学习卡点、教师T和系统S，共证据而分责任；旧关闭不代新防线通过。每段发前核：具体对象先于命名、主法连贯、操作先讲目的和想到的依据、工具覆盖接手、交付明确、图式手机可读、续讲完成才换段。卡住先查教师/材料/显示，课中改讲，日结登记维护；独立题提交前不发思路或防错提示。备课择优并核核心关系适用范围，一小块一个主要新对象，核答新词先释义；快法只在适用且示范后用。数二经验不搬编号、预算或学习史。上传/报日号/维护不等于开课，必读未完先停；收口同一理由只提示一次，用户选继续就照常教，新硬边界依约定。
+ 22. 实际已讲与重讲（831讲课框架.md）：备课先按固定规则自行走完示范和接手；课中后台留实际演示、条件、范围、图与未完清单，发送/接手/核清分开。小结与接手按真实已教核，重讲完整重发当前段，未到核答不泄露答案；学生说乱、断、看不懂先查教师，不推断困倦；日结按真实反馈时间顺序逐条对证据。
+ 23. 日结五步与次课验收（日结三方复盘与次日改进闭环.md）：每次含中停，学生/讲课/系统各有证据的好坏；有效讲法固化，其他维护七项指令原样进交接和消息，GPT核验推送释放。来不及逐条写未完成。次课首条报昨日改进X/Y/Z并逐项读提交与文件；已知错误或缺准入仍停受影响内容。日结消息：提交号→所学→三方好坏→完整指令→今晚复习卡。
+@@ -329,9 +329,9 @@ def build():
+                 show('条件深化待完成（回执）', rec.get('conditionalDepthPending'), 800)
+                 if day == 1 and pending:
+                     names = supplemental_check_names(pending)
+-                    supplement = '补核答（' + '、'.join(names) + '）→' if names else ''
+-                    route = supplement + ('B2跟写→B3→原日表第4—11项' if resume_name == 'B2跟写' else resume_name + '→按原日表接续')
+-                    out.append(f'- 下一起点：**第1天续：{route}**。补核只核已冻结原稿逐问给得分率和丢分原因，不重讲不重写、计入续课；名单以当前回执为准，操作及现场继续规则见第三节第20条。')
++                    out.append('- 下一起点：**第1天重启：从开场白开始，按重启教稿完整重教**；' +
++                               ('冻结原稿（' + '、'.join(names) + '）在各自讲解之后的核答位置补核答，只核原稿、不要求重抄；' if names else '') +
++                               '顺序与操作见《方案/带学规则.md》“第1天重启”一节及第三节第20条。')
+             except Exception as exc:
+                 out.append(f'- **当前回执读取失败：{str(exc)[:200]}。历史封存快照不能代替当前状态；先诊断，不开讲、不换日。**')
+         att = {k: v for k, v in (state.get('activeAttempts') or {}).items()
+@@ -375,7 +375,7 @@ def build():
+     cfg = next((d for d in load('方案/30天任务配置.json')['days'] if d['day'] == plan_day), {})
+     out.append(f"\n## 五、第{plan_day}天原日表与时间（原计划合计 {cfg.get('capacityMinutes', 300):g} 分）")
+     if formal and day == 1 and (pending or clock.get('continuationSession')):
+-        out.append('- 第1天续只接未完阶段，不重复已完成项；下列分钟是原日表设计值，不是续课已花分钟或保证可在300分钟内学完。续课到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。')
++        out.append('- 第1天重启会重讲已讲过的讲解阶段，重讲记复习，旧证据和已花时间不变；下列分钟是原日表设计值，不是重启已花分钟或保证可在300分钟内学完。每个续段到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。')
+     out.append(f"- 固定活动 {cfg.get('fixedMinutes', total):g} 分｜开收 {cfg.get('openingMinutes', 0):g} 分｜必要短休 "
+                f"{cfg.get('necessaryRestMinutes', 0):g} 分｜公共补救/等待池 {cfg.get('repairReserveMinutes', 0):g} 分"
+                f"｜其他 {cfg.get('otherFlexMinutes', 0):g} 分。以上是计划点估，实际用时按真实时钟。")
+diff --git a/手机课堂记录/831讲课框架.md b/手机课堂记录/831讲课框架.md
+index 3952024..79a66af 100644
+--- a/手机课堂记录/831讲课框架.md
++++ b/手机课堂记录/831讲课框架.md
+@@ -36,11 +36,21 @@
+ 
+ 给示范或提示前，教师按原三道门槛和优先顺序，比较当前确实可用的少量路线；参考解法仅作候选。每推进一个子步骤，再看已经学过的核心关系能否继续简化；适用才用，不机械强套同法。理解、稳定与完整论证优先，不为少一行跳掉条件或证明；确有更清楚稳妥的路线需换时，先说明缘由和对应关系。这里要求有依据地择优，不声称已证明绝对最优，也不把比较多条路变成学生额外任务。
+ 
++## 每日开场白（用户2026-11-18采纳数学二反馈）
++
++每天正式教学前先发开场白，单独一条消息，发完等用户回复，再进入正式教学。只包含四块：
++1. 今天要拿下的考试任务：具体到题目和输出；独立题只写到当天预览阶段允许学生看到的程度，不写题目条件、函数形式或解法。
++2. 从题目倒推的主线：用竖排箭头写“要交出的输出 ↑ 需要会的动作 ↑ 需要懂的概念”，再正向写出今天的学习顺序。箭头只表示真实依赖，并列模块写成并列。
++3. 每部分为什么学：每部分一句话，指向能交出的具体输出。
++4. 今天要交的东西，以及计划时长（计划分钟另列，不预报学生实际用时）。
++
++开场白不写定义、推导、答案、接手题、读题要点；重启或重讲时不写“上次讲过”“补充一下”。用语要让从没学过的人看懂。
++
+ ## 一段的八个部分
+ 
+ ### 1. 段首（三句）
+ - 标题：直接写这一段做什么，不用“为什么……”。
+-- 用途句：这一段学什么、学完能解决哪一类经济问题。
++- 用途句：这一段学什么、学完能在哪道题或哪类题交出什么（写到具体考试任务和输出，不只写“这一类问题”）。
+ - 承上句：要用到前面哪个结论；第一段写“从头讲起”。
+ 
+ 自查：不看后文，学生能说出“这段学什么、有什么用、接着哪里”吗？
+@@ -105,16 +115,18 @@
+ 
+ 自查：阅卷人逐行看下来，会不会在哪一行问“这是怎么来的”？有没有哪一句是讲解而不是答卷？问的每一样都交了吗？
+ 
+-### 7. 小总结（固定五行）
+-- 经济含义：一句话说清这类问题的本质和直觉。
+-- 认出它：题目里出现什么信号，就该想到这个方法。
+-- 骨架：三四环做法，不带本题数字。
+-- 边界：正文交代过的哪条假设一变，就不能直接套。
++### 7. 小总结（按本段内容组织，不固定五行；用户2026-11-18采纳数学二反馈）
++默认顺序“含义 → 用途 → 认法 → 做法 → 易错”，按本段实际内容增删、调整顺序：
++- 含义：一句话说清这类问题的经济本质和直觉。
++- 用途：这段帮你在哪类题交出什么。
++- 认法：题目里出现什么信号，就该想到这个方法；写清信号对应的本段对象和条件。
++- 做法：三四环做法，不带本题数字。
+ - 易错：只写一条；学生本段真错过的优先。
++- 边界：只在正文讲过“哪条假设一变就不能直接套”时才写。
+ 
+-规则：只提炼正文讲过的，不准出现新知识（需要补的回正文补或另开一段）；每行比正文抽象一层，不照抄步骤，每行不超过两句。
++规则：只提炼正文讲过的，不准出现新知识（需要补的回正文补或另开一段）；每项具体到本段的对象和条件，不写没有对象的空标签；每项比正文抽象一层，不照抄步骤，每项不超过两句；本段用不上的项不写，不为凑栏目硬写。
+ 
+-自查：拿掉这道题，这五行还能帮学生做一道同类新题吗？有没有正文没讲过的东西？
++自查：拿掉这道题，这几项还能帮学生做一道同类新题吗？有没有正文没讲过的东西？前后顺序是否符合本段的逻辑？
+ 
+ ### 8. 段尾（一行进度＋一个动作）
+ - 进度：按真实时钟说明已用与未知时间，计划300分钟另列；下一段和剩余段数从当前登记及实际完成记录核对，不凭记忆预告。切换到下一完整目标前核当前目标必讲续讲、全部原输出、图和核答是否完成；当前目标内部仍按原讲、写、冻结、核答顺序推进，不能要求未到的核答先完成。做对一小步或看过教师私注不能代替已讲、已核。
+@@ -132,7 +144,7 @@
+ 
+ 总结、后续接手和转段先核这份实际清单，不把讲稿里有的内容当成课上已讲。原目标需要但尚未演示的范围先补讲；已计划的必要续讲仍须完成。新讲解接手的每一问都要有可接通的示范或真实已教前置。独立净题、复验、限时和保护卷继续按乙型放行，不能为满足“用本题数字示范”而在冻结前泄露答案或方法。
+ 
+-学生要求重讲时，先找最早断点，只调整造成断裂的解释，保留已经正确的记号、主法和条件；然后按原阶段完整重发这一段的开头、必要题面、连续讲解和当前交回动作，让学生能从头接上。不能只发一句补丁，也不重发整章；未到核答时点的答案仍不提前发。等价图示要覆盖当前条件分支，先核图上对象、单位和变化与本题相符；复用现有准入图，不临时编图中参数冒题给。
++学生要求重讲或决定重启某一天时，重讲内容按“学生没学过”组织成自足、连贯的版本，不写“上次讲过”“补充一下”“原来那句改成”；已有原稿、帮助、核答和时间记录全部保留，已做对的内容不强迫重抄。学生要求重讲时，先找最早断点，只调整造成断裂的解释，保留已经正确的记号、主法和条件；然后按原阶段完整重发这一段的开头、必要题面、连续讲解和当前交回动作，让学生能从头接上。不能只发一句补丁，也不重发整章；未到核答时点的答案仍不提前发。等价图示要覆盖当前条件分支，先核图上对象、单位和变化与本题相符；复用现有准入图，不临时编图中参数冒题给。
+ 
+ 学生说乱、断、前后不一致或看不懂，先核讲法是否换了版本、漏了前文、用了新词或图式不符；不能把教师表达问题归因于学生困倦、能力或态度。疲劳只记学生自己的明确表述和可核事实，不代他判断。真实300分钟边界、额度和上下文限制仍按原约定说明；不反复催收口。
+ 
+@@ -148,7 +160,7 @@
+ - 教师备课按当前原问scope读取《规范答卷逐问审定R3.json》中的R12ReadingGuide，并对照原题核问什么、术语在本题指什么、要交清单。它是教师提纲，不能替代原题或当作学生已经理解的证据；没有Guide的原问按原框架逐问读题，不凭空补原题条件。
+ - 新讲解段：在“题目与假设”里讲清这三类要点，再按原思路和步骤教；答卷清单不冒解题顺序。
+ - 独立题、复验、限时和真题：提交冻结前只发原净题及原作答要求，R12ReadingGuide的asks、termsInThisQuestion、submitList和commonMisreadings均不预发。真实求助照原受助规则记录，不能把提示算无提示完成。
+-- 交卷冻结后，教师先核真实原稿；进入核答交流时先讲本题读题要点，再逐问解释核答、给规范答卷及五行总结。让学生在原核答交流中对照漏项、说清同类题如何再用；这是原CHECK内的交流，不增加一道题、输出键或收费外作业，不伪填复述成功。
++- 交卷冻结后，教师先核真实原稿；进入核答交流时先讲本题读题要点，再逐问解释核答、给规范答卷及小总结。让学生在原核答交流中对照漏项、说清同类题如何再用；这是原CHECK内的交流，不增加一道题、输出键或收费外作业，不伪填复述成功。
+ 
+ ## 底线
+ 表达：一次只引入一个新东西；新词第一次出现就解释；举例先说用途；换方法先说明，前后同一方法、同一套记号；分清“钱、数量、效用”的身份和单位。
+diff --git a/手机课堂记录/系统改进约定.md b/手机课堂记录/系统改进约定.md
+index f4434b4..9909692 100644
+--- a/手机课堂记录/系统改进约定.md
++++ b/手机课堂记录/系统改进约定.md
+@@ -18,7 +18,21 @@
+ 
+ 以下旧约定的大小边界只用于指令优先级参考；与本节冲突的执行分工、“按自然日追赶”或“每件大改动重复问一次”不再执行。课中仍只当场改讲法，日结集中维护；必要原稿与计时事实沿原接口及时保存。
+ 
+-### 第1天续的可信接续顺序
++### 第1天重启（2026-11-18起，取代下方“第1天续的可信接续顺序”中的课堂顺序）
++
++用户原话：“我打算重启第一天，从开场白开始重新教我”（2026-11-18 05:27）。
++
++1. 用户说“开始第1天”“重启第1天”或“开始今天的课”时，从第1天开场白开始，按重启教稿完整重教。开场白单独一条，发完等用户回复，再进入正式教学。
++2. 讲解按“学生没学过”组织，自足连贯；学生正文不写“上次讲过”“补充一下”“原来那句改成”。
++3. 已有记录全部保留：第1天封存的335.5017分钟、63项封存快照、A1原稿及核答、T08/A2/A3/B1冻结原稿、B2已发未交、帮助与接触记录，字节不变。
++4. 课堂顺序：开场白 → 预算（A1讲解；A1已核答，不重做）→ 乘方（T08讲解）→ T08冻结原稿补核答 → A2讲解 → A2冻结原稿补核答 → A3讲解 → A3冻结原稿补核答 → B1讲解 → B1冻结原稿补核答 → B2讲解、跟写、冻结、核答 → B3讲解、净题、冻结、核答 → 原日表第4—11项按登记顺序（含2018年真题独写与核答）。
++5. 冻结原稿不要求重抄：补核答这一段只核原稿逐问、给估计得分率和丢分原因，补核段内不重讲、不让重写。用户主动要求重写的，用原 `restart_trusted_learning_attempt` 另起新稿，记受助完成，旧稿入不可改历史。
++6. 2018微观第1题尚未发出净题，继续净题保护：独写前不发思路、提示、读题要点。
++7. 时间：按真实时钟单独记录，照实记，不使用第2天的300分钟；每个续段到300分钟停在完整目标处报告，由用户当次决定是否继续。一次上不完时，用户下次开课再开下一个续段，按时间顺序追加，旧续段记录不改。后续课程整体顺延。
++8. 运行接线：仍用 `commit_trusted_recovery('clock-continue-day', ...)`，`review.sourceUserMessage` 为当次实时口令原文（“重启第1天”“开始第1天”“开始今天的课”等）。`课程日接续可信接线.py` 记录重启政策，续段标签为“第1天重启”；重启续段内允许重讲第1天已讲过的讲解阶段（teach-demonstrate），准入按该讲解阶段原分钟在只读视图中重新计价，真实运行账旧记录不改；写作、冻结、核答阶段不能借“重讲”再放行。补核答完成前，B2及第1天第4项以后的内容仍不放行。
++9. 重启续段只能由上课端在用户真实发出开课口令后用可信运行事务开启；维护时不得预开、预填时间或造授权。第1天全部未完项真实完成、欠时核清并封存后，才用原 `advance_occupied_day` 进入第2天。
++
++### 第1天续的可信接续顺序（2026-11-18起课堂顺序由上方“第1天重启”取代；接线说明仍有效，原文保留作历史）
+ 
+ 补核答接线：`方案/课堂执行/第1天原稿补核答可信接线.py`；仍走原 `commit_trusted_recovery(..., feedback_payload=...)`。`begin-supplemental-feedback` 核taskId/checkId、原freezeMilestone/version/content/attempt绑定、真实开场依据、计划分钟和本日未花未预约余额/后继及短休审查；`finish-supplemental-feedback` 逐小问给subquestionChecks、estimatedScoreRate、非官方估分依据、lossReasons和实际反馈消息出处。用原clock-observe记录真实work/model-wait；超预约或缺本次有效续时则留欠时不清项，用settle-supplemental-feedback补原钱包审单后才清欠，原稿和旧签字不覆盖。A1历史精确绑定单走archive-historical-a1-feedback，不新增课堂分钟。
+ 
+diff --git a/方案/带学规则.json b/方案/带学规则.json
+index c564126..26643e8 100644
+--- a/方案/带学规则.json
++++ b/方案/带学规则.json
+@@ -10,7 +10,8 @@
+     ],
+     "budget": "按当前已审配置列实际顺序、动作与总占用分钟；全部学习、短休、提交核答和课堂等待计入每日300分钟。个人已用和剩余只据实际时钟，不用计划代填。",
+     "pacing": "清楚安排表仅用于每日开场或用户要求重述安排，随后仍每轮一个完整目标短讲，不重复开场或一次发整题长解",
+-    "fileTiming": "执行fileUpdateTiming；不是旧一律日结口径"
++    "fileTiming": "执行fileUpdateTiming；不是旧一律日结口径",
++    "update20261118": "用户2026-11-18采纳数学二反馈：开场白按《手机课堂记录/831讲课框架.md》“每日开场白”四块写（今天要拿下的考试任务；从题目倒推的主线和学习顺序；每部分为什么学；要交的东西与计划时长）。单独一条消息，发完等用户回复。不写定义、推导、答案、接手题、读题要点，独立题只写到预览允许的程度。计划分钟可附在顺序后，不另起长表。"
+   },
+   "currentTeachingExpressionCorrection": {
+     "date": "2026-11-06",
+@@ -1653,7 +1654,8 @@
+     "smallAndLargeOwnership": "授课端日结只直接写讲课框架的“已验证有效做法”和当天真实学习记录；其余任何系统文件（含错别字级小修改）都写成七项指令交GPT。课中可根据真实反馈当场调整讲法。小改动/大改动只作为指令优先级参考，不再决定由谁执行。七项按《方案/课堂执行/日结三方复盘与次日改进闭环.md》：编号、文件完整路径和位置、问题与证据编号、具体改法及原文、对应卡点或讲课/系统问题、验收办法、优先级。无待改项就明示；已有明确授权直接维护，不重复索取确认，真实逻辑冲突先报告。",
+     "details": "手机课堂记录/系统改进约定.md",
+     "newStudentFacts": 0,
+-    "continuationTrustedFlow": "### 第1天续的可信接续顺序\n\n补核答接线：`方案/课堂执行/第1天原稿补核答可信接线.py`；仍走原 `commit_trusted_recovery(..., feedback_payload=...)`。`begin-supplemental-feedback` 核taskId/checkId、原freezeMilestone/version/content/attempt绑定、真实开场依据、计划分钟和本日未花未预约余额/后继及短休审查；`finish-supplemental-feedback` 逐小问给subquestionChecks、estimatedScoreRate、非官方估分依据、lossReasons和实际反馈消息出处。用原clock-observe记录真实work/model-wait；超预约或缺本次有效续时则留欠时不清项，用settle-supplemental-feedback补原钱包审单后才清欠，原稿和旧签字不覆盖。A1历史精确绑定单走archive-historical-a1-feedback，不新增课堂分钟。\n\n续时接线：`课程日接续可信接线.py` 的 `clock-grant-continuation-overtime` 仍经原commit事务和当前运行账SHA；clock_observation.review须给sourceUserMessage、userMessageAtUTC、liveMessageRef、本continuationSession/continuationStartedAtUTC、previousClosedSHA256、正extraOccupiedMinutes和actualSourceInspection。不得把08:38政策选择或旧11-11授权代入本次现场继续。\n\n1. 实时开课前核封存SHA和原未完清单、当前材料与依赖；通过原锁和运行账SHA比较，调用 `commit_trusted_recovery('clock-continue-day', ...)`。它保留 `day=1`，把旧封存时钟原样保存到 `occupiedContinuationHistory['1']`，为真实续课另起占用时段；不重开正式第1天，不回写335.5分钟旧账，不补造隔夜暂停。\n2. 新时段从当次真实开场UTC计时，规划300分钟；讲解、写、提交、核答、必要短休和课堂等待均计入，明确离开且有真实起止证据才停表。到300分钟停在完整目标处并报告，由用户决定继续或停止；只有用户当次明确继续并绑定原话、消息时间与出处，才通过本续段可信续时入口放行，超时照实记。第1天续及超时不占第2天和后日各300分钟，不重置旧公共池或已花分钟；旧11-11续时授权和08:38政策选择均不能充当本次现场续时证据。\n3. 顺序固定：补核答（T08乘方、A2跟写、A3跟写、B1跟写；最终按当前回执动态列项）→ B2跟写提交、冻结/核答 → B3讲解、完整净题、冻结/核答 → 原日表第4—11项逐阶段依登记顺序完成（含2018年真题）。补核答只对已冻结的原稿逐问核答，给估计得分率和丢分原因，不重讲、不重写，计入续课真实时间；用精确旧稿补核可信入口保留新评与旧签字，不能改写原稿或凭文案清欠。A1已有真实逐输出核答只补登精确旧稿绑定，不授全对；如当前回执仍有A1欠项，先核历史补登是否落盘，证据不足则纳入补核清单，不猜已核。每段仍走当前准入和原可信提交、冻结、核答事务。旧pendingWork封存快照原样保留，当前未完按实际完成证据逐项核清，未答不记错，不靠删除清单记完成。\n4. 第1天原未完全部真实完成、事务与欠时核清后，用原 `close_occupied_day` 按续课真实结束时间封存续段；核 `read_r11_day_receipt` 无原欠项。到用户真实第2天开场时，带续段封存SHA、原样pending和真实开场/后继排程核对，通过原 `advance_occupied_day`（`clock-next-day`）进入 `day=2`，开始第2天自己的300分钟。未核清前不得自动换日。\n",
++    "day1Restart20261118": "### 第1天重启（2026-11-18起，取代下方“第1天续的可信接续顺序”中的课堂顺序）\n\n用户原话：“我打算重启第一天，从开场白开始重新教我”（2026-11-18 05:27）。\n\n1. 用户说“开始第1天”“重启第1天”或“开始今天的课”时，从第1天开场白开始，按重启教稿完整重教。开场白单独一条，发完等用户回复，再进入正式教学。\n2. 讲解按“学生没学过”组织，自足连贯；学生正文不写“上次讲过”“补充一下”“原来那句改成”。\n3. 已有记录全部保留：第1天封存的335.5017分钟、63项封存快照、A1原稿及核答、T08/A2/A3/B1冻结原稿、B2已发未交、帮助与接触记录，字节不变。\n4. 课堂顺序：开场白 → 预算（A1讲解；A1已核答，不重做）→ 乘方（T08讲解）→ T08冻结原稿补核答 → A2讲解 → A2冻结原稿补核答 → A3讲解 → A3冻结原稿补核答 → B1讲解 → B1冻结原稿补核答 → B2讲解、跟写、冻结、核答 → B3讲解、净题、冻结、核答 → 原日表第4—11项按登记顺序（含2018年真题独写与核答）。\n5. 冻结原稿不要求重抄：补核答这一段只核原稿逐问、给估计得分率和丢分原因，补核段内不重讲、不让重写。用户主动要求重写的，用原 `restart_trusted_learning_attempt` 另起新稿，记受助完成，旧稿入不可改历史。\n6. 2018微观第1题尚未发出净题，继续净题保护：独写前不发思路、提示、读题要点。\n7. 时间：按真实时钟单独记录，照实记，不使用第2天的300分钟；每个续段到300分钟停在完整目标处报告，由用户当次决定是否继续。一次上不完时，用户下次开课再开下一个续段，按时间顺序追加，旧续段记录不改。后续课程整体顺延。\n8. 运行接线：仍用 `commit_trusted_recovery('clock-continue-day', ...)`，`review.sourceUserMessage` 为当次实时口令原文（“重启第1天”“开始第1天”“开始今天的课”等）。`课程日接续可信接线.py` 记录重启政策，续段标签为“第1天重启”；重启续段内允许重讲第1天已讲过的讲解阶段（teach-demonstrate），准入按该讲解阶段原分钟在只读视图中重新计价，真实运行账旧记录不改；写作、冻结、核答阶段不能借“重讲”再放行。补核答完成前，B2及第1天第4项以后的内容仍不放行。\n9. 重启续段只能由上课端在用户真实发出开课口令后用可信运行事务开启；维护时不得预开、预填时间或造授权。第1天全部未完项真实完成、欠时核清并封存后，才用原 `advance_occupied_day` 进入第2天。",
++    "continuationTrustedFlow": "### 第1天续的可信接续顺序\n\n补核答接线：`方案/课堂执行/第1天原稿补核答可信接线.py`；仍走原 `commit_trusted_recovery(..., feedback_payload=...)`。`begin-supplemental-feedback` 核taskId/checkId、原freezeMilestone/version/content/attempt绑定、真实开场依据、计划分钟和本日未花未预约余额/后继及短休审查；`finish-supplemental-feedback` 逐小问给subquestionChecks、estimatedScoreRate、非官方估分依据、lossReasons和实际反馈消息出处。用原clock-observe记录真实work/model-wait；超预约或缺本次有效续时则留欠时不清项，用settle-supplemental-feedback补原钱包审单后才清欠，原稿和旧签字不覆盖。A1历史精确绑定单走archive-historical-a1-feedback，不新增课堂分钟。\n\n续时接线：`课程日接续可信接线.py` 的 `clock-grant-continuation-overtime` 仍经原commit事务和当前运行账SHA；clock_observation.review须给sourceUserMessage、userMessageAtUTC、liveMessageRef、本continuationSession/continuationStartedAtUTC、previousClosedSHA256、正extraOccupiedMinutes和actualSourceInspection。不得把08:38政策选择或旧11-11授权代入本次现场继续。\n\n1. 实时开课前核封存SHA和原未完清单、当前材料与依赖；通过原锁和运行账SHA比较，调用 `commit_trusted_recovery('clock-continue-day', ...)`。它保留 `day=1`，把旧封存时钟原样保存到 `occupiedContinuationHistory['1']`，为真实续课另起占用时段；不重开正式第1天，不回写335.5分钟旧账，不补造隔夜暂停。\n2. 新时段从当次真实开场UTC计时，规划300分钟；讲解、写、提交、核答、必要短休和课堂等待均计入，明确离开且有真实起止证据才停表。到300分钟停在完整目标处并报告，由用户决定继续或停止；只有用户当次明确继续并绑定原话、消息时间与出处，才通过本续段可信续时入口放行，超时照实记。第1天续及超时不占第2天和后日各300分钟，不重置旧公共池或已花分钟；旧11-11续时授权和08:38政策选择均不能充当本次现场续时证据。\n3. 顺序固定：补核答（T08乘方、A2跟写、A3跟写、B1跟写；最终按当前回执动态列项）→ B2跟写提交、冻结/核答 → B3讲解、完整净题、冻结/核答 → 原日表第4—11项逐阶段依登记顺序完成（含2018年真题）。补核答只对已冻结的原稿逐问核答，给估计得分率和丢分原因，不重讲、不重写，计入续课真实时间；用精确旧稿补核可信入口保留新评与旧签字，不能改写原稿或凭文案清欠。A1已有真实逐输出核答只补登精确旧稿绑定，不授全对；如当前回执仍有A1欠项，先核历史补登是否落盘，证据不足则纳入补核清单，不猜已核。每段仍走当前准入和原可信提交、冻结、核答事务。旧pendingWork封存快照原样保留，当前未完按实际完成证据逐项核清，未答不记错，不靠删除清单记完成。\n4. 第1天原未完全部真实完成、事务与欠时核清后，用原 `close_occupied_day` 按续课真实结束时间封存续段；核 `read_r11_day_receipt` 无原欠项。到用户真实第2天开场时，带续段封存SHA、原样pending和真实开场/后继排程核对，通过原 `advance_occupied_day`（`clock-next-day`）进入 `day=2`，开始第2天自己的300分钟。未核清前不得自动换日。\n\n\n（2026-11-18起课堂顺序由 day1Restart20261118 取代；接线说明仍有效，原文保留作历史）",
+     "continuationWiring": "方案/课堂执行/课程日接续可信接线.py::continue_occupied_course_day；commit_trusted_recovery(clock-continue-day)，核真实开场review及当前运行账SHA",
+     "continuationOvertimeChoice20261116": "第二轮问题2用户已选甲。用户原话：“甲”（2026-11-16 08:38）：第1天续到300分钟时停在完整目标处并报告，由用户决定是否继续；当次明确说继续才放行，超时照实记，不占第2天及以后各日300分钟。这是政策选择，不替代下次课现场继续的原话、消息时间和出处；2026-11-16 06:26的“甲”仍表示第1天续学完再开第2天，两次选择含义分别保留。",
+     "continuationOvertimeWiring": "commit_trusted_recovery(clock-grant-continuation-overtime)，须本续段当次实时继续原话、消息时间/出处、当前续段和原封存绑定；政策选择不授分钟。"
+diff --git a/方案/带学规则.md b/方案/带学规则.md
+index c940475..3c2c4c5 100644
+--- a/方案/带学规则.md
++++ b/方案/带学规则.md
+@@ -13,7 +13,21 @@
+ 授课端日结只直接写讲课框架的“已验证有效做法”和当天真实学习记录；其余任何系统文件（含错别字级小修改）都写成七项指令交GPT。课中可根据真实反馈当场调整讲法。小改动/大改动只作为指令优先级参考，不再决定由谁执行。七项按《方案/课堂执行/日结三方复盘与次日改进闭环.md》：编号、文件完整路径和位置、问题与证据编号、具体改法及原文、对应卡点或讲课/系统问题、验收办法、优先级。无待改项就明示；已有明确授权直接维护，不重复索取确认，真实逻辑冲突先报告。
+ 
+ 
+-### 第1天续的可信接续顺序
++### 第1天重启（2026-11-18起，取代下方“第1天续的可信接续顺序”中的课堂顺序）
++
++用户原话：“我打算重启第一天，从开场白开始重新教我”（2026-11-18 05:27）。
++
++1. 用户说“开始第1天”“重启第1天”或“开始今天的课”时，从第1天开场白开始，按重启教稿完整重教。开场白单独一条，发完等用户回复，再进入正式教学。
++2. 讲解按“学生没学过”组织，自足连贯；学生正文不写“上次讲过”“补充一下”“原来那句改成”。
++3. 已有记录全部保留：第1天封存的335.5017分钟、63项封存快照、A1原稿及核答、T08/A2/A3/B1冻结原稿、B2已发未交、帮助与接触记录，字节不变。
++4. 课堂顺序：开场白 → 预算（A1讲解；A1已核答，不重做）→ 乘方（T08讲解）→ T08冻结原稿补核答 → A2讲解 → A2冻结原稿补核答 → A3讲解 → A3冻结原稿补核答 → B1讲解 → B1冻结原稿补核答 → B2讲解、跟写、冻结、核答 → B3讲解、净题、冻结、核答 → 原日表第4—11项按登记顺序（含2018年真题独写与核答）。
++5. 冻结原稿不要求重抄：补核答这一段只核原稿逐问、给估计得分率和丢分原因，补核段内不重讲、不让重写。用户主动要求重写的，用原 `restart_trusted_learning_attempt` 另起新稿，记受助完成，旧稿入不可改历史。
++6. 2018微观第1题尚未发出净题，继续净题保护：独写前不发思路、提示、读题要点。
++7. 时间：按真实时钟单独记录，照实记，不使用第2天的300分钟；每个续段到300分钟停在完整目标处报告，由用户当次决定是否继续。一次上不完时，用户下次开课再开下一个续段，按时间顺序追加，旧续段记录不改。后续课程整体顺延。
++8. 运行接线：仍用 `commit_trusted_recovery('clock-continue-day', ...)`，`review.sourceUserMessage` 为当次实时口令原文（“重启第1天”“开始第1天”“开始今天的课”等）。`课程日接续可信接线.py` 记录重启政策，续段标签为“第1天重启”；重启续段内允许重讲第1天已讲过的讲解阶段（teach-demonstrate），准入按该讲解阶段原分钟在只读视图中重新计价，真实运行账旧记录不改；写作、冻结、核答阶段不能借“重讲”再放行。补核答完成前，B2及第1天第4项以后的内容仍不放行。
++9. 重启续段只能由上课端在用户真实发出开课口令后用可信运行事务开启；维护时不得预开、预填时间或造授权。第1天全部未完项真实完成、欠时核清并封存后，才用原 `advance_occupied_day` 进入第2天。
++
++### 第1天续的可信接续顺序（2026-11-18起课堂顺序由上方“第1天重启”取代；接线说明仍有效，原文保留作历史）
+ 
+ 补核答接线：`方案/课堂执行/第1天原稿补核答可信接线.py`；仍走原 `commit_trusted_recovery(..., feedback_payload=...)`。`begin-supplemental-feedback` 核taskId/checkId、原freezeMilestone/version/content/attempt绑定、真实开场依据、计划分钟和本日未花未预约余额/后继及短休审查；`finish-supplemental-feedback` 逐小问给subquestionChecks、estimatedScoreRate、非官方估分依据、lossReasons和实际反馈消息出处。用原clock-observe记录真实work/model-wait；超预约或缺本次有效续时则留欠时不清项，用settle-supplemental-feedback补原钱包审单后才清欠，原稿和旧签字不覆盖。A1历史精确绑定单走archive-historical-a1-feedback，不新增课堂分钟。
+ 
+@@ -34,7 +48,7 @@
+ 
+ 每天300分钟是总占用上限。讲解、阅读、动笔、提交、批改交流、规范答卷、框架、图、补救、开收、必要短休及仍在课堂等待模型的时间都计入。只有用户实际离开课堂处理无关事务且有起止记录的暂停才停计时。计划是点估，不能冒个人实测；超时照实记账，先停止后续，再按未完动作重排，不压掉必要教学、不暗加第31日。
+ 
+-每日开场说清主题和用途，用表列顺序、实际学什么做什么、预计分钟，再说明独立产物和真实断点。学生开场不用内部编号；内部保原ID。日表、逐日正文、概念包内部、讲稿、净题、核答、图及预算同序。整卷开场不泄题型或专属方法。预计时间与真实已用、剩余分开。
++每日开场说清主题和用途，用表列顺序、实际学什么做什么、预计分钟，再说明独立产物和真实断点。（2026-11-18起开场白按《手机课堂记录/831讲课框架.md》“每日开场白”四块写：考试任务、从题目倒推的主线及学习顺序、每部分为什么学、要交的东西与计划时长；计划分钟可附在顺序后，不另起长表。）学生开场不用内部编号；内部保原ID。日表、逐日正文、概念包内部、讲稿、净题、核答、图及预算同序。整卷开场不泄题型或专属方法。预计时间与真实已用、剩余分开。
+ 
+ 每轮教一个完整小目标，连续讲清再给一组接手；不整包倾倒，也不一笔一问。先呈现完整必要题面，说明求什么；用当前对象、数字和单位解释新词，再写关系。区分原给条件、推得事实和采用解释，例如允许半份就直接说明数量可写成0.5，不用抽象“模型解释”堵入口。
+ 
+diff --git a/方案/课堂执行/R11条件深化可信接线.py b/方案/课堂执行/R11条件深化可信接线.py
+index 2d13d88..be27d70 100644
+--- a/方案/课堂执行/R11条件深化可信接线.py
++++ b/方案/课堂执行/R11条件深化可信接线.py
+@@ -149,7 +149,7 @@ def finish_original_check(api,registry,runtime,requests,checkpoint):
+     def paid_phase(observation):
+         if observation.get('phase') in ('work','model-wait'):
+             return True
+-        if observation.get('phase')!='other' or runtime.get('day')!=1 or clock.get('continuationSession')!=1:
++        if observation.get('phase')!='other' or runtime.get('day')!=1 or (clock.get('continuationSession') or 0)<1:
+             return False
+         # 仅当前续段完整核清的当次继续消息观察；原观察时间照付，不把任意other当核答。
+         rt.user_overtime_grant_minutes(runtime)
+@@ -177,7 +177,7 @@ def finish_original_check(api,registry,runtime,requests,checkpoint):
+     new.setdefault('dayTimingEvidence',{})[str(runtime['day'])]=dict(actualLearningMinutes=work,actualOccupiedMinutes=occupied,clockObservationIds=ids,actualAssessmentRequestsSHA256=digest(requests))
+     stage=rt.stage_index(registry)[sid][1]
+     ceiling=stage['minutes']+rt.ordinary_stage_allowance(runtime,sid)
+-    if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+(rt.user_overtime_grant_minutes(runtime) if runtime.get('day')==1 and clock.get('continuationSession')==1 else 0)+EPS:
++    if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+(rt.user_overtime_grant_minutes(runtime) if runtime.get('day')==1 and (clock.get('continuationSession') or 0)>=1 else 0)+EPS:
+         new.setdefault('normalTimeDebt',[]).append(dict(writeStageId=sid,actualMinutes=occupied,actualEvidence=copy.deepcopy(checkpoint),status='pending-original-check'))
+         return new
+     for req in requests:
+diff --git a/方案/课堂执行/第1天原稿补核答可信接线.py b/方案/课堂执行/第1天原稿补核答可信接线.py
+index 9d980e6..c1cbac5 100644
+--- a/方案/课堂执行/第1天原稿补核答可信接线.py
++++ b/方案/课堂执行/第1天原稿补核答可信接线.py
+@@ -107,7 +107,7 @@ def inactive(api, runtime, allow_debt=False):
+ 
+ def valid_session(api, runtime, allow_overrun=False):
+     clock = runtime.get('occupiedClock', {})
+-    need(runtime.get('day') == 1 and clock.get('continuationSession') == 1 and not clock.get('closed'),
++    need(runtime.get('day') == 1 and (clock.get('continuationSession') or 0) >= 1 and not clock.get('closed'),
+          '四份现场补核只能在已开始的第1天续时段执行')
+     need(not clock.get('paused'), '用户已暂停，不能补发核答')
+     need(not api['recovery'].check_occupied_clock(runtime, allow_overrun=allow_overrun), '原续课时钟不一致或未授权超时')
+@@ -357,7 +357,7 @@ def feedback_issues(api, registry, runtime, task, allow_pending=False):
+         need(timing.get('observations') and timing['startUTC']==timing['observations'][0]['fromUTC'] and timing['endUTC']==timing['observations'][-1]['toUTC'], '补核观察的起止不符')
+         clocks=[runtime.get('occupiedClock',{})]+[x['clock'] for x in runtime.get('occupiedContinuationHistory',{}).get('1',[])]
+         clocks+=list(runtime.get('occupiedClockHistory',{}).values())
+-        matching=[c for c in clocks if c.get('startedAtUTC')==timing['clockStartedAtUTC'] and c.get('continuationSession')==1 and c.get('day')==1]
++        matching=[c for c in clocks if c.get('startedAtUTC')==timing['clockStartedAtUTC'] and (c.get('continuationSession') or 0)>=1 and c.get('day')==1]
+         need(matching,'补核原时钟已失去来源')
+         source_clock=matching[0]
+         need(all(c==source_clock for c in matching),'同一续段时钟身份有冲突副本')
+@@ -471,7 +471,7 @@ def install(api):
+     def request(registry,runtime,req):
+         if runtime.get('supplementalFeedbackActiveExecution') or runtime.get('supplementalFeedbackTimeDebts'):
+             return ['旧稿补核尚未结束或实际超耗待结，不释放其他课或登记通过']
+-        if runtime.get('day')==1 and runtime.get('occupiedClock',{}).get('continuationSession')==1 and not runtime.get('occupiedClock',{}).get('closed') and req.get('action','release') in ('release','resume','recordEvidence','recordAssessment'):
++        if runtime.get('day')==1 and (runtime.get('occupiedClock',{}).get('continuationSession') or 0)>=1 and not runtime.get('occupiedClock',{}).get('closed') and req.get('action','release') in ('release','resume','recordEvidence','recordAssessment'):
+             stage_id=req.get('stageId','')
+             owner=next((a for a in registry.get('activities',[]) if a.get('activityId')==req.get('activityId')), {})
+             downstream=(owner.get('day')==1 and (owner.get('order',0)>=4 or stage_id.startswith(('R5-FIRST:B2#','R5-FIRST:B3#'))))
+@@ -479,7 +479,7 @@ def install(api):
+                 tasks={t['taskId']:t for t in registry['learningTasks']}
+                 pending=[tid for tid in QUESTIONS if feedback_issues(api,registry,runtime,tasks[tid])!=[]]
+                 if pending:
+-                    return ['先对已冻结原稿补核答，不重讲不重写，再进B2及后续：'+'、'.join(pending)]
++                    return ['先对已冻结原稿补核答，再进B2及后续：'+'、'.join(pending)]
+         return old_request(registry,runtime,req)
+ 
+     api['check_d1_recorded_feedback_completion']=lambda registry,runtime,task:feedback_issues(api,registry,runtime,task)
+diff --git a/方案/课堂执行/课程日接续可信接线.py b/方案/课堂执行/课程日接续可信接线.py
+index b0a0b77..b801494 100644
+--- a/方案/课堂执行/课程日接续可信接线.py
++++ b/方案/课堂执行/课程日接续可信接线.py
+@@ -1,4 +1,7 @@
+-"""第1天续：保课程日和旧封存，另记一次真实课堂时段；不改30日配置。
++"""第1天续／第1天重启：保课程日和旧封存，另记真实课堂时段；不改30日配置。
++
++2026-11-18 起用户决定重启第1天（RESTART_POLICY）：续段可多次按时间顺序追加；
++重启续段内可重讲第1天已完成的讲解阶段（只读视图重新计价，旧记录不改）。
+ 
+ 本模块只由原日结接线安装，正式写入继续共用原运行锁、CAS和准入。
+ 旧作答、核答、公共池支付及预约均不重置。新增可信事务均不发送材料。
+@@ -13,6 +16,11 @@ RUN = '方案/课堂执行/正式课堂运行证据R5.json'
+ REG = '方案/课堂执行/已审课堂活动登记R5.json'
+ CFG = '方案/30天任务配置.json'
+ POLICY = dict(choice='甲', sourceUserMessage='甲', selectedAt='2026-11-16 06:26 +08:00')
++RESTART_POLICY = dict(choice='重启第1天', sourceUserMessage='我打算重启第一天，从开场白开始重新教我',
++                      selectedAt='2026-11-18 05:27 +08:00',
++                      meaning='从第1天开场白起完整重教；已有原稿、核答、帮助、时间和封存全部保留；冻结原稿在对应位置补核答')
++OPENING_MESSAGES = ('开始今天的课', '开始第1天', '开始第1天续', '继续第1天', '重启第1天')
++RESTART_REVIEW_KINDS = ('teach-demonstrate',)
+ 
+ 
+ def need(ok, message):
+@@ -42,14 +50,23 @@ def install(api):
+         if not clock.get('continuationSession'):
+             return None
+         history = runtime.get('occupiedContinuationHistory', {}).get(str(runtime.get('day')), [])
+-        need(runtime.get('day') == 1 and clock.get('continuationSession') == 1 and len(history) == 1,
+-             '续课身份或原封存档案不完整')
+-        entry = history[0]
++        session = clock.get('continuationSession')
++        need(runtime.get('day') == 1 and isinstance(session, int) and not isinstance(session, bool) and
++             session >= 1 and len(history) == session, '续课身份或原封存档案不完整')
++        for index, item in enumerate(history):
++            closed = item.get('clock', {})
++            need(closed.get('closed') is True and closed.get('closedSHA256') == rt.object_sha(
++                {k: v for k, v in closed.items() if k != 'closedSHA256'}), '原封存时钟已改变')
++            need(item.get('recordSHA256') == rt.object_sha({k:v for k,v in item.items() if k != 'recordSHA256'}),
++                 '续课历史档案已改变')
++            # 第1条是原第1天封存时钟；第k条（k≥2）是第k-1个续段封存后的时钟，按时间顺序串联。
++            need((closed.get('continuationSession') or 0) == index, '续段历史顺序或身份不连续')
++            if index:
++                need(closed.get('continuationSourceClosedSHA256') == history[index - 1]['clock']['closedSHA256'] and
++                     rt._utc(closed['startedAtUTC']) >= rt._utc(history[index - 1]['clock']['lastObservedAtUTC']),
++                     '续段历史前后封存未串联')
++        entry = history[-1]
+         original = entry.get('clock', {})
+-        need(original.get('closed') is True and original.get('closedSHA256') == rt.object_sha(
+-            {k: v for k, v in original.items() if k != 'closedSHA256'}), '原封存时钟已改变')
+-        need(entry.get('recordSHA256') == rt.object_sha({k:v for k,v in entry.items() if k != 'recordSHA256'}),
+-             '续课历史档案已改变')
+         need(clock.get('continuationSourceClosedSHA256') == original['closedSHA256'] and
+              clock.get('continuationNetBaseline') == entry['daySpentNetMinutes'].get('1', 0) and
+              clock.get('continuationOccupiedBaseline') == entry['daySpentOccupiedMinutes'].get('1', 0),
+@@ -218,8 +235,34 @@ def install(api):
+                  '第1天仍有未完项，先报告剩余项并请用户确认，不自动进入第2天')
+         return old_advance(registry, runtime, *args, **kwargs)
+ 
++    def restart_active(runtime):
++        clock = runtime.get('occupiedClock', {})
++        return bool(clock.get('continuationSession')) and clock.get('restartPolicy') == RESTART_POLICY
++
++    def restart_review_stage(registry, runtime, req):
++        """重启续段中，第1天已开始/已完成的讲解阶段可重讲；返回阶段ID，否则None。"""
++        if not restart_active(runtime) or req.get('action', 'release') not in ('release', 'resume'):
++            return None
++        sid = req.get('stageId')
++        owner = next((a for a in registry.get('activities', []) if a.get('activityId') == req.get('activityId')), {})
++        stage = next((s for s in owner.get('stages', []) if s.get('stageId') == sid), {})
++        if owner.get('day') != 1 or stage.get('kind') not in RESTART_REVIEW_KINDS:
++            return None
++        if sid not in runtime.get('completedStages', {}) and sid not in runtime.get('startedStages', []):
++            return None
++        return sid
++
+     def request(registry, runtime, req):
+-        errors = old_request(registry, runtime, req)
++        review_sid = restart_review_stage(registry, runtime, req)
++        if review_sid:
++            # 只读视图：本次重讲按该讲解阶段原分钟重新计价；不读旧已耗、不改真实运行账。
++            view = copy.deepcopy(runtime)
++            view['startedStages'] = [x for x in view.get('startedStages', []) if x != review_sid]
++            view.get('stageSpentNetMinutes', {}).pop(review_sid, None)
++            view.get('stageTimingEvidence', {}).pop(review_sid, None)
++            errors = old_request(registry, view, req)
++        else:
++            errors = old_request(registry, runtime, req)
+         clock = runtime.get('occupiedClock', {})
+         if clock.get('closed'):
+             errors.append('本日已封存；有未完须按第1天续可信开场，不可直接发课')
+@@ -231,8 +274,9 @@ def install(api):
+                         errors.append('第1天续当前上限已用尽，先报告未完；须用户当次明确继续及真实时间证据才放宽')
+                     source = archive(runtime)['clock']['closeEvidence']['pendingWork']
+                     refs = {row.get('reference') for row in source}
+-                    if req.get('stageId') not in refs:
+-                        errors.append('第1天续只接原封存未完阶段，不重开已完成内容或挤入第2天')
++                    if req.get('stageId') not in refs and not review_sid:
++                        errors.append('第1天续只接原封存未完阶段，不重开已完成内容或挤入第2天；'
++                                      '第1天重启只额外允许重讲第1天已讲过的讲解阶段')
+                 except (ValueError, KeyError, TypeError) as exc:
+                     errors.append(str(exc))
+         return list(dict.fromkeys(errors))
+@@ -241,9 +285,13 @@ def install(api):
+         clock = runtime.get('occupiedClock', {})
+         need(runtime.get('day') == 1 and clock.get('closed') is True,
+              '只可接续已封存且未完的第1天')
+-        need(not runtime.get('occupiedContinuationHistory', {}).get('1'),
+-             '本次第1天续时段已启用，不自动加续段；到300分钟仍未完请报告用户')
+-        need(not old_check(runtime, allow_overrun=True), '原占用链不一致')
++        history = runtime.get('occupiedContinuationHistory', {}).get('1', [])
++        need((clock.get('continuationSession') or 0) == len(history),
++             '上一续段未按原流程封存，或续段历史不连续；不自动加续段')
++        # 第2个及以后的续段：上一续段时钟带累计基线，须用续段视图核；原第1天封存仍用原检查。
++        chain_errors = (clock_check(runtime, allow_overrun=True) if clock.get('continuationSession')
++                        else old_check(runtime, allow_overrun=True))
++        need(not chain_errors, '原占用链不一致')
+         need(clock.get('closedSHA256') == rt.object_sha({k:v for k,v in clock.items() if k != 'closedSHA256'}),
+              '原封存校验不一致')
+         work = clock.get('closeEvidence', {}).get('pendingWork')
+@@ -251,7 +299,7 @@ def install(api):
+         need(review.get('sourceConfigSHA256') == registry.get('sourceConfigSHA256') and
+              review.get('previousClosedSHA256') == clock['closedSHA256'] and
+              review.get('pendingWorkCarried') == work, '未完清单/配置/封存来源失配')
+-        need(review.get('sourceUserMessage') in ('开始今天的课', '开始第1天', '开始第1天续', '继续第1天') and
++        need(review.get('sourceUserMessage') in OPENING_MESSAGES and
+              review.get('liveMessageRef') and review.get('actualContinuationOpeningEvidence') and
+              review.get('remainingScheduleReview'), '须当前用户实时续课口令、实际开场和后继排程核对')
+         need(rt._utc(observed_at_utc) >= rt._utc(clock['lastObservedAtUTC']), '续课时刻早于原结束')
+@@ -263,9 +311,10 @@ def install(api):
+         new = copy.deepcopy(runtime)
+         entry = dict(clock=copy.deepcopy(clock), daySpentNetMinutes=copy.deepcopy(runtime['daySpentNetMinutes']),
+                      daySpentOccupiedMinutes=copy.deepcopy(runtime['daySpentOccupiedMinutes']),
+-                     continuationOpeningReview=copy.deepcopy(review), policy=copy.deepcopy(POLICY))
++                     continuationOpeningReview=copy.deepcopy(review), policy=copy.deepcopy(POLICY),
++                     restartPolicy=copy.deepcopy(RESTART_POLICY))
+         entry['recordSHA256'] = rt.object_sha(entry)
+-        new.setdefault('occupiedContinuationHistory', {})['1'] = [entry]
++        new.setdefault('occupiedContinuationHistory', {})['1'] = copy.deepcopy(history) + [entry]
+         net = runtime['daySpentNetMinutes'].get('1', 0)
+         occupied = runtime['daySpentOccupiedMinutes'].get('1', 0)
+         # 原start只接受无旧时钟/净耗的开场；在纯临时视图调用后立即恢复累计净账。
+@@ -274,8 +323,10 @@ def install(api):
+         new = rt.start_occupied_day(registry, new, observed_at_utc, review['actualContinuationOpeningEvidence'])
+         new['daySpentNetMinutes']['1'] = net
+         new['daySpentOccupiedMinutes']['1'] = occupied
+-        new['occupiedClock'].update(continuationSession=1, continuationSourceClosedSHA256=clock['closedSHA256'],
+-            continuationNetBaseline=net, continuationOccupiedBaseline=occupied, continuationLabel='第1天续')
++        new['occupiedClock'].update(continuationSession=len(history) + 1,
++            continuationSourceClosedSHA256=clock['closedSHA256'],
++            continuationNetBaseline=net, continuationOccupiedBaseline=occupied, continuationLabel='第1天重启',
++            restartPolicy=copy.deepcopy(RESTART_POLICY))
+         new['pendingWorkFromPreviousDay'] = copy.deepcopy(work)
+         new['courseDayContinuationPolicy'] = copy.deepcopy(POLICY)
+         need(not clock_check(new), '新续课时钟一致性未通过')
+diff --git a/资料/教学备课/R5每日开场/第01天.md b/资料/教学备课/R5每日开场/第01天.md
+index 078a6df..fc053ac 100644
+--- a/资料/教学备课/R5每日开场/第01天.md
++++ b/资料/教学备课/R5每日开场/第01天.md
+@@ -1,20 +1,52 @@
+-# 第1天｜预算、消费选择和货币
+-
+-今天先从单价和购买量列预算，再求最佳分配。宏观部分用同一套记账思路区分余额、储蓄和两种货币加总。
+-
+-| 原课序 | 分钟 |
+-|---|---:|
+-| 确认停点 | 3 |
+-| 列预算、算正幂、解两商品并写出三笔支出 | 62 |
+-| 短休 | 5 |
+-| 比每元边际效用、做真题并核答、分清余额与流量 | 82.75 |
+-| 短休 | 5 |
+-| 算储蓄、购买力和货币乘数，按正负解参数不等式 | 80.75 |
+-| 短休 | 5 |
+-| 检查生产和成本函数的同比缩放 | 13 |
+-| 回补及课堂等待 | 41.75 |
+-| 保存真实稿和下次起点 | 1.75 |
+-
+-要交的主要结果是完整预算与最优消费量、真题指定两问的独立稿、储蓄与货币乘数计算，以及参数分支和缩放判断。真题题面随独立作答发出，提交后再核答。
+-
+-原计划共300分钟，含短休和课堂等待。第1天续从实时回执列出的冻结原稿欠核开始。补核后接未交的跟写与后续任务，续课实际用时按当次时钟记录。
++# 第1天｜预算、消费者最优选择和货币
++
++**今天要拿下的考试任务**
++
++- 微观：在预算之内求出两种、三种商品的最优购买量；然后独立完成2018年微观第1题的第(1)(3)问。真题题面在独立作答开始时才发。
++- 宏观：算储蓄、购买力和价格涨幅；用现金、存款和准备金求货币乘数和货币供给。
++- 工具：解含参数的不等式；判断生产函数和成本函数在同比缩放时怎样变化。
++
++**从题目倒推的主线**
++
++微观：
++
++要写出最优购买量和每种商品的花费
++↑ 需要会：比较“每多花1元换来的效用”，找出最好的分配
++↑ 需要会：带分数指数和开方的幂运算（效用函数里会用到）
++↑ 需要会：把单价、购买量和收入写成预算，分清最低量、额外数量和额外费用
++
++所以按这个顺序学：
++① 列预算 → ② 幂运算 → ③ 两种商品、三种商品的最佳分配 → ④ 独立做真题并核答
++
++宏观（和微观并列，不依赖微观）：
++
++要算出货币乘数和货币供给
++↑ 需要会：用现金比、准备金比把银行准备金和货币总量联系起来
++↑ 需要分清：某一时点的余额，和一段时间里的变化量（储蓄就是变化量）
++
++所以按这个顺序学：
++⑤ 余额与变化量、储蓄和购买力 → ⑥ 货币乘数
++
++工具（各自独立，后面的题会用）：
++⑦ 含参数的不等式 → ⑧ 同比缩放
++
++**每部分为什么学**
++
++- ①：学完能把任何“给单价、给收入”的题写成预算，这是所有消费者选择题的第一步。
++- ②：学完能对 \(\sqrt{x}\)、\(x^{\frac{1}{2}}\) 这类式子做运算和求导，真题的效用函数要用。
++- ③：学完能求出两种、三种商品的最优购买量，并写出每种商品花多少钱。
++- ④：在限时条件下独立写出真题两问，交卷后再逐问核对得分点。
++- ⑤：学完能区分余额和变化量，算出储蓄、购买力和价格涨幅。
++- ⑥：学完能写出货币乘数，并说清它成立需要的条件。
++- ⑦：学完能判断解题时哪些数可以除、除了以后不等号要不要变向。
++- ⑧：学完能判断一个成本式在所有价格同比上涨时是否按同比例变化。
++
++**今天要交的东西**
++
++- 预算和最优购买量的接手作答；
++- 2018年微观真题两问的独立作答稿；
++- 储蓄、购买力和货币乘数的计算；
++- 含参数不等式的分情况解答；
++- 同比缩放的判断。
++
++计划约300分钟，含三次5分钟短休；实际用时按真实时钟记录。
+diff --git a/资料/教学备课/教师开场详表R5/第01天.md b/资料/教学备课/教师开场详表R5/第01天.md
+index 418f423..508f866 100644
+--- a/资料/教学备课/教师开场详表R5/第01天.md
++++ b/资料/教学备课/教师开场详表R5/第01天.md
+@@ -37,4 +37,4 @@
+ - 完成“解含参数的等式或不等式，先分清哪些数可以除”的全部所求及必要依据，保存本轮产物。
+ - 完成“同比改变投入或价格，回原函数核有限变化，并判断候选成本式是否满足价格一次齐次”的全部所求及必要依据，保存本轮产物。
+ 
+-第1天续先按实时回执补核已冻结的原稿，再接尚未提交的跟写和后续任务。仅首次启动核开课口令；已开课从运行账续接。
++第1天重启（用户2026-11-18 05:27决定）：从开场白开始完整重教，按“学生没学过”组织，学生正文不写“上次讲过”“补充一下”。已有原稿、核答、帮助、时间记录全部保留。A1已核答，重讲后不重做；T08、A2、A3、B1冻结原稿在各自讲解之后的核答位置补核答（只核原稿、给估计得分率和丢分原因，不要求重抄，补核段内不重讲不重写）；之后B2、B3及原日表第4—11项按登记顺序进行。规则见《方案/带学规则.md》“第1天重启”一节。仅首次启动核开课口令；已开课从运行账续接。
+diff --git a/资料/教学备课/逐日实施稿/第01天.md b/资料/教学备课/逐日实施稿/第01天.md
+index 7c21775..de3e7dc 100644
+--- a/资料/教学备课/逐日实施稿/第01天.md
++++ b/资料/教学备课/逐日实施稿/第01天.md
+@@ -1,23 +1,57 @@
+-# 第1天｜预算、消费选择和货币
+-
+-今天先从单价和购买量列预算，再求最佳分配。宏观部分用同一套记账思路区分余额、储蓄和两种货币加总。
+-
+-| 原课序 | 分钟 |
+-|---|---:|
+-| 确认停点 | 3 |
+-| 列预算、算正幂、解两商品并写出三笔支出 | 62 |
+-| 短休 | 5 |
+-| 比每元边际效用、做真题并核答、分清余额与流量 | 82.75 |
+-| 短休 | 5 |
+-| 算储蓄、购买力和货币乘数，按正负解参数不等式 | 80.75 |
+-| 短休 | 5 |
+-| 检查生产和成本函数的同比缩放 | 13 |
+-| 回补及课堂等待 | 41.75 |
+-| 保存真实稿和下次起点 | 1.75 |
+-
+-要交的主要结果是完整预算与最优消费量、真题指定两问的独立稿、储蓄与货币乘数计算，以及参数分支和缩放判断。真题题面随独立作答发出，提交后再核答。
+-
+-原计划共300分钟，含短休和课堂等待。第1天续从实时回执列出的冻结原稿欠核开始。补核后接未交的跟写与后续任务，续课实际用时按当次时钟记录。
++# 第1天｜预算、消费者最优选择和货币
++
++**今天要拿下的考试任务**
++
++- 微观：在预算之内求出两种、三种商品的最优购买量；然后独立完成2018年微观第1题的第(1)(3)问。真题题面在独立作答开始时才发。
++- 宏观：算储蓄、购买力和价格涨幅；用现金、存款和准备金求货币乘数和货币供给。
++- 工具：解含参数的不等式；判断生产函数和成本函数在同比缩放时怎样变化。
++
++**从题目倒推的主线**
++
++微观：
++
++要写出最优购买量和每种商品的花费
++↑ 需要会：比较“每多花1元换来的效用”，找出最好的分配
++↑ 需要会：带分数指数和开方的幂运算（效用函数里会用到）
++↑ 需要会：把单价、购买量和收入写成预算，分清最低量、额外数量和额外费用
++
++所以按这个顺序学：
++① 列预算 → ② 幂运算 → ③ 两种商品、三种商品的最佳分配 → ④ 独立做真题并核答
++
++宏观（和微观并列，不依赖微观）：
++
++要算出货币乘数和货币供给
++↑ 需要会：用现金比、准备金比把银行准备金和货币总量联系起来
++↑ 需要分清：某一时点的余额，和一段时间里的变化量（储蓄就是变化量）
++
++所以按这个顺序学：
++⑤ 余额与变化量、储蓄和购买力 → ⑥ 货币乘数
++
++工具（各自独立，后面的题会用）：
++⑦ 含参数的不等式 → ⑧ 同比缩放
++
++**每部分为什么学**
++
++- ①：学完能把任何“给单价、给收入”的题写成预算，这是所有消费者选择题的第一步。
++- ②：学完能对 \(\sqrt{x}\)、\(x^{\frac{1}{2}}\) 这类式子做运算和求导，真题的效用函数要用。
++- ③：学完能求出两种、三种商品的最优购买量，并写出每种商品花多少钱。
++- ④：在限时条件下独立写出真题两问，交卷后再逐问核对得分点。
++- ⑤：学完能区分余额和变化量，算出储蓄、购买力和价格涨幅。
++- ⑥：学完能写出货币乘数，并说清它成立需要的条件。
++- ⑦：学完能判断解题时哪些数可以除、除了以后不等号要不要变向。
++- ⑧：学完能判断一个成本式在所有价格同比上涨时是否按同比例变化。
++
++**今天要交的东西**
++
++- 预算和最优购买量的接手作答；
++- 2018年微观真题两问的独立作答稿；
++- 储蓄、购买力和货币乘数的计算；
++- 含参数不等式的分情况解答；
++- 同比缩放的判断。
++
++计划约300分钟，含三次5分钟短休；实际用时按真实时钟记录。
++
++第1天重启（用户2026-11-18 05:27决定）：从开场白开始完整重教，按“学生没学过”组织，学生正文不写“上次讲过”“补充一下”。已有原稿、核答、帮助、时间记录全部保留。A1已核答，重讲后不重做；T08、A2、A3、B1冻结原稿在各自讲解之后的核答位置补核答（只核原稿、给估计得分率和丢分原因，不要求重抄，补核段内不重讲不重写）；之后B2、B3及原日表第4—11项按登记顺序进行。规则见《方案/带学规则.md》“第1天重启”一节。
+ 
+ 教师开场先核当前准入、真实运行状态与用户当次教学指令；尚未正式启动时才核首次开课授权，已经开课不得重新初始化。以下仅教师实施正文，按阶段释放对应角色，不整包发送。
+ 
+diff --git a/资料/教学备课/首段/首课教师执行稿-R5.md b/资料/教学备课/首段/首课教师执行稿-R5.md
+index 5b28ed8..f09045d 100644
+--- a/资料/教学备课/首段/首课教师执行稿-R5.md
++++ b/资料/教学备课/首段/首课教师执行稿-R5.md
+@@ -2,7 +2,7 @@
+ 
+ > 第12轮（2026-11-12）方法主干：B2、B3由加权算术—几何平均不等式改为每元边际效用相等（＝边际替代率等于价格比）＋预算用尽＋边界与唯一；B2开头先复习幂函数求导与偏导。A1—B1保留原数学路线；A2、A3、B1讲解与核答按当前831框架整理，两商品配方法仍用于理解“上界＋达到”和验算。阶段ID与分钟不变。授权：用户2026-11-11 22:44/22:58/23:01/23:06，2026-11-12 04:02/04:03。 原B2、B3稿见 资料/教学备课/微观课程实施候选.json 的 /lessons/0/R12HistoricalBeforeMethodChange 及投影同名字段。
+ 
+-第1天续以正式运行账和当前欠核回执为准。先核真实冻结原稿，再接未交的跟写和后续任务；按当前准入和当次证据继续。
++第1天重启（用户2026-11-18 05:27决定）：从开场白开始完整重教，按“学生没学过”组织，学生正文不写“上次讲过”“补充一下”。已有原稿、核答、帮助、时间记录全部保留。A1已核答，重讲后不重做；T08、A2、A3、B1冻结原稿在各自讲解之后的核答位置补核答（只核原稿、给估计得分率和丢分原因，不要求重抄，补核段内不重讲不重写）；之后B2、B3及原日表第4—11项按登记顺序进行。规则见《方案/带学规则.md》“第1天重启”一节。按当前准入和当次证据推进。
+ 
+ 本稿分完整小目标逐轮发送，每轮到一组接手停下。首次正式教学的内容均完整执行；同一次正式课堂已经交出的同一行可以接着使用，不要求把它另抄成第二张工具卷。规范答案和框架在相应尝试及交流后释放。发生真实困难先查教师表达，再补最早断点，接回原任务；超时留下具体未完成动作，不能用计划分钟证明学生已会。
+ 
