@@ -11,7 +11,7 @@ from urllib.request import urlopen,Request
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from controlled_loopback_display import LocalStudentDisplay
-from release_adapter import AK, Approval, ControlledRelease, Journal, ReleaseDenied, approval_message
+from release_adapter import AK, Approval, ControlledRelease, Journal, ReleaseDenied, approval_message, source_binding_digest
 from test_trusted_preflight import SyntheticCheckout, run
 from trusted_browser_port import Day1TrustedBrowserPort
 from run_controlled_lesson import ensure_publisher_code_separate
@@ -76,16 +76,19 @@ class ControlledBrowserSynthetic(SyntheticCheckout):
             self.url_ready.set()
         self.port=Day1TrustedBrowserPort(self.root,self.commit,self.binding,'SyntheticTeacher',
                                          self.display,on_url,ack_timeout=7)
+        self.review_evidence=(b'831-REVIEWED-SOURCE-BINDING-SHA256:' +
+                              source_binding_digest(self.binding.__dict__).encode('ascii') +
+                              b'\nsynthetic-reviewed-evidence-file')
         self.approval_fields=dict(approved_commit=self.commit,activity_id=self.req.activity_id,
                                   stage_id=self.req.stage_id,material_id=self.req.material_id,
                                   audience='student',payload_sha256=sha256(self.req.payload).hexdigest(),
                                   reviewer='not-real-reviewer-synthetic-only',
-                                  review_evidence_ref='sha256:' + sha256(b'synthetic-reviewed-evidence-file').hexdigest(),
+                                  review_evidence_ref='sha256:' + sha256(self.review_evidence).hexdigest(),
                                   checks={k:True for k in AK},expires_unix=int(time())+300)
         signature=self.key.sign(approval_message(self.approval_fields)).hex()
         self.approval=Approval(**dict(self.approval_fields,signature_hex=signature))
         self.publisher=ControlledRelease(self.port,self.journal,self.key.public_key(),self.commit,
-                                         b'synthetic-reviewed-evidence-file')
+                                         self.review_evidence,source_binding_digest(self.binding.__dict__))
 
     def test_end_to_end_browser_ack_then_synthetic_r5_record(self):
         result={}
