@@ -80,11 +80,12 @@ class ControlledBrowserSynthetic(SyntheticCheckout):
                                   stage_id=self.req.stage_id,material_id=self.req.material_id,
                                   audience='student',payload_sha256=sha256(self.req.payload).hexdigest(),
                                   reviewer='not-real-reviewer-synthetic-only',
-                                  review_evidence_ref='sha256:' + 'a' * 64,
+                                  review_evidence_ref='sha256:' + sha256(b'synthetic-reviewed-evidence-file').hexdigest(),
                                   checks={k:True for k in AK},expires_unix=int(time())+300)
         signature=self.key.sign(approval_message(self.approval_fields)).hex()
         self.approval=Approval(**dict(self.approval_fields,signature_hex=signature))
-        self.publisher=ControlledRelease(self.port,self.journal,self.key.public_key(),self.commit)
+        self.publisher=ControlledRelease(self.port,self.journal,self.key.public_key(),self.commit,
+                                         b'synthetic-reviewed-evidence-file')
 
     def test_end_to_end_browser_ack_then_synthetic_r5_record(self):
         result={}
