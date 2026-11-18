@@ -191,7 +191,8 @@ class Journal:
 
 
 def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
-                           approval: Approval, reviewer_public_key: Ed25519PublicKey) -> None:
+                           approval: Approval, reviewer_public_key: Ed25519PublicKey,
+                           review_evidence: bytes) -> None:
     """Verify an externally approved A-K review for *exact* bytes and material.
 
     This cryptographic check does NOT perform semantic A-K review or prove the
@@ -209,6 +210,10 @@ def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
         or not isinstance(approval.review_evidence_ref, str)
         or re.fullmatch(r'sha256:[0-9a-f]{64}', approval.review_evidence_ref) is None):
         raise ReleaseDenied('INDEPENDENT_REVIEW_NOT_GROUNDED')
+    if (not isinstance(review_evidence, bytes) or not review_evidence
+        or len(review_evidence) > 5_000_000
+        or approval.review_evidence_ref != 'sha256:' + sha256(review_evidence).hexdigest()):
+        raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED')
     if type(approval.expires_unix) is not int or approval.expires_unix <= int(time.time()):
         raise ReleaseDenied('APPROVAL_EXPIRED')
     expected = {
@@ -235,7 +240,9 @@ def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
 
 class ControlledRelease:
     def __init__(self, port: TrustedPort, journal: Journal,
-                 reviewer_public_key: Ed25519PublicKey, pinned_commit: str):
+                 reviewer_public_key: Ed25519PublicKey, pinned_commit: str,
+                 review_evidence: bytes):
+        self.review_evidence = review_evidence
         self.port = port
         self.journal = journal
         self.reviewer_public_key = reviewer_public_key
@@ -244,7 +251,7 @@ class ControlledRelease:
     def _check_approval(self, request: ReleaseRequest, snapshot: TrustedSnapshot, approval: Approval):
         # Use ONE shared validator for both CLI prepublication and actual send.
         # Divergent implementations would permit signature/scope bypasses.
-        verify_signed_approval(request, snapshot, approval, self.reviewer_public_key)
+        verify_signed_approval(request, snapshot, approval, self.reviewer_public_key, self.review_evidence)
 
     def publish(self, request: ReleaseRequest, approval: Approval) -> DeliveryReceipt:
         if request.audience != 'student':
