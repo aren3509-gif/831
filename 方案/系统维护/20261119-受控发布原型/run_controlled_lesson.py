@@ -35,7 +35,8 @@ def ensure_publisher_code_separate(repo_root: Path, code_file: Path) -> None:
 def run(args: argparse.Namespace) -> dict:
     root = args.repo_root.resolve()
     ensure_publisher_code_separate(root, Path(__file__))
-    for file_path in (args.source_binding,args.signed_review,args.reviewer_public_key,args.journal):
+    for file_path in (args.source_binding,args.signed_review,args.reviewer_public_key,
+                      args.review_evidence_file,args.journal):
         ensure_external_secret_path(root,Path(file_path))
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         raise ReleaseDenied('LOCAL_STUDENT_TERMINAL_REQUIRED')
@@ -62,7 +63,11 @@ def run(args: argparse.Namespace) -> dict:
             root,args.approved_commit,binding,args.expected_teaching_holder,
             display,url_callback=lambda url: print('\n831 安全本地教学窗口：'+url+'\n请在本机浏览器打开并确认已看到正文。',flush=True),
             ack_timeout=args.ack_timeout)
-        publisher=ControlledRelease(port,journal,pub,args.approved_commit)
+        try:
+            evidence = args.review_evidence_file.read_bytes()
+        except OSError as exc:
+            raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED') from exc
+        publisher=ControlledRelease(port,journal,pub,args.approved_commit,evidence)
         receipt=publisher.publish(req,approval)
         return {'status':'RECORDED_IN_ORIGINAL_TRUSTED_R5','messageId':receipt.message_id,
                 'deliveredAtUTC':receipt.delivered_at_utc,
@@ -81,6 +86,7 @@ def main() -> int:
     p.add_argument('--source-binding',required=True,type=Path)
     p.add_argument('--signed-review',required=True,type=Path)
     p.add_argument('--reviewer-public-key',required=True,type=Path)
+    p.add_argument('--review-evidence-file',required=True,type=Path)
     p.add_argument('--journal',required=True,type=Path)
     p.add_argument('--ack-timeout',type=int,default=180)
     a=p.parse_args()
