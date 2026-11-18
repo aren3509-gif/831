@@ -15,7 +15,9 @@ import sys
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from release_adapter import AK, ReleaseDenied, approval_message
+from release_adapter import (AK, ReleaseDenied, approval_message,
+                             source_binding_digest, verify_review_source_binding)
+from trusted_source import SourceBinding
 
 REQUIRED = {'approved_commit','activity_id','stage_id','material_id','audience',
             'payload_sha256','reviewer','checks','expires_unix'}
@@ -29,7 +31,7 @@ def resolve_evidence_ref(path: Path) -> str:
 
 
 def sign_existing_review(review_data: dict, evidence_path: Path, private_key_path: Path,
-                         output_path: Path, trusted_repo: Path) -> dict:
+                         output_path: Path, trusted_repo: Path, source_binding_path: Path) -> dict:
     if set(review_data) != REQUIRED:
         raise ReleaseDenied('INDEPENDENT_REVIEW_FIELDS_INVALID')
     if (not isinstance(review_data['checks'], dict) or set(review_data['checks']) != set(AK)
@@ -48,7 +50,20 @@ def sign_existing_review(review_data: dict, evidence_path: Path, private_key_pat
         raise ReleaseDenied('SIGNING_KEY_UNAVAILABLE') from exc
     if not isinstance(key, Ed25519PrivateKey):
         raise ReleaseDenied('SIGNING_KEY_NOT_ED25519')
-    fields = dict(review_data, review_evidence_ref=resolve_evidence_ref(Path(evidence_path)))
+    try:
+        binding=SourceBinding.from_dict(json.loads(Path(source_binding_path).read_text(encoding='utf-8-sig')))
+    except (ValueError,OSError,TypeError) as exc:
+        raise ReleaseDenied('SOURCE_BINDING_SCHEMA_INVALID') from exc
+    if (binding.activity_id,binding.stage_id,binding.material_id,binding.audience)!=(review_data['activity_id'],review_data['stage_id'],review_data['material_id'],review_data['audience']):
+        raise ReleaseDenied('REVIEW_SOURCE_BINDING_MATERIAL_MISMATCH')
+    try:
+        evidence=Path(evidence_path).read_bytes()
+    except OSError as exc:
+        raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_MISSING') from exc
+    if not evidence or len(evidence)>5_000_000:
+        raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_MISSING')
+    verify_review_source_binding(evidence,source_binding_digest(binding.__dict__))
+    fields=dict(review_data,review_evidence_ref='sha256:'+sha256(evidence).hexdigest())
     signed = dict(fields, signature_hex=key.sign(approval_message(fields)).hex())
     out = Path(output_path)
     if out.exists():
@@ -66,11 +81,12 @@ def main() -> int:
     p.add_argument('--private-key',required=True,type=Path)
     p.add_argument('--signed-output',required=True,type=Path)
     p.add_argument('--repo-root',required=True,type=Path)
+    p.add_argument('--source-binding',required=True,type=Path)
     a=p.parse_args()
     try:
         review=json.loads(a.review_decisions.read_text(encoding='utf-8-sig'))
         status=sign_existing_review(review,a.evidence_file,a.private_key,
-                                     a.signed_output,a.repo_root)
+                                     a.signed_output,a.repo_root,a.source_binding)
         print(json.dumps(status,ensure_ascii=False))
         return 0
     except ReleaseDenied as exc:
