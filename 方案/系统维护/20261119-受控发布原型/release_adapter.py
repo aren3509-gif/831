@@ -189,6 +189,47 @@ class Journal:
             raise ReleaseDenied("JOURNAL_INVALID_TRANSITION")
 
 
+def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
+                           approval: Approval, reviewer_public_key: Ed25519PublicKey) -> None:
+    """Verify an externally approved A-K review for *exact* bytes and material.
+
+    This cryptographic check does NOT perform semantic A-K review or prove the
+    signed review's quality. The trusted operator must independently verify
+    reviewer identity, evidence provenance and public-key trust.
+    """
+    if not isinstance(approval, Approval):
+        raise ReleaseDenied('INDEPENDENT_AK_APPROVAL_MISSING')
+    if (not isinstance(approval.checks, dict) or set(approval.checks) != set(AK)
+        or not all(approval.checks[k] is True for k in AK)):
+        raise ReleaseDenied('AK_INCOMPLETE_OR_FAILED')
+    if (not isinstance(approval.reviewer, str) or not approval.reviewer.strip()
+        or approval.reviewer == request.draft_author or
+        not isinstance(approval.review_evidence_ref, str) or not approval.review_evidence_ref.strip()):
+        raise ReleaseDenied('INDEPENDENT_REVIEW_NOT_GROUNDED')
+    if type(approval.expires_unix) is not int or approval.expires_unix <= int(time.time()):
+        raise ReleaseDenied('APPROVAL_EXPIRED')
+    expected = {
+        'approved_commit': snapshot.approved_commit,
+        'activity_id': request.activity_id,
+        'stage_id': request.stage_id,
+        'material_id': request.material_id,
+        'audience': request.audience,
+        'payload_sha256': sha256(request.payload).hexdigest(),
+    }
+    if any(getattr(approval, k) != v for k,v in expected.items()):
+        raise ReleaseDenied('APPROVAL_SCOPE_OR_BYTES_MISMATCH')
+    if not isinstance(reviewer_public_key, Ed25519PublicKey):
+        raise ReleaseDenied('EXTERNAL_REVIEW_KEY_NOT_ED25519')
+    try:
+        if not isinstance(approval.signature_hex, str):
+            raise ValueError('not a hex signature')
+        signature = bytes.fromhex(approval.signature_hex)
+        reviewer_public_key.verify(signature, approval_message(approval.signed_fields()))
+    except (ValueError, InvalidSignature, TypeError, OverflowError) as exc:
+        raise ReleaseDenied('INVALID_APPROVAL_SIGNATURE') from exc
+
+
+
 class ControlledRelease:
     def __init__(self, port: TrustedPort, journal: Journal,
                  reviewer_public_key: Ed25519PublicKey, pinned_commit: str):
@@ -198,29 +239,9 @@ class ControlledRelease:
         self.pinned_commit = pinned_commit
 
     def _check_approval(self, request: ReleaseRequest, snapshot: TrustedSnapshot, approval: Approval):
-        if not approval or not isinstance(approval, Approval):
-            raise ReleaseDenied("INDEPENDENT_AK_APPROVAL_MISSING")
-        if set(approval.checks) != set(AK) or not all(approval.checks[k] is True for k in AK):
-            raise ReleaseDenied("AK_INCOMPLETE_OR_FAILED")
-        if not approval.reviewer or approval.reviewer == request.draft_author or not approval.review_evidence_ref:
-            raise ReleaseDenied("INDEPENDENT_REVIEW_NOT_GROUNDED")
-        if type(approval.expires_unix) is not int or approval.expires_unix <= int(time.time()):
-            raise ReleaseDenied("APPROVAL_EXPIRED")
-        expected = {
-            'approved_commit': snapshot.approved_commit,
-            'activity_id': request.activity_id,
-            'stage_id': request.stage_id,
-            'material_id': request.material_id,
-            'audience': request.audience,
-            'payload_sha256': sha256(request.payload).hexdigest(),
-        }
-        if any(getattr(approval, k) != v for k, v in expected.items()):
-            raise ReleaseDenied("APPROVAL_SCOPE_OR_BYTES_MISMATCH")
-        try:
-            signature = bytes.fromhex(approval.signature_hex)
-            self.reviewer_public_key.verify(signature, approval_message(approval.signed_fields()))
-        except (ValueError, InvalidSignature, TypeError) as exc:
-            raise ReleaseDenied("INVALID_APPROVAL_SIGNATURE") from exc
+        # Use ONE shared validator for both CLI prepublication and actual send.
+        # Divergent implementations would permit signature/scope bypasses.
+        verify_signed_approval(request, snapshot, approval, self.reviewer_public_key)
 
     def publish(self, request: ReleaseRequest, approval: Approval) -> DeliveryReceipt:
         if request.audience != 'student':
