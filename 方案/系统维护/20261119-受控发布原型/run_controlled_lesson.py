@@ -26,8 +26,15 @@ def ensure_external_secret_path(repo_root: Path, item: Path) -> None:
         raise ReleaseDenied('TRUSTED_PUBLISHER_SECRETS_OR_JOURNAL_INSIDE_CODEX_REPO')
 
 
+def ensure_publisher_code_separate(repo_root: Path, code_file: Path) -> None:
+    """A publisher inside the mutable teaching checkout is not a trusted boundary."""
+    if code_file.resolve().is_relative_to(repo_root.resolve()):
+        raise ReleaseDenied('PUBLISHER_CODE_INSIDE_TEACHING_CHECKOUT')
+
+
 def run(args: argparse.Namespace) -> dict:
     root = args.repo_root.resolve()
+    ensure_publisher_code_separate(root, Path(__file__))
     for file_path in (args.source_binding,args.signed_review,args.reviewer_public_key,args.journal):
         ensure_external_secret_path(root,Path(file_path))
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
