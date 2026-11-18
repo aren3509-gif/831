@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "r14-independent-review-v1",
+  "reviewedAtDate": "2026-11-18",
+  "reviewer": {
+    "identity": "/root/r14_review_sol",
+    "role": "第14轮第1天重启候选的正式独立审阅者",
+    "model": "Sol High",
+    "nonAuthor": true,
+    "participatedInCandidateChanges": false,
+    "participatedInAuthorReceipts": false
+  },
+  "candidateCommit": "b94b909e3924737a8cc297a166019d17f96bc962",
+  "baseCommit": "2537de23e877a5ccabc08068c909c51172efe0f2",
+  "artifacts": {
+    "规则与简报.patch": "fcdca7e65685f487d316b58e83514dfa2134e68d262a2cb95c53e28e681569c1",
+    "接线与第1天正文.patch": "500337d12ee64363f2d57f1246bcdd74d660cc27e3300d3fc8f5af851028487b",
+    "数值审单.json": "22eae7f224dc6365b3bec854b7b7bfe6cd4de14fd65bc72a0c8ed807e7198e59",
+    "验收回执.json": "bd672a3e5b39d94a4af2eb2f7a9d9cb8128d11a0ec6ddc74a12282444f44df26"
+  },
+  "passed": false,
+  "outcome": "失败",
+  "contentApproved": false,
+  "runtimeApproved": false,
+  "installationAuthorized": false,
+  "formalClassAuthorized": false,
+  "blockers": [
+    {
+      "id": "scope-5.2",
+      "requirements": ["§1.2 许3", "§5.2(7)(8)", "§5.3(8)(11)", "§11"],
+      "locations": ["方案/课堂执行/第1天原稿补核答可信接线.py:65–81,259–269,363–401,427–440,509–517", "方案/课堂执行/R11条件深化可信接线.py:262–274"],
+      "finding": "附属模块额外改写归档旧稿、历史时钟及原点查找。保留基线的原点查找，第二段报缺真实已付核答时钟。用基线旧稿读取函数，原重写事务归档后再核旧稿报版本主体不符。",
+      "impact": "按当前候选改动会超越限行，按对照回退又失去本候选重写和跨段依赖的证据路径。",
+      "resolution": "对额外读取范围明确裁定，或采用严格限行的实现并复测相同边界。",
+      "evidence": ["evidence/audit-runtime.json", "evidence/audit-rewrite.json", "evidence/audit-conditional-entry.json"]
+    },
+    {
+      "id": "brief-conflicting-entry",
+      "requirements": ["§4.1", "§6.5", "附录B-B/J"],
+      "locations": ["开课简报.py:164–188,268–274,330–348"],
+      "finding": "候选简报实跑第88行要求从开场白开始，第91行给出第1天计划恢复点 B2 跟写。",
+      "impact": "教师可能从旧断点开始，跳过重启开场和先前教学。",
+      "resolution": "首段、后段分别生成一套当前实际起点，并对实发简报做读回。",
+      "evidence": ["evidence/briefing.md"]
+    },
+    {
+      "id": "student-interaction-and-context",
+      "requirements": ["§4.2(4)","§6.3", "附录A.2(5)", "附录B-B/F/G", "附录D"],
+      "locations": ["资料/教学备课/R5完整复验/首课逐轮发送投影.json:7–8 /rounds/0/teacherText 与 /rounds/0/studentPrompt", "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json:356 /goals/7/teacherText", "资料/教学备课/R12学生显示/第一周当前净题等义排版.json:830 /items/53/payload/context/0"],
+      "finding": "A1 讲解直接要求交四项且保留已核任务的交卷动作。零存款材料仍要求依赖前两轮交互，讲解也逐项要求交四类。",
+      "impact": "候选教师照读时会给已核稿重做指令，初见学生会遇到超量或依赖前轮原稿的交互。",
+      "resolution": "保留题意和必交各输出，修当次交回动作及自足措辞，并复核实际发送字段。"
+    },
+    {
+      "id": "release-receipts",
+      "requirements": ["§5.4(4)(6)","§7 验1到3、验9"],
+      "locations": ["验收回执.json/candidateReleasePassed", "验收回执.json/candidateContinuity", "方案/课堂执行/R5当前升级准入.json", "831-base-manifest.json"],
+      "finding": "未封签候选手机清单及接续均失败，3546条全量回放各多一个整轮未闭合原因。作者的接续验收亦失败，验1和验3结果来自其隔离临时封签。",
+      "impact": "没有正式装后通过与同一候选的全量准入证据。",
+      "resolution": "解决范围与正文后，再按批准流程封签并重跑同字节正式验收。",
+      "evidence": ["evidence/phone-candidate.stderr", "evidence/continuity.json", "evidence/audit-replay.json"]
+    }
+  ],
+  "verified": {
+    "cleanBasePatchApplication": true,
+    "runtimeSHA256": "045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529",
+    "runtimeByteIdentical": true,
+    "admissionCodeByteIdentical": true,
+    "thirtyDayScheduleByteIdentical": true,
+    "historicalJSONValueDifferences": 0,
+    "orderedActivities": 343,
+    "orderedStages": 1686,
+    "scopeDay1Activities": 11,
+    "scopeDay1StagesLocated": 61,
+    "scopeDay1OutgoingFields": 92,
+    "day1ChangedOutgoingFieldHashesIndependentlyVerified": 43,
+    "otherDayOutgoingFieldsByteIdentical": 5416,
+    "referenceMismatchBase": 0,
+    "referenceMismatchCandidate": 0,
+    "existingRepositorySimulationTestsPassed": 47,
+    "independentlyRecomputedMathFamilies": 15,
+    "candidateSupplementB2AfterAllFour": true,
+    "candidateA3BoundToSecondSession": true,
+    "candidateSixReviewsAppendAndPreserveOldFacts": true,
+    "candidateSecondFreshOpeningWorks": true,
+    "candidateSecondOpeningReusedReferenceBlocked": true,
+    "candidateDay2Blocked": true,
+    "candidatePrematureOriginalAndAnswerBlockedInTestedStates": true,
+    "candidateA2RewritePaidWriteFreezeAssistedCheck": true,
+    "candidateR11CheckedSamePaidOriginBothSessions": true,
+    "candidateR11PreparedAndStartedSameProbeBothSessions": true,
+    "rawReplayCompared": 3546,
+    "rawReplayChanged": 3546,
+    "protectedUnreleasedQuestionOrAnswerTextIncludedInReview": false
+  },
+  "notPerformedOrUnverified": [
+    "作者49个数值结果组的独立逐项重算",
+    "执行沙箱使 Chromium 无法启动，未复现作者四屏宽度显示结果",
+    "正式安装后的写入事务、同锁 CAS、完整上课顺序端到端、真实课堂或正式装后读回",
+    "未向真实运行账、授课权、在用树、Git 或远端写入，未执行压缩包内容"
+  ],
+  "writtenReview": "非作者书面审单.md"
+}

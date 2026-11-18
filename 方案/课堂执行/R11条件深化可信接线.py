@@ -146,10 +146,12 @@ def finish_original_check(api,registry,runtime,requests,checkpoint):
          all(a['toUTC']==b['fromUTC'] for a,b in zip(observations,observations[1:])),'原CHECK真实连续观察缺失')
     occupied=sum(o['elapsedMinutes'] for o in observations)
     need(abs(clock['occupiedMinutes']-active['occupiedMinutes']-occupied)<EPS,'原CHECK占用差额不守恒')
+    session=clock.get('continuationSession')
+    day_one_continuation=runtime.get('day')==1 and type(session) is int and session>=1
     def paid_phase(observation):
         if observation.get('phase') in ('work','model-wait'):
             return True
-        if observation.get('phase')!='other' or runtime.get('day')!=1 or clock.get('continuationSession')!=1:
+        if observation.get('phase')!='other' or not day_one_continuation:
             return False
         # 仅当前续段完整核清的当次继续消息观察；原观察时间照付，不把任意other当核答。
         rt.user_overtime_grant_minutes(runtime)
@@ -177,7 +179,7 @@ def finish_original_check(api,registry,runtime,requests,checkpoint):
     new.setdefault('dayTimingEvidence',{})[str(runtime['day'])]=dict(actualLearningMinutes=work,actualOccupiedMinutes=occupied,clockObservationIds=ids,actualAssessmentRequestsSHA256=digest(requests))
     stage=rt.stage_index(registry)[sid][1]
     ceiling=stage['minutes']+rt.ordinary_stage_allowance(runtime,sid)
-    if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+(rt.user_overtime_grant_minutes(runtime) if runtime.get('day')==1 and clock.get('continuationSession')==1 else 0)+EPS:
+    if new['stageSpentNetMinutes'][sid]>ceiling+EPS or clock['occupiedMinutes']>300+(rt.user_overtime_grant_minutes(runtime) if day_one_continuation else 0)+EPS:
         new.setdefault('normalTimeDebt',[]).append(dict(writeStageId=sid,actualMinutes=occupied,actualEvidence=copy.deepcopy(checkpoint),status='pending-original-check'))
         return new
     for req in requests:
@@ -259,7 +261,19 @@ def source_check(api, registry, runtime, spec):
                  all(c.get('status') == 'correct' and c.get('draftEvidence') and c.get('mathematicalReason') for c in checks),
                  '原核答必须同稿/attempt、全部真实正确，不能靠完成旗标')
             proof = done['actualEvidence']; ids = proof.get('clockObservationIds', [])
-            paid_clock = runtime.get('occupiedClock', {}) if done['actualCompletionDay'] == runtime['day'] else runtime.get('occupiedClockHistory', {}).get(str(done['actualCompletionDay']), {})
+            if done['actualCompletionDay'] == runtime['day']:
+                paid_clock = runtime.get('occupiedClock', {})
+                observed = {o['observationId']:o for o in paid_clock.get('observations', [])}
+                if runtime['day'] == 1 and paid_clock.get('continuationSession') and ids and not set(ids) <= observed.keys():
+                    # 先核当前续段的完整封存链，再从一个历史时钟内找齐同一核答的全部观察。
+                    need(not api['recovery'].check_occupied_clock(runtime, allow_overrun=True), '第1天原核答的续段封存链不一致')
+                    history = runtime.get('occupiedContinuationHistory', {}).get('1', [])
+                    matching = [c for c in (row['clock'] for row in history) if c.get('day') == 1 and
+                                set(ids) <= {o['observationId'] for o in c.get('observations', [])}]
+                    need(len(matching) == 1, '原基线CHECK须绑定唯一的已封存时钟')
+                    paid_clock = matching[0]
+            else:
+                paid_clock = runtime.get('occupiedClockHistory', {}).get(str(done['actualCompletionDay']), {})
             observed = {o['observationId']:o for o in paid_clock.get('observations', [])}
             need(ids and all(i in observed for i in ids) and sum(observed[i]['elapsedMinutes'] for i in ids) > 0 and
                  any(observed[i]['phase'] == 'work' for i in ids), '原基线CHECK缺真实已付核答时钟')

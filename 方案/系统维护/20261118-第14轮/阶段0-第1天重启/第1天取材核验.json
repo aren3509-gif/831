@@ -1,0 +1,1654 @@
+{
+  "passed": true,
+  "stages": 61,
+  "changedStudentFields": 47,
+  "outOfScopeFieldsByteIdentical": 5416,
+  "originalQuestionByteIdentical": true,
+  "sealedFactsHashes": {
+    "方案/课堂执行/正式课堂运行证据R5.json": "045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529",
+    "方案/30天任务配置.json": "13c2ce2a52afc315893e34da7d412b444dd8eaaccaf3de54ec18e9c71fc587e2",
+    "方案/课堂执行/课堂准入核验R5.py": "136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8"
+  },
+  "positions": [
+    {
+      "activityId": "TOOL:T02.base:budget",
+      "stageId": "R5-FIRST:A1#TEACH",
+      "kind": "teach-demonstrate",
+      "minutes": 10,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/0",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A1#TEACH::teacher-first-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/0/teacherText",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T02.base:budget",
+      "stageId": "R5-FIRST:A1#WRITE",
+      "kind": "complete-learning-task-write",
+      "minutes": 7,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/0",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A1#WRITE::clean-first-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/0/studentPrompt",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T02.base:budget",
+      "stageId": "R5-FIRST:A1#CHECK",
+      "kind": "learning-task-feedback-framework",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/0",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A1#CHECK::first-round-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/0/teacherAnswer",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T08.base:powers",
+      "stageId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "kind": "teach-demonstrate",
+      "minutes": 8,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/0/teacherText",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/0/teacherText",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T08.base:powers",
+      "stageId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "kind": "guided-write",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/0/studentPrompt",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-WRITE::clean-tool-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/0/studentPrompt",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T08.base:powers",
+      "stageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+      "kind": "guided-feedback",
+      "minutes": 2,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/0/teacherAnswer",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T08.base:powers#CURRENT-COMPLETE::tool-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/0/teacherAnswer",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:A2#ROUND#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/1/teacherText",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A2#ROUND#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/1/teacherText",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:A2#ROUND#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 2.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/1/studentPrompt",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A2#ROUND#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/1/studentPrompt",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:A2#ROUND",
+      "kind": "guided-feedback",
+      "minutes": 1.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/1/teacherAnswer",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A2#ROUND::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/1/teacherAnswer",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:A3#ROUND#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 7,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/2/teacherText",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A3#ROUND#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/2/teacherText",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:A3#ROUND#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/2/studentPrompt",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A3#ROUND#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/2/studentPrompt",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:A3#ROUND",
+      "kind": "guided-feedback",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/2/teacherAnswer",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:A3#ROUND::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/2/teacherAnswer",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B1#ROUND#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/3/teacherText",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B1#ROUND#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/3/teacherText",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B1#ROUND#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 2,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/3/studentPrompt",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B1#ROUND#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/3/studentPrompt",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B1#ROUND",
+      "kind": "guided-feedback",
+      "minutes": 1,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/3/teacherAnswer",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B1#ROUND::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/3/teacherAnswer",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 10,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/4/teacherText",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B2#ROUND#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/4/teacherText",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/4/studentPrompt",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B2#ROUND#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/4/studentPrompt",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B2#ROUND",
+      "kind": "guided-feedback",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/4/teacherAnswer",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B2#ROUND::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/4/teacherAnswer",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B2:inspect",
+          "outbound": [
+            {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "pointer": "/materials/0/payload",
+              "sha256": "6d8473c9fb2e929fd40039b1259e91a54666de79dbfcbe3fc7e85383ac7dea28"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B2:bridge",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/0/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B2:write",
+          "outbound": [
+            {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "pointer": "/materials/2/payload",
+              "sha256": "6d8473c9fb2e929fd40039b1259e91a54666de79dbfcbe3fc7e85383ac7dea28"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B2:freeze",
+          "outbound": [
+            {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "pointer": "/materials/3/payload",
+              "sha256": "6d8473c9fb2e929fd40039b1259e91a54666de79dbfcbe3fc7e85383ac7dea28"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B2:check",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/1/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B2:return",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/2/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#TEACH",
+      "kind": "teach-demonstrate",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/5",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B3#TEACH::teacher-first-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/5/teacherText",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#WRITE",
+      "kind": "complete-learning-task-write",
+      "minutes": 7,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/5",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B3#WRITE::clean-first-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/5/studentPrompt",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-M01-L01",
+      "stageId": "R5-FIRST:B3#CHECK",
+      "kind": "learning-task-feedback-framework",
+      "minutes": 3.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+          "pointer": "/rounds/5",
+          "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "R5-FIRST:B3#CHECK::first-round-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
+              "pointer": "/rounds/5/teacherAnswer",
+              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B3:inspect",
+          "outbound": [
+            {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "pointer": "/materials/6/payload",
+              "sha256": "6d8473c9fb2e929fd40039b1259e91a54666de79dbfcbe3fc7e85383ac7dea28"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B3:bridge",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/3/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B3:write",
+          "outbound": [
+            {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "pointer": "/materials/8/payload",
+              "sha256": "6d8473c9fb2e929fd40039b1259e91a54666de79dbfcbe3fc7e85383ac7dea28"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B3:freeze",
+          "outbound": [
+            {
+              "file": "方案/系统维护/20261110-评价闭环R11/深化施工/深化角色材料源.json",
+              "pointer": "/materials/9/payload",
+              "sha256": "6d8473c9fb2e929fd40039b1259e91a54666de79dbfcbe3fc7e85383ac7dea28"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B3:check",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/4/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        },
+        {
+          "materialId": "R11:DEPTH:B3:return",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/5/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "PREVIEW:index-2018-micro-1:scope-1",
+      "stageId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE",
+      "kind": "preview",
+      "minutes": 5,
+      "sources": [
+        {
+          "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+          "pointer": "/days/0/activities/3",
+          "sha256": "85363b9f257bc2284f15906ae10910889c74726bedc7c745111d0a6ce55d16f4"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "PREVIEW:index-2018-micro-1:scope-1#CURRENT-COMPLETE::clean-preview",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/24/administrationText",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "ORIGINAL:index-2018-micro-1:early",
+      "stageId": "ORIGINAL:index-2018-micro-1:early#CURRENT-COMPLETE",
+      "kind": "complete-original-write",
+      "minutes": 20,
+      "sources": [
+        {
+          "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+          "pointer": "/days/0/activities/4",
+          "sha256": "85363b9f257bc2284f15906ae10910889c74726bedc7c745111d0a6ce55d16f4"
+        },
+        {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "pointer": "/members/0",
+          "sha256": "d79e35577fdd88926db11e2ed7cffc4b040d2f87f33066b2858735972da7c1a0"
+        },
+        {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "pointer": "/members/2",
+          "sha256": "d79e35577fdd88926db11e2ed7cffc4b040d2f87f33066b2858735972da7c1a0"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "ORIGINAL:index-2018-micro-1:early#CURRENT-COMPLETE::clean-original",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/0/dayOneCompletePrompt",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "CHECK:index-2018-micro-1:early",
+      "stageId": "CHECK:index-2018-micro-1:early#CURRENT-COMPLETE",
+      "kind": "full-output-feedback",
+      "minutes": 12,
+      "sources": [
+        {
+          "file": "资料/教学备课/逐日分包与规范答卷释放.json",
+          "pointer": "/days/0/activities/5",
+          "sha256": "85363b9f257bc2284f15906ae10910889c74726bedc7c745111d0a6ce55d16f4"
+        },
+        {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "pointer": "/members/0",
+          "sha256": "d79e35577fdd88926db11e2ed7cffc4b040d2f87f33066b2858735972da7c1a0"
+        },
+        {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "pointer": "/answers/index-2018-micro-1:scope-1",
+          "sha256": "ca776705321047d0fd614cff110e6d946aa95f1814030e0bcc6eb168bca3d5c9"
+        },
+        {
+          "file": "资料/教学备课/教师全量训练任务索引.json",
+          "pointer": "/members/2",
+          "sha256": "d79e35577fdd88926db11e2ed7cffc4b040d2f87f33066b2858735972da7c1a0"
+        },
+        {
+          "file": "资料/教学备课/规范答卷逐问审定R3.json",
+          "pointer": "/answers/index-2018-micro-1:scope-3",
+          "sha256": "ca776705321047d0fd614cff110e6d946aa95f1814030e0bcc6eb168bca3d5c9"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "CHECK:index-2018-micro-1:early#CURRENT-COMPLETE::original-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/规范答卷逐问审定R3.json",
+              "pointer": "/answers/index-2018-micro-1:scope-1/dayOneExamAnswer",
+              "sha256": "ca776705321047d0fd614cff110e6d946aa95f1814030e0bcc6eb168bca3d5c9"
+            },
+            {
+              "file": "资料/教学备课/规范答卷逐问审定R3.json",
+              "pointer": "/answers/index-2018-micro-1:scope-3/dayOneExamAnswer",
+              "sha256": "ca776705321047d0fd614cff110e6d946aa95f1814030e0bcc6eb168bca3d5c9"
+            },
+            {
+              "file": "资料/教学备课/R12学生显示/第一周其余原问核后完整框架.json",
+              "pointer": "/items/1/dayOneAfterAnswerExample",
+              "sha256": "b073bcf39a94d34d6f1c66f3f1556c6a82e734a00941e9db7c266c127661ac42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L09",
+      "stageId": "TEACH:W-A01-L09#A0-T1#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/0/goals/0/teacherLanguage",
+          "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L09#A0-T1#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/0/goals/0/teacherLanguage",
+              "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T1#WRITE",
+      "kind": "complete-foundation-write",
+      "minutes": 6,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/0",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-T1#WRITE::clean-foundation-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观首教净题面/W-A01-L09.json",
+              "pointer": "/studentPrompt",
+              "sha256": "386210573be535b4c5b7c76331aa2ad2365d1ef4ad65d62ac967adaead1343f1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T1#FREEZE",
+      "kind": "freeze-draft",
+      "minutes": 0.25,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/0",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T1#CHECK",
+      "kind": "foundation-feedback",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/0",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-T1#CHECK::foundation-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观首教净题面/教师完整核答.json",
+              "pointer": "/entries/0/dayOneTeacherAnswer",
+              "sha256": "330e1ae4357a3ce9c3f1d37c05b5c444701d78b86c8e5216af95dcecc361f977"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-GUIDE#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 5,
+      "sources": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/0/goals/1/teacherLanguage",
+          "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-GUIDE#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/0/goals/1/teacherLanguage",
+              "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-GUIDE#WRITE",
+      "kind": "complete-foundation-write",
+      "minutes": 5,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/1",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-GUIDE#WRITE::clean-foundation-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/22/payload",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-GUIDE#FREEZE",
+      "kind": "freeze-draft",
+      "minutes": 0.25,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/1",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-GUIDE#CHECK",
+      "kind": "foundation-feedback",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/1",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-GUIDE#CHECK::foundation-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课内净题面/A0-GUIDE.json",
+              "pointer": "/teacherAnswer",
+              "sha256": "b16da8eb31f25d652de49fa0d7a29bd34357c8d3a5f0a1b6e18c17c3db45e4a1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-PRICE#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/0/goals/2/teacherLanguage",
+          "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-PRICE#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/0/goals/2/teacherLanguage",
+              "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-PRICE#WRITE",
+      "kind": "complete-foundation-write",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/2",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-PRICE#WRITE::clean-foundation-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课内净题面/A0-PRICE.json",
+              "pointer": "/studentPrompt",
+              "sha256": "20615e9dedfd8e205c7f9ab78e7a59dedab6a1201323a0102725d58a1558a84f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-PRICE#FREEZE",
+      "kind": "freeze-draft",
+      "minutes": 0.25,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/2",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-PRICE#CHECK",
+      "kind": "foundation-feedback",
+      "minutes": 2,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/2",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-PRICE#CHECK::foundation-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课内净题面/A0-PRICE.json",
+              "pointer": "/teacherAnswer",
+              "sha256": "20615e9dedfd8e205c7f9ab78e7a59dedab6a1201323a0102725d58a1558a84f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T4#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/宏观课程实施候选.json",
+          "pointer": "/lessons/0/goals/3/teacherLanguage",
+          "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-T4#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课程实施候选.json",
+              "pointer": "/lessons/0/goals/3/teacherLanguage",
+              "sha256": "f814e46622740e3295a43cede67de5d7d54fa36a3c5de4ef03d12028801971d2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T4#WRITE",
+      "kind": "complete-foundation-write",
+      "minutes": 5,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/3",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-T4#WRITE::clean-foundation-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/23/payload",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T4#FREEZE",
+      "kind": "freeze-draft",
+      "minutes": 0.25,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/3",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "activityId": "FULL:W-A01-L09",
+      "stageId": "FULL:W-A01-L09#A0-T4#CHECK",
+      "kind": "foundation-feedback",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/准备闭环检查/准备整改_新增活动教师核答候选.json",
+          "pointer": "/a0FullCases/3",
+          "sha256": "714c090d461670f6b8471b3cb5610d56784cbbeabe6388f477848c3515c8ce36"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "FULL:W-A01-L09#A0-T4#CHECK::foundation-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/宏观课内净题面/A0-T4.json",
+              "pointer": "/teacherAnswer",
+              "sha256": "c13c73c8174d75f212801ece028f1ac843f73458834012a973260f918c30dff9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/4/teacherText",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/4/teacherText",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-1#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 1,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/4/guidedPrompt",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-1#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/51/payload",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-1",
+      "kind": "guided-feedback",
+      "minutes": 1,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/4/teacherAnswer",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-1::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+              "pointer": "/items/15/studentText",
+              "sha256": "df6df1494498b9801cd0f1c65ff4fd6d24b389d42dc456514bf8f38b18e814c1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-2#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/5/teacherText",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/5/teacherText",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-2#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 1.75,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/5/guidedPrompt",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-2#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/52/payload",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-2",
+      "kind": "guided-feedback",
+      "minutes": 1.25,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/5/teacherAnswer",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-2::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/5/teacherAnswer",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-3#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/6/teacherText",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/6/teacherText",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-3#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 1.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/6/guidedPrompt",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-3#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/6/guidedPrompt",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-3",
+      "kind": "guided-feedback",
+      "minutes": 1,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/6/teacherAnswer",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-3::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/6/teacherAnswer",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-4#EXPLAIN",
+      "kind": "teach-demonstrate",
+      "minutes": 1,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/7/teacherText",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-4#EXPLAIN::teacher-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/7/teacherText",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-4#GUIDED-WRITE",
+      "kind": "guided-write",
+      "minutes": 1,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/7/guidedPrompt",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-4#GUIDED-WRITE::clean-guided-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R12学生显示/第一周当前净题等义排版.json",
+              "pointer": "/items/53/payload",
+              "sha256": "5aa915a00293efe81b3f2d3a99c633c2c86b64344f5fe2289cb3d6ca8202d396"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#R5-SAFE-TEACH-4",
+      "kind": "guided-feedback",
+      "minutes": 0.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+          "pointer": "/goals/7/teacherAnswer",
+          "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#R5-SAFE-TEACH-4::guided-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
+              "pointer": "/goals/7/teacherAnswer",
+              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE",
+      "kind": "complete-safe-task-write",
+      "minutes": 5.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "pointer": "/tasks/10",
+          "sha256": "eab3065fe751bc1f9f55b0046c8e420a107f96946e154bc3cb51a6630a46ca11"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE::clean-safe-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+              "pointer": "/tasks/10/studentPrompt",
+              "sha256": "eab3065fe751bc1f9f55b0046c8e420a107f96946e154bc3cb51a6630a46ca11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-FREEZE",
+      "kind": "freeze-draft",
+      "minutes": 0.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "pointer": "/tasks/10",
+          "sha256": "eab3065fe751bc1f9f55b0046c8e420a107f96946e154bc3cb51a6630a46ca11"
+        }
+      ],
+      "materials": []
+    },
+    {
+      "activityId": "TEACH:W-A01-L06",
+      "stageId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+      "kind": "full-safe-task-feedback",
+      "minutes": 2.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+          "pointer": "/tasks/10",
+          "sha256": "eab3065fe751bc1f9f55b0046c8e420a107f96946e154bc3cb51a6630a46ca11"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK::safe-task-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/保护范围安全基线.json",
+              "pointer": "/tasks/10/teacherAnswerForFeedback",
+              "sha256": "eab3065fe751bc1f9f55b0046c8e420a107f96946e154bc3cb51a6630a46ca11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T02.base:parameter",
+      "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "kind": "teach-demonstrate",
+      "minutes": 10,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/1/teacherText",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/1/teacherText",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T02.base:parameter",
+      "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "kind": "guided-write",
+      "minutes": 4.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/1/studentPrompt",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-WRITE::clean-tool-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/1/studentPrompt",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T02.base:parameter",
+      "stageId": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+      "kind": "guided-feedback",
+      "minutes": 3,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/1/teacherAnswer",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T02.base:parameter#CURRENT-COMPLETE::tool-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/1/teacherAnswer",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            },
+            {
+              "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+              "pointer": "/notes/16",
+              "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T08.scaling",
+      "stageId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "kind": "teach-demonstrate",
+      "minutes": 6.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/15/teacherText",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/15/teacherText",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T08.scaling",
+      "stageId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "kind": "guided-write",
+      "minutes": 4,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/15/studentPrompt",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-WRITE::clean-tool-task",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/15/studentPrompt",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activityId": "TOOL:T08.scaling",
+      "stageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
+      "kind": "guided-feedback",
+      "minutes": 2.5,
+      "sources": [
+        {
+          "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+          "pointer": "/tasks/15/teacherAnswer",
+          "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+        }
+      ],
+      "materials": [
+        {
+          "materialId": "TOOL:T08.scaling#CURRENT-COMPLETE::tool-answer",
+          "outbound": [
+            {
+              "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+              "pointer": "/tasks/15/teacherAnswer",
+              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d"
+            },
+            {
+              "file": "方案/系统维护/20261112-第12轮方法主干/段6/教师私注/共同工具私注.json",
+              "pointer": "/notes/36",
+              "sha256": "5da4887ec10cd36272c33795f9833af12129922bb0e2e8c834ba2705013f1c83"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -62,6 +62,27 @@ def task_and_draft(api, registry, runtime, task_id):
     return task, draft
 
 
+def original_feedback_view(runtime, task):
+    """复核已经转存的旧稿核答，原稿、新稿和各自尝试均从真实记录取。"""
+    key, write, check = task['freezeMilestoneId'], task['writeStageId'], task['checkStageId']
+    tid = task['taskId']
+    drafts = [d for d in runtime.get('frozenDraftHistory', {}).get(key, []) if digest(d) == FROZEN_SHA[tid]]
+    if not drafts:
+        return None
+    need(len(drafts) == 1, '历史原稿不唯一')
+    draft = drafts[0]
+    attempts = [a for a in runtime.get('attemptHistory', {}).get(write, [])
+                if a.get('attemptId') == draft['taskBinding']['attemptId']]
+    signatures = [s for s in runtime.get('stageCompletionHistory', {}).get(check, []) if digest(s) == CHECK_SHA[tid]]
+    need(len(attempts) == len(signatures) == 1, '旧稿对应的历史尝试或原核答签字缺失')
+    view = copy.deepcopy(runtime)
+    view['frozenDrafts'][key] = draft
+    view['activeAttempts'][write] = attempts[0]
+    view['completedStages'][check] = signatures[0]
+    view['frozenDraftHistory'][key].remove(draft)
+    return view
+
+
 def frozen_binding(task, draft):
     return dict(taskId=task['taskId'], checkStageId=task['checkStageId'],
         freezeMilestoneId=task['freezeMilestoneId'], frozenRecordSHA256=digest(draft),
@@ -107,7 +128,8 @@ def inactive(api, runtime, allow_debt=False):
 
 def valid_session(api, runtime, allow_overrun=False):
     clock = runtime.get('occupiedClock', {})
-    need(runtime.get('day') == 1 and clock.get('continuationSession') == 1 and not clock.get('closed'),
+    session = clock.get('continuationSession')
+    need(runtime.get('day') == 1 and type(session) is int and session >= 1 and not clock.get('closed'),
          '四份现场补核只能在已开始的第1天续时段执行')
     need(not clock.get('paused'), '用户已暂停，不能补发核答')
     need(not api['recovery'].check_occupied_clock(runtime, allow_overrun=allow_overrun), '原续课时钟不一致或未授权超时')
@@ -237,6 +259,23 @@ def claimed_ids(runtime):
     return claimed
 
 
+def historical_clock_view(runtime, source_clock):
+    """把运行账临时投影回补核所在续段：时钟取该段，续段历史和续时授权截到该段为止。
+    第2个及以后续段打开后，前段补核的续时观察仍按前段自己的历史和授权核，不借也不受后段影响。"""
+    view=copy.deepcopy(runtime);view['day']=1;view['occupiedClock']=copy.deepcopy(source_clock)
+    session=source_clock.get('continuationSession')
+    history=runtime.get('occupiedContinuationHistory',{}).get('1',[])
+    need(type(session) is int and 1<=session<=len(history), '补核原时钟不是已登记续段')
+    previous=history[session-1]
+    need(previous.get('recordSHA256')==digest({k:v for k,v in previous.items() if k!='recordSHA256'}) and
+         source_clock.get('continuationSourceClosedSHA256')==previous['clock']['closedSHA256'],
+         '补核原时钟与前段封存证据不相符')
+    view.setdefault('occupiedContinuationHistory',{})['1']=copy.deepcopy(history[:session])
+    view['continuationOvertimeGrants']=[copy.deepcopy(g) for g in runtime.get('continuationOvertimeGrants',[])
+                                        if (g.get('continuationSession') or 0)<=session]
+    return view
+
+
 def feedback_phase_allowed(api, runtime, observation):
     if observation.get('phase') in ('work','model-wait'):
         return True
@@ -329,7 +368,7 @@ def settle(api, registry, runtime, payload):
     return new
 
 
-def feedback_issues(api, registry, runtime, task, allow_pending=False):
+def feedback_issues(api, registry, runtime, task, allow_pending=False, include_archived=False):
     """None走原核答协议；[]只证明此精确旧稿已核答，不证明全部正确。"""
     tid=task['taskId']
     if tid not in FROZEN_SHA:
@@ -339,7 +378,10 @@ def feedback_issues(api, registry, runtime, task, allow_pending=False):
     if record is None and not entries:
         return None
     try:
-        original_task,draft=task_and_draft(api,registry,runtime,tid)
+        view = original_feedback_view(runtime, task)
+        if view is not None and not include_archived:
+            return None  # 新稿回到原逐输出核答和补救协议。
+        original_task,draft=task_and_draft(api,registry,view or runtime,tid)
         need(all(task.get(k)==original_task.get(k) for k in ('checkStageId','writeStageId','freezeMilestoneId','costOwner')), '不是这五稿的原执行事件，不能借旧附录')
         if tid==A1:
             need(record==appendix(api['B'])['expectedRecord'], 'A1历史附录绑定不符')
@@ -357,14 +399,21 @@ def feedback_issues(api, registry, runtime, task, allow_pending=False):
         need(timing.get('observations') and timing['startUTC']==timing['observations'][0]['fromUTC'] and timing['endUTC']==timing['observations'][-1]['toUTC'], '补核观察的起止不符')
         clocks=[runtime.get('occupiedClock',{})]+[x['clock'] for x in runtime.get('occupiedContinuationHistory',{}).get('1',[])]
         clocks+=list(runtime.get('occupiedClockHistory',{}).values())
-        matching=[c for c in clocks if c.get('startedAtUTC')==timing['clockStartedAtUTC'] and c.get('continuationSession')==1 and c.get('day')==1]
+        matching=[c for c in clocks if c.get('startedAtUTC')==timing['clockStartedAtUTC'] and c.get('day')==1 and
+                  type(c.get('continuationSession')) is int and c['continuationSession']>=1]
         need(matching,'补核原时钟已失去来源')
         source_clock=matching[0]
         need(all(c==source_clock for c in matching),'同一续段时钟身份有冲突副本')
         if source_clock != runtime.get('occupiedClock',{}):
             need(source_clock.get('closed') is True and source_clock.get('closedSHA256')==digest({k:v for k,v in source_clock.items() if k!='closedSHA256'}), '历史续段时钟未真实封存或指纹变化')
+            session=source_clock['continuationSession']
+            history=runtime.get('occupiedContinuationHistory',{}).get('1',[])
+            if session<len(history):
+                saved=history[session]
+                need(saved.get('clock')==source_clock and saved.get('recordSHA256')==
+                     digest({k:v for k,v in saved.items() if k!='recordSHA256'}), '补核所在历史续段的档案指纹已变')
         # 跨日只选回已保存的原时段上下文；不造时钟、授时或钱包余额。
-        clock_view=copy.deepcopy(runtime);clock_view['day']=1;clock_view['occupiedClock']=copy.deepcopy(source_clock)
+        clock_view=historical_clock_view(runtime,source_clock)
         need(all(feedback_phase_allowed(api,clock_view,o) for o in timing['observations']), '补核观察阶段或原时段继续授权不符')
         observations={o['observationId']:o for c in matching for o in c.get('observations',[])}
         need(all(observations.get(o['observationId'])==o for o in timing['observations']),'补核观察不在原时钟精确字节')
@@ -401,8 +450,9 @@ def carried_pending_resolved(api, registry, runtime, key, item):
         need(isinstance(evidence,dict) and evidence.get('checkId')==key.split(':',1)[1], '带入补核快照缺精确原ID')
         tid=evidence.get('taskId')
         need(tid in QUESTIONS,'带入项不是本四份精确旧稿')
-        task,draft=task_and_draft(api,registry,runtime,tid)
-        need(feedback_issues(api,registry,runtime,task,allow_pending=True)==[], '实际补核/付费链尚未核清')
+        task=api['resolve_learning_task_event'](registry,runtime,tid)
+        _,draft=task_and_draft(api,registry,original_feedback_view(runtime,task) or runtime,tid)
+        need(feedback_issues(api,registry,runtime,task,allow_pending=True,include_archived=True)==[], '实际补核/付费链尚未核清')
         cid=evidence['checkId'];records=runtime.get('supplementalFeedbackBindings',{}).get(tid,[])
         matching=[r for r in records if r.get('checkId')==cid]
         need(matching,'没有对应真实补核记录')
@@ -471,15 +521,18 @@ def install(api):
     def request(registry,runtime,req):
         if runtime.get('supplementalFeedbackActiveExecution') or runtime.get('supplementalFeedbackTimeDebts'):
             return ['旧稿补核尚未结束或实际超耗待结，不释放其他课或登记通过']
-        if runtime.get('day')==1 and runtime.get('occupiedClock',{}).get('continuationSession')==1 and not runtime.get('occupiedClock',{}).get('closed') and req.get('action','release') in ('release','resume','recordEvidence','recordAssessment'):
+        clock=runtime.get('occupiedClock',{})
+        session=clock.get('continuationSession')
+        if (runtime.get('day')==1 and type(session) is int and session>=1 and not clock.get('closed') and
+                req.get('action','release') in ('release','resume','recordEvidence','recordAssessment')):
             stage_id=req.get('stageId','')
             owner=next((a for a in registry.get('activities',[]) if a.get('activityId')==req.get('activityId')), {})
             downstream=(owner.get('day')==1 and (owner.get('order',0)>=4 or stage_id.startswith(('R5-FIRST:B2#','R5-FIRST:B3#'))))
             if downstream:
                 tasks={t['taskId']:t for t in registry['learningTasks']}
-                pending=[tid for tid in QUESTIONS if feedback_issues(api,registry,runtime,tasks[tid])!=[]]
+                pending=[tid for tid in QUESTIONS if feedback_issues(api,registry,runtime,tasks[tid],include_archived=True)!=[]]
                 if pending:
-                    return ['先对已冻结原稿补核答，不重讲不重写，再进B2及后续：'+'、'.join(pending)]
+                    return ['先对已冻结原稿补核答，再进B2及后续：'+'、'.join(pending)]
         return old_request(registry,runtime,req)
 
     api['check_d1_recorded_feedback_completion']=lambda registry,runtime,task:feedback_issues(api,registry,runtime,task)
