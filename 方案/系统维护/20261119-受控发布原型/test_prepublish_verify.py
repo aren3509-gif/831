@@ -29,6 +29,8 @@ class VerifyPrepublication(SyntheticCheckout):
         self.request_file = self.admin_path/'request.json'
         self.binding_file = self.admin_path/'binding.json'
         self.approval_file = self.admin_path/'review.json'
+        self.evidence_file = self.admin_path/'actual-evidence.txt'
+        self.evidence_file.write_bytes(b'synthetic-reviewed-evidence-file')
         self.request_file.write_text(json.dumps(dict(
             attempt_id=self.req.attempt_id, activity_id=self.req.activity_id,
             stage_id=self.req.stage_id, material_id=self.req.material_id,
@@ -41,7 +43,7 @@ class VerifyPrepublication(SyntheticCheckout):
         review = dict(approved_commit=self.commit,activity_id=self.req.activity_id,
                       stage_id=self.req.stage_id, material_id=self.req.material_id,
                       audience=self.req.audience,payload_sha256=sha256(self.exact).hexdigest(),
-                      reviewer='independent-real-review-required',review_evidence_ref='sha256:' + 'a' * 64,
+                      reviewer='independent-real-review-required',review_evidence_ref='sha256:' + sha256(self.evidence_file.read_bytes()).hexdigest(),
                       checks={c:True for c in AK},expires_unix=int(time())+3600)
         review.update(overrides)
         sig=self.key.sign(approval_message(review)).hex()
@@ -50,7 +52,7 @@ class VerifyPrepublication(SyntheticCheckout):
 
     def verify(self):
         return verify_inputs(self.root,self.commit,self.request_file,self.binding_file,
-                             self.approval_file,self.pubfile,'SyntheticTeacher')
+                             self.approval_file,self.pubfile,self.evidence_file,'SyntheticTeacher')
 
     def test_synthetic_signed_positive_no_send(self):
         result=self.verify()
@@ -93,6 +95,14 @@ class VerifyPrepublication(SyntheticCheckout):
         obj['payload_utf8']+='!'
         self.request_file.write_text(json.dumps(obj,ensure_ascii=False),encoding='utf-8')
         self.denied('ACTUAL_STUDENT_TEXT_MISMATCH',self.verify)
+
+    def test_review_evidence_mutated_after_signature_denied(self):
+        self.evidence_file.write_bytes(b'modified after reviewer signing')
+        self.denied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED', self.verify)
+
+    def test_missing_review_evidence_denied(self):
+        self.evidence_file.unlink()
+        self.denied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED', self.verify)
 
     def test_malformed_binding_denied(self):
         self.binding_file.write_text('{}',encoding='utf-8')
