@@ -41,7 +41,7 @@ class VerifyPrepublication(SyntheticCheckout):
         review = dict(approved_commit=self.commit,activity_id=self.req.activity_id,
                       stage_id=self.req.stage_id, material_id=self.req.material_id,
                       audience=self.req.audience,payload_sha256=sha256(self.exact).hexdigest(),
-                      reviewer='independent-real-review-required',review_evidence_ref='synthetic-reviewed-record',
+                      reviewer='independent-real-review-required',review_evidence_ref='sha256:' + 'a' * 64,
                       checks={c:True for c in AK},expires_unix=int(time())+3600)
         review.update(overrides)
         sig=self.key.sign(approval_message(review)).hex()
