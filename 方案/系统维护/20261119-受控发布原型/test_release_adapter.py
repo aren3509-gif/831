@@ -19,6 +19,7 @@ from release_adapter import (
     ReleaseDenied, ReleaseRequest, TrustedSnapshot, approval_message,
 )
 
+REVIEW_EVIDENCE = b'831 synthetic independently reviewed evidence for tests only'
 BASE = 'a' * 40
 FUTURE = 'b' * 40
 TEXT = '教材已审正文：预算约束要从已知条件开始讲。'.encode('utf-8')
@@ -111,7 +112,7 @@ class ControlledReleaseTests(unittest.TestCase):
         self.port = SimulatedPort()
         self.private_key = Ed25519PrivateKey.generate() # test fixture only; never stored in Git
         self.gate = ControlledRelease(self.port, self.journal,
-                                      self.private_key.public_key(), BASE)
+                                      self.private_key.public_key(), BASE, REVIEW_EVIDENCE)
         self.req = ReleaseRequest('attempt-one', 'TOOL:T02.base:budget',
                                   'R5-FIRST:A1#TEACH', 'M-TEACH-A1',
                                   'student', TEXT, 'codex-drafter')
@@ -127,7 +128,7 @@ class ControlledReleaseTests(unittest.TestCase):
                     material_id=req.material_id, audience=req.audience,
                     payload_sha256=sha256(req.payload).hexdigest(),
                     reviewer='independent-verified-reviewer',
-                    review_evidence_ref='sha256:' + 'a' * 64,
+                    review_evidence_ref='sha256:' + sha256(REVIEW_EVIDENCE).hexdigest(),
                     checks={letter: True for letter in AK},
                     expires_unix=int(time()) + 3600,
                     signature_hex='')
@@ -272,6 +273,14 @@ class ControlledReleaseTests(unittest.TestCase):
     def test_S10_reviewer_casefold_identity_must_be_independent(self):
         self.rejected('INDEPENDENT_REVIEW_NOT_GROUNDED',
                       approval=self.approval(reviewer='  CODEX-DRAFTER  '))
+
+    def test_S12_evidence_file_changed_after_signed_review_denied(self):
+        self.gate.review_evidence = b'altered review evidence'
+        self.rejected('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED')
+
+    def test_S13_empty_review_evidence_denied(self):
+        self.gate.review_evidence = b''
+        self.rejected('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED')
 
     def test_S11_evidence_must_have_signed_sha256_reference(self):
         self.rejected('INDEPENDENT_REVIEW_NOT_GROUNDED',
