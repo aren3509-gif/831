@@ -27,6 +27,37 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 AK = tuple("ABCDEFGHIJK")
+SOURCE_BINDING_MARKER = b'831-REVIEWED-SOURCE-BINDING-SHA256:'
+SOURCE_BINDING_KEYS = ('activity_id', 'stage_id', 'material_id', 'audience',
+                       'relative_path', 'json_pointer', 'reviewed_file_sha256')
+
+def source_binding_digest(binding_fields: dict[str, str]) -> str:
+    """Stable fingerprint of the reviewer-attested source field."""
+    if (not isinstance(binding_fields, dict) or
+        set(binding_fields) != set(SOURCE_BINDING_KEYS) or
+        any(not isinstance(v, str) or not v for v in binding_fields.values())):
+        raise ReleaseDenied('SOURCE_BINDING_SCHEMA_INVALID')
+    body=json.dumps(binding_fields,ensure_ascii=False,sort_keys=True,
+                    separators=(',',':')).encode('utf-8')
+    return sha256(b'831-SOURCE-BINDING-V1\n'+body).hexdigest()
+
+def verify_review_source_binding(review_evidence: bytes, expected_binding_digest: str) -> None:
+    """Review evidence must itself attest the precise source field.
+
+    This does NOT prove the field is properly mapped inside the original
+    registry; that mapping still needs independent review.
+    """
+    if (not isinstance(expected_binding_digest,str) or
+        re.fullmatch(r'[0-9a-f]{64}',expected_binding_digest) is None):
+        raise ReleaseDenied('REVIEW_SOURCE_BINDING_UNVERIFIED')
+    if not isinstance(review_evidence,bytes) or not review_evidence:
+        raise ReleaseDenied('REVIEW_SOURCE_BINDING_UNVERIFIED')
+    parts=review_evidence.split(b'\n',1)
+    first=parts[0].rstrip(b'\r')
+    if (len(parts)!=2 or not parts[1].strip() or
+        first != SOURCE_BINDING_MARKER+expected_binding_digest.encode('ascii')):
+        raise ReleaseDenied('REVIEW_SOURCE_BINDING_UNVERIFIED')
+
 
 
 class ReleaseDenied(Exception):
@@ -192,7 +223,7 @@ class Journal:
 
 def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
                            approval: Approval, reviewer_public_key: Ed25519PublicKey,
-                           review_evidence: bytes) -> None:
+                           review_evidence: bytes, expected_binding_digest: str) -> None:
     """Verify an externally approved A-K review for *exact* bytes and material.
 
     This cryptographic check does NOT perform semantic A-K review or prove the
@@ -214,6 +245,7 @@ def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
         or len(review_evidence) > 5_000_000
         or approval.review_evidence_ref != 'sha256:' + sha256(review_evidence).hexdigest()):
         raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED')
+    verify_review_source_binding(review_evidence, expected_binding_digest)
     if type(approval.expires_unix) is not int or approval.expires_unix <= int(time.time()):
         raise ReleaseDenied('APPROVAL_EXPIRED')
     expected = {
@@ -241,7 +273,8 @@ def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
 class ControlledRelease:
     def __init__(self, port: TrustedPort, journal: Journal,
                  reviewer_public_key: Ed25519PublicKey, pinned_commit: str,
-                 review_evidence: bytes):
+                 review_evidence: bytes, source_binding_sha256: str):
+        self.source_binding_sha256 = source_binding_sha256
         self.review_evidence = review_evidence
         self.port = port
         self.journal = journal
@@ -251,7 +284,7 @@ class ControlledRelease:
     def _check_approval(self, request: ReleaseRequest, snapshot: TrustedSnapshot, approval: Approval):
         # Use ONE shared validator for both CLI prepublication and actual send.
         # Divergent implementations would permit signature/scope bypasses.
-        verify_signed_approval(request, snapshot, approval, self.reviewer_public_key, self.review_evidence)
+        verify_signed_approval(request, snapshot, approval, self.reviewer_public_key, self.review_evidence, self.source_binding_sha256)
 
     def publish(self, request: ReleaseRequest, approval: Approval) -> DeliveryReceipt:
         if request.audience != 'student':
