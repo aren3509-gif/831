@@ -30,7 +30,8 @@ def strict_object(path: Path, expected_fields: set[str]) -> dict:
 
 
 def verify_inputs(root: Path, approved_commit: str, request_file: Path,
-                  binding_file: Path, approval_file: Path, reviewer_public_key_file: Path, expected_teaching_holder: str) -> dict:
+                  binding_file: Path, approval_file: Path, reviewer_public_key_file: Path,
+                  review_evidence_file: Path, expected_teaching_holder: str) -> dict:
     binding = SourceBinding.from_dict(strict_object(
         binding_file, set(SourceBinding.__dataclass_fields__)))
     r = strict_object(request_file, {'attempt_id','activity_id','stage_id','material_id',
@@ -53,7 +54,11 @@ def verify_inputs(root: Path, approved_commit: str, request_file: Path,
         raise ReleaseDenied('EXTERNAL_REVIEW_KEY_NOT_ED25519')
     port = InstalledR5Preflight(root, approved_commit, binding, expected_teaching_holder)
     snapshot = port.preflight(req)
-    verify_signed_approval(req, snapshot, approval, pub)
+    try:
+        evidence = Path(review_evidence_file).read_bytes()
+    except OSError as exc:
+        raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED') from exc
+    verify_signed_approval(req, snapshot, approval, pub, evidence)
     if port.source_bytes(req, snapshot) != req.payload:
         raise ReleaseDenied('PREPUBLISH_SOURCE_CHANGED')
     # NO release channel/sender is invoked here. The result is deliberately not
@@ -74,10 +79,12 @@ def main() -> int:
     p.add_argument('--source-binding',required=True,type=Path)
     p.add_argument('--signed-review',required=True,type=Path)
     p.add_argument('--reviewer-public-key',required=True,type=Path)
+    p.add_argument('--review-evidence-file',required=True,type=Path)
     a=p.parse_args()
     try:
         result=verify_inputs(a.repo_root,a.approved_commit,a.request,a.source_binding,
-                             a.signed_review,a.reviewer_public_key,a.expected_teaching_holder)
+                             a.signed_review,a.reviewer_public_key,a.review_evidence_file,
+                             a.expected_teaching_holder)
         print(json.dumps(result,ensure_ascii=False,sort_keys=True))
         return 0
     except ReleaseDenied as exc:
