@@ -11,7 +11,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from test_trusted_preflight import SyntheticCheckout
-from release_adapter import AK, Approval, ReleaseDenied, approval_message
+from release_adapter import AK, Approval, ReleaseDenied, approval_message, source_binding_digest
 from prepublish_verify import verify_inputs
 
 
@@ -30,7 +30,9 @@ class VerifyPrepublication(SyntheticCheckout):
         self.binding_file = self.admin_path/'binding.json'
         self.approval_file = self.admin_path/'review.json'
         self.evidence_file = self.admin_path/'actual-evidence.txt'
-        self.evidence_file.write_bytes(b'synthetic-reviewed-evidence-file')
+        self.evidence_file.write_bytes((b'831-REVIEWED-SOURCE-BINDING-SHA256:' +
+             source_binding_digest(self.binding.__dict__).encode('ascii') +
+             b'\nsynthetic-reviewed-evidence-file'))
         self.request_file.write_text(json.dumps(dict(
             attempt_id=self.req.attempt_id, activity_id=self.req.activity_id,
             stage_id=self.req.stage_id, material_id=self.req.material_id,
@@ -99,6 +101,12 @@ class VerifyPrepublication(SyntheticCheckout):
     def test_review_evidence_mutated_after_signature_denied(self):
         self.evidence_file.write_bytes(b'modified after reviewer signing')
         self.denied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED', self.verify)
+
+    def test_same_text_but_unreviewed_json_pointer_denied(self):
+        obj=json.loads(self.binding_file.read_text())
+        obj['json_pointer']='/rounds/0/teacherTextDuplicate'
+        self.binding_file.write_text(json.dumps(obj),encoding='utf-8')
+        self.denied('REVIEW_SOURCE_BINDING_UNVERIFIED',self.verify)
 
     def test_missing_review_evidence_denied(self):
         self.evidence_file.unlink()
