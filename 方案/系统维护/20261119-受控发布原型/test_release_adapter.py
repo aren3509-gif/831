@@ -300,5 +300,18 @@ class ControlledReleaseTests(unittest.TestCase):
         self.assertEqual(self.port.send_count, 1)
 
 
+    def test_S09_journal_rejects_missing_or_replayed_sent_transition(self):
+        receipt = DeliveryReceipt('mock-trans', '2026-11-19T02:00:00Z', 'test-only')
+        with self.assertRaises(ReleaseDenied) as caught:
+            self.journal.mark_sent('not-an-attempt', receipt)
+        self.assertEqual(caught.exception.code, 'JOURNAL_INVALID_TRANSITION')
+        self.journal.prepare('attempt-two', sha256(TEXT).hexdigest())
+        self.journal.mark_sent('attempt-two', receipt)
+        with self.assertRaises(ReleaseDenied) as caught:
+            self.journal.mark_sent('attempt-two', receipt)
+        self.assertEqual(caught.exception.code, 'JOURNAL_INVALID_TRANSITION')
+
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)
