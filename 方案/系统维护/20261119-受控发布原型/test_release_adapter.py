@@ -127,7 +127,7 @@ class ControlledReleaseTests(unittest.TestCase):
                     material_id=req.material_id, audience=req.audience,
                     payload_sha256=sha256(req.payload).hexdigest(),
                     reviewer='independent-verified-reviewer',
-                    review_evidence_ref='ak-reviewed-immutable-reference',
+                    review_evidence_ref='sha256:' + 'a' * 64,
                     checks={letter: True for letter in AK},
                     expires_unix=int(time()) + 3600,
                     signature_hex='')
@@ -268,6 +268,14 @@ class ControlledReleaseTests(unittest.TestCase):
     def test_S03_reviewer_cannot_equal_drafter(self):
         self.rejected('INDEPENDENT_REVIEW_NOT_GROUNDED',
                       approval=self.approval(reviewer='codex-drafter'))
+
+    def test_S10_reviewer_casefold_identity_must_be_independent(self):
+        self.rejected('INDEPENDENT_REVIEW_NOT_GROUNDED',
+                      approval=self.approval(reviewer='  CODEX-DRAFTER  '))
+
+    def test_S11_evidence_must_have_signed_sha256_reference(self):
+        self.rejected('INDEPENDENT_REVIEW_NOT_GROUNDED',
+                      approval=self.approval(review_evidence_ref='claim-only-pass'))
 
     def test_S04_send_exception_results_in_no_auto_retry(self):
         self.port.fail_send = True
