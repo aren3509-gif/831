@@ -48,7 +48,7 @@ DIGEST = """\
 8. 证据边界（带学规则.md、正式教学新会话交接.md）：读过、交卷、正确、独立、保持、迁移、限时各有证据，一次正确不算掌握。保持须真实完整无提示成功基线、同稿版本内容与实际核答绑定、到本次真实开始至少2自然日，且核答后至少2实际学习日；缺日期锚可练习但不给保持。20条类型复验不授原问保持；四来源报告只登记自身11输出5目标。代表题/短检不授关联原问全范围保持；换数或已教分支不算未见迁移。2019/2023卷先180分钟限时冻结，再44/9分钟无提示续做，限时稿不回填。
 9. 时间（带学规则.md、系统改进约定.md）：每日300分钟总占用包括讲、写、交流、核答、短休、课堂等待与切换说明；明确离开且有真实起止证据才停表。到上限停在完整目标处报告；仅用户实时明确继续才续，超时照实记，不压必要教学、不挤后日或擅加总天数。补救只用本日未花未预约公共池；第1天续另起时段不重置旧钱包；到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。
 10. 记录（R11真实课堂接线说明.md）：运行事务、锁和版本比较走原可信入口；深化、共因补救、普通联合核答（begin-original-check→observe→finish-original-check）、日结（read_r11_day_receipt、clock-close-day）按该说明对应节，用到时读该节。教师模拟不写正式记录。
-11. 开场（带学规则.json dailyOpeningPresentation）：当天开场说清主题用途，用表列顺序、学什么做什么、预计分钟、独立产物和真实断点；学生面前不用内部编号；整卷开场不泄题型。开场表只在开场或用户要求时出现，之后回到每轮短讲。
+11. 开场（带学规则.md 各日教学的考试范围、带学规则.json dailyOpeningPresentation）：每天开场前按考试范围、原题所求和必要前置核当天讲、写、核答的覆盖。应考内容教完整，无关的旁支不上课。开场说清用途、顺序、预计分钟、独立产物和真实断点；学生面前不用内部编号，独立题开场按预览准入保题。
 12. 表达（带学规则.json currentTeachingExpressionCorrection、dialogueTeachingPacing）：一句目标，按条件含义→可用关系与理由→接回原问连续讲清，再给一组接手。首次完整题面，之后不重复日程；陌生词先说本题含义用途，采用解释说清允许什么、如何用于解题。优先同题续讲，不无端换例子、不倾倒或挤牙膏。发前核：一个可接手阶段、相邻因果能接上、第一笔只依眼前条件。
 13. 图（带学规则.json visualTeaching）：预算分配、曲线移动、约束区域、时序、概率、分支等图更清楚的内容主动配经核验的真图，先说看哪里、认轴和单位，再沿图讲并接回原题；不只给文件名或“见图”，不装饰凑图，独练不借图暗示。
 14. 卡点（带学规则.json barrierInformedTeaching）：开讲前从卡点表筛本任务适用条目和个人已出现的问题，在使用处主动预防；课中只当场改讲，卡点表和档案在日结统一更新；复现按不同任务或跨日计，标的是任务风险，不给人贴标签。
@@ -57,9 +57,9 @@ DIGEST = """\
 17. 框架与异解（带学规则.md 对应条款）：同型框架要教识别条件、第一笔、逐步产物、失效分支和本类检查，不能用几句口号；异解按条件和推理审，不要求照抄主解；没有官方评分依据时不编分数，不称官方满分答案。用户要求把已尝试题完整重讲并附答卷时直接响应。
 18. 模型（模型与强度切换规则.md、CLAUDE.md）：只推荐当前软件实际能选的模型和强度；GPT 端默认 GPT-6.1 Sol＋High，Claude 端用能稳定达到原质量的常用模型，不把一端的型号套到另一端。遇阻先诊断教师表达和题面，再考虑升级；切换前说明“建议切换到什么、原因、本轮范围、何时换回”，完成后主动提醒换回；未见切换证据不说已切换。切换不产生节余或学习结果，课堂内切换时间计入300分钟。
 19. 提分规则（第13轮提分规则.md）：每天开头错题间隔重写、文字题回忆、读题快练；动笔前写读题三行；讲少练多，备查段默认不讲；求导先写公式、解完代回；核答给估计得分率和丢分原因；超时按优先级移入回补池并记录；第7、14、21、28天周复盘。
-20. 课程日与日结分工（系统改进约定.md、带学规则.md/json）：用户原话“甲”（2026-11-16 06:26）选第1天续学完再第2天；下一起点为补核答（当前回执列项：T08乘方、A2、A3、B1等）→B2跟写→B3→原日表4—11，补核只核冻结原稿、给得分率和丢分原因，不重讲不重写且计时。第二轮问题2原话“甲”（2026-11-16 08:38）选到300分钟停完整目标报告，当次明确继续才可信续时，超时照实记、不占后日300分钟；政策选择不代现场继续证据。clock-continue-day保day=1、旧封存及公共池账，原欠项实核清且续段封存后才用advance_occupied_day进2。“开始今天的课／开始第1天”都接续；“开始第2天”但仍有欠项时先报告请确认，不自动换日。授课端只直接写框架已验证有效做法和当天真实记录，其余系统文件含小修改写七项指令交GPT；大小只参考优先级，已有授权不反复问，真实冲突先报告。
+20. 课程日与日结分工（系统改进约定.md、带学规则.md/json）：用户2026-11-18 05:27原话“我打算重启第一天，从开场白开始重新教我”，第1天按“第1天重启”从开场白完整重教（取代2026-11-16“甲”所定第1天续的课堂顺序）：开场白→A1讲解（不重做）→T08讲解→各冻结原稿在对应位置补核答（只核原稿、给得分率和丢分原因，不重抄）→A2/A3/B1讲解与补核→B2→B3→原日表4—11；已有记录全部保留，重讲记复习、旧证据和时间不变，可分多次续段上完。第二轮问题2原话“甲”（2026-11-16 08:38）选到300分钟停完整目标报告，当次明确继续才可信续时，超时照实记、不占后日300分钟；政策选择不代现场继续证据。clock-continue-day保day=1、旧封存及公共池账，原欠项实核清且续段封存后才用advance_occupied_day进2。“开始今天的课／开始第1天／重启第1天”都按第1天重启接续；“开始第2天”但仍有欠项时先报告请确认，不自动换日。授课端只直接写框架已验证有效做法和当天真实记录，其余系统文件含小修改写七项指令交GPT；大小只参考优先级，已有授权不反复问，真实冲突先报告。
 21. 讲课预防与三表（831讲课框架.md、系统教师问题闭环/实际执行说明.md）：按任务及真实信号筛学习卡点、教师T和系统S，共证据而分责任；旧关闭不代新防线通过。每段发前核：具体对象先于命名、主法连贯、操作先讲目的和想到的依据、工具覆盖接手、交付明确、图式手机可读、续讲完成才换段。卡住先查教师/材料/显示，课中改讲，日结登记维护；独立题提交前不发思路或防错提示。备课择优并核核心关系适用范围，一小块一个主要新对象，核答新词先释义；快法只在适用且示范后用。数二经验不搬编号、预算或学习史。上传/报日号/维护不等于开课，必读未完先停；收口同一理由只提示一次，用户选继续就照常教，新硬边界依约定。
-22. 实际已讲与重讲（831讲课框架.md）：备课先按固定规则自行走完示范和接手；课中后台留实际演示、条件、范围、图与未完清单，发送/接手/核清分开。小结与接手按真实已教核，重讲完整重发当前段，未到核答不泄露答案；学生说乱、断、看不懂先查教师，不推断困倦；日结按真实反馈时间顺序逐条对证据。
+22. 全系统要求、已讲与重讲（系统改进约定.md 本会话要求的全系统适用、带学规则.md、831讲课框架.md）：本会话全部要求覆盖全系统备课、教学、记录、维护、验收及以后每一天。每个讲解段和完整目标均有按实际已教内容写的小结；独立题、复验、限时题在交稿冻结及核答后给。备课逐段核A到K、完整应试输出、实际取材、数值、手机显示、真图及独审；课中留实际已教和未完，小结与接手按真实已教核，重讲完整重发当前段。学生说乱、断、看不懂先查教师；日结按真实证据逐条核。
 23. 日结五步与次课验收（日结三方复盘与次日改进闭环.md）：每次含中停，学生/讲课/系统各有证据的好坏；有效讲法固化，其他维护七项指令原样进交接和消息，GPT核验推送释放。来不及逐条写未完成。次课首条报昨日改进X/Y/Z并逐项读提交与文件；已知错误或缺准入仍停受影响内容。日结消息：提交号→所学→三方好坏→完整指令→今晚复习卡。
 """
 
@@ -161,7 +161,7 @@ def completed_ids(state):
     return {x.get('stageId') if isinstance(x, dict) else x for x in c}
 
 
-def day_plan(day, done):
+def day_plan(day, done, *, report_progress=True):
     reg = load(REGISTRY)
     acts = sorted((a for a in reg['activities'] if a['day'] == day), key=lambda a: a.get('order', 0))
     m = mobile()
@@ -169,7 +169,8 @@ def day_plan(day, done):
     for a in acts:
         total += a['minutes']
         groups = {'讲稿': set(), '学生净题': set(), '核答': set(), '补救': set()}
-        step = next((i for i, s in enumerate(a['stages'], 1) if s['stageId'] not in done), None)
+        step = (next((i for i, s in enumerate(a['stages'], 1) if s['stageId'] not in done), None)
+                if report_progress else None)
         if step and resume is None:
             resume = (a['activityId'], step, a['stages'][step - 1])
         try:
@@ -184,7 +185,8 @@ def day_plan(day, done):
                 entry += '；另备局部补救材料（用到时 locate）'
         except Exception as exc:
             entry = f'（定位失败：{exc}；开讲前必须先解决）'
-        state = '已完成' if step is None else f'从第{step}段起'
+        state = ('原计划' if not report_progress else
+                 '已完成' if step is None else f'从第{step}段起')
         lines.append(f"{a['order']}. {a['activityId']}｜{a['minutes']:g}分｜{state}｜{stage_seq(a['stages'])}\n"
                      f"   定位：python3 -B 831_mobile.py locate . '{a['activityId']}' {step or 1}"
                      + (f'\n   {entry}' if entry.startswith('（定位失败') else ''))
@@ -269,9 +271,6 @@ def build():
     lock = json.loads(lock_path.read_text(encoding='utf-8')) if lock_path.is_file() else {}
     done = completed_ids(state)
     plan_day = day
-    total, plan_lines, resume = day_plan(day, done)
-    resume_name = ('B2跟写' if resume and resume[2]['stageId'] == 'R5-FIRST:B2#ROUND#GUIDED-WRITE'
-                   else f"{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}）" if resume else '核清回执未完项')
 
     out.append('# 831开课简报（现场生成）')
     out.append('\n## 一、当前状态与真实停点（以运行账为准）')
@@ -282,8 +281,12 @@ def build():
         seal_verified = False
         out.append(f"- 正式课：已开始，开始日 {state.get('formalStartDate')}，当前第{day}天"
                    f"{'（本日已封存）' if sealed else ''}；正式结果 {len(state.get('formalResults', []))} 条")
-        out.append('- **处理顺序**：活跃事务 → 未结欠时 → 欠项与未完（含上日带入、条件深化待完成）→ 进行中尝试 → 计划恢复点。'
-                   '前一类有内容时先处理它，不从后面另起；本节任一项读取失败就停下诊断，不开讲。')
+        if day == 1:
+            out.append('- **处理顺序**：先核活跃事务、欠时和进行中的真实尝试，再按下列第1天重启起点、实际发送和未完回执推进。'
+                       '本节任一项读取失败就停下诊断，不开讲。')
+        else:
+            out.append('- **处理顺序**：活跃事务 → 未结欠时 → 欠项与未完（含上日带入、条件深化待完成）→ 进行中尝试 → 计划恢复点。'
+                       '前一类有内容时先处理它，不从后面另起；本节任一项读取失败就停下诊断，不开讲。')
         gate = None
         try:
             spec = importlib.util.spec_from_file_location('gate831_brief', ROOT / '方案/课堂执行/课堂准入核验R5.py')
@@ -327,11 +330,16 @@ def build():
                 out.append(f"- 当前只读回执：状态 {rec.get('status')}｜当前阶段 {rec.get('currentStageId')}")
                 out += pending_lines('当前回执未完清单', pending)
                 show('条件深化待完成（回执）', rec.get('conditionalDepthPending'), 800)
-                if day == 1 and pending:
+                if day == 1 and pending and clock.get('continuationSession'):
+                    out.append('- 下一起点：**第1天重启已开始**。按实际发送、各稿补核和当前只读回执核对下一段。')
+                    sent = dict.fromkeys(row['stageId'] for row in state.get('day1RestartReviewDeliveries', [])
+                                         if row.get('day') == 1 and row.get('stageId'))
+                    out.append(f"- 已登记的第1天复习发送：{'、'.join(sent) or '无'}。")
+                elif day == 1 and pending:
                     names = supplemental_check_names(pending)
-                    supplement = '补核答（' + '、'.join(names) + '）→' if names else ''
-                    route = supplement + ('B2跟写→B3→原日表第4—11项' if resume_name == 'B2跟写' else resume_name + '→按原日表接续')
-                    out.append(f'- 下一起点：**第1天续：{route}**。补核只核已冻结原稿逐问给得分率和丢分原因，不重讲不重写、计入续课；名单以当前回执为准，操作及现场继续规则见第三节第20条。')
+                    out.append('- 下一起点：**第1天重启：从开场白开始，按重启教稿完整重教**；' +
+                               ('冻结原稿（' + '、'.join(names) + '）在各自讲解之后的核答位置补核答，只核原稿、不要求重抄；' if names else '') +
+                               '顺序与操作见《方案/带学规则.md》“第1天重启”一节及第三节第20条。')
             except Exception as exc:
                 out.append(f'- **当前回执读取失败：{str(exc)[:200]}。历史封存快照不能代替当前状态；先诊断，不开讲、不换日。**')
         att = {k: v for k, v in (state.get('activeAttempts') or {}).items()
@@ -341,14 +349,16 @@ def build():
         out.append(f"- 已冻结稿：{len(frz)} 份{('（最近：' + '、'.join(list(frz)[-5:]) + '）') if frz else ''}；已完成阶段 {len(done)} 段")
         if seal_verified and current_verified and not pending and not historical_pending and day < 30:
             plan_day = day + 1
-            total, plan_lines, resume = day_plan(plan_day, done)
-        if resume:
-            out.append(f"- 第{plan_day}天计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。")
-        else:
-            out.append(f'- 第{plan_day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。')
+        total, plan_lines, resume = day_plan(plan_day, done, report_progress=plan_day != 1)
+        if plan_day != 1:
+            if resume:
+                out.append(f"- 第{plan_day}天计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。")
+            else:
+                out.append(f'- 第{plan_day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。')
         cp = json.dumps(state.get('checkpoint'), ensure_ascii=False)
         out.append(f"- 运行账 checkpoint 历史定位原文（不代替上述按真实阶段计算的恢复点）：{cp[:1200]}{'…（截断，需要时读运行账）' if len(cp) > 1200 else ''}")
     else:
+        total, plan_lines, resume = day_plan(day, done)
         out.append('- 正式课：未开始（须用户明说“正式开课”）。今日恢复点：第1天第1项第1段。')
         ov = load('学习记录/个人档案/学习总览.json').get('currentCheckpoint', {})
         out.append(f"- 课前试课停点（仅用于用户说“恢复试课”）：{ov.get('case')}｜待答：{ov.get('pendingOutput')}｜已收作答：{ov.get('learnerResponseReceived')}")
@@ -375,7 +385,7 @@ def build():
     cfg = next((d for d in load('方案/30天任务配置.json')['days'] if d['day'] == plan_day), {})
     out.append(f"\n## 五、第{plan_day}天原日表与时间（原计划合计 {cfg.get('capacityMinutes', 300):g} 分）")
     if formal and day == 1 and (pending or clock.get('continuationSession')):
-        out.append('- 第1天续只接未完阶段，不重复已完成项；下列分钟是原日表设计值，不是续课已花分钟或保证可在300分钟内学完。续课到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。')
+        out.append('- 第1天重启会重讲已讲过的讲解阶段，重讲记复习，旧证据和已花时间不变；下列分钟是原日表设计值，不是重启已花分钟或保证可在300分钟内学完。每个续段到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。')
     out.append(f"- 固定活动 {cfg.get('fixedMinutes', total):g} 分｜开收 {cfg.get('openingMinutes', 0):g} 分｜必要短休 "
                f"{cfg.get('necessaryRestMinutes', 0):g} 分｜公共补救/等待池 {cfg.get('repairReserveMinutes', 0):g} 分"
                f"｜其他 {cfg.get('otherFlexMinutes', 0):g} 分。以上是计划点估，实际用时按真实时钟。")

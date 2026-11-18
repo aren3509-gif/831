@@ -1,0 +1,92 @@
+{
+  "schema": "831-r13-reviewed-edit-bundle-v1",
+  "actor": "GPT",
+  "baseCommit": "46357beb1845fa8d034d462fc88fe544c6ebd35b",
+  "tools": {
+    "r12": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    "reference": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    "extractor": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    "continuity": {
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    "phone": {
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    "sync": {
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    "acceptance": {
+      "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/当前维护验收.py",
+      "sha256": "7e6da1439109f9e728e4d38691ea3dae78116858e90de3fbeae8b48b3809df87"
+    }
+  },
+  "patches": [
+    {
+      "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/规则R12补丁.json",
+      "sha256": "118eafefccb345929db6f537346e34f25f948f8d2aad1b51512c3d875201ef30"
+    },
+    {
+      "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/发布指针补丁.json",
+      "sha256": "b9cb51355f204d6ce0e4ab147720682d06ffda6641108b62fd15d75054898181"
+    }
+  ],
+  "propagate": [],
+  "admitSpec": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/封签说明.json",
+    "sha256": "5c3914b24fc94cb04b07ef1b7cc9747eb007995d17edd7f60477fdd57d24b8e8"
+  },
+  "baseline": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/改前回放.json",
+    "sha256": "7f2fd76a1c56675799cef25a700241797e0a080f86d91e94c69e030acdd6754e"
+  },
+  "numericReview": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/数值审单.json",
+    "sha256": "72c07cf5fd307d4ebfaa2fe641a5e0d822dec0b81ee3fe902bd8250c07c68b80"
+  },
+  "slashReview": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/非除法逐项审查.json",
+    "sha256": "b97c01c33a6247f275c8d4bb5bb1ed717d7eadb3d9b73d4e84addd2bd37709b5"
+  },
+  "publishPaths": [
+    "831-base-manifest.json",
+    "交接状态.md",
+    "协作入口.md",
+    "开课简报.py",
+    "当前版本.json",
+    "手机删除记录.json",
+    "手机课堂记录/831讲课框架.md",
+    "手机课堂记录/系统改进约定.md",
+    "方案/带学规则.json",
+    "方案/带学规则.md",
+    "方案/系统维护/20261112-第12轮方法主干/R12装入记录.json",
+    "方案/课堂执行/R5当前升级准入.json",
+    "方案/课堂执行/课堂发送前核对.md"
+  ],
+  "preconditions": {
+    "831-base-manifest.json": "58b80897064cf8f7e56b04bb1709e608c4582dcd61f80206a01fe7c6ba54fba7",
+    "交接状态.md": "379143ec7f640be062b264c5ab89f16adb793746d9d0a5284454da10ccc351a8",
+    "协作入口.md": "31d41428d3363902b34a141b084fe290a45801ee69a67de63c6277ccbe912e8a",
+    "开课简报.py": "b0ec783f3ad6db4bbdae2c0d7f31c35ea5dfbc8e7b17845bd410c493a4137704",
+    "当前版本.json": "3b3e251a93dae18c0ebb1976c5f16c7f40eb6cfb32e54cc126025db81827b38f",
+    "手机删除记录.json": "5e4a0756283ffa4965daac7ec8f998bd6fdb3e41030742e537c58722661851e2",
+    "手机课堂记录/831讲课框架.md": "66af077999a0847d4ca8bc3882785fa6956630b30aecd454a54149c2ca74563b",
+    "手机课堂记录/系统改进约定.md": "9bbbcf43c0e966e07e9b1ddd396a3beecf759e81244ff03ffb0e81610e79c11d",
+    "方案/带学规则.json": "35b300cf8510eaaa6ba1c950a3cb1150180155f13e485401a7dcfa66c9d5219b",
+    "方案/带学规则.md": "cf299d206fb81fa6d88c5ccf1a4cba7d8915ae4049e1089ff83b979d9425b33c",
+    "方案/系统维护/20261112-第12轮方法主干/R12装入记录.json": "8ed246366b0507c5cea713296fe9de9f4aca9c066d163be702314e1c174adc0b",
+    "方案/课堂执行/R5当前升级准入.json": "3e7efbb4ecfccb08b0b9db56ae324606687d8a9c33acd3b5a9aee618ba52ea58",
+    "方案/课堂执行/课堂发送前核对.md": "ebf44ace9a191ffa680ab1944930e9f1dd767b858aa516af919a1c84103b62f2"
+  }
+}
