@@ -19,6 +19,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Protocol
 import json
+import re
 import sqlite3
 import time
 
@@ -203,8 +204,10 @@ def verify_signed_approval(request: ReleaseRequest, snapshot: TrustedSnapshot,
         or not all(approval.checks[k] is True for k in AK)):
         raise ReleaseDenied('AK_INCOMPLETE_OR_FAILED')
     if (not isinstance(approval.reviewer, str) or not approval.reviewer.strip()
-        or approval.reviewer == request.draft_author or
-        not isinstance(approval.review_evidence_ref, str) or not approval.review_evidence_ref.strip()):
+        or not isinstance(request.draft_author, str)
+        or approval.reviewer.strip().casefold() == request.draft_author.strip().casefold()
+        or not isinstance(approval.review_evidence_ref, str)
+        or re.fullmatch(r'sha256:[0-9a-f]{64}', approval.review_evidence_ref) is None):
         raise ReleaseDenied('INDEPENDENT_REVIEW_NOT_GROUNDED')
     if type(approval.expires_unix) is not int or approval.expires_unix <= int(time.time()):
         raise ReleaseDenied('APPROVAL_EXPIRED')
