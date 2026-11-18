@@ -14,6 +14,7 @@ from controlled_loopback_display import LocalStudentDisplay
 from release_adapter import AK, Approval, ControlledRelease, Journal, ReleaseDenied, approval_message
 from test_trusted_preflight import SyntheticCheckout, run
 from trusted_browser_port import Day1TrustedBrowserPort
+from run_controlled_lesson import ensure_publisher_code_separate
 from trusted_r5_preflight import R5_SCRIPT,RUNTIME
 
 FAKE_INSTALLED_R5='''from pathlib import Path
@@ -118,6 +119,12 @@ class ControlledBrowserSynthetic(SyntheticCheckout):
         self.assertEqual(caught.exception.code,'DAY1_RESTART_CONTINUATION_NOT_OPEN')
         self.assertIsNone(self.url)
         self.assertIsNone(self.journal.state(self.req.attempt_id))
+
+    def test_publisher_program_must_live_outside_teaching_checkout(self):
+        with self.assertRaises(ReleaseDenied) as caught:
+            ensure_publisher_code_separate(self.root, self.root/'publisher.py')
+        self.assertEqual(caught.exception.code, 'PUBLISHER_CODE_INSIDE_TEACHING_CHECKOUT')
+        ensure_publisher_code_separate(self.root, Path(__file__))
 
     def test_day2_must_have_future_trusted_recorder(self):
         rt=json.loads((self.root/RUNTIME).read_text())
