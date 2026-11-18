@@ -19,7 +19,8 @@ from release_adapter import (
     ReleaseDenied, ReleaseRequest, TrustedSnapshot, approval_message,
 )
 
-REVIEW_EVIDENCE = b'831 synthetic independently reviewed evidence for tests only'
+REVIEW_EVIDENCE = (b'831-REVIEWED-SOURCE-BINDING-SHA256:' + b'a'*64 +\
+                   b'\n831 synthetic independently reviewed evidence for tests only')
 BASE = 'a' * 40
 FUTURE = 'b' * 40
 TEXT = '教材已审正文：预算约束要从已知条件开始讲。'.encode('utf-8')
@@ -112,7 +113,7 @@ class ControlledReleaseTests(unittest.TestCase):
         self.port = SimulatedPort()
         self.private_key = Ed25519PrivateKey.generate() # test fixture only; never stored in Git
         self.gate = ControlledRelease(self.port, self.journal,
-                                      self.private_key.public_key(), BASE, REVIEW_EVIDENCE)
+                                      self.private_key.public_key(), BASE, REVIEW_EVIDENCE, 'a'*64)
         self.req = ReleaseRequest('attempt-one', 'TOOL:T02.base:budget',
                                   'R5-FIRST:A1#TEACH', 'M-TEACH-A1',
                                   'student', TEXT, 'codex-drafter')
@@ -277,6 +278,20 @@ class ControlledReleaseTests(unittest.TestCase):
     def test_S12_evidence_file_changed_after_signed_review_denied(self):
         self.gate.review_evidence = b'altered review evidence'
         self.rejected('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED')
+
+    def test_S14_review_without_signed_source_pointer_denied(self):
+        self.gate.review_evidence=b'831 A-K review without exact source binding'
+        signed=self.approval(review_evidence_ref='sha256:' + sha256(self.gate.review_evidence).hexdigest())
+        self.rejected('REVIEW_SOURCE_BINDING_UNVERIFIED',approval=signed)
+
+    def test_S15_review_with_different_source_pointer_denied(self):
+        self.gate.source_binding_sha256='b'*64
+        self.rejected('REVIEW_SOURCE_BINDING_UNVERIFIED')
+
+    def test_S16_header_without_review_body_denied(self):
+        self.gate.review_evidence=b'831-REVIEWED-SOURCE-BINDING-SHA256:'+b'a'*64
+        signed=self.approval(review_evidence_ref='sha256:'+sha256(self.gate.review_evidence).hexdigest())
+        self.rejected('REVIEW_SOURCE_BINDING_UNVERIFIED',approval=signed)
 
     def test_S13_empty_review_evidence_denied(self):
         self.gate.review_evidence = b''
