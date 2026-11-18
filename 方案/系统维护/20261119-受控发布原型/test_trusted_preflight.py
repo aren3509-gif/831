@@ -30,6 +30,7 @@ class SyntheticCheckout(unittest.TestCase):
         self.data_path = '资料/教学备课/测试正文.json'
         self.exact = '仅用于单元测试的课程正文，不是831真实教学内容。'.encode('utf-8')
         self.source_data = json.dumps({'rounds': [{'teacherText': self.exact.decode('utf-8'),
+                                                   'teacherTextDuplicate': self.exact.decode('utf-8'),
                                                    'teacherOnly': '不能发的私注'}]},
                                       ensure_ascii=False).encode('utf-8')
         self.write(self.data_path, self.source_data)
