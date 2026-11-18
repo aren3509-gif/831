@@ -15,7 +15,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from controlled_loopback_display import LocalStudentDisplay
-from release_adapter import Approval, ControlledRelease, Journal, ReleaseDenied, ReleaseRequest
+from release_adapter import Approval, ControlledRelease, Journal, ReleaseDenied, ReleaseRequest, source_binding_digest
 from prepublish_verify import strict_object
 from trusted_source import SourceBinding
 from trusted_browser_port import Day1TrustedBrowserPort
@@ -67,7 +67,7 @@ def run(args: argparse.Namespace) -> dict:
             evidence = args.review_evidence_file.read_bytes()
         except OSError as exc:
             raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED') from exc
-        publisher=ControlledRelease(port,journal,pub,args.approved_commit,evidence)
+        publisher=ControlledRelease(port,journal,pub,args.approved_commit,evidence,source_binding_digest(binding.__dict__))
         receipt=publisher.publish(req,approval)
         return {'status':'RECORDED_IN_ORIGINAL_TRUSTED_R5','messageId':receipt.message_id,
                 'deliveredAtUTC':receipt.delivered_at_utc,
