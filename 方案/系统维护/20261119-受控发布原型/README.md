@@ -87,3 +87,81 @@ python -m unittest -q test_release_adapter.py test_r5_readonly_probe.py
 另修正 `Journal.mark_sent`：SQLite 状态由 `SENDING` 到 `SENT` 的 UPDATE 必须恰好影响一行，否则抛出 `JOURNAL_INVALID_TRANSITION`，绝不可继续假定状态已落盘。
 
 **状态来源注意：** 当前版本清单/准备门中 `formalStarted=false` 是历史或准备期静态字段；真实运行账现为 `formalStarted=true`、`day=1`，当前时钟已封存。因此不得仅据静态 `classroomReleaseAllowed`、`formalStarted` 或旧 README 断言运行时绝对未开课。实际发布之前，必须重新读取实时运行账、授权和所有当前材料源，并经已安装 R5 执行准入。
+
+---
+
+## 第五步：固定版本来源＋真实 R5 只读准入＋独立签名＋受控本机展示（2026-11-19）
+
+### 本次新增代码
+
+| 文件 | 真实功能 | 不做的事 |
+|---|---|---|
+| `trusted_source.py` | 在受保护教学检出树内以固定 40 位 Git Commit 读原 JSON 精确字符串，检查 R5 `approvedSourceHashes`、源文件摘要、独立确认的字段映射和候选文字完全一致；拒绝目录穿越和符号链接 | 不自动替教师挑选字段、不修改课程规则 |
+| `trusted_r5_preflight.py` | 只读检查真实教学树 HEAD、未审代码改动和当前授课权；复制整仓到系统临时目录，实际运行原 `课堂准入核验R5.py --request`（含 R8/R10/R11 已安装包装），核当前授权、课堂时钟和材料；两次检测之间核对运行账哈希 | 不伪造用户开课授权、不执行真实运行事务 |
+| `prepublish_verify.py` | 命令行合并真实 R5、固定来源、Ed25519 公钥验签及完整 A–K 证据范围核验；成功只代表“发送前检查就绪” | **绝不发送课堂正文或登记学习成绩** |
+| `review_signer.py` | 供真正独立审查者在仓库和 Codex 之外，用其私钥签署已完成的 A–K 逐项结果及审单文件哈希 | 不自动代审数学、不生成私钥、不允许将私钥/签名输出放入仓库 |
+| `controlled_loopback_display.py` | 仅在 `127.0.0.1` 通过浏览器展示精确原文字段，HTML 全转义；本人在页面确认后生成真实本机接收回执；无确认不声称送达 | 不向外部网络暴露、不拦截 Codex 聊天气泡 |
+| `trusted_browser_port.py` | 只在**已授权且已打开的第 1 天重启续段**，复用 R5 `.runtime-lock-v2`，显示后使用原 `clock-day1-restart-delivery` 和原 CAS 记发送；再读回核验消息 ID；失败进入对账隔离 | 第 2–30 天没有已实审的对应发送记录事务，所以**明确拒绝**，不自建假课堂账 |
+| `run_controlled_lesson.py` | 可执行的隔离本机教学入口：准入、取材、签名、受控页面、真实确认、原 R5 追加登记贯通 | 不能在 Codex 原生聊天内强制替换模型回复 |
+| `test_trusted_preflight.py`、`test_prepublish_verify.py`、`test_review_signer.py`、`test_controlled_loopback_display.py`、`test_controlled_browser_port.py` | 合成仓库、模拟 R5 及本机 HTTP 完整闭环测试 | 不证明真私库已通过、也不制造学生个人学习事实 |
+
+### 已实际运行的本地测试
+
+```sh
+cd 方案/系统维护/20261119-受控发布原型
+python -m unittest -q \
+  test_release_adapter.py test_r5_readonly_probe.py \
+  test_trusted_preflight.py test_prepublish_verify.py \
+  test_review_signer.py test_controlled_loopback_display.py \
+  test_controlled_browser_port.py
+```
+
+**本次实际输出为 79/79 PASS。** 包括已存在的 36 项模拟门禁/探针测试，以及新增的 43 项合成 Git、独立签名、可信源指针、浏览器接收和合成可信记账测试。`test_controlled_browser_port.py` 的完成样例在**临时虚构仓库**内写模拟运行账，绝不是对私有仓库真实学生资料的写入。未运行真实完整仓库上的 R5 正向发课试验。
+
+### 启用前必须分开的三个位置
+
+1. **Codex 云端/维护分支**：可以生成、讨论、修订第 2–30 天草稿，但其普通聊天文字不是正式课堂输出。Codex 不应读取独立审查私钥、外部签字、发布尝试数据库或受控浏览器令牌。
+2. **已批准教学检出树**：需要一个真正的本地完整仓库检出，HEAD 为经批准的唯一 Commit。它的实际运行账与授课权继续遵守原 R5 可信事务；只有原运行账和 `授课权.json` 可以随真实上课依法变化。其他课程源或 Python 代码不许有未审改动。
+3. **独立可信发布环境**：放置独立审查者的 Ed25519 **公钥**、已签批准文件、精确材料来源映射、持久发送尝试 SQLite，要求不在 Codex 可写仓库内。私钥只由独立审查者自己保存，在发布环境也不需要私钥。出于不可抵赖要求，发布端只能使用本地受控终端和浏览器，未经核验不创建课堂内容页面。
+
+私钥由独立审查者在自己的安全设备、仓库外生成和保管，例如运行 `openssl genpkey -algorithm ED25519 -out reviewer-private.pem`，再用 `openssl pkey -in reviewer-private.pem -pubout -out reviewer-public.pem` 导出公钥。**不要把私钥上传 ChatGPT、GitHub 或交给 Codex。** `review_signer.py` 必须读已经实审的 A–K 结论和审单实物；任何项目未通过都拒绝签名。
+
+### 命令行入口（只能填真实文件，不能用示例虚构授权）
+
+先在仓库根目录确认第 1 天重启续段确实由用户当次口令经过原 R5 可信事务打开，且授课权正由真实发布教师持有。用仓库**外**独立签名、来源映射和持久数据库。从受保护的真实教学检出树运行：
+
+```sh
+python -B 方案/系统维护/20261119-受控发布原型/prepublish_verify.py \
+  --repo-root . --approved-commit <实际已验收的40位提交> \
+  --expected-teaching-holder <真实当前授课权持有人> \
+  --request <本次实际请求.json> --source-binding <仓库外精确来源.json> \
+  --signed-review <仓库外审查签名.json> \
+  --reviewer-public-key <仓库外独审公钥.pem>
+```
+
+只读就绪通过之后，仍须**独立的本地教师终端**，并且只在第 1 天重启续段运行：
+
+```sh
+python -B 方案/系统维护/20261119-受控发布原型/run_controlled_lesson.py \
+  --repo-root . --approved-commit <实际已验收的40位提交> \
+  --expected-teaching-holder <真实当前授课权持有人> \
+  --request <本次实际请求.json> --source-binding <仓库外精确来源.json> \
+  --signed-review <仓库外审查签名.json> \
+  --reviewer-public-key <仓库外独审公钥.pem> \
+  --journal <仓库外持久记录.sqlite3>
+```
+
+`<...>` 均是位置说明，不是可直接运行的假参数。两个入口都要在**受信任的操作系统权限域**内运行，不可把整个执行过程交给可以修改代码、审核结果或任意回应学生的 Codex 云端。实际网页默认仅本机浏览器 `127.0.0.1` 可访问；不许为了手机访问直接绑定 `0.0.0.0`。若需要跨设备使用，必须独立部署经审计的 TLS 身份认证/会话控制服务，并重新做真实端到端验收。
+
+注意：`python -I` 会移除脚本所在目录的 Python 模块搜索路径，这些同级组成的 CLI 入口应按以上 `python -B` 启动；真正运行 R5 的子进程内部则使用 `-I -B`。独立发布端的操作系统权限隔离是不可省略的条件。
+
+### 仍未闭合的真实上线条件——不可假报完成
+
+- **真私库 R5 负例/正例**：因当前执行环境没有完整私有仓库检出，`r5_readonly_probe.py` 和新的正向浏览器/原记账流程尚未以真实仓库跑通。当前运行账的实际 `formalStarted=true, day=1`，旧时钟已封存，授课权当前为空；不能将这些状态当作本次开课授权。
+- **独立数学与 A–K 内容实审**：工具只验证签名和签名范围；审查者必须完整实核现有 A–K 表的全部适用条款和最终教案正文、图、公式，不能以 79 个机械/模拟测试代替独审；本入口目前**仅支持纯文本**，涉及实际图片的段落仍须拒绝。
+- **真实课堂安全事务**：原 `clock-day1-restart-delivery` 的参数适配目前根据仓库源码接线，但尚未在用户的合法实际课堂中验证完整成功与失败闭环；若原 CAS 拒绝，屏幕已展示的事实必须被确认和对账，不能删除或重复发送，也不得伪造补写。
+- **未来课程日**：第 2–30 天逐日维护可以继续在维护分支正常进行，但**发布**需要分别接入其原有可信发送/回执流程，不能冒用第1天重启事务。本原型在未经实现前明确拒绝，不会自动开放全部30天。
+- **Codex 原生聊天不可拦截**：本机受控浏览器是一个真正独立的可控制渠道，但不能阻止 Codex 云端另发一条普通聊天消息。只能将正式授课**唯一界面**迁至受控发布端，不能说“仓库 Python 已拦截所有 Codex 聊天”。若正式教学必须继续在 Codex 原生聊天气泡中直接进行，则目前没有可信的通用外部拦截技术。
+- **分支合并与换版**：本目录是待审实现，不修改 `main`、原 R5 逻辑或已有学习数据。新教学版本仅经原 10 项验收、差分实审、独立批准及课堂安全阶段换版后生效；不能在一条正在展示的消息中热换。
+
+**发布前门禁定义：** 在独立受控浏览器中，未经真实 R5、已核源精确正文和独审签名的内容不得展示；受控网页外的自由聊天不是本软件能够管理的发布路径。
