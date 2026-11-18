@@ -172,9 +172,11 @@ class Journal:
         return row[0] if row else None
 
     def mark_sent(self, attempt_id: str, receipt: DeliveryReceipt):
-        self.db.execute("UPDATE deliveries SET state='SENT', message_id=?,receipt_json=? "
-                        "WHERE attempt_id=? AND state='SENDING'",
-                        (receipt.message_id, json.dumps(receipt.__dict__, ensure_ascii=False), attempt_id))
+        cur = self.db.execute("UPDATE deliveries SET state='SENT', message_id=?,receipt_json=? "
+                              "WHERE attempt_id=? AND state='SENDING'",
+                              (receipt.message_id, json.dumps(receipt.__dict__, ensure_ascii=False), attempt_id))
+        if cur.rowcount != 1:
+            raise ReleaseDenied("JOURNAL_INVALID_TRANSITION")
 
     def mark_reconciliation(self, attempt_id: str):
         self.db.execute("UPDATE deliveries SET state='NEEDS_RECONCILIATION' "
