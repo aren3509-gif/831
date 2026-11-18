@@ -8,7 +8,7 @@ import unittest
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-from release_adapter import AK, ReleaseDenied, approval_message
+from release_adapter import AK, ReleaseDenied, approval_message, source_binding_digest
 from review_signer import sign_existing_review
 
 
@@ -24,7 +24,13 @@ class SignerTests(unittest.TestCase):
             serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,
             serialization.NoEncryption()))
         self.evidence=self.independent/'review.md'
-        self.evidence.write_text('Synthetic A–K review evidence; not actual 831 mathematics.',encoding='utf-8')
+        self.binding=dict(activity_id='a',stage_id='s',material_id='m',audience='student',
+                          relative_path='资料/教学备课/第1天.json',json_pointer='/rounds/0/teacherText',
+                          reviewed_file_sha256='b'*64)
+        self.binding_path=self.independent/'binding.json'
+        self.binding_path.write_text(json.dumps(self.binding,ensure_ascii=False),encoding='utf-8')
+        self.evidence.write_text('831-REVIEWED-SOURCE-BINDING-SHA256:'+
+            source_binding_digest(self.binding)+'\nSynthetic A–K review evidence; not actual 831 mathematics.',encoding='utf-8')
         self.output=self.independent/'approval.json'
         self.fields=dict(approved_commit='a'*40,activity_id='a',stage_id='s',material_id='m',
                          audience='student',payload_sha256=sha256(b'fake').hexdigest(),
@@ -32,7 +38,7 @@ class SignerTests(unittest.TestCase):
                          expires_unix=int(time())+3600)
 
     def sign(self):
-        return sign_existing_review(self.fields,self.evidence,self.keypath,self.output,self.repo)
+        return sign_existing_review(self.fields,self.evidence,self.keypath,self.output,self.repo,self.binding_path)
 
     def denied(self,code):
         with self.assertRaises(ReleaseDenied) as exc:self.sign()
@@ -44,6 +50,16 @@ class SignerTests(unittest.TestCase):
         signature=bytes.fromhex(signed.pop('signature_hex'))
         self.key.public_key().verify(signature,approval_message(signed))
         self.assertEqual(signed['review_evidence_ref'],'sha256:'+sha256(self.evidence.read_bytes()).hexdigest())
+
+    def test_signer_rejects_unreviewed_source_pointer(self):
+        obj=dict(self.binding,json_pointer='/rounds/0/teacherOnly')
+        self.binding_path.write_text(json.dumps(obj),encoding='utf-8')
+        self.denied('REVIEW_SOURCE_BINDING_UNVERIFIED')
+
+    def test_signer_rejects_material_mismatch(self):
+        obj=dict(self.binding,material_id='teacher-only')
+        self.binding_path.write_text(json.dumps(obj),encoding='utf-8')
+        self.denied('REVIEW_SOURCE_BINDING_MATERIAL_MISMATCH')
 
     def test_not_all_checks_passed(self):
         self.fields['checks']['K']=False
