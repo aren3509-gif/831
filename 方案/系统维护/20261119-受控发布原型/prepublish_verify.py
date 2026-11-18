@@ -14,7 +14,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
-from release_adapter import Approval, ReleaseDenied, ReleaseRequest, verify_signed_approval
+from release_adapter import Approval, ReleaseDenied, ReleaseRequest, verify_signed_approval, source_binding_digest
 from trusted_source import SourceBinding
 from trusted_r5_preflight import InstalledR5Preflight
 
@@ -58,7 +58,7 @@ def verify_inputs(root: Path, approved_commit: str, request_file: Path,
         evidence = Path(review_evidence_file).read_bytes()
     except OSError as exc:
         raise ReleaseDenied('INDEPENDENT_REVIEW_EVIDENCE_NOT_VERIFIED') from exc
-    verify_signed_approval(req, snapshot, approval, pub, evidence)
+    verify_signed_approval(req, snapshot, approval, pub, evidence, source_binding_digest(binding.__dict__))
     if port.source_bytes(req, snapshot) != req.payload:
         raise ReleaseDenied('PREPUBLISH_SOURCE_CHANGED')
     # NO release channel/sender is invoked here. The result is deliberately not
