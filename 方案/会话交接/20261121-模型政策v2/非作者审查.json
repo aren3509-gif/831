@@ -1,0 +1,121 @@
+{
+  "policyId": "831-MODEL-POLICY-20261110-01",
+  "passed": true,
+  "errors": [],
+  "nonAuthor": true,
+  "teachingPreparationApprovedByThisReview": false,
+  "manifestSHA256": "7f00b7cf49ce465bedaa8c50b2cf0d9d85df8b6b44208fb4af7661fcac8ea849",
+  "reviewedHashes": {
+    "AGENTS.override.md": "3413afbd5bb89741a2eb7a383fc8a0e22bf69d4fb61215cae043adc1c28ea7a5",
+    "方案/课堂执行/正式教学新会话交接-模型策略补充.md": "07853cb51646c1b1bd6ed2773b0ee40bbeec2835fe3f85ffd2a4d2759918ec6c",
+    "方案/课堂执行/模型与强度切换规则.md": "91518d436373953c615bf108dcdfa83e17c894febb41fb637171b48cf39de990",
+    "方案/课堂执行/模型与强度切换规则.json": "ab1acb33827df2d8c4003dfcca13fe23d09490850425821b158946fe543c05b7",
+    "方案/会话交接/20261121-模型政策v2/核验模型策略接续.py": "cde69bf852ddb4485cde419e32b2fd2234628bc110192e8c396f6a266386a1fb",
+    "方案/会话交接/20261121-模型政策v2/给新会话的指令.txt": "d84f33ed6e12a6b82373e8475a3e0212db9ca92286f678a25a8f5cc5a0387a1e"
+  },
+  "reviewer": "GPT 非作者子会话 /root/v2_independent",
+  "scope": "model-routing-only",
+  "reviewPacketSHA256": "fcca18d197d04a623cfe92a6ddde801a22cfae9bdbe81855187eeae2036cc0fc",
+  "reviewPacketFiles": {
+    "AGENTS.override.md": "3413afbd5bb89741a2eb7a383fc8a0e22bf69d4fb61215cae043adc1c28ea7a5",
+    "方案/会话交接/20261121-模型政策v2/v1原件/AGENTS.override.md": "caad24885aa25a8c273650510bae21c778426abac303e4cb661ae2442d16ab7a",
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/模型与强度切换规则.json": "3618a660631d24eb801eb7d8d1025709b6dfe11383abaab59a6185ae4e9a22bc",
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/模型与强度切换规则.md": "2e7fd539d31bf10c2149c40f6886df6ac182d668faf36c2df857dfa6619950e2",
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/正式教学新会话交接-模型策略补充.md": "36f2171f61d1f97a7a6a38656d27d9b82301059e45f2ff3a205cd6469b701871",
+    "方案/会话交接/20261121-模型政策v2/冻结源/AGENTS.override.md": "3413afbd5bb89741a2eb7a383fc8a0e22bf69d4fb61215cae043adc1c28ea7a5",
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/模型与强度切换规则.json": "ab1acb33827df2d8c4003dfcca13fe23d09490850425821b158946fe543c05b7",
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/模型与强度切换规则.md": "91518d436373953c615bf108dcdfa83e17c894febb41fb637171b48cf39de990",
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/正式教学新会话交接-模型策略补充.md": "07853cb51646c1b1bd6ed2773b0ee40bbeec2835fe3f85ffd2a4d2759918ec6c",
+    "方案/会话交接/20261121-模型政策v2/政策冻结清单.json": "7f00b7cf49ce465bedaa8c50b2cf0d9d85df8b6b44208fb4af7661fcac8ea849",
+    "方案/会话交接/20261121-模型政策v2/核验模型策略接续.py": "cde69bf852ddb4485cde419e32b2fd2234628bc110192e8c396f6a266386a1fb",
+    "方案/会话交接/20261121-模型政策v2/给新会话的指令.txt": "d84f33ed6e12a6b82373e8475a3e0212db9ca92286f678a25a8f5cc5a0387a1e",
+    "方案/会话交接/政策版本链.json": "e2238342c297ec3e420cd9cf46001bf55da011b983a935f61d36731efca39224",
+    "方案/课堂执行/核验R12当前接续.py": "4cec0301779aef9ed67c95c7540deb60518f087a06eaf13b256499aaa7416963",
+    "方案/课堂执行/模型与强度切换规则.json": "ab1acb33827df2d8c4003dfcca13fe23d09490850425821b158946fe543c05b7",
+    "方案/课堂执行/模型与强度切换规则.md": "91518d436373953c615bf108dcdfa83e17c894febb41fb637171b48cf39de990",
+    "方案/课堂执行/正式教学新会话交接-模型策略补充.md": "07853cb51646c1b1bd6ed2773b0ee40bbeec2835fe3f85ffd2a4d2759918ec6c"
+  },
+  "checks": [
+    {
+      "name": "审查包17个候选文件、7个历史文件逐项核 SHA256。旧冻结清单所列7项均另与 Git 基线 fdf86581fa483800b862487f71b0789d68d17d4c 的原字节比对，原审单和安装回执绑定原清单。",
+      "passed": true
+    },
+    {
+      "name": "逐行比较现行4份规则与 v1 原件。人读条文改动为状态与接续路径。JSON 精确差集为 formalStarted、formalStartDate、currentFormalDay、verification，默认型号、路由、通知、质量和课堂预算保持原值。",
+      "passed": true
+    },
+    {
+      "name": "逐段检查版本链与两个同名核验器所在目录，v1 与 v2 各取自己的快照和证据，现行4个路径比最新版本。R12 原直接比对 v1 的代码改为核受保护工具后逐版本检查，随后继续运行原有教学凭证检查。",
+      "passed": true
+    },
+    {
+      "name": "实际运行政策 v2 before-review，读取到已开课、2026-11-11、第1天。内存替换运行账日号为2时，政策结果随账变为2。",
+      "passed": true
+    },
+    {
+      "name": "分别实际运行模型 v2 和 R12 默认接续，两者均因候选未受保护装入而退出1。",
+      "passed": true
+    }
+  ],
+  "readOnlyVerification": {
+    "versions": 2,
+    "latestDirectory": "方案/会话交接/20261121-模型政策v2",
+    "activeNodeSHA256": "b0d880de9e24186cb64fe1fccf19c4cd9bd78db3bc68d6617457a17b68be26fc",
+    "stateFromRuntime": {
+      "formalStarted": true,
+      "formalStartDate": "2026-11-11",
+      "currentFormalDay": 1
+    },
+    "phase": "before-review",
+    "approvedSourceCount": 0,
+    "passed": true,
+    "adopted": false,
+    "studentFactsWritten": false,
+    "readOnly": true
+  },
+  "inMemoryMutationTests": [
+    {
+      "target": "现行 AGENTS.override.md 单字节变化",
+      "passed": true,
+      "verifierPassed": false,
+      "blockedBy": "现行文件偏离最新冻结版本"
+    },
+    {
+      "target": "v1原件 AGENTS.override.md 单字节变化",
+      "passed": true,
+      "verifierPassed": false,
+      "blockedBy": "版本快照漂移"
+    },
+    {
+      "target": "冻结源 AGENTS.override.md 单字节变化",
+      "passed": true,
+      "verifierPassed": false,
+      "blockedBy": "版本快照漂移"
+    },
+    {
+      "target": "v1 原审单字节变化",
+      "passed": true,
+      "verifierPassed": false,
+      "blockedBy": "v1 冻结签字或读回字节漂移"
+    },
+    {
+      "target": "第二节点前驱指纹失配",
+      "passed": true,
+      "verifierPassed": false,
+      "blockedBy": "政策链版本或前驱不符"
+    },
+    {
+      "target": "版本链少第二节点",
+      "passed": true,
+      "verifierPassed": false,
+      "blockedBy": "政策链须含已建立的v1、v2节点"
+    }
+  ],
+  "diskTamperingPerformed": false,
+  "studentFactsWritten": false,
+  "recoveryPerformed": false,
+  "boundaries": [
+    "仅签隔离候选政策、版本链及两个核验入口的本次差分。安装、装后独立读回、课堂运行与其它功能待其自身证据。",
+    "未实测 Claude 客户端或应用实际模型切换。"
+  ]
+}

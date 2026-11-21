@@ -221,6 +221,10 @@ def receive(archive, want_sha, root, progress=None):
                 dst.write_bytes(member(z, items[rel], info))
             (staging / BASE).write_bytes(manifest_bytes)
         verify_tree(staging)
+        # 初次接收只接受未开课基包；跨聊天的已开课记录随独立进度包恢复。
+        initial_state = load(inside(staging, RUNTIME))
+        demand(initial_state.get('formalStarted') is not True,
+               '基础包运行账已开课，禁止用初次接收重开课程。')
         initial = verify_initial(staging, m)
         restored = None
         if progress:

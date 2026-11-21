@@ -1,0 +1,272 @@
+"""831 放行日志与宿主接入。仓库只存授权；实际投递和呈现由宿主提供。"""
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import socket
+import stat
+import struct
+import subprocess
+import tempfile
+
+BRANCH = 'refs/heads/发送闸门放行日志'
+NATIVE_DIR = Path('/run/831-native')
+
+
+class EvidenceError(RuntimeError):
+    pass
+
+
+def require(value, message):
+    if not value:
+        raise EvidenceError(message)
+
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'),
+                      allow_nan=False).encode('utf-8')
+
+
+def digest(value):
+    return hashlib.sha256(encoded(value)).hexdigest()
+
+
+def store(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile('wb', dir=path.parent, delete=False) as stream:
+        name = stream.name
+        try:
+            stream.write(encoded(value) + b'\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        except BaseException:
+            os.unlink(name)
+            raise
+    try:
+        os.replace(name, path)
+        if os.name == 'posix':
+            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
+
+
+@contextlib.contextmanager
+def checkout_lock(root):
+    import fcntl
+    here = Path(_git(root, 'rev-parse', '--absolute-git-dir').decode().strip())
+    with (here / '831-gate.lock').open('ab') as stream:
+        fcntl.flock(stream.fileno(), fcntl.LOCK_EX)
+        yield
+
+
+def _git(root, *args, data=None):
+    run = subprocess.run(['git', '--no-optional-locks', *args], cwd=root, input=data,
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if run.returncode:
+        raise EvidenceError('Git 操作未完成：' + args[0] + '；请核对仓库、远端、并发写入和网络。')
+    return run.stdout
+
+
+class Ledger:
+    """分支中每一提交仅存一个事件，并以前一提交为父。不同检出依靠非强推解决竞争。"""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        self.git_dir = Path(_git(root, 'rev-parse', '--absolute-git-dir').decode().strip())
+        self.anchor = self.git_dir / '831-gate-remote-head.json'
+
+    def read(self):
+        response = _git(self.root, 'ls-remote', '--refs', 'origin', BRANCH).decode().splitlines()
+        require(len(response) <= 1, '放行日志分支应只有一个头')
+        expected = json.loads(self.anchor.read_bytes()) if self.anchor.exists() else None
+        if not response:
+            require(not expected, '远端放行日志已消失')
+            return None, []
+        head, reference = response[0].split('\t')
+        require(reference == BRANCH, '远端放行日志名称不符')
+        _git(self.root, 'fetch', '--quiet', '--no-tags', 'origin', head)
+        if expected:
+            _git(self.root, 'merge-base', '--is-ancestor', expected, head)
+        commits = _git(self.root, 'rev-list', '--reverse', '--parents', head).decode().splitlines()
+        events = []
+        previous = None
+        keys = set()
+        counts = {}
+        for line in commits:
+            oid, *parents = line.split()
+            require(parents == ([previous] if previous else []), '日志须是单一只追加提交链')
+            listing = _git(self.root, 'ls-tree', '-z', oid)
+            records = listing.rstrip(b'\0').split(b'\0')
+            require(len(records) == 1 and records[0].startswith(b'100644 blob ')
+                    and records[0].endswith(b'\tevent.json'), '日志提交只能包含普通事件文件')
+            event = json.loads(_git(self.root, 'show', oid + ':event.json'))
+            self.validate(event, keys, counts)
+            events.append(event)
+            previous = oid
+        store(self.anchor, head)
+        return head, events
+
+    @staticmethod
+    def validate(event, keys, counts):
+        require(isinstance(event, dict) and event.get('schema') == 1, '日志事件版本错误')
+        key = event.get('key')
+        require(isinstance(key, str) and key and key not in keys, '日志事件键缺失或重复')
+        keys.add(key)
+        if event.get('kind') == 'probe':
+            require(key.startswith('probe:') and event.get('side') in ('GPT', 'Claude'),
+                    '端能力探针格式错误')
+            return
+        require(event.get('kind') == 'release', '未知日志事件类型')
+        record = event.get('record', {})
+        day, number = record.get('day'), record.get('M')
+        require(type(day) is int and day > 0 and type(number) is int, '放行编号无效')
+        require(key == f'release:{day}:{number}' and number == counts.get(day, 0) + 1,
+                '日志同一课程日的编号须从1连续')
+        require(isinstance(event.get('body'), str) and hashlib.sha256(event['body'].encode()).hexdigest()
+                == record.get('正文SHA256'), '日志正文与记录指纹不符')
+        counts[day] = number
+
+    def append(self, event, expected_head):
+        head, events = self.read()
+        old = next((r for r in events if r['key'] == event['key']), None)
+        if old is not None:
+            require(old == event, '同一日志键已有不同内容')
+            return head
+        require(head == expected_head, '远端头已变化，须按最新事实重新核对')
+        keys, counts = set(), {}
+        for row in events:
+            self.validate(row, keys, counts)
+        self.validate(event, keys, counts)
+        blob = _git(self.root, 'hash-object', '-w', '--stdin', data=encoded(event)).decode().strip()
+        tree = _git(self.root, 'mktree', data=f'100644 blob {blob}\tevent.json\n'.encode()).decode().strip()
+        args = ['commit-tree', tree, *(['-p', head] if head else []), '-m', '831 ' + event['key']]
+        commit = _git(self.root, *args).decode().strip()
+        _git(self.root, 'push', '--quiet', 'origin', commit + ':' + BRANCH)
+        # A concurrent writer can append after our push. Confirm our object is still in the chain.
+        after, rows = self.read()
+        require(event in rows, '推送后的独立读回缺少本次事件')
+        return after
+
+
+def host_request(side, operation, payload):
+    """访问本机服务管理者部署的可信原生适配器。学生端证据、审查身份均须由它查证。
+
+    请求为单个 JSON 行。响应必须回显本次请求随机数、动作和输入摘要。
+    教师工作区的脚本、环境变量、JSON 审单和命令行身份声明不提供此权限。
+    """
+    require(side in ('GPT', 'Claude'), '端名无效')
+    endpoint = NATIVE_DIR / (side + '.sock')
+    require(hasattr(socket, 'SO_PEERCRED') and endpoint.exists(),
+            '缺少本端可信原生课堂适配器：' + str(endpoint))
+    for directory in (NATIVE_DIR.parent, NATIVE_DIR):
+        st = directory.lstat()
+        require(stat.S_ISDIR(st.st_mode) and st.st_uid == 0 and not (st.st_mode & 0o022),
+                '原生适配器目录须由系统服务管理且授课进程不可写')
+    st = endpoint.lstat()
+    require(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0, '原生适配器端点的属主或类型不符')
+    nonce = secrets.token_hex(24)
+    request = dict(version=1, operation=operation, side=side, nonce=nonce, payload=payload)
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+        conn.settimeout(30)
+        conn.connect(str(endpoint))
+        _, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+        require(uid == 0, '原生适配器进程身份验证未通过')
+        conn.sendall(encoded(request) + b'\n')
+        with conn.makefile('rb') as stream:
+            raw = stream.readline(1024 * 1024 + 1)
+    require(raw.endswith(b'\n') and len(raw) <= 1024 * 1024, '原生适配器回执不完整或过大')
+    reply = json.loads(raw)
+    require(isinstance(reply, dict) and reply.get('ok') is True and reply.get('nonce') == nonce
+            and reply.get('operation') == operation and reply.get('side') == side
+            and reply.get('requestSHA256') == digest(request) and isinstance(reply.get('result'), dict),
+            '原生适配器拒绝或回执未绑定本次输入')
+    return reply['result']
+
+
+INSTALL_CORE = ('发送闸门.py','发送闸门/规则.json','发送闸门/说明.md','发送闸门/katex.json',
+                '发送闸门/放行证据.py','发送闸门/经济学核验.py','发送闸门/经济学题簇.json','发送闸门/历史纠正.py',
+                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py')
+MANIFEST='831-base-manifest.json'
+ADMISSION='方案/课堂执行/R5当前升级准入.json'
+
+
+def locate_installation(root,pin=''):
+    """以提交树的真实字节定位首次安装，工作树和后来写入的锚均不能改变边界。"""
+    import re
+    root=Path(root)
+    require(_git(root,'rev-parse','--is-shallow-repository').strip()==b'false','安装历史不全，不能定位首次装入')
+    require(not pin or re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',pin),'装入提交锚格式无效')
+    roots=_git(root,'log','--full-history','--no-renames','--diff-filter=A','--format=%H','HEAD','--',INSTALL_CORE[0]).decode().split()
+    require(len(roots)==1,'缺少唯一已装入并可核回的完整 Git 提交锚（未提交、重复引入或重建）')
+    oid=roots[0]
+    require(not pin or pin==oid,'指定安装锚偏离根程序的唯一首次引入提交')
+    require(not _git(root,'log','--full-history','--no-renames','--diff-filter=D','--format=%H',oid+'..HEAD','--',INSTALL_CORE[0]).strip(),
+            '已安装的根程序被移除')
+    _git(root,'merge-base','--is-ancestor',oid,'HEAD')
+    def blob(path):
+        listing=_git(root,'ls-tree','-z',oid,'--',path)
+        require(listing.startswith((b'100644 blob ',b'100755 blob ')) and listing.count(b'\0')==1,'安装提交缺受保护普通文件：'+path)
+        return _git(root,'show',oid+':'+path)
+    baseline=json.loads(blob(MANIFEST))
+    admissions_raw=blob(ADMISSION)
+    admission=json.loads(admissions_raw)
+    files=baseline.get('files') or {}
+    serialization=(json.dumps(files,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+    require(baseline.get('format')=='831-mobile-base-v1' and baseline.get('systemId')=='831-DIRECT-LEARNING' and
+            baseline.get('executionVersion')=='831-R11-20261110' and baseline.get('baseId')==hashlib.sha256(serialization).hexdigest(),
+            '首次装入提交的手机基线身份或完整索引不符')
+    require(files.get(ADMISSION)==dict(bytes=len(admissions_raw),sha256=hashlib.sha256(admissions_raw).hexdigest()),
+            '手机基线未绑定首次装入提交的真实准入文件')
+    protected={}
+    admitted=admission.get('approvedSourceHashes') or {}
+    for name in INSTALL_CORE:
+        raw=blob(name)
+        sha=hashlib.sha256(raw).hexdigest()
+        require(files.get(name)==dict(bytes=len(raw),sha256=sha) and admitted.get(name)==sha,'手机基线和准入没有同时登记实际核心字节：'+name)
+        protected[name]=sha
+    return dict(commit=oid,tree=_git(root,'rev-parse',oid+'^{tree}').decode().strip(),core=protected,baseId=baseline['baseId'])
+
+
+def verify_installation_signature(root,proof,signers):
+    """Git SSH 验签的可信主体验证。正式调用只接受系统管理员部署的授权公钥表。"""
+    ref=Path(signers)
+    require(ref.is_file() and not ref.is_symlink(),'缺少可信安装签名者配置')
+    _git(root,'-c','gpg.format=ssh','-c','gpg.ssh.program=/usr/bin/ssh-keygen',
+         '-c','gpg.ssh.allowedSignersFile='+str(ref.resolve()),'verify-commit',proof['commit'])
+
+
+def lock_transition(previous,current):
+    import datetime
+    import re
+    if not isinstance(previous,dict) or not isinstance(current,dict):
+        return False
+    ph,ch=previous.get('history'),current.get('history')
+    if not isinstance(ph,list) or not isinstance(ch,list) or len(ch)!=len(ph)+1 or ch[:-1]!=ph or not isinstance(ch[-1],dict):
+        return False
+    last=ch[-1]
+    actor,kind,at=last.get('actor'),last.get('event'),last.get('at')
+    if actor not in ('GPT','Claude') or not isinstance(at,str):
+        return False
+    try:
+        when=datetime.datetime.fromisoformat(at)
+        if when.tzinfo is None or ph and when<datetime.datetime.fromisoformat(ph[-1]['at']):
+            return False
+    except (KeyError,TypeError,ValueError):
+        return False
+    holder=previous.get('holder')
+    if kind=='release':
+        return holder==actor and set(current)=={'holder','history','since','sessionHash'} and all(current.get(k) is None for k in ('holder','since','sessionHash'))
+    if kind not in ('takeover','claim') or (kind=='claim')!=(holder is None) or last.get('previousHolder')!=holder:
+        return False
+    if kind=='takeover' and not (isinstance(last.get('reason'),str) and last['reason'].strip()):
+        return False
+    return (set(current)=={'holder','history','since','sessionHash'} and current.get('holder')==actor and current.get('since')==at
+            and bool(re.fullmatch('[0-9a-f]{64}',str(current.get('sessionHash','')))) and current.get('sessionHash')!=previous.get('sessionHash'))

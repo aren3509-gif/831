@@ -1,7 +1,7 @@
 {
   "systemId": "831-DIRECT-LEARNING",
   "updatedDate": "2026-11-10",
-  "status": "R11同一字节已审安装；正式30天未启动",
+  "status": "正式状态和课程日号实时读取方案/课堂执行/正式课堂运行证据R5.json；本文件的各轮次和历史对象只记录当时快照。",
   "projectRoot": "D:\\ChatGPT\\831手册\\831手册word版",
   "systemRoot": "D:\\ChatGPT\\831手册\\带学系统",
   "pathBasis": "学习文件路径相对systemRoot；projectReferences及外部规划候选路径相对projectRoot。带学系统与831手册word版是workspaceRoot下并列目录。",
@@ -557,17 +557,19 @@
     "formalTeachingStarted": false,
     "active": false
   },
-  "formalTeachingStarted": false,
+  "formalTeachingStarted": true,
   "currentRuntimeAuthority": {
     "version": "831-R11-20261110",
     "entry": "方案/课堂执行/正式教学新会话交接.md",
     "admission": "方案/课堂执行/R5当前升级准入.json",
-    "formalStartRequiresNewUserCommandAfterUpgrade": true,
+    "formalStartRequiresNewUserCommandAfterUpgrade": false,
     "classroomReleaseAllowed": false,
     "oldR4Admission": "仅复用未改字节的明确内容审查，不是当前整轮准入",
     "executionVersion": "831-R11-20261110",
-    "status": "R11同一字节已审安装；正式30天未启动",
-    "ready": true
+    "status": "正式开课状态、起止日期与课程日号以《方案/课堂执行/正式课堂运行证据R5.json》为准。",
+    "ready": true,
+    "runtimeEvidence": "方案/课堂执行/正式课堂运行证据R5.json",
+    "sessionAdmission": "formalTeachingStarted和currentFormalDay是本次维护读回的镜像；续段、换日、当次发送按真实运行账和准入逐次核准。"
   },
   "R4HistoricalPreparationFields": {
     "target": {
@@ -876,7 +878,7 @@
     "fullAdmission": true,
     "measuredSaving": null
   },
-  "currentFormalDay": null,
+  "currentFormalDay": 1,
   "historicalBeforeR10InstallationStatus": {
     "staticPointScheduleEvidence": "方案/系统维护/20261109-整体容量实修R8/R8装后实际路径复核.json",
     "scheduleFeasibilityMeaning": "旧300净分钟另加休息结论已撤销。当前按30日每日总占用300分钟的具体日表核准备可行性；源、专项实审、安装和恢复完成状态只取当前准入及对应证据，不以设计点估保证个人速度或任意失败可容纳。",

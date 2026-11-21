@@ -4,6 +4,10 @@
 上一会话未释放时，须用户确认后 --takeover "原因" 接管。831 另加：权限只认已核对提交中的锁、
 检出凭据（另一检出不能冒用；每个聊天会话须使用自己的检出）、提交前失败回滚锁。"""
 import argparse
+import contextlib
+import os
+import re
+import tempfile
 import hashlib
 import json
 import secrets
@@ -147,6 +151,127 @@ def print_brief():
         p = subprocess.run([sys.executable, '-B', '开课简报.py'], cwd=ROOT, capture_output=True, text=True)
         demand(p.returncode == 0, '开课简报生成失败；先诊断，不要凭记忆开讲。' + p.stderr[-300:])
         print('\n' + p.stdout)
+    if GATE.is_file():
+        # 只打印闸门状态，不阻断领取授课权；开课前必须另跑“发送闸门.py 开课”。
+        p = subprocess.run([sys.executable, '-B', str(GATE), '状态'], cwd=ROOT, capture_output=True, text=True)
+        print('## 发送闸门状态（上课前先运行：python3 -B 发送闸门.py 开课 --原话 … --端 …）\n' + p.stdout + p.stderr[-500:])
+
+
+GATE = ROOT / '发送闸门.py'
+GATE_RECEIPT = '发送闸门/追加/对账回执.json'
+GATE_VERSIONS = '发送闸门/追加/规则版本链.json'
+
+
+def changed_paths():
+    tracked = git('diff', '--no-renames', '--name-only', '-z').split('\0')
+    untracked = git('ls-files', '--others', '--exclude-standard', '-z').split('\0')
+    return set(filter(None, tracked + untracked))
+
+
+def validate_path(name):
+    q = Path(name)
+    demand(not q.is_absolute() and '..' not in q.parts and q.parts and '.git' not in q.parts, '文件路径无效。')
+    target = ROOT / q
+    demand(str(q) == name and target.resolve() == target and not target.is_dir(),
+           '只允许仓库内明确的普通文件。')
+    return target
+
+
+def gate_call(action, options, paths):
+    demand(GATE.is_file(), '发送闸门程序缺失，须先从受保护装入恢复。')
+    args = [sys.executable, '-B', str(GATE), action, *options]
+    for path in sorted(paths):
+        args.extend(['--文件', path])
+    proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    demand(proc.returncode == 0, '闸门' + action + '未通过：\n' + (proc.stdout + proc.stderr)[-3000:])
+
+
+def eligible_output(name):
+    # 自动收集只限闸门实际产出的路径，其他文件由使用者明确列出。
+    if name in (GATE_RECEIPT, GATE_VERSIONS, '发送闸门/追加/课中新要求.json',
+                '发送闸门/追加/已验证有效做法.json', '发送闸门/追加/补核回执.json'):
+        return True
+    return re.fullmatch(
+        r'发送闸门/(?:日报/第[0-9]{2,}天\.md|会话/(?:第[0-9]{2,}天\.json|'
+        r'请求/[a-f0-9]{64}\.json|运行账快照/第[0-9]{2,}天/[a-f0-9]{64}\.json|'
+        r'草稿/第[0-9]{2,}天/[^/.][^/]*\.md))', name
+    ) is not None
+
+
+def restore_output(path, original):
+    if original is None:
+        path.unlink(missing_ok=True)
+        return
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        temp.write(original)
+    os.replace(temp.name, path)
+
+
+@contextlib.contextmanager
+def save_mutex():
+    with (git_dir() / '831-gate-save.lock').open('a+b') as handle:
+        if os.name == 'nt':
+            import msvcrt
+            if handle.tell() == 0:
+                handle.write(bytes(1))
+                handle.flush()
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+            yield
+
+
+@contextlib.contextmanager
+def reconcile_for_save(requested, dry_run, release, stop):
+    changed = changed_paths()
+    paths = set(requested) | {p for p in changed if eligible_output(p)}
+    for name in paths:
+        validate_path(name)
+    demand(not changed & {LOCK, OLD_LOCK}, '授课权文件须与已提交版本一致。')
+    demand((changed or release) and changed <= paths, '没有变更或仍有未列出的文件。')
+    demand(not stop or release, '中停须使用带释放的日结保存。')
+    original_head = git('rev-parse', 'HEAD')
+    rt = json.loads((ROOT / '方案/课堂执行/正式课堂运行证据R5.json').read_bytes())
+    day = rt.get('day')
+    demand(type(day) is int and day >= 1, '运行账缺少有效课程日。')
+    generated = [validate_path(GATE_RECEIPT), validate_path(GATE_VERSIONS),
+                 validate_path('发送闸门/会话/第%02d天.json' % day)]
+    before = {p: p.read_bytes() if p.is_file() else None for p in generated}
+    written = {}
+    stop_args = ['--释放检查'] + (['--中停'] if stop else [])
+    try:
+        if release:
+            gate_call('日结检查', stop_args, paths)
+        gate_call('对账', [], paths)
+        if not dry_run:
+            if release:
+                gate_call('日结检查', stop_args + ['--写'], paths)
+                paths |= {p for p in changed_paths() if eligible_output(p)}
+            gate_call('对账', ['--写回执'], paths)
+        for p in generated:
+            data = p.read_bytes() if p.is_file() else None
+            if data != before[p]:
+                written[p] = data
+                paths.add(str(p.relative_to(ROOT)))
+        demand(not dry_run or not written, '只读演练意外改动了闸门文件。')
+        yield paths
+    except BaseException:
+        # 如果提交已经产生，保存实物供推送读回；仅在提交之前撤回本次生成的证据。
+        if git('rev-parse', 'HEAD') == original_head:
+            for p, old in before.items():
+                data = p.read_bytes() if p.is_file() else None
+                if data != old:
+                    if p in written:
+                        demand(data == written[p], '闸门证据发生并发修改，保留现场核对。')
+                    restore_output(p, old)
+        raise
 
 
 def main():
@@ -162,10 +287,13 @@ def main():
     save.add_argument('--message', required=True)
     save.add_argument('--dry-run', action='store_true')
     save.add_argument('--release', action='store_true', help='换端或日末：保存同时释放授课权')
+    save.add_argument('--stop', action='store_true', help='仅限用户明确停课或断线接管，须有对应证据')
     save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
     args = parser.parse_args()
     if args.action == 'check':
-        print(json.dumps(dict(passed=True, checks=check()), ensure_ascii=False))
+        count = check()
+        gate_call('对账', [], changed_paths())
+        print(json.dumps(dict(passed=True, checks=count + 1), ensure_ascii=False))
         return
     if args.action == 'start':
         clean()
@@ -216,15 +344,17 @@ def main():
            f'授课权不在本会话（当前：{lock.get("holder")}）；先 start --actor 领取，不能替另一端写入。')
     files = set(args.files)
     demand(not files & {LOCK, OLD_LOCK}, '授课权.json 只能由 start/save --release 写入，不能列入保存。')
-    for name in files:
-        q = Path(name)
-        demand(not q.is_absolute() and '..' not in q.parts and q.parts and q.parts[0] != '.git', '文件路径无效。')
-        target = ROOT / q
-        demand(target.resolve().is_relative_to(ROOT) and not target.is_symlink() and not target.is_dir(), '只允许仓库内明确文件。')
-    changed = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
-    changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
-    demand(not changed & {LOCK, OLD_LOCK}, '工作区的授课权文件被改动；先恢复为 base 版本，禁止手改。')
-    demand((changed or args.release) and changed <= files, '没有变更，或还有未列入的变更；核清全部文件后再保存。')
+    # 先验已装基线，再调用闸门；同一检出的两个保存不得同时写会话和回执。
+    with save_mutex():
+        demand(git('rev-parse', 'HEAD') == args.base, '等候保存期间基准已变化。')
+        check()
+        with reconcile_for_save(files, args.dry_run, args.release, args.stop) as planned_files:
+            commit_save(args, lock, planned_files)
+
+
+def commit_save(args, lock, files):
+    changed = changed_paths()
+    demand(changed <= files, '核验期间发现未列入的变更。')
     def snapshot():
         return (git('status', '--porcelain', '-z'), {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()

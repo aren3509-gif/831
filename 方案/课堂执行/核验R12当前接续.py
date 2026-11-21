@@ -15,12 +15,10 @@ sys.dont_write_bytecode = True
 
 SCHEMA = '831-r12-maintenance-continuity-v1'
 REVIEW_SCHEMA = '831-r12-independent-review-summary-v1'
-POLICY = '831-MODEL-POLICY-20261110-01'
 REG = '方案/课堂执行/已审课堂活动登记R5.json'
 CFG = '方案/30天任务配置.json'
 RUN = '方案/课堂执行/正式课堂运行证据R5.json'
 GATE = '方案/课堂执行/R5当前升级准入.json'
-POLICY_DIR = '方案/会话交接/20261110-模型切换规则补充'
 HISTORY_DIR = '方案/会话交接/20261110-双会话完整交接'
 SHA256 = re.compile(r'^[0-9a-f]{64}$')
 COMMIT = re.compile(r'^[0-9a-f]{40}$')
@@ -104,31 +102,13 @@ def inspect(root):
         checks.append(dict(name=name, passed=bool(ok), detail=detail))
         need(ok, name)
 
-    # The original seven files and their non-author review/readback remain untouched.
-    policy_manifest_rel = POLICY_DIR + '/政策冻结清单.json'
-    policy_review_rel = POLICY_DIR + '/非作者审查.json'
-    policy_receipt_rel = POLICY_DIR + '/安装与读回.json'
-    mf, pr, pi = (rd.load(p) for p in (policy_manifest_rel, policy_review_rel, policy_receipt_rel))
-    required_policy = {
-        'AGENTS.override.md', '方案/课堂执行/模型与强度切换规则.md',
-        '方案/课堂执行/模型与强度切换规则.json', '方案/课堂执行/正式教学新会话交接-模型策略补充.md',
-        POLICY_DIR + '/给新会话的指令.txt', POLICY_DIR + '/本次授权与采用边界.md',
-        POLICY_DIR + '/核验模型策略接续.py'
-    }
-    files = mf.get('files', {})
-    test('原七文件模型政策身份、范围与实际字节',
-         mf.get('policyId') == POLICY and mf.get('scope') == 'model-routing-only' and
-         mf.get('approvesTeachingPreparation') is False and set(files) == required_policy and
-         all(rd.sha(p) == h for p, h in files.items()))
-    test('原模型政策非作者审查与安装读回精确链',
-         pr.get('policyId') == pi.get('policyId') == POLICY and
-         pr.get('passed') is True and pr.get('nonAuthor') is True and pr.get('errors') == [] and
-         pr.get('teachingPreparationApprovedByThisReview') is False and
-         pr.get('manifestSHA256') == pi.get('manifestSHA256') == rd.sha(policy_manifest_rel) and
-         pr.get('reviewedHashes') == pi.get('actualHashes') == files and
-         pi.get('reviewSHA256') == rd.sha(policy_review_rel) and pi.get('passed') is True and
-         pi.get('scope') == 'model-routing-only' and pi.get('studentFactsWritten') is False and
-         pi.get('recoveryPerformed') is False)
+    policy_tool_path = '方案/会话交接/20261121-模型政策v2/核验模型策略接续.py'
+    need(rd.load(GATE)['approvedSourceHashes'].get(policy_tool_path) == rd.sha(policy_tool_path),
+         '政策核验工具未绑定当前受保护装入')
+    policy_tool = rd.module(policy_tool_path, 'r12_policy_chain')
+    policy = policy_tool.verify_policy(rd)
+    test('逐版本模型政策冻结、非作者审查及安装读回', policy['versions'] >= 2, policy)
+    test('现行模型政策绑定当前来源与真实运行账', policy['approvedSourceCount'] > 0)
     hist = rd.module(HISTORY_DIR + '/核验交接.py', 'r12_original_handoff')
     original_history = hist.inspect(construction=False)
     test('原双会话交接原文与冻结继续有效，旧676施工基线不冒当前源',

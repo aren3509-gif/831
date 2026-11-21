@@ -1,0 +1,107 @@
+"""按当前课堂登记、真实字段及既有分块语法读出任一日的完整待审消息。"""
+from collections import defaultdict
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+
+def _sha(text):
+    return hashlib.sha256(text.encode('utf-8')).hexdigest()
+
+
+def _field(row, start, end):
+    return {'file': row['file'], 'pointer': row['pointer'], 'channel': row['channel'],
+            'valueSHA256': row['valueSHA256'], 'start': start, 'end': end}
+
+
+def build_day(root, day, gate=None):
+    """返回有序 items 和 excluded，文稿与引用不写入磁盘。每个字段区间含起点、不含终点。"""
+    root = Path(root).resolve()
+    if type(day) is not int or day < 1:
+        raise ValueError('课程日应为正整数')
+    if gate is None:
+        spec = importlib.util.spec_from_file_location('_day_preparation_gate', root / '发送闸门.py')
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+    elif Path(gate.ROOT).resolve() != root:
+        raise ValueError('传入的闸门不属于指定仓库')
+    reg = json.loads((root / gate.REGISTRY).read_bytes().decode('utf-8-sig'))
+    activities = [a for a in reg['activities'] if a['day'] == day]
+    if not activities:
+        raise ValueError('此日没有实际登记的课堂活动')
+    stages = [s for a in activities for s in a['stages']]
+    by_stage = defaultdict(list)
+    for material in reg['materials']:
+        by_stage[material['stageId']].append(material)
+    items = []
+    excluded = []
+
+    def add(stage, mid, kind, source, body, fields, first=True):
+        if not body.strip():
+            raise ValueError('发出字段为空：' + source)
+        items.append({'filename': f'{len(items)+1:03d}-{kind}.md', 'stage': stage,
+                      'material_id': mid, 'kind': kind, 'source': source, 'body': body,
+                      'body_sha256': _sha(body), 'fields': fields, 'first_block': first})
+
+    opening = gate.OPENING.format(day)
+    body = (root / opening).read_bytes().decode('utf-8')
+    add('开场', '', '开场', '文件 '+opening, body, [
+        {'file': opening, 'pointer': '', 'channel': 'primary', 'valueSHA256': _sha(body),
+         'start': 0, 'end': len(body)}])
+    cache = {}
+    depth = {'inspect': 0, 'bridge': 1, 'write': 2, 'freeze': 3, 'check': 4, 'return': 5}
+    def order(m):
+        mid = m['materialId']
+        return (1, mid.rsplit(':', 1)[0], depth[mid.rsplit(':', 1)[1]]) if mid.startswith('R11:DEPTH:') else (0, mid, 0)
+    n_materials = 0
+    for stage in stages:
+        sid = stage['stageId']
+        for m in sorted(by_stage[sid], key=order):
+            n_materials += 1
+            mid = m['materialId']
+            fields, errors = gate.material_fields(m, cache)
+            if errors:
+                raise ValueError(mid+'：'+'；'.join(errors))
+            if not fields:
+                excluded.append(mid)
+                continue
+            source = '材料 '+mid+'｜'
+            if m['audience'] == 'student' and m['contentType'] in ('netQuestion', 'neutralTimerAdministration'):
+                if any(f['channel'] != 'primary' for f in fields):
+                    raise ValueError(mid+'：学生净题含核后字段')
+                guided = ('guided' in stage['kind'] or 'GUIDED-WRITE' in sid
+                          or m['role'] in ('clean-first-task','clean-guided-task','recovery-local-task','ability-recovery-write','conditional-recovery-rewrite'))
+                add(sid, mid, '接手题' if guided else '净题', source+'全部主字段',
+                    '\n\n'.join(f['text'] for f in fields), [_field(f, 0, len(f['text'])) for f in fields])
+                continue
+            if m['contentType'] not in ('teaching', 'answer'):
+                raise ValueError(mid+'：尚无发送分类的实际非空材料 '+m['contentType'])
+            i = 0
+            while i < len(fields):
+                f = fields[i]
+                if f['channel'] == 'after-feedback' and '/framework/' in f['pointer']:
+                    family = f['pointer'].split('/framework/')[0]+'/framework/'
+                    stop = i+1
+                    while stop < len(fields) and fields[stop]['file'] == f['file'] and fields[stop]['channel'] == 'after-feedback' and fields[stop]['pointer'].startswith(family):
+                        stop += 1
+                    if stop > i+1:
+                        group=fields[i:stop]
+                        add(sid,mid,'小结',source+f'字段 {i+1}-{stop}',
+                            '\n\n'.join(v['text'] for v in group), [_field(v,0,len(v['text'])) for v in group])
+                        i=stop
+                        continue
+                pieces = gate.blocks(f['text'])
+                if ''.join(pieces) != f['text']:
+                    raise ValueError(mid+'：结构块未覆盖整个原字段')
+                kind = '讲解' if m['contentType'] == 'teaching' else ('小结' if f['channel'] == 'after-feedback' else '规范答卷')
+                offset = 0
+                for start in range(0,len(pieces),2):
+                    stop = min(start+2,len(pieces))
+                    chunk = ''.join(pieces[start:stop])
+                    add(sid, mid, kind, source+f'字段 {i+1}｜块 {start+1}-{stop}', chunk,
+                        [_field(f,offset,offset+len(chunk))], start==0)
+                    offset += len(chunk)
+                i += 1
+    return {'day':day, 'items':items, 'excluded':excluded, 'activity_count':len(activities),
+            'stage_count':len(stages), 'material_count':n_materials}

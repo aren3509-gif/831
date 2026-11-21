@@ -1,0 +1,417 @@
+{
+  "schema": 1,
+  "说明": "逐题追溯的条件与准确结果；每个草稿的实质核验还须检查实际断言、条件、输出完整性及未登记题意。",
+  "题簇": [
+    {
+      "id": "最低费用与可行域",
+      "题面来源": "材料 R5-FIRST:A1#WRITE::clean-first-task｜全部主字段",
+      "题面阶段": "R5-FIRST:A1#WRITE",
+      "答卷来源": "材料 R5-FIRST:A1#CHECK::first-round-answer｜字段 1｜块 1-2",
+      "答卷阶段": "R5-FIRST:A1#CHECK",
+      "原始题设核对": [
+        "收入12元",
+        "至少买1千克"
+      ],
+      "题源条件": "数量可分，米至少1千克，菜至少0。",
+      "独立推导": "两种买法总价分别为米价乘米量加菜价乘菜量，余款由收入减去最低米费。",
+      "预期量": [
+        "2",
+        "10",
+        "14",
+        "10"
+      ]
+    },
+    {
+      "id": "幂、根号与零的定义域",
+      "题面来源": "材料 TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-WRITE::clean-tool-task｜全部主字段",
+      "题面阶段": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "答卷来源": "材料 TOOL:T08.base:powers#CURRENT-COMPLETE::tool-answer｜字段 1｜块 1-2",
+      "答卷阶段": "TOOL:T08.base:powers#CURRENT-COMPLETE",
+      "原始题设核对": [
+        "3^{-2}",
+        "27^",
+        "0^{-1}"
+      ],
+      "题源条件": "分数幂的例子取正底数；负幂需要非零底数。",
+      "独立推导": "负幂是正幂的倒数；27的实立方根是3。零负幂试图取零的倒数。",
+      "预期量": [
+        "1/9",
+        "9"
+      ]
+    },
+    {
+      "id": "保罗的两商品选择",
+      "题面来源": "材料 R5-FIRST:A3#ROUND#GUIDED-WRITE::clean-guided-task｜全部主字段",
+      "题面阶段": "R5-FIRST:A3#ROUND#GUIDED-WRITE",
+      "答卷来源": "材料 R5-FIRST:A3#ROUND::guided-answer｜字段 1｜块 1-2",
+      "答卷阶段": "R5-FIRST:A3#ROUND",
+      "原始题设核对": [
+        "0.1",
+        "0.25",
+        "可连续购买"
+      ],
+      "题源条件": "正单价、收入1，产品数量非负且可分。端点效用为零，内点正且严格递增。",
+      "独立推导": "令蛋糕支出为w，以预算用尽得到乘积40w(1-w)。二阶导为负，唯一驻点在可行区间内。",
+      "预期量": [
+        "1/2",
+        "-80",
+        "5",
+        "2",
+        "sqrt(10)"
+      ],
+      "外部原题": [
+        {
+          "文件": "资料/教学备课/首段/净题面/尼克尔森4.1a.json",
+          "SHA256": "13efd92715200093f6aa5d347a8cf469d2b783dfb653d12fdd92fdac4402dddc"
+        },
+        {
+          "文件": "资料/教学备课/审定复用/已有正文源/工作区/单元/M01/B01/lesson.json",
+          "SHA256": "4c41b6ab9873591d1bee41c34ee3d4695da149452a2de18acfdffc29b6c40775"
+        }
+      ]
+    },
+    {
+      "id": "两商品边际效用及最优",
+      "题面来源": "材料 R5-FIRST:B2#ROUND#GUIDED-WRITE::clean-guided-task｜全部主字段",
+      "题面阶段": "R5-FIRST:B2#ROUND#GUIDED-WRITE",
+      "答卷来源": "材料 R11:DEPTH:B2:return｜字段 1｜块 1-2",
+      "答卷阶段": "R5-FIRST:B2#ROUND",
+      "原始题设核对": [
+        "p_x=1",
+        "p_y=2",
+        "m=12"
+      ],
+      "题源条件": "正价格、正收入、非负可分数量。连续函数在紧预算集达到最大值，边界效用零，内点效用正。",
+      "独立推导": "微分原效用，把两偏导之比设为单价比1/2，再联立用尽预算。唯一可行内点代回效用。",
+      "预期量": [
+        "0",
+        "4",
+        "4",
+        "4"
+      ]
+    },
+    {
+      "id": "三商品一般需求",
+      "题面来源": "材料 R5-FIRST:B3#WRITE::clean-first-task｜全部主字段",
+      "题面阶段": "R5-FIRST:B3#WRITE",
+      "答卷来源": "材料 R5-FIRST:B3#CHECK::first-round-answer｜字段 1｜块 1-2",
+      "答卷阶段": "R5-FIRST:B3#CHECK",
+      "原始题设核对": [
+        "\\beta+\\gamma+\\eta=1",
+        "p_x,p_y,p_z>0"
+      ],
+      "题源条件": "正价格、正收入、三正指数和为一；边界零且存在正可行选择。",
+      "独立推导": "对数效用的每元边际贡献为指数除以本项支出。三个数相等且预算用尽，推出份额需求；严格凹对数目标在内部有唯一最优。",
+      "预期量": [
+        "0",
+        "1/m",
+        "1/m",
+        "1/m"
+      ]
+    },
+    {
+      "id": "三商品数值例",
+      "题面来源": "材料 R11:DEPTH:B3:bridge｜字段 1｜块 1-2",
+      "题面阶段": "R5-FIRST:B3#CHECK",
+      "答卷来源": "材料 R11:DEPTH:B3:bridge｜字段 1｜块 3-4",
+      "答卷阶段": "R5-FIRST:B3#CHECK",
+      "原始题设核对": [
+        "p_x=2",
+        "p_y=1",
+        "p_z=4",
+        "m=16"
+      ],
+      "题源条件": "数量为正、支出份额等于相应指数。",
+      "独立推导": "各项支出分别为8、4、4，分别除2、1、4并代回效用。",
+      "预期量": [
+        "4",
+        "4",
+        "1",
+        "2*sqrt(2)"
+      ]
+    },
+    {
+      "id": "2018原问最低消费平移",
+      "题面来源": "材料 ORIGINAL:index-2018-micro-1:early#CURRENT-COMPLETE::clean-original｜全部主字段",
+      "题面阶段": "ORIGINAL:index-2018-micro-1:early#CURRENT-COMPLETE",
+      "答卷来源": "材料 CHECK:index-2018-micro-1:early#CURRENT-COMPLETE::original-answer｜字段 2｜块 1-1",
+      "答卷阶段": "CHECK:index-2018-micro-1:early#CURRENT-COMPLETE",
+      "原始题设核对": [
+        "(x-a)",
+        "(y-b)",
+        "(z-c)",
+        "m>p_xa+p_yb+p_zc"
+      ],
+      "题源条件": "采用连续最低消费域，正价格、正指数、指数和一，收入严格超过最低费用。",
+      "独立推导": "扣去最低费用，再对三个额外数量分配余款。将最低量加回，再乘回价格，预算恒等于收入。",
+      "预期量": [
+        "0"
+      ]
+    },
+    {
+      "id": "2018核后图中金额与数量",
+      "题面来源": "材料 CHECK:index-2018-micro-1:early#CURRENT-COMPLETE::original-answer｜字段 3｜块 1-2",
+      "题面阶段": "CHECK:index-2018-micro-1:early#CURRENT-COMPLETE",
+      "答卷来源": "材料 CHECK:index-2018-micro-1:early#CURRENT-COMPLETE::original-answer｜字段 3｜块 1-2",
+      "答卷阶段": "CHECK:index-2018-micro-1:early#CURRENT-COMPLETE",
+      "原始题设核对": [
+        "收入16元",
+        "最低量依次为2、1、0"
+      ],
+      "题源条件": "总量与额外量使用对应价格，图是核后自编例。",
+      "独立推导": "各商品按效用指数分得余款，先除单价再加最低量，最后把额外量代回原效用。",
+      "预期量": [
+        "4",
+        "12",
+        "5",
+        "4",
+        "3",
+        "3"
+      ]
+    },
+    {
+      "id": "财富存量和储蓄流量",
+      "题面来源": "材料 TEACH:W-A01-L09#A0-T1#EXPLAIN::teacher-goal｜字段 1｜块 3-4",
+      "题面阶段": "TEACH:W-A01-L09#A0-T1#EXPLAIN",
+      "答卷来源": "材料 TEACH:W-A01-L09#A0-T1#EXPLAIN::teacher-goal｜字段 1｜块 3-4",
+      "答卷阶段": "TEACH:W-A01-L09#A0-T1#EXPLAIN",
+      "原始题设核对": [
+        "年初财富20万元",
+        "全年收入10万元",
+        "全年消费6万元"
+      ],
+      "题源条件": "无利息、资产价格变化及其他收支。",
+      "独立推导": "先按同一期间算净储蓄，再和期初存量相加。",
+      "预期量": [
+        "4",
+        "24"
+      ]
+    },
+    {
+      "id": "本题财富期初为零的例外",
+      "题面来源": "材料 FULL:W-A01-L09#A0-T1#WRITE::clean-foundation-task｜全部主字段",
+      "题面阶段": "FULL:W-A01-L09#A0-T1#WRITE",
+      "答卷来源": "材料 FULL:W-A01-L09#A0-T1#CHECK::foundation-answer｜字段 2｜块 1-1",
+      "答卷阶段": "FULL:W-A01-L09#A0-T1#CHECK",
+      "原始题设核对": [
+        "没有利息、资产价格变化和其他收支",
+        "一年储蓄不能直接当成年末财富"
+      ],
+      "题源条件": "沿用课上收入10、消费6的例子，遵守本题没有利息、资产价格变化和其他收支的条件。分别取期初财富20和0。",
+      "独立推导": "本年储蓄由收入减消费求出。两种期初余额分别加上相同的本年储蓄得到年末财富，再和本年储蓄比较。",
+      "预期量": [
+        "4",
+        "24",
+        "4"
+      ],
+      "原题字段": {
+        "file": "资料/教学备课/宏观首教净题面/W-A01-L09.json",
+        "pointer": "/studentPrompt/0/text",
+        "valueSHA256": "46b80fae4f10efe9bef208fcdc24e75f8781b07e30713cd4c1bb492ac894eaa6"
+      }
+    },
+    {
+      "id": "储蓄和投资核算",
+      "题面来源": "材料 FULL:W-A01-L09#A0-GUIDE#WRITE::clean-foundation-task｜全部主字段",
+      "题面阶段": "FULL:W-A01-L09#A0-GUIDE#WRITE",
+      "答卷来源": "材料 FULL:W-A01-L09#A0-GUIDE#CHECK::foundation-answer｜字段 1｜块 1-2",
+      "答卷阶段": "FULL:W-A01-L09#A0-GUIDE#CHECK",
+      "原始题设核对": [
+        "Y=1200",
+        "C=720",
+        "G=180",
+        "NX=-60",
+        "T=240"
+      ],
+      "题源条件": "同年同价亿元，T为净税，忽略跨境净要素收入及经常转移。",
+      "独立推导": "总量账移项求投资，收入减净税求私人可支配收入；再求两种储蓄并合计。",
+      "预期量": [
+        "360",
+        "960",
+        "240",
+        "60",
+        "300",
+        "-60"
+      ]
+    },
+    {
+      "id": "实际购买力与相邻涨幅",
+      "题面来源": "材料 FULL:W-A01-L09#A0-PRICE#WRITE::clean-foundation-task｜全部主字段",
+      "题面阶段": "FULL:W-A01-L09#A0-PRICE#WRITE",
+      "答卷来源": "材料 FULL:W-A01-L09#A0-PRICE#CHECK::foundation-answer｜字段 1｜块 1-2",
+      "答卷阶段": "FULL:W-A01-L09#A0-PRICE#CHECK",
+      "原始题设核对": [
+        "均900元",
+        "1.5、1.8、1.8"
+      ],
+      "题源条件": "三时点价格指数基期相同。",
+      "独立推导": "名义余额分别除当期价格；相邻差额除前期价格。",
+      "预期量": [
+        "600",
+        "500",
+        "500",
+        "1/5",
+        "0"
+      ]
+    },
+    {
+      "id": "固定产出时的减税",
+      "题面来源": "材料 FULL:W-A01-L09#A0-T4#WRITE::clean-foundation-task｜全部主字段",
+      "题面阶段": "FULL:W-A01-L09#A0-T4#WRITE",
+      "答卷来源": "材料 FULL:W-A01-L09#A0-T4#CHECK::foundation-answer｜字段 1｜块 1-2",
+      "答卷阶段": "FULL:W-A01-L09#A0-T4#CHECK",
+      "原始题设核对": [
+        "减少10",
+        "Y\\)暂固定"
+      ],
+      "题源条件": "只给用途恒等式无消费行为方程。后半题采用边际消费倾向0.8且产出暂固定。",
+      "独立推导": "把净税换成原值减10，新旧消费函数相减。",
+      "预期量": [
+        "8"
+      ]
+    },
+    {
+      "id": "公开购债和两套加总",
+      "题面来源": "材料 TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal｜字段 1｜块 3-4",
+      "题面阶段": "TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN",
+      "答卷来源": "材料 TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal｜字段 1｜块 3-4",
+      "答卷阶段": "TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN",
+      "原始题设核对": [
+        "通货20元",
+        "存款80元",
+        "准备金10元"
+      ],
+      "题源条件": "两套加总同一时点；用比率判断购债效果另须存款与基础货币为正、比率固定。",
+      "独立推导": "分别取公众通货加存款、公众通货加银行准备金。",
+      "预期量": [
+        "100",
+        "30",
+        "10/3"
+      ]
+    },
+    {
+      "id": "提高持现比例的三方向",
+      "题面来源": "材料 TEACH:W-A01-L06#R5-SAFE-TEACH-3#GUIDED-WRITE::clean-guided-task｜全部主字段",
+      "题面阶段": "TEACH:W-A01-L06#R5-SAFE-TEACH-3#GUIDED-WRITE",
+      "答卷来源": "材料 TEACH:W-A01-L06#R5-SAFE-TEACH-3::guided-answer｜字段 1｜块 1-2",
+      "答卷阶段": "TEACH:W-A01-L06#R5-SAFE-TEACH-3",
+      "原始题设核对": [
+        "提高到",
+        "\\beta<1",
+        "\\beta=1",
+        "\\beta>1"
+      ],
+      "题源条件": "B>0固定，准备金存款比固定，两个持现比均低于1，存款和相关分母皆正。",
+      "独立推导": "分母为比例加准备金比乘剩余份额，其对持现比的斜率为一减准备金比，正分子除该分母方向反转。再分别代入三组合法参数。",
+      "预期量": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "零存款边界",
+      "题面来源": "材料 TEACH:W-A01-L06#R5-SAFE-TEACH-4#GUIDED-WRITE::clean-guided-task｜全部主字段",
+      "题面阶段": "TEACH:W-A01-L06#R5-SAFE-TEACH-4#GUIDED-WRITE",
+      "答卷来源": "材料 TEACH:W-A01-L06#R5-SAFE-TEACH-4::guided-answer｜字段 1｜块 1-2",
+      "答卷阶段": "TEACH:W-A01-L06#R5-SAFE-TEACH-4",
+      "原始题设核对": [
+        "M>0",
+        "\\frac{C}{M}=1"
+      ],
+      "题源条件": "非负余额，货币总量为正，公众全持通货。",
+      "独立推导": "C=M推出D=0。R=0与R>0均满足题设，两个分母为存款的比率未定义。",
+      "预期量": [
+        "0",
+        "10",
+        "13"
+      ]
+    },
+    {
+      "id": "混合货币题初始账户",
+      "题面来源": "材料 TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE::clean-safe-task｜全部主字段",
+      "题面阶段": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE",
+      "答卷来源": "材料 TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK::safe-task-answer｜字段 1｜块 1-1",
+      "答卷阶段": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+      "原始题设核对": [
+        "12000",
+        "C=2D",
+        "R=\\frac{1}{4}D"
+      ],
+      "题源条件": "基础货币12000、C=2D、R=D/4。",
+      "独立推导": "以D为未知，将C与R相加反解D，再求两项比例、乘数及总货币。",
+      "预期量": [
+        "2/3",
+        "2",
+        "4/3",
+        "16000",
+        "32000/3",
+        "16000/3",
+        "4000/3"
+      ]
+    },
+    {
+      "id": "混合货币题新账户",
+      "题面来源": "材料 TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE::clean-safe-task｜全部主字段",
+      "题面阶段": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-WRITE",
+      "答卷来源": "材料 TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK::safe-task-answer｜字段 2｜块 1-2",
+      "答卷阶段": "TEACH:W-A01-L06#MONEY-MIXED-RATIOS-CHECK",
+      "原始题设核对": [
+        "\\frac{3}{5}",
+        "\\frac{1}{5}",
+        "基础货币不变"
+      ],
+      "题源条件": "C/M=3/5，R/D=1/5，基础货币固定12000。",
+      "独立推导": "按新份额还原C、D、R，基础货币每单位等于总货币17/25，反求M并验两套加总。",
+      "预期量": [
+        "3/2",
+        "25/17",
+        "300000/17",
+        "300000/17",
+        "12000"
+      ]
+    },
+    {
+      "id": "参数不等式的三个解集",
+      "题面来源": "材料 TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-WRITE::clean-tool-task｜全部主字段",
+      "题面阶段": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "答卷来源": "材料 TOOL:T02.base:parameter#CURRENT-COMPLETE::tool-answer｜字段 1｜块 1-2",
+      "答卷阶段": "TOOL:T02.base:parameter#CURRENT-COMPLETE",
+      "原始题设核对": [
+        "ax\\le4",
+        "实数参数"
+      ],
+      "题源条件": "实数x及参数a。仅当a非零可除，负数除法反向。",
+      "独立推导": "正负分支各取边界内、界上、界外样本；a=0时原式恒真。",
+      "预期量": [
+        "True",
+        "True",
+        "False",
+        "False",
+        "True",
+        "True",
+        "True",
+        "True"
+      ]
+    },
+    {
+      "id": "生产和成本的齐次次数",
+      "题面来源": "材料 TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-WRITE::clean-tool-task｜全部主字段",
+      "题面阶段": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-WRITE",
+      "答卷来源": "材料 TOOL:T08.scaling#CURRENT-COMPLETE::tool-answer｜字段 1｜块 1-2",
+      "答卷阶段": "TOOL:T08.scaling#CURRENT-COMPLETE",
+      "原始题设核对": [
+        "两投入都乘8",
+        "把 $K$ 乘8",
+        "t>0"
+      ],
+      "题源条件": "所有投入、价格、产出为正。保持产出不变，同时缩放全部投入价格。",
+      "独立推导": "共同缩放时指数相加，缩放单一投入只取这一项指数。最小可行费用对全部价格一次齐次。",
+      "预期量": [
+        "8",
+        "2",
+        "11/12"
+      ]
+    }
+  ]
+}
