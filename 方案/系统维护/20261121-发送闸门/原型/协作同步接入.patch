@@ -1,0 +1,62 @@
+diff --git "a/\345\215\217\344\275\234\345\220\214\346\255\245.py" "b/\345\215\217\344\275\234\345\220\214\346\255\245.py"
+index 69f193c..55a23ba 100644
+--- "a/\345\215\217\344\275\234\345\220\214\346\255\245.py"
++++ "b/\345\215\217\344\275\234\345\220\214\346\255\245.py"
+@@ -147,6 +147,41 @@ def print_brief():
+         p = subprocess.run([sys.executable, '-B', '开课简报.py'], cwd=ROOT, capture_output=True, text=True)
+         demand(p.returncode == 0, '开课简报生成失败；先诊断，不要凭记忆开讲。' + p.stderr[-300:])
+         print('\n' + p.stdout)
++    if GATE.is_file():
++        # 只打印闸门状态，不阻断领取授课权；开课前必须另跑“发送闸门.py 开课”。
++        p = subprocess.run([sys.executable, '-B', str(GATE), '状态'], cwd=ROOT, capture_output=True, text=True)
++        print('## 发送闸门状态（上课前先运行：python3 -B 发送闸门.py 开课 --原话 … --端 … --审查者 …）\n' + p.stdout + p.stderr[-500:])
++
++
++GATE = ROOT / '发送闸门.py'
++GATE_LEDGERS = ('发送闸门/追加/对账回执.json', '发送闸门/追加/规则版本链.json', '发送闸门/追加/对照确认.json')
++
++
++def gate_reconcile(files, dry_run, release, stop):
++    """发送闸门：--release 先跑日结检查，再跑保存对账（每次保存）。返回闸门写入、须一并保存的文件。"""
++    if not GATE.is_file():
++        return set()
++
++    def written():
++        w = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
++        w.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
++        return {f for f in w if f.startswith('发送闸门/')}
++
++    def call(*head):
++        cmd = [sys.executable, '-B', str(GATE), *head]
++        for f in sorted(files | added):
++            cmd += ['--文件', f]
++        return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
++    added = set()
++    if release:
++        p = call('日结检查', *(['--中停'] if stop else []), *([] if dry_run else ['--写']))
++        demand(p.returncode == 0, '发送闸门日结检查不过，不能释放授课权：\n' + (p.stdout + p.stderr)[-3000:])
++        added |= written() - files
++    p = call('对账', *([] if dry_run else ['--写回执']))
++    demand(p.returncode == 0, '发送闸门保存对账不过，不能保存：\n' + (p.stdout + p.stderr)[-3000:])
++    if not dry_run:
++        added |= written() - files
++    return added
+ 
+ 
+ def main():
+@@ -162,6 +197,7 @@ def main():
+     save.add_argument('--message', required=True)
+     save.add_argument('--dry-run', action='store_true')
+     save.add_argument('--release', action='store_true', help='换端或日末：保存同时释放授课权')
++    save.add_argument('--stop', action='store_true', help='中途停下（换端、先到这、到时）：日结检查按中停核')
+     save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
+     args = parser.parse_args()
+     if args.action == 'check':
+@@ -221,6 +257,7 @@ def main():
+         demand(not q.is_absolute() and '..' not in q.parts and q.parts and q.parts[0] != '.git', '文件路径无效。')
+         target = ROOT / q
+         demand(target.resolve().is_relative_to(ROOT) and not target.is_symlink() and not target.is_dir(), '只允许仓库内明确文件。')
++    files |= gate_reconcile(files, args.dry_run, args.release, args.stop)
+     changed = set(filter(None, git('diff', '--name-only', '-z').split('\0')))
+     changed.update(filter(None, git('ls-files', '--others', '--exclude-standard', '-z').split('\0')))
+     demand(not changed & {LOCK, OLD_LOCK}, '工作区的授课权文件被改动；先恢复为 base 版本，禁止手改。')
