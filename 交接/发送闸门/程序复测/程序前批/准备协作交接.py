@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 
 
 HERE = Path(__file__).resolve().parent
@@ -30,6 +31,19 @@ PROGRAM_PATHS = {
     "方案/系统维护/20261121-发送闸门/隔离维护工具前批/学生显示附件/一键改稿.py",
 }
 EXPECTED_RULE_FILE = "发送闸门/规则.json"
+EXPECTED_GUIDE_FILE = "发送闸门/说明.md"
+GUIDE_CONFIRMATION = "发送闸门/追加/对照确认.json"
+GUIDE_PRIOR_CONFIRMATION_SHA = "5c7f4f50ccdad3dab92d03be3fde22df0a062dd9f0222c167740d20c27212863"
+GUIDE_NEW_ITEM_ID = "3cfbd6-507337469d99ac8b"
+GUIDE_SECTIONS = ("## 首次接手与开课", "## 每条消息如何发送", "## 审查来源、考核和上课端验证", "## 规则变化、交接和日结")
+QA08_ORIGINAL = "段尾：进度是否按真实时钟、计划分钟另列；是否只有一个交回动作；复习段自测是否十秒能口答、且不与待复验或待独立作答的题重合、不变成提交前提示？"
+QA08_PREFIX = "段尾：同条小结后是否自然接向下一段、下一项或本段应交回的动作，且没有提前讲下一段正文、提示或答案；"
+GUIDE_INSERTION = (
+    "讲解、重讲及实际包含的小结和段尾须写出可独立阅读的正文。标题、图的替代文字和看图提示只作标识。"
+    "图可随审过的正文显示。已登记在同一教稿后续块中的原始配图可单独取用，须先放行其对应讲解，照常核双审、原图和编号。"
+    "原题所带的图仍按净题的原题图规则取用。 下一段段首承接上一段的内容。当前段正文发完并实收当次“继续”后，"
+    "才取出同一份已审成品，先写小结，后写段尾，全条只使用一个放行号。"
+)
 PY_ENV = {key: value for key, value in os.environ.items() if not key.startswith(("PYTHON", "GIT_"))}
 PY_ENV.update(GIT_ALLOW_PROTOCOL="file", GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_OPTIONAL_LOCKS="0")
 
@@ -188,7 +202,67 @@ def check_replay(raw):
          "缺已实核的精确 3546 条改前回放")
 
 
-def prepare_program(root, expected_base, candidate, revision, replay, assets, output):
+def check_exact_rules(before, after, sync, include_qa08):
+    original = json.loads(before)
+    previous_sync = original["协作同步SHA256"]
+    old_marker = f'"协作同步SHA256": "{previous_sync}"'.encode("utf-8")
+    new_marker = f'"协作同步SHA256": "{sha(sync)}"'.encode("utf-8")
+    need(before.count(old_marker) == 1, "规则未保留已受保护的协作指纹原位")
+    expected = before.replace(old_marker, new_marker, 1)
+    changes = {"beforeSHA256": sha(before), "afterSHA256": sha(after)}
+    if include_qa08:
+        records = [item for item in original["审查项"] if item["id"] == "Q-A08"]
+        need(records == [{"id": "Q-A08", "q": QA08_ORIGINAL,
+                          "types": ["讲解", "重讲", "专练", "补救", "续段开场"],
+                          "na": True, "anchor": "段尾"}], "Q-A08 不再等于已保护的精确前像")
+        old = records[0]
+        new = old | {"q": QA08_PREFIX + QA08_ORIGINAL.removeprefix("段尾："), "types": old["types"] + ["小结"]}
+
+        def exact_record(record):
+            return textwrap.indent(json.dumps(record, ensure_ascii=False, indent=1), "  ").encode("utf-8")
+
+        old_record = exact_record(old)
+        need(expected.count(old_record) == 1, "Q-A08 实际原始文件未保留已审字节")
+        expected = expected.replace(old_record, exact_record(new), 1)
+        changes["Q-A08"] = {"before": old, "after": new}
+    need(after == expected, "规则超出本批协作指纹和显式 Q-A08 许可范围")
+    return changes
+
+
+def check_exact_guide(before, after, include_guide):
+    expected = before
+    changes = {"beforeSHA256": sha(before), "afterSHA256": sha(after)}
+    if include_guide:
+        heading = "## 审查来源、考核和上课端验证\n".encode("utf-8")
+        need(before.count(heading) == 1, "说明文件缺已审用法节的原有末尾")
+        expected = before.replace(heading, (GUIDE_INSERTION + "\n\n").encode("utf-8") + heading, 1)
+        changes["paragraphInsertedBefore"] = heading.decode("utf-8").rstrip()
+        changes["exactNewParagraph"] = GUIDE_INSERTION
+    need(after == expected, "说明超出讲解用法单段的明确追加范围")
+    return changes
+
+
+def check_guide_confirmation(before, after, approved_sha):
+    need(sha(before) == GUIDE_PRIOR_CONFIRMATION_SHA and before.endswith(b"]}\n"), "实际父像对照确认前缀不符")
+    need(sha(after) == approved_sha, "Git 后像缺原入口真实已确认成品指纹")
+    prior, revised = json.loads(before), json.loads(after)
+    need(set(prior) == set(revised) == {"items"} and len(prior["items"]) == 4171
+         and len(revised["items"]) == 4176 and revised["items"][:4171] == prior["items"]
+         and after.startswith(before[:-3] + b","), "须逐字保留旧4171条确认，仅追加5条真实记录")
+    added = {item["id"]: item for item in revised["items"][4171:]}
+    section_ids = {"SEC:" + EXPECTED_GUIDE_FILE + "｜" + name for name in GUIDE_SECTIONS}
+    need(set(added) == section_ids | {GUIDE_NEW_ITEM_ID}, "缺新增讲解原文和使用说明四节确认")
+    item = added[GUIDE_NEW_ITEM_ID]
+    need(item.get("file") == EXPECTED_GUIDE_FILE and item.get("section") == GUIDE_SECTIONS[1]
+         and item.get("原文") == GUIDE_INSERTION and set(item.get("检查", [])) == {"F12", "F16", "F17", "F26"}
+         and isinstance(item.get("冲突处置"), dict) and item["冲突处置"], "新增确认未核原文、所在节及实际检查落点")
+    need(all(row.get("复核") == "已确认" and row.get("确认人") and row.get("时间") and row.get("fp")
+             and not row.get("删除") for row in added.values()), "追加确认缺真实复核字段")
+    return revised["items"][4171:]
+
+
+def prepare_program(root, expected_base, candidate, revision, replay, assets, include_qa08, include_guide,
+                    confirmation_sha, output):
     base = git(root, "rev-parse", "HEAD").decode().strip()
     need(base == expected_base, "指定装后父提交与当前实际 Git 父像不一致")
     entry = installed_entry(root, base)
@@ -207,11 +281,16 @@ def prepare_program(root, expected_base, candidate, revision, replay, assets, ou
     need(all(path in PROGRAM_PATHS or path == SYNC or path == "发送闸门.py"
              or Path(path).parent.as_posix() == "发送闸门" for path in planned),
          "候选安装清单越过程序和顶层闸门资产范围")
+    if include_guide:
+        planned.add(GUIDE_CONFIRMATION)
     before = {path: git_blob(root, base, path) for path in planned}
     after = {path: git_blob(candidate, candidate_commit, path) for path in planned}
     need(all(raw is not None for raw in after.values()), "准确候选 Git 树缺同批源码或配置")
-    need(dict(json.loads(before[EXPECTED_RULE_FILE]), 协作同步SHA256=sha(after[SYNC]))
-         == json.loads(after[EXPECTED_RULE_FILE]), "规则批已审源仅允许重绑本批协作程序指纹")
+    rule_change = check_exact_rules(before[EXPECTED_RULE_FILE], after[EXPECTED_RULE_FILE], after[SYNC], include_qa08)
+    guide_change = check_exact_guide(before[EXPECTED_GUIDE_FILE], after[EXPECTED_GUIDE_FILE], include_guide)
+    need(include_guide == bool(confirmation_sha), "本次说明与真实确认成品SHA必须同批指定")
+    confirmations = (check_guide_confirmation(before[GUIDE_CONFIRMATION], after[GUIDE_CONFIRMATION], confirmation_sha)
+                     if include_guide else [])
     writes = {path for path in sorted(planned) if after[path] != before[path]}
     need(SYNC in writes and "发送闸门.py" in writes and before["发送闸门.py"] is None,
          "精确路径须包含首次根程序与一次协作换版")
@@ -225,8 +304,11 @@ def prepare_program(root, expected_base, candidate, revision, replay, assets, ou
     patch = payload / "完整程序和必要技术资产.json"
     admit = payload / "程序交接admit.json"
     baseline = payload / "已核改前回放.json"
-    patch.write_bytes(encode({"ops": [{"file": path, "op": "write", "overwrite": before[path] is not None,
-                                        "content": after[path].decode("utf-8")} for path in sorted(writes)]}))
+    operations = [{"file": path, "op": "write", "overwrite": before[path] is not None,
+                   "content": after[path].decode("utf-8")} for path in sorted(writes - {GUIDE_CONFIRMATION})]
+    operations.extend({"file": GUIDE_CONFIRMATION, "op": "append", "pointer": "/items", "value": row}
+                      for row in confirmations)
+    patch.write_bytes(encode({"ops": operations}))
     admit.write_bytes(encode({"historyKey": "R12HistoricalBeforeProtectedSyncToolTransition",
                              "historyFields": ["approvedSourceHashes"], "gateFields": {},
                              "addApproved": sorted(planned), "addBase": sorted(planned)}))
@@ -276,8 +358,14 @@ def prepare_program(root, expected_base, candidate, revision, replay, assets, ou
                   "candidateTree": git(candidate, "rev-parse", candidate_commit + "^{tree}").decode().strip(),
                   "entrySHA256": sha((root / ENTRY).read_bytes()), "bundleSHA256": sha(ready.read_bytes()),
                   "publishPaths": bundle["publishPaths"], "syncToolTransition": bundle["syncToolTransition"],
-                  "derivedAfterSHA256": derived_after, "mobileDeletionHistoryPreserved": history["oldHistoryValueRestored"],
+                  "derivedAfterSHA256": derived_after, "exactRuleChange": rule_change, "exactGuideChange": guide_change,
+                  "mobileDeletionHistoryPreserved": history["oldHistoryValueRestored"],
                   "requiresExactNonAuthorReview": True, "published": False}
+    if confirmations:
+        provenance["guideConfirmationAppend"] = {"beforeSHA256": sha(before[GUIDE_CONFIRMATION]),
+                                                  "afterSHA256": sha(after[GUIDE_CONFIRMATION]),
+                                                  "retainedCount": 4171,
+                                                  "appendedIds": [item["id"] for item in confirmations]}
     (output / "非授权差分实测.json").write_bytes(encode(provenance))
     return provenance
 
@@ -412,6 +500,9 @@ def main():
     program.add_argument("--候选提交", required=True)
     program.add_argument("--改前回放", type=Path, required=True)
     program.add_argument("--技术资产", action="append", default=[])
+    program.add_argument("--含QA08修订", action="store_true", help="绑定本次追加小结的唯一精确 Q-A08 前后像")
+    program.add_argument("--含讲解用法", action="store_true", help="绑定本次唯一追加的讲解与小结用法段落")
+    program.add_argument("--对照成品SHA256", help="原对照确认入口完成1条新原文与4节确认后的实物指纹")
     handoff = sub.add_parser("核交接")
     seal = sub.add_parser("封口私有换版")
     for command in (handoff, seal):
@@ -447,7 +538,8 @@ def main():
     elif a.stage == "准备完整交接":
         candidate = a.候选库.resolve(strict=True)
         need(not out.is_relative_to(candidate), "输出必须在候选库之外")
-        report = prepare_program(root, a.实际父提交, candidate, a.候选提交, a.改前回放.resolve(strict=True), a.技术资产, out)
+        report = prepare_program(root, a.实际父提交, candidate, a.候选提交, a.改前回放.resolve(strict=True),
+                                 a.技术资产, a.含QA08修订, a.含讲解用法, a.对照成品SHA256, out)
     else:
         report = bind(root, a.原程序包.resolve(strict=True), out)
     print(json.dumps(report, ensure_ascii=False, indent=2))

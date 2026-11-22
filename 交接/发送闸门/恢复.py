@@ -29,7 +29,7 @@ def worktree_hash(target, base_revision):
         return subprocess.check_output([*cmd, 'write-tree'], env=env).decode().strip()
 
 
-def restore_current_program(target, rules_base=None):
+def restore_current_program(target, rules_base=None, diff_worktree=False):
     package = here / '程序复测'
     fingerprint = json.loads((package/'程序候选指纹.json').read_bytes())
     patch = (package/'程序差分.patch').read_bytes()
@@ -58,7 +58,14 @@ def restore_current_program(target, rules_base=None):
     tree = worktree_hash(target, candidate)
     if tree != expected_tree or digest((target/ledger).read_bytes()) != expected_ledger:
         sys.exit('程序恢复后完整 Git 树或正式运行账指纹不符')
-    return {'当前程序树': tree, '隔离程序提交': revision}
+    if rules_base is None and not diff_worktree:
+        # 已逐字核证的工作树可以直接采用其真实提交；原规则确认还核对 HEAD 历史。
+        git(target, 'read-tree', revision)
+        git(target, 'update-ref', '--no-deref', 'HEAD', revision, base)
+        if git(target, 'status', '--porcelain', '-z'):
+            sys.exit('程序提交检出后与已核工作树不一致')
+    return {'当前程序树': tree, '隔离程序提交': revision,
+            '隔离检出HEAD': git(target,'rev-parse','HEAD').decode().strip()}
 
 
 def restore_current_rules(target, program):
@@ -88,6 +95,7 @@ def main():
     parser.add_argument('--新隔离目录', required=True, type=Path)
     parser.add_argument('--当前程序', action='store_true', help='应用同分支累计程序补丁，并核对完整 Git 树')
     parser.add_argument('--当前规则', action='store_true', help='按该规则批已签审的程序基准恢复第2条规则树')
+    parser.add_argument('--差分工作树', action='store_true', help='保留前置 HEAD，供按老历史基准预演装入')
     args = parser.parse_args()
     source = args.基准库.resolve()
     target = args.新隔离目录.resolve()
@@ -122,7 +130,7 @@ def main():
     if args.当前规则:
         manifest = here / '程序复测' / '第2条规则修订' / '最终规则树指纹.json'
         rules_base = json.loads(manifest.read_bytes())['程序基准']
-    program = restore_current_program(target, rules_base) if args.当前程序 or args.当前规则 else {}
+    program = restore_current_program(target, rules_base, args.差分工作树) if args.当前程序 or args.当前规则 else {}
     if args.当前规则:
         program.update(restore_current_rules(target, program))
     subprocess.run([sys.executable,'-B','发送闸门.py','--help'],cwd=target,check=True,stdout=subprocess.DEVNULL)

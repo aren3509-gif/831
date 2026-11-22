@@ -1,0 +1,298 @@
+diff --git "a/\345\217\221\351\200\201\351\227\270\351\227\250.py" "b/\345\217\221\351\200\201\351\227\270\351\227\250.py"
+index d45ae38..a00b109 100644
+--- "a/\345\217\221\351\200\201\351\227\270\351\227\250.py"
++++ "b/\345\217\221\351\200\201\351\227\270\351\227\250.py"
+@@ -1739,6 +1739,115 @@ def verify_ordinary_overtime(rt, side, recovery):
+         seen.add(message_id)
+ 
+ 
++SUMMARY_CONTINUATION_SCHEMA = 'summary-continuation-v1'
++
++
++def summary_continuation_time(value):
++    try:
++        instant = _dt.datetime.fromisoformat(value)
++        need(instant.utcoffset() is not None, '小结继续凭据必须带可信时区')
++        return instant
++    except (TypeError, ValueError) as exc:
++        raise GateError('小结缺用户原消息或正文实收的可信时间') from exc
++
++
++def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha, wire_sha, event_id, completed=None):
++    need(isinstance(event_id, str) and event_id and event_id == event_id.strip(),
++         '正文完成后须用“--继续事件”给出用户当次说“继续”的原消息号')
++    segments = sess.get('segments', [])
++    segment = segments[-1] if segments else {}
++    start = segment.get('开始前放行数')
++    need(type(start) is int and 0 <= start < len(sess['releases']) and segment.get('宿主开课事件'),
++         '本续段没有已实收的完整正文')
++    if completed is None:
++        completed = summary_body_record(sess, stage, source)
++    need(isinstance(completed, dict), '小结须对应本段已实收的完整正文')
++    body_num = completed.get('M')
++    need(type(body_num) is int and start < body_num <= len(sess['releases'])
++         and sess['releases'][body_num - 1] == completed and completed.get('day') == sess['day'],
++         '小结不得借用前一续段或其他课程日的正文')
++    need(not any(row.get('类型') != '事务' for row in sess['releases'][body_num:]),
++         '完整正文后已有其他教学放行，不能补发这段小结')
++    section = completed.get('课段') or {}
++    section_id = section.get('id')
++    need(isinstance(section_id, str) and section_id and section.get('role') == 'body'
++         and section.get('complete') is True, '完整正文缺可核的课段身份或完成边界')
++    original_side = completed.get('端')
++    need(original_side in ('GPT', 'Claude'), '正文须能向该次实际投递的原生宿主读回')
++    receipt = existing_delivery_receipts(sess)[body_num - 1]
++    summary_continuation_time(receipt.get('acceptedAtUTC'))
++    day = sess['day']
++    body_release = dict(key='release:%d:%d' % (day, body_num), messageId=receipt['messageId'],
++                        payloadSHA256=receipt['payloadSHA256'], releaseSHA256=evidence.digest(completed),
++                        acceptedAtUTC=receipt['acceptedAtUTC'])
++    closing = dict(key='release:%d:%d' % (day, len(sess['releases']) + 1), side=side,
++                   stage=stage, draftSHA256=draft_sha, bodySHA256=body_sha, payloadSHA256=wire_sha)
++    return dict(schema=SUMMARY_CONTINUATION_SCHEMA, day=day, sectionId=section_id, originalSide=original_side,
++                segment=dict(index=len(segments), startReleaseCount=start, openEvent=segment['宿主开课事件']),
++                studentMessageId=event_id, bodyRelease=body_release, closing=closing)
++
++
++def summary_continuation_message(binding, message):
++    need(isinstance(message, dict) and message.get('role') == 'student'
++         and message.keys() == {'role', 'messageId', 'text', 'attachmentRefs', 'acceptedAtUTC'}
++         and message.get('messageId') == binding['studentMessageId']
++         and message['messageId'] != binding['bodyRelease']['messageId']
++         and isinstance(message.get('text'), str) and re.fullmatch(r'继续[。！.!]?', message['text'].strip())
++         and message.get('attachmentRefs') == [], '须核回用户单独明确说“继续”的原消息')
++    need(summary_continuation_time(message.get('acceptedAtUTC')) >
++         summary_continuation_time(binding['bodyRelease']['acceptedAtUTC']), '继续必须发生在本段正文实际收件之后')
++
++
++def check_summary_continuation_record(record, receipt=None):
++    proof = record.get('小结继续凭据')
++    need(record.get('类型') == '小结' and isinstance(proof, dict), '小结缺本段用户继续凭据')
++    binding = proof.get('binding')
++    need(isinstance(binding, dict) and binding.get('schema') == SUMMARY_CONTINUATION_SCHEMA
++         and isinstance(proof.get('evidenceId'), str) and proof['evidenceId'], '小结继续凭据结构有误')
++    wanted = dict(key='release:%d:%d' % (record['day'], record['M']), side=record['端'], stage=record['阶段'],
++                  draftSHA256=record['草稿SHA256'], bodySHA256=record['正文SHA256'],
++                  payloadSHA256=record['投递SHA256'])
++    section = record.get('课段') or {}
++    need(binding.get('day') == record['day'] and binding.get('closing') == wanted
++         and section == {'id': binding.get('sectionId'), 'role': 'closing'},
++         '继续凭据与本条小结的课程日、编号、原稿或投递信封不符')
++    summary_continuation_message(binding, proof.get('studentMessage'))
++    if receipt is not None:
++        need(receipt.get('summaryContinuationSHA256') == evidence.digest(proof), '小结实收回执未绑定原继续凭据')
++        need(summary_continuation_time(receipt.get('acceptedAtUTC')) >
++             summary_continuation_time(proof['studentMessage']['acceptedAtUTC']), '小结实际收件必须晚于用户的继续原话')
++    return proof
++
++
++def read_summary_continuation(binding):
++    reply = native_ok(binding['originalSide'], 'read-summary-continuation', binding)
++    need(reply.get('readOnly') is True and reply.get('boundPayloadSHA256') == evidence.digest(binding)
++         and reply.get('bodyDelivered') is True and reply.get('sameConversation') is True
++         and reply.get('afterBodyCompleted') is True and reply.get('currentStudentMessage') is True
++         and isinstance(reply.get('evidenceId'), str)
++         and reply['evidenceId'], '原生宿主未核回本段正文后当次用户继续原话')
++    message = reply.get('studentMessage')
++    summary_continuation_message(binding, message)
++    return dict(binding=binding, evidenceId=reply['evidenceId'], studentMessage=message)
++
++
++def replay_summary_continuation(sess, record, receipts):
++    proof = check_summary_continuation_record(record, receipts[record['M'] - 1])
++    binding = proof['binding']
++    earlier = sess['releases'][:record['M'] - 1]
++    seg = [row for row in sess['segments'] if row['开始前放行数'] < record['M']]
++    body = next((row for row in earlier if binding['bodyRelease']['key'] == 'release:%d:%d' % (row['day'], row['M'])), None)
++    need(body, '原小结所引用的完整正文不在本课日前序放行')
++    prefix = dict(sess, releases=earlier, segments=seg, 投递回执=receipts[:record['M'] - 1], 接管回执=[])
++    expected = summary_continuation_binding(prefix, record['端'], record['阶段'], record['来源'], record['草稿SHA256'],
++                                            record['正文SHA256'], record['投递SHA256'], binding['studentMessageId'], body)
++    need(expected == binding, '原小结的正文课段、续段、回执或当次编号无法核回')
++    payload = dict(proof=proof, releaseSHA256=evidence.digest(record), receiptMessageId=receipts[record['M'] - 1]['messageId'])
++    reply = native_ok(binding['originalSide'], 'replay-summary-continuation', payload)
++    need(reply.get('readOnly') is True and reply.get('sameOriginalMessage') is True
++         and reply.get('boundPayloadSHA256') == evidence.digest(payload), '原生宿主未核回原继续消息的实际单次消费')
++
++
+ def teaching_deadline(rt, day, typ, side):
+     clock = rt.get('occupiedClock') or {}
+     need(rt.get('day') == day and clock.get('day') == day, '会话、运行账和真实时钟的日号不一致')
+@@ -1798,7 +1907,7 @@ def admission_runtime_lock(required):
+         recovery.release_process_runtime_lock(handle)
+ 
+ 
+-def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra):
++def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra, *, summary_event=None):
+     side = sess['side']
+     earlier_receipts = existing_delivery_receipts(sess)
+     verify_capability(side)
+@@ -1807,6 +1916,23 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+     need(not sess.get('待处置要求'), '课中新要求尚未逐条处置')
+     ledger, head = remote_session(sess, allow_pending=True)
+     journal = ledger.git_dir / '831-gate-pending.json'
++    pending = load_json(journal) if journal.exists() else None
++    need('小结继续凭据' not in extra, '小结继续凭据只能从原生宿主取得')
++    summary_proof = None
++    if typ == '小结':
++        wire = dict(text=printable(body, sess['day'], len(sess['releases']) + 1), attachments=attachment_manifest(body))
++        binding = summary_continuation_binding(sess, side, stage, source, draft_sha, sha_text(body),
++                                               evidence.digest(wire), summary_event)
++        need(extra.get('课段') == {'id': binding['sectionId'], 'role': 'closing'},
++             '小结和段尾须同条对应本段完整正文')
++        if pending is not None:
++            summary_proof = check_summary_continuation_record(pending['event']['record'])
++            need(summary_proof['binding'] == binding, '待核回的原小结所用用户事件、正文或续段不同')
++        else:
++            summary_proof = read_summary_continuation(binding)
++        extra = dict(extra, 小结继续凭据=summary_proof)
++    else:
++        need(summary_event is None, '“--继续事件”仅用于正文结束后的合并小结')
+     intent = dict(day=sess['day'], side=side, draft=draft_rel, draftSHA256=draft_sha, bodySHA256=sha_text(body),
+                   stage=stage, type=typ, source=source, extra=extra)
+     reg, rt = registry(), runtime()
+@@ -1815,8 +1941,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+     need(not issues, '；'.join(h['msg'] for h in issues))
+     if '核答依据运行账摘要' in extra:
+         need(extra['核答依据运行账摘要']==evidence.digest(runtime()),'核答依据的冻结稿或运行状态已变，请重核')
+-    if journal.exists():
+-        pending = load_json(journal)
++    if pending is not None:
+         need(pending['intent'] == intent, '有上次未完成的投递，请先运行“核回投递”查回原回执')
+         event, wire = pending['event'], pending['wire']
+         record = event['record']
+@@ -1852,7 +1977,12 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+             request['requirementScopeProof'] = scope_proof
+         if deadline is not None:
+             request['teachingDeadlineUTC'] = deadline
++        if summary_proof is not None:
++            request['summaryContinuationProof'] = summary_proof
+         reservation = native_ok(side, 'reserve-release', request)
++        if summary_proof is not None:
++            need(reservation.get('boundSummaryContinuationSHA256') == evidence.digest(summary_proof),
++                 '原生宿主未独占预约本条小结使用的当次继续凭据')
+         if scope_proof is not None:
+             scope_sha = evidence.digest(scope_proof)
+             need(reservation.get('boundRequirementScopeSHA256') == scope_sha,
+@@ -1916,6 +2046,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+                         remoteRef=evidence.BRANCH, eventSHA256=evidence.digest(event))
+         if deadline is not None:
+             delivery['teachingDeadlineUTC'] = deadline
++        if summary_proof is not None:
++            delivery['summaryContinuationSHA256'] = evidence.digest(summary_proof)
+         ack = native_ok(side, 'deliver-release', delivery, 'delivered')
+     complete_delivery(sess, record, wire, ack, journal)
+     return record['M'], record
+@@ -1956,6 +2088,8 @@ def existing_delivery_receipts(sess):
+              mid not in ids and rec.get('投递SHA256') and proof.get('payloadSHA256') == rec['投递SHA256'],
+              '既往回执与原放行的序号、信封或唯一宿主消息号不符')
+         check_delivery_deadline(rec, proof)
++        if '小结继续凭据' in rec:
++            check_summary_continuation_record(rec, proof)
+         ids.add(mid)
+         ordered.append(proof)
+     return ordered
+@@ -1968,6 +2102,8 @@ def complete_delivery(sess, record, wire, ack, journal):
+          ack.get('noUnapprovedEvents') is True and ack.get('displayedAttachments') == wire['attachments'],
+          '宿主缺少对应正文或有序图片的显示回执')
+     check_delivery_deadline(record, ack)
++    if '小结继续凭据' in record:
++        check_summary_continuation_record(record, ack)
+     number = record['M']
+     receipts = existing_delivery_receipts(sess)
+     released = sess['releases']
+@@ -2010,6 +2146,8 @@ def cmd_recover_delivery(a):
+     release_commit = ledger.event_commit(head, rows, event, pending['expectedHead'])
+     identity = dict(side=side, key=key, reservation=record['宿主预留'], eventSHA256=evidence.digest(event),
+                     payloadSHA256=record['投递SHA256'], releaseCommit=release_commit, remoteRef=evidence.BRANCH)
++    if '小结继续凭据' in record:
++        identity['summaryContinuationSHA256'] = evidence.digest(check_summary_continuation_record(record))
+     result = native_ok(side, 'lookup-release', identity)
+     need(result.get('readOnly') is True and result.get('status') == 'delivered',
+          '宿主只读查询未证实已经投递，保留原日志及待处理记录')
+@@ -2151,6 +2289,7 @@ def cmd_take(a):
+         cand = [x for x in items if x['序号'] not in done and not progress_check(reg, rt, rec, sess, x['阶段'], x['类型'], '', '', False)]
+         need(cand, '没有当前可放行的封存成品')
+         it = cand[0]
++    need(getattr(a, 'summary_event', None) is None or it['类型'] == '小结', '“--继续事件”仅用于正文结束后的合并小结')
+     hits = []
+     if it['序号'] in done and not (a.resend_reason or a.back_words):
+         hits.append(hit('F21', '这条封存成品已发过；重发须写重发原因或倒退原话'))
+@@ -2230,7 +2369,9 @@ def cmd_take(a):
+                        正文SHA256=sha_text(body),M=len(sess['releases'])+1)
+         _,_,checked,issues=submission_events(dict(sess,releases=sess['releases']+[candidate]),rt,reg)
+         need(not issues and bound_drafts.keys()<=checked.keys(),'；'.join(issues) or '封存核答材料未逐稿核清')
+-    mm, _ = do_release(sess, it['类型'], it['阶段'], body, it['草稿'], it['草稿SHA256'], h.get('来源', ''), it['审查'], R,extra_fields)
++    continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
++    mm, _ = do_release(sess, it['类型'], it['阶段'], body, it['草稿'], it['草稿SHA256'], h.get('来源', ''), it['审查'], R,
++                       extra_fields, **continuation)
+     print(printable(body, day, mm))
+     return 0
+ 
+@@ -5411,7 +5552,7 @@ def reconcile(write_receipt, planned_files):
+     probs += runtime_vs_releases(rt_head, rt, sess)
+     probs += answers_vs_checks(rt_head, rt, sess, planned_files, takeover_shots,progress_attachments)
+     probs += timeline_refs(sess, planned_files)
+-    probs += replay_new_releases(new_rel, hs, recovered)
++    probs += replay_new_releases(new_rel, hs, recovered, session=sess)
+     for path, expected in progress_attachments.items():
+         if not (ROOT/path).is_file() or sha_file(ROOT/path) != expected:
+             probs.append('学生过程照片在核回期间发生变化：'+path)
+@@ -5633,7 +5774,7 @@ def timeline_refs(sess, planned):
+     return probs
+ 
+ 
+-def replay_new_releases(new_rel, hs, recovered=()):
++def replay_new_releases(new_rel, hs, recovered=(), *, session=None):
+     """自 HEAD 以来新增放行：规则版本从已保存链尾单调前行；历史版本由宿主核回原始证据。"""
+     probs = []
+     if not new_rel:
+@@ -5653,6 +5794,7 @@ def replay_new_releases(new_rel, hs, recovered=()):
+             return ['新增规则版本缺字节、序号或前项绑定']
+     packages = {}
+     changed_at_head = {}
++    summary_revisions = {}
+     try:
+         reqs = append_requirements()
+     except (GateError,evidence.EvidenceError,OSError,ValueError) as exc:
+@@ -5664,6 +5806,23 @@ def replay_new_releases(new_rel, hs, recovered=()):
+         version = r['规则版本']
+         pre = r.get('放行前') or {}
+         nreq = pre.get('requirementsCount',0)
++        if r.get('类型') == '小结' or '小结继续凭据' in r:
++            try:
++                needs_continuation = '小结继续凭据' in r or bool(r.get('课段')) or version == cur
++                if not needs_continuation:
++                    if version not in summary_revisions:
++                        original = next((row for row in rows if row['版本'] == version), None)
++                        need(original, '小结历史规则版本缺原始字节')
++                        core = version_bytes(verify_rule_package(original), '发送闸门.py')
++                        need(core is not None, '小结历史规则版本缺原程序')
++                        mark = ("SUMMARY_CONTINUATION_SCHEMA = %r" % SUMMARY_CONTINUATION_SCHEMA).encode('ascii')
++                        summary_revisions[version] = mark in core
++                    needs_continuation = summary_revisions[version]
++                if needs_continuation:
++                    need(session is not None, '小结重放缺原会话上下文')
++                    replay_summary_continuation(session, r, existing_delivery_receipts(session))
++            except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
++                probs.append('历史小结继续凭据未核回：' + str(exc))
+         if r['M'] in recovered:
+             # 原版本由受信宿主读取，后续本端放行仍须承接已核的前像。
+             prev_post = r['放行后摘要']
+@@ -6513,6 +6672,8 @@ def cmd_takeover(a):
+             need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'),
+                  '截图与实际学生消息或时间核不回')
+             check_delivery_deadline(rec, result)
++            if '小结继续凭据' in rec or (rec.get('类型') == '小结' and rec.get('课段')):
++                check_summary_continuation_record(rec, result)
+             recovered.append(rec)
+             receipts.append(dict(截图=rel(path), sha256=shot_sha, record=rec['M'], 宿主回执=result))
+ 
+@@ -6642,6 +6803,7 @@ def main(argv=None):
+     p.set_defaults(fn=cmd_recover_delivery)
+     p = sub.add_parser('取'); p.add_argument('--序号', dest='index', type=int); p.add_argument('--学生上条', dest='student_prev', default='')
+     p.add_argument('--倒退原话', dest='back_words', default=''); p.add_argument('--重发原因', dest='resend_reason', default='')
++    p.add_argument('--继续事件', dest='summary_event', help='本段正文实收后用户说“继续”的原消息号，仅用于小结')
+     p.set_defaults(fn=cmd_take)
+     p = sub.add_parser('核'); p.add_argument('draft'); p.add_argument('--学生上条', dest='student_prev', default=''); p.set_defaults(fn=cmd_check)
+     p = sub.add_parser('记录过程'); p.add_argument('--阶段', dest='stage',required=True)

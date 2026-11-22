@@ -1,0 +1,29 @@
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -1987,7 +1987,6 @@
+     body = earlier[record['课段']['bodyRelease'] - 1]
+     if '课段' not in body:
+-        metadata = planned_body_segment(record['day'], body['阶段'], body['来源'], body['正文SHA256'],
+-                                        prepared_plan(record['day']))
+-        body = dict(body, 课段=metadata)
++        # 旧正文的原字节不含课段。按已绑定的原凭据核回，不用后来改排的备课计划。
++        body = dict(body, 课段={'id':binding['sectionId'], 'role':'body', 'complete':True})
+     prefix = dict(sess, releases=earlier, segments=seg, 投递回执=receipts[:record['M'] - 1], 接管回执=[])
+     expected = summary_continuation_binding(prefix, record['端'], record['阶段'], record['来源'], record['草稿SHA256'],
+@@ -2458,5 +2457,6 @@
+         _,_,checked,issues=submission_events(dict(sess,releases=sess['releases']+[candidate]),rt,reg)
+         need(not issues and ident in checked,'；'.join(issues) or '核答前须收齐同一冻结版本的原件并核清全部输出')
+-    m, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields)
++    continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
++    m, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields, **continuation)
+     print(printable(body, sess['day'], m))
+     return 0
+@@ -7125,5 +7125,7 @@
+     p.add_argument('--继续事件', dest='summary_event', help='本段正文实收后用户说“继续”的原消息号，仅用于小结')
+     p.set_defaults(fn=cmd_take)
+-    p = sub.add_parser('核'); p.add_argument('draft'); p.add_argument('--学生上条', dest='student_prev', default=''); p.set_defaults(fn=cmd_check)
++    p = sub.add_parser('核'); p.add_argument('draft'); p.add_argument('--学生上条', dest='student_prev', default='')
++    p.add_argument('--继续事件', dest='summary_event', help='本段正文实收后用户说“继续”的原消息号，仅用于小结')
++    p.set_defaults(fn=cmd_check)
+     p = sub.add_parser('记录过程'); p.add_argument('--阶段', dest='stage',required=True)
+     p.add_argument('--学生事件',dest='event',required=True); p.add_argument('--附记',dest='details'); p.set_defaults(fn=cmd_progress)

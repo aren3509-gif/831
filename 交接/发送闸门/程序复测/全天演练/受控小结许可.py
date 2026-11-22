@@ -17,6 +17,9 @@ def prepare(connection):
             student_id TEXT PRIMARY KEY, body_key TEXT NOT NULL, body_id TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS summary_continuation_reservation (
             student_id TEXT PRIMARY KEY, closing_key TEXT UNIQUE NOT NULL, proof BLOB NOT NULL);
+        CREATE TABLE IF NOT EXISTS summary_continuation_opening (
+            opening_id TEXT PRIMARY KEY, day INTEGER NOT NULL, side TEXT NOT NULL,
+            student_id TEXT NOT NULL, at TEXT NOT NULL);
     ''')
 
 
@@ -60,36 +63,98 @@ def original(con, binding, receiver, *, require_current):
     need(identity['side'] == binding['originalSide'] and accepted == body['acceptedAtUTC'] == rec['acceptedAtUTC']
          and rec['messageId'] == body['messageId'] and rec['payloadSHA256'] == body['payloadSHA256'],
          '实收正文的原端、时间、消息或信封不符')
-    _, events = receiver.ledger.read()
+    _, events = receiver.ledger.read(remember=False)
     event = next((candidate for candidate in events if candidate['key'] == body['key']), None)
     need(event and receiver.e.digest(event['record']) == body['releaseSHA256']
          and receiver.e.digest(event) == identity['eventSHA256'], '原小结所引正文与原授权日志不同')
     record = event['record']
     section = record.get('课段')
-    if section is None and receiver.layout_gate is not None:
+    if section is None and not require_current:
+        section = {'id':binding['sectionId'], 'role':'body', 'complete':True}
+    elif section is None and receiver.layout_gate is not None:
         plan = receiver.layout_gate.prepared_plan(record['day'])
         section = receiver.layout_gate.planned_body_segment(record['day'], record['阶段'], record['来源'],
                                                            record['正文SHA256'], plan)
     need(section and section.get('id') == binding['sectionId']
          and section.get('role') == 'body' and section.get('complete') is True,
          '原小结没有对应的已实收完整课段正文')
+    for figure in body.get('followingFigures', []):
+        following, _ = original_release(con, receiver, figure, events)
+        need(not require_current or receiver.layout_gate.summary_companion_figure(
+             following, binding['sectionId'], False), '中间图实收不属于当前原课件段')
+    for checked in body.get('followingAssessments', []):
+        following, _ = original_release(con, receiver, checked['release'], events)
+        need(checked.get('frozen') and following['类型'] in (*receiver.layout_gate.CHECK_TYPES, '规范答卷'),
+             '中间核答未绑定原接手题的已实收冻结稿')
     need(datetime.fromisoformat(claim[0]) > datetime.fromisoformat(accepted), '用户输入时间早于或等于正文收件')
     return dict(role='student', messageId=binding['studentMessageId'], text=claim[1].decode(),
                 attachmentRefs=[], acceptedAtUTC=claim[0])
 
 
 def read(receiver, binding):
-    need(binding['originalSide'] == receiver.side, '须向本段正文的原端读取继续')
+    need(receiver.layout_gate.summary_continuation_side(binding) == receiver.side, '须向本次用户原话所在端读取继续')
     with closing(sqlite3.connect(receiver.db.as_uri() + '?mode=ro', uri=True)) as con:
         con.execute('BEGIN')
         message = original(con, binding, receiver, require_current=True)
-    return dict(verified=True, readOnly=True, boundPayloadSHA256=receiver.e.digest(binding), bodyDelivered=True,
-                sameConversation=True, afterBodyCompleted=True, currentStudentMessage=True, studentMessage=message,
-                evidenceId=evidence_id(receiver, binding, message))
+        opening = opened(con, receiver, binding)
+    reply = dict(verified=True, readOnly=True, boundPayloadSHA256=receiver.e.digest(binding), bodyDelivered=True,
+                 sameConversation=True, afterBodyCompleted=True, currentStudentMessage=True, studentMessage=message,
+                 evidenceId=evidence_id(receiver, binding, message, opening))
+    if opening is not None:
+        reply['openingEvent'] = opening
+    return reply
 
 
-def evidence_id(receiver, binding, message):
-    return 'test-summary-continuation-' + receiver.e.digest(dict(binding=binding, message=message))
+def evidence_id(receiver, binding, message, opening):
+    fields = dict(binding=binding, message=message)
+    if opening is not None:
+        fields['openingEvent'] = opening
+    return 'test-summary-continuation-' + receiver.e.digest(fields)
+
+
+def original_release(con, receiver, reference, events):
+    key = reference['key']
+    row = con.execute('SELECT identity,receipt FROM delivery WHERE key=?', (key,)).fetchone()
+    event = next((candidate for candidate in events if candidate['key'] == key), None)
+    need(row and row[1] and event and receiver.e.digest(event) == json.loads(row[0])['eventSHA256'],
+         '原放行及实际收件不能一起核回')
+    record, receipt = event['record'], json.loads(row[1])
+    need(receiver.e.digest(record) == reference['releaseSHA256'] and receipt['messageId'] == reference['messageId']
+         and receipt['payloadSHA256'] == reference['payloadSHA256'], '原放行身份和收件字节不符')
+    return record, receipt
+
+
+def record_opening(receiver, request, reply, now):
+    preflight = request['preflight']
+    event_id, day, student_id = reply['openingEventId'], request['current']['day'], preflight['original']
+    need(reply.get('verified') is True and isinstance(event_id, str) and event_id
+         and type(day) is int and day > 0 and request['current']['side'] == receiver.side
+         and reply['userMessageId'] == student_id, '开课事件未绑定实际前检原话')
+    with closing(sqlite3.connect(receiver.db)) as con, con:
+        con.execute('BEGIN IMMEDIATE')
+        origin = con.execute('SELECT body FROM student WHERE id=?', (student_id,)).fetchone()
+        need(origin and origin[0].decode() == preflight['request']['words'], '开课事件缺受控端实际原话')
+        earlier = con.execute('SELECT day,side,student_id FROM summary_continuation_opening WHERE opening_id=?',
+                              (event_id,)).fetchone()
+        need(earlier in (None, (day, receiver.side, student_id)), '同一开课事件已绑定其他课次或原话')
+        if earlier is None:
+            con.execute('INSERT INTO summary_continuation_opening VALUES (?,?,?,?,?)',
+                        (event_id, day, receiver.side, student_id, now()))
+
+
+def opened(con, receiver, binding):
+    segment = binding['segment']
+    reference = segment.get('openRelease')
+    if reference is None:
+        return None
+    open_event = segment['openEvent']
+    row = con.execute('SELECT day,side,at FROM summary_continuation_opening WHERE opening_id=?', (open_event,)).fetchone()
+    need(row and row[:2] == (binding['day'], reference['side']), '续段缺原受控开课事件')
+    _, events = receiver.ledger.read(remember=False)
+    record, _ = original_release(con, receiver, reference, events)
+    need(record['类型'] == '接手报告' and record['宿主开课事件'] == open_event and record['端'] == reference['side'],
+         '续段接手报告没有对应本次实际开课事件')
+    return dict(openingEventId=open_event, openingRelease=reference, openedAtUTC=row[2])
 
 
 def reserve(con, receiver, request):
@@ -106,10 +171,13 @@ def reserve(con, receiver, request):
          and target['bodySHA256'] == request['intent']['bodySHA256']
          and target['payloadSHA256'] == receiver.e.digest(request['wire']), '小结许可与预约目标不同')
     message = original(con, binding, receiver, require_current=True)
+    opening = opened(con, receiver, binding)
     need(receiver.layout_gate is not None, '缺受控端小结原话核验程序')
-    receiver.layout_gate.summary_continuation_message(binding, message)
-    need(proof == dict(binding=binding, studentMessage=message, evidenceId=evidence_id(receiver, binding, message)),
-         '小结继续凭据与受控原始输入不符')
+    receiver.layout_gate.summary_continuation_message(binding, message, opening)
+    expected = dict(binding=binding, studentMessage=message, evidenceId=evidence_id(receiver, binding, message, opening))
+    if opening is not None:
+        expected['openingEvent'] = opening
+    need(proof == expected, '小结继续凭据与受控原始输入不符')
     wanted = (binding['studentMessageId'], target['key'], receiver.e.encoded(proof))
     existing = con.execute('SELECT student_id,closing_key,proof FROM summary_continuation_reservation '
                            'WHERE student_id=? OR closing_key=?', wanted[:2]).fetchall()
@@ -132,7 +200,8 @@ def deliver(con, receiver, record, payload, *, already_accepted):
     need(stored == (binding['studentMessageId'], receiver.e.encoded(proof)), '缺少该小结的单次原预约')
     if not already_accepted:
         actual = original(con, binding, receiver, require_current=True)
-        need(actual == proof['studentMessage'], '小结送达前用户已另有输入或原话有变')
+        need(actual == proof['studentMessage'] and opened(con, receiver, binding) == proof.get('openingEvent'),
+             '小结送达前用户已另有输入，或原话及续段凭据有变')
     return provided
 
 
@@ -143,7 +212,8 @@ def replay(receiver, request):
     with closing(sqlite3.connect(receiver.db.as_uri() + '?mode=ro', uri=True)) as con:
         con.execute('BEGIN')
         original_message = original(con, binding, receiver, require_current=False)
-        need(original_message == proof['studentMessage'] and binding['originalSide'] == receiver.side,
+        need(original_message == proof['studentMessage'] and opened(con, receiver, binding) == proof.get('openingEvent')
+             and receiver.layout_gate.summary_continuation_side(binding) == receiver.side,
              '原小结继续消息不能从原端读回')
         row = con.execute('SELECT identity,receipt FROM delivery WHERE key=?', (key,)).fetchone()
         need(row and row[1], '原小结未完整实收')
