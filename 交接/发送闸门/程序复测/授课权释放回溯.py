@@ -47,7 +47,7 @@ with TemporaryDirectory(prefix='831-release-only-') as temporary:
     sync.ROOT = repo
     sync.SESSION_FILE = repo / '.git' / '831-teaching-session'
     sync.check = lambda: 1
-    sync.push_and_readback = lambda: command(repo, 'rev-parse', 'HEAD')
+    sync.push_and_readback = lambda *args: command(repo, 'rev-parse', 'HEAD')
     gate.ROOT = repo
     lock = dict(holder='GPT', since='2026-11-21T10:00:00+08:00', sessionHash=sync.token_hash('仅限临时仓库的测试令牌'), history=[dict(event='claim', actor='GPT', at='2026-11-21T10:00:00+08:00', previousHolder=None, reason=None)])
     sync.write_lock(lock)

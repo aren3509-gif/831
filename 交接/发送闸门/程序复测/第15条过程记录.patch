@@ -1,0 +1,259 @@
+diff --git a/发送闸门.py b/发送闸门.py
+index 29784e6..86b173f 100644
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -2663,12 +2663,13 @@ def submission_events(sess,rt,reg=None,unfrozen=None):
+     return index,received,checked,issues
+ 
+ 
+-def receipt_question(sess,stage):
++def receipt_question(sess,stage,*,include_record=False):
+     for day in [sess,*reversed(list(prior_saved_sessions(sess['day'])))]:
+         for r in reversed(day['releases']):
+             if r.get('类型') in ('净题','接手题') and r.get('阶段')==stage:
+                 ack=existing_delivery_receipts(day)[r['M']-1]
+-                return dict(key='release:%d:%d'%(day['day'],r['M']),messageId=ack['messageId'],payloadSHA256=r['投递SHA256'])
++                question = dict(key='release:%d:%d'%(day['day'],r['M']),messageId=ack['messageId'],payloadSHA256=r['投递SHA256'])
++                return (question,r) if include_record else question
+     raise GateError('收稿前须有该作答阶段的题面放行和投递回执')
+ 
+ 
+@@ -2676,6 +2677,119 @@ def student_message_bytes(message):
+     return dict(messageId=message.get('messageId'),text=message.get('text') or '',attachmentRefs=message.get('attachmentRefs') or [])
+ 
+ 
++def read_progress_event(side, binding):
++    reply = native_ok(side, 'read-student-submission', binding)
++    message = reply.get('studentMessage')
++    intent = reply.get('intentReview')
++    observed = reply.get('observedAtUTC')
++    need(reply.get('readOnly') is True and reply.get('binding') == binding and
++         isinstance(message,dict) and message.get('messageId') == binding['studentMessageId'] and
++         isinstance(message.get('text',''),str) and isinstance(message.get('attachmentRefs',[]),list) and
++         isinstance(intent,dict) and intent.get('intent') in ('draft','help','critique') and
++         intent.get('purpose') != 'reading-check', '过程记录须核回本次半稿、求助或批评的学生原事件')
++    instant = _dt.datetime.fromisoformat(observed) if isinstance(observed,str) else None
++    need(instant is not None and instant.utcoffset() == _dt.timedelta(0), '过程记录缺宿主实际入库 UTC')
++    problems = class_gate().inspect_student_intent(message,intent) + class_gate().check_attachment_refs(message)
++    need(not problems, '过程原件或其意图不符：' + '；'.join(problems))
++    for attachment in message.get('attachmentRefs',[]):
++        name = attachment['sourceRef']
++        path = ROOT / name
++        need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT/'手机课堂记录') and
++             rel(path) == name and sha_file(path) == attachment['sha256'], '过程原件路径或实际字节不同')
++    return student_message_bytes(message), intent, observed
++
++
++def progress_rows(sess, saved):
++    rows = sess.get('过程记录',[])
++    old = saved.get('过程记录',[])
++    need(isinstance(rows,list) and rows[:len(old)] == old, '已保存的学生过程记录被改动或删减')
++    seen = set()
++    for index,row in enumerate(rows):
++        binding, request = row['binding'], row['request']
++        mid = binding['studentMessageId']
++        need(mid not in seen and binding['day'] == sess['day'], '同一学生事件重复登记或归属错日')
++        seen.add(mid)
++        if index < len(old):
++            continue
++        message, intent, observed = read_progress_event(row['登记端'], binding)
++        need(request['studentMessage'] == message and request['intentReview'] == intent and row['观察UTC'] == observed and
++             request['progress']['actualSnapshot'] == (message['text'] or message['attachmentRefs']),
++             '本次过程记录与原学生事件的文字、附件、意图或入库时间不符')
++        # 逐字锁住经原准入检查的请求；保存不能把其余记录项补写成另一份材料。
++        need(row['本端核验'] == sign({k:v for k,v in row.items() if k != '本端核验'}),
++             '学生过程记录缺本端原准入检查或检查后已变化')
++    return rows
++
++
++def cmd_progress(a):
++    sess = current_session()
++    hold_authority(sess['side'])
++    need(sess['state'] == 'open', '只可在打开的课堂会话保存当次过程记录')
++    remote_session(sess)
++    rows = progress_rows(sess, head_session(sess['day']))
++    raw_runtime = (ROOT/RUNTIME).read_bytes()
++    rt = json.loads(raw_runtime)
++    active = rt.get('activeAttempts',{}).get(a.stage,{})
++    attempt = active.get('attemptId')
++    need(rt.get('day') == sess['day'] and rt.get('currentStageId') == a.stage and
++         attempt and active.get('startedEvidence'), '过程记录须属于当前实际作答尝试')
++    before = sha_bytes(raw_runtime)
++    reg = registry()
++    question, release = receipt_question(sess,a.stage,include_record=True)
++    source = re.fullmatch(r'材料 ([^｜]+)｜.+',release.get('来源',''))
++    need(source, '过程记录须对应已投递题面的登记来源')
++    material = material_by_id(reg,source[1])
++    need(material and material['stageId'] == a.stage and material['activityId'] == active.get('activityId') and
++         material.get('audience') == 'student' and material.get('contentType') == 'netQuestion',
++         '过程记录的原题未绑定当前登记材料')
++    binding = dict(studentMessageId=a.event,day=sess['day'],stage=a.stage,activityId=material['activityId'],
++                   attemptId=attempt,question=question)
++    message, intent, observed = read_progress_event(sess['side'],binding)
++    details = load_json(Path(a.details)) if a.details else {}
++    need(isinstance(details,dict) and details.keys() <= {'outputObservations','assistanceToRecord'} and
++         all(isinstance(v,list) and all(isinstance(item,dict) for item in v) for v in details.values()),
++         '过程附记仅接受逐输出观察与实际帮助记录')
++    request = dict(action='recordProgress',activityId=material['activityId'],stageId=a.stage,
++                   materialId=material['materialId'],audience='teacher',studentMessage=message,intentReview=intent,
++                   progress=dict(actualSnapshot=message['text'] or message['attachmentRefs'],
++                                 draftVersionId=evidence.digest(binding),**details))
++    row = dict(binding=binding,request=request,观察UTC=observed,登记端=sess['side'])
++    existing = next((item for item in rows if item['binding']['studentMessageId'] == a.event),None)
++    if existing:
++        need({k:v for k,v in existing.items() if k != '本端核验'} == row, '同一学生事件已按其他原记录保存')
++        print('过程记录已核回，保留原件及原时间。')
++        return 0
++    temp_root = git_dir()
++    with tempfile.TemporaryDirectory(prefix='831-process-', dir=temp_root if temp_root.is_relative_to(ROOT) else SESS) as directory:
++        path = Path(directory)/'request.json'
++        save_json(path,request)
++        result = class_gate().inspect_current(request_path=str(path))
++    need(result.get('allowed') is True and result.get('readOnly') is True and result.get('studentFactsWritten') == 0,
++         '原过程记录准入拒绝：'+'；'.join(result.get('reasons',[])))
++    need(sha_file(ROOT/RUNTIME) == before, '过程记录准入期间运行账发生变化')
++    row['本端核验'] = sign(row)
++    sess['过程记录'] = [*rows,row]
++    save_session(sess)
++    print('已保留过程记录，意图 '+intent['intent']+'，原事件 '+a.event+'。')
++    return 0
++
++
++def cmd_progress_readback(a):
++    sess = load_session(a.day if a.day is not None else runtime()['day'])
++    hold_authority(sess['side'])
++    rows = progress_rows(sess,head_session(sess['day']))
++    row = next((item for item in rows if item['binding']['studentMessageId'] == a.event),None)
++    need(row is not None, '未找到该次学生过程记录')
++    message, intent, observed = read_progress_event(row['登记端'],row['binding'])
++    need(message == row['request']['studentMessage'] and intent == row['request']['intentReview'] and
++         observed == row['观察UTC'], '原学生过程事件读回不一致')
++    statuses = [{'outputKey': item['outputKey'], 'status': item['status']}
++                for item in row['request']['progress'].get('outputObservations',[])]
++    print(json.dumps(dict(事件=a.event,意图=intent['intent'],观察UTC=observed,输出状态=statuses,
++                          原件SHA256=evidence.digest(message),记录SHA256=evidence.digest(row)),ensure_ascii=False))
++    return 0
++
++
+ def read_guided_reading(sess, reg, rt, stage, event_id):
+     plan = list(prepared_plan(sess['day']).values())
+     target = next((i for i, item in enumerate(plan) if item['stage'] == stage and item['kind'] == '接手题'), None)
+@@ -5084,7 +5198,8 @@ def reconcile(write_receipt, planned_files):
+         f = ROOT / path
+         need(not Path(path).is_absolute() and '..' not in Path(path).parts and f.resolve().is_relative_to(ROOT) and not f.is_symlink(),
+              '保存只接受仓库内的明确文件')
+-    changed = sorted(set(planned_files) & set(changed_vs_head()))
++    all_changes = set(changed_vs_head())
++    changed = sorted(set(planned_files) & all_changes)
+     review_days = {m[1] for path in changed if (m := re.fullmatch(r'发送闸门/备课/(第\d+天)/[^/]+\.(?:审查|补审)-[^/]+\.json', path))}
+     for folder in review_days:
+         previous_seal = last_saved_seal(PREP / folder)
+@@ -5113,6 +5228,23 @@ def reconcile(write_receipt, planned_files):
+     except (GateError,evidence.EvidenceError,OSError,ValueError) as exc:
+         probs.append('远端放行日志未核回：' + str(exc))
+     hs = head_session(day)
++    progress_attachments = {}
++    try:
++        old_progress_count = len(hs.get('过程记录',[]))
++        new_progress = progress_rows(sess,hs)[old_progress_count:]
++        if new_progress and rel(session_path(day)) not in planned_files:
++            probs.append('新学生过程记录未列入保存')
++        sources = {item['sourceRef']:item['sha256'] for row in new_progress
++                   for item in row['request']['studentMessage']['attachmentRefs']}
++        for path in sorted(sources.keys() & all_changes):
++            if head_bytes(path) is not None:
++                probs.append('学生过程照片不能改写已保存原文件：'+path)
++            elif path not in planned_files:
++                probs.append('新学生过程照片原件未列入保存：'+path)
++            else:
++                progress_attachments[path] = sources[path]
++    except (GateError,evidence.EvidenceError,OSError,TypeError,ValueError,KeyError) as exc:
++        probs.append('学生过程记录未核回：'+str(exc))
+     if hs['releases'] != sess['releases'][:len(hs['releases'])]:
+         probs.append('会话放行记录只许追加：旧放行被改动或删减')
+     new_rel = sess['releases'][len(hs['releases']):]
+@@ -5120,6 +5252,7 @@ def reconcile(write_receipt, planned_files):
+         required_data = set(rule_files()) | {rel(ADD/'课中新要求.json'), rel(ADD/'规则版本链.json')}
+         for path in sorted(set(changed_vs_head()) & required_data - set(planned_files)):
+             probs.append('本次放行的规则或要求数据未列入保存：' + path)
++    class_changed = [p for p in class_changed if p not in progress_attachments]
+     if class_changed:
+         if not sess['segments']:
+             probs.append('有课堂变化（%s），却没有第%d天会话' % (class_changed[0], day))
+@@ -5134,7 +5267,10 @@ def reconcile(write_receipt, planned_files):
+         probs.append('接管证据未核回：' + str(exc))
+     changed_set = set(changed)
+     previous_releases = []
+-    for previous in prior_saved_sessions(day):
++    prior_sessions = list(prior_saved_sessions(day))
++    for previous in prior_sessions:
++        if load_session(previous['day']).get('过程记录',[]) != previous.get('过程记录',[]):
++            probs.append('第%d天已保存的学生过程记录被改动或删减' % previous['day'])
+         if load_session(previous['day'])['releases'] != previous['releases']:
+             probs.append('第%d天已保存的放行记录被改动或删减' % previous['day'])
+         old_takeovers = previous.get('接管回执', [])
+@@ -5147,6 +5283,12 @@ def reconcile(write_receipt, planned_files):
+         except (GateError, OSError, ValueError, KeyError, TypeError) as exc:
+             probs.append('既往接管截图未核回：' + str(exc))
+         previous_releases.extend(r for r in previous['releases'] if r['草稿'] in changed_set)
++    for previous in [*prior_sessions,hs]:
++        for row in previous.get('过程记录',[]):
++            for item in row['request']['studentMessage']['attachmentRefs']:
++                path = item['sourceRef']
++                if path in changed_set:
++                    probs.append('已保存的学生过程照片原件发生变更：'+path)
+     for r in previous_releases + sess['releases']:
+         f = ROOT / r['草稿']
+         if (r['day'] == day and r['M'] in recovered and not f.exists() and not f.is_symlink()
+@@ -5166,9 +5308,12 @@ def reconcile(write_receipt, planned_files):
+         if x['day'] == day and not any(r['M'] == x['M'] for r in sess['releases']):
+             probs.append('本地日志里的第%d条放行不在会话里（被删）' % x['M'])
+     probs += runtime_vs_releases(rt_head, rt, sess)
+-    probs += answers_vs_checks(rt_head, rt, sess, planned_files, takeover_shots)
++    probs += answers_vs_checks(rt_head, rt, sess, planned_files, takeover_shots,progress_attachments)
+     probs += timeline_refs(sess, planned_files)
+     probs += replay_new_releases(new_rel, hs, recovered)
++    for path, expected in progress_attachments.items():
++        if not (ROOT/path).is_file() or sha_file(ROOT/path) != expected:
++            probs.append('学生过程照片在核回期间发生变化：'+path)
+     for path, expected in takeover_shots.items():
+         if not (ROOT / path).is_file() or sha_file(ROOT / path) != expected:
+             probs.append('接管截图在核回期间发生变化：' + path)
+@@ -5268,7 +5413,7 @@ def runtime_vs_releases(old, new, sess):
+     return probs
+ 
+ 
+-def answers_vs_checks(old,new,sess,planned,takeover_shots=()):
++def answers_vs_checks(old,new,sess,planned,takeover_shots=(),progress_attachments=()):
+     unfrozen={}
+     index,received,checked,issues = submission_events(sess,new,unfrozen=unfrozen)
+     old_index = submission_index(old)
+@@ -5304,6 +5449,8 @@ def answers_vs_checks(old,new,sess,planned,takeover_shots=()):
+     for path in planned:
+         if head_bytes(path) is not None:
+             continue
++        if path in progress_attachments:
++            continue
+         if re.search(ANSWER_FILE,path):
+             sha=sha_file(ROOT/path)
+             ids=[ident for ident,sources in index.items() if any(p==path and h==sha for _,p,h in sources)]
+@@ -6383,6 +6530,10 @@ def main(argv=None):
+     p.add_argument('--倒退原话', dest='back_words', default=''); p.add_argument('--重发原因', dest='resend_reason', default='')
+     p.set_defaults(fn=cmd_take)
+     p = sub.add_parser('核'); p.add_argument('draft'); p.add_argument('--学生上条', dest='student_prev', default=''); p.set_defaults(fn=cmd_check)
++    p = sub.add_parser('记录过程'); p.add_argument('--阶段', dest='stage',required=True)
++    p.add_argument('--学生事件',dest='event',required=True); p.add_argument('--附记',dest='details'); p.set_defaults(fn=cmd_progress)
++    p = sub.add_parser('核回过程'); p.add_argument('--天',dest='day',type=int)
++    p.add_argument('--学生事件',dest='event',required=True); p.set_defaults(fn=cmd_progress_readback)
+     p = sub.add_parser('审查包'); p.add_argument('draft'); p.add_argument('--序号', dest='n', type=int, default=1)
+     p.add_argument('--补审', dest='question', metavar='问题编号', help='每个变化问题分别用 --序号 1 和 2 交两位审查者独立新开运行。答卷保留补审依据，另存 草稿名.补审-代号.json，再整日封存')
+     p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
+@@ -6420,7 +6571,7 @@ def main(argv=None):
+     a = ap.parse_args(argv)
+     previous_practice_cache, _PRACTICE_CACHE = _PRACTICE_CACHE, {}
+     try:
+-        lock_commands = {'备课','开课','取','核','核回投递','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点'}
++        lock_commands = {'备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点'}
+         if a.cmd in lock_commands:
+             with evidence.checkout_lock(ROOT):
+                 return a.fn(a)

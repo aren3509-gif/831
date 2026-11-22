@@ -13,8 +13,9 @@ import tempfile
 
 from 隔离 import prepare_runs,ADMISSION,BASE,BRANCH,MARKER,RUNS,RUNTIME,encoded,git,need,read,rel,safe_env,sandbox,sha_file,store
 from 输入核回 import decide,guard
-from 受控收件 import connection,confirmed_range
+from 受控收件 import connection,confirmed_range,receiver_clock_input
 from 闸门启动 import module
+from 观测输入 import PHASES
 
 SESSION = '发送闸门/会话/第%02d天.json'
 KINDS={'领权','前检','原事务','后检','取','登记测试学生事件','核','新要求',
@@ -233,22 +234,31 @@ class Run:
                 args+=['--确认原事务']
             return self.gate(kind,*args)
         if kind=='原事务':
-            if 'parametersFile' in item:
+            expected=self.capture()['protected'][RUNTIME]
+            event=state.get('openingEvent') if item['operation']=='clock-continue-day' else state.get('studentEvent') or state.get('openingEvent')
+            if 'clockInput' in item:
+                source=bind_event(item['clockInput'],event)
+                need(set(source) in ({'source'},{'source','interval'}) and 'parametersFile' not in item and 'parameters' not in item,
+                     '受控时钟输入须只给事件来源和可选实测区间')
+                observation=receiver_clock_input(self.path,side,dict(source,operation=item['operation'],day=day,requirePreflight=True))
+                need(observation['expectedRuntimeSHA256']==expected and observation['operation']==item['operation']
+                     and observation['day']==day,'已观察的操作、日号或原时钟前像发生变化')
+                params=observation['parameters']
+            elif 'parametersFile' in item:
                 params=read(rel(self.path,item['parametersFile']))
             else:
                 params=item['parameters']
             need(isinstance(params,dict),'原可信事务须有真实输入参数对象')
-            event=state.get('studentEvent') or state.get('openingEvent')
             if item.get('studentEventId'):
                 need(event and event['id']==item['studentEventId'],'该原事务没有同一次受控学生事件')
-            params=bind_event(params,event)
+            if 'clockInput' not in item:
+                params=bind_event(params,event)
             if item['operation']=='clock-continue-day':
                 opening=state['openingEvent']
                 review=params['clock_observation']['review']
                 need(review['sourceUserMessage']==words and review['userMessageAtUTC']==opening['atUTC']
                      and review['liveMessageRef']==opening['id'],'接续原事务的口令、消息号和时间须来自同一开课事件')
-            body=dict(operation=item['operation'],parameters=params,
-                      expectedRuntimeSHA256=self.capture()['protected'][RUNTIME])
+            body=dict(operation=item['operation'],parameters=params,expectedRuntimeSHA256=expected)
             return self.call(kind,BASE/'原可信事务.py',self.path,data=encoded(body))
         if kind=='取':
             args=['取','--序号',str(item['index'])]
@@ -443,6 +453,12 @@ def main():
     probe.add_argument('--日',type=int,default=1); probe.add_argument('--原话',default='[测试]开始第1天')
     status=sub.add_parser('状态'); status.add_argument('run',type=Path)
     execute=sub.add_parser('执行'); execute.add_argument('run',type=Path); execute.add_argument('plan',type=Path)
+    clock=sub.add_parser('观察输入'); clock.add_argument('run',type=Path); clock.add_argument('--端',choices=['GPT','Claude'],default='GPT')
+    clock.add_argument('--日',type=int,required=True)
+    clock.add_argument('--操作',choices=['clock-continue-day','clock-observe','clock-pause','clock-resume'],required=True)
+    origin=clock.add_mutually_exclusive_group(required=True)
+    origin.add_argument('--学生事件'); origin.add_argument('--放行号',type=int)
+    clock.add_argument('--区间',choices=PHASES)
     lookup=sub.add_parser('核回投递'); lookup.add_argument('run',type=Path)
     a=p.parse_args()
     if a.cmd=='新建':
@@ -452,6 +468,12 @@ def main():
         result=run.probe(a.端,a.原话,a.日)
     elif a.cmd=='执行':
         result=run.flow(read(a.plan))
+    elif a.cmd=='观察输入':
+        source={'student':a.学生事件} if a.学生事件 else {'release':a.放行号}
+        request=dict(day=a.日,operation=a.操作,source=source)
+        if a.区间:
+            request['interval']=a.区间
+        result=receiver_clock_input(run.path,a.端,request)
     elif a.cmd=='核回投递':
         report,out,err=run.gate(a.cmd,'核回投递')
         result=dict(command=report,output=out.strip(),stderr=err.strip())

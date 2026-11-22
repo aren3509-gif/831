@@ -210,6 +210,33 @@ def student(run,body,key=None,question=None,attachments=(),reading=False,label=N
     return event
 
 
+def ipc_call(p,expected_pid,side,operation,payload):
+    st=p.lstat()
+    need(stat.S_ISSOCK(st.st_mode) and st.st_uid==os.getuid(),'输入服务端点类型或身份不符')
+    request=dict(side=side,operation=operation,payload=payload,nonce=uuid.uuid4().hex,version=1)
+    with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as c:
+        c.settimeout(20)
+        c.connect(str(p))
+        pid,uid,_=struct.unpack('3i',c.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
+        need(pid==expected_pid and uid==os.getuid(),'独立输入服务身份不匹配')
+        c.sendall(encoded(request)+b'\n')
+        with c.makefile('rb') as f:
+            raw=f.readline(2**20+1)
+    need(raw.endswith(b'\n') and len(raw)<=2**20,'独立输入服务回执不完整')
+    reply=json.loads(raw)
+    need(reply.get('side')==side and reply.get('operation')==operation
+         and reply.get('nonce')==request['nonce'] and reply.get('requestSHA256')==sha(encoded(request))
+         and isinstance(reply.get('result'),dict),'独立输入服务未核准、回执未绑定本次输入')
+    need(reply.get('ok') is True,'独立输入服务未核准：'+str(reply['result'].get('error',operation)))
+    return reply['result']
+
+
+def receiver_clock_input(run,side,request):
+    config=read(run/'受控进程.json')
+    need(config['side']==side,'本次受控进程端别与观察请求不同')
+    return ipc_call(run/'ipc'/'client'/(side+'.sock'),config['pid'],side,'observe-rehearsal-clock',request)
+
+
 class Service:
     def __init__(self,run,checkout,bare,side,provider,provider_pid):
         self.run,self.root,self.side=run,checkout,side
@@ -234,23 +261,7 @@ class Service:
         p=self.provider
         need(p is not None and self.provider_pid is not None,
              '当前无本演练的独立可信输入服务，缺动作：'+operation)
-        st=p.lstat()
-        need(stat.S_ISSOCK(st.st_mode) and st.st_uid==os.getuid(),'输入服务端点类型或身份不符')
-        request=dict(side=self.side,operation=operation,payload=payload,nonce=uuid.uuid4().hex,version=1)
-        with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as c:
-            c.settimeout(20)
-            c.connect(str(p))
-            pid,uid,_=struct.unpack('3i',c.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
-            need(pid==self.provider_pid and uid==os.getuid(),'独立输入服务身份不匹配')
-            c.sendall(encoded(request)+b'\n')
-            with c.makefile('rb') as f:
-                raw=f.readline(2**20+1)
-        need(raw.endswith(b'\n') and len(raw)<=2**20,'独立输入服务回执不完整')
-        reply=json.loads(raw)
-        need(reply.get('ok') is True and reply.get('side')==self.side and reply.get('operation')==operation
-             and reply.get('nonce')==request['nonce'] and reply.get('requestSHA256')==sha(encoded(request))
-             and isinstance(reply.get('result'),dict),'独立输入服务未核准、回执未绑定本次输入')
-        return reply['result']
+        return ipc_call(p,self.provider_pid,self.side,operation,payload)
 
     def reserve(self,p):
         need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
@@ -374,7 +385,7 @@ class Service:
 
     def read_student_submission(self,p):
         with closing(connection(self.db,True)) as con:
-            row=con.execute('SELECT student.body,student_context.binding,student_context.media FROM student '
+            row=con.execute('SELECT student.body,student_context.binding,student_context.media,student.at FROM student '
                             'JOIN student_context ON student.id=student_context.id WHERE student.id=?',
                             (p['studentMessageId'],)).fetchone()
         need(row is not None and json.loads(row[1])==p,'请求与实际受控输入的题面、阶段、活动或尝试不同')
@@ -386,9 +397,12 @@ class Service:
              and proof.get('studentMessage')==original and isinstance(proof.get('intentReview'),dict)
              and proof['intentReview'].get('sourceMessageId')==p['studentMessageId'],
              '独立意图审查未绑定同一次实际受控输入')
-        return proof
+        return dict(proof,observedAtUTC=row[3])
 
     def handle(self,operation,payload):
+        if operation=='observe-rehearsal-clock':
+            from 观测输入 import observe_input
+            return observe_input(self.run,self.root,payload,self.side)
         if operation=='availability':
             return dict(verified=True,scope='仅本演练受控传输监听')
         if operation=='reserve-release':

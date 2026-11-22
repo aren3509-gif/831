@@ -1,0 +1,20 @@
+--- a/交接/发送闸门/程序复测/全天演练/受控收件.py
++++ b/交接/发送闸门/程序复测/全天演练/受控收件.py
+@@ -385,7 +385,7 @@
+ 
+     def read_student_submission(self,p):
+         with closing(connection(self.db,True)) as con:
+-            row=con.execute('SELECT student.body,student_context.binding,student_context.media FROM student '
++            row=con.execute('SELECT student.body,student_context.binding,student_context.media,student.at FROM student '
+                             'JOIN student_context ON student.id=student_context.id WHERE student.id=?',
+                             (p['studentMessageId'],)).fetchone()
+         need(row is not None and json.loads(row[1])==p,'请求与实际受控输入的题面、阶段、活动或尝试不同')
+@@ -397,7 +397,7 @@
+              and proof.get('studentMessage')==original and isinstance(proof.get('intentReview'),dict)
+              and proof['intentReview'].get('sourceMessageId')==p['studentMessageId'],
+              '独立意图审查未绑定同一次实际受控输入')
+-        return proof
++        return dict(proof,observedAtUTC=row[3])
+ 
+     def handle(self,operation,payload):
+         if operation=='observe-rehearsal-clock':

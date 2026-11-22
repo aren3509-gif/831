@@ -114,7 +114,7 @@ def prepare(base_repo, candidate_repo, output, lab, current=False):
     need(len(paths) == 13 and {SYNC, CONTINUITY} <= paths, "原批程序路径与交接不符")
     if current:
         need(tree == manifest["树"], "当前程序完整 Git 树不符")
-        paths.add("发送闸门/完整正文排版.py")
+        paths.update(("发送闸门/完整正文排版.py", "方案/会话交接/20261121-模型政策v2-装后证据补充/核验政策装后证据.py"))
     need(set(deltas) == paths and set(deltas.values()) == {"A", "M"},
          "当前纯程序差分范围与已核定 Git 对象不符")
     ops, fingerprints = [], {}
