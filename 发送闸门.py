@@ -1905,7 +1905,27 @@ def summary_continuation_time(value):
         raise GateError('小结缺用户原消息或正文实收的可信时间') from exc
 
 
-def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha, wire_sha, event_id, completed=None):
+def summary_release_identity(record, receipt):
+    return dict(key='release:%d:%d' % (record['day'], record['M']), messageId=receipt['messageId'],
+                payloadSHA256=receipt['payloadSHA256'], releaseSHA256=evidence.digest(record))
+
+
+def summary_companion_figure(row, section_id, historical):
+    if row.get('类型') not in ('讲解', '补救'):
+        return False
+    section = row.get('课段') or {}
+    if section.get('id') == section_id and section.get('companionFigure') is True:
+        return True
+    if historical:
+        return False
+    stage, source = row.get('阶段'), row.get('来源')
+    plan = prepared_plan(row['day'])
+    proposed = planned_body_segment(row['day'], stage, source, row.get('正文SHA256'), plan)
+    return proposed is not None and proposed.get('id') == section_id and proposed.get('companionFigure') is True
+
+
+def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha, wire_sha, event_id,
+                                 completed=None, historical_figures=()):
     need(isinstance(event_id, str) and event_id and event_id == event_id.strip(),
          '正文完成后须用“--继续事件”给出用户当次说“继续”的原消息号')
     segments = sess.get('segments', [])
@@ -1913,45 +1933,79 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
     start = segment.get('开始前放行数')
     need(type(start) is int and 0 <= start < len(sess['releases']) and segment.get('宿主开课事件'),
          '本续段没有已实收的完整正文')
-    if completed is None:
+    historical = completed is not None
+    if not historical:
         completed = summary_body_record(sess, stage, source)
     need(isinstance(completed, dict), '小结须对应本段已实收的完整正文')
     body_num = completed.get('M')
-    need(type(body_num) is int and start < body_num <= len(sess['releases']) and completed.get('day') == sess['day'],
-         '小结不得借用前一续段或其他课程日的正文')
+    need(type(body_num) is int and 0 < body_num <= len(sess['releases']) and completed.get('day') == sess['day'],
+         '小结不得借用其他课程日的正文')
     actual = sess['releases'][body_num - 1]
     need(dict(actual, 课段=completed.get('课段')) == completed and
          actual.get('课段', completed.get('课段')) == completed.get('课段'), '课段信息与实际放行原件不同')
-    need(not any(row.get('类型') != '事务' for row in sess['releases'][body_num:]),
-         '完整正文后已有其他教学放行，不能补发这段小结')
     section = completed.get('课段') or {}
     section_id = section.get('id')
     need(isinstance(section_id, str) and section_id and section.get('role') == 'body'
          and section.get('complete') is True, '完整正文缺可核的课段身份或完成边界')
     original_side = actual.get('端')
     need(original_side in ('GPT', 'Claude'), '正文须能向该次实际投递的原生宿主读回')
-    receipt = existing_delivery_receipts(sess)[body_num - 1]
+    receipts = existing_delivery_receipts(sess)
+    receipt = receipts[body_num - 1]
     summary_continuation_time(receipt.get('acceptedAtUTC'))
     day = sess['day']
-    body_release = dict(key='release:%d:%d' % (day, body_num), messageId=receipt['messageId'],
-                        payloadSHA256=receipt['payloadSHA256'], releaseSHA256=evidence.digest(actual),
+    body_release = dict(summary_release_identity(actual, receipt),
                         acceptedAtUTC=receipt['acceptedAtUTC'])
+    segment_scope = dict(index=len(segments), startReleaseCount=start, openEvent=segment['宿主开课事件'])
+    open_reports = {row['开始前放行数'] + 1: row['宿主开课事件'] for row in segments
+                    if type(row.get('开始前放行数')) is int and body_num <= row['开始前放行数']
+                    and row.get('宿主开课事件')}
+    if body_num <= start:
+        opening = sess['releases'][start]
+        need(opening.get('类型') == '接手报告' and opening.get('端') == segment.get('端')
+             and opening.get('宿主开课事件') == segment['宿主开课事件'] and opening.get('day') == day,
+             '跨续段小结缺当前真实开课与接手报告的实收原件')
+        segment_scope['openRelease'] = dict(summary_release_identity(opening, receipts[start]), side=opening['端'])
+    figures = []
+    for row in sess['releases'][body_num:]:
+        number = row['M']
+        if row.get('类型') == '事务' or (row.get('类型') == '接手报告'
+                and open_reports.get(number) == row.get('宿主开课事件') and number in open_reports):
+            continue
+        identity = summary_release_identity(row, receipts[number - 1])
+        need(summary_companion_figure(row, section_id, historical) or (historical and identity in historical_figures),
+             '完整正文后已有其他教学放行，不能补发这段小结')
+        figures.append(identity)
+    if figures:
+        body_release['followingFigures'] = figures
     closing = dict(key='release:%d:%d' % (day, len(sess['releases']) + 1), side=side,
                    stage=stage, draftSHA256=draft_sha, bodySHA256=body_sha, payloadSHA256=wire_sha)
     return dict(schema=SUMMARY_CONTINUATION_SCHEMA, day=day, sectionId=section_id, originalSide=original_side,
-                segment=dict(index=len(segments), startReleaseCount=start, openEvent=segment['宿主开课事件']),
+                segment=segment_scope,
                 studentMessageId=event_id, bodyRelease=body_release, closing=closing)
 
 
-def summary_continuation_message(binding, message):
+def summary_continuation_side(binding):
+    return binding['segment'].get('openRelease', {}).get('side') or binding['originalSide']
+
+
+def summary_continuation_message(binding, message, opening=None):
     need(isinstance(message, dict) and message.get('role') == 'student'
          and message.keys() == {'role', 'messageId', 'text', 'attachmentRefs', 'acceptedAtUTC'}
          and message.get('messageId') == binding['studentMessageId']
          and message['messageId'] != binding['bodyRelease']['messageId']
          and isinstance(message.get('text'), str) and re.fullmatch(r'继续[。！.!]?', message['text'].strip())
          and message.get('attachmentRefs') == [], '须核回用户单独明确说“继续”的原消息')
-    need(summary_continuation_time(message.get('acceptedAtUTC')) >
-         summary_continuation_time(binding['bodyRelease']['acceptedAtUTC']), '继续必须发生在本段正文实际收件之后')
+    asked = summary_continuation_time(message.get('acceptedAtUTC'))
+    body_received = summary_continuation_time(binding['bodyRelease']['acceptedAtUTC'])
+    need(asked > body_received, '继续必须发生在本段正文实际收件之后')
+    if 'openRelease' in binding['segment']:
+        need(isinstance(opening, dict) and opening.get('openingEventId') == binding['segment']['openEvent']
+             and opening.get('openingRelease') == binding['segment']['openRelease'],
+             '跨续段小结须从原生宿主核回当前真实开课事件')
+        opened = summary_continuation_time(opening.get('openedAtUTC'))
+        need(body_received < opened < asked, '跨续段小结的继续必须是当前真实开课后新发原话')
+    else:
+        need(opening is None, '本次继续不适用其他开课事件')
 
 
 def check_summary_continuation_record(record, receipt=None):
@@ -1970,7 +2024,7 @@ def check_summary_continuation_record(record, receipt=None):
          and type(body_num) is int and 0 < body_num < record['M']
          and binding.get('bodyRelease', {}).get('key') == 'release:%d:%d' % (record['day'], body_num),
          '继续凭据与本条小结的课程日、编号、原稿或投递信封不符')
-    summary_continuation_message(binding, proof.get('studentMessage'))
+    summary_continuation_message(binding, proof.get('studentMessage'), proof.get('openingEvent'))
     if receipt is not None:
         need(receipt.get('summaryContinuationSHA256') == evidence.digest(proof), '小结实收回执未绑定原继续凭据')
         need(summary_continuation_time(receipt.get('acceptedAtUTC')) >
@@ -1979,15 +2033,19 @@ def check_summary_continuation_record(record, receipt=None):
 
 
 def read_summary_continuation(binding):
-    reply = native_ok(binding['originalSide'], 'read-summary-continuation', binding)
+    reply = native_ok(summary_continuation_side(binding), 'read-summary-continuation', binding)
     need(reply.get('readOnly') is True and reply.get('boundPayloadSHA256') == evidence.digest(binding)
          and reply.get('bodyDelivered') is True and reply.get('sameConversation') is True
          and reply.get('afterBodyCompleted') is True and reply.get('currentStudentMessage') is True
          and isinstance(reply.get('evidenceId'), str)
          and reply['evidenceId'], '原生宿主未核回本段正文后当次用户继续原话')
     message = reply.get('studentMessage')
-    summary_continuation_message(binding, message)
-    return dict(binding=binding, evidenceId=reply['evidenceId'], studentMessage=message)
+    opening = reply.get('openingEvent')
+    summary_continuation_message(binding, message, opening)
+    proof = dict(binding=binding, evidenceId=reply['evidenceId'], studentMessage=message)
+    if opening is not None:
+        proof['openingEvent'] = opening
+    return proof
 
 
 def replay_summary_continuation(sess, record, receipts):
@@ -2001,10 +2059,11 @@ def replay_summary_continuation(sess, record, receipts):
         body = dict(body, 课段={'id':binding['sectionId'], 'role':'body', 'complete':True})
     prefix = dict(sess, releases=earlier, segments=seg, 投递回执=receipts[:record['M'] - 1], 接管回执=[])
     expected = summary_continuation_binding(prefix, record['端'], record['阶段'], record['来源'], record['草稿SHA256'],
-                                            record['正文SHA256'], record['投递SHA256'], binding['studentMessageId'], body)
+                                            record['正文SHA256'], record['投递SHA256'], binding['studentMessageId'], body,
+                                            binding['bodyRelease'].get('followingFigures', []))
     need(expected == binding, '原小结的正文课段、续段、回执或当次编号无法核回')
     payload = dict(proof=proof, releaseSHA256=evidence.digest(record), receiptMessageId=receipts[record['M'] - 1]['messageId'])
-    reply = native_ok(binding['originalSide'], 'replay-summary-continuation', payload)
+    reply = native_ok(summary_continuation_side(binding), 'replay-summary-continuation', payload)
     need(reply.get('readOnly') is True and reply.get('sameOriginalMessage') is True
          and reply.get('boundPayloadSHA256') == evidence.digest(payload), '原生宿主未核回原继续消息的实际单次消费')
 
@@ -2161,6 +2220,9 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         pre = state_snapshot(reg, rt, rec, sess, rv, reqs)
         m = len(sess['releases']) + 1
         wire = dict(text=printable(body, sess['day'], m), attachments=attachment_manifest(body))
+        if summary_proof is not None:
+            need(summary_proof['binding']['closing']['payloadSHA256'] == evidence.digest(wire),
+                 '原继续许可与当前小结的投递信封已不同')
         display_hits, _ = check_width(wire['text'])
         if typ == '接手报告' and source == '原简报':
             display_hits += check_formula_language(wire['text'], R)
