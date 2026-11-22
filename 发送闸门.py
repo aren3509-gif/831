@@ -492,7 +492,9 @@ def check_lecture_head(text, R):
         hits.append(hit('F16', '缺用途句“这段帮你在……题……”', body[:30]))
     elif not re.search(r'题.*' + R['用途动词正则'], use[0]):
         hits.append(hit('F16', '用途句须写到哪道题、交出什么', use[0][:40]))
-    if not re.search(R['承上正则'], body):
+    connecting = [s for s in sents if s not in use]
+    if not any(re.search(R['承上正则'], s) or re.search(r'(?:先)?从.{1,36}(?:条件|问题|目标|任务|例题).{0,8}(?:看|讲起|出发)', s)
+               for s in connecting):
         hits.append(hit('F16', '缺承上句（第一段写“从头讲起”，其余写明用到前面哪个结论）', body[:30]))
     return hits
 
@@ -550,6 +552,46 @@ def check_written_teaching(text, typ, reg, material, source):
         return [hit('F16', '讲课和小结须有可独立阅读的文字正文，标题、看图提示和图片不能代替正文')]
     return [hit('F16', role + '须有可独立阅读的文字正文') for role, part in review_sections(prose(text))
             if role in ('小结', '段尾') and not written_teaching(part)]
+def teaching_summary_start(text):
+    """结尾的教学小结从原文中分出，原文分块和顺序保持。"""
+    return next((i for i, (_, title, _) in enumerate(sections(text))
+                 if re.match(r'^(?:本段)?小总?结(?:\s|[:：]|$)', title)), None)
+
+
+def summary_parts(text, marker=''):
+    """段尾以不发送的首句标记、原节标题或可辨认的末段衔接语定位。"""
+    headings = list(re.finditer(r'(?m)^#{2,6}\s+(?:段尾|启下|下一段|接下来)(?:\s|[:：]|$).*$', text))
+    if len(headings) > 1:
+        return None
+    if marker:
+        marks = list(re.finditer(r'(?m)^' + re.escape(marker) + r'[ \t]*$', text))
+        if headings and (len(marks) != 1 or headings[0].start() > marks[0].start()):
+            return None
+    elif headings:
+        marks = headings
+    else:
+        marks = list(re.finditer(r'(?m)(?:\A|\n[ \t]*\n)(?=\s*(?:下一段|下一步|下一个|接下来|接着|随后|再来|转向|接回))', text))
+        marks = marks[-1:]
+    if len(marks) != 1:
+        return None
+    point = marks[0].start()
+    summary, tail = text[:point], text[point:]
+    if not any(s.strip() and not s.lstrip().startswith('#') for s in summary.splitlines()):
+        return None
+    if not any(s.strip() and not s.lstrip().startswith('#') for s in tail.splitlines()):
+        return None
+    if teaching_summary_start(tail) is not None:
+        return None
+    return summary, tail
+
+
+def summary_structure_problems(typ, body, header):
+    if typ == '小结' and not summary_parts(body, header.get('段尾起点', '')):
+        return [hit('F16', '小结与段尾须同在一条，先小结后接下段；可在草稿头逐字标“段尾起点”')]
+    if typ == '讲解' and (header.get('段尾起点') or teaching_summary_start(body) is not None or
+                         re.search(r'(?m)^#{2,6}\s+(?:段尾|启下)(?:\s|[:：]|$)', body)):
+        return [hit('F16', '讲解正文不能混发小结或段尾；二者须在正文后同一条另审另发')]
+    return []
 
 
 def check_answer_sheet(text, R):
@@ -1611,7 +1653,7 @@ def economics_evidence(raw,body,typ,stage,source,side,reviews,assessment=None):
     return dict(payloadSHA256=evidence.digest(payload),**result)
 
 
-def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False, originals=(), width_cache=None, first_block=True, stage='', source='', closing_instructions=''):
+def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False, originals=(), width_cache=None, first_block=True, stage='', source='', closing_instructions='', draft_header=None):
     """全部程序检查（F01—F20、F22）。返回 (问题, 须审份数下限调整, 实测宽度记录)。"""
     local=economics_local(body,typ,stage or (m or {}).get('stageId',''),source)
     hits = [hit('F26',x) for x in local['失败']]
@@ -1628,6 +1670,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
     if first_block and (typ in ('讲解', '重讲', '专练') or (typ == '补救' and body.lstrip().startswith('## '))):
         hits += check_lecture_head(body, R)
     hits += check_written_teaching(body, typ, reg, m, source)
+    hits += summary_structure_problems(typ, body, draft_header or {})
     if typ in ('规范答卷', '核答材料', '小结', '讲解'):
         hits += check_answer_sheet(body, R)
     if typ == '纯判定':
@@ -2453,8 +2496,12 @@ def cmd_take(a):
         hits += score_rate_before_answer(sess, it['阶段'], reg)
     hits += rhythm_check(sess, it['类型'], a.student_prev)
     m = material_by_id(reg, it['材料']) if it.get('材料') else None
+    section, section_hits = lesson_metadata(sess, it['类型'], it['阶段'], h.get('来源', ''), body, R,
+                                           replay=bool(a.back_words or a.resend_reason))
+    hits += section_hits
     bound_drafts={}
-    if it['类型'] in ('核答材料','规范答卷','小结'):
+    teaching_summary = it['类型'] == '小结' and section and (m or {}).get('contentType') == 'teaching'
+    if it['类型'] in ('核答材料','规范答卷','小结') and not teaching_summary:
         keys=stage_frozen_keys(reg,it['阶段'],m)
         current={}
         submission_index(rt,include_history=False,drafts=current)
@@ -2464,7 +2511,7 @@ def cmd_take(a):
         elif it['类型']!='核答材料':
             hits+=answer_release_problems(sess,reg,rt,bound_drafts)
     originals = original_sentences(reg, m) if m and it['类型'] == '净题' else set()
-    bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', answering_now(rt, sess), originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'])
+    bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', answering_now(rt, sess), originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'],draft_header=h)
     hits += bh
     if not bh and it['类型'] in ('讲解', '补救') and not written_teaching(body):
         field = registered_companion_figure(body, it['类型'], reg, m, it['来源'])
@@ -2497,6 +2544,8 @@ def cmd_take(a):
         return 1
     extra_fields=dict(封存序号=it['序号'],经济学核验=it['经济学核验'],学生上条=a.student_prev or '',
                       倒退原话=a.back_words or '',重发原因=a.resend_reason or '')
+    if section:
+        extra_fields['课段'] = section
     extra_fields['封存清单SHA256'] = sha_bytes(hb)
     extra_fields['补审'] = [{k:v for k,v in row.items() if k != '审查包'} for row in it.get('补审',[])]
     if projection:
@@ -3634,6 +3683,107 @@ def prepared_plan(day):
     return {item['filename']: item for item in planner.build_day(ROOT, day, gate)['items']}
 
 
+def planned_body_segment(day, stage, source, body_sha, plan):
+    row = next((item for item in plan.values() if item['kind'] in ('讲解', '规范答卷', '核答材料')
+                and item['stage'] == stage and item['source'] == source and item['body_sha256'] == body_sha), None)
+    if row is None:
+        return None
+    material = row['material_id']
+    parts = [item for item in plan.values() if item['kind'] == row['kind']
+             and item['stage'] == stage and item['material_id'] == material]
+    index = parts.index(row) + 1
+    return dict(id=f'{day}:{stage}:{material}', role='body', complete=index == len(parts),
+                index=index, total=len(parts), material=material, kind=row['kind'])
+
+
+def lesson_body_records(sess, plan):
+    for row in sess['releases']:
+        meta = row.get('课段')
+        if meta is None and (row.get('来源') or '').startswith('材料 '):
+            meta = planned_body_segment(sess['day'], row.get('阶段'), row['来源'], row.get('正文SHA256'), plan)
+        if meta and meta.get('role') == 'body':
+            yield row, meta
+
+
+def summary_body_record(sess, stage, source, plan=None):
+    """从实际已有放行中查对应小结之前的最终正文，便于用同一入库事件核继续。"""
+    if not sess.get('releases') or not (source or '').startswith('材料 '):
+        return None
+    plan = prepared_plan(sess['day']) if plan is None else plan
+    summary = next((item for item in plan.values() if item['stage'] == stage and item['source'] == source
+                    and item['kind'] == '小结'), None)
+    if summary is None:
+        return None
+    reg = registry()
+    mid = summary['material_id']
+    material = material_by_id(reg, mid)
+    activity = next(a for a in reg['activities'] if a['activityId'] == material['activityId'])
+    parents = {row['stageId']: [p['stageId'] for p in row.get('prerequisites', [])] for row in activity['stages']}
+    eligible = {stage}
+    pending = list(parents.get(stage, ()))
+    while pending:
+        prior = pending.pop()
+        if prior in eligible or prior not in parents:
+            continue
+        eligible.add(prior)
+        pending.extend(parents[prior])
+    matching = [(row, meta) for row, meta in lesson_body_records(sess, plan)
+                if row.get('阶段') in eligible and (meta['material'] == mid or
+                   material['contentType'] == 'answer' and meta['kind'] == '讲解')]
+    if not matching:
+        return None
+    # 核后小结先承接同材料答卷；同材料无独立答卷正文时才承接相关讲解。
+    same = [(row, meta) for row, meta in matching if meta['material'] == mid]
+    row, meta = (same or matching)[-1]
+    if not meta['complete']:
+        return None
+    seen = [group['index'] for _, group in matching if group['id'] == meta['id']]
+    if seen[-meta['total']:] != list(range(1, meta['total'] + 1)):
+        return None
+    return dict(row, 课段=meta)
+
+
+def lesson_metadata(sess, typ, stage, source, body, rules, *, replay=False, plan=None):
+    if typ not in ('讲解', '规范答卷', '核答材料', '小结'):
+        return {}, []
+    plan = prepared_plan(sess['day']) if plan is None else plan
+    if typ == '小结':
+        previous = summary_body_record(sess, stage, source, plan)
+        if previous is None:
+            return {}, [hit('F16', '本条小结缺同段已完整发出的登记正文')]
+        meta = previous['课段']
+        return dict(id=meta['id'], role='closing', bodyRelease=previous['M']), []
+    current = planned_body_segment(sess['day'], stage, source, sha_text(body), plan)
+    if current is None:
+        return {}, [hit('F23', '正文不对应当前登记材料的原分段计划')]
+    previous = list(lesson_body_records(sess, plan))
+    same = [(row, meta) for row, meta in previous if meta['id'] == current['id']]
+    index = current['index']
+    if index > 1 and (not same or same[-1][1]['index'] not in ({index-1, index} if replay else {index-1})):
+        return {}, [hit('F16', '本段正文须从段首按登记原顺序发齐')]
+    if typ != '讲解' or index != 1:
+        return current, []
+    hits = check_lecture_head(body, rules)
+    prior_lecture = next(((row, meta) for row, meta in reversed(previous)
+                          if meta['kind'] == '讲解' and meta['id'] != current['id']), None)
+    if prior_lecture:
+        row, meta = prior_lecture
+        if not meta['complete']:
+            hits.append(hit('F16', '上一讲解段正文尚未按序发齐'))
+        parts = sections(body)
+        head = parts[0][2] if parts and parts[0][0] == '段首' else ''
+        lines = [line for line in sentences(head) if not line.lstrip().startswith(('## ', '这段帮你在'))]
+        if not any(re.search(rules['承上正则'], line.replace('从头讲起', '')) for line in lines):
+            hits.append(hit('F16', '下一讲解段的段首须明确承接前一段已有的结论或目标'))
+        embedded_summary = any(item['kind'] == '小结' and item['stage'] == row['阶段']
+                               and item['material_id'] == meta['material'] for item in plan.values())
+        closed = any(r.get('课段', {}).get('id') == meta['id'] and r['课段'].get('role') == 'closing'
+                     and r['课段'].get('bodyRelease') == row['M'] for r in sess['releases'])
+        if embedded_summary and not closed:
+            hits.append(hit('F16', '前一讲解段须先完成同条的小结与段尾再进入下一段'))
+    return current, hits
+
+
 def confirm_prepared(path, header, body, plan):
     row = plan.get(path.name)
     need(row and (row['kind'], row['stage'], row['source'], row['body']) == (
@@ -3723,6 +3873,9 @@ def review_anchor(packet, question):
     unit = packet.get('分条独审依据')
     text = unit['本字段全文'] if unit else packet['正文']
     anchor = question['锚节']
+    closing = packet.get('同条小结与段尾')
+    if closing and anchor in ('本份小结', '段尾'):
+        return [closing['小结' if anchor == '本份小结' else '段尾']]
     if anchor in ('全文', '本份答卷', '本份小结', '本条答疑'):
         return [text]
     fields = [text]
@@ -3737,6 +3890,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
     p, raw, h, body = read_draft(draft_path)
     R = rules()
     typ = h.get('类型', '')
+    closing = summary_parts(body, h.get('段尾起点', '')) if typ == '小结' else None
+    need(typ != '小结' or closing, '小结审查包须同稿包含先小结、后段尾')
     if p.parent.parent == PREP:
         day_match = re.fullmatch(r'第(\d+)天', p.parent.name)
         need(day_match, '备课对象须属于实际课程日')
@@ -3756,7 +3911,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
         if typ == '答疑' and q['id'] == 'Q-B-D':
             anchor = '本条答疑'
         empty_other_rules = q['id'] == 'Q-G01' and not ids
-        qs.append(dict(id=q['id'], 问题=q['q'], 可不适用=q['na'] or empty_other_rules,
+        not_applicable = (q['na'] or empty_other_rules) and not (closing and q['id'] in ('Q-A07', 'Q-A08'))
+        qs.append(dict(id=q['id'], 问题=q['q'], 可不适用=not_applicable,
                        锚节=anchor, 条文=item_texts(ids)))
     for r in active_requirements(typ=typ):
         qs.append(dict(id='Q-R-' + r['id'], 问题='课中新要求：' + r['原话'], 规则依据=r, 可不适用=False, 锚节='全文', 条文=[]))
@@ -3771,6 +3927,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
                   学生原答=h.get('学生原答', ''), 逐项=qs, 逐处=checkpoints(body, R),
                   考核=[dict(id=c, 片段=pool[c]['片段']) for c in canaries], 考核池长度=pool_len, 考核池前缀SHA256=evidence.digest(list(pool.values())[:pool_len]),
                   公共条文目录=public_rule_catalog(R),作答要求=R['审查作答要求'], 规则版本=rules_version(R))
+    if closing:
+        packet['同条小结与段尾'] = dict(小结=closing[0], 段尾=closing[1])
     photo_context=feedback_photo_context(h,body)
     attachments = attachment_manifest(body)
     if attachments:
@@ -5026,7 +5184,7 @@ def sealed_status(day, *, committed=False, planned=()):
         if not probs:
             m = material_by_id(reg, it['材料']) if it.get('材料') else None
             originals = original_sentences(reg, m) if m and it['类型'] == '净题' else set()
-            bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', False, originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'])
+            bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', False, originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'],draft_header=h)
             if bh:
                 probs.append('需重审：' + '；'.join(sorted({x['code'] + x['msg'] for x in bh}))[:120])
             stored = it.get('审查', [])
@@ -5318,7 +5476,7 @@ def cmd_seal(a):
         originals = original_sentences(reg, m) if m and typ == '净题' else set()
         hits = admitted_equal(source, body, reg, live=False, stage=stage, day=day)
         src_sha = project_source(source, reg, day)[1]
-        bh, extra, wrec = body_checks(body, typ, day, R,reg,m,'',False,originals,first_block=is_first_block(source),stage=stage,source=source)
+        bh, extra, wrec = body_checks(body, typ, day, R,reg,m,'',False,originals,first_block=is_first_block(source),stage=stage,source=source,draft_header=h)
         hits += bh
         n = required_reviews(typ, extra, True)
         revs = []

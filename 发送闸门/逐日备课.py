@@ -95,13 +95,19 @@ def build_day(root, day, gate=None):
                 if ''.join(pieces) != f['text']:
                     raise ValueError(mid+'：结构块未覆盖整个原字段')
                 kind = '讲解' if m['contentType'] == 'teaching' else ('小结' if f['channel'] == 'after-feedback' else '规范答卷')
+                summary_start = gate.teaching_summary_start(f['text']) if kind == '讲解' else None
+                message_limit = len(pieces) if summary_start is None else summary_start
+                per_message = len(pieces) if kind == '小结' else 2
                 offset = 0
-                for start in range(0,len(pieces),2):
-                    stop = min(start+2,len(pieces))
+                for start in range(0,message_limit,per_message):
+                    stop = min(start+per_message,message_limit)
                     chunk = ''.join(pieces[start:stop])
                     add(sid, mid, kind, source+f'字段 {i+1}｜块 {start+1}-{stop}', chunk,
                         [_field(f,offset,offset+len(chunk))], start==0)
                     offset += len(chunk)
+                if summary_start is not None:
+                    add(sid, mid, '小结', source+f'字段 {i+1}｜块 {summary_start+1}-{len(pieces)}',
+                        ''.join(pieces[summary_start:]), [_field(f,offset,len(f['text']))], False)
                 i += 1
     return {'day':day, 'items':items, 'excluded':excluded, 'activity_count':len(activities),
             'stage_count':len(stages), 'material_count':n_materials}
