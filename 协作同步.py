@@ -90,8 +90,7 @@ def restore_lock(base):
             (ROOT / name).unlink(missing_ok=True)
 
 
-def push_and_readback():
-    commit = git('rev-parse', 'HEAD')
+def push_and_readback(commit):
     git('push', 'origin', commit + ':refs/heads/main')
     demand(git('ls-remote', 'origin', 'refs/heads/main').split()[0] == commit,
            '推送后远端已变化；本地提交保留，须重新核对远端，不能宣称完成。')
@@ -290,8 +289,16 @@ def store_save(path, record):
 def save_result(record):
     req = record['request']
     commit = record['commit']
-    print(json.dumps(dict(passed=True, pushed=True, commit=commit, nextBase=commit,
+    print(json.dumps(dict(passed=True, pushed=True, commit=commit, nextBase=record.get('remoteHead', commit),
                           checks=record['checks'], released=req['release']), ensure_ascii=False))
+
+
+def delivered_at(commit, remote):
+    if commit == remote:
+        return True
+    # remote 来自一次实际 fetch，沿提交历史核实原提交已经送达。
+    return subprocess.run(['git', 'merge-base', '--is-ancestor', commit, remote],
+                          cwd=ROOT, check=False).returncode == 0
 
 
 def publish_save(record, pending, remote=None):
@@ -299,10 +306,14 @@ def publish_save(record, pending, remote=None):
     commit = git('rev-parse', 'HEAD')
     demand(git('show', '-s', '--format=%P', commit) == req['base']
            and git('rev-parse', commit + '^{tree}') == record['tree']
+           and git('show', '-s', '--format=%B', commit) == record['commitMessage']
            and record.get('commit', commit) == commit, '待保存记录与实际提交不符。')
-    if remote != commit:
+    if remote is None or not delivered_at(commit, remote):
+        demand(remote is None or remote == req['base'], '远端已另有提交，保留本地保存现场。')
         demand(mine(lock_at(req['base']), req['actor']), '重试推送须有原持权检出的凭据。')
-        demand(push_and_readback() == commit, '远端读回与原保存提交不符。')
+        demand(push_and_readback(commit) == commit, '远端读回与原保存提交不符。')
+        remote = commit
+    record['remoteHead'] = remote
     record['commit'] = commit
     store_save(pending, record)
     os.replace(pending, pending.with_name('831-last-save.json'))
@@ -318,7 +329,9 @@ def retry_save(args, pending):
         if not args.dry_run and last.is_file():
             record = json.loads(last.read_bytes())
             if record['request'] == request and git('rev-parse', 'HEAD') == record['commit']:
-                demand(remote_head() == record['commit'], '该保存已完成，远端随后发生变化，须核对新基准。')
+                remote = remote_head()
+                demand(delivered_at(record['commit'], remote), '原保存提交与当前远端历史不符。')
+                record['remoteHead'] = remote
                 if request['release'] and mine(lock_at(args.base), args.actor):
                     SESSION_FILE.unlink(missing_ok=True)
                 save_result(record)
@@ -329,15 +342,15 @@ def retry_save(args, pending):
            '有未核回的保存，请以原保存参数重试。')
     remote = remote_head()
     head = git('rev-parse', 'HEAD')
-    demand(remote in (args.base, head), '远端已另有提交，保留本地保存现场。')
     if head == args.base:
+        demand(remote == head, '远端已另有提交，保留本地保存现场。')
         demand(mine(lock_at(head), args.actor) and git('write-tree') == record['tree']
                and not git('diff', '--name-only') and not git('ls-files', '--others', '--exclude-standard'),
                '暂存或工作副本与已核保存现场不符。')
         check()
         demand(git('rev-parse', 'HEAD') == head and git('write-tree') == record['tree']
                and not git('diff', '--name-only'), '重验期间保存现场变化。')
-        git('commit', '-m', request['message'] + '\n\nTeaching-Client: ' + args.actor)
+        git('commit', '--cleanup=verbatim', '-m', record['commitMessage'])
     publish_save(record, pending, remote)
     return True
 
@@ -405,7 +418,7 @@ def dispatch(args):
             restore_lock(base)
             raise
         SESSION_FILE.write_text(token, encoding='utf-8')
-        commit = push_and_readback()
+        commit = push_and_readback(git('rev-parse', 'HEAD'))
         print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
                               heldByThisSession=True), ensure_ascii=False))
         print_brief()
@@ -454,11 +467,15 @@ def commit_save(args, lock, files):
                '暂存期间文件发生变化；人工核对后重新核验。')
         demand(set(filter(None, git('diff', '--cached', '--name-only', '-z').split('\0'))) == set(planned),
                '暂存文件集合变化；先人工核对。')
-        record = dict(request=save_request(args), tree=git('write-tree'), checks=count)
+        message = args.message + '\n\nTeaching-Client: ' + args.actor
+        commit_message = subprocess.run(['git', 'stripspace'], cwd=ROOT, input=message, text=True,
+                                        check=True, capture_output=True).stdout.strip()
+        record = dict(request=save_request(args), tree=git('write-tree'), checks=count,
+                      commitMessage=commit_message)
         pending = SESSION_FILE.with_name('831-pending-save.json')
         store_save(pending, record)
-        git('commit', '-m', args.message + '\n\nTeaching-Client: ' + args.actor)
-    except Exception:
+        git('commit', '--cleanup=verbatim', '-m', commit_message)
+    except BaseException:
         # 提交前失败：撤销暂存、锁恢复为 base 版本，保留其他修改，可直接重试
         if git('rev-parse', 'HEAD') == args.base:
             restore_lock(args.base)
