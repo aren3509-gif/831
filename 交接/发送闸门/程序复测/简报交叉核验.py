@@ -64,12 +64,35 @@ def main(root):
             '## 交接（教师分析与七项指令）\n最新分析\n\n'
             '## 一、学生\n学生观察\n\n## 二、讲课\n讲课观察\n', encoding='utf-8')
         (isolated / '发送闸门/追加').mkdir()
-        (isolated / '发送闸门/追加/已验证有效做法.json').write_text(
+        def git(*args):
+            subprocess.run(['git', '-c', 'user.name=仓外简报复验', '-c', 'user.email=test@example.invalid',
+                            *args], cwd=isolated, capture_output=True, check=True)
+
+        git('init', '-q')
+        git('add', '--', '发送闸门/日报')
+        git('commit', '-qm', '首次日报')
+        first = '\n'.join(brief_program.gate_handover(isolated))
+        rows.append({'用例': '首次日报没有新增做法时仍交接', '符合': '闸门追加有效做法：0项' in first and '最新分析' in first})
+        practice_path = isolated / '发送闸门/追加/已验证有效做法.json'
+        practice_path.write_text(
             '{"items":[{"做法":"复验占位做法","证据":"夹具"}]}', encoding='utf-8')
         handoff = '\n'.join(brief_program.gate_handover(isolated))
         rows.append({'用例': '最新日报的完整教师分析',
                      '符合': all(term in handoff for term in ('最新事实', '学生观察', '讲课观察', '复验占位做法'))
                      and '较早交接' not in handoff})
+        git('add', '--', '发送闸门/追加')
+        git('commit', '-qm', '已登记做法')
+        practice_path.unlink()
+        for stage in ('工作区删除', '删除后提交'):
+            if stage == '删除后提交':
+                git('commit', '-qam', '隔离反例删除历史做法')
+            try:
+                brief_program.gate_handover(isolated)
+            except ValueError as exc:
+                rejected = '缺少已登记的有效做法' in str(exc)
+            else:
+                rejected = False
+            rows.append({'用例': stage + '的历史做法不得计为零项', '符合': rejected})
     recovery = gate.class_gate().recovery
     for current_day, historical, expected in ((1, ['旧待办'], (1, False)), (2, ['旧待办'], (3, True)),
                                                (30, [], (30, False))):
