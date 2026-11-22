@@ -397,7 +397,7 @@ def check_formula_language(text, R, originals=(), answer_text=''):
         if masked[start:end] != text[start:end] or (originals and in_original(text[start:end], originals)):
             continue
         for word in re.findall(r'[A-Za-z]+', unicodedata.normalize('NFKC', rendered)):
-            if len(word) > 1 and word not in R['英文白名单']:
+            if word not in R['英文白名单']:
                 hits.append(hit('F09', '公式文字含英文：' + word, excerpt(text, start)))
     return hits
 
