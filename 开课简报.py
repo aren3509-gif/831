@@ -314,10 +314,18 @@ def gate_handover(root):
 
     practices = root / '发送闸门/追加/已验证有效做法.json'
     if not practices.is_file():
-        if reports:
-            raise ValueError('已有闸门日报，缺少已验证有效做法追加文件')
-        return out
-    rows = json.loads(practices.read_text(encoding='utf-8-sig'))['items']
+        if not reports:
+            return out
+        history = subprocess.run(['git', '--no-optional-locks', 'log', '--full-history', '-1',
+                                  '--format=%H', 'HEAD', '--', practices.relative_to(root).as_posix()],
+                                 cwd=root, capture_output=True)
+        if history.returncode:
+            raise ValueError('无法核对已验证有效做法的保存历史')
+        if history.stdout.strip():
+            raise ValueError('缺少已登记的有效做法追加文件，请按保存历史核对')
+        rows = []
+    else:
+        rows = json.loads(practices.read_text(encoding='utf-8-sig'))['items']
     if not isinstance(rows, list):
         raise ValueError('已验证有效做法清单格式错误')
     out.append(f'- 闸门追加有效做法：{len(rows)}项')

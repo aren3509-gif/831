@@ -1110,8 +1110,77 @@ def active_requirements(reqs=None):
     return [r for r in reqs if r['id'] not in superseded]
 
 
+def practice_feedback(row, sessions):
+    citations = row.get('证据')
+    need(isinstance(citations, list) and citations and all(isinstance(c, str) and c.strip() for c in citations),
+         '有效做法须引用原放行编号和学生的实际回应')
+    points = dict.fromkeys((int(day), int(number)) for citation in citations
+                           for day, number in re.findall(r'第([0-9]+)天·第([0-9]+)条', citation))
+    need(points and all(day > 0 and number > 0 for day, number in points),
+         '有效做法证据须引用“第N天·第M条”的真实放行编号')
+    facts = {key: value for key, value in row.items() if key != '反馈凭据'}
+    proofs = []
+    for day, number in points:
+        if day not in sessions:
+            session = load_session(day)
+            need(session.get('releases'), '有效做法引用的课程日没有放行记录')
+            remote_session(session)
+            sessions[day] = session, existing_delivery_receipts(session)
+        session, receipts = sessions[day]
+        need(number <= len(receipts), '有效做法引用的放行编号不存在')
+        record, receipt = session['releases'][number - 1], receipts[number - 1]
+        release = dict(key='release:%d:%d' % (day, number), messageId=receipt['messageId'],
+                       payloadSHA256=record['投递SHA256'], releaseSHA256=evidence.digest(record))
+        payload = dict(practice=facts, release=release)
+        reply = native_ok(record.get('端') or session.get('side'), 'read-practice-feedback', payload)
+        message = reply.get('studentMessage')
+        need(isinstance(message, dict), '宿主未读回学生的原消息')
+        text, attachments = message.get('text', ''), message.get('attachmentRefs', [])
+        need(reply.get('readOnly') is True and reply.get('boundPayloadSHA256') == evidence.digest(payload)
+             and reply.get('teacherDelivered') is True and reply.get('afterRelease') is True
+             and reply.get('sameConversation') is True and reply.get('supportsPractice') is True
+             and message.get('role') == 'student'
+             and isinstance(message.get('messageId'), (str, int)) and not isinstance(message['messageId'], bool)
+             and message['messageId'] and message['messageId'] != receipt['messageId']
+             and isinstance(text, str) and isinstance(attachments, list) and (text.strip() or attachments)
+             and isinstance(reply.get('feedbackEvidenceId'), str) and reply['feedbackEvidenceId'].strip(),
+             '有效做法须由宿主读回原放行之后、同一课堂中支持该做法的真实学生回应')
+        if attachments:
+            need(reply.get('inspectedAttachmentsSHA256') == evidence.digest(attachments)
+                 and not class_gate().check_attachment_refs(message), '有效做法引用的学生回应缺实际附件原件核对')
+        proofs.append(dict(放行=release, 学生原话号=message['messageId'],
+                           原话SHA256=evidence.digest(student_message_bytes(message)),
+                           原生反馈号=reply['feedbackEvidenceId']))
+    return proofs
+
+
+_PRACTICE_CACHE = None
+
+
 def practices():
-    return load_json(ADD / '已验证有效做法.json', default={'items': []}).get('items', [])
+    path = ADD / '已验证有效做法.json'
+    raw = path.read_bytes() if path.is_file() else b'{"items": []}'
+    if _PRACTICE_CACHE is not None and raw in _PRACTICE_CACHE:
+        return _PRACTICE_CACHE[raw]
+    current = json.loads(raw.decode('utf-8-sig'))
+    baseline = head_json(rel(path), default={'items': []})
+    need(isinstance(current, dict) and isinstance(baseline, dict), '有效做法追加文件格式无效')
+    rows, saved = current.get('items'), baseline.get('items')
+    need(isinstance(rows, list) and isinstance(saved, list) and rows[:len(saved)] == saved,
+         '已验证有效做法只许追加，原记录不可改动')
+    sessions, ids = {}, set()
+    for index, row in enumerate(rows):
+        need(isinstance(row, dict) and isinstance(row.get('做法'), str) and row['做法'].strip()
+             and isinstance(row.get('id'), str) and row['id'].strip() and row['id'] not in ids,
+             '有效做法须有唯一编号和实际正文')
+        ids.add(row['id'])
+        old_format = '反馈凭据' not in row
+        need(not old_format or index < len(saved), '新增有效做法缺少宿主反馈凭据')
+        proofs = practice_feedback(row, sessions)
+        need(old_format or row['反馈凭据'] == proofs, '已验证有效做法的宿主原反馈与引用不符')
+    if _PRACTICE_CACHE is not None:
+        _PRACTICE_CACHE[raw] = rows
+    return rows
 
 
 def receipt_now():
@@ -3655,43 +3724,45 @@ def table_properties(row):
     return dict(关键词=words, 已发生=observed, 常驻=resident, 审查原文=json.dumps(active,ensure_ascii=False,sort_keys=True))
 
 
+def monitored_file_items(f, text, monitor):
+    """现行来源和 Git 前像使用相同的切条与编号算法。"""
+    out, occurrence = [], {}
+
+    def add(sec, t, **kw):
+        fp = item_fp(t)
+        key = (sec, fp)
+        occurrence[key] = occurrence.get(key, 0) + 1
+        ident = file_code(f) + '-' + sha_text(sec + '|' + fp + '|' + str(occurrence[key]))[:16]
+        out.append(dict(id=ident, file=f, section=sec, text=t, fp=fp, **kw))
+
+    if f in monitor['markdown'] or f in monitor['节选']:
+        for sec, t in md_units(text):
+            if f in monitor['markdown'] or sec.startswith(tuple(monitor['节选'][f])):
+                add(sec, t)
+    elif f in monitor['json']:
+        for p, v in json_leaves(json.loads(text)):
+            if len(v.strip()) >= 2:
+                add('/' + p.split('/')[1] if p.count('/') else '/', p + '：' + v)
+    elif f in monitor['三表']:
+        for row in json.loads(text)['items']:
+            add(row['id'], json.dumps(row, ensure_ascii=False, sort_keys=True), rowId=row['id'], **table_properties(row))
+    elif f == '发送闸门/追加/已验证有效做法.json':
+        for row in json.loads(text).get('items', []):
+            add(row['id'], json.dumps(row, ensure_ascii=False, sort_keys=True))
+    return out
+
+
 def current_items(refresh=False):
     """按核心规则里的监控清单切出全部条目。每条：id、file、section、text、fp。"""
     global _ITEMS
     if _ITEMS is not None and not refresh:
         return _ITEMS
-    R = rules()
+    monitor = rules()['监控']
     out = []
-
-    occurrence = {}
-
-    def add(f, sec, t, **kw):
-        fp = item_fp(t)
-        key = (f, sec, fp)
-        occurrence[key] = occurrence.get(key, 0) + 1
-        ident = file_code(f) + '-' + sha_text(sec + '|' + fp + '|' + str(occurrence[key]))[:16]
-        out.append(dict(id=ident, file=f, section=sec, text=t, fp=fp, **kw))
-    for f in R['监控']['markdown']:
-        for sec, t in md_units((ROOT / f).read_text(encoding='utf-8-sig')):
-            add(f, sec, t)
-    for f, heads in R['监控']['节选'].items():
-        keep = False
-        for sec, t in md_units((ROOT / f).read_text(encoding='utf-8-sig')):
-            keep = sec.startswith(tuple(heads))
-            if keep:
-                add(f, sec, t)
-    for f in R['监控']['json']:
-        d = json.loads((ROOT / f).read_text(encoding='utf-8-sig'))
-        for p, v in json_leaves(d):
-            if len(v.strip()) >= 2:
-                add(f, '/' + p.split('/')[1] if p.count('/') else '/', p + '：' + v)
-    for f in R['监控']['三表']:
-        d = json.loads((ROOT / f).read_text(encoding='utf-8-sig'))
-        for it in d['items']:
-            t = json.dumps(it, ensure_ascii=False, sort_keys=True)
-            add(f, it['id'], t, rowId=it['id'], **table_properties(it))
-    for it in practices():
-        add('发送闸门/追加/已验证有效做法.json', it['id'], json.dumps(it, ensure_ascii=False, sort_keys=True))
+    for f in [*monitor['markdown'], *monitor['节选'], *monitor['json'], *monitor['三表']]:
+        out.extend(monitored_file_items(f, (ROOT / f).read_text(encoding='utf-8-sig'), monitor))
+    f = '发送闸门/追加/已验证有效做法.json'
+    out.extend(monitored_file_items(f, json.dumps({'items': practices()}), monitor))
     _ITEMS = out
     return out
 
@@ -3717,13 +3788,29 @@ def confirmations():
 def mapping_problems():
     """未确认、指纹变、源已删未清理、落点不合规。"""
     R = rules()
-    conf = confirmations()
+    path = ADD / '对照确认.json'
+    rows = load_json(path, default={'items': []})['items']
+    conf = {r['id']:r for r in rows}
+    saved = head_json(rel(path))
+    if saved is None:
+        # 初次安装前 HEAD 没有对照文件。3979 行来自交接/发送闸门/隔离候选指纹.json 的
+        # 对照确认.json（原文件 SHA256 3e5e7a464fc86d1ed92beae49d418feb2f05ec4a027d1a83555858e88611f60a）。
+        prefix = rows[:3979]
+        saved_rows = []
+        if len(prefix) == 3979 and vsha(prefix) == '92fedead63ea056c6c8babdf1291a9f4488df4ff5f0ffd106a03a266b56de7b0':
+            saved_rows = prefix
+        elif any(isinstance(r.get('冲突处置'), str) for r in prefix):
+            return [('初装历史确认前缀与交接指纹不符', dict(id='对照确认.json', text=''))]
+    else:
+        saved_rows = saved['items']
+    saved_conf = {r['id']:r for r in saved_rows}
     probs = []
     known_checks = set(x['id'] for x in R['机械检查']) | set(q['id'] for q in R['审查项']) | {'流程'}
     known_checks |= set(q['id'] for q in load_json(ADD / '审查项细化.json', default={'items': []})['items'])
     items = current_items(refresh=True)
     ids = set()
     reqs = {r['id']:r for r in append_requirements()}
+    item_index = {i['id']: i for i in items}
     for it in items:
         ids.add(it['id'])
         c = conf.get(it['id'])
@@ -3733,6 +3820,28 @@ def mapping_problems():
         bad = [x for x in c.get('检查', []) if x not in known_checks]
         if not c.get('检查') or c.get('fp') != it['fp'] or (c.get('复核') != '已确认' or not c.get('确认人')):
             probs.append(('条目缺有效复核、内容指纹或检查落点', it))
+        decisions = c.get('冲突处置')
+        fresh = saved_conf.get(it['id']) != c
+        if fresh:
+            candidates = {row['id'] for row in conflict_candidates(it, c.get('检查') or [], confirmed=conf)}
+            if (not isinstance(decisions, dict) or set(decisions) != candidates or
+                    (c.get('file'), c.get('section'), c.get('原文')) != (it['file'], it['section'], it['text'])):
+                probs.append(('本次确认须逐条处置实际候选且绑定当前原文、文件和节', it))
+        if isinstance(decisions, dict):
+            for cid, decision in decisions.items():
+                try:
+                    need(isinstance(decision, dict), '处置格式无效')
+                    if decision.get('处置') == '不冲突':
+                        need(len(decision.get('说明', '').strip()) >= 4 and '修订凭据' not in decision, '理由无效')
+                        if fresh:
+                            need(cid in item_index and not obligation_conflicts(it, item_index[cid]), '同一动作有明确相反要求')
+                        continue
+                    proof = decision.get('修订凭据')
+                    need(decision.get('处置') == '已改成一致' and isinstance(proof, dict), '缺实际修订凭据')
+                    need(validate_resolution(it, cid, decision, item_index, proof.get('基准提交', '')) == proof,
+                         '修订凭据与实物不符')
+                except (GateError, ValueError, TypeError, AttributeError, KeyError) as exc:
+                    probs.append(('冲突处置须重核：' + str(exc), it))
         if bad:
             probs.append(('挂到不存在的检查：' + '、'.join(bad), it))
         if c.get('检查') == ['流程'] and not c.get('理由', '').startswith('非消息层：'):
@@ -3777,9 +3886,9 @@ def pending_requirement_confirmations(day):
             and not requirement_confirmation_valid(req,conf.get(req['id'],{}))]
 
 
-def conflict_candidates(it, proposed_checks=()):
+def conflict_candidates(it, proposed_checks=(), confirmed=None):
     """自动列出可能与它冲突的现有条目：同节、同文件同关键词、挂同一检查。"""
-    conf = confirmations()
+    conf = confirmations() if confirmed is None else confirmed
     mine = set(proposed_checks or (conf.get(it['id']) or {}).get('检查', []))
     words = set(re.findall(r'[一-鿿]{2,4}', it['text'])) - {'这个', '一个', '不是', '可以', '需要', '已经', '时候'}
     out = []
@@ -3799,19 +3908,221 @@ def conflict_candidates(it, proposed_checks=()):
     return out
 
 
-def nearest_old_text(it):
-    conf = load_json(ADD / '对照确认.json', default={'items': []})['items']
-    same = [c for c in conf if c.get('file') == it['file'] and c.get('section') == it['section'] and c.get('原文')]
-    if not same:
-        return ''
-    best = max(same, key=lambda c: len(set(c['原文']) & set(it['text'])))
-    return best['原文']
+def previous_item(it, items):
+    """显示同一节实际替换的前像；不能唯一定位时只显示本条现文。"""
+    import difflib
+    raw = head_bytes(it['file'])
+    if raw is None:
+        return None
+    old = [x for x in monitored_file_items(it['file'], raw.decode('utf-8-sig'), rules()['监控'])
+           if x['section'] == it['section']]
+    new = [x for x in items.values() if (x['file'], x['section']) == (it['file'], it['section'])]
+    edits = difflib.SequenceMatcher(None, [x['id'] for x in old], [x['id'] for x in new], autojunk=False)
+    for tag, a, b, c, d in edits.get_opcodes():
+        if tag == 'replace' and b-a == d-c:
+            for prev, current in zip(old[a:b], new[c:d]):
+                if current['id'] == it['id']:
+                    return prev
+    return None
+
+
+RULE_DATE_PREFIX = re.compile(r'^\s*(?:[-*+]\s+)?(?:执行要求|生效日期|生效|条文日期|修订日期|更新日期|日期|规则)?'
+                              r'[（(【\[:：\s]*(\d{4}[-年]\d{1,2}[-月]\d{1,2})日?[）)】\]：:，,\s]+')
+
+
+def rule_content(item):
+    text = item['text']
+    if item['section'].startswith('/') and text.startswith('/'):
+        _, sep, leaf = text.partition('：')
+        if sep:
+            return leaf
+    return text
+
+
+def obligation_conflicts(left, right):
+    """仅核可逐字对齐的同主体、同动作和相反义务词。"""
+    negative = ('不必须', '不需要', '不应当', '严禁', '禁止', '不得', '不能', '不许', '不用', '不须', '无需',
+                '不应', '务不', '切勿', '勿')
+    positive = ('必须', '务必', '应当', '需要', '须', '应')
+    def normalize(s):
+        return re.sub(r'[\s。.!！]+', '', RULE_DATE_PREFIX.sub('', rule_content(s)))
+    left, right = normalize(left), normalize(right)
+    if left == right:
+        return False
+    first = next((i for i, (a, b) in enumerate(zip(left, right)) if a != b), min(len(left), len(right)))
+    for start in range(max(0, first-3), first+1):
+        for lhs, rhs in ((negative, positive), (positive, negative)):
+            for a in lhs:
+                if left.startswith(a, start) and any(right.startswith(b, start) and
+                        left[start+len(a):] == right[start+len(b):] for b in rhs):
+                    return True
+    return False
+
+
+def conflict_source_date(item, base, raw, skip=()):
+    # 仅识别条款自身日期或结构化生效字段，忽略引用、路径、例题年份和本次改稿时间。
+    content = rule_content(item)
+    prefix = RULE_DATE_PREFIX.match(content)
+    if not prefix and (item.get('rowId') or item['file'].endswith('已验证有效做法.json')):
+        row = json.loads(item['text'])
+        stamps = {row[k] for k in ('条文日期', '生效日期', 'effectiveDate') if isinstance(row.get(k), str)}
+        need(len(stamps) <= 1, '待问用户：条文有多个不同的生效日期')
+        if stamps:
+            prefix = RULE_DATE_PREFIX.fullmatch(stamps.pop() + ' ')
+            need(prefix, '待问用户：结构化条文的生效日期不能判读')
+    if prefix and '条文日期' not in skip:
+        year, month, day = map(int, re.split(r'[-年月]', prefix[1]))
+        try:
+            value = _dt.date(year, month, day)
+        except ValueError as exc:
+            raise GateError('待问用户：条文日期无效') from exc
+        return '条文日期', value.isoformat(), ''
+    matches = [r for r in append_requirements() if r.get('原话') == content]
+    if matches and '用户原话时间' not in skip:
+        need(len(matches) == 1 and matches[0].get('宿主原话号'), '待问用户：原话时间不能唯一定位')
+        instant = _dt.datetime.fromisoformat(matches[0]['时间'])
+        need(instant.tzinfo is not None, '待问用户：原话时间缺时区')
+        return '用户原话时间', instant.isoformat(), matches[0]['宿主原话号']
+    # 文件提交时间可能来自另一条规则；只采该条原行能唯一归属的原提交。
+    need(base and raw, '待问用户：新增优先条文没有明确条文日期或可核回的原话时间')
+    if item['file'].endswith('.json'):
+        # JSON 叶按原指针和取值、表行按行号及整行内容核对；同文件其他数据的修改不重置时间。
+        monitor = rules()['监控']
+        parents = {row[0]: row[1:] for line in git('rev-list', '--parents', base).splitlines()
+                   if (row := line.split())}
+        by_blob = {}
+        def present(rev):
+            entry = git('ls-tree', '-z', rev, '--', item['file'], binary=True)
+            if not entry:
+                return False
+            blob = entry.partition(b'\t')[0].split()[-1].decode('ascii')
+            if blob not in by_blob:
+                text = git('cat-file', 'blob', blob, binary=True).decode('utf-8-sig')
+                source_items = monitored_file_items(item['file'], text, monitor)
+                same = [i for i in source_items if i['section'] == item['section'] and i['fp'] == item['fp']]
+                need(len(same) <= 1, '待问用户：同节 JSON 原条文在历史版本中不唯一')
+                by_blob[blob] = bool(same and same[0]['id'] == item['id'])
+            return by_blob[blob]
+
+        need(base in parents and present(base), '待问用户：JSON 原条文与基准不符')
+        pending, seen, origins = [base], set(), set()
+        while pending:
+            rev = pending.pop()
+            if rev in seen:
+                continue
+            seen.add(rev)
+            if not parents[rev]:
+                header = git('cat-file', '-p', rev).partition('\n\n')[0]
+                need(not re.search(r'^parent ', header, re.M), '待问用户：当前检出缺原始提交历史')
+            preserved = [parent for parent in parents[rev] if present(parent)]
+            if preserved:
+                pending.extend(preserved)
+            else:
+                origins.add(rev)
+        need(len(origins) == 1, '待问用户：JSON 原条文有不同的合并来源')
+        commit = origins.pop()
+        return '原提交时间', git('show', '-s', '--format=%cI', commit).strip(), commit
+    source, lines = raw.splitlines(), item['text'].splitlines()
+    indices = [i for i, line in enumerate(source) if line.strip() == lines[0].strip()
+               and [s.strip() for s in source[i:i + len(lines)]] == [s.strip() for s in lines]]
+    need(len(indices) == 1, '待问用户：原文不能唯一定位到原提交行')
+    first = indices[0] + 1
+    blame = git('blame', '--line-porcelain', '-L', f'{first},{first + len(lines) - 1}', base, '--', item['file'])
+    commits = set(re.findall(r'^([0-9a-f]{40,64}) \d+ \d+(?: \d+)?$', blame, re.M))
+    need(len(commits) == 1, '待问用户：原条文没有唯一可核的原提交时间')
+    commit = commits.pop()
+    return '原提交时间', git('show', '-s', '--format=%cI', commit).strip(), commit
+
+
+def resolution_evidence(subject, candidate, old_id, new_id, base, items):
+    import difflib
+    need(re.fullmatch(r'[0-9a-f]{40,64}', base), '缺可核的原提交')
+    git('merge-base', '--is-ancestor', base, 'HEAD')
+    need(new_id in (subject['id'], candidate['id']) and old_id not in items, '修订的新旧编号与当前条目不符')
+    edited, kept = (subject, candidate) if new_id == subject['id'] else (candidate, subject)
+    monitor = rules()['监控']
+
+    def previous(item):
+        exists = git('ls-tree', '-z', base, '--', item['file'], binary=True)
+        raw = git('show', base + ':' + item['file'], binary=True).decode('utf-8-sig') if exists else ''
+        sect = [i for i in monitored_file_items(item['file'], raw, monitor) if i['section'] == item['section']] if exists else []
+        return raw, sect
+
+    def section(item):
+        return [i for i in items.values() if (i['file'], i['section']) == (item['file'], item['section'])]
+
+    def edits(before, after):
+        return difflib.SequenceMatcher(None, [i['id'] for i in before], [i['id'] for i in after],
+                                       autojunk=False).get_opcodes()
+
+    raw, before = previous(edited)
+    kept_raw, original = previous(kept)
+    existing_winner = any(i['id'] == kept['id'] and i['fp'] == kept['fp'] for i in original)
+    if not existing_winner:
+        # 同一改块可以同时修订旧条、插入新条；不能冒用别条的替换当作“新增”。
+        winner_section = section(kept)
+        insertion = False
+        for tag, a, b, c, d in edits(original, winner_section):
+            block = [i['id'] for i in winner_section[c:d]]
+            if kept['id'] in block and (tag == 'insert' or
+                    (tag == 'replace' and d-c == b-a+1 and new_id in block and
+                     old_id in [i['id'] for i in original[a:b]])):
+                insertion = True
+        need(insertion, '优先条文不是可核的原条文或本批独立新增条文')
+
+    after = [i for i in section(edited) if existing_winner or i['id'] != kept['id']]
+    matched = False
+    for tag, a, b, c, d in edits(before, after):
+        if tag == 'replace' and b-a == d-c:
+            matched |= any(old['id'] == old_id and new['id'] == new_id
+                           for old, new in zip(before[a:b], after[c:d]))
+    need(matched, '旧编号与新编号不是同文件同节按原顺序的一对实际修订')
+    old = next(i for i in before if i['id'] == old_id)
+    need(old['fp'] != edited['fp'], '修订前后指纹相同')
+    need(not obligation_conflicts(edited, kept), '修订后同一主体动作仍有明确相反的要求')
+    skipped, tied = set(), []
+    while True:
+        old_time = conflict_source_date(old, base, raw, skipped)
+        keep_time = conflict_source_date(kept, base if existing_winner else '', kept_raw if existing_winner else '', skipped)
+        sources = {old_time[0], keep_time[0]}
+        if '条文日期' in sources:
+            def comparable(entry):
+                return (_dt.date.fromisoformat(entry[1]) if entry[0] == '条文日期'
+                        else _dt.datetime.fromisoformat(entry[1]).astimezone(BJ).date())
+        else:
+            def comparable(entry):
+                return _dt.datetime.fromisoformat(entry[1])
+        earlier, later = comparable(old_time), comparable(keep_time)
+        if earlier != later:
+            need(earlier < later, '待问用户：须保留有据可核的较新条文，不能反向修订')
+            break
+        tier = next((source for source in ('条文日期', '用户原话时间') if source in sources), None)
+        need(tier, '待问用户：原提交时间仍相同，不能断定哪条优先')
+        tied.append([list(old_time), list(keep_time)])
+        skipped.add(tier)
+
+    def identity(item):
+        return {k:item[k] for k in ('id','file','section','fp')}
+
+    result = dict(基准提交=base, 修改前=identity(old), 修改后=identity(edited), 优先条文=identity(kept),
+                优先条来源='基准原文' if existing_winner else '本批新增', 旧条时间=list(old_time), 优先条时间=list(keep_time))
+    if tied:
+        result['同序依据'] = tied
+    return result
+
+
+def validate_resolution(subject, candidate_id, decision, items, base):
+    need(candidate_id in items and candidate_id != subject['id'], '候选条目已变化，须重新确认')
+    m = re.fullmatch(r'([0-9a-f]{6}-[0-9a-f]{16})\s*(?:→|->)\s*([0-9a-f]{6}-[0-9a-f]{16})[，,]\s*(.+)',
+                     decision.get('说明', ''), flags=re.S)
+    need(m and len(m[3].strip()) >= 4, '已改成一致须写“旧编号→新编号，改后如何一致”')
+    return resolution_evidence(subject, items[candidate_id], m[1], m[2], base, items)
 
 
 def cmd_confirm(a):
     sess_open = any(load_json(f).get('state') == 'open' for f in SESS.glob('第*天.json'))
     need(not sess_open, '课中不能确认对照：先运行“日结开始”，或在维护时确认')
-    items = {x['id']: x for x in current_items()}
+    items = {x['id']: x for x in current_items(refresh=True)}
     rows = load_json(ADD / '对照确认.json', default={'items': []})
     req = next((row for row in append_requirements() if row['id']==a.id),None)
     if req:
@@ -3836,12 +4147,12 @@ def cmd_confirm(a):
         return 0
     need(a.id in items, '没有这个条目：' + a.id)
     it = items[a.id]
-    old = nearest_old_text(it)
+    old = previous_item(it, items)
     print('条目：' + it['file'] + '｜' + it['section'])
-    if old and old != it['text']:
+    if old:
         import difflib
-        print('改动（旧→新）：')
-        for l in difflib.unified_diff(old.split('\n'), it['text'].split('\n'), lineterm='', n=1):
+        print('改动（旧→新）：' + old['id'] + ' → ' + it['id'])
+        for l in difflib.unified_diff(old['text'].split('\n'), it['text'].split('\n'), lineterm='', n=1):
             print('  ' + l)
     else:
         print('原文：' + it['text'][:400])
@@ -3849,9 +4160,11 @@ def cmd_confirm(a):
     need(checks, '须写 --检查（F、Q 编号或“流程”）')
     cands = conflict_candidates(it, checks)
     disp = {}
+    candidate_ids = {c['id'] for c in cands}
     for d in (a.conflicts or []):
         m = re.match(r'^(\S+?)[=:：](不冲突|已改成一致|待问用户)[，,:：]?(.*)$', d)
         need(m, '冲突处置写成“编号=不冲突，理由”或“编号=已改成一致，改了哪里”')
+        need(m[1] in candidate_ids and m[1] not in disp, '冲突处置编号不在候选中或重复：' + m[1])
         disp[m.group(1)] = dict(处置=m.group(2), 说明=m.group(3).strip())
     lack = [c['id'] for c in cands if c['id'] not in disp]
     if lack:
@@ -3860,8 +4173,13 @@ def cmd_confirm(a):
             print('  ' + c['id'] + '｜' + c['file'] + '｜' + c['text'][:80].replace('\n', ' '))
         raise GateError('还有 %d 条候选冲突没处置' % len(lack))
     need(not any(v['处置'] == '待问用户' for v in disp.values()), '有“待问用户”的冲突：先问用户，定了再确认')
-    for v in disp.values():
-        need(len(v['说明']) >= 4, '每条处置须写理由或改了哪里')
+    need(a.by.strip(), '须写确认人')
+    for cid, v in disp.items():
+        if v['处置'] == '已改成一致':
+            v['修订凭据'] = validate_resolution(it, cid, v, items, git('rev-parse','HEAD').strip())
+        else:
+            need(len(v['说明']) >= 4, '每条处置须写理由')
+            need(not obligation_conflicts(it, items[cid]), '同一主体动作有明确相反的要求，不能签不冲突')
     rows['items'].append(dict(id=a.id, file=it['file'], section=it['section'], fp=it['fp'], 原文=it['text'], 检查=checks,
                               理由=a.reason or '', 冲突处置=disp, 确认人=a.by, 时间=now(), 复核='已确认'))
     save_json(ADD / '对照确认.json', rows)
@@ -5488,21 +5806,26 @@ def cmd_new_requirement(a):
 def cmd_practice(a):
     sess_open = any(load_json(f).get('state') == 'open' for f in SESS.glob('第*天.json'))
     need(not sess_open, '课中不追加有效做法：日结开始后再加')
-    ev = a.evidence or []
-    need(ev, '有效做法须引证据：哪一条放行（第N天·第M条）及学生的回应')
-    rows = load_json(ADD / '已验证有效做法.json', default={'items': []})
-    pid = 'PR-%03d' % (len(rows['items']) + 1)
+    need(a.text.strip(), '有效做法须有实际正文')
+    existing = practices()
+    pid = 'PR-%03d' % (len(existing) + 1)
     fake = dict(id=pid, file='发送闸门/追加/已验证有效做法.json', section=pid, text=a.text, fp=item_fp(a.text))
     cands = conflict_candidates(fake)
-    disp = dict(x.split('=', 1) for x in (a.conflicts or []) if '=' in x)
+    disp = {}
+    for value in a.conflicts or []:
+        match = re.fullmatch(r'(\S+?)=(不冲突|已改成一致)[，,:：]\s*(\S.*)', value)
+        need(match and match[1] not in disp, '有效做法冲突处置须逐条写明“编号=不冲突，理由”或“编号=已改成一致，依据”')
+        disp[match[1]] = match[2] + '：' + match[3]
     lack = [c for c in cands if c['id'] not in disp]
     if lack:
         print('候选冲突条目（逐条处置后才收）：')
         for c in lack:
             print('  ' + c['id'] + '｜' + c['text'][:80].replace('\n', ' '))
         return 1
-    rows['items'].append(dict(id=pid, 做法=a.text, 类型=[x for x in (a.types or '').split(',') if x], 证据=ev, 冲突处置=disp, 时间=now()))
-    save_json(ADD / '已验证有效做法.json', rows)
+    row = dict(id=pid, 做法=a.text, 类型=[x for x in (a.types or '').split(',') if x],
+               证据=a.evidence or [], 冲突处置=disp, 时间=now())
+    row['反馈凭据'] = practice_feedback(row, {})
+    save_json(ADD / '已验证有效做法.json', {'items':existing + [row]})
     print('已追加 %s；对应条目须在维护时并入讲课框架。' % pid)
     return 0
 
@@ -5645,6 +5968,7 @@ def cmd_prepare(a):
 
 
 def main(argv=None):
+    global _PRACTICE_CACHE
     ap = argparse.ArgumentParser(prog='发送闸门.py', description='831 发送闸门')
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('开课'); p.add_argument('--原话', dest='words', required=True); p.add_argument('--端', dest='side', required=True)
@@ -5675,7 +5999,7 @@ def main(argv=None):
     p = sub.add_parser('自检'); p.add_argument('--含封存', dest='seal', action='store_true'); p.set_defaults(fn=cmd_selftest)
     p = sub.add_parser('对照表'); p.add_argument('--未确认', dest='unconfirmed', action='store_true'); p.set_defaults(fn=cmd_table)
     p = sub.add_parser('确认对照'); p.add_argument('id'); p.add_argument('--检查', dest='checks'); p.add_argument('--理由', dest='reason')
-    p.add_argument('--冲突处置', dest='conflicts', action='append'); p.add_argument('--确认人', dest='by', required=True)
+    p.add_argument('--冲突处置', dest='conflicts', action='append', help='可重复：候选编号=不冲突，理由 或 候选编号=已改成一致，旧编号→新编号，改后如何一致'); p.add_argument('--确认人', dest='by', required=True)
     p.add_argument('--删除', dest='delete', action='store_true'); p.set_defaults(fn=cmd_confirm)
     p = sub.add_parser('考核锚点'); p.add_argument('--片段', dest='snippet', required=True); p.add_argument('--错处原文', dest='error', default='')
     p.add_argument('--坏', dest='bad', action='store_true'); p.add_argument('--针对条文', dest='target'); p.add_argument('--来源', dest='source')
@@ -5693,6 +6017,7 @@ def main(argv=None):
     p = sub.add_parser('状态'); p.set_defaults(fn=cmd_status)
     p = sub.add_parser('指纹'); p.set_defaults(fn=cmd_fingerprint)
     a = ap.parse_args(argv)
+    previous_practice_cache, _PRACTICE_CACHE = _PRACTICE_CACHE, {}
     try:
         lock_commands = {'备课','开课','取','核','核回投递','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点'}
         if a.cmd in lock_commands:
@@ -5702,6 +6027,8 @@ def main(argv=None):
     except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, subprocess.CalledProcessError) as e:
         print('闸门拒绝：' + str(e))
         return 1
+    finally:
+        _PRACTICE_CACHE = previous_practice_cache
 
 
 if __name__ == '__main__':
