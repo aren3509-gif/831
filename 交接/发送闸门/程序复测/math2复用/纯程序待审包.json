@@ -1,0 +1,96 @@
+{
+  "schema": "831-r13-reviewed-edit-bundle-v1",
+  "actor": "GPT",
+  "baseCommit": "944a50075cacb8e8ffe7579d79c5c4744791c049",
+  "tools": {
+    "r12": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119"
+    },
+    "reference": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    "extractor": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    "continuity": {
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    "phone": {
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    "sync": {
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    },
+    "acceptance": {
+      "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/当前维护验收.py",
+      "sha256": "7e6da1439109f9e728e4d38691ea3dae78116858e90de3fbeae8b48b3809df87"
+    }
+  },
+  "patches": [
+    {
+      "file": ".831-program-front/纯程序R12补丁.json",
+      "sha256": "ba79037532c45be4ef399037978812eb585848b08d09d2cffc46794ed1689fe2"
+    }
+  ],
+  "propagate": [],
+  "admitSpec": {
+    "file": ".831-program-front/仅仓外程序预演admit.json",
+    "sha256": "1084ac9f42eb0ed00875d3c0ee6b01e356769a94e51a4ba65f724e3c47965ef6"
+  },
+  "baseline": {
+    "file": ".831-program-front/已实核改前回放.json",
+    "sha256": "48f24c55a14eb218aeb2c1742681a54cbcd1061c09fd3b44c4a97e83d32c663e"
+  },
+  "numericReview": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/数值审单.json",
+    "sha256": "72c07cf5fd307d4ebfaa2fe641a5e0d822dec0b81ee3fe902bd8250c07c68b80"
+  },
+  "slashReview": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/非除法逐项审查.json",
+    "sha256": "b97c01c33a6247f275c8d4bb5bb1ed717d7eadb3d9b73d4e84addd2bd37709b5"
+  },
+  "publishPaths": [
+    "831-base-manifest.json",
+    "831_mobile.py",
+    "协作同步.py",
+    "发送闸门.py",
+    "发送闸门/历史纠正.py",
+    "发送闸门/完整正文排版.py",
+    "发送闸门/放行证据.py",
+    "发送闸门/日计划组装.py",
+    "发送闸门/普通日续时宿主接线.py",
+    "发送闸门/经济学核验.py",
+    "发送闸门/逐日备课.py",
+    "开课简报.py",
+    "手机删除记录.json",
+    "方案/会话交接/20261121-模型政策v2/核验模型策略接续.py",
+    "方案/系统维护/20261121-发送闸门/隔离维护工具前批/学生显示附件/一键改稿.py",
+    "方案/课堂执行/R5当前升级准入.json",
+    "方案/课堂执行/核验R12当前接续.py"
+  ],
+  "preconditions": {
+    "831-base-manifest.json": "308413e69df7c4e9a4a86ddc6db60710acf455820ad9c25e625c590d98b9b517",
+    "831_mobile.py": "53968175fdb0830f5784f4ea6c57e14513b2c0268d9cbbb5ce04d332061c19cc",
+    "协作同步.py": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3",
+    "发送闸门.py": null,
+    "发送闸门/历史纠正.py": null,
+    "发送闸门/完整正文排版.py": null,
+    "发送闸门/放行证据.py": null,
+    "发送闸门/日计划组装.py": null,
+    "发送闸门/普通日续时宿主接线.py": null,
+    "发送闸门/经济学核验.py": null,
+    "发送闸门/逐日备课.py": null,
+    "开课简报.py": "b1eeac560cde0299173de34a4eb55883d5eeb98ccc3ece9c09b9455353a6b907",
+    "手机删除记录.json": "a390d79bccdbc900c09b33fda5329c31beb34df59dc3370af761859d82e12d30",
+    "方案/会话交接/20261121-模型政策v2/核验模型策略接续.py": null,
+    "方案/系统维护/20261121-发送闸门/隔离维护工具前批/学生显示附件/一键改稿.py": null,
+    "方案/课堂执行/R5当前升级准入.json": "eb8a02bf86c882f1e77fbba85490b278d14e77b84e7aeb10ab82ce36946586e7",
+    "方案/课堂执行/核验R12当前接续.py": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+  }
+}
