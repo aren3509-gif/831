@@ -15,6 +15,16 @@ def _field(row, start, end):
             'valueSHA256': row['valueSHA256'], 'start': start, 'end': end}
 
 
+def feedback_kind(field, gate):
+    if gate.teaching_summary_start(field['text']) is not None:
+        return '小结'
+    path = [part.lower() for part in field['pointer'].split('/')]
+    lines = field['text'].strip().splitlines()
+    title = lines[0].strip(' #*：:') if lines else ''
+    return ('同型框架' if any(p in ('framework', 'afterfeedbackframework') for p in path)
+            or title.startswith('同型框架') else '小结')
+
+
 def build_day(root, day, gate=None):
     """返回有序 items 和 excluded，文稿与引用不写入磁盘。每个字段区间含起点、不含终点。"""
     root = Path(root).resolve()
@@ -80,24 +90,26 @@ def build_day(root, day, gate=None):
             i = 0
             while i < len(fields):
                 f = fields[i]
-                if f['channel'] == 'after-feedback' and '/framework/' in f['pointer']:
-                    family = f['pointer'].split('/framework/')[0]+'/framework/'
+                if m['contentType'] == 'answer' and f['channel'] == 'after-feedback':
+                    kind = feedback_kind(f, gate)
                     stop = i+1
-                    while stop < len(fields) and fields[stop]['file'] == f['file'] and fields[stop]['channel'] == 'after-feedback' and fields[stop]['pointer'].startswith(family):
+                    while (stop < len(fields) and fields[stop]['channel'] == 'after-feedback'
+                           and feedback_kind(fields[stop], gate) == kind):
                         stop += 1
                     if stop > i+1:
                         group=fields[i:stop]
-                        add(sid,mid,'小结',source+f'字段 {i+1}-{stop}',
+                        add(sid,mid,kind,source+f'字段 {i+1}-{stop}',
                             '\n\n'.join(v['text'] for v in group), [_field(v,0,len(v['text'])) for v in group])
                         i=stop
                         continue
                 pieces = gate.blocks(f['text'])
                 if ''.join(pieces) != f['text']:
                     raise ValueError(mid+'：结构块未覆盖整个原字段')
-                kind = '讲解' if m['contentType'] == 'teaching' else ('小结' if f['channel'] == 'after-feedback' else '规范答卷')
+                kind = '讲解' if m['contentType'] == 'teaching' else (
+                    feedback_kind(f, gate) if f['channel'] == 'after-feedback' else '规范答卷')
                 summary_start = gate.teaching_summary_start(f['text']) if kind == '讲解' else None
                 message_limit = len(pieces) if summary_start is None else summary_start
-                per_message = len(pieces) if kind == '小结' else 2
+                per_message = len(pieces) if kind in ('小结', '同型框架') else 2
                 offset = 0
                 for start in range(0,message_limit,per_message):
                     stop = min(start+per_message,message_limit)
