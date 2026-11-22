@@ -150,6 +150,18 @@ def rule_check():
     return status, lines
 
 
+def rule_status_lines():
+    status, changed = rule_check()
+    lines = status.splitlines()
+    if changed:
+        lines.append('以下规则文件**开讲前必须读**；读完运行 python3 -B 开课简报.py --记录已读 "读了什么"（只记本会话）：')
+        lines.extend(changed)
+    else:
+        lines.append('监控的规则文件均为摘要已覆盖的版本。仍须按第七节在用到时读对应原文。')
+    lines.append('全新会话（不是两个固定上课会话之间的切换）不享受免读：先完整读所有监控规则文件、当天全部材料原文，再开课。用户要求“把系统全部读一遍”；按文件清单逐份读完，长文件分段读取并记录断点，全部读完后开课。')
+    return lines
+
+
 def stage_seq(stages):
     out = []
     for s in stages:
@@ -285,11 +297,15 @@ def gate_handover(root):
         for i, line in enumerate(lines):
             if not re.fullmatch(r'## 交接(?:[（(].+[）)])?\s*', line):
                 continue
-            end = next((j for j in range(i + 1, len(lines)) if re.match(r'^#{1,2}\s', lines[j])), len(lines))
+            analysis_section = '教师分析' in line
+            end = len(lines) if analysis_section else next(
+                (j for j in range(i + 1, len(lines)) if re.match(r'^#{1,2}\s', lines[j])), len(lines))
             body = '\n'.join(lines[i + 1:end]).strip()
             if not body:
                 raise ValueError(f'闸门日报缺少交接正文：{path.name} {line}')
             sections.append(line + '\n' + body)
+            if analysis_section:
+                break
         if not sections:
             raise ValueError(f'最新闸门日报没有交接节：{path.name}')
         out = ['- 最新闸门日报：' + path.relative_to(root).as_posix(), *sections]
@@ -310,6 +326,37 @@ def gate_handover(root):
             raise ValueError('追加有效做法缺正文或放行证据')
         out.append(f"  - {row['做法']}（证据：{json.dumps(row['证据'], ensure_ascii=False)}）")
     return out
+
+
+def value_line(label, value, limit=400):
+    text = json.dumps(value, ensure_ascii=False) if value else ''
+    return f"- {label}：{(text[:limit] + ('…' if len(text) > limit else '')) if value else '无'}"
+
+
+def restart_point_lines(state, pending):
+    if state.get('day') != 1 or not pending:
+        return []
+    if (state.get('occupiedClock') or {}).get('continuationSession'):
+        sent = dict.fromkeys(row['stageId'] for row in state.get('day1RestartReviewDeliveries', [])
+                             if row.get('day') == 1 and row.get('stageId'))
+        return ['- 下一起点：**第1天重启已开始**。按实际发送、各稿补核和当前只读回执核对下一段。',
+                f"- 已登记的第1天复习发送：{'、'.join(sent) or '无'}。"]
+    names = supplemental_check_names(pending)
+    return ['- 下一起点：**第1天重启：从开场白开始，按重启教稿完整重教**；' +
+            ('冻结原稿（' + '、'.join(names) + '）在各自讲解之后的核答位置补核答，只核原稿、不要求重抄；' if names else '') +
+            '顺序与操作见《方案/带学规则.md》“第1天重启”一节及第三节第20条。']
+
+
+def plan_resume_line(day, resume):
+    if resume:
+        return f"- 第{day}天计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。"
+    return f'- 第{day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。'
+
+
+def report_footer(code, timestamp):
+    return (f'简报标识：{code}（生成于 {timestamp} 北京时间；只标识本次简报内容，不证明已读或已获准入）\n'
+            '向用户报告：版本、正式状态与日号、真实恢复点、需读的规则改动（如有）、简报标识。'
+            '用户已下达开课口令时，按闸门前检、原可信事务和后检接续；全部通过才允许教学。\n')
 
 
 def build():
@@ -347,8 +394,7 @@ def build():
             out.append(f'- **课堂准入模块加载失败：{str(exc)[:200]}。先诊断，不要开讲或发材料。**')
 
         def show(label, value, limit=400):
-            text = json.dumps(value, ensure_ascii=False) if value else ''
-            out.append(f"- {label}：{(text[:limit] + ('…' if len(text) > limit else '')) if value else '无'}")
+            out.append(value_line(label, value, limit))
         out.append('- 活跃事务（运行账直读）：')
         show('  补救执行中', state.get('recoveryActiveExecution'))
         show('  条件深化执行中', state.get('extensionActiveExecution'))
@@ -381,16 +427,7 @@ def build():
                 out.append(f"- 当前只读回执：状态 {rec.get('status')}｜当前阶段 {rec.get('currentStageId')}")
                 out += pending_lines('当前回执未完清单', pending)
                 show('条件深化待完成（回执）', rec.get('conditionalDepthPending'), 800)
-                if day == 1 and pending and clock.get('continuationSession'):
-                    out.append('- 下一起点：**第1天重启已开始**。按实际发送、各稿补核和当前只读回执核对下一段。')
-                    sent = dict.fromkeys(row['stageId'] for row in state.get('day1RestartReviewDeliveries', [])
-                                         if row.get('day') == 1 and row.get('stageId'))
-                    out.append(f"- 已登记的第1天复习发送：{'、'.join(sent) or '无'}。")
-                elif day == 1 and pending:
-                    names = supplemental_check_names(pending)
-                    out.append('- 下一起点：**第1天重启：从开场白开始，按重启教稿完整重教**；' +
-                               ('冻结原稿（' + '、'.join(names) + '）在各自讲解之后的核答位置补核答，只核原稿、不要求重抄；' if names else '') +
-                               '顺序与操作见《方案/带学规则.md》“第1天重启”一节及第三节第20条。')
+                out.extend(restart_point_lines(state, pending))
             except Exception as exc:
                 out.append(f'- **当前回执读取失败：{str(exc)[:200]}。历史封存快照不能代替当前状态；先诊断，不开讲、不换日。**')
         att = {k: v for k, v in (state.get('activeAttempts') or {}).items()
@@ -398,14 +435,12 @@ def build():
         frz = state.get('frozenDrafts') or {}
         out.append(f"- 进行中的尝试：{('、'.join(list(att)[:8]) or '无')}")
         out.append(f"- 已冻结稿：{len(frz)} 份{('（最近：' + '、'.join(list(frz)[-5:]) + '）') if frz else ''}；已完成阶段 {len(done)} 段")
-        if seal_verified and current_verified and not pending and not historical_pending and day < 30:
+        if (seal_verified and current_verified and not clock.get('openContinuation') and not pending
+                and (day != 1 or not historical_pending) and gate.recovery.day_number(day + 1)):
             plan_day = day + 1
         total, plan_lines, resume = day_plan(plan_day, done, report_progress=plan_day != 1)
         if plan_day != 1:
-            if resume:
-                out.append(f"- 第{plan_day}天计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。")
-            else:
-                out.append(f'- 第{plan_day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。')
+            out.append(plan_resume_line(plan_day, resume))
         cp = json.dumps(state.get('checkpoint'), ensure_ascii=False)
         out.append(f"- 运行账 checkpoint 历史定位原文（不代替上述按真实阶段计算的恢复点）：{cp[:1200]}{'…（截断，需要时读运行账）' if len(cp) > 1200 else ''}")
     else:
@@ -415,16 +450,8 @@ def build():
         out.append(f"- 课前试课停点（仅用于用户说“恢复试课”）：{ov.get('case')}｜待答：{ov.get('pendingOutput')}｜已收作答：{ov.get('learnerResponseReceived')}")
     out.extend(gate_handover(ROOT))
 
-    status, need = rule_check()
     out.append('\n## 二、规则变化检查')
-    out.append(status)
-    if need:
-        out.append('以下规则文件**开讲前必须读**；读完运行 python3 -B 开课简报.py --记录已读 "读了什么"（只记本会话）：')
-        out += need
-    else:
-        out.append('监控的规则文件均为摘要已覆盖的版本。仍须按第七节在用到时读对应原文。')
-
-    out.append('全新会话（不是两个固定上课会话之间的切换）不享受免读：先完整读所有监控规则文件、当天全部材料原文，再开课。用户要求“把系统全部读一遍”；按文件清单逐份读完，长文件分段读取并记录断点，全部读完后开课。')
+    out.extend(rule_status_lines())
 
     out.append('\n## 三、必守规则摘要（每条注明原文出处，冲突以原文为准）')
     out.append(DIGEST)
@@ -464,9 +491,7 @@ def build():
     text = '\n'.join(out) + '\n'
     code = sha_bytes(text.encode())[:8]
     bj = datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M')
-    text += (f'\n## 八、接手报告（必须照做）\n简报标识：{code}（生成于 {bj} 北京时间；只标识本次简报内容，不证明已读或已获准入）\n'
-             '向用户报告：版本、正式状态与日号、真实恢复点、需读的规则改动（如有）、简报标识。'
-             '用户已下达开课口令时，按闸门前检、原可信事务和后检接续；全部通过才允许教学。\n')
+    text += '\n## 八、接手报告（必须照做）\n' + report_footer(code, bj)
     return text
 
 

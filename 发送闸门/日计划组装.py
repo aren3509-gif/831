@@ -91,15 +91,14 @@ def reconcile_directory(gate, day, plan, quiet):
         return 0
     ident = uuid.uuid4().hex
     temp = base / ('.备课-' + ident)
-    # 只有被改变的稿件和审单停止沿用。其余文件保留原字节。
+    # 变稿撤下生效清单。保留全部原审单，重封时按稿件哈希选择新签。
     archive = admin / ident
     try:
         temp.mkdir()
-        invalid_stems = {Path(k).stem for k in affected}
         for p in folder.glob('*'):
             if p.name in old or p.name == manifest_name:
                 continue
-            if affected and (p.name == '封存清单.json' or p.name.split('.审查-', 1)[0] in invalid_stems):
+            if affected and p.name == '封存清单.json':
                 continue
             shutil.copy2(p, temp/p.name)
         for name, raw in desired.items():

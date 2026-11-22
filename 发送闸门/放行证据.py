@@ -263,7 +263,13 @@ def lock_transition(previous,current):
         return False
     holder=previous.get('holder')
     if kind=='release':
-        return holder==actor and set(current)=={'holder','history','since','sessionHash'} and all(current.get(k) is None for k in ('holder','since','sessionHash'))
+        if holder!=actor or any(current.get(k) is not None for k in ('holder','since','sessionHash')):
+            return False
+        fields={'holder','history','since'}
+        if set(current)==fields | {'releasedBy','releasedAt'}:
+            # 协作同步 save --release 写入的既有记录格式。
+            return current['releasedBy']==actor and current['releasedAt']==at
+        return set(current)==fields | {'sessionHash'}
     if kind not in ('takeover','claim') or (kind=='claim')!=(holder is None) or last.get('previousHolder')!=holder:
         return False
     if kind=='takeover' and not (isinstance(last.get('reason'),str) and last['reason'].strip()):
