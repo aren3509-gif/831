@@ -1507,8 +1507,11 @@ def pending_feedback_problems(reg, rt, sess, typ):
         return []
     attempts = rt.get('activeAttempts') or {}
     stages = {stage for record in sess['releases'] for stage in question_release_stages(record, reg)}
-    current = {ident for ident in submission_index(rt, include_history=False)
-               if ident[3] in stages and attempts.get(ident[3], {}).get('attemptId') == ident[2]}
+    drafts = {}
+    submission_index(rt, include_history=False, drafts=drafts)
+    current = {ident for ident, draft in drafts.items()
+               if ident[3] in stages and attempts.get(ident[3], {}).get('attemptId') == ident[2]
+               and draft.get('submittedAsFinal') is True and (draft.get('intentReview') or {}).get('intent') == 'final'}
     if not current and not any((row.get('收稿凭据') or {}).get('intent') == 'final' for row in sess['releases']):
         return []
     unfrozen = {}
@@ -2322,7 +2325,8 @@ def confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, eve
                     payloadSHA256=original['投递SHA256'], releaseCommit=commit, remoteRef=evidence.BRANCH)
     result = native_ok(side, 'lookup-release', identity)
     expected = earlier_receipts[number - 1]
-    receipt = result.get('receipt') or {}
+    receipt = result.get('receipt')
+    need(isinstance(receipt, dict), '原核答投递查询缺少原回执')
     # 接管回执还包含接管时刻/截图见证，比较原生投递本身的身份与实收纪录。
     same = receipt == expected
     if expected.get('recoveredAt'):
@@ -2392,6 +2396,9 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
     else:
         need(typ != '收口' or sess.get('state') == '日结中', '收口须先进入本次日结')
+        if typ == '接手题':
+            need(not any(r.get('接手题绑定') and stage in question_release_stages(r, reg) for r in sess['releases']),
+                 '本接手题已随同一讲解正文投递，不再另发同题')
         if extra.get('接手题绑定'):
             question_release_stages(dict(extra, 类型=typ, 阶段=stage, day=sess['day'], 草稿=draft_rel,
                                          草稿SHA256=draft_sha, 正文SHA256=sha_text(body)), reg)
