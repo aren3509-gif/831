@@ -452,7 +452,13 @@ def check_opening(text, day, R):
             extra = [l for l in lines[lines.index(first) + 1:pos[0]] if l.strip()]
             if extra:
                 hits.append(hit('F15', '首行与第一块之间不许有其他内容', extra[0][:30]))
-            main = '\n'.join(lines[pos[1]:pos[2]])
+            tasks = [line.strip().lstrip('- ').strip() for line in lines[pos[0]+1:pos[1]]]
+            if not any(tasks):
+                hits.append(hit('F15', '“今天要拿下的考试任务”缺实际任务'))
+            main = '\n'.join(lines[pos[1]+1:pos[2]])
+            reasons = main.partition('所以今天按这个顺序学：')[0].strip()
+            if not reasons:
+                hits.append(hit('F15', '倒推主线只有学习顺序，缺从考试输出倒推的依据'))
             if not re.search(r'所以今天按这个顺序学：①', main):
                 hits.append(hit('F15', '主线末尾须写“所以今天按这个顺序学：①……”'))
             why = [l for l in lines[pos[2] + 1:pos[3]] if l.strip()]
@@ -463,7 +469,10 @@ def check_opening(text, day, R):
                     hits.append(hit('F15', '“每部分为什么学”每条以“- ①”这类编号开头', l[:30]))
                 if not re.search(r'学完能在.{1,60}?交出', l):
                     hits.append(hit('F15', '每条须写到“学完能在……交出……”', l[:40]))
-            tail = '\n'.join(lines[pos[3]:])
+            tail = '\n'.join(lines[pos[3]+1:])
+            deliverables = tail.partition('计划时长：')[0].strip()
+            if not deliverables.strip('- \t\r\n'):
+                hits.append(hit('F15', '“今天要交的东西”缺实际交付内容'))
             if not re.search(r'计划时长：约\s*\d+\s*分钟', tail):
                 hits.append(hit('F15', '缺“计划时长：约××分钟”'))
     opening_prose=prose(text)
