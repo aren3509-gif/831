@@ -477,7 +477,7 @@ def check_opening(text, day, R):
 
 def check_lecture_head(text, R):
     """F16：段首三句。"""
-    secs = sections(text)
+    secs = sections(prose(text))
     if not secs or secs[0][0] != '段首':
         return [hit('F16', '缺段首：第一个三级标题之前须有标题、用途句、承上句')]
     head = secs[0][2]
@@ -495,6 +495,61 @@ def check_lecture_head(text, R):
     if not re.search(R['承上正则'], body):
         hits.append(hit('F16', '缺承上句（第一段写“从头讲起”，其余写明用到前面哪个结论）', body[:30]))
     return hits
+
+
+_FIGURE_ONLY_LINE = re.compile(
+    r'(?:(?:本段|本条|本节|本题|整段|全部|完整|具体|详细|课上|以上|以下)?'
+    r'(?:讲解|正文|文字|内容|过程|步骤|段首|段尾|小结|示意|配图)?(?:都|均|请|先|再|另)?'
+    r'(?:(?:参看|参见|详见|看|见|在)(?:下方|上方|下面|上面|附|下|上|此)?(?:配图|图片|图示|图)(?:中|里)?'
+    r'|如下(?:图)?(?:所示)?|(?:配图|图片|图示|图例)))[。！：:，、\s]*'
+)
+
+
+def written_teaching(text):
+    """计可见正文，标题、图注替代文字、公式和只引向图片的句子不充当讲解。"""
+    visible = re.sub(r'(?m)^\S[^\n]*\n[=-]{2,}[ \t]*$', '', prose(text))
+    for line in visible.splitlines():
+        line = line.strip()
+        if re.match(r'^#{1,6}\s', line) or re.fullmatch(r'【[^】]+】', line):
+            continue
+        legacy = re.fullmatch(r'\*\*([^*]+)\*\*', line)
+        if legacy and section_name(legacy[1]) != '其他':
+            continue
+        line = re.sub(r'^(?:[-+>]|[0-9]+[.、)]|[①-⑳])\s*', '', line).replace('**', '').strip()
+        for sentence in re.split(r'[。！？；，、]', line):
+            if not _FIGURE_ONLY_LINE.fullmatch(sentence.strip()) and len(re.findall(r'[\u3400-\u9fff]', sentence)) >= 2:
+                return True
+    return False
+
+
+def registered_companion_figure(text, typ, reg, material, source):
+    """给出可单取的原始示意图块所对应的已登记教稿字段。"""
+    if typ not in ('讲解', '补救') or not material or material.get('contentType') != 'teaching':
+        return None
+    part = re.fullmatch(r'(材料 (\S+)｜字段 \d+)｜块 (\d+)-\d+', source)
+    if not part or part[2] != material['materialId'] or int(part[3]) < 2 or maths(text):
+        return None
+    visible = re.sub(r'(?m)^### (?:配图|图示|图例)[ \t]*$', '', prose(text))
+    if any(line.strip() and not _FIGURE_ONLY_LINE.fullmatch(line.strip()) for line in visible.splitlines()):
+        return None
+    paths = {path for _, path, _ in images(text)}
+    registered = {f.get('path') or f.get('file') for f in figure_instructions(material)
+                  if f.get('releaseStageId', material['stageId']) == material['stageId']
+                  and f.get('teacherOnly') is not True and not str(f.get('audience', '')).startswith('teacher')
+                  and f.get('sendToStudent') is not False}
+    if not paths or not paths <= registered or project_source(source, reg)[0] != text:
+        return None
+    earlier = part[1] + '｜块 1-' + str(int(part[3]) - 1)
+    return part[1] if written_teaching(project_source(earlier, reg)[0]) else None
+
+
+def check_written_teaching(text, typ, reg, material, source):
+    if typ not in (*LECTURE_TYPES, '小结'):
+        return []
+    if not written_teaching(text) and not registered_companion_figure(text, typ, reg, material, source):
+        return [hit('F16', '讲课和小结须有可独立阅读的文字正文，标题、看图提示和图片不能代替正文')]
+    return [hit('F16', role + '须有可独立阅读的文字正文') for role, part in review_sections(prose(text))
+            if role in ('小结', '段尾') and not written_teaching(part)]
 
 
 def check_answer_sheet(text, R):
@@ -1572,6 +1627,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
         hits += check_opening(body, day, R)
     if first_block and (typ in ('讲解', '重讲', '专练') or (typ == '补救' and body.lstrip().startswith('## '))):
         hits += check_lecture_head(body, R)
+    hits += check_written_teaching(body, typ, reg, m, source)
     if typ in ('规范答卷', '核答材料', '小结', '讲解'):
         hits += check_answer_sheet(body, R)
     if typ == '纯判定':
@@ -2410,6 +2466,11 @@ def cmd_take(a):
     originals = original_sentences(reg, m) if m and it['类型'] == '净题' else set()
     bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', answering_now(rt, sess), originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'])
     hits += bh
+    if not bh and it['类型'] in ('讲解', '补救') and not written_teaching(body):
+        field = registered_companion_figure(body, it['类型'], reg, m, it['来源'])
+        if field and not any(row.get('阶段') == it['阶段'] and row.get('来源', '').startswith(field + '｜块 1-')
+                             for row in sess['releases']):
+            hits.append(hit('F16', '单发配图前须已放行同目标的讲解正文'))
     it = recover_original_packets(it)
     hits.extend(hit('F26', why) for why in seal_storage_problems(it))
     hits.extend(hit('F26', why) for why in retained_review_issues(it.get('历史审单', [])))
