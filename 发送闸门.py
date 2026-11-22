@@ -430,6 +430,48 @@ def check_images(text, figs, kind):
     return hits
 
 
+def opening_question_scope(reg, day):
+    """区分本日准许预告的原材料与须等到独写阶段才可发的原文。仅供后台核查。"""
+    stages = {s['stageId']: s for s in day_stages(reg, day)}
+    originals = {r['originalFirst']['writeStageId'] for r in reg.get('scopeRoutes', [])
+                 if (r.get('originalFirst') or {}).get('writeStageId') in stages}
+    previews, protected = [], []
+    cache, hashes = {}, {}
+    for material in reg['materials']:
+        stage = stages.get(material['stageId'])
+        if not stage or material.get('audience') != 'student':
+            continue
+        preview = stage.get('kind') == 'preview'
+        if not preview and (material['stageId'] not in originals or material.get('contentType') != 'netQuestion'):
+            continue
+        fields, issues = material_fields(material, cache, hashes)
+        need(not issues, '开场题源字段不能核回：' + '；'.join(issues))
+        refs = [r for r in material.get('sourceRefs', []) if r.get('file') in hashes]
+        need(refs and all(hashes[r['file']] == r.get('sha256') and
+                          vsha(at_pointer(cache[r['file']], r['jsonPointer'])) == r.get('valueSHA256')
+                          for r in refs), '开场预告或独写原题与本日登记指纹不一致：' + material['materialId'])
+        for f in fields:
+            if f['channel'] == 'primary':
+                (previews if preview else protected).append(dict(阶段=material['stageId'], 材料=material['materialId'],
+                    文件=f['file'], 字段=f['pointer'], SHA256=f['valueSHA256'], 原文=f['text']))
+    return dict(准许预告=previews, 独写时才给=protected)
+
+
+def opening_preview_problems(text, scope):
+    allowed = {key for row in scope['准许预告'] for _, key in flat_units(row['原文'])}
+    visible = canon(text)
+    for row in scope['独写时才给']:
+        for original, key in flat_units(row['原文']):
+            if len(key) >= 12 and key not in allowed and key in visible:
+                return [hit('F15', '开场提前给出了本日独写题的原文', row['材料'])]
+    # 明示独立题条件或解法时直接拦；隐晦改述由独审对照原预告及原题判定。
+    detail = re.search(r'(?:独立(?:真题|题)|独写题|本次真题)(?:中|里)?(?:给(?:定|出)?(?:每|两|三|一个|效用|价格|收入)|'
+                       r'(?:的)?(?:已知条件|效用函数|具体条件|解法|参考答案)(?:是|为|如下|[：:]))', prose(text))
+    if detail:
+        return [hit('F15', '开场披露了独立题的条件或解法', detail[0])]
+    return []
+
+
 def check_opening(text, day, R):
     """F15：附录E四块。"""
     hits = []
@@ -1783,6 +1825,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
     hits += check_images(body, figs, typ)
     if typ == '开场':
         hits += check_opening(body, day, R)
+        hits += opening_preview_problems(body, opening_question_scope(reg, day))
     if first_block and (typ in ('讲解', '重讲', '专练') or (typ == '补救' and body.lstrip().startswith('## '))):
         hits += check_lecture_head(body, R)
     hits += check_written_teaching(body, typ, reg, m, source)
@@ -4577,6 +4620,9 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
                   学生原答=h.get('学生原答', ''), 逐项=qs, 逐处=checkpoints(body, R),
                   考核=[dict(id=c, 片段=pool[c]['片段']) for c in canaries], 考核池长度=pool_len, 考核池前缀SHA256=evidence.digest(list(pool.values())[:pool_len]),
                   公共条文目录=public_rule_catalog(R),作答要求=R['审查作答要求'], 规则版本=rules_version(R))
+    if typ == '开场':
+        packet_day = int(day_match[1]) if p.parent.parent == PREP else int(h.get('天', '1'))
+        packet['开场预告与独写边界'] = opening_question_scope(registry(), packet_day)
     if HANDOFF_JOIN in h.get('来源',''):
         prompt, _, _, question = project_source(h['来源'].split(HANDOFF_JOIN)[1],registry())
         packet['接手题绑定'] = [handoff_binding(question,prompt)]
