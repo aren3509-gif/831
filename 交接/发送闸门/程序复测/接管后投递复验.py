@@ -15,9 +15,19 @@ with tempfile.TemporaryDirectory(prefix='831-takeover-receipt-',dir='/tmp') as t
     def adapter(side,op,payload,field='verified'):
         if op=='reserve-release':
             reserved.append(copy.deepcopy(payload['previousDelivery']))
-            return dict(reservationId='reserve-'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),noUnapprovedEvents=True,
-                studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True,
-                **test_clock_receipt(payload))
+            proof = dict(reservationId='reserve-'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),noUnapprovedEvents=True,
+                         studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True,
+                         **test_clock_receipt(payload))
+            if identity := payload.get('previousImageExpectation'):
+                with contextlib.closing(sqlite3.connect(db.as_uri()+'?mode=ro', uri=True)) as cn:
+                    stored = cn.execute('SELECT event,ack FROM receipts WHERE key=?', (identity['key'],)).fetchone()
+                event, ack = map(json.loads, stored)
+                assert identity == dict(key=event['key'], messageId=ack['messageId'],
+                                        payloadSHA256=ack['payloadSHA256'], eventSHA256=g.evidence.digest(event))
+                attachments = ack['displayedAttachments']
+                assert all(g.sha_file(g.ROOT/item['path']) == item['sha256'] for item in attachments)
+                proof['previousImageReadback'] = dict(identity=identity, readOnly=True, displayedAttachments=attachments)
+            return proof
         if op=='verify-takeover-delivery':
             event=payload['event']
             with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as cn:

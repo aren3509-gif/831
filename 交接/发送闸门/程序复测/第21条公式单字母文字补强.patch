@@ -1,0 +1,11 @@
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -397,7 +397,7 @@
+         if masked[start:end] != text[start:end] or (originals and in_original(text[start:end], originals)):
+             continue
+         for word in re.findall(r'[A-Za-z]+', unicodedata.normalize('NFKC', rendered)):
+-            if len(word) > 1 and word not in R['英文白名单']:
++            if word not in R['英文白名单']:
+                 hits.append(hit('F09', '公式文字含英文：' + word, excerpt(text, start)))
+     return hits
+ 

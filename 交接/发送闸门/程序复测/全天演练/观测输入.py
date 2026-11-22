@@ -4,11 +4,12 @@ from datetime import datetime, timezone
 import json
 
 from 受控收件 import connection
-from 隔离 import RUNTIME,encoded,need,read,sha,sha_file
+from 隔离 import RUNTIME,encoded,git,need,read,sha,sha_file
 from 闸门启动 import module
 
 REGISTRY='方案/课堂执行/已审课堂活动登记R5.json'
 CONFIG='方案/30天任务配置.json'
+APPROVAL='方案/课堂执行/R5当前升级准入.json'
 PHASES={'授课':'work','作答':'work','交流':'work','核答':'work','短休':'rest','等待':'model-wait'}
 LEAVE='[测试]我现在离开课堂办理无关事务'
 RETURN='[测试]我已返回课堂'
@@ -41,6 +42,39 @@ def boundary(con, root, day, source):
                 messageType=sess['releases'][n-1]['类型'])
 
 
+def by_original_hash(root,name,expected,current):
+    if sha(current)==expected:
+        return current
+    for commit in git(root,'log','--format=%H','--',name).splitlines():
+        content=git(root,'show',commit+':'+name,check=False,bytes_out=True)
+        if content and sha(content)==expected:
+            return content
+    raise ValueError('无法从本检出回读原已登记字节：'+name)
+
+
+def observed_schedule(config_bytes,reg,approved,approved_registry_bytes,original_config_bytes):
+    config_sha=sha(config_bytes)
+    need(approved.get(CONFIG)==config_sha==reg['sourceConfigSHA256'] and
+         approved.get(REGISTRY)==sha(approved_registry_bytes),'原准入、登记与现行排程未绑定相同来源')
+    days=json.loads(config_bytes)['days']
+    old=json.loads(original_config_bytes)['days']
+    day_numbers=[d['day'] for d in days]
+    need(old and days[:len(old)]==old and day_numbers==list(range(1,len(days)+1)) and
+         all(type(n) is int for n in day_numbers),'原封存排程序列有截断、改写或日号不连续')
+    total=sum(d['capacityMinutes'] for d in days)
+    activities=[(d['day'],a['id'],a['minutes']) for d in days for a in d['activities']]
+    need(all(d['capacityMinutes']==300 and abs(sum(d[k] for k in ('fixedMinutes','openingMinutes',
+         'necessaryRestMinutes','repairReserveMinutes','otherFlexMinutes'))-d['capacityMinutes'])<1e-5
+         for d in days),'各日占用额度与分项预算不同')
+    for registry in (reg,json.loads(approved_registry_bytes)):
+        need(registry['sourceConfigSHA256']==config_sha and registry['budget']['totalOccupied']==total and
+             [(a['day'],a['activityId'],a['minutes']) for a in registry['activities']]==activities and
+             {a['day'] for a in registry['activities']}==set(day_numbers) and
+             {a['day'] for a in registry['dayBudgetSlots']}==set(day_numbers),
+             '现行与已准入的登记须覆盖同一批活动日、费用日及总占用')
+    return days
+
+
 def continuation(run,root,original,rt,rt_sha,side,require_preflight):
     clock=rt['occupiedClock']
     policy=module(root/'方案/课堂执行/课程日接续可信接线.py','rehearsal_clock_opening')
@@ -55,14 +89,13 @@ def continuation(run,root,original,rt,rt_sha,side,require_preflight):
     reg_bytes=(root/REGISTRY).read_bytes()
     reg=json.loads(reg_bytes)
     config_bytes=(root/CONFIG).read_bytes()
-    config=json.loads(config_bytes)
     config_sha=sha(config_bytes)
-    need(config_sha==reg['sourceConfigSHA256'],'当前登记与30天原排程不同源')
-    days=config['days']
-    need([d['day'] for d in days]==list(range(1,31)) and
-         all(d['capacityMinutes']==300 and abs(sum(d[k] for k in ('fixedMinutes','openingMinutes','necessaryRestMinutes',
-             'repairReserveMinutes','otherFlexMinutes'))-d['capacityMinutes'])<1e-5 for d in days),
-         '原30天排程日序或占用预算核不回')
+    authority=(root/APPROVAL).read_bytes()
+    need(authority==git(root,'show','HEAD:'+APPROVAL,bytes_out=True),'当前准入尚未在本检出提交')
+    approved=json.loads(authority)['approvedSourceHashes']
+    registered=by_original_hash(root,REGISTRY,approved[REGISTRY],reg_bytes)
+    original_config=by_original_hash(root,CONFIG,clock['sourceConfigSHA256'],config_bytes)
+    days=observed_schedule(config_bytes,reg,approved,registered,original_config)
     pending=clock['closeEvidence']['pendingWork']
     need(isinstance(pending,list) and pending,'原日无待接续的封存项')
     preflight_file=root/'.git/831-gate-open.json'
@@ -95,7 +128,8 @@ def continuation(run,root,original,rt,rt_sha,side,require_preflight):
         remainingScheduleReview=dict(source=CONFIG,sourceSHA256=config_sha,pendingCount=len(pending),
             pendingSHA256=sha(encoded(pending)),subsequentDays=[d['day'] for d in days[1:]],
             subsequentCapacityMinutes=sum(d['capacityMinutes'] for d in days[1:])))
-    need(sha_file(root/REGISTRY)==sha(reg_bytes) and sha_file(root/CONFIG)==config_sha,'生成观察时原登记或日程已变化')
+    need(sha_file(root/REGISTRY)==sha(reg_bytes) and sha_file(root/CONFIG)==config_sha and
+         sha_file(root/APPROVAL)==sha(authority),'生成观察时原准入、登记或日程已变化')
     return dict(observed_at_utc=at,review=review)
 
 

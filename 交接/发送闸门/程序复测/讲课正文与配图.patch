@@ -1,0 +1,108 @@
+diff --git a/发送闸门.py b/发送闸门.py
+index d45ae38..6e8aae1 100644
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -459,7 +459,7 @@ def check_opening(text, day, R):
+ 
+ def check_lecture_head(text, R):
+     """F16：段首三句。"""
+-    secs = sections(text)
++    secs = sections(prose(text))
+     if not secs or secs[0][0] != '段首':
+         return [hit('F16', '缺段首：第一个三级标题之前须有标题、用途句、承上句')]
+     head = secs[0][2]
+@@ -479,6 +479,61 @@ def check_lecture_head(text, R):
+     return hits
+ 
+ 
++_FIGURE_ONLY_LINE = re.compile(
++    r'(?:(?:本段|本条|本节|本题|整段|全文|全部|完整|具体|详细|课上|以上|以下)?'
++    r'(?:讲解|正文|文字|内容|过程|步骤|段首|段尾|小结|示意|配图)?\s*[:：]?\s*(?:都|均|请|先|再|另)?'
++    r'(?:(?:参看|参见|详见|看|见|在)(?:下方|上方|下面|上面|附|下|上|此)?(?:配图|图片|图示|图)(?:中|里)?'
++    r'|如下(?:图)?(?:所示)?|(?:配图|图片|图示|图例)))[。！：:，、\s]*'
++)
++
++
++def written_teaching(text):
++    """计可见正文，标题、图注替代文字、公式和只引向图片的句子不充当讲解。"""
++    visible = re.sub(r'(?m)^\S[^\n]*\n[=-]{2,}[ \t]*$', '', prose(text))
++    for line in visible.splitlines():
++        line = line.strip()
++        if re.match(r'^#{1,6}\s', line) or re.fullmatch(r'【[^】]+】', line):
++            continue
++        legacy = re.fullmatch(r'\*\*([^*]+)\*\*', line)
++        if legacy and section_name(legacy[1]) != '其他':
++            continue
++        line = re.sub(r'^(?:[-+>]|[0-9]+[.、)]|[①-⑳])\s*', '', line).replace('**', '').strip()
++        for sentence in re.split(r'[。！？；，、]', line):
++            if not _FIGURE_ONLY_LINE.fullmatch(sentence.strip()) and len(re.findall(r'[\u3400-\u9fff]', sentence)) >= 2:
++                return True
++    return False
++
++
++def registered_companion_figure(text, typ, reg, material, source):
++    """给出可单取的原始示意图块所对应的已登记教稿字段。"""
++    if typ not in ('讲解', '补救') or not material or material.get('contentType') != 'teaching':
++        return None
++    part = re.fullmatch(r'(材料 (\S+)｜字段 \d+)｜块 (\d+)-\d+', source)
++    if not part or part[2] != material['materialId'] or int(part[3]) < 2 or maths(text):
++        return None
++    visible = re.sub(r'(?m)^### (?:配图|图示|图例)[ \t]*$', '', prose(text))
++    if any(line.strip() and not _FIGURE_ONLY_LINE.fullmatch(line.strip()) for line in visible.splitlines()):
++        return None
++    paths = {path for _, path, _ in images(text)}
++    registered = {f.get('path') or f.get('file') for f in figure_instructions(material)
++                  if f.get('releaseStageId', material['stageId']) == material['stageId']
++                  and f.get('teacherOnly') is not True and not str(f.get('audience', '')).startswith('teacher')
++                  and f.get('sendToStudent') is not False}
++    if not paths or not paths <= registered or project_source(source, reg)[0] != text:
++        return None
++    earlier = part[1] + '｜块 1-' + str(int(part[3]) - 1)
++    return part[1] if written_teaching(project_source(earlier, reg)[0]) else None
++
++
++def check_written_teaching(text, typ, reg, material, source):
++    if typ not in (*LECTURE_TYPES, '小结'):
++        return []
++    if not written_teaching(text) and not registered_companion_figure(text, typ, reg, material, source):
++        return [hit('F16', '讲课和小结须有可独立阅读的文字正文，标题、看图提示和图片不能代替正文')]
++    return [hit('F16', role + '须有可独立阅读的文字正文') for role, part in review_sections(prose(text))
++            if role in ('小结', '段尾') and not written_teaching(part)]
++
++
+ def check_answer_sheet(text, R):
+     hits = []
+     for name, title, t in sections(text):
+@@ -1529,6 +1584,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
+         hits += check_opening(body, day, R)
+     if first_block and (typ in ('讲解', '重讲', '专练') or (typ == '补救' and body.lstrip().startswith('## '))):
+         hits += check_lecture_head(body, R)
++    hits += check_written_teaching(body, typ, reg, m, source)
+     if typ in ('规范答卷', '核答材料', '小结', '讲解'):
+         hits += check_answer_sheet(body, R)
+     if typ == '纯判定':
+@@ -2187,6 +2243,11 @@ def cmd_take(a):
+     originals = original_sentences(reg, m) if m and it['类型'] == '净题' else set()
+     bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', answering_now(rt, sess), originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'])
+     hits += bh
++    if not bh and it['类型'] in ('讲解', '补救') and not written_teaching(body):
++        field = registered_companion_figure(body, it['类型'], reg, m, it['来源'])
++        if field and not any(row.get('阶段') == it['阶段'] and row.get('来源', '').startswith(field + '｜块 1-')
++                             for row in sess['releases']):
++            hits.append(hit('F16', '单发配图前须已放行同目标的讲解正文'))
+     it = recover_original_packets(it)
+     hits.extend(hit('F26', why) for why in seal_storage_problems(it))
+     hits.extend(hit('F26', why) for why in retained_review_issues(it.get('历史审单', [])))
+diff --git a/发送闸门/说明.md b/发送闸门/说明.md
+index 125b3e3..b11b145 100644
+--- a/发送闸门/说明.md
++++ b/发送闸门/说明.md
+@@ -21,6 +21,8 @@
+ 
+ “取”和“核”先核准入、封存或当场审查、当时状态和课中新增要求。按同日连续编号登记放行，先经远端只追加日志读回，再按获准文字及图序发送。宿主应将实际送达文字和有序图绑定同一编号；每张图须有接收设备的呈现证据后才能发下一条。未判明投递结果的消息保持待核，查询同一编号，避免重发。当天新的续段接着编号。
+ 
++讲解、重讲及实际包含的小结和段尾须写出可独立阅读的正文。标题、图的替代文字和看图提示只作标识。图可随审过的正文显示。已登记在同一教稿后续块中的原始配图可单独取用，须先放行其对应讲解，照常核双审、原图和编号。原题所带的图仍按净题的原题图规则取用。
++
+ ## 审查来源、考核和上课端验证
+ 
+ 独审记录绑定独立运行标识、写稿者、草稿哈希、模型、强度、考核池前缀和审查答案。每个问题逐处引用论据，逐项复算。考核判错或新增、改写草稿后须重审。错处只登记锚点指纹；条文编号最多三个，每个分别说明对应关系。核验实际原题、条件、图和复算结果，考核与实质内容均须过关。

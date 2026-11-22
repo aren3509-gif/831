@@ -1,0 +1,89 @@
+--- a/交接/发送闸门/程序复测/全天演练/受控收件.py
++++ b/交接/发送闸门/程序复测/全天演练/受控收件.py
+@@ -264,6 +264,65 @@
+              '当前无本演练的独立可信输入服务，缺动作：'+operation)
+         return ipc_call(p,self.provider_pid,self.side,operation,payload)
+ 
++    def previous_image_readback(self, request):
++        """从上一条实际收件的默认页回读图片，原收件和回执只读。"""
++        expected = request.get('previousImageExpectation')
++        if not self.layout_gate:
++            need(expected is None, '旧受控收件没有可核的共用排版')
++            return None
++        _, events = self.ledger.read(remember=False)
++        previous = next((row for row in reversed(events)
++                         if row.get('kind') == 'release' and row['key'] != request['key']), None)
++        if previous is None or not self.layout_gate.images(previous['body']):
++            need(expected is None, '请求的上一条图片与实际放行不同')
++            return None
++        need(isinstance(expected, dict) and expected.get('key') == previous['key']
++             and expected.get('eventSHA256') == sha(encoded(previous))
++             and expected.get('payloadSHA256') == previous['record']['投递SHA256'],
++             '有图的上一条缺准确的本次实际读回要求')
++        key = previous['key']
++        with closing(connection(self.db, True)) as con:
++            row = con.execute('SELECT identity,wire,receipt FROM delivery WHERE key=?', (key,)).fetchone()
++        need(row and row[2], '有图的上一条缺实际收件回执')
++        identity, wire, receipt = (json.loads(value) for value in row)
++        need(identity.get('key') == key and identity.get('eventSHA256') == expected['eventSHA256']
++             and identity.get('payloadSHA256') == sha(row[1]) == expected['payloadSHA256']
++             and receipt.get('delivered') is True and receipt.get('messageId') == expected.get('messageId')
++             and receipt.get('payloadSHA256') == expected['payloadSHA256']
++             and receipt.get('displayedAttachments') == wire['attachments'], '上一条收件字节或原回执不相符')
++        self.readback_previous_figures(key, wire['attachments'])
++        return dict(identity=expected, readOnly=True, displayedAttachments=wire['attachments'])
++
++    def readback_previous_figures(self, key, attachments):
++        from playwright.sync_api import sync_playwright
++        chrome = shutil.which('chromium')
++        need(chrome, '读回上一条图需要实际 Chromium')
++        with sync_playwright() as p:
++            browser = p.chromium.launch(executable_path=chrome, headless=True,
++                                         args=['--no-sandbox', '--disable-dev-shm-usage'])
++            page = browser.new_page(viewport=dict(width=390, height=740))
++            page.goto(self.origin + '/lesson/' + key, wait_until='networkidle')
++            shown = page.locator('article img').evaluate_all('''async images => {
++                await Promise.all(images.map(image => image.decode().catch(() => {})));
++                return images.map(image => {
++                    let visible = true;
++                    for (let e = image; e; e = e.parentElement) {
++                        const style = getComputedStyle(e);
++                        if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0) {
++                            visible = false;
++                            break;
++                        }
++                    }
++                    return [image.getAttribute('src'), visible && image.complete &&
++                        image.naturalWidth > 0 && image.naturalHeight > 0 && image.clientWidth > 0 && image.clientHeight > 0];
++                });
++            }''')
++            expected = [[f'/media/{key}/{i}', True] for i in range(len(attachments))]
++            need(shown == expected, '上一条默认页的图片未实际显示或顺序不同')
++            for item, (url, _) in zip(attachments, expected):
++                actual = page.request.get(self.origin + url)
++                need(actual.ok and sha(actual.body()) == item['sha256'], '上一条默认页取到的图片与原件不同')
++
+     def reserve(self,p):
+         need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
+              p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'预约前实际Git或运行账不匹配')
+@@ -279,8 +338,10 @@
+             self.layout_gate.measure_bodies([checked])
+             need(all(row[1]<=row[0] and not any(row[2:]) for row in self.layout_gate._FULL_WIDTH[checked].values()),
+                  '受控收件预约的同版四宽排版未通过')
++        image_readback = self.previous_image_readback(p)
++        if self.layout_gate:
+             need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
+-                 p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版期间实际Git或运行账已改变')
++                 p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版或上一条图片读回期间实际Git或运行账已改变')
+         proof=self.provider_call('reserve-release',p)
+         if 'requirementScopeProof' in p:
+             need(proof.get('boundRequirementScopeSHA256') == sha(encoded(p['requirementScopeProof'])),
+@@ -302,7 +363,7 @@
+                 con.execute('INSERT INTO reservation VALUES (?,?,?)',(p['key'],*wanted))
+                 if deadline is not None:
+                     con.execute('INSERT INTO reservation_clock VALUES (?,?)',(p['key'],deadline))
+-        return proof
++        return dict(proof, previousImageReadback=image_readback) if image_readback is not None else proof
+ 
+     def deliver(self,p):
+         wire,key=p['wire'],p['key']

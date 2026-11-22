@@ -327,11 +327,13 @@ def browser_readback(address, run_dir, wire, second_text):
                    {alt: node.alt, loaded: node.complete && node.naturalWidth > 0,
                     width: node.naturalWidth, height: node.naturalHeight})
         }))''')
-        shot = run_dir / 'Chromium-390px.png'
-        page.screenshot(path=shot, full_page=True)
+        shot = run_dir / 'Chromium-390px.png' if second_text is not None else None
+        if shot is not None:
+            page.screenshot(path=shot, full_page=True)
         browser.close()
 
-    check([item['key'] for item in found] == ['release:1:1', 'release:1:2'], '浏览器的条目顺序错误')
+    keys = ['release:1:1'] if second_text is None else ['release:1:1', 'release:1:2']
+    check([item['key'] for item in found] == keys, '浏览器的条目顺序错误')
     cursor, expected = 0, []
     for item, (width, height) in zip(wire['attachments'], [(64, 36), (42, 62)], strict=True):
         text = wire['text'][cursor:item['start']]
@@ -343,6 +345,8 @@ def browser_readback(address, run_dir, wire, second_text):
         cursor = item['end']
     expected.append(wire['text'][cursor:])
     check(found[0]['parts'] == expected, '浏览器正文、图位、顺序或图尺寸与授权不同')
+    if shot is None:
+        return downloaded
     check(found[1]['parts'] == [second_text], '续段消息正文与授权不同')
     return dict(viewport=390, screenshot=str(shot), screenshotSHA256=sha(shot.read_bytes()),
                 downloaded=downloaded, rendered=found)
@@ -359,7 +363,8 @@ def main(candidate):
     git(fixture, 'config', 'commit.gpgsign', 'false')
     original_clock_modules = tuple(path.relative_to(candidate).as_posix()
                                    for path in sorted((candidate / '方案/课堂执行').glob('*.py')))
-    layout = tuple(str(path.relative_to(candidate)) for path in candidate.glob('发送闸门/完整正文排版.py'))
+    layout = tuple(str(path.relative_to(candidate)) for glob in ('发送闸门/完整正文排版.py', '发送闸门/katex.json')
+                   for path in candidate.glob(glob))
     sources = {name: sha(put(fixture, name, (candidate / name).read_bytes()).read_bytes())
                for name in dict.fromkeys((*FILES, *layout, '发送闸门/规则.json', *original_clock_modules))}
     put(fixture, 'images/a.png', png(64, 36, (43, 103, 151)))
@@ -412,8 +417,22 @@ def main(candidate):
         def adapter(side, operation, payload, field='verified'):
             nonlocal bad_ack
             check(side == 'GPT', '意外的端名')
+            previous = payload.get('previousImageExpectation') if operation == 'reserve-release' else None
+            if previous is not None:
+                _, events = external.read()
+                event = events[-1]
+                with contextlib.closing(connect(db)) as con:
+                    stored = con.execute('SELECT * FROM delivery WHERE release_key=?', (event['key'],)).fetchone()
+                previous_wire = json.loads(stored['wire'])
+                check(previous == dict(key=event['key'], messageId=stored['message_id'],
+                                       payloadSHA256=sha(dumps(previous_wire)), eventSHA256=sha(dumps(event))),
+                      '新预约的上一条实际收件标识不符')
+                browser_readback(address, run_dir, previous_wire, None)
             code, result = post(address, operation, payload)
             check(code == 200, result)
+            if previous is not None:
+                result['previousImageReadback'] = dict(identity=previous, readOnly=True,
+                                                       displayedAttachments=previous_wire['attachments'])
             if operation == 'reserve-release' and payload['key'] == 'release:1:1':
                 premature = dict(key=payload['key'], reservation=result['reservationId'], wire=payload['wire'])
                 rejected_code, reply = post(address, 'deliver-release', premature)

@@ -1,0 +1,125 @@
+diff --git a/交接/发送闸门/程序复测/受控投递.py b/交接/发送闸门/程序复测/受控投递.py
+index 27beb0f..fef1cb7 100644
+--- a/交接/发送闸门/程序复测/受控投递.py
++++ b/交接/发送闸门/程序复测/受控投递.py
+@@ -327,11 +327,13 @@ def browser_readback(address, run_dir, wire, second_text):
+                    {alt: node.alt, loaded: node.complete && node.naturalWidth > 0,
+                     width: node.naturalWidth, height: node.naturalHeight})
+         }))''')
+-        shot = run_dir / 'Chromium-390px.png'
+-        page.screenshot(path=shot, full_page=True)
++        shot = run_dir / 'Chromium-390px.png' if second_text is not None else None
++        if shot is not None:
++            page.screenshot(path=shot, full_page=True)
+         browser.close()
+ 
+-    check([item['key'] for item in found] == ['release:1:1', 'release:1:2'], '浏览器的条目顺序错误')
++    keys = ['release:1:1'] if second_text is None else ['release:1:1', 'release:1:2']
++    check([item['key'] for item in found] == keys, '浏览器的条目顺序错误')
+     cursor, expected = 0, []
+     for item, (width, height) in zip(wire['attachments'], [(64, 36), (42, 62)], strict=True):
+         text = wire['text'][cursor:item['start']]
+@@ -343,6 +345,8 @@ def browser_readback(address, run_dir, wire, second_text):
+         cursor = item['end']
+     expected.append(wire['text'][cursor:])
+     check(found[0]['parts'] == expected, '浏览器正文、图位、顺序或图尺寸与授权不同')
++    if shot is None:
++        return downloaded
+     check(found[1]['parts'] == [second_text], '续段消息正文与授权不同')
+     return dict(viewport=390, screenshot=str(shot), screenshotSHA256=sha(shot.read_bytes()),
+                 downloaded=downloaded, rendered=found)
+@@ -359,7 +363,8 @@ def main(candidate):
+     git(fixture, 'config', 'commit.gpgsign', 'false')
+     original_clock_modules = tuple(path.relative_to(candidate).as_posix()
+                                    for path in sorted((candidate / '方案/课堂执行').glob('*.py')))
+-    layout = tuple(str(path.relative_to(candidate)) for path in candidate.glob('发送闸门/完整正文排版.py'))
++    layout = tuple(str(path.relative_to(candidate)) for glob in ('发送闸门/完整正文排版.py', '发送闸门/katex.json')
++                   for path in candidate.glob(glob))
+     sources = {name: sha(put(fixture, name, (candidate / name).read_bytes()).read_bytes())
+                for name in dict.fromkeys((*FILES, *layout, '发送闸门/规则.json', *original_clock_modules))}
+     put(fixture, 'images/a.png', png(64, 36, (43, 103, 151)))
+@@ -412,8 +417,22 @@ def main(candidate):
+         def adapter(side, operation, payload, field='verified'):
+             nonlocal bad_ack
+             check(side == 'GPT', '意外的端名')
++            previous = payload.get('previousImageExpectation') if operation == 'reserve-release' else None
++            if previous is not None:
++                _, events = external.read()
++                event = events[-1]
++                with contextlib.closing(connect(db)) as con:
++                    stored = con.execute('SELECT * FROM delivery WHERE release_key=?', (event['key'],)).fetchone()
++                previous_wire = json.loads(stored['wire'])
++                check(previous == dict(key=event['key'], messageId=stored['message_id'],
++                                       payloadSHA256=sha(dumps(previous_wire)), eventSHA256=sha(dumps(event))),
++                      '新预约的上一条实际收件标识不符')
++                browser_readback(address, run_dir, previous_wire, None)
+             code, result = post(address, operation, payload)
+             check(code == 200, result)
++            if previous is not None:
++                result['previousImageReadback'] = dict(identity=previous, readOnly=True,
++                                                       displayedAttachments=previous_wire['attachments'])
+             if operation == 'reserve-release' and payload['key'] == 'release:1:1':
+                 premature = dict(key=payload['key'], reservation=result['reservationId'], wire=payload['wire'])
+                 rejected_code, reply = post(address, 'deliver-release', premature)
+diff --git a/交接/发送闸门/程序复测/接管后投递复验.py b/交接/发送闸门/程序复测/接管后投递复验.py
+index 7379120..075f772 100644
+--- a/交接/发送闸门/程序复测/接管后投递复验.py
++++ b/交接/发送闸门/程序复测/接管后投递复验.py
+@@ -15,9 +15,19 @@ with tempfile.TemporaryDirectory(prefix='831-takeover-receipt-',dir='/tmp') as t
+     def adapter(side,op,payload,field='verified'):
+         if op=='reserve-release':
+             reserved.append(copy.deepcopy(payload['previousDelivery']))
+-            return dict(reservationId='reserve-'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),noUnapprovedEvents=True,
+-                studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True,
+-                **test_clock_receipt(payload))
++            proof = dict(reservationId='reserve-'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),noUnapprovedEvents=True,
++                         studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True,
++                         **test_clock_receipt(payload))
++            if identity := payload.get('previousImageExpectation'):
++                with contextlib.closing(sqlite3.connect(db.as_uri()+'?mode=ro', uri=True)) as cn:
++                    stored = cn.execute('SELECT event,ack FROM receipts WHERE key=?', (identity['key'],)).fetchone()
++                event, ack = map(json.loads, stored)
++                assert identity == dict(key=event['key'], messageId=ack['messageId'],
++                                        payloadSHA256=ack['payloadSHA256'], eventSHA256=g.evidence.digest(event))
++                attachments = ack['displayedAttachments']
++                assert all(g.sha_file(g.ROOT/item['path']) == item['sha256'] for item in attachments)
++                proof['previousImageReadback'] = dict(identity=identity, readOnly=True, displayedAttachments=attachments)
++            return proof
+         if op=='verify-takeover-delivery':
+             event=payload['event']
+             with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as cn:
+diff --git a/交接/发送闸门/程序复测/核回本地试具.py b/交接/发送闸门/程序复测/核回本地试具.py
+index eedf70a..c677b4d 100644
+--- a/交接/发送闸门/程序复测/核回本地试具.py
++++ b/交接/发送闸门/程序复测/核回本地试具.py
+@@ -50,7 +50,8 @@ def fixture(candidate, root, reg, attachments=False):
+     git(root, 'init', '--initial-branch=main', str(sender))
+     git(sender, 'config', 'user.name', '831 Local Admission Review')
+     git(sender, 'config', 'user.email', 'admission-review@example.invalid')
+-    layout = tuple(str(path.relative_to(candidate)) for path in candidate.glob('发送闸门/完整正文排版.py'))
++    layout = tuple(str(path.relative_to(candidate)) for glob in ('发送闸门/完整正文排版.py', '发送闸门/katex.json')
++                   for path in candidate.glob(glob))
+     for item in (*FILES, *layout, '发送闸门/规则.json'):
+         put(sender, item, (candidate / item).read_bytes())
+     g = read_native_module(sender / '发送闸门.py', 'gate_review')
+diff --git a/交接/发送闸门/程序复测/第21条显示坏例复测.py b/交接/发送闸门/程序复测/第21条显示坏例复测.py
+index e1a3f8b..79edb76 100644
+--- a/交接/发送闸门/程序复测/第21条显示坏例复测.py
++++ b/交接/发送闸门/程序复测/第21条显示坏例复测.py
+@@ -33,11 +33,15 @@ def release_boundary(gate, before):
+     with tempfile.TemporaryDirectory(prefix='article21-release-') as state, ExitStack() as stack:
+         state = Path(state)
+         stubs = dict(existing_delivery_receipts=[], verify_capability=None, hold_authority=None,
+-                     backtrace_problems=[], remote_session=(SimpleNamespace(git_dir=state), None),
++                     backtrace_problems=[],
+                      independent_question_problems=[], receipt_now={}, head_rules_differ=False,
+                      record_version='显示夹具', append_requirements=[], state_snapshot={})
+         for name, value in stubs.items():
+             stack.enter_context(patch.object(gate, name, return_value=value))
++        remote = (SimpleNamespace(git_dir=state), None)
++        stack.enter_context(patch.object(gate, 'remote_session',
++                                          side_effect=lambda *args, include_events=False, **kwargs:
++                                          remote + ([],) if include_events else remote))
+         stack.enter_context(patch.object(gate, 'native_ok', side_effect=native))
+         for name, body, wanted in [
+             ('自动接手报告超宽', '$$\\text{' + 'M' * 100 + '}$$', 'F11'),

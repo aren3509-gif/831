@@ -33,11 +33,15 @@ def release_boundary(gate, before):
     with tempfile.TemporaryDirectory(prefix='article21-release-') as state, ExitStack() as stack:
         state = Path(state)
         stubs = dict(existing_delivery_receipts=[], verify_capability=None, hold_authority=None,
-                     backtrace_problems=[], remote_session=(SimpleNamespace(git_dir=state), None),
+                     backtrace_problems=[],
                      independent_question_problems=[], receipt_now={}, head_rules_differ=False,
                      record_version='显示夹具', append_requirements=[], state_snapshot={})
         for name, value in stubs.items():
             stack.enter_context(patch.object(gate, name, return_value=value))
+        remote = (SimpleNamespace(git_dir=state), None)
+        stack.enter_context(patch.object(gate, 'remote_session',
+                                          side_effect=lambda *args, include_events=False, **kwargs:
+                                          remote + ([],) if include_events else remote))
         stack.enter_context(patch.object(gate, 'native_ok', side_effect=native))
         for name, body, wanted in [
             ('自动接手报告超宽', '$$\\text{' + 'M' * 100 + '}$$', 'F11'),

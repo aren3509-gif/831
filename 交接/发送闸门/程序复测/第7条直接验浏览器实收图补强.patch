@@ -1,0 +1,35 @@
+--- a/交接/发送闸门/程序复测/全天演练/受控收件.py
++++ b/交接/发送闸门/程序复测/全天演练/受控收件.py
+@@ -301,6 +301,15 @@
+             browser = p.chromium.launch(executable_path=chrome, headless=True,
+                                          args=['--no-sandbox', '--disable-dev-shm-usage'])
+             page = browser.new_page(viewport=dict(width=390, height=740))
++            media_urls = [f'/media/{key}/{i}' for i in range(len(attachments))]
++            wanted_urls = {self.origin + url for url in media_urls}
++            responses = {}
++
++            def remember_media(response):
++                if response.url in wanted_urls and response.request.resource_type == 'image':
++                    responses.setdefault(response.url, []).append(response)
++
++            page.on('response', remember_media)
+             page.goto(self.origin + '/lesson/' + key, wait_until='networkidle')
+             shown = page.locator('article img').evaluate_all('''async images => {
+                 await Promise.all(images.map(image => image.decode().catch(() => {})));
+@@ -317,11 +326,11 @@
+                         image.naturalWidth > 0 && image.naturalHeight > 0 && image.clientWidth > 0 && image.clientHeight > 0];
+                 });
+             }''')
+-            expected = [[f'/media/{key}/{i}', True] for i in range(len(attachments))]
+-            need(shown == expected, '上一条默认页的图片未实际显示或顺序不同')
+-            for item, (url, _) in zip(attachments, expected):
+-                actual = page.request.get(self.origin + url)
+-                need(actual.ok and sha(actual.body()) == item['sha256'], '上一条默认页取到的图片与原件不同')
++            need(shown == [[url, True] for url in media_urls], '上一条默认页的图片未实际显示或顺序不同')
++            for item, url in zip(attachments, media_urls, strict=True):
++                received = responses.get(self.origin + url, [])
++                need(len(received) == 1 and received[0].ok and sha(received[0].body()) == item['sha256'],
++                     '上一条默认页取到的图片与原件不同')
+ 
+     def reserve(self,p):
+         need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and

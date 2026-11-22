@@ -23,6 +23,7 @@ import uuid
 from 隔离 import BRANCH,RUNTIME,encoded,git,need,read,rel,sandbox,sha,sha_file,store
 from 闸门启动 import module
 import 可见排版
+import 受控小结许可
 
 
 def now():
@@ -78,7 +79,8 @@ def received_range(con, day, first, proofs, recovered=()):
         need(receipt and mid == proof['messageId'] and
              original.get('payloadSHA256') == proof['payloadSHA256'] == sha(wire),
              f'受控收件未取得原消息号、原信封字节及回执：{key}')
-        need(all(original.get(field) == proof.get(field) for field in ('teachingDeadlineUTC','acceptedAtUTC')) and
+        need(all(original.get(field) == proof.get(field)
+                 for field in ('teachingDeadlineUTC','acceptedAtUTC','summaryContinuationSHA256')) and
              ('acceptedAtUTC' not in original or datetime.fromisoformat(original['acceptedAtUTC']) == datetime.fromisoformat(at)),
              f'受控收件实际入库时刻、截止或核回凭据不符：{key}')
         if number in recovered:
@@ -114,6 +116,8 @@ def confirmed_range(con, root, gate, sess, first, proofs):
             shot=recovered[num]
             identity=dict(side=record['端'],key=key,reservation=record['宿主预留'],eventSHA256=sha(encoded(event)),
                           payloadSHA256=record['投递SHA256'],releaseCommit=commit,remoteRef=BRANCH)
+            if '小结继续凭据' in record:
+                identity['summaryContinuationSHA256']=sha(encoded(record['小结继续凭据']))
             need(event['record']==record and json.loads(identity_bytes)==identity and
                  sha_file(rel(root,shot['截图']))==shot['sha256'],f'接管回执与原提交、截图或实际收件记录不符：{key}')
     return rows
@@ -131,6 +135,7 @@ def prepare(db):
         CREATE TABLE IF NOT EXISTS student_label(id TEXT PRIMARY KEY, label TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS student_context(id TEXT PRIMARY KEY, binding BLOB NOT NULL, media BLOB NOT NULL);
         """)
+        受控小结许可.prepare(con)
 
 
 def student(run,body,key=None,question=None,attachments=(),reading=False,label=None):
@@ -264,6 +269,74 @@ class Service:
              '当前无本演练的独立可信输入服务，缺动作：'+operation)
         return ipc_call(p,self.provider_pid,self.side,operation,payload)
 
+    def previous_image_readback(self, request):
+        """从上一条实际收件的默认页回读图片，原收件和回执只读。"""
+        expected = request.get('previousImageExpectation')
+        if not self.layout_gate:
+            need(expected is None, '旧受控收件没有可核的共用排版')
+            return None
+        _, events = self.ledger.read(remember=False)
+        previous = next((row for row in reversed(events)
+                         if row.get('kind') == 'release' and row['key'] != request['key']), None)
+        if previous is None or not self.layout_gate.images(previous['body']):
+            need(expected is None, '请求的上一条图片与实际放行不同')
+            return None
+        need(isinstance(expected, dict) and expected.get('key') == previous['key']
+             and expected.get('eventSHA256') == sha(encoded(previous))
+             and expected.get('payloadSHA256') == previous['record']['投递SHA256'],
+             '有图的上一条缺准确的本次实际读回要求')
+        key = previous['key']
+        with closing(connection(self.db, True)) as con:
+            row = con.execute('SELECT identity,wire,receipt FROM delivery WHERE key=?', (key,)).fetchone()
+        need(row and row[2], '有图的上一条缺实际收件回执')
+        identity, wire, receipt = (json.loads(value) for value in row)
+        need(identity.get('key') == key and identity.get('eventSHA256') == expected['eventSHA256']
+             and identity.get('payloadSHA256') == sha(row[1]) == expected['payloadSHA256']
+             and receipt.get('delivered') is True and receipt.get('messageId') == expected.get('messageId')
+             and receipt.get('payloadSHA256') == expected['payloadSHA256']
+             and receipt.get('displayedAttachments') == wire['attachments'], '上一条收件字节或原回执不相符')
+        self.readback_previous_figures(key, wire['attachments'])
+        return dict(identity=expected, readOnly=True, displayedAttachments=wire['attachments'])
+
+    def readback_previous_figures(self, key, attachments):
+        from playwright.sync_api import sync_playwright
+        chrome = shutil.which('chromium')
+        need(chrome, '读回上一条图需要实际 Chromium')
+        with sync_playwright() as p:
+            browser = p.chromium.launch(executable_path=chrome, headless=True,
+                                         args=['--no-sandbox', '--disable-dev-shm-usage'])
+            page = browser.new_page(viewport=dict(width=390, height=740))
+            media_urls = [f'/media/{key}/{i}' for i in range(len(attachments))]
+            wanted_urls = {self.origin + url for url in media_urls}
+            responses = {}
+
+            def remember_media(response):
+                if response.url in wanted_urls and response.request.resource_type == 'image':
+                    responses.setdefault(response.url, []).append(response)
+
+            page.on('response', remember_media)
+            page.goto(self.origin + '/lesson/' + key, wait_until='networkidle')
+            shown = page.locator('article img').evaluate_all('''async images => {
+                await Promise.all(images.map(image => image.decode().catch(() => {})));
+                return images.map(image => {
+                    let visible = true;
+                    for (let e = image; e; e = e.parentElement) {
+                        const style = getComputedStyle(e);
+                        if (style.display === 'none' || style.visibility !== 'visible' || Number(style.opacity) === 0) {
+                            visible = false;
+                            break;
+                        }
+                    }
+                    return [image.getAttribute('src'), visible && image.complete &&
+                        image.naturalWidth > 0 && image.naturalHeight > 0 && image.clientWidth > 0 && image.clientHeight > 0];
+                });
+            }''')
+            need(shown == [[url, True] for url in media_urls], '上一条默认页的图片未实际显示或顺序不同')
+            for item, url in zip(attachments, media_urls, strict=True):
+                received = responses.get(self.origin + url, [])
+                need(len(received) == 1 and received[0].ok and sha(received[0].body()) == item['sha256'],
+                     '上一条默认页取到的图片与原件不同')
+
     def reserve(self,p):
         need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
              p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'预约前实际Git或运行账不匹配')
@@ -279,8 +352,10 @@ class Service:
             self.layout_gate.measure_bodies([checked])
             need(all(row[1]<=row[0] and not any(row[2:]) for row in self.layout_gate._FULL_WIDTH[checked].values()),
                  '受控收件预约的同版四宽排版未通过')
+        image_readback = self.previous_image_readback(p)
+        if self.layout_gate:
             need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
-                 p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版期间实际Git或运行账已改变')
+                 p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版或上一条图片读回期间实际Git或运行账已改变')
         proof=self.provider_call('reserve-release',p)
         if 'requirementScopeProof' in p:
             need(proof.get('boundRequirementScopeSHA256') == sha(encoded(p['requirementScopeProof'])),
@@ -292,6 +367,7 @@ class Service:
              '上下文依据未核准完全一致的预约载荷')
         with closing(connection(self.db)) as con,con:
             con.execute('BEGIN IMMEDIATE')
+            continuation_sha=受控小结许可.reserve(con,self,p)
             prior=con.execute('SELECT reservation,wire FROM reservation WHERE key=?',(p['key'],)).fetchone()
             saved=con.execute('SELECT deadlineUTC FROM reservation_clock WHERE key=?',(p['key'],)).fetchone()
             wanted=(proof['reservationId'],wire)
@@ -302,7 +378,9 @@ class Service:
                 con.execute('INSERT INTO reservation VALUES (?,?,?)',(p['key'],*wanted))
                 if deadline is not None:
                     con.execute('INSERT INTO reservation_clock VALUES (?,?)',(p['key'],deadline))
-        return proof
+        if continuation_sha is not None:
+            proof=dict(proof,boundSummaryContinuationSHA256=continuation_sha)
+        return dict(proof, previousImageReadback=image_readback) if image_readback is not None else proof
 
     def deliver(self,p):
         wire,key=p['wire'],p['key']
@@ -335,6 +413,9 @@ class Service:
             identity=dict(side=self.side,key=key,reservation=p['reservation'],eventSHA256=p['eventSHA256'],
                           payloadSHA256=record['投递SHA256'],releaseCommit=order[rows.index(event)],remoteRef=BRANCH)
             prior=con.execute('SELECT identity,receipt,at FROM delivery WHERE key=?',(key,)).fetchone()
+            continuation_sha=受控小结许可.deliver(con,self,record,p,already_accepted=prior is not None)
+            if continuation_sha is not None:
+                identity['summaryContinuationSHA256']=continuation_sha
             if prior:
                 need(prior[0]==encoded(identity),'同一编号已有其他实际投递')
                 if prior[1]:
@@ -366,6 +447,8 @@ class Service:
                      environment='受控Chromium')
         if cutoff is not None:
             receipt.update(teachingDeadlineUTC=deadline,acceptedAtUTC=accepted)
+        if continuation_sha is not None:
+            receipt['summaryContinuationSHA256']=continuation_sha
         with closing(connection(self.db)) as con,con:
             con.execute('UPDATE delivery SET receipt=? WHERE key=?',(encoded(receipt),key))
         return receipt
@@ -443,6 +526,10 @@ class Service:
         return proof
 
     def handle(self,operation,payload):
+        if operation=='read-summary-continuation':
+            return 受控小结许可.read(self,payload)
+        if operation=='replay-summary-continuation':
+            return 受控小结许可.replay(self,payload)
         if operation in ('resolve-stop-event', 'verify-stop-event'):
             return self.stop_event(operation,payload)
         if operation=='observe-rehearsal-clock':
@@ -612,6 +699,8 @@ def main():
     server.add_argument('--输入服务',type=Path); server.add_argument('--输入进程',type=int)
     e=s.add_parser('学生事件'); e.add_argument('run'); e.add_argument('--文本',required=True); e.add_argument('--键'); e.add_argument('--答复'); e.add_argument('--附件',action='append',default=[]); e.add_argument('--读题',action='store_true')
     e.add_argument('--口令标注',choices=['[测试]'])
+    e=s.add_parser('小结继续事件'); e.add_argument('run'); e.add_argument('--文本',required=True); e.add_argument('--键')
+    e.add_argument('--正文记录',required=True)
     s.add_parser('收件表').add_argument('run')
     a=p.parse_args()
     run,checkout,bare=sandbox(a.run)
@@ -619,6 +708,12 @@ def main():
         serve(run,checkout,bare,a)
     elif a.command=='学生事件':
         print(json.dumps(student(run,a.文本,a.键,a.答复,a.附件,a.读题,a.口令标注),ensure_ascii=False))
+    elif a.command=='小结继续事件':
+        db=run/'收件.sqlite3'
+        with closing(connection(db,True)) as con:
+            row=con.execute('SELECT receipt FROM delivery WHERE key=?',(a.正文记录,)).fetchone()
+        need(row and row[0], '所引正文尚未实际收件')
+        print(json.dumps(受控小结许可.capture(db,a.正文记录,json.loads(row[0])['messageId'],a.文本,now,key=a.键),ensure_ascii=False))
     else:
         db=run/'收件.sqlite3'
         with closing(connection(db,True)) as con:
