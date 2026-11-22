@@ -43,7 +43,13 @@ with tempfile.TemporaryDirectory(prefix='831-takeover-receipt-',dir='/tmp') as t
     helpers.git(receiver,'config','user.name','Receipt Test')
     helpers.git(receiver,'config','user.email','receipt@example.invalid')
     g=helpers.read_native_module(receiver/'发送闸门.py','takeover_reader')
-    owner=dict(holder='GPT',sessionHash=g.sha_text('new-lease'),history=[dict(actor='GPT',event='takeover')])
+    start='2026-11-22T12:00:00+08:00'
+    at='2026-11-22T12:10:00+08:00'
+    claim=dict(actor='GPT',event='claim',at=start,previousHolder=None,reason=None)
+    prior=dict(holder='GPT',since=start,sessionHash=g.sha_text('old-lease'),history=[claim])
+    helpers.put(receiver,'授课权.json',helpers.dumps(prior));helpers.git(receiver,'add','授课权.json');helpers.git(receiver,'commit','-qm','Test initial lease')
+    takeover=dict(actor='GPT',event='takeover',at=at,previousHolder='GPT',reason='test reconnect')
+    owner=dict(holder='GPT',since=at,sessionHash=g.sha_text('new-lease'),history=[claim,takeover])
     helpers.put(receiver,'授课权.json',helpers.dumps(owner));helpers.git(receiver,'add','授课权.json');helpers.git(receiver,'commit','-qm','Test takeover fixture')
     helpers.put(receiver,'.git/831-teaching-session',b'new-lease')
     shot='手机课堂记录/测试接管截图.png'; helpers.put(receiver,shot,(receiver/'images/a.png').read_bytes())

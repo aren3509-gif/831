@@ -21,9 +21,10 @@ def main():
         output.append(row)
         if not ok:raise AssertionError(row)
     class AtBoundary(Exception):pass
-    texts={'A3':['两笔支出都写对了。','两种商品的购买数量都还原对了。','原效用的平方根算对了。','最后一项写出了乘积上界和取到它的买法，还缺上界对所有买法成立的理由。'],
-           'B1':['三笔支出都按各自的单价乘购买数量计算，关系写对了。','你写出了总支出不超过收入，还缺一句说明三笔支出的单位是钱。','三种购买数量都按对应的支出除以单价还原，关系写对了。']}
+    texts={'A3':['两笔支出都写对了。','两个购买数量的数值都对，第二种商品的单位应为杯。','原效用的平方根算对了。','最后一项写出了达到上界的买法，还缺两处说明。上界限制的是两种购买量的乘积，还要说明为什么所有买法都不能超过它。'],
+           'B1':['三笔支出都按各自的单价乘购买数量计算，关系写对了。','你写出的预算关系正确。课堂时序也记下了你对三笔支出单位的正确口答。','三种购买数量都按对应的支出除以单价还原，关系写对了。']}
     tmpdir=g.SESS/'草稿'/'第01天';tmpdir.mkdir(parents=True,exist_ok=True)
+    verdicts={'A3':['correct','partial','correct','partial'], 'B1':['correct']*3}
     for task in ('A3','B1'):
         ident,fd=next((ident,fd) for ident,fd in all_drafts.items() if ident[0].startswith('R5-FIRST:'+task+'#'))
         photo=fd['attachmentRefs'][0];path=root/photo['sourceRef']
@@ -70,10 +71,11 @@ def main():
                 return ([evidence] if evidence else []),errors
             def test_gold(side,op,payload):
                 assert op=='verify-economics'
+                assert payload.get('既有课堂观察')==expected_history
                 scope=payload['逐输出核答'];bind=scope['小问绑定']; lines=body.splitlines()[1:]
                 claims=[dict(quote=line,outputKey=row['输出'],questionId=row['小问'],correct=True,
-                             studentVerdict=('partial' if ('还缺' in line) else 'correct'),result='测试待验输出',
-                             sourceRef=photo['sha256'],method='独立题源接口替身') for row,line in zip(bind,lines)]
+                             studentVerdict=verdict,result='测试待验输出',
+                             sourceRef=photo['sha256'],method='独立题源接口替身') for row,line,verdict in zip(bind,lines,verdicts[task])]
                 return dict(goldId='仅测试',sourceEvidenceId='隔离试验',verifierRunId='独立题源试验运行',verifierPrincipal='独立题源试验',
                             boundPayloadSHA256=g.evidence.digest(payload),allClaimsAndConditionsVerified=True,independentOfDraftAndReviews=True,
                             claims=claims,claimSetSHA256=g.evidence.digest(claims),assessmentSHA256=g.evidence.digest(scope))
@@ -99,6 +101,10 @@ def main():
         test(task+' 完整审查包绑定冻结尝试、有序照片和原文指纹',
              p['作答绑定']==g.binding_fields(ident) and p['原件']==[photo] and any(q['id']=='Q-K01' for q in packet['逐项']),
              dict(审查包SHA256=g.evidence.digest(packet),问题数=len(packet['逐项'])))
+        observation = fd['historicalSubmissionEvidence']
+        expected_history = {key:observation[key] for key in ('sourceLog','submittedAt','actualAssessment','helpStatus')}
+        expected_history['冻结记录SHA256'] = g.evidence.digest(fd)
+        test(task+' 照片审查包同看已冻结的课堂观察及受助记录',packet.get('既有课堂观察')==expected_history)
         run('照片反馈正常入口逐问核完')
         run('无独审文件拦截',noreview=True,wanted='需要 1 份')
         run('独审未提供阅图事件拦截',hostfault='missing',wanted='查看原照片')

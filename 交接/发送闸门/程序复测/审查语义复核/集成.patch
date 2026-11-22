@@ -1,0 +1,81 @@
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -3365,6 +3365,54 @@
+         raise GateError('原签审查包不能读回') from exc
+ 
+ 
++def review_semantic_problems(rv, packet, request, original):
++    policy = '831-review-semantics-1'
++    scopes, units = {}, []
++    for question in packet['逐项']:
++        qid = question['id']
++        scope = review_anchor(packet, question)
++        anchor = evidence.digest(scope)
++        scopes[anchor] = scope
++        units.append(dict(id='问题:' + qid, question=question['问题'], ruleContext=question.get('条文', []),
++                          runRequirement=question.get('规则依据'), canBeInapplicable=question['可不适用'],
++                          anchor=question['锚节'], anchorTextKey=anchor, answer=rv['逐项'][qid]))
++    units.extend(dict(id='检查点:' + point['id'], checkpoint=point, answer=rv['逐处'][point['id']])
++                 for point in packet['逐处'])
++    if packet.get('分条独审依据'):
++        units.append(dict(id='本条核查', question=packet['本条作答要求'], answer=rv['本条核查']))
++    if not units:
++        return ['审查包没有可独立核对的证据项']
++    case = dict(body=packet['正文'], scopeTexts=scopes, units=units)
++    case_sha = evidence.digest(case)
++    side = rv['审查端']
++    reply = evidence.host_request(side, 'verify-review-semantics',
++                                  dict(policy=policy, review=request, caseSHA256=case_sha, case=case))
++    identity = dict(side=side, policy=policy, reviewId=request['reviewId'], originalRunId=original['runId'],
++                    originalReviewer=original['reviewerPrincipal'], originalChallengeId=original['challengeId'],
++                    packetSHA256=request['packetSHA256'],
++                    reportSHA256=request['reportSHA256'], caseSHA256=case_sha)
++    run, principal = reply.get('semanticRunId'), reply.get('semanticPrincipal')
++    forbidden = {*original['authorPrincipals'], original['reviewerPrincipal'], original['delegatorPrincipal']}
++    checks = reply.get('checks')
++    origin = reply.get('semanticOrigin')
++    original_observed = (origin == 'original-platform' and run == original['runId']
++                         and principal == original['reviewerPrincipal'])
++    independent = (origin in ('independent-platform', 'isolated-provider')
++                   and run != original['runId'] and principal not in forbidden)
++    if (reply.get('identity') != identity or not isinstance(run, str) or not run
++            or not isinstance(principal, str) or not principal or not (original_observed or independent)
++            or not isinstance(checks, list) or len(checks) != len(units)):
++        return ['独立语义复核与本端、原签包、审单或运行不符']
++    for expected, actual in zip(units, checks):
++        if (not isinstance(actual, dict) or actual.get('id') != expected['id']
++                or actual.get('status') not in ('supported', 'unsupported', 'uncertain')
++                or not isinstance(actual.get('reason'), str) or not actual['reason'].strip()
++                or len(actual['reason']) > 1000):
++            return ['独立语义复核漏项或未给对应证据']
++    return [row['id'] + ' 未通过独立语义复核：' + row['reason']
++            for row in checks if row['status'] != 'supported']
++
++
+ def verify_review_file(f, rv, packet, side, numbered=True):
+     errors = validate_review(rv, packet, side)
+     if rv.get('结论') != '通过':
+@@ -3393,6 +3441,12 @@
+         return None, [hit('F26','宿主未核实新开互盲运行、委托和作者身份分离或本次一次性挑战')]
+     if (host.get('model'), host.get('effort')) != (rv['模型'], rv['强度']):
+         return None, [hit('F26','签发端实得型号和强度与审单不符')]
++    semantic_policy = rules().get('审查语义复核')
++    if semantic_policy is not None:
++        need(semantic_policy == '831-review-semantics-1', '语义复核政策版本未支持')
++        semantic = review_semantic_problems(rv, packet, request, host)
++        if semantic:
++            return None, [hit('F26', why) for why in semantic[:6]]
+     row=dict(file=rel(f),sha256=sha_file(f),principal=host['reviewerPrincipal'],runId=host['runId'],challengeId=host['challengeId'],审查序号=slot)
+     if '读题依据' in packet:
+         row['读题依据SHA256'] = evidence.digest(packet['读题依据'])
+--- a/发送闸门/放行证据.py
++++ b/发送闸门/放行证据.py
+@@ -187,7 +187,7 @@
+     nonce = secrets.token_hex(24)
+     request = dict(version=1, operation=operation, side=side, nonce=nonce, payload=payload)
+     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+-        conn.settimeout(30)
++        conn.settimeout(145 if operation == 'verify-review-semantics' else 30)
+         conn.connect(str(endpoint))
+         _, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+         require(uid == 0, '原生适配器进程身份验证未通过')

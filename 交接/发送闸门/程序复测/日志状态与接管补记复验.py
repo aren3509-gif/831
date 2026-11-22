@@ -54,9 +54,16 @@ def exercise(source, base, patch):
     later_day, _ = populate(gate, base, '晚一日', [probe, previous, first, second, third, future])
     assert fixture.git(seed, 'remote') == ''
 
-    takeover_event = {'event': 'takeover', 'actor': 'GPT', 'reason': '仓外接管测试'}
-    fixture.write_json(seed / '授课权.json', {'holder': 'GPT', 'sessionHash': gate.sha_text(gate.token()),
-                                            'history': [takeover_event]})
+    prior = gate.load_json(seed / '授课权.json')
+    fixture.git(seed, 'add', '.')
+    fixture.git(seed, 'commit', '-qm', '仓外原授课权夹具')
+    switched_at = '2026-11-22T12:10:00+08:00'
+    switch_token = '仓外本次接管令牌'
+    takeover_event = {'event': 'takeover', 'actor': 'GPT', 'reason': '仓外接管测试',
+                      'previousHolder': prior['holder'], 'at': switched_at}
+    fixture.write_json(seed / '授课权.json', {'holder': 'GPT', 'since': switched_at,
+                                            'sessionHash': gate.sha_text(switch_token),
+                                            'history': [*prior['history'], takeover_event]})
     capability = {'side': 'GPT', 'version': gate.rules_version(), 'attestationId': probe['attestationId'],
                   'logKey': probe['key']}
     fixture.write_json(gate.cap_path('GPT'), capability)
@@ -71,7 +78,7 @@ def exercise(source, base, patch):
     subprocess.run(['git', 'clone', '--quiet', '--no-hardlinks', str(seed), str(reader)], check=True)
     reader_gate = fixture.load(reader / fixture.CORE, 'takeover_reader')
     reader_gate.sealed_status = lambda _day: ([], True, [])
-    (reader_gate.git_dir() / gate.SESSION_TOKEN).write_text(gate.token(), encoding='utf-8')
+    (reader_gate.git_dir() / gate.SESSION_TOKEN).write_text(switch_token, encoding='utf-8')
     anchor = reader_gate.evidence.Ledger(reader).anchor
     session_path = reader_gate.session_path(2)
     before = session_path.read_bytes()

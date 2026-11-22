@@ -75,7 +75,7 @@ def main(root):
     # 不模拟正常开课的签发；原 cmd_open 自检短路应先于任何原生开课命令。
     g.verify_capability = lambda side:None
     g.hold_authority = lambda side:None
-    g.remote_session = lambda s:None
+    g.remote_session = lambda s, **kwargs:(None,None,[])
     g.backtrace_problems = lambda:[]
     g.token = lambda:'仅仓外测试'
     g.runtime = lambda:{'day':1}
