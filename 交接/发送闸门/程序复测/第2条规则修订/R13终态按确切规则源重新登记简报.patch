@@ -1,0 +1,127 @@
+--- a/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
++++ b/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
+@@ -4,7 +4,9 @@
+ 运行，全通过后才CAS回写显式publishPaths。失败不reset/clean，不覆盖未知并发内容。
+ """
+ import argparse
++import ast
+ import contextlib
++from datetime import datetime
+ import fcntl
+ import hashlib
+ import importlib.util
+@@ -179,8 +181,11 @@
+ POLICY_GATE = '方案/课堂执行/R5当前升级准入.json'
+ TRANSITION_RECEIPT = '831-r13-policy-v2-stage-v1'
+ FINAL_INPUTS = {'stageTransaction', 'installation', 'readback', 'priorStageRunner',
+-                'priorStageReview', 'briefBefore'}
++                'priorStageReview', 'briefBefore', 'briefAfter', 'briefRegistrationOutput'}
+ FINAL_IMAGES = {'versionBeforeSHA256', 'versionAfterSHA256'}
++FINAL_BRIEF_PLAN = {'briefPlanCommit', 'briefProgramSHA256'}
++BRIEF_APP = '开课简报.py'
++BRIEF_NOTE = '终态当前版本与规则实物已按本次独立读回登记，待复核并不具免读或放行效力。'
+ POLICY_BRIEF = '开课简报基准.json'
+ POLICY_VERSION = '当前版本.json'
+ POLICY_SEAL_MUTABLE = {POLICY_GATE, '831-base-manifest.json', REMOVALS, '当前版本.json',
+@@ -199,7 +204,7 @@
+     phase = transition.get('phase')
+     required = {'phase', 'beforeSHA256', 'afterSHA256'}
+     need((phase == 'stage' and set(transition) == required) or
+-         (phase == 'finalize' and set(transition) == required | FINAL_INPUTS | FINAL_IMAGES),
++         (phase == 'finalize' and set(transition) == required | FINAL_INPUTS | FINAL_IMAGES | FINAL_BRIEF_PLAN),
+          '政策转换字段或阶段无效')
+     old, new = transition['beforeSHA256'], transition['afterSHA256']
+     need(sha256_value(old) and sha256_value(new) and old != new, '政策接续工具须绑定不同的前后像')
+@@ -215,7 +220,9 @@
+          '终态只能添加实际安装和独立读回，不得再次换接续工具')
+     readback_reviewer(bundle, review)
+     need({POLICY_BRIEF, POLICY_VERSION} <= publish and
+-         all(sha256_value(transition[key]) for key in FINAL_IMAGES) and
++         all(sha256_value(transition[key]) for key in FINAL_IMAGES | {'briefProgramSHA256'}) and
++         isinstance(transition['briefPlanCommit'], str) and len(transition['briefPlanCommit']) in (40, 64) and
++         all(c in '0123456789abcdef' for c in transition['briefPlanCommit']) and
+          transition['versionBeforeSHA256'] == bundle['preconditions'].get(POLICY_VERSION) and
+          transition['versionBeforeSHA256'] != transition['versionAfterSHA256'] and
+          transition['briefBefore']['sha256'] == bundle['preconditions'].get(POLICY_BRIEF),
+@@ -367,19 +374,62 @@
+              '应用或重绑期间改变本批实际历史前像')
+ 
+ 
+-def validate_terminal_brief(root, transition, before_state):
++def brief_source_contract(raw):
++    names = {}
++    for statement in ast.parse(raw).body:
++        if not isinstance(statement, ast.Assign):
++            continue
++        for target in statement.targets:
++            if isinstance(target, ast.Name) and target.id in {'RULE_FILES', 'DIGEST'}:
++                need(target.id not in names, '简报来源契约出现重复声明')
++                names[target.id] = ast.literal_eval(statement.value)
++    paths, content = names.get('RULE_FILES'), names.get('DIGEST')
++    need(isinstance(paths, list) and paths and all(isinstance(path, str) for path in paths)
++         and len(set(paths)) == len(paths) and POLICY_VERSION in paths
++         and isinstance(content, str) and content.strip(), '简报实际规则来源契约无效')
++    return [relative(path) for path in paths], content
++
++
++def validate_terminal_brief(root, transition, before_state, actual_stage_base):
+     before_path = check_ref(root, transition['briefBefore'])
++    after_path = check_ref(root, transition['briefAfter'])
++    invocation = original_json(root, transition['briefRegistrationOutput'])
+     version = file_state(root, POLICY_VERSION)
+     need(version and version['sha256'] == transition['versionAfterSHA256'] and
+-         before_state['sha256'] == transition['briefBefore']['sha256'], '终态简报派生的版本前后像失配')
++         before_state['sha256'] == transition['briefBefore']['sha256'], '终态简报与准确版本前后像失配')
++    need(invocation == {'passed': True, 'scope': '待复核基准，不具免读效力；复核通过后运行 --复核通过'},
++         '缺原简报待复核登记命令通过回执')
++    current = file_state(root, POLICY_BRIEF)
++    need(current == {'sha256': transition['briefAfter']['sha256'], 'mode': before_state['mode']},
++         '终态简报实际字节与可审原命令后像不符')
+     helper = load_module(root, FIXED_TOOLS['r12'], 'r13_policy_brief_format')
+-    doc, fmt = helper.fmt_of(source(root, before_path).read_bytes())
+-    covers = doc.get('pending', {}).get('digestCovers', {})
+-    need(covers.get(POLICY_VERSION) == transition['versionBeforeSHA256'], '简报原唯一覆盖指针未绑定当前版本前像')
+-    covers[POLICY_VERSION] = version['sha256']
+-    expected = {'sha256': digest(helper.dump(doc, fmt)), 'mode': before_state['mode']}
+-    need(file_state(root, POLICY_BRIEF) == expected,
+-         '简报终态只允许一个已审当前版本覆盖指针精确派生')
++    old, old_format = helper.fmt_of(source(root, before_path).read_bytes())
++    updated, new_format = helper.fmt_of(source(root, after_path).read_bytes())
++    need(set(old) == set(updated) == {'meaning', 'reviewed', 'pending'}
++         and old['meaning'] == updated['meaning']
++         and helper.dump({'reviewed': old['reviewed']}, old_format)
++             == helper.dump({'reviewed': updated['reviewed']}, new_format),
++         '终态简报改变已复核原件或说明')
++    prior = old['pending']
++    pending = updated['pending']
++    plan = transition['briefPlanCommit']
++    need(isinstance(prior, dict) and prior.get('digestCovers', {}).get(POLICY_VERSION) == transition['versionBeforeSHA256']
++         and isinstance(pending, dict) and set(pending) == {'commit', 'updatedAt', 'auditNote', 'digestSHA256', 'digestCovers'}
++         and pending['commit'] == plan and pending['auditNote'] == BRIEF_NOTE
++         and isinstance(pending['updatedAt'], str), '终态简报缺本次准确计划树和待复核登记身份')
++    timestamp = datetime.strptime(pending['updatedAt'], '%Y-%m-%d %H:%M')
++    need(timestamp.strftime('%Y-%m-%d %H:%M') == pending['updatedAt'], '待复核登记时间格式不符')
++    need(git(root, 'rev-list', '--parents', '-n', '1', plan).decode().split() == [plan, actual_stage_base],
++         '终态简报计划树与真实首阶段父像不符')
++    raw = source(root, BRIEF_APP).read_bytes()
++    need(digest(raw) == transition['briefProgramSHA256'] and git(root, 'show', plan + ':' + BRIEF_APP) == raw
++         and digest(git(root, 'show', plan + ':' + POLICY_BRIEF)) == before_state['sha256'],
++         '终态简报入口或计划树中的原有简报不符')
++    paths, content = brief_source_contract(raw)
++    actual = {name: digest(source(root, name).read_bytes()) for name in paths}
++    tree = {name: digest(git(root, 'show', plan + ':' + name)) for name in paths}
++    need(pending['digestCovers'] == actual == tree and pending['digestSHA256'] == digest(content.encode('utf-8')),
++         '终态简报未完整绑定本次终态实际来源、计划树和摘要正文')
+ 
+ 
+ def check_policy_final_files(root, transition):
+@@ -388,7 +438,8 @@
+     for path, expected in transaction['policyV2Stage']['paths'].items():
+         if path not in POLICY_SEAL_MUTABLE and path != POLICY_BRIEF:
+             need(file_state(root, path) == expected, '终态改变了独立读回过的政策实物：' + path)
+-    validate_terminal_brief(root, transition, transaction['policyV2Stage']['paths'][POLICY_BRIEF])
++    validate_terminal_brief(root, transition, transaction['policyV2Stage']['paths'][POLICY_BRIEF],
++                            transaction['sourceCommit'])
+     for ref, path in (('installation', POLICY_INSTALL), ('readback', POLICY_READBACK)):
+         state = file_state(root, path)
+         need(state and state['sha256'] == transition[ref]['sha256'],
