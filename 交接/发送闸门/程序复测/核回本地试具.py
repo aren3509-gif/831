@@ -50,7 +50,8 @@ def fixture(candidate, root, reg, attachments=False):
     git(root, 'init', '--initial-branch=main', str(sender))
     git(sender, 'config', 'user.name', '831 Local Admission Review')
     git(sender, 'config', 'user.email', 'admission-review@example.invalid')
-    layout = tuple(str(path.relative_to(candidate)) for path in candidate.glob('发送闸门/完整正文排版.py'))
+    layout = tuple(str(path.relative_to(candidate)) for glob in ('发送闸门/完整正文排版.py', '发送闸门/katex.json')
+                   for path in candidate.glob(glob))
     for item in (*FILES, *layout, '发送闸门/规则.json'):
         put(sender, item, (candidate / item).read_bytes())
     g = read_native_module(sender / '发送闸门.py', 'gate_review')

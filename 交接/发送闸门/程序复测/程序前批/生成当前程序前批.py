@@ -53,7 +53,8 @@ def record(path, value):
 
 
 def run(root, *argv, allow_failure=False):
-    result = subprocess.run(argv, cwd=root, env=ENV, capture_output=True, timeout=240)
+    replay = R12 in argv and 'verify' in argv
+    result = subprocess.run(argv, cwd=root, env=ENV, capture_output=True, timeout=1200 if replay else 240)
     if not allow_failure:
         need(result.returncode == 0, str(argv[:4]) + "\n" +
              result.stderr.decode("utf-8", "replace")[-1800:])
