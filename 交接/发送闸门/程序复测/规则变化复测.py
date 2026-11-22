@@ -193,6 +193,21 @@ with tempfile.TemporaryDirectory(prefix='831-24-仓外-') as td:
     g.self_test=lambda:[x[0] for x in g.mapping_problems()]+[i for i,exp,got,ok in differential() if not ok]
     test_entry('日结仅有回归但新增问题未入包不放行',False,'核',close,reason='日结新增落点')
     append('审查项细化.json',question)
+    # 当日机械拦截样例也须同时有具体审查问题，且作用于相应稿型。
+    staged=g.load_json(g.ADD/'回归样例.json')
+    mechanical=dict(sample,id='4-当日漏网',期望='拦 F16',草稿='---\n类型：讲解\n---\n这是一段讲解。')
+    staged['items'].append(mechanical)
+    for reference in (None, 'Q-24-日结'):
+        if reference: mechanical['审查落点']=reference
+        g.save_json(g.ADD/'回归样例.json',staged)
+        last=differential()[-1]
+        assert_case('当日回归拒绝'+('错稿型审查项' if reference else '遗漏审查项'),not last[-1] and '适用的具体审查项' in last[2])
+    added_q=dict(question,id='Q-4-标题',q='本段讲解的标题是否明确比较对象？',types=['讲解'])
+    append('审查项细化.json',added_q)
+    mechanical['审查落点']=added_q['id']
+    g.save_json(g.ADD/'回归样例.json',staged)
+    last=differential()[-1]
+    assert_case('当日漏网原文实际触发目标F16且有相应细化审查项',last[-1] and 'F16' in last[2])
     staged=g.load_json(g.ADD/'回归样例.json')
     deferred=copy.deepcopy(sample);deferred.update(id='24-待程序化',期望='待程序化',七项指令='仓外待办七项',审查落点='Q-24-日结')
     staged['items'].append(deferred);g.save_json(g.ADD/'回归样例.json',staged)

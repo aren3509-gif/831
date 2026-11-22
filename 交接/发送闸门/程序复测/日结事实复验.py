@@ -77,6 +77,13 @@ with tempfile.TemporaryDirectory(prefix='831-daily-facts-') as tmp:
         reference = report.read_text()
         check('四份实际日结文件逐一核指纹',all(gate.sha_file(root/p) in reference for p in paths[:-1]))
         check('完整报告可通过日结事实检查',gate.dayend_check(False,paths) == [])
+        samples = gate.ADD / '回归样例.json'
+        gate.save_json(samples, {'items':[{'id':'当日补登','日':1,'草稿':'课堂测试原句','来源':'仓外复测','期望':'拦 F16'}]})
+        check('日报生成后追加的漏网样例不能漏报',any('日报漏网问题' in e for e in gate.dayend_check(False,paths)))
+        run('日报')
+        check('重生日报逐条列出当日漏网原件','- 当日补登｜拦 F16｜仓外复测' in report.read_text() and not gate.dayend_check(False,paths))
+        gate.save_json(samples, {'items':[]})
+        run('日报')
         for field in ('课程日','停点','未完成','待核作答','停点帮助记录','已发到','实际占用','日结产物'):
             report.write_text(reference.replace('- '+field+'：','- 漏记'+field+'：',1))
             check('拒绝误写'+field, bool(gate.dayend_check(False,paths)))
@@ -146,6 +153,23 @@ with tempfile.TemporaryDirectory(prefix='831-daily-facts-') as tmp:
         run('日报','--分析',detailed)
         session['releases'][-1] = close_with(instruction)
         check('七项齐全且用真实原证据可以通过',not gate.dayend_check(True,paths))
+        deferred = dict(id='D1-测试漏项', 日=1, 草稿='课堂测试原句', 来源='仓外复测',
+                        期望='待程序化', 审查落点='Q-日结', 七项指令='T01，D1-改1')
+        gate.save_json(samples, {'items':[deferred]})
+        run('日报','--分析',teacher)
+        session['releases'][-1] = close_with('无待改项。')
+        check('有待程序化漏项不能用无待改项收口',any('没有对应的七项指令' in e for e in gate.dayend_check(True,paths)))
+        run('日报','--分析',detailed)
+        session['releases'][-1] = close_with(instruction)
+        check('待程序化原件绑定日报中实际存在的指令编号',not gate.dayend_check(True,paths))
+        deferred['七项指令'] = 'T01，另一个编号'
+        gate.save_json(samples, {'items':[deferred]})
+        check('另一项真实七项指令不能替代本项',any('没有对应的七项指令' in e for e in gate.dayend_check(True,paths)))
+        deferred['七项指令'] = instruction
+        gate.save_json(samples, {'items':[deferred]})
+        check('待程序化原件可直接绑定完整指令',not gate.dayend_check(True,paths))
+        gate.save_json(samples, {'items':[]})
+        run('日报','--分析',detailed)
         _, sent = gate.parse_draft(closing_path.read_text())
         source_token = '手机课堂记录/D1课堂时序.md'
         masked = gate.daily_closing_prose(sent+'\n学习正文：2/3。'+source_token, instruction)

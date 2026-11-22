@@ -96,7 +96,7 @@ def end(stop,reportwait):
     ss['中停凭据']=dict(kind='用户停课', eventId='模拟停课事件', original='测试停课') if stop else None
     with patch.object(g,'REPORT',td),patch.object(g,'load_session',return_value=ss),patch.object(g,'verified_stop',return_value=stop),patch.object(g,'self_test',return_value=[]):
         facts=g.daily_facts(ss,rt,reg,g.receipt_now(),[] if reportwait=='无' else [reportwait])
-        report.write_text('## 交接（事实部分由闸门生成）\n\n'+'\n'.join(facts)+'\n\n## 交接（教师分析与七项指令）\n\n'+analysis)
+        report.write_text('## 漏网问题\n\n- 无\n\n## 交接（事实部分由闸门生成）\n\n'+'\n'.join(facts)+'\n\n## 交接（教师分析与七项指令）\n\n'+analysis)
         return g.dayend_check(stop,[g.rel(report),*g.daily_product_paths(1)])
 wait=g.waiting_submissions(ss,rt);test('待核列出准确稿版本',any(ident[5] in w for w in wait))
 test('中停交接列出两注册输出与三个确切小问',all(q in wait[0] for q in g.assessment_scope(reg,rt,ident,fd,'')['注册输出']+g.assessment_scope(reg,rt,ident,fd,'')['补核小问']))

@@ -1,0 +1,59 @@
+{
+  "隔离组件实测通过": true,
+  "完成受保护装入": false,
+  "完成装后独立读回": false,
+  "基准提交": "944a50075cacb8e8ffe7579d79c5c4744791c049",
+  "沿用基线回放": {
+    "原条数": 3546,
+    "原差异": 0,
+    "本次未重放": true
+  },
+  "真实政策独审审查包逐文件匹配数": 17,
+  "R13真实入口": {
+    "退出码": 1,
+    "原因": "ValueError: 缺精确bundle/入口代码非作者实审"
+  },
+  "原授课权校验": {
+    "退出码": 1,
+    "原因": "授课权不在本检出；先按原流程start，不接管"
+  },
+  "原R12 apply隔离组件": {
+    "退出码": 0,
+    "匹配候选字节数": 18,
+    "写入数": 18
+  },
+  "R13原不可变工具校验": {
+    "退出码": 1,
+    "原因": "流水线修改了已审输入/工具：方案/课堂执行/核验R12当前接续.py"
+  },
+  "候选政策前置核验": {
+    "versions": 2,
+    "latestDirectory": "方案/会话交接/20261121-模型政策v2",
+    "activeNodeSHA256": "b0d880de9e24186cb64fe1fccf19c4cd9bd78db3bc68d6617457a17b68be26fc",
+    "stateFromRuntime": {
+      "formalStarted": true,
+      "formalStartDate": "2026-11-11",
+      "currentFormalDay": 1
+    },
+    "phase": "before-readback",
+    "approvedSourceCount": 0,
+    "passed": true,
+    "adopted": false,
+    "studentFactsWritten": false,
+    "readOnly": true
+  },
+  "候选政策完整核验": {
+    "passed": false,
+    "adopted": false,
+    "readOnly": true,
+    "studentFactsWritten": false,
+    "error": "政策核验工具未绑定当前受保护装入"
+  },
+  "原R12 admit隔离组件": {
+    "退出码": 1,
+    "原因": "停止：新增来源不存在：方案/会话交接/20261121-模型政策v2/安装与读回.json"
+  },
+  "受保护课堂源与实际运行账哈希": "保持原值",
+  "真实授课凭据": false,
+  "远端和开课调用数": 0
+}
