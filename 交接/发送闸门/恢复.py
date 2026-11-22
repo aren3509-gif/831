@@ -29,7 +29,7 @@ def worktree_hash(target, base_revision):
         return subprocess.check_output([*cmd, 'write-tree'], env=env).decode().strip()
 
 
-def restore_current_program(target):
+def restore_current_program(target, rules_base=None):
     package = here / '程序复测'
     fingerprint = json.loads((package/'程序候选指纹.json').read_bytes())
     patch = (package/'程序差分.patch').read_bytes()
@@ -39,17 +39,26 @@ def restore_current_program(target):
     if digest(history.read_bytes()) != fingerprint['程序历史包SHA256']:
         sys.exit('程序历史包与本批指纹不符')
     reviewed = 'refs/heads/gate-program-reviewed'
-    git(target, 'fetch', '--no-tags', history, reviewed + ':' + reviewed)
-    if (git(target, 'rev-parse', reviewed).decode().strip() != fingerprint['隔离程序提交']
-            or git(target, 'rev-parse', reviewed + '^{tree}').decode().strip() != fingerprint['树']):
+    tip = 'refs/handoff/当前程序'
+    git(target, 'fetch', '--no-tags', history, reviewed + ':' + tip)
+    if (git(target, 'rev-parse', tip).decode().strip() != fingerprint['隔离程序提交']
+            or git(target, 'rev-parse', tip + '^{tree}').decode().strip() != fingerprint['树']):
         sys.exit('程序历史提交或树与本批指纹不符')
+    revision, expected_tree = fingerprint['隔离程序提交'], fingerprint['树']
+    if rules_base is not None:
+        git(target, 'merge-base', '--is-ancestor', candidate, rules_base)
+        git(target, 'merge-base', '--is-ancestor', rules_base, tip)
+        revision = rules_base
+        expected_tree = git(target, 'rev-parse', revision + '^{tree}').decode().strip()
+        patch = git(target, 'diff', '--binary', candidate, revision)
+    git(target, 'branch', 'gate-program-reviewed', revision)
     apply = ['git', '-C', str(target), 'apply']
     subprocess.run([*apply, '--check', '-'], input=patch, check=True)
     subprocess.run([*apply, '-'], input=patch, check=True)
     tree = worktree_hash(target, candidate)
-    if tree != fingerprint['树'] or digest((target/ledger).read_bytes()) != expected_ledger:
+    if tree != expected_tree or digest((target/ledger).read_bytes()) != expected_ledger:
         sys.exit('程序恢复后完整 Git 树或正式运行账指纹不符')
-    return {'当前程序树': tree, '隔离程序提交': fingerprint['隔离程序提交']}
+    return {'当前程序树': tree, '隔离程序提交': revision}
 
 
 def restore_current_rules(target, program):
@@ -78,7 +87,7 @@ def main():
     parser.add_argument('--基准库', required=True, type=Path)
     parser.add_argument('--新隔离目录', required=True, type=Path)
     parser.add_argument('--当前程序', action='store_true', help='应用同分支累计程序补丁，并核对完整 Git 树')
-    parser.add_argument('--当前规则', action='store_true', help='在当前程序之上恢复已确认的第2条隔离规则树')
+    parser.add_argument('--当前规则', action='store_true', help='按该规则批已签审的程序基准恢复第2条规则树')
     args = parser.parse_args()
     source = args.基准库.resolve()
     target = args.新隔离目录.resolve()
@@ -109,7 +118,11 @@ def main():
     assert not (target/'发送闸门/备课/第01天/封存清单.json').exists()
     assert [p.name for p in (target/'发送闸门/备课').iterdir() if p.is_dir()] == ['第01天']
     assert git(target,'rev-parse','HEAD').decode().strip() == base
-    program = restore_current_program(target) if args.当前程序 or args.当前规则 else {}
+    rules_base = None
+    if args.当前规则:
+        manifest = here / '程序复测' / '第2条规则修订' / '最终规则树指纹.json'
+        rules_base = json.loads(manifest.read_bytes())['程序基准']
+    program = restore_current_program(target, rules_base) if args.当前程序 or args.当前规则 else {}
     if args.当前规则:
         program.update(restore_current_rules(target, program))
     subprocess.run([sys.executable,'-B','发送闸门.py','--help'],cwd=target,check=True,stdout=subprocess.DEVNULL)

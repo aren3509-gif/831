@@ -21,6 +21,7 @@ import uuid
 
 from 隔离 import BRANCH,RUNTIME,encoded,git,need,read,rel,sandbox,sha,sha_file,store
 from 闸门启动 import module
+import 可见排版
 
 
 def now():
@@ -145,6 +146,8 @@ class Service:
         need(git(witness,'remote','get-url','origin')==str(bare),'独立收件检出远端不正确')
         self.e=module(checkout/'发送闸门/放行证据.py','test_receiver_evidence')
         self.ledger=self.e.Ledger(witness)
+        self.layout_gate=(module(checkout/'发送闸门.py','receiver_layout_gate')
+                          if (checkout/'发送闸门/完整正文排版.py').is_file() else None)
         self.provider,self.provider_pid=provider,provider_pid
         self.http=ThreadingHTTPServer(('127.0.0.1',0),self.handler())
         self.origin='http://127.0.0.1:'+str(self.http.server_port)
@@ -182,6 +185,13 @@ class Service:
             need('teachingDeadlineUTC' not in p, '非教学消息不得绑定教学截止')
         else:
             teaching_deadline(deadline)
+        if self.layout_gate:
+            checked=p['wire']['text']
+            self.layout_gate.measure_bodies([checked])
+            need(all(row[1]<=row[0] and not any(row[2:]) for row in self.layout_gate._FULL_WIDTH[checked].values()),
+                 '受控收件预约的同版四宽排版未通过')
+            need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
+                 p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版期间实际Git或运行账已改变')
         proof=self.provider_call('reserve-release',p)
         if deadline is not None:
             need(proof.get('teachingDeadlineUTC') == deadline, '独立输入服务未核准原时钟截止')
@@ -331,9 +341,10 @@ class Service:
                 with closing(connection(service.db,True)) as con:
                     if len(parts)==3 and parts[0]=='media' and parts[2].isdigit():
                         row=con.execute('SELECT content,mime FROM media WHERE key=? AND indexInMessage=?',(parts[1],int(parts[2]))).fetchone()
-                    elif len(parts)==2 and parts[0]=='lesson':
+                    elif len(parts)==2 and parts[0] in ('lesson','original'):
                         item=con.execute('SELECT wire FROM delivery WHERE key=?',(parts[1],)).fetchone()
-                        row=(service.html(parts[1],json.loads(item[0])),'text/html; charset=utf-8') if item else None
+                        view=service.html if parts[0]=='lesson' else service.original_html
+                        row=(view(parts[1],json.loads(item[0])),'text/html; charset=utf-8') if item else None
                     else:
                         row=None
                 if row is None:
@@ -348,6 +359,13 @@ class Service:
         return Handler
 
     def html(self,key,wire):
+        if self.layout_gate:
+            articles,equations=可见排版.article(self.layout_gate,key,wire)
+            page=self.layout_gate.layout.layout_page(articles,equations,self.layout_gate.katex_dir())
+            return (page+'<footer><a href="/original/'+html.escape(key,quote=True)+'">查看原文</a></footer>').encode()
+        return self.original_html(key,wire)
+
+    def original_html(self,key,wire):
         text,position=wire['text'],0
         parts=[]
         for i,item in enumerate(wire['attachments']):
@@ -367,7 +385,8 @@ class Service:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=chrome,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
             page=browser.new_page(viewport=dict(width=390,height=740))
-            page.goto(self.origin+'/lesson/'+key,wait_until='networkidle')
+            view='original' if self.layout_gate else 'lesson'
+            page.goto(self.origin+'/'+view+'/'+key,wait_until='networkidle')
             rendered=page.locator('article').evaluate('''a => [...a.childNodes].map(n => n.nodeType===3
                 ? n.textContent : [n.tagName,n.complete,n.naturalWidth,n.naturalHeight])''')
             cursor,expected=0,[]
@@ -387,7 +406,11 @@ class Service:
             for i,item in enumerate(wire['attachments']):
                 actual=page.request.get(self.origin+f'/media/{key}/{i}')
                 need(actual.ok and sha(actual.body())==item['sha256'],'实际浏览器所取附件与原样不同')
-            page.screenshot(path=path,full_page=True)
+            if self.layout_gate:
+                display=可见排版.verify(self.layout_gate,page,self.origin,key,wire,path)
+                store(path.with_suffix('.显示读回.json'),display)
+            else:
+                page.screenshot(path=path,full_page=True)
             browser.close()
         return path
 

@@ -1,0 +1,193 @@
+diff --git a/发送闸门.py b/发送闸门.py
+index 29784e6..99f8638 100644
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -140,6 +140,7 @@ correction = load_module('发送闸门/历史纠正.py', 'gate831_correction')
+ economics = load_module('发送闸门/经济学核验.py', 'gate831_economics')
+ D1_FEEDBACK = '方案/课堂执行/第1天原稿补核答可信接线.py'
+ d1_feedback = load_module(D1_FEEDBACK, 'gate831_d1_feedback')
++layout = load_module('发送闸门/完整正文排版.py', 'gate831_layout')
+ ECON_RULES = '发送闸门/经济学题簇.json'
+ 
+ 
+@@ -892,9 +893,45 @@ def measure_widths(items):
+ _FULL_WIDTH = {}
+ 
+ 
++def layout_articles(bodies, image_url=None):
++    """为实际展示及验宽生成同一正文；自定义媒体 URL 仍须绑定原图位置。"""
++    import html
++    equations,articles=[],[]
++    for body in bodies:
++        source=[]
++        fragments={}
++        prefix='GATE'+sha_text(body)[:16]+'X'
++        need(prefix not in body,'渲染占位符与原稿冲突')
++        for kind,a,b,value in segments(body):
++            if kind=='prose':
++                source.append(body[a:b]); continue
++            marker=prefix+str(len(fragments))+'Z'
++            source.append(marker)
++            if kind=='image':
++                if image_url is None:
++                    path=(ROOT/value).resolve()
++                    need(value and path.is_relative_to(ROOT) and path.is_file(),'整稿渲染的图片源无效')
++                    mime={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'}.get(path.suffix.lower())
++                    need(mime,'未登记的图片类型')
++                    src='data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode()
++                else:
++                    src=image_url(a,b,value)
++                alt=IMAGE.fullmatch(body[a:b]).group(1)
++                fragments[marker]='<img alt="'+html.escape(alt,quote=True)+'" src="'+html.escape(src,quote=True)+'">'
++            else:
++                fragments[marker]='<span data-eq="%d"></span>'%len(equations)
++                equations.append((value,kind=='display'))
++        rendered=subprocess.run(['pandoc','-f','commonmark+pipe_tables-raw_html','-t','html5','--wrap=none'],
++                                input=''.join(source),text=True,capture_output=True,check=True).stdout
++        for marker,fragment in fragments.items():
++            need(rendered.count(marker)==1,'整稿渲染漏掉公式或图')
++            rendered=rendered.replace(marker,fragment)
++        articles.append('<article>'+rendered+'</article>')
++    return articles,equations
++
++
+ def measure_bodies(texts):
+     """将完整学生正文在同一布局上下文中实渲染。数学式、图片和实际邻接文字共用行宽。"""
+-    import html
+     bodies = sorted(set(texts) - set(_FULL_WIDTH))
+     if not bodies:
+         return
+@@ -904,43 +941,8 @@ def measure_bodies(texts):
+         raise GateError('整稿宽度实测需要 Playwright') from exc
+     browser_path = chrome_path()
+     need(browser_path, '整稿宽度实测需要 Chromium')
+-    equations, articles = [], []
+-    for body in bodies:
+-        source = []
+-        replacements = {}
+-        prefix = 'GATE' + sha_text(body)[:16] + 'X'
+-        need(prefix not in body, '渲染占位符与原稿冲突')
+-        for kind,a,b,value in segments(body):
+-            if kind == 'prose':
+-                source.append(body[a:b])
+-                continue
+-            marker = prefix + str(len(replacements)) + 'Z'
+-            source.append(marker)
+-            if kind == 'image':
+-                need(bool(value),'整稿中图片引用为空')
+-                path = (ROOT / value).resolve()
+-                need(path.is_relative_to(ROOT) and path.is_file(), '整稿渲染的图片源无效')
+-                raw = path.read_bytes()
+-                mime = {'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'}.get(path.suffix.lower())
+-                need(mime, '未登记的图片类型')
+-                alt = IMAGE.fullmatch(body[a:b]).group(1)
+-                replacements[marker] = '<img alt="' + html.escape(alt,quote=True) + '" src="data:' + mime + ';base64,' + base64.b64encode(raw).decode() + '">'
+-            else:
+-                replacements[marker] = '<span data-eq="%d"></span>' % len(equations)
+-                equations.append((value,kind=='display'))
+-        result = subprocess.run(['pandoc','-f','commonmark+pipe_tables-raw_html','-t','html5','--wrap=none'], input=''.join(source),
+-                                text=True,capture_output=True,check=True)
+-        rendered = result.stdout
+-        for marker,fragment in replacements.items():
+-            need(rendered.count(marker)==1, '整稿渲染漏掉公式或图')
+-            rendered = rendered.replace(marker,fragment)
+-        articles.append('<article>'+rendered+'</article>')
+-    assets = katex_dir()
+-    def font(match):
+-        file = assets / match[1]
+-        return 'url(data:font/woff2;base64,'+base64.b64encode(file.read_bytes()).decode()+')' if file.is_file() else 'url(data:,)'
+-    css = re.sub(r'url\((fonts/[^)]+)\)',font,(assets/'katex.min.css').read_text())
+-    style = '<style>body{margin:0;padding:0 16px;font:16px sans-serif}article{display:flow-root}img{max-width:100%;height:auto}</style>'
++    articles,equations=layout_articles(bodies)
++    document=layout.layout_page(articles,equations,katex_dir())
+     computed = {body:{} for body in bodies}
+     try:
+         with sync_playwright() as engine:
+@@ -948,30 +950,9 @@ def measure_bodies(texts):
+             try:
+                 for width in WIDTHS:
+                     page=browser.new_page(viewport={'width':width,'height':880},offline=True)
+-                    page.set_content('<!DOCTYPE html><meta charset=utf-8>'+style+''.join(articles))
+-                    page.add_style_tag(content=css)
+-                    page.add_script_tag(content=(assets/'katex.min.js').read_text())
++                    page.set_content(document)
+                     need(page.evaluate('katex.version')=='0.16.47','整稿实渲染器版本不符')
+-                    rows=page.evaluate("""async list=>{
+-                        const errors = new Set();
+-                        for(const el of document.querySelectorAll('[data-eq]')){
+-                            const n=Number(el.dataset.eq), [expression,displayMode]=list[n];
+-                            try{katex.render(expression,el,{displayMode,strict:'ignore',throwOnError:true});}
+-                            catch(_){errors.add(n);}
+-                        }
+-                        await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+-                        document.body.getBoundingClientRect(); await document.fonts.ready;
+-                        return [...document.querySelectorAll('article')].map(article=>{
+-                            const bounds=article.getBoundingClientRect();
+-                            const outside=[...article.querySelectorAll('p,li,h1,h2,h3,h4,table,img,.katex-html')].filter(el=>{
+-                                const r=el.getBoundingClientRect();
+-                                return r.left<bounds.left-1 || r.right>bounds.right+1;
+-                            });
+-                            return [article.clientWidth,article.scrollWidth,outside.length,
+-                                [...article.querySelectorAll('[data-eq]')].filter(el=>errors.has(+el.dataset.eq)).length,
+-                                [...article.images || article.querySelectorAll('img')].filter(i=>!i.naturalWidth || !i.clientWidth).length];
+-                        });
+-                    }""",equations)
++                    rows=page.evaluate('window.layoutReady')
+                     for body,row in zip(bodies,rows,strict=True):
+                         computed[body][str(width)]=row
+                     page.close()
+@@ -1423,7 +1404,7 @@ def rule_files():
+     R = rules()
+     monitored = R['监控']
+     files = set(monitored['markdown']) | set(monitored['节选']) | set(monitored['json']) | set(monitored['三表'])
+-    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py', SYNC, CLASS_GATE, EXTRACTOR))
++    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py', SYNC, CLASS_GATE, EXTRACTOR))
+     files.add(D1_FEEDBACK)
+     files.update(rel(ADD / n) for n in APPEND_FILES if n not in LEDGER_FILES)
+     return sorted(files)
+diff --git a/发送闸门/完整正文排版.py b/发送闸门/完整正文排版.py
+new file mode 100644
+index 0000000..ff406b9
+--- /dev/null
++++ b/发送闸门/完整正文排版.py
+@@ -0,0 +1,40 @@
++"""831 受控课堂浏览器的完整正文排版与尺寸读回。"""
++import base64
++import json
++import re
++
++
++def layout_page(articles,equations,assets):
++    def inline_font(match):
++        font=assets/match[1]
++        return 'url(data:font/woff2;base64,'+base64.b64encode(font.read_bytes()).decode()+')' if font.is_file() else 'url(data:,)'
++    css=re.sub(r'url\((fonts/[^)]+)\)',inline_font,(assets/'katex.min.css').read_text())
++    # 给上下标的辅助表格保留实际的 2px，行尾公式按自然宽度换行。
++    css+='body{margin:0;padding:0 16px;font:16px sans-serif}article{display:flow-root}img{max-width:100%;height:auto}article .katex .msupsub>.vlist-t2{margin-right:0}'
++    data=json.dumps(equations,ensure_ascii=True).replace('<','\\u003c')
++    return ('<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">'
++            +'<style>'+css+'</style>'+''.join(articles)+'<script>'+(assets/'katex.min.js').read_text()+'</script>'
++            +'<script>window.layoutReady=('+LAYOUT_JS+')('+data+');</script>')
++
++LAYOUT_JS='''async list=>{
++    const errors = new Set();
++    for(const el of document.querySelectorAll('[data-eq]')){
++        const n=Number(el.dataset.eq), [expression,displayMode]=list[n];
++        try{katex.render(expression,el,{displayMode,strict:'ignore',throwOnError:true});}
++        catch(_){errors.add(n);}
++    }
++    await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
++    document.body.getBoundingClientRect(); await document.fonts.ready;
++    return [...document.querySelectorAll('article')].map(article=>{
++        const bounds=article.getBoundingClientRect();
++        const outside=[...article.querySelectorAll('p,li,h1,h2,h3,h4,table,img,.katex-html')].filter(el=>{
++            const r=el.getBoundingClientRect();
++            return r.left<bounds.left-1 || r.right>bounds.right+1;
++        });
++        return [article.clientWidth,article.scrollWidth,outside.length,
++            [...article.querySelectorAll('[data-eq]')].filter(el=>errors.has(+el.dataset.eq)).length,
++            [...article.images || article.querySelectorAll('img')].filter(i=>!i.naturalWidth || !i.clientWidth).length];
++    });
++}'''
++
++

@@ -106,6 +106,8 @@ def main():
             raw_img=(installed/ref).read_bytes(); assert old(ref)==raw_img==(renderer/ref).read_bytes()
             images[ref]=dict(sha256=sha(raw_img),source=head[:2])
     if args.只定位两项:
+        if hasattr(gate,'layout'):
+            parser.error('原值与试排的 DOM 对照使用未经共同排版补丁修改的 3207c5a5 实物。')
         indexes=[i for i,h in enumerate(heads) if h[0].endswith('既有主课与补桥逐段投影.json') and h[1] in ('/goals/6/teacherText','/goals/6/guidedPrompt/context/0')]
         assert len(indexes)==2
         print(json.dumps(diagnose(gate,[bodies[i] for i in indexes],[heads[i] for i in indexes]),ensure_ascii=False,indent=2));return
@@ -125,6 +127,7 @@ def main():
         base=BASE, historicalPublicationSHA256=sha(raw), currentScopeSHA256=json_hash(heads), fields=len(fields),
         sourceJSONFiles=len(source_files),openingSHA256=sha(opening),distinctBodies=len(set(bodies)),
         renderInputSourceSHA256=sha(gate_path.read_bytes()), rendererCommit=subprocess.check_output(['git','-C',str(renderer),'rev-parse','HEAD'],text=True).strip(),
+        sharedLayoutSHA256=sha((renderer/'发送闸门/完整正文排版.py').read_bytes()) if hasattr(gate,'layout') else None,
         katexPackFileSHA256=sha((renderer/'发送闸门/katex.json').read_bytes()),chromium=subprocess.check_output([gate.chrome_path(),'--version'],text=True).strip(),
         pandoc=subprocess.check_output(['pandoc','--version'],text=True).splitlines()[0],images=images,widths=widths,rawMarkers=scoped,
         studentTextChangedFromInstalledBase=False,visualFindingsAlsoOnOriginalBytes=any(x['findings'] for x in widths.values()),
