@@ -41,6 +41,7 @@ def main():
     ap.add_argument("--replay", type=Path, required=True)
     ap.add_argument("--negative", action="store_true",
                     help="Exercise a mixed-format JSON owner that genuinely needs a rebind")
+    ap.add_argument("--核历史前像", action="store_true", help="核准入源历史归档与整批进入前的真实映射一致")
     args = ap.parse_args()
     candidate, baseline, replay = [path.resolve() for path in (args.candidate, args.baseline, args.replay)]
     env = {key: value for key, value in os.environ.items() if not key.startswith(("GIT_", "PYTHON"))}
@@ -51,7 +52,7 @@ def main():
         tool_path = code / ORIGINAL_TOOL
         tool_path.parent.mkdir(parents=True)
         tool_path.write_bytes((baseline / ORIGINAL_TOOL).read_bytes())
-        subprocess.run(["git","apply",str(Path(__file__).with_name("R12无写入保真微补丁.patch"))], cwd=code, check=True)
+        subprocess.run(["git","apply",str(Path(__file__).with_name("R12重绑与历史前像.patch" if args.核历史前像 else "R12无写入保真微补丁.patch"))], cwd=code, check=True)
         TOOL = str(tool_path)
         clone = root / "review-checkout"
 
@@ -134,12 +135,22 @@ finally:
         assert observed and all(n == 0 for n in observed), observed
         assert all(sha(clone / name) == sha(candidate / name) for name in names)
         spec = root / "policy-staged-admit.json"
+        original = json.loads(subprocess.check_output(
+            ["git", "show", "HEAD:" + GATE], cwd=clone, env=env))["approvedSourceHashes"]
+        entering = json.loads((clone / GATE).read_bytes())["approvedSourceHashes"]
+        assert original == entering
         write(spec, {"historyKey": "PolicyV2PreflightProbe",
-                     "historyFields": [], "gateFields": {}, "addApproved": names, "addBase": names})
+                     "historyFields": ["approvedSourceHashes"] if args.核历史前像 else [], "gateFields": {}, "addApproved": names, "addBase": names})
         admit_raw = py(TOOL, "admit", str(spec))
         admitted = jsonout(admit_raw)
         assert all(not (clone / name).exists() for name in FINAL_FILES)
         gate = json.loads((clone / GATE).read_bytes())
+        if args.核历史前像:
+            archived = gate["PolicyV2PreflightProbe"]["approvedSourceHashes"]
+            assert archived == original and archived != gate["approvedSourceHashes"]
+            py(TOOL, "admit", str(spec))
+            retried = json.loads((clone / GATE).read_bytes())
+            assert retried == gate
         mobile = json.loads((clone / MOBILE).read_bytes())
         assert not FINAL_FILES & gate["approvedSourceHashes"].keys()
         assert not FINAL_FILES & mobile["files"].keys()
@@ -174,6 +185,10 @@ finally:
             "完整政策实测拒绝": complete["error"].replace(str(clone) + "/", ""),
             "保护字节核对文件数": len(protected), "正式运行账未改": True,
         }
+        if args.核历史前像:
+            report["历史前像"] = {"完整映射与整批前像一致": archived == original,
+                                  "前像源数": len(archived), "新增源数": len(gate["approvedSourceHashes"].keys() - archived.keys()),
+                                  "重试归档仍逐项一致": retried == gate}
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

@@ -1,0 +1,29 @@
+--- a/方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py
++++ b/方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py
+@@ -514,12 +514,13 @@
+             if not any(o in text for o in mapping) and not any(f in text for f in changed_now):
+                 continue
+             if rel.endswith('.json'):
+-                try:
+-                    obj, fmt = fmt_of(raw)
+-                except SystemExit:
+-                    raise SystemExit(f'停止：{rel} 格式不可保真，拒绝绕过历史字段保护')
++                obj = json.loads(raw.decode('utf-8-sig'))
+                 n = rebind_json(obj, mapping, changed_now)
+                 if n:
++                    try:
++                        _, fmt = fmt_of(raw)
++                    except SystemExit:
++                        raise SystemExit(f'停止：{rel} 格式不可保真，拒绝绕过历史字段保护')
+                     new = dump(obj, fmt)
+                     if new != raw:
+                         (ROOT / rel).write_bytes(new)
+@@ -855,7 +856,7 @@
+     gate, gfmt = load_json(GATE_FILE)
+     hist_key = spec['historyKey']
+     if hist_key not in gate:
+-        gate[hist_key] = {k: gate.get(k) for k in spec['historyFields']}
++        gate[hist_key] = {k: copy.deepcopy(gate.get(k)) for k in spec['historyFields']}
+     for rel in list(gate['approvedSourceHashes']):
+         p = ROOT / rel
+         demand(p.is_file(), '已准入来源缺失：' + rel)

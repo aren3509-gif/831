@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 
 here = Path(__file__).resolve().parent
 files = json.loads((here / '隔离候选指纹.json').read_bytes())
@@ -17,10 +19,39 @@ digest = lambda raw: hashlib.sha256(raw).hexdigest()
 def git(directory, *args):
     return subprocess.check_output(['git','-C',str(directory), *map(str,args)])
 
+def restore_current_program(target):
+    package = here / '程序复测'
+    fingerprint = json.loads((package/'程序候选指纹.json').read_bytes())
+    patch = (package/'程序差分.patch').read_bytes()
+    if digest(patch) != fingerprint['累计差分SHA256'] or fingerprint['差分基准'] != candidate:
+        sys.exit('程序补丁与交接候选指纹不符')
+    history = package / '程序修订历史.bundle'
+    if digest(history.read_bytes()) != fingerprint['程序历史包SHA256']:
+        sys.exit('程序历史包与本批指纹不符')
+    reviewed = 'refs/heads/gate-program-reviewed'
+    git(target, 'fetch', '--no-tags', history, reviewed + ':' + reviewed)
+    if (git(target, 'rev-parse', reviewed).decode().strip() != fingerprint['隔离程序提交']
+            or git(target, 'rev-parse', reviewed + '^{tree}').decode().strip() != fingerprint['树']):
+        sys.exit('程序历史提交或树与本批指纹不符')
+    apply = ['git', '-C', str(target), 'apply']
+    subprocess.run([*apply, '--check', '-'], input=patch, check=True)
+    subprocess.run([*apply, '-'], input=patch, check=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp)/'index'))
+        cmd = ['git', '-C', str(target)]
+        subprocess.run([*cmd, 'read-tree', candidate], check=True, env=env)
+        subprocess.run([*cmd, 'add', '-A'], check=True, env=env)
+        tree = subprocess.check_output([*cmd, 'write-tree'], env=env).decode().strip()
+    if tree != fingerprint['树'] or digest((target/ledger).read_bytes()) != expected_ledger:
+        sys.exit('程序恢复后完整 Git 树或正式运行账指纹不符')
+    return {'当前程序树': tree, '隔离程序提交': fingerprint['隔离程序提交']}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--基准库', required=True, type=Path)
     parser.add_argument('--新隔离目录', required=True, type=Path)
+    parser.add_argument('--当前程序', action='store_true', help='应用同分支累计程序补丁，并核对完整 Git 树')
     args = parser.parse_args()
     source = args.基准库.resolve()
     target = args.新隔离目录.resolve()
@@ -51,9 +82,10 @@ def main():
     assert not (target/'发送闸门/备课/第01天/封存清单.json').exists()
     assert [p.name for p in (target/'发送闸门/备课').iterdir() if p.is_dir()] == ['第01天']
     assert git(target,'rev-parse','HEAD').decode().strip() == base
+    program = restore_current_program(target) if args.当前程序 else {}
     subprocess.run([sys.executable,'-B','发送闸门.py','--help'],cwd=target,check=True,stdout=subprocess.DEVNULL)
     print(json.dumps({'隔离还原通过':True,'工作目录':str(target),'前置提交':base,'候选提交':candidate,
-                      '逐文件核回':len(files['文件']),'运行账SHA256':expected_ledger,'正式开课':0},ensure_ascii=False))
+                      '逐文件核回':len(files['文件']),'运行账SHA256':expected_ledger,'正式开课':0,**program},ensure_ascii=False))
 
 if __name__ == '__main__':
     main()
