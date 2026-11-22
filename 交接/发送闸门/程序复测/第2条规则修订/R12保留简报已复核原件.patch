@@ -1,0 +1,28 @@
+--- a/方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py
++++ b/方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py
+@@ -28,8 +28,10 @@
+ REGISTRY = '方案/课堂执行/已审课堂活动登记R5.json'
+ CONFIG = '方案/30天任务配置.json'
+ REMOVALS = '手机删除记录.json'
++BRIEF_BASE = '开课简报基准.json'
+ HISTORY_PREFIXES = ('方案/系统维护/', '方案/会话交接/', '学习记录/', '手机课堂记录/')
+-SPECIAL = {BASE, GATE_FILE, RUNTIME, REMOVALS, CONFIG}
++# 摘要两份快照各自绑定生成时的来源。下一份pending只由原简报命令重新登记。
++SPECIAL = {BASE, GATE_FILE, RUNTIME, REMOVALS, CONFIG, BRIEF_BASE}
+ HEX = re.compile(r'^[0-9a-f]{64}$')
+ BJ = timezone(timedelta(hours=8))
+ 
+@@ -340,6 +342,13 @@
+             after = json.loads(raw.decode('utf-8-sig'))
+             if originals[key] is not None:
+                 before = json.loads(originals[key].decode('utf-8-sig'))
++                if key == BRIEF_BASE and (before.get('reviewed') is not None or after.get('reviewed') is not None):
++                    _, before_fmt = fmt_of(originals[key])
++                    _, after_fmt = fmt_of(raw)
++                    # 已登记原件的顺序和格式也保持，普通补丁只可承载新待复核快照。
++                    old_reviewed = dump({'reviewed': before.get('reviewed')}, before_fmt)
++                    new_reviewed = dump({'reviewed': after.get('reviewed')}, after_fmt)
++                    demand(old_reviewed == new_reviewed, '普通装入不得改变开课简报已复核原件')
+                 demand_protected_unchanged(protected_frontiers(before), protected_frontiers(after), archives.get(key))
+     # 所有目标读取版本一起比较后才发生源文件写入；预演失败不产生MD或其他前项副作用。
+     pairs_fd = None
