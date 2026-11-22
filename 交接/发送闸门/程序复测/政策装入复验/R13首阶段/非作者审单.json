@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "r13-policy-v2-isolated-stage-exact-bundle-review-v1",
+  "reviewer": "/root/history_acceptance",
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "baseCommit": "a386f661cceec4c5c7185b0a4d5629e57291a2bb",
+  "bundleSHA256": "87eaa099063210c8f01ed916db951c9de59185dd1a78392a8af04012f94250ae",
+  "runnerSHA256": "3c22cb5ceed56c7df987f78b09cda12b1d90a64ed110cc6639770d605f5f63f0",
+  "patchSHA256": "49cef94825d0e93ecff32c5c40474a3914a795570c48f32039d38fb4c02ce9fe",
+  "reviewedPatchSHA256s": [
+    "49cef94825d0e93ecff32c5c40474a3914a795570c48f32039d38fb4c02ce9fe"
+  ],
+  "scope": "仅指定仓外检出的 R13 模型政策v2 待采用首阶段。以独立无授课凭据检出跑实际原流水线与已绑定补丁；未发正式采用、终态封签、接续装后读回或课堂许可。",
+  "checks": {
+    "directBoundInputs": 12,
+    "gitAndWorktreePreconditions": 22,
+    "patchOperations": 18,
+    "publishedDiffPathCount": 22,
+    "exactDiffSet": true,
+    "v1ArchivedFiles": 4,
+    "v2ExactCopies": 4,
+    "inheritedPolicyContentReviewBinding": 17,
+    "r12OriginalChecksSuccessful": 6,
+    "r12AdmissionReplayed": 3546,
+    "r12AdmissionDifferences": 0,
+    "r12AdmissionReleaseRequestsAllowed": 0,
+    "r14PublishedFields": 5507,
+    "r14DisplayIssues": {
+      "后台用语": 0,
+      "Unicode上下标": 0,
+      "未审斜线": 0,
+      "空小节": 0,
+      "套话": 0
+    },
+    "r14SlashItemsReviewed": 374,
+    "r14ModifiedTeacherBodyFields": 0,
+    "r14NewReferenceMismatchPositions": 0,
+    "r14PreservationChecks": 12,
+    "baseHistoryRestoredExactly": true,
+    "boundContinuityImageTests": 7,
+    "selectedStageBeforeReadbackPassed": true,
+    "currentPolicyAdopted": false,
+    "runtimeSHA256": "045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529"
+  },
+  "verifiedPrecursorToolDiffs": {
+    "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py": {
+      "before": "364ba4e414670bd2861baaf769b2326b8fa2a33b867910e877fa8ab7b1073119",
+      "after": "7c5c80712c30ee0cfa856abe9d25f7a019ad2860460530c33f213ba7a8e567c0",
+      "diffSHA256": "f06c8889bc3beaf6fa66d5e882093198875d9f7d34459fd5b870c1219ee5d46d"
+    },
+    "方案/系统维护/20261114-第13轮提分/工具/一键改稿.py": {
+      "before": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+      "after": "3c22cb5ceed56c7df987f78b09cda12b1d90a64ed110cc6639770d605f5f63f0",
+      "diffSHA256": "1db8694c715232070edcbade4e9fba072255335b10f21d6e47fc3df72d224e8f"
+    }
+  },
+  "evidence": {
+    "独立复验.json": "4b28289a4540f5397c2d7d1460d16785591220a0e9b21e653cbfcada67db6099",
+    "前后像约束结果.json": "d092c7c3f9799541c1314b3da4af1bacf2ad59d054bf76fd8ff500f6c82edf4e",
+    "工具前后像.json": "7d40acdfd471ac6e348de5f76a3a79acf1cc22166d71739b950d4fa02aa718ca",
+    "原工具核验日志/04-base-transition.json": "982193583c6eb9d8fa369b243f41b0e4a56bb4ad13e635ff24d00c42b33a8d42",
+    "原工具核验日志/05-real-readback.json": "d02e3f18a4e69caf73d38d7e44a72134a6f2a813f4ad016c6bf9868781a2bfda",
+    "原工具核验日志/05-strict-replay.json": "0bdcd9a466f50216a2632505297abe93028aa630e50c2cb23129fef69da74ecb",
+    "原工具核验日志/06-display.json": "83259d8a12e747c8cb0117047eed7c22be4ee0ee4d75565ce457a2f4e997fc86",
+    "原工具核验日志/06-numerics.json": "c0ab72c92eaf05b73b33b05f34a5a05a92caca2158cd40c7695606776d6f1829",
+    "原工具核验日志/07-references.json": "aed99bfb4a7327fac7a59cb97fb7ead203d7b943180ffde279a1180c9382f7e4",
+    "原工具核验日志/08-preservation.json": "04fc15894f87f1eaf0c5a1776de657b40c0924cd7d67fc4a491354b05b46149d",
+    "原工具核验日志/08-policy-before-readback.stdout.txt": "d1f84b0eae0cebcf407b8928d6f5ec4041d1fee56f5e1cf39691d615300c8c79"
+  },
+  "externalPlatformIssued": false,
+  "detachedExerciseOnly": true,
+  "formalInstallPerformed": false,
+  "formalClassAuthorized": false,
+  "stagePublishedByThisReview": false,
+  "terminalReadbackPerformed": false
+}

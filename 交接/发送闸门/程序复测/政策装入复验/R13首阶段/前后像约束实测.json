@@ -1,0 +1,35 @@
+[
+  {
+    "name": "阶段可从精确旧像开始",
+    "allowed": true
+  },
+  {
+    "name": "阶段结束仍是旧像",
+    "rejected": true,
+    "reason": "政策接续工具前后像不符或回退"
+  },
+  {
+    "name": "非声明新像",
+    "rejected": true,
+    "reason": "政策接续工具前后像不符或回退"
+  },
+  {
+    "name": "阶段结束精确命中新像",
+    "allowed": true
+  },
+  {
+    "name": "已进入新像后回退",
+    "rejected": true,
+    "reason": "政策接续工具前后像不符或回退"
+  },
+  {
+    "name": "其他已审输入变化",
+    "rejected": true,
+    "reason": "流水线修改了已审输入/工具：bound.txt"
+  },
+  {
+    "name": "仓外演练中待采用树存在预填文件",
+    "rejected": true,
+    "reason": "待采用树须无旧回执，不能预填实际装入或独立读回"
+  }
+]
