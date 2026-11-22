@@ -5,7 +5,6 @@ import importlib.util
 from pathlib import Path
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
 from unittest.mock import patch
@@ -32,8 +31,6 @@ def load_gate(root):
         shutil.copyfile(CANDIDATE / item, target)
     for name in ['发送闸门.py','发送闸门/放行证据.py']:
         shutil.copyfile(CANDIDATE / name, root / name)
-    subprocess.run(['git','apply','--check',str(HERE/'集成.patch')],cwd=root,check=True)
-    subprocess.run(['git','apply',str(HERE/'集成.patch')],cwd=root,check=True)
     spec = importlib.util.spec_from_file_location('semantic_gate_test', root / '发送闸门.py')
     gate = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = gate
@@ -47,8 +44,6 @@ with tempfile.TemporaryDirectory(prefix='831-semantic-replay-') as tmp:
     private.mkdir(mode=0o700)
     gate = load_gate(root)
     evidence = gate.evidence
-    configured = {'审查语义复核': '831-review-semantics-1'}
-    gate.rules = lambda: configured
     db = private / 'semantic.sqlite'
     stage = private / 'gold.json'
     starts = private / 'starts'
@@ -95,7 +90,7 @@ print(json.dumps(dict(type='turn.completed')))
     pick, count = gate.canary_pick(draft_sha, 1)
     selected = [next(row for row in pool if row['id'] == label) for label in pick]
     packet = dict(写稿人='测试作者', 草稿SHA256=draft_sha, 考核池长度=count, 考核池前缀SHA256=evidence.digest(pool),
-                  正文=body, 逐项=questions, 逐处=[], 公共条文目录={'S01': {'名称': '补足条件'}},
+                  正文=body, 逐项=questions, 逐处=[], 既有课堂观察={'同次口答': '测试中口头补答正确'}, 公共条文目录={'S01': {'名称': '补足条件'}},
                   考核=[dict(id=case['id'], 片段=case['片段']) for case in selected])
     old_report = dict(写稿人='测试作者', 审查者='测试审查者', 独立方式='独立会话', 审查端='GPT',
                       草稿SHA256=draft_sha, 考核池长度=count, 考核池前缀SHA256=evidence.digest(pool),
@@ -147,6 +142,9 @@ print(json.dumps(dict(type='turn.completed')))
         check('兼容旧封存行字段与审单原字节', set(row) == {
             'file','sha256','principal','runId','challengeId','审查序号'} and path.read_bytes() == original_bytes)
         saved_request = requests[-1][2]
+        check('冻结时的补答随原签包送入实际逐项请求并绑定裁决摘要',
+              saved_request['case']['packetContext'] == {'既有课堂观察': packet['既有课堂观察']}
+              and evidence.digest(saved_request['case']) == saved_request['caseSHA256'])
         identical = copy.deepcopy(old_report)
         identical['逐项']['额度']['引用'] = shared
         identical['逐项']['可行']['引用'] = shared
@@ -212,13 +210,27 @@ print(json.dumps(dict(type='turn.completed')))
         rejected, errors = gate.verify_review_file(path, old_report, packet, 'GPT')
         check('真实句原证据与其他答卷的语义回执不能互用', rejected is None and errors[0]['code'] == 'F26')
 
-    configured.clear()
-    with patch.object(evidence, 'host_request', lambda side, operation, data: (
-            verify_original(side, data) if operation == 'verify-review'
-            else (_ for _ in ()).throw(AssertionError('未启用时意外调用新宿主接口')))):
-        check('未受保护启用语义线路之前，旧宿主和有效审单仍可走原路径',
-              gate.verify_review_file(path, old_report, packet, 'GPT') == (row, []))
-    configured['审查语义复核'] = '831-review-semantics-1'
+    def legacy_host(side, operation, data):
+        if operation == 'verify-review':
+            return verify_original(side, data)
+        assert operation == 'verify-review-semantics'
+        raise evidence.EvidenceError('旧原端未提供逐项语义操作')
+
+    with patch.object(evidence, 'host_request', legacy_host):
+        rejected, errors = gate.verify_review_file(path, old_report, packet, 'GPT')
+        check('无任何启用开关时也默认拒绝旧宿主仅有原签的情况',
+              rejected is None and errors[0]['code'] == 'F26'
+              and '未能从原审查端GPT核回逐项语义复核' in errors[0]['msg'])
+
+    def malformed_host(side, operation, data):
+        proof = host(side, operation, data)
+        if operation == 'verify-review-semantics':
+            proof['semanticPrincipal'] = ['格式不符']
+        return proof
+
+    with patch.object(evidence, 'host_request', malformed_host):
+        rejected, errors = gate.verify_review_file(path, old_report, packet, 'GPT')
+        check('不合格式的可信端语义回执按F26拒绝', rejected is None and errors[0]['code'] == 'F26')
 
     def fake_side_original(side, request):
         assert side == 'Claude'

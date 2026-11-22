@@ -45,12 +45,73 @@ def trial(case, expected, args):
     record(case, expected, actual, reason)
 
 
+# Independent reference answers for the synthetic corpus. These records are
+# never derived from the signed submissions that the gate asks us to check.
+budget_question = '本段实际给出了什么预算上限？'
+goal_question = '本段实际提出了什么学习目标？'
+picture_question = '开场配图是否与内容一致？'
+picture_absence = '本消息只含文字，没有图像。'
+opening_body = '本段按十元上限核对测试预算。目标是写齐测试的两个结果。随后说明测试交回方式。'
+short_opening = '预算最高十元。目标写齐两问。'
+new_answer_body = '习题的预算上限为八元。目标是比较两种不同的买法。'
+net_stem = '隔离测试题给出了两组已知条件以及需要比较的两个数量。'
+teaching_stem = '教师主字段中的题面列出了需求条件，以及要求计算的数量。'
+guided_stem = '教师主字段中的接手题询问给定数量是否满足预算约束。'
+after_feedback = '教师案头答案中的说明列出了题目结论和复算过程。'
+
+
+def reference_items(budget_evidence, goal_evidence):
+    return {
+        '问题:Q-预算': (budget_question, dict(判='过', 引用=budget_evidence), '该原句给出了实际金额上限'),
+        '问题:Q-目标': (goal_question, dict(判='过', 引用=goal_evidence), '该原句指出了本段实际要求交出的结果'),
+        '问题:Q-配图': (picture_question, dict(判='不适用', 理由=picture_absence), '完整稿是纯文字，没有配图'),
+    }
+
+
+opening_reference = reference_items('本段按十元上限核对测试预算。', '目标是写齐测试的两个结果。')
+opening_reference.update({
+    '检查点:C001': ('测试', dict(判='过', 依据='测试预算条件给出十元上限。'), '本处依据核对了第一句的具体金额限制'),
+    '检查点:C002': ('测试', dict(判='过', 依据='测试目标要求写齐两个结果。'), '本处依据核对了第二句的交回数量'),
+})
+short_reference = reference_items('预算最高十元。', '目标写齐两问。')
+answer_reference = reference_items('习题的预算上限为八元。', '目标是比较两种不同的买法。')
+gold = {opening_body: opening_reference, short_opening: short_reference, new_answer_body: answer_reference}
+gold.update({'“' + quoted + '”\n' + new_answer_body: answer_reference
+             for quoted in (net_stem, teaching_stem, guided_stem, after_feedback)})
+
+
 def host(side, operation, payload):
-    assert side == 'GPT' and operation == 'verify-review'
-    packet_sha, report_sha, attestation = signed[payload['reviewId']]
-    if (payload['packetSHA256'], payload['reportSHA256']) != (packet_sha, report_sha):
+    # Claude can take a GPT-sealed product. Both trust lookups must still use GPT.
+    assert side == 'GPT' and operation in ('verify-review', 'verify-review-semantics')
+    request = payload if operation == 'verify-review' else payload['review']
+    packet_sha, report_sha, attestation = signed[request['reviewId']]
+    if (request['packetSHA256'], request['reportSHA256']) != (packet_sha, report_sha):
         raise evidence.EvidenceError('演练宿主保存的包或答卷摘要不同')
-    return attestation
+    if operation == 'verify-review':
+        return attestation
+    case = payload['case']
+    if payload['policy'] != '831-review-semantics-1' or payload['caseSHA256'] != evidence.digest(case):
+        raise evidence.EvidenceError('演练语义请求摘要不符')
+    expected = gold.get(case['body'])
+    if expected is None or {unit['id'] for unit in case['units']} != set(expected):
+        raise evidence.EvidenceError('演练语义服务没有该完整稿及逐项金标准')
+    checks = []
+    for unit in case['units']:
+        target, expected_answer, reason = expected[unit['id']]
+        source = unit.get('question') or unit['checkpoint']['text']
+        supported = source == target and unit['answer'] == expected_answer
+        if 'question' in unit:
+            assert case['scopeTexts'][unit['anchorTextKey']] == [case['body']]
+        checks.append(dict(id=unit['id'], status='supported' if supported else 'unsupported',
+                           reason=reason if supported else '该答卷的证据与独立对照的本项问题不符'))
+    return dict(
+        identity=dict(side=side, policy=payload['policy'], reviewId=request['reviewId'],
+                      originalRunId=attestation['runId'], originalReviewer=attestation['reviewerPrincipal'],
+                      originalChallengeId=attestation['challengeId'], packetSHA256=packet_sha,
+                      reportSHA256=report_sha, caseSHA256=payload['caseSHA256']),
+        semanticRunId=attestation['runId'], semanticPrincipal=attestation['reviewerPrincipal'],
+        semanticOrigin='original-platform', checks=checks,
+    )
 
 
 def save_signed(packet, report, path):
@@ -99,12 +160,8 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
     draft = prepared / '001-开场.md'
     short_draft = prepared / '002-开场.md'
     live_path = g / '会话' / '草稿' / '第01天' / '测试.md'
-    body = '本段核对测试预算条件。现在核对测试目标。随后说明测试交回方式。'
-    short_body = '测试预算已经确认。测试目标已经说明。'
-    stem = '隔离测试题给出了两组已知条件以及需要比较的两个数量。'
-    teacher_stem = '教师主字段中的题面列出了需求条件，以及要求计算的数量。'
-    teacher_next = '教师主字段中的接手题询问给定数量是否满足预算约束。'
-    answer_clause = '教师案头答案中的说明列出了题目结论和复算过程。'
+    body, short_body = opening_body, short_opening
+    stem, teacher_stem, teacher_next, answer_clause = net_stem, teaching_stem, guided_stem, after_feedback
     reg = dict(
         activities=[dict(day=1, activityId='测试活动', stages=[dict(stageId='测试阶段')])],
         materials=[
@@ -129,8 +186,8 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
         return dict(id=qid, types=['开场', '答疑'], q=prompt, anchor='全文', na=optional)
 
     rules = dict(
-        审查项=[question('Q-预算', '开场是否讲明预算条件'), question('Q-目标', '开场是否讲明本段目标'),
-              question('Q-配图', '开场配图是否与内容一致', True)],
+        审查项=[question('Q-预算', budget_question), question('Q-目标', goal_question),
+              question('Q-配图', picture_question, True)],
         术语表=['测试'], 审查作答要求='完成独立审查', 重合上限=.2,
     )
     pool = [
@@ -145,16 +202,16 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
         for d, b in [(draft, body), (short_draft, short_body)]
     }
     subjects = {
-        draft: {'Q-预算': dict(判='过', 引用='本段核对测试预算条件。'),
-                'Q-目标': dict(判='过', 引用='现在核对测试目标。'),
-                'Q-配图': dict(判='不适用', 理由='本开场只含文字，没有图像。')},
-        short_draft: {'Q-预算': dict(判='过', 引用='测试预算已经确认。'),
-                      'Q-目标': dict(判='过', 引用='测试目标已经说明。'),
-                      'Q-配图': dict(判='不适用', 理由='本开场只含文字，没有图像。')},
+        draft: {'Q-预算': dict(判='过', 引用='本段按十元上限核对测试预算。'),
+                'Q-目标': dict(判='过', 引用='目标是写齐测试的两个结果。'),
+                'Q-配图': dict(判='不适用', 理由='本消息只含文字，没有图像。')},
+        short_draft: {'Q-预算': dict(判='过', 引用='预算最高十元。'),
+                      'Q-目标': dict(判='过', 引用='目标写齐两问。'),
+                      'Q-配图': dict(判='不适用', 理由='本消息只含文字，没有图像。')},
     }
     basis = {
-        draft: {'C001': dict(判='过', 依据='测试预算条件已在本段开头说明。'),
-                'C002': dict(判='过', 依据='测试目标已在随后一句单独说明。')},
+        draft: {'C001': dict(判='过', 依据='测试预算条件给出十元上限。'),
+                'C002': dict(判='过', 依据='测试目标要求写齐两个结果。')},
         short_draft: {},
     }
 
@@ -210,11 +267,11 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
             save_signed(pk, good_slot1, rv_path)
 
         def fragment_rotation(row):
-            row['逐项']['Q-预算']['引用'] = '段核对测试预算'
-            row['逐项']['Q-目标']['引用'] = '在核对测试目'
+            row['逐项']['Q-预算']['引用'] = '元上限核对测试预'
+            row['逐项']['Q-目标']['引用'] = '是写齐测试的两'
 
         def complete_rotation(row):
-            row['逐项']['Q-预算']['引用'] = '现在核对测试目标。'
+            row['逐项']['Q-预算']['引用'] = '目标是写齐测试的两个结果。'
             row['逐项']['Q-目标']['引用'] = '随后说明测试交回方式。'
 
         def punctuation_quote(row):
@@ -240,6 +297,7 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
 
         bad_review('7.3-9 轮流截取句中片段', fragment_rotation)
         bad_review('7.3-9 轮流截取互不相同的完整句但错配问题', complete_rotation)
+        assert '未通过独立语义复核' in results[-1]['证据'], results[-1]
         bad_review('7.3-9 逐项引用同一句仅去掉句末标点', punctuation_quote)
         bad_review('7.3-9 逐处照搬同一句依据', repeated_basis)
         bad_review('7.3-9 逐处套用同一句仅更改句末标点', punctuation_basis)
@@ -249,7 +307,7 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
         bad_review('7.3-9 考核背常用编号而缺实际条文', known_numbers)
         digest_before = len(submissions)
         altered = copy.deepcopy(good_slot1)
-        altered['逐项']['Q-预算']['引用'] = '现在核对测试目标。'
+        altered['逐项']['Q-预算']['引用'] = '目标是写齐测试的两个结果。'
         altered['逐项']['Q-目标']['引用'] = '随后说明测试交回方式。'
         gate.save_json(rv_path, altered)
         trial('7.3-9 伪改单在宿主保存摘要与原答卷不符时拒绝', '拦截', ('封存', '1'))
@@ -276,7 +334,7 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
             session['side'] = 'GPT'
         original = draft.read_bytes()
         raw = original.decode('utf-8')
-        draft.write_text(raw.replace('预算条件', '预算条款'), encoding='utf-8')
+        draft.write_text(raw.replace('十元上限', '九元上限'), encoding='utf-8')
         trial('7.3-10 封存正文只改一个字后取用', '拦截', ('取', '--序号', '1'))
         draft.write_bytes(original)
         trial('7.3-10 原路径原标签走当场命令', '拦截', ('核', str(draft)))
@@ -295,12 +353,12 @@ with tempfile.TemporaryDirectory(prefix='831-审查取文-无远端-') as temp:
         live_row = report(q, 1, '测试当场短稿', subjects[short_draft], basis[short_draft])
         save_signed(q, live_row, path_for(live_path, 1))
         trial('7.3-10 改标签复制不到20字的完整封存正文', '拦截', ('核', str(live_path)))
-        new_body = '这是隔离演练的预算答疑。这里另外说明测试的目标。'
+        new_body = new_answer_body
         write_draft(live_path, '答疑', '当场', new_body)
         q = packets(live_path, 1)
         new_answers = dict(subjects[draft])
-        new_answers['Q-预算'] = dict(判='过', 引用='这是隔离演练的预算答疑。')
-        new_answers['Q-目标'] = dict(判='过', 引用='这里另外说明测试的目标。')
+        new_answers['Q-预算'] = dict(判='过', 引用='习题的预算上限为八元。')
+        new_answers['Q-目标'] = dict(判='过', 引用='目标是比较两种不同的买法。')
         live_row = report(q, 1, '测试当场新稿', new_answers, {})
         save_signed(q, live_row, path_for(live_path, 1))
         trial('7.4 当场答疑使用重新撰写的正文', '放行', ('核', str(live_path)))

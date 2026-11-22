@@ -3,6 +3,10 @@ import contextlib, copy, importlib.util, io, json, subprocess, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
+_fixture_spec = importlib.util.spec_from_file_location('scoped_review_fixture', Path(__file__).with_name('仓外审单逐项回读.py'))
+_review_fixture = importlib.util.module_from_spec(_fixture_spec)
+_fixture_spec.loader.exec_module(_review_fixture)
+
 src=Path(sys.argv[1]).resolve()
 spec=importlib.util.spec_from_file_location('gate_supplement_test',src/'发送闸门.py')
 g=importlib.util.module_from_spec(spec)
@@ -41,8 +45,13 @@ def report(pk,slot,label,kind):
     db[label]=(e.digest(pk),e.digest(row),dict(independent=True,blind=True,runId='运行-'+label,
         reviewerPrincipal='身份-'+str(slot), authorPrincipals=['作者测试账号'],delegatorPrincipal='委托测试账号',
         freshRun=True,challengeId='已签发挑战-'+label,challengeVerified=True,model=row['模型'],effort=row['强度']))
+    scoped_reviews[label] = (copy.deepcopy(pk),copy.deepcopy(row))
     return f
 def host(side,op,payload):
+    if op=='verify-review-semantics':
+        ref=payload['review']
+        packet, saved=scoped_reviews[ref['reviewId']]
+        return _review_fixture.read_test_verdict(g,side,payload,host(side,'verify-review',ref),packet,saved)
     assert side=='GPT' and op=='verify-review'
     a,b,r=db[payload['reviewId']]
     if (a,b)!=(payload['packetSHA256'],payload['reportSHA256']):raise e.EvidenceError('试验宿主：实际原签摘要不同')
@@ -52,6 +61,7 @@ def original():
 def state(ok):
     return not bool(g.supplementary_reviews_missing(ok))
 db={}
+scoped_reviews={}
 real_plan=g.prepared_plan(1)
 day_folder=g.PREP/'第01天'
 day_open=day_folder/'001-开场.md'

@@ -66,7 +66,7 @@ def main():
                 packet=g.make_packet(p)
                 # 测试运行没有独审授权。本层只喂接口字段，既不造课堂审单文件，也不测试独审内容得分。
                 rv={'审查端':'GPT','宿主审查号':'LOCAL-TEST','结论':'通过','模型':'测试模型','强度':'测试强度','审查者':'隔离试验者'}
-                with patch.object(g,'validate_review',return_value=[]),patch.object(g.evidence,'host_request',test_host):
+                with patch.object(g,'validate_review',return_value=[]), patch.object(g,'review_semantic_problems',return_value=[],create=True), patch.object(g.evidence,'host_request',test_host):
                     evidence,errors=g.verify_review_file(p,rv,packet,side,numbered=False)
                 return ([evidence] if evidence else []),errors
             def test_gold(side,op,payload):

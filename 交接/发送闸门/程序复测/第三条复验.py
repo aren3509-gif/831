@@ -13,6 +13,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+_fixture_spec = importlib.util.spec_from_file_location('scoped_review_fixture', Path(__file__).with_name('仓外审单逐项回读.py'))
+_review_fixture = importlib.util.module_from_spec(_fixture_spec)
+_fixture_spec.loader.exec_module(_review_fixture)
+
 MATERIAL = 'TEACH:W-A01-L01#R5-FULL-WRITE::clean-task'
 SOURCE = '资料/教学备课/第3条隔离题面.json'
 WORDS = '以后事务不要说好的'
@@ -71,6 +75,7 @@ class Fixture:
         self.db = tmp / '收件.sqlite'
         self.tests = []
         self.bodies = {}
+        self.scoped_reviews = {}
         self.preflight = []
         self.requests = set()
         shutil.copytree(source, self.root, ignore=shutil.ignore_patterns('.git', '__pycache__'))
@@ -153,6 +158,10 @@ class Fixture:
                     'independentOfDraftAndReviews': True, 'allClaimsAndConditionsVerified': True,
                     'boundPayloadSHA256': g.evidence.digest(payload), 'claims': claims,
                     'claimSetSHA256': g.evidence.digest(claims)}
+        if op == 'verify-review-semantics':
+            ref = payload['review']
+            packet, report = self.scoped_reviews[ref['reviewId']]
+            return _review_fixture.read_test_verdict(g, side, payload, self.host(side,'verify-review',ref), packet, report)
         if op == 'verify-review':
             key = payload['reviewId']
             with contextlib.closing(sqlite3.connect(self.db.as_uri()+'?mode=ro', uri=True)) as conn:
@@ -232,6 +241,7 @@ class Fixture:
             report = dict(写稿人=packet['写稿人'], 审查者='仓外核人'+key, 审查端='GPT', 审查序号=slot, 独立方式='独立会话',
                           草稿SHA256=packet['草稿SHA256'], 考核池长度=packet['考核池长度'], 考核池前缀SHA256=packet['考核池前缀SHA256'],
                           模型='仓外测试', 强度='仓外测试', 宿主审查号=key, 逐项=assessed, 逐处=checks, 结论='通过', 考核=canaries)
+            self.scoped_reviews[key] = (packet,report)
             problems = g.validate_review(report, packet, 'GPT')
             assert not problems, (draft.name, problems)
             put(draft.with_name(draft.stem + '.审查-' + key + '.json'), report)
