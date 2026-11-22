@@ -10,7 +10,7 @@ import tempfile
 from unittest.mock import patch
 
 from 隔离 import prepare_runs,BRANCH,MARKER,RUNS,RUNTIME,encoded,git,sha,sha_file,store
-from 受控收件 import Service,connection,student
+from 受控收件 import Service,connection,received_range,student
 
 source=Path(sys.argv[1]).resolve()
 prepare_runs()
@@ -87,12 +87,31 @@ assert svc2.lookup(dict(identity,key='not-present'))['status']=='unknown'
 assert sha_file(svc2.db)==before
 with closing(connection(svc2.db,True)) as conn:
     count=conn.execute('select count(*) from delivery').fetchone()[0]
+    assert received_range(conn,1,0,[ack])[0][2]==ack
+    with closing(sqlite3.connect(':memory:')) as sample:
+        conn.backup(sample)
+        second_wire=encoded(dict(text='[测试]续段\n\n✅ 第1天·第2条',attachments=[]))
+        second_ack=dict(messageId='test-receiver-release:1:2',payloadSHA256=sha(second_wire))
+        sample.execute('INSERT INTO delivery VALUES(?,?,?,?,?)',('release:1:2',b'{}',second_wire,
+                       sample.execute('SELECT at FROM delivery').fetchone()[0],encoded(second_ack)))
+        sample.commit()
+        assert [row[0] for row in received_range(sample,1,1,[ack,second_ack])]==[1,2]
+        for change in [
+            'DELETE FROM media WHERE indexInMessage=0',
+            'UPDATE media SET indexInMessage=5 WHERE indexInMessage=0',
+            "UPDATE media SET content=x'00' WHERE indexInMessage=1",
+        ]:
+            sample.execute(change)
+            rejects(lambda:received_range(sample,1,1,[ack,second_ack]),'实际附件数量、顺序或字节')
+            sample.rollback()
+        rejects(lambda:received_range(sample,1,1,[dict(ack,noUnapprovedEvents=False),second_ack]),'原放行的收件回执不同')
 assert count==1
 png=svc2.screens/'release-1-1.png'
 assert png.is_file() and sha_file(png)==ack['readbackScreenshotSHA256']
 svc2.http.shutdown()
 result=dict(scope='仅收件组件实测；预约来自明确的试验夹具；未使用真实端能力或审单',
             gitHead=head,dbSHA256=before,studentEvent=msg,rows=count,screenshot=str(png),
-            screenshotSHA256=sha_file(png),错误拦截=events)
+            screenshotSHA256=sha_file(png),受控收件范围核回=dict(回执=1,原图=2,续段核同日旧实收=True,
+              副本旧段附件拒例=3,副本旧段直接回执差异拒例=1),错误拦截=events)
 store(run/'结果.json',result)
 print(str(run/'结果.json'))

@@ -8,6 +8,7 @@ import json
 import mimetypes
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import socket
@@ -40,6 +41,82 @@ def teaching_deadline(value):
 
 def connection(db,read_only=False):
     return sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) if read_only else sqlite3.connect(db)
+
+
+def received_range(con, day, first, proofs, recovered=()):
+    """一份演练只运行一天。旧段可在源库，当前段按收件事务插入顺序整段核回。"""
+    need(type(first) is int and 0 <= first < len(proofs), '受控收件核回缺有效开课段')
+    selected = []
+    seen = set()
+    previous_old = 0
+    next_number = first + 1
+    query = 'SELECT key,at,receipt,identity,wire FROM delivery ORDER BY rowid'
+    for key, at, receipt, identity, wire in con.execute(query):
+        match = re.fullmatch(r'release:([1-9][0-9]*):([1-9][0-9]*)', key)
+        need(match, '受控收件库有无法归属的投递行')
+        row_day, number = map(int, match.groups())
+        original = json.loads(receipt) if receipt else {}
+        need(isinstance(original,dict), f'受控收件回执格式不符：{key}')
+        mid = original.get('messageId')
+        if mid is not None:
+            need(type(mid) in (int,str) and mid, f'受控收件号无效：{key}')
+            need(mid not in seen, f'受控收件号跨放行重复：{key}')
+            seen.add(mid)
+        if row_day < day:
+            need(next_number == first+1, f'当前段开始后出现旧段收件：{key}')
+            continue
+        if row_day == day and number <= first:
+            need(next_number == first+1, f'当前段开始后出现旧段收件：{key}')
+            need(number > previous_old, f'同日旧段收件入列顺序不同：{key}')
+            previous_old = number
+        else:
+            need(next_number <= len(proofs), f'受控收件比本段放行多：{key}')
+            expected = f'release:{day}:{next_number}'
+            need(key == expected, f'受控收件入列顺序不同：应为 {expected}，实为 {key}')
+            next_number += 1
+        proof = proofs[number-1]
+        need(receipt and mid == proof['messageId'] and
+             original.get('payloadSHA256') == proof['payloadSHA256'] == sha(wire),
+             f'受控收件未取得原消息号、原信封字节及回执：{key}')
+        need(all(original.get(field) == proof.get(field) for field in ('teachingDeadlineUTC','acceptedAtUTC')) and
+             ('acceptedAtUTC' not in original or datetime.fromisoformat(original['acceptedAtUTC']) == datetime.fromisoformat(at)),
+             f'受控收件实际入库时刻、截止或核回凭据不符：{key}')
+        if number in recovered:
+            need(datetime.fromisoformat(proof['recoveredAt']) >= datetime.fromisoformat(at),
+                 f'接管核回时间早于实际入库：{key}')
+        else:
+            need(original == proof, f'原放行的收件回执不同：{key}')
+        expected_media = [(i,item['sha256']) for i,item in enumerate(json.loads(wire)['attachments'])]
+        stored_media = con.execute('SELECT indexInMessage,content FROM media WHERE key=? ORDER BY indexInMessage',(key,))
+        need([(i,sha(content)) for i,content in stored_media] == expected_media,
+             f'受控收件中实际附件数量、顺序或字节与信封不同：{key}')
+        selected.append((number, at, original, identity))
+    need(next_number == len(proofs)+1,
+         f'受控收件比本段放行少：应有 {len(proofs)-first} 条，实有 {next_number-first-1} 条')
+    return selected
+
+
+def confirmed_range(con, root, gate, sess, first, proofs):
+    day=sess['day']
+    recovered={r['record']:r for r in sess.get('接管回执',[])}
+    rows=received_range(con,day,first,proofs,recovered)
+    present=[(num,identity) for num,_,_,identity in rows if num in recovered]
+    if present:
+        head,events=gate.evidence.Ledger(root).read()
+        need(head and events,'接管原放行缺独立日志')
+        commits=git(root,'rev-list','--reverse',head).splitlines()
+        originals={e['key']:(e,c) for e,c in zip(events,commits,strict=True) if e.get('kind')=='release'}
+        for num,identity_bytes in present:
+            key=f'release:{day}:{num}'
+            need(key in originals, f'接管原放行缺独立日志：{key}')
+            event,commit=originals[key]
+            record=sess['releases'][num-1]
+            shot=recovered[num]
+            identity=dict(side=record['端'],key=key,reservation=record['宿主预留'],eventSHA256=sha(encoded(event)),
+                          payloadSHA256=record['投递SHA256'],releaseCommit=commit,remoteRef=BRANCH)
+            need(event['record']==record and json.loads(identity_bytes)==identity and
+                 sha_file(rel(root,shot['截图']))==shot['sha256'],f'接管回执与原提交、截图或实际收件记录不符：{key}')
+    return rows
 
 
 def prepare(db):

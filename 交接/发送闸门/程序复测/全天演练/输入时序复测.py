@@ -10,8 +10,9 @@ import sys
 import tempfile
 import time
 from datetime import datetime,timedelta,timezone
+from unittest.mock import patch
 
-from 受控收件 import connection,student
+from 受控收件 import connection,confirmed_range,student
 from 演练 import Run,initialize,bind_event
 from 输入核回 import decide,guard,OPEN,REQ
 from 闸门启动 import module
@@ -66,7 +67,7 @@ def timeline_component(source):
     day=299  # 纯时序夹具，不对应任何正式课程日。
     words='仓外时序样例'
     opening=student(run.path,words,'timeline-opening',label='[测试]')
-    instant=datetime.now(timezone.utc)
+    instant=datetime.fromisoformat(opening['atUTC'])
     at=instant.isoformat()
     key=f'release:{day}:1'
     body='[测试]时序组件接手报告样例'
@@ -103,12 +104,119 @@ def timeline_component(source):
     store(sess,session)
     assert write([])==0 and (run.root/path).read_text()==written
     assert not list((run.root/path).parent.glob('tmp*'))
-    return dict(样例课程日=day,首写行数=2,重复写新增=0,时间取收件库=True,开课原话定位=True,旧后检与接管原提交核回=True)
+    result=dict(样例课程日=day,首写行数=2,重复写新增=0,时间取收件库=True,开课原话定位=True,旧后检与接管原提交核回=True)
+    # 同一隔离收件库续段：#1 是原段，#2、#3 为本段的两个独立收件。
+    with closing(connection(database,True)) as con:
+        old=con.execute('SELECT key,identity,wire,at,receipt FROM delivery').fetchone()
+    rows=[]
+    for number,kind in [(2,'接手报告'),(3,'事务')]:
+        key=f'release:{day}:{number}'
+        wire=encoded(dict(text=f'[测试]续段范围夹具{number}\n\n✅ 第{day}天·第{number}条',attachments=[]))
+        proof=dict(messageId=f'component-{number}',payloadSHA256=sha(wire))
+        release=dict(day=day,M=number,类型=kind,投递SHA256=sha(wire),草稿=f'范围夹具{number}.md')
+        if number==2:
+            release['宿主开课事件']='component-continuation'
+        session['releases'].append(release)
+        session['投递回执'].append(proof)
+        rows.append((key,encoded(dict(key=key)),wire,at,encoded(proof)))
+    session['segments'].append(dict(原话=words,开始前放行数=1,宿主开课事件='component-continuation'))
+    store(sess,session)
+    checkpoint['done'][0]['command']['before']['releases']=1
+    store(run.path/'流程状态.json',checkpoint)
+    with patch('受控收件.now',return_value=at):
+        continuation=student(run.path,words,'continue',label='[测试]')
+        response1=student(run.path,'[测试]同刻第一项','z-first')
+        response2=student(run.path,'[测试]同刻第二项','a-second')
+    tied=[dict(continuation,priorRelease=1,openingSegment=2),
+          dict(response2,priorRelease=2),dict(response1,priorRelease=2)]
+    def populate(data):
+        with closing(connection(database)) as con,con:
+            con.execute('DELETE FROM delivery')
+            con.executemany('INSERT INTO delivery VALUES(?,?,?,?,?)',data)
+    populate(rows)
+    assert write(tied)==5
+    file_bytes=(run.root/path).read_bytes()
+    labels=[opening['id'],'收件号 component-message',continuation['id'],'收件号 component-2',
+            response1['id'],response2['id'],'收件号 component-3']
+    assert all(label in line for label,line in zip(labels,file_bytes.decode().splitlines(),strict=True))
+    assert write(tied)==0 and (run.root/path).read_bytes()==file_bytes
+    # 旧写法遗留的错误行序应停在核回，不能静默确认或重排历史。
+    original_lines=file_bytes.splitlines(keepends=True)
+    stale=b''.join([*original_lines[:3],original_lines[-1],*original_lines[3:-1]])
+    (run.root/path).write_bytes(stale)
+    report,_,err=run.call('既有时序顺序',BASE/'课堂时序.py',run.path,day,path,data=encoded(tied))
+    assert report['exit'] and '既有当段时序顺序' in err and (run.root/path).read_bytes()==stale
+    (run.root/path).write_bytes(file_bytes)
+    populate([old,*rows])
+    assert write([])==0
+    check=dict(before=dict(releases=2,release='fixture-prior'),after=dict(day=day,releases=3,release='fixture-current',pending=False))
+    draft=dict(role='事务',draft=session['releases'][-1]['草稿'])
+    run.confirm('核',draft,check,'',{})
+    prior=(run.root/path).read_bytes()
+    second,third=rows
+    extra=(f'release:{day}:4',*third[1:4],encoded(dict(messageId='component-4',payloadSHA256=sha(third[2]))))
+    foreign=('release:298:1',*third[1:])
+    other_old=(*old[:2],third[2],old[3],encoded(dict(messageId='component-other-old',payloadSHA256=sha(third[2]))))
+    unknown=(third[0],*third[1:4],None)
+    other_clock=(*third[:4],encoded(dict(json.loads(third[4]),acceptedAtUTC=at)))
+    cases=[
+        ('漏收',[old,second],'比本段放行少'),
+        ('多收',[old,second,third,extra],'比本段放行多'),
+        ('颠倒',[old,third,second],'入列顺序不同'),
+        ('跨日复用收件号',[foreign,old,second,third],'跨放行重复'),
+        ('旧段实存行的收件号和信封都异于原件',[other_old,second,third],'原信封字节及回执'),
+        ('旧段接管的原事件身份不同',[(old[0],encoded({}),*old[2:]),second,third],'接管回执与原提交'),
+        ('当前段夹入旧收件',[second,old,third],'当前段开始后出现旧段收件'),
+        ('已入列待回执',[old,second,unknown],'原信封字节及回执'),
+        ('入库凭据时间不同',[old,second,other_clock],'入库时刻、截止或核回凭据'),
+        ('信封字节差异',[old,second,(*third[:2],third[2]+b' ',*third[3:])],'原信封字节及回执')]
+    outcomes=[]
+    for label,data,reason in cases:
+        populate(data)
+        command,_,error=run.call('范围核回',BASE/'课堂时序.py',run.path,day,path,data=encoded([]))
+        assert command['exit'] and reason in error and (run.root/path).read_bytes()==prior,(label,error)
+        try:
+            run.confirm('核',draft,check,'',{})
+        except ValueError as exc:
+            assert reason in str(exc)
+        else:
+            raise AssertionError(f'{label}确认了既有放行')
+        with patch.object(run,'sync') as save:
+            try:
+                run.execute('释放',dict(message='[测试]范围核回组件',files=[path]),'GPT',day,words,{})
+            except ValueError as exc:
+                assert reason in str(exc),(label,str(exc))
+            else:
+                raise AssertionError(f'{label}进入保存调用')
+            save.assert_not_called()
+        outcomes.append(dict(场景=label,时序退出码=command['exit'],拒因=reason,时序原字节保留=True,放行确认='待核',释放调用数=0))
+    populate([old,*rows])
+    assert write([])==0
+    proofs=gate.existing_delivery_receipts(session)
+    def older_run(data):
+        populate(data)
+        with closing(connection(database,True)) as con:
+            return [num for num,*_ in confirmed_range(con,run.root,gate,session,2,proofs)]
+    assert older_run([second,third])==[2,3] and older_run([old,third])==[1,3]
+    try:
+        older_run([second,old,third])
+    except ValueError as exc:
+        assert '同日旧段收件入列顺序不同' in str(exc)
+    else:
+        raise AssertionError('两条实存同日旧回执颠倒仍获确认')
+    populate([old,*rows])
+    result['受控实收范围']=dict(当前段=[2,3],旧段仅在源库时可续=True,旧段在本机亦可续=True,旧段任一行缺席可续=True,
+                         两条同日旧收件颠倒='拒绝',修正后重读新增=0,拒例=outcomes)
+    result['同刻原文件']=dict(行序=labels,文件SHA256=sha(file_bytes),重试新增=0,重试字节相同=True,旧错序='待核且保留原字节')
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('source',type=Path)
-    p.add_argument('--隔离领权基准',type=Path); args=p.parse_args()
+    p.add_argument('--隔离领权基准',type=Path); p.add_argument('--仅时序',action='store_true'); args=p.parse_args()
     source=args.source.resolve()
+    if args.仅时序:
+        print(json.dumps(timeline_component(source),ensure_ascii=False,indent=2))
+        return
     plan=read(BASE/'流程计划样例.json')
     original=sha_file(source/RUNTIME)
     run=Run(initialize(source,False))

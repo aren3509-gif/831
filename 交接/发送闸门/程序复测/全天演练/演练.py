@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """831 7.2仓外驱动。初建、探查前置、按受控输入执行或查看状态。"""
 import argparse
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -12,6 +13,8 @@ import tempfile
 
 from 隔离 import prepare_runs,ADMISSION,BASE,BRANCH,MARKER,RUNS,RUNTIME,encoded,git,need,read,rel,safe_env,sandbox,sha_file,store
 from 输入核回 import decide,guard
+from 受控收件 import connection,confirmed_range
+from 闸门启动 import module
 
 SESSION = '发送闸门/会话/第%02d天.json'
 KINDS={'领权','前检','原事务','后检','取','登记测试学生事件','核','新要求',
@@ -170,8 +173,8 @@ class Run:
                     report=dict(before=previous['before'],after=now,confirmedFromPersistedReceipt=True)
                     try:
                         self.confirm(kind,item,report,'',state)
-                    except (ValueError,OSError,KeyError,IndexError):
-                        pass
+                    except (ValueError,OSError,TypeError,KeyError,IndexError,sqlite3.Error) as exc:
+                        return dict(status='待核回',next=i,step=kind,before=previous['before'],current=now,reason=str(exc))
                     else:
                         state['done'].append(dict(step=kind,command=report))
                         state.update(next=i+1,running=None,lastFailure=None)
@@ -190,11 +193,15 @@ class Run:
                     store(checkpoint,state)
                     return dict(status='前置或操作被拒绝',next=i,step=kind,evidence=step_report,current=self.capture())
                 self.confirm(kind,item,report,output,state)
-            except (ValueError,OSError,KeyError,IndexError,subprocess.SubprocessError) as exc:
+            except (ValueError,OSError,TypeError,KeyError,IndexError,sqlite3.Error,subprocess.SubprocessError) as exc:
                 return dict(status='等输入或复核',next=i,step=kind,reason=str(exc),current=self.capture())
             state['done'].append(step_report)
             state.update(next=i+1,running=None,lastFailure=None)
             store(checkpoint,state)
+        try:
+            self.confirm_received(day)
+        except (ValueError,OSError,TypeError,KeyError,IndexError,sqlite3.Error) as exc:
+            return dict(status='待核回',next=len(actions),step='释放后收件核回',reason=str(exc),current=self.capture())
         return dict(status='驱动执行完毕',verifiedDay=day,steps=len(actions),X=state['X'],Y=state['Y'],
                     current=self.capture())
 
@@ -295,7 +302,23 @@ class Run:
             args+=['--dry-run']
         if kind in ('释放演练','释放'):
             args+=['--release']
+        self.confirm_received(day)
         return self.sync(kind,*args,*files)
+
+    def confirm_received(self, day):
+        sess=read(self.root/(SESSION%day))
+        gate=module(self.root/'发送闸门.py','receipt_range_gate')
+        try:
+            proofs=gate.existing_delivery_receipts(sess)
+        except gate.GateError as exc:
+            raise ValueError(str(exc)) from exc
+        first=sess['segments'][-1]['开始前放行数']
+        with closing(connection(self.path/'收件.sqlite3',True)) as con:
+            con.execute('BEGIN')
+            try:
+                confirmed_range(con,self.root,gate,sess,first,proofs)
+            except gate.evidence.EvidenceError as exc:
+                raise ValueError(str(exc)) from exc
 
     def confirm(self,kind,item,report,output,state):
         before,after=report['before'],report['after']
@@ -345,6 +368,7 @@ class Run:
                  '缺连续放行、独立远端读回或确切投递回执')
             sess=read(self.root/(SESSION%after['day']))
             latest=sess['releases'][-1]
+            self.confirm_received(after['day'])
             if kind=='后检':
                 need(latest.get('类型')=='接手报告' and sess['segments'][-1].get('宿主开课事件')==latest.get('宿主开课事件'),
                      '后检未核回同一次开课的接手报告')
