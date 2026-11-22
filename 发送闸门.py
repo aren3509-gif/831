@@ -1444,7 +1444,7 @@ def rule_files():
     R = rules()
     monitored = R['监控']
     files = set(monitored['markdown']) | set(monitored['节选']) | set(monitored['json']) | set(monitored['三表'])
-    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py', SYNC, CLASS_GATE, EXTRACTOR))
+    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
     files.add(D1_FEEDBACK)
     files.update(rel(ADD / n) for n in APPEND_FILES if n not in LEDGER_FILES)
     return sorted(files)

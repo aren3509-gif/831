@@ -204,9 +204,10 @@ def host_request(side, operation, payload):
 
 
 LAYOUT_MODULE = '发送闸门/完整正文排版.py'
+OVERTIME_MODULE = '发送闸门/普通日续时宿主接线.py'
 INSTALL_CORE = ('发送闸门.py','发送闸门/规则.json','发送闸门/说明.md','发送闸门/katex.json',
                 '发送闸门/放行证据.py','发送闸门/经济学核验.py','发送闸门/经济学题簇.json','发送闸门/历史纠正.py',
-                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py',LAYOUT_MODULE)
+                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py',LAYOUT_MODULE,OVERTIME_MODULE)
 MANIFEST='831-base-manifest.json'
 ADMISSION='方案/课堂执行/R5当前升级准入.json'
 
@@ -243,7 +244,10 @@ def locate_installation(root,pin=''):
     # 使用初装提交中的入口与文件，旧版历史签名继续按原核心集合读回。
     includes_layout = (LAYOUT_MODULE.encode() in blob(INSTALL_CORE[0])
                        or bool(_git(root,'ls-tree','-z',oid,'--',LAYOUT_MODULE)))
+    includes_overtime = OVERTIME_MODULE.encode() in blob(INSTALL_CORE[0])
     for name in INSTALL_CORE:
+        if name == OVERTIME_MODULE and not includes_overtime:
+            continue
         if name == LAYOUT_MODULE and not includes_layout:
             continue
         raw=blob(name)
