@@ -3770,7 +3770,7 @@ def lesson_metadata(sess, typ, stage, source, body, rules, *, replay=False, plan
         row, meta = prior_lecture
         if not meta['complete']:
             hits.append(hit('F16', '上一讲解段正文尚未按序发齐'))
-        parts = sections(body)
+        parts = sections(prose(body))
         head = parts[0][2] if parts and parts[0][0] == '段首' else ''
         lines = [line for line in sentences(head) if not line.lstrip().startswith(('## ', '这段帮你在'))]
         if not any(re.search(rules['承上正则'], line.replace('从头讲起', '')) for line in lines):
