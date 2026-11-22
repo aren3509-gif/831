@@ -1991,6 +1991,7 @@ def verify_ordinary_overtime(rt, side, recovery):
 
 
 SUMMARY_CONTINUATION_SCHEMA = 'summary-continuation-v1'
+SUMMARY_HANDOFF_CONTINUATION_SCHEMA = 'summary-continuation-v2'
 
 
 def summary_continuation_time(value):
@@ -2007,6 +2008,18 @@ def summary_release_identity(record, receipt):
                 payloadSHA256=receipt['payloadSHA256'], releaseSHA256=evidence.digest(record))
 
 
+def summary_combined_assessment_identity(record, receipt):
+    binding = record.get('规范答卷绑定')
+    need(record.get('类型') in ('核答反馈', '核答材料') and isinstance(binding, dict)
+         and isinstance(binding.get('items'), list) and binding['items']
+         and isinstance(binding.get('projection'), dict) and binding['projection'].get('bodySHA256'),
+         '须先收到同一条含【核答】和【规范答卷】的完整反馈')
+    need(record.get('端') in ('GPT', 'Claude'), '合并核答缺原实收端')
+    summary_continuation_time(receipt.get('acceptedAtUTC'))
+    return dict(summary_release_identity(record, receipt), side=record['端'], acceptedAtUTC=receipt['acceptedAtUTC'],
+                answerBindingSHA256=evidence.digest(binding))
+
+
 def summary_companion_figure(row, section_id, historical):
     if row.get('类型') not in ('讲解', '补救'):
         return False
@@ -2021,15 +2034,55 @@ def summary_companion_figure(row, section_id, historical):
     return proposed is not None and proposed.get('id') == section_id and proposed.get('companionFigure') is True
 
 
+def summary_legacy_handoff(sess, body, reg):
+    """只兼容同一登记讲解后已经实际放行的旧独立接手题。"""
+    candidates = [row for row in sess['releases'][body['M']:] if row.get('类型') == '接手题']
+    if not candidates:
+        return None, None
+    day = sess['day']
+    section = body.get('课段') or {}
+    if section.get('material'):
+        teacher = material_by_id(reg, section['material'])
+    else:
+        _, _, _, teacher = project_source(body.get('来源', ''), reg, day)
+    need(teacher and teacher.get('stageId') == body.get('阶段'), '旧接手正文缺同段的原登记讲解材料')
+    stages = {row['stageId']: row for row in day_stages(reg, sess['day'])}
+    for row in candidates:
+        stage = stages.get(row.get('阶段'), {})
+        if row.get('day') != day or not stage or stage.get('activityId') != teacher.get('activityId'):
+            continue
+        _, raw, header, text = read_draft(row['草稿'])
+        source = header.get('来源')
+        need(source == row.get('来源') and source and source.startswith('材料 '), '旧接手题缺原登记来源')
+        projection, _, _, material = project_source(source, reg, day)
+        need(sha_text(raw) == row['草稿SHA256'] and sha_text(text) == row['正文SHA256'] and text == projection
+             and material and handoff_pair(teacher, material, stage)
+             and material.get('stageId') == row['阶段'] and material.get('activityId') == stage['activityId'],
+             '旧独立接手题与同日同段的原登记甲型关系或原放行正文不同')
+        return dict(阶段=row['阶段'], 材料=material['materialId'], 题面SHA256=sha_text(projection)), row
+    return None, None
+
+
 def summary_assessment_releases(sess, body, body_release, receipts):
     handoffs = body.get('接手题绑定')
     if not handoffs:
-        return []
+        if not any(row.get('类型') == '接手题' for row in sess['releases'][body['M']:]):
+            return [], None, None
+        reg = registry()
+        old_handoff, question_row = summary_legacy_handoff(sess, body, reg)
+        if question_row is None:
+            return [], None, None
+        legacy_question = summary_release_identity(question_row, receipts[question_row['M']-1])
+        handoffs = [old_handoff]
+    else:
+        legacy_question, question_row = None, body
+        reg = registry()
     need(isinstance(handoffs, list) and len(handoffs) == 1
          and all(isinstance(row, dict) and row.get('阶段') and row.get('材料')
           and row.get('题面SHA256') for row in handoffs), '本段正文缺可核对的原接手题阶段、材料或题面')
-    question = {key: body_release[key] for key in ('key', 'messageId', 'payloadSHA256')}
-    reg, rt = registry(), runtime()
+    original_question = legacy_question or body_release
+    question = {key: original_question[key] for key in ('key', 'messageId', 'payloadSHA256')}
+    rt = runtime()
     handoff, = handoffs
     material = material_by_id(reg, handoff['材料'])
     stage = handoff['阶段']
@@ -2040,7 +2093,7 @@ def summary_assessment_releases(sess, body, body_release, receipts):
     index = submission_index(rt, include_history=False, drafts=drafts)
     _, received, checked, issues = submission_events(sess, rt, reg)
     need(not issues, '本段接手作答的原收稿和逐输出核答未核清：' + '；'.join(issues))
-    after_body = sess['releases'][body['M']:]
+    after_body = sess['releases'][question_row['M']:]
     expected = set()
     for row in after_body:
         proof = row.get('收稿凭据') or {}
@@ -2057,39 +2110,59 @@ def summary_assessment_releases(sess, body, body_release, receipts):
                     and any(item[0] == position for item in received.get(ident, []))):
                 expected.add(ident)
     need(len(expected) == 1, '小结前须核回该接手题唯一确切的实际收稿与冻结稿')
-    reached = {}
-    for ident in expected:
-        number = checked.get(ident)
-        need(type(number) is int and body['M'] < number <= len(sess['releases'])
-             and sess['releases'][number-1].get('类型') in CHECK_TYPES,
-             '小结前须独立完成同一实际尝试与冻结版本的核答')
-        check = sess['releases'][number-1]
-        candidates = check.get('分稿核答', [check])
-        need(any(bind_submission(dict(entry, 阶段=check['阶段']), index, False) == ident for entry in candidates),
-             '小结前的实际核答编号缺同一冻结版本的原绑定')
-        reached.setdefault(number, set()).add(ident)
+    ident, = expected
+    number = checked.get(ident)
+    need(type(number) is int and question_row['M'] < number <= len(sess['releases'])
+         and sess['releases'][number-1].get('类型') in CHECK_TYPES,
+         '小结前须独立完成同一实际尝试与冻结版本的核答')
+    check = sess['releases'][number-1]
+    candidates = check.get('分稿核答', [check])
+    need(any(bind_submission(dict(entry, 阶段=check['阶段']), index, False) == ident for entry in candidates),
+         '小结前的实际核答编号缺同一冻结版本的原绑定')
+    combined = summary_combined_assessment_identity(check, receipts[number-1])
+    want = check['规范答卷绑定']
+    _, raw, _, merged = read_draft(check['草稿'])
+    splitter = globals().get('split_feedback_answer')
+    need(callable(splitter), '现行程序缺同一条核答与规范答卷的原稿核验')
+    _, rendered_answer = splitter(merged)
+    need(sha_text(raw) == check['草稿SHA256'] and sha_text(merged) == check['正文SHA256']
+         and rendered_answer and sha_text(rendered_answer) == want['projection']['bodySHA256'],
+         '原实收的合并核答或规范答卷子正文与原稿和准入指纹不同')
+    for part in want['items']:
+        material = material_by_id(reg, part['材料'])
+        need(part['阶段'] == material.get('stageId') == ident[4] and material.get('activityId') == ident[1]
+             and stage_frozen_keys(reg, ident[4], material) == {ident[0]},
+             '合并消息中的规范答卷并非同一登记活动与原冻结稿')
+    reached = {number}
     for row in after_body:
+        if row['M'] >= number:
+            continue
+        if row.get('类型') in CHECK_TYPES:
+            entries = row.get('分稿核答', [row])
+            if any(bind_submission(dict(entry, 阶段=row['阶段']), index, False) == ident for entry in entries):
+                reached.add(row['M'])
+            continue
         if row.get('类型') != '规范答卷':
             continue
+        # 已实收的旧分条历史可以保留，此次许可仍只能锚定后来同条送达的合并反馈。
         stage = row['阶段']
         material_id = (row.get('课段') or {}).get('material')
         material = material_by_id(reg, material_id) if material_id else None
         if not material or material.get('stageId') != stage or not row.get('核答依据运行账摘要'):
             continue
-        ids = {ident for ident in expected if ident[1] == material.get('activityId') and ident[4] == stage
-               and checked[ident] < row['M']}
-        if ids and {ident[0] for ident in ids} == stage_frozen_keys(reg, stage, material):
-            reached[row['M']] = ids
+        if (ident[1] == material.get('activityId') and ident[4] == stage
+                and stage_frozen_keys(reg, stage, material) == {ident[0]}):
+            reached.add(row['M'])
     result = []
-    for number, idents in sorted(reached.items()):
-        record = sess['releases'][number - 1]
-        result.append(dict(release=summary_release_identity(record, receipts[number - 1]),
-                           frozen=[binding_fields(ident) for ident in sorted(idents)]))
-    return result
+    for index_number in sorted(reached):
+        record = sess['releases'][index_number - 1]
+        result.append(dict(release=summary_release_identity(record, receipts[index_number - 1]),
+                           frozen=[binding_fields(ident)]))
+    return result, combined, legacy_question
 
 
 def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha, wire_sha, event_id,
-                                 completed=None, historical_body=None):
+                                 completed=None, historical_body=None, *, require_handoff_boundary=False):
     need(isinstance(event_id, str) and event_id and event_id == event_id.strip(),
          '正文完成后须用“--继续事件”给出用户当次说“继续”的原消息号')
     segments = sess.get('segments', [])
@@ -2121,9 +2194,14 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
                         acceptedAtUTC=receipt['acceptedAtUTC'])
     if historical:
         assessments = (historical_body or {}).get('followingAssessments', [])
-        need(bool(assessments) == bool(actual.get('接手题绑定')), '小结原放行缺该接手题的独立核答实收凭据')
+        legacy_question = (historical_body or {}).get('legacyQuestion')
+        has_handoff = bool(actual.get('接手题绑定') or legacy_question)
+        need(bool(assessments) == has_handoff, '小结原放行缺该接手题的独立核答实收凭据')
+        combined = (historical_body or {}).get('combinedAssessment')
+        if has_handoff and require_handoff_boundary:
+            need(isinstance(combined, dict), '现行接手课段缺合并核答实收后的新继续')
     else:
-        assessments = summary_assessment_releases(sess, actual, body_release, receipts)
+        assessments, combined, legacy_question = summary_assessment_releases(sess, actual, body_release, receipts)
     assessed = [row['release'] for row in assessments]
     segment_scope = dict(index=len(segments), startReleaseCount=start, openEvent=segment['宿主开课事件'])
     open_reports = {row['开始前放行数'] + 1: row['宿主开课事件'] for row in segments
@@ -2142,6 +2220,9 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
                 and open_reports.get(number) == row.get('宿主开课事件') and number in open_reports):
             continue
         identity = summary_release_identity(row, receipts[number - 1])
+        if row.get('类型') == '接手题' and identity == legacy_question:
+            body_release['legacyQuestion'] = identity
+            continue
         if identity in assessed and row.get('类型') in (*CHECK_TYPES, '规范答卷'):
             assessed.remove(identity)
             continue
@@ -2151,18 +2232,33 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
         figures.append(identity)
     if figures:
         body_release['followingFigures'] = figures
+    need(body_release.get('legacyQuestion') == legacy_question, '旧接手题并非本段后继原实收')
     if assessments:
         need(not assessed, '原小结列入的核答或规范答卷并非本段后继实收')
         body_release['followingAssessments'] = assessments
+    if combined is not None:
+        need(assessments and {key: combined.get(key) for key in assessments[-1]['release']} == assessments[-1]['release'],
+             '继续凭据没有锚定本段最后同条实收的核答和规范答卷')
+        number = next((row['M'] for row in sess['releases'][body_num:]
+                       if combined['key'] == 'release:%d:%d' % (row['day'], row['M'])), None)
+        need(number is not None, '合并核答不在本段实际放行记录中')
+        original = summary_combined_assessment_identity(sess['releases'][number-1], receipts[number-1])
+        need(combined == original, '继续凭据未绑定合并核答的原条、原收件时间和规范答卷')
+        body_release['combinedAssessment'] = original
     closing = dict(key='release:%d:%d' % (day, len(sess['releases']) + 1), side=side,
                    stage=stage, draftSHA256=draft_sha, bodySHA256=body_sha, payloadSHA256=wire_sha)
-    return dict(schema=SUMMARY_CONTINUATION_SCHEMA, day=day, sectionId=section_id, originalSide=original_side,
+    schema = SUMMARY_HANDOFF_CONTINUATION_SCHEMA if combined is not None else SUMMARY_CONTINUATION_SCHEMA
+    return dict(schema=schema, day=day, sectionId=section_id, originalSide=original_side,
                 segment=segment_scope,
                 studentMessageId=event_id, bodyRelease=body_release, closing=closing)
 
 
 def summary_continuation_side(binding):
-    return binding['segment'].get('openRelease', {}).get('side') or binding['originalSide']
+    opening = binding['segment'].get('openRelease') or {}
+    combined = binding['bodyRelease'].get('combinedAssessment')
+    if combined and (not opening or int(combined['key'].rsplit(':', 1)[1]) > binding['segment']['startReleaseCount']):
+        return combined['side']
+    return opening.get('side') or binding['originalSide']
 
 
 def summary_continuation_message(binding, message, opening=None):
@@ -2175,6 +2271,13 @@ def summary_continuation_message(binding, message, opening=None):
     asked = summary_continuation_time(message.get('acceptedAtUTC'))
     body_received = summary_continuation_time(binding['bodyRelease']['acceptedAtUTC'])
     need(asked > body_received, '继续必须发生在本段正文实际收件之后')
+    combined = binding['bodyRelease'].get('combinedAssessment')
+    need((binding['schema'] == SUMMARY_HANDOFF_CONTINUATION_SCHEMA) == (combined is not None),
+         '小结继续凭据的原版本或合并核答边界不符')
+    if combined is not None:
+        delivered = summary_continuation_time(combined.get('acceptedAtUTC'))
+        need(body_received < delivered < asked and message['messageId'] != combined['messageId'],
+             '本次继续须在同一条【核答】和【规范答卷】实际收件之后新发')
     if 'openRelease' in binding['segment']:
         need(isinstance(opening, dict) and opening.get('openingEventId') == binding['segment']['openEvent']
              and opening.get('openingRelease') == binding['segment']['openRelease'],
@@ -2189,7 +2292,7 @@ def check_summary_continuation_record(record, receipt=None):
     proof = record.get('小结继续凭据')
     need(record.get('类型') == '小结' and isinstance(proof, dict), '小结缺本段用户继续凭据')
     binding = proof.get('binding')
-    need(isinstance(binding, dict) and binding.get('schema') == SUMMARY_CONTINUATION_SCHEMA
+    need(isinstance(binding, dict) and binding.get('schema') in (SUMMARY_CONTINUATION_SCHEMA, SUMMARY_HANDOFF_CONTINUATION_SCHEMA)
          and isinstance(proof.get('evidenceId'), str) and proof['evidenceId'], '小结继续凭据结构有误')
     wanted = dict(key='release:%d:%d' % (record['day'], record['M']), side=record['端'], stage=record['阶段'],
                   draftSHA256=record['草稿SHA256'], bodySHA256=record['正文SHA256'],
@@ -2216,6 +2319,8 @@ def read_summary_continuation(binding):
          and reply.get('afterBodyCompleted') is True and reply.get('currentStudentMessage') is True
          and isinstance(reply.get('evidenceId'), str)
          and reply['evidenceId'], '原生宿主未核回本段正文后当次用户继续原话')
+    if binding['schema'] == SUMMARY_HANDOFF_CONTINUATION_SCHEMA:
+        need(reply.get('afterCombinedAssessment') is True, '原生宿主未核回合并核答送达后的新继续')
     message = reply.get('studentMessage')
     opening = reply.get('openingEvent')
     summary_continuation_message(binding, message, opening)
@@ -2225,7 +2330,7 @@ def read_summary_continuation(binding):
     return proof
 
 
-def replay_summary_continuation(sess, record, receipts):
+def replay_summary_continuation(sess, record, receipts, *, require_handoff_boundary=False):
     proof = check_summary_continuation_record(record, receipts[record['M'] - 1])
     binding = proof['binding']
     earlier = sess['releases'][:record['M'] - 1]
@@ -2237,7 +2342,7 @@ def replay_summary_continuation(sess, record, receipts):
     prefix = dict(sess, releases=earlier, segments=seg, 投递回执=receipts[:record['M'] - 1], 接管回执=[])
     expected = summary_continuation_binding(prefix, record['端'], record['阶段'], record['来源'], record['草稿SHA256'],
                                             record['正文SHA256'], record['投递SHA256'], binding['studentMessageId'], body,
-                                            binding['bodyRelease'])
+                                            binding['bodyRelease'], require_handoff_boundary=require_handoff_boundary)
     need(expected == binding, '原小结的正文课段、续段、回执或当次编号无法核回')
     payload = dict(proof=proof, releaseSHA256=evidence.digest(record), receiptMessageId=receipts[record['M'] - 1]['messageId'])
     reply = native_ok(summary_continuation_side(binding), 'replay-summary-continuation', payload)
@@ -6665,18 +6770,22 @@ def replay_new_releases(new_rel, hs, recovered=(), *, session=None):
         if r.get('类型') == '小结' or '小结继续凭据' in r:
             try:
                 needs_continuation = '小结继续凭据' in r or bool(r.get('课段')) or version == cur
-                if not needs_continuation:
+                needs_merged_boundary = version == cur
+                if version != cur:
                     if version not in summary_revisions:
                         original = next((row for row in rows if row['版本'] == version), None)
                         need(original, '小结历史规则版本缺原始字节')
                         core = version_bytes(verify_rule_package(original), '发送闸门.py')
                         need(core is not None, '小结历史规则版本缺原程序')
                         mark = ("SUMMARY_CONTINUATION_SCHEMA = %r" % SUMMARY_CONTINUATION_SCHEMA).encode('ascii')
-                        summary_revisions[version] = mark in core
-                    needs_continuation = summary_revisions[version]
+                        merged_mark = ("SUMMARY_HANDOFF_CONTINUATION_SCHEMA = %r" % SUMMARY_HANDOFF_CONTINUATION_SCHEMA).encode('ascii')
+                        summary_revisions[version] = mark in core, merged_mark in core
+                    had_continuation, needs_merged_boundary = summary_revisions[version]
+                    needs_continuation = needs_continuation or had_continuation
                 if needs_continuation:
                     need(session is not None, '小结重放缺原会话上下文')
-                    replay_summary_continuation(session, r, existing_delivery_receipts(session))
+                    replay_summary_continuation(session, r, existing_delivery_receipts(session),
+                                                require_handoff_boundary=needs_merged_boundary)
             except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
                 probs.append('历史小结继续凭据未核回：' + str(exc))
         if r['M'] in recovered:
