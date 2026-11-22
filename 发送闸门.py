@@ -487,15 +487,17 @@ def check_lecture_head(text, R):
         hits.append(hit('F16', '段首第一行须为“## 标题”', (ls[0] if ls else '')[:30]))
     body = ' '.join(ls[1:])
     sents = sentences(body)
-    use = [s for s in sents if s.strip().startswith('这段帮你在')]
-    if not use:
-        hits.append(hit('F16', '缺用途句“这段帮你在……题……”', body[:30]))
-    elif not re.search(r'题.*' + R['用途动词正则'], use[0]):
-        hits.append(hit('F16', '用途句须写到哪道题、交出什么', use[0][:40]))
-    connecting = [s for s in sents if s not in use]
-    if not any(re.search(R['承上正则'], s) or re.search(r'(?:先)?从.{1,36}(?:条件|问题|目标|任务|例题).{0,8}(?:看|讲起|出发)', s)
-               for s in connecting):
-        hits.append(hit('F16', '缺承上句（第一段写“从头讲起”，其余写明用到前面哪个结论）', body[:30]))
+    use = sents[0].strip() if sents else ''
+    if not use.startswith('这段帮你在'):
+        hits.append(hit('F16', '标题后第一句须写用途“这段帮你在……题……”', body[:30]))
+    elif not re.search(r'题.*' + R['用途动词正则'], use):
+        hits.append(hit('F16', '用途句须写到哪道题、交出什么', use[:40]))
+    link = sents[1].strip() if len(sents) > 1 else ''
+    cue = re.search(R['承上正则'], link)
+    start = re.search(r'从.{1,16}(?:题|定义|目标|任务|例题).{0,8}(?:看|讲起|出发)', link)
+    remainder = re.sub(R['承上正则'], '', link)
+    if not (start or cue and (cue[0] == '从头讲起' or re.search(r'[\w一-龥]', remainder))):
+        hits.append(hit('F16', '用途句之后须写承上句，说明承接的结论或目标', link[:40]))
     return hits
 
 
