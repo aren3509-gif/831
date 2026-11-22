@@ -935,15 +935,15 @@ def check_net_question(text, R, originals, figs, material=None):
             lines.append(name[instruction.end():])
         elif heading:
             check_block()
-            if re.fullmatch(R['净题标题模板'], name) and name not in seen_titles:
-                seen_titles.add(name)
-                if requirements and material:
+            if re.fullmatch(R['净题标题模板'], name):
+                if name not in seen_titles and requirements and material:
                     fields, errors = material_fields(material)
                     if not errors and any(name == line.lstrip('#').strip()
                                           for row in fields for line in row['text'].splitlines()):
                         requirements = False
+                seen_titles.add(name)
             elif name not in R['净题节名']:
-                hits.append(hit('F17', '净题标题或节名不合模板，或同一原题标题重复', label[:30]))
+                hits.append(hit('F17', '净题标题或节名不合模板', label[:30]))
         else:
             lines.append(line)
     check_block()
