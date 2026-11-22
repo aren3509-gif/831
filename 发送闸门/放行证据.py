@@ -134,12 +134,19 @@ class Ledger:
                 == record.get('正文SHA256'), '日志正文与记录指纹不符')
         counts[day] = number
 
+    def event_commit(self, head, rows, event, expected_parent):
+        require(event in rows, '远端读回缺少本次事件')
+        distance = len(rows) - 1 - rows.index(event)
+        line = _git(self.root, 'rev-list', '--parents', '-n', '1', f'{head}~{distance}').decode().split()
+        require(line[1:] == ([expected_parent] if expected_parent else []), '本次事件的实际提交前像不符')
+        return line[0]
+
     def append(self, event, expected_head):
         head, events = self.read()
         old = next((r for r in events if r['key'] == event['key']), None)
         if old is not None:
             require(old == event, '同一日志键已有不同内容')
-            return head
+            return self.event_commit(head, events, event, expected_head)
         require(head == expected_head, '远端头已变化，须按最新事实重新核对')
         keys, counts = set(), {}
         for row in events:
@@ -152,8 +159,8 @@ class Ledger:
         _git(self.root, 'push', '--quiet', 'origin', commit + ':' + BRANCH)
         # A concurrent writer can append after our push. Confirm our object is still in the chain.
         after, rows = self.read()
-        require(event in rows, '推送后的独立读回缺少本次事件')
-        return after
+        require(self.event_commit(after, rows, event, head) == commit, '推送后读回的事件提交不符')
+        return commit
 
 
 def host_request(side, operation, payload):

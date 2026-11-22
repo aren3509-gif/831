@@ -435,8 +435,8 @@ def build():
         frz = state.get('frozenDrafts') or {}
         out.append(f"- 进行中的尝试：{('、'.join(list(att)[:8]) or '无')}")
         out.append(f"- 已冻结稿：{len(frz)} 份{('（最近：' + '、'.join(list(frz)[-5:]) + '）') if frz else ''}；已完成阶段 {len(done)} 段")
-        if (seal_verified and current_verified and not clock.get('openContinuation') and not pending
-                and (day != 1 or not historical_pending) and gate.recovery.day_number(day + 1)):
+        if (seal_verified and current_verified and not clock.get('openContinuation') and gate.recovery.day_number(day + 1)
+                and (day != 1 or not (pending or historical_pending))):
             plan_day = day + 1
         total, plan_lines, resume = day_plan(plan_day, done, report_progress=plan_day != 1)
         if plan_day != 1:
