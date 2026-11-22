@@ -1898,6 +1898,10 @@ def cmd_take(a):
     projection = {}
     hits += admitted_equal(h.get('来源', ''), body, reg, live=True, stage=it['阶段'], sealed=it,
                            day=day, projection=projection, opening_replay=a.back_words or a.resend_reason)
+    if hits:
+        print_hits(hits)
+        print('请核当前进度与材料来源；封存失效的材料需重审重封。')
+        return 1
     restart_ok = restart_review_allowed(it['阶段'], rt, sess, reg)
     hits += progress_check(reg, rt, rec, sess, it['阶段'], it['类型'], a.back_words or '', a.resend_reason or '', restart_ok)
     if a.back_words and a.back_words not in (a.student_prev or ''):
@@ -3092,6 +3096,14 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
                   考核=[dict(id=c, 片段=pool[c]['片段']) for c in canaries], 考核池长度=pool_len, 考核池前缀SHA256=evidence.digest(list(pool.values())[:pool_len]),
                   公共条文目录=public_rule_catalog(R),作答要求=R['审查作答要求'], 规则版本=rules_version(R))
     photo_context=feedback_photo_context(h,body)
+    attachments = attachment_manifest(body)
+    if attachments:
+        packet['正文有序附件'] = attachments
+    if p.parent.parent == PREP and h.get('来源', '').startswith('材料 '):
+        field_hashes = [field['valueSHA256'] for field in plan[p.name]['fields']]
+        fingerprint = field_hashes[0] if len(field_hashes) == 1 else evidence.digest(field_hashes)
+        if fingerprint != sha_text(body):
+            packet['原材料字段指纹'] = fingerprint
     if photo_context:
         packet['作答照片核查']=photo_context
     if typ == '读题核对' and h.get('学生事件'):
@@ -3304,6 +3316,9 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
             need(packet.get('草稿') == rel(p) and packet.get('草稿SHA256') == sha_text(raw)
                  and packet.get('正文') == body and packet.get('写稿人') == draft_head.get('写稿人'),
                  '原签审查包对应另一份稿：' + f.name)
+            if packet.get('正文有序附件', []) != attachment_manifest(body):
+                probs.append(hit('F26', f.name + '：有序附件与原签不符，需重审'))
+                continue
         else:
             packet = make_packet(p, rv.get('审查序号', 1), rv.get('考核池长度'), plan)
         row, errors = verify_review_file(f, rv, packet, side, numbered=n > 1)
@@ -3343,6 +3358,7 @@ def recover_original_packets(it, plan=None):
         rv = load_json(f)
         packet = make_packet(ROOT / it['草稿'], rv['审查序号'], rv['考核池长度'], plan)
         packet.pop('规则版本', None)
+        packet.pop('原材料字段指纹', None)
         for q in packet['逐项']:
             q.pop('规则依据', None)
         try:
@@ -3378,6 +3394,14 @@ def review_context(packet):
     return {k:v for k,v in packet.items() if k not in variable}
 
 
+def review_context_matches(packet, current, seal):
+    context = review_context(current)
+    if ('原材料字段指纹' not in packet and '原材料字段指纹' in context
+            and seal.get('来源SHA256') == context['原材料字段指纹']):
+        context.pop('原材料字段指纹')  # 旧版将同一字段指纹存在封存项。
+    return review_context(packet) == context
+
+
 def original_review_packet(it, current):
     archived = it.get('原签审查包', {})
     reviews = it.get('审查', [])
@@ -3385,7 +3409,8 @@ def original_review_packet(it, current):
     packets = [decode_review_packet(archived[r['file']]) for r in reviews]
     need(all('补审依据' not in p and p.get('规则版本', it['原审规则版本']) == it['原审规则版本'] for p in packets),
          '原封存须有对应版本的两份整稿签包')
-    need(all(review_context(p) == review_context(current) for p in packets), '正文、同目标对照或逐处审查依据变化，须重新双审')
+    need(all(review_context_matches(p, current, it) for p in packets),
+         '正文、附件、材料字段或同目标审查依据变化，须重新双审')
     need(packets[0]['逐项'] == packets[1]['逐项'], '两份原签问题范围不一致，须重新双审')
     return packets[0]
 
@@ -3447,7 +3472,7 @@ def prior_question_reviews(it, current, side):
             need(packet.get('规则版本') == target_version and target_version and row['宿主审查号'] == rv.get('宿主审查号')
                  and packet.get('补审依据') == rv.get('补审依据') == binding
                  and all(row.get(k) == v for k,v in binding.items())
-                 and row['新指纹'] == pair[0]['新指纹'] and review_context(packet) == review_context(dict(current, 逐处=[])),
+                 and row['新指纹'] == pair[0]['新指纹'] and review_context_matches(packet, dict(current, 逐处=[]), it),
                  '已封补审包与本稿、上一次审核或问题指纹不符')
             actual, errors = verify_review_file(path, rv, packet, side)
             need(not errors and all(row.get(k) == v for k,v in actual.items() if k != 'challengeId' or k in row),
@@ -3503,6 +3528,18 @@ def supplementary_reviews_missing(it, plan=None):
 
 def review_files(it):
     return [r for r in it.get('审查', []) + it.get('补审', []) + it.get('历史审单', []) if 'file' in r]
+
+
+def last_saved_seal(folder):
+    # 备课撤下旧清单后仍要辨认历史签单。这里只取重审依据，不用于开课或取文授权。
+    path = rel(folder / '封存清单.json')
+    current = head_json(path)
+    if current is not None:
+        return current
+    if not git('rev-parse', '--verify', 'HEAD', check=False).strip():
+        return {}
+    revision = git('log', '--first-parent', '-1', '--diff-filter=AM', '--format=%H', 'HEAD', '--', path).strip()
+    return json.loads(git('show', revision + ':' + path, binary=True)) if revision else {}
 
 
 def retained_review_issues(rows):
@@ -3895,8 +3932,11 @@ def sealed_status(day, *, committed=False, planned=()):
     R = rules()
     reg = registry()
     lines, lack, ok = [], [], True
-    problems = coverage(day, reg, [x['来源'] for x in seal['items']])
-    plan = prepared_plan(day)
+    try:
+        problems = coverage(day, reg, [x['来源'] for x in seal['items']])
+        plan = prepared_plan(day)
+    except (GateError, ValueError, KeyError, IndexError, OSError) as exc:
+        return [], False, ['当日登记或材料来源已失效，需重审：' + str(exc)]
     if problems:
         ok = False
         lack.extend(problems)
@@ -3907,10 +3947,15 @@ def sealed_status(day, *, committed=False, planned=()):
         if committed or planned:
             probs.extend(seal_storage_problems(it, planned))
         if not p.is_file() or sha_file(p) != it['草稿SHA256']:
-            probs.append('封存后改过')
+            probs.append('封存后改过，需重审')
         else:
             _,_,h,body = read_draft(p)
-            probs += [x['msg'] for x in admitted_equal(h.get('来源', ''), body, reg, live=False, stage=it['阶段'],sealed=it, day=day)]
+            probs += ['需重审：' + x['msg'] for x in admitted_equal(h.get('来源', ''), body, reg, live=False, stage=it['阶段'],sealed=it, day=day)]
+            current = plan.get(p.name)
+            if not current or (it['类型'], it['阶段'], it['来源'], body) != (
+                    current['kind'], current['stage'], current['source'], current['body']):
+                probs.append('当日计划中的材料、位置或正文已变，需重审')
+        if not probs:
             m = material_by_id(reg, it['材料']) if it.get('材料') else None
             originals = original_sentences(reg, m) if m and it['类型'] == '净题' else set()
             bh, extra, _ = body_checks(body, it['类型'], day, R, reg, m, '', False, originals, it.get('宽度'),is_first_block(it['来源']),stage=it['阶段'],source=it['来源'])
@@ -3932,9 +3977,9 @@ def sealed_status(day, *, committed=False, planned=()):
                     gold=economics_evidence(raw,body,it['类型'],it['阶段'],it['来源'],stored_review_side(stored),revs)
                     if (it.get('经济学核验') or {}).get('payloadSHA256')!=gold.get('payloadSHA256'):
                         probs.append('封存缺独立经济学金标准或绑定已变')
-                sup = supplementary_reviews_missing(it, plan)
-                if sup:
-                    probs.append(sup[0]['msg'])
+                    sup = supplementary_reviews_missing(it, plan)
+                    if sup:
+                        probs.append(sup[0]['msg'])
         if probs:
             ok = False
             lack.append('序号%s（%s）：%s' % (it['序号'], it['阶段'], '；'.join(probs)))
@@ -4186,7 +4231,7 @@ def cmd_seal(a):
     drafts = sorted(x for x in d.glob('*.md'))
     need(drafts, d.as_posix() + ' 下没有草稿')
     plan = prepared_plan(day)
-    previous = head_json(rel(d / '封存清单.json'), default={})
+    previous = last_saved_seal(d)
     prior_by_path = {it['草稿']:it for it in previous.get('items', [])}
     version = rules_version(R)
     need(set(plan) == {p.name for p in drafts}, '候选日稿件清单与当天的实际登记计划不同')
@@ -4204,6 +4249,7 @@ def cmd_seal(a):
         m = material_by_id(reg, mid) if mid else None
         originals = original_sentences(reg, m) if m and typ == '净题' else set()
         hits = admitted_equal(source, body, reg, live=False, stage=stage, day=day)
+        src_sha = project_source(source, reg, day)[1]
         bh, extra, wrec = body_checks(body, typ, day, R,reg,m,'',False,originals,first_block=is_first_block(source),stage=stage,source=source)
         hits += bh
         n = required_reviews(typ, extra, True)
@@ -4218,7 +4264,7 @@ def cmd_seal(a):
             history = list(prior.get('历史审单', []))
             retired = {(r['file'], r['sha256']) for r in history}
             prior_files = {r['file']:r['sha256'] for r in prior.get('审查', [])}
-            same_draft = prior.get('草稿SHA256') == sha_text(raw)
+            same_draft = prior.get('草稿SHA256') == sha_text(raw) and prior.get('来源SHA256') == src_sha
             fresh = []
             for f in sorted(p.parent.glob(p.stem + '.审查-*.json')):
                 path, digest = rel(f), sha_file(f)
@@ -4251,7 +4297,6 @@ def cmd_seal(a):
             continue
         gold=economics_evidence(raw,body,typ,stage,source,stored_review_side(revs),revs)
         prep=preparation_attestation(day,raw,h,revs)
-        src_sha = project_source(source, reg, day)[1]
         items.append(dict(序号=i, 草稿=rel(p), 草稿SHA256=sha_text(raw), 正文SHA256=sha_text(body), 类型=typ, 阶段=stage,
                           材料=mid, 来源=source, 来源SHA256=src_sha, 备课核验=prep,经济学核验=gold, 审查=revs, 宽度=wrec,
                           规则版本=version, 原审规则版本=original_version, 原签审查包=packets, 补审=supplements, 历史审单=history))
@@ -4388,7 +4433,7 @@ def reconcile(write_receipt, planned_files):
     changed = sorted(set(planned_files) & set(changed_vs_head()))
     review_days = {m[1] for path in changed if (m := re.fullmatch(r'发送闸门/备课/(第\d+天)/[^/]+\.(?:审查|补审)-[^/]+\.json', path))}
     for folder in review_days:
-        previous_seal = head_json(rel(PREP / folder / '封存清单.json'), default={})
+        previous_seal = last_saved_seal(PREP / folder)
         for item in previous_seal.get('items', []):
             probs.extend(retained_review_issues([r for r in review_files(item) if r['file'] in changed]))
     for path in changed_vs_head(['发送闸门/会话/请求']):
@@ -5530,7 +5575,7 @@ def cmd_packet(a):
     pk = make_packet(a.draft, a.n)
     if getattr(a, 'question', None):
         p = ROOT / pk['草稿']
-        prior = head_json(rel(p.parent / '封存清单.json'), default={})
+        prior = last_saved_seal(p.parent)
         it = next((r for r in prior.get('items', []) if r['草稿'] == rel(p)), None)
         need(it, '须先有已保存的原封存')
         it = recover_original_packets(it)
