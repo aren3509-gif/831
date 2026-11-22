@@ -1673,19 +1673,94 @@ def hold_authority(side):
     need(token() and lock.get('holder') == side and lock.get('sessionHash') == sha_text(token()), '须持有当前授课权和匹配的本地会话令牌')
 
 
-def clock_problems(rt, day, typ):
+CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
+
+
+def verify_ordinary_overtime(rt, side, recovery):
+    clock = rt['occupiedClock']
+    day = rt['day']
+    observations = {row['observationId']: row for row in clock['observations']}
+    entries = []
+    for grant in rt.get('userOvertimeGrants') or []:
+        if not recovery.user_overtime_grant_minutes(dict(rt, userOvertimeGrants=[grant]), day):
+            continue
+        observation = observations.get(grant.get('observationId'))
+        need(observation and observation.get('phase') == 'other'
+             and observation['toUTC'] == grant['grantedAtUTC'], '普通日续时未绑定当日原观察')
+        occupied = sum(row['elapsedMinutes'] for row in clock['observations']
+                       if row['sequence'] <= observation['sequence'])
+        need(abs(occupied - grant['occupiedMinutesAtGrant']) <= recovery.EPS
+             and grant['extraOccupiedMinutes'] <= 120, '普通日续时分钟与原观察不符')
+        entries.append(dict(grant=grant, observation=observation))
+    need(entries and side in ('GPT', 'Claude'), '普通日续时缺当前宿主原话核对')
+    refs = [entry['grant']['liveMessageRef'] for entry in entries]
+    need(all(isinstance(ref, str) and ref.strip() for ref in refs) and len(set(refs)) == len(refs),
+         '普通日续时缺唯一用户消息出处')
+    payload = dict(day=day, clockStartedAtUTC=clock['startedAtUTC'], entries=entries)
+    proof = native_ok(side, 'verify-live-overtime-grants', payload)
+    messages = proof.get('messages')
+    need(proof.get('readOnly') is True and proof.get('boundPayloadSHA256') == evidence.digest(payload)
+         and isinstance(messages, list) and len(messages) == len(entries), '普通日续时宿主回执未绑定当次授权')
+    seen = set()
+    limit = 300
+    for entry, message in zip(entries, messages):
+        grant, observation = entry['grant'], entry['observation']
+        need(isinstance(message, dict), '普通日继续原话回执格式不符')
+        message_id = message.get('userMessageId')
+        need(isinstance(message_id, str) and message_id.strip() and message_id not in seen
+             and message.get('affirmative') is True and message.get('original') == grant['sourceUserMessage']
+             and message.get('liveMessageRef') == grant['liveMessageRef'], '普通日须为当次明确继续的真实用户原话')
+        at = recovery._utc(message.get('userMessageAtUTC'))
+        observed_end = recovery._utc(observation['toUTC'])
+        need(recovery._utc(observation['fromUTC']) <= at <= observed_end,
+             '普通日继续消息时间不在本次占用观察')
+        occupied_when_asked = grant['occupiedMinutesAtGrant'] - (observed_end - at).total_seconds() / 60
+        need(occupied_when_asked >= limit - recovery.EPS, '普通日须用尽当次占用上限后再明确继续')
+        limit += grant['extraOccupiedMinutes']
+        seen.add(message_id)
+
+
+def teaching_deadline(rt, day, typ, side):
     clock = rt.get('occupiedClock') or {}
-    if rt.get('day') != day or clock.get('day') != day:
-        return ['会话、运行账和真实时钟的日号不一致']
-    if typ in ('收口','事务','接手报告'):
-        return []
-    if clock.get('closed') or clock.get('paused'):
-        return ['已关闭或暂停的时钟不能放行教学']
+    need(rt.get('day') == day and clock.get('day') == day, '会话、运行账和真实时钟的日号不一致')
+    if typ in CLOCK_EXEMPT_TYPES:
+        return None
+    need(not clock.get('closed') and not clock.get('paused'), '已关闭或暂停的时钟不能放行教学')
     used = clock.get('occupiedMinutes')
-    if not isinstance(used,(int,float)) or isinstance(used,bool) or not 0 <= used < 300:
-        return ['缺少有效的当日占用或已达300分钟']
+    need(isinstance(used, (int, float)) and not isinstance(used, bool) and 0 <= used < float('inf'),
+         '缺少有效的当日占用')
+    need(rt.get('timeBasis') == 'occupied-wall-clock-v1', '缺少有效的实际占用时钟，不能放行教学')
+    recovery = class_gate().recovery
+    remaining = recovery.occupied_remaining_now(rt)
+    need(remaining > recovery.EPS, '当前实际占用上限已用尽；报告未完，等当次明确继续')
+    grants = recovery.user_overtime_grant_minutes(rt, day)
+    if not clock.get('continuationSession'):
+        if remaining - grants <= recovery.EPS:
+            verify_ordinary_overtime(rt, side, recovery)
+            need(recovery.occupied_remaining_now(rt) > recovery.EPS, '普通日当次续时已用尽')
+        else:
+            # 未独立核回的旧授时不扩大本次预约的发送截止。
+            grants = 0
+    paused = sum((recovery._utc(row['toUTC']) - recovery._utc(row['fromUTC'])
+                  for row in clock.get('pauseIntervals', [])), _dt.timedelta())
+    return (recovery._utc(clock['startedAtUTC']) + paused + _dt.timedelta(minutes=300 + grants)).isoformat()
+
+
+def clock_problems(rt, day, typ, side=None):
+    try:
+        teaching_deadline(rt, day, typ, side)
+    except (GateError, evidence.EvidenceError, ValueError, TypeError, KeyError, OSError, OverflowError) as exc:
+        return [str(exc)]
     return []
 
+
+def keep_reserved_deadline(current, reserved):
+    if current is None:
+        need(reserved is None, '非教学消息不得绑定教学截止')
+        return
+    need(isinstance(reserved, str) and reserved, '原教学预约未绑定有效截止；只读核回，不重发')
+    recovery = class_gate().recovery
+    need(recovery._utc(reserved) <= recovery._utc(current), '原教学预约超过当前有效截止，不可投递')
 
 @contextmanager
 def admission_runtime_lock(required):
@@ -1716,6 +1791,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
     intent = dict(day=sess['day'], side=side, draft=draft_rel, draftSHA256=draft_sha, bodySHA256=sha_text(body),
                   stage=stage, type=typ, source=source, extra=extra)
     reg, rt = registry(), runtime()
+    deadline = teaching_deadline(rt, sess['day'], typ, side)
     issues = independent_question_problems(reg, rt, sess, typ, stage)
     need(not issues, '；'.join(h['msg'] for h in issues))
     if '核答依据运行账摘要' in extra:
@@ -1725,6 +1801,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         need(pending['intent'] == intent, '有上次未完成的投递，请先运行“核回投递”查回原回执')
         event, wire = pending['event'], pending['wire']
         record = event['record']
+        keep_reserved_deadline(deadline, record.get('teachingDeadlineUTC'))
+        deadline = record.get('teachingDeadlineUTC')
         need(record['规则版本']==rules_version() and record['放行前'].get('requirementsSHA256')==evidence.digest(append_requirements()),
              '原预留后的规则或要求已经变化，先只读核回该次投递')
         if '准入取文' in extra:
@@ -1732,8 +1810,6 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
     else:
         rec = receipt_now()
-        timing = clock_problems(rt,sess['day'],typ)
-        need(not timing, '；'.join(timing))
         approval = None
         if head_rules_differ():
             need(sess.get('state') == '日结中' and typ in ('收口','事务'), '未保存规则的例外仅用于日结的经审收口及事务')
@@ -1749,7 +1825,11 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         key = 'release:%d:%d' % (sess['day'], m)
         request = dict(key=key, wire=wire, intent=intent, state=pre, approvedHead=git('rev-parse','HEAD').strip(),
                        pendingRequirements=active_requirements(), previousDelivery=earlier_receipts[-1:])
+        if deadline is not None:
+            request['teachingDeadlineUTC'] = deadline
         reservation = native_ok(side, 'reserve-release', request)
+        if deadline is not None:
+            need(reservation.get('teachingDeadlineUTC') == deadline, '可信宿主未独立核准本次教学截止')
         need(reservation.get('reservationId') and reservation.get('payloadSHA256') == evidence.digest(wire) and
              all(reservation.get(x) is True for x in ('noUnapprovedEvents','studentContextVerified','previousImagesVerified','currentStageVerified','clockVerified','requirementsVerified')),
              '待投递的正文、当前活动、学生原话、时钟或图片未获宿主确认')
@@ -1771,6 +1851,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
                       运行账快照=rel(snap), 宿主预留=reservation['reservationId'], 投递SHA256=evidence.digest(wire), **extra)
         if approval:
             record['日结追加核准'] = approval
+        if deadline is not None:
+            record['teachingDeadlineUTC'] = deadline
         record['放行后摘要'] = sha_text(json.dumps(record, ensure_ascii=False, sort_keys=True))
         record['hmac'] = sign(record)
         event = dict(schema=1, kind='release', key=key, record=record, body=body)
@@ -1778,7 +1860,9 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         if '准入取文' in extra:
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
         save_json(journal, pending)
-    with admission_runtime_lock('准入取文' in extra or '核答依据运行账摘要' in extra):
+    real_teaching_clock = typ not in CLOCK_EXEMPT_TYPES and rt.get('timeBasis') == 'occupied-wall-clock-v1'
+    with admission_runtime_lock(real_teaching_clock or '准入取文' in extra or '核答依据运行账摘要' in extra):
+        keep_reserved_deadline(teaching_deadline(runtime(), sess['day'], typ, side), deadline)
         if '核答依据运行账摘要' in extra:
             need(extra['核答依据运行账摘要']==evidence.digest(runtime()),'锁内收稿或核答依据已变，须按真实状态重核')
         if '准入取文' in extra:
@@ -1792,11 +1876,32 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
                 verify_release_projection(extra['准入取文'], body, wire['attachments'])
             except (GateError, OSError) as exc:
                 raise GateError('本条放行已入日志，投递前复核失败，保留待处理投递记录：' + str(exc)) from exc
-        ack = native_ok(side, 'deliver-release', dict(key=event['key'], reservation=record['宿主预留'], wire=wire,
+        try:
+            keep_reserved_deadline(teaching_deadline(runtime(), sess['day'], typ, side), deadline)
+        except (GateError, evidence.EvidenceError, ValueError, TypeError, KeyError, OSError, OverflowError) as exc:
+            raise GateError('本条已经入日志，当前时钟不准投递；保留待核记录：' + str(exc)) from exc
+        delivery = dict(key=event['key'], reservation=record['宿主预留'], wire=wire,
                         remoteHead=remote_head, releaseCommit=release_commit,
-                        remoteRef=evidence.BRANCH,eventSHA256=evidence.digest(event)), 'delivered')
+                        remoteRef=evidence.BRANCH, eventSHA256=evidence.digest(event))
+        if deadline is not None:
+            delivery['teachingDeadlineUTC'] = deadline
+        ack = native_ok(side, 'deliver-release', delivery, 'delivered')
     complete_delivery(sess, record, wire, ack, journal)
     return record['M'], record
+
+
+def check_delivery_deadline(record, proof):
+    if 'teachingDeadlineUTC' not in record:
+        return
+    deadline = record['teachingDeadlineUTC']
+    recovery = class_gate().recovery
+    try:
+        accepted = recovery._utc(proof.get('acceptedAtUTC'))
+        cutoff = recovery._utc(deadline)
+    except (TypeError, ValueError) as exc:
+        raise GateError('宿主教学回执缺实际入库UTC或有效截止') from exc
+    need(proof.get('teachingDeadlineUTC') == deadline and accepted < cutoff,
+         '宿主教学回执未绑定原截止，或实际入库不早于截止')
 
 
 def existing_delivery_receipts(sess):
@@ -1819,6 +1924,7 @@ def existing_delivery_receipts(sess):
         need(rec.get('M') == number and isinstance(mid, (str, int)) and not isinstance(mid, bool) and mid and
              mid not in ids and rec.get('投递SHA256') and proof.get('payloadSHA256') == rec['投递SHA256'],
              '既往回执与原放行的序号、信封或唯一宿主消息号不符')
+        check_delivery_deadline(rec, proof)
         ids.add(mid)
         ordered.append(proof)
     return ordered
@@ -1830,6 +1936,7 @@ def complete_delivery(sess, record, wire, ack, journal):
          isinstance(mid, (str, int)) and not isinstance(mid, bool) and bool(mid) and
          ack.get('noUnapprovedEvents') is True and ack.get('displayedAttachments') == wire['attachments'],
          '宿主缺少对应正文或有序图片的显示回执')
+    check_delivery_deadline(record, ack)
     number = record['M']
     receipts = existing_delivery_receipts(sess)
     released = sess['releases']
@@ -2753,7 +2860,7 @@ def opening_position_problems(rt, sess, stage, replay):
     day = sess.get('day')
     if stage != '开场' or sess.get('state') != 'open' or not sess.get('segments'):
         return ['文件开场须对应当天打开的课堂与开场阶段']
-    clock = clock_problems(rt, day, '开场')
+    clock = clock_problems(rt, day, '开场', sess.get('side'))
     if clock:
         return clock
     seg = sess['segments'][-1]
@@ -6144,6 +6251,7 @@ def cmd_takeover(a):
             result = native_ok(side, 'verify-takeover-delivery', dict(event=row, shotSHA256=shot_sha, takeover=takeover))
             need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'),
                  '截图与实际学生消息或时间核不回')
+            check_delivery_deadline(rec, result)
             recovered.append(rec)
             receipts.append(dict(截图=rel(path), sha256=shot_sha, record=rec['M'], 宿主回执=result))
 
