@@ -561,6 +561,8 @@ def check_transaction(body, answering, R, slots):
     """F19。"""
     hits = []
     t = body.strip()
+    if not re.search(r'\w', t):
+        return [hit('F19', '事务必须含有符合模板的正文')]
     if len(t) > 150:
         hits.append(hit('F19', '事务超过150字'))
     if maths(t):
