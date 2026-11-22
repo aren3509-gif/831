@@ -2445,6 +2445,8 @@ def cmd_check(a):
     reg, rt, rec = registry(), runtime(), receipt_now()
     stage = h.get('阶段', '')
     hits = []
+    lesson, lesson_hits = onsite_lesson_metadata(sess, typ, stage, body, sha_text(raw), R)
+    hits += lesson_hits
     answering = answering_now(rt, sess)
     answer_text = ''
     reading_proof = None
@@ -2462,13 +2464,12 @@ def cmd_check(a):
     receipt_proof={}
     if typ == '事务' and h.get('收稿'):
         hits += check_receipt_header(h['收稿'],sess,rt,h.get('学生事件'),receipt_proof)
-    hits += progress_check(reg, rt, rec, sess, stage, typ, h.get('倒退原话', ''), '', False)
+    if typ != '小结' or not lesson:
+        hits += progress_check(reg, rt, rec, sess, stage, typ, h.get('倒退原话', ''), '', False)
     if h.get('倒退原话') and h.get('倒退原话') not in (a.student_prev or ''):
         hits.append(hit('F21', '倒退原话须是学生上条消息的原话'))
     hits += rhythm_check(sess, typ, a.student_prev)
     source = h.get('来源', '')
-    lesson, lesson_hits = onsite_lesson_metadata(sess, typ, stage, body, sha_text(raw), R)
-    hits += lesson_hits
     if source.startswith('材料'):
         hits.append(hit('F25', '已审材料必须经双审封存后使用取命令'))
     else:
@@ -2482,6 +2483,10 @@ def cmd_check(a):
             questions = day_admitted_texts(reg, day, questions_only=True)
             if not all(q in body and any(q in question for question in questions) for q in quoted):
                 hits.append(hit('F25', '原题引文须逐字出现在正文和当日登记题面中'))
+        if typ == '小结' and lesson:
+            raw_scope = summary_review_scope(p, h, None)
+            # 只保同段已经实收的原文引用，仍不许绕过一份已经准备好的封存稿。
+            quoted += [part for item in raw_scope['本段正文'] for part in sentences(item['正文']) if part.strip() in body]
         if overlap_with_admitted(body, day_admitted_texts(reg, day), [answer_text] + quoted) > R['重合上限']:
             hits.append(hit('F25', '与封存或准入正文高度重合：封存成品须用“取”；失效材料须重新双审封存'))
     instructions = ''
@@ -3850,9 +3855,17 @@ def summary_body_record(sess, stage, source, plan=None):
     if not sess.get('releases'):
         return None
     if source == '当场':
-        rows = [(r, r['课段']) for r in sess['releases'] if r.get('课段', {}).get('role') == 'body']
+        rows = [(r, r['课段']) for r in sess['releases'] if r.get('课段', {}).get('role') == 'body'
+                and r['课段'].get('kind') in ('讲解', '重讲', '补救')]
         last = complete_body_record(rows)
-        return last if last and last.get('阶段') == stage and last['课段']['kind'] in ('重讲', '补救') else None
+        if not last or last.get('阶段') != stage:
+            return None
+        if last['课段']['kind'] == '讲解':
+            plan = prepared_plan(sess['day']) if plan is None else plan
+            if any(item['kind'] == '小结' and item['stage'] == stage and
+                   item['material_id'] == last['课段']['material'] for item in plan.values()):
+                return None
+        return last
     plan = prepared_plan(sess['day']) if plan is None else plan
     matching, mid = summary_body_candidates(sess, stage, source, plan)
     # 先承接核后小结所属材料正文。该材料没有单列正文时承接同一前置链的讲解。
@@ -3871,7 +3884,7 @@ def onsite_lesson_metadata(sess, typ, stage, body, draft_sha, rules):
     if typ == '小结':
         last = summary_body_record(sess, stage, '当场')
         if not last or lesson_is_closed(sess, last):
-            return {}, [hit('F16', '当场小结只接本段已实收且尚无小结的重讲或讲解型补救')]
+            return {}, [hit('F16', '当场小结只接本段已实收的完整讲解且尚无小结。有已备小结须按原准入取用')]
         return dict(id=last['课段']['id'], role='closing', bodyRelease=last['M']), []
     if typ == '重讲' or typ == '补救' and body.lstrip().startswith('## '):
         if not stage:
@@ -4032,14 +4045,19 @@ def summary_review_scope(path, header, plan):
     if plan is None:
         session = current_session()
         row = summary_body_record(session, stage, '当场')
-        need(row, '当场小结须核到同一阶段实际已实收的重讲或讲解型补救正文')
-        _, raw, _, text = read_draft(row['草稿'])
-        need(sha_text(raw) == row['草稿SHA256'] and sha_text(text) == row['正文SHA256'],
-             '已实收正文或原稿字节改变，不能用于小结审查')
+        need(row, '当场小结须核到同一阶段完整的实际实收正文，并且没有已备小结')
+        group = row['课段']
+        records = [entry for entry in session['releases'] if entry.get('课段', {}).get('id') == group['id']
+                   and entry['课段'].get('role') == 'body'][-group['total']:]
+        bodies = []
+        for released in records:
+            _, raw, _, text = read_draft(released['草稿'])
+            need(sha_text(raw) == released['草稿SHA256'] and sha_text(text) == released['正文SHA256'],
+                 '已实收正文或原稿字节改变，不能用于小结审查')
+            bodies.append(dict(阶段=stage, 正文=text, SHA256=released['正文SHA256'], 本日编号=released['M']))
         stages = day_stages(registry(), session['day'])
         target = next((after for current, after in zip(stages, stages[1:]) if current['stageId'] == stage), None)
-        return dict(本段正文=[dict(阶段=stage, 正文=text, SHA256=row['正文SHA256'], 本日编号=row['M'])],
-                    邻接目标=target)
+        return dict(本段正文=bodies, 邻接目标=target)
     rows = list(plan.values())
     index = next(i for i, item in enumerate(rows) if item['filename'] == path.name)
     prior = rows[:index]
