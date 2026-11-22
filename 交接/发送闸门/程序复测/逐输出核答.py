@@ -86,11 +86,18 @@ test('封存核答无绑定拒',not evaluation(dict(sealed,分稿核答=[]))[0])
 # 日结只测待核/交接局部；其它独立守卫使用程序原状，宿主停课与离线自检在这里隔离。
 close=dict(day=1,M=3,类型='收口'); ss=state([r,close])
 report=td/'第01天.md'
+closing_path=td/'fixture-close.md'
+closing_path.write_text('---\n类型：收口\n---\n### 给GPT的改进指令\n无待改项。\n\n### 今晚复习卡\n按已学范围复习。\n')
+close.update(草稿=g.rel(closing_path),草稿SHA256=g.sha_file(closing_path))
+analysis='\n\n'.join('### '+sector+'\n- 好的：暂无可核证据。\n- 不好的：暂无可核证据。' for sector in ('学生','讲课','系统'))
+analysis+='\n\n### 给GPT的改进指令（第1天）\n无待改项。\n'
 def end(stop,reportwait):
-    ss['中停']=stop; text='## 交接（事实部分由闸门生成）\n\n- 待核作答：'+reportwait+'\n\n## 交接（教师分析与七项指令）\n\n实测\n'
-    report.write_text(text)
+    ss['中停']=stop
+    ss['中停凭据']=dict(kind='用户停课', eventId='模拟停课事件', original='测试停课') if stop else None
     with patch.object(g,'REPORT',td),patch.object(g,'load_session',return_value=ss),patch.object(g,'verified_stop',return_value=stop),patch.object(g,'self_test',return_value=[]):
-        return g.dayend_check(stop,[g.rel(report)])
+        facts=g.daily_facts(ss,rt,reg,g.receipt_now(),[] if reportwait=='无' else [reportwait])
+        report.write_text('## 交接（事实部分由闸门生成）\n\n'+'\n'.join(facts)+'\n\n## 交接（教师分析与七项指令）\n\n'+analysis)
+        return g.dayend_check(stop,[g.rel(report),*g.daily_product_paths(1)])
 wait=g.waiting_submissions(ss,rt);test('待核列出准确稿版本',any(ident[5] in w for w in wait))
 test('中停交接列出两注册输出与三个确切小问',all(q in wait[0] for q in g.assessment_scope(reg,rt,ident,fd,'')['注册输出']+g.assessment_scope(reg,rt,ident,fd,'')['补核小问']))
 with patch.object(g,'current_session',return_value=ss),patch.object(g,'save_session') as store:

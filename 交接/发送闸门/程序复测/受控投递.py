@@ -283,7 +283,8 @@ def main(candidate):
     git(fixture, 'config', 'user.name', '831 Local Transport Test')
     git(fixture, 'config', 'user.email', 'transport-test@example.invalid')
     git(fixture, 'config', 'commit.gpgsign', 'false')
-    sources = {name: sha(put(fixture, name, (candidate / name).read_bytes()).read_bytes()) for name in FILES}
+    sources = {name: sha(put(fixture, name, (candidate / name).read_bytes()).read_bytes())
+               for name in (*FILES, '发送闸门/规则.json')}
     put(fixture, 'images/a.png', png(64, 36, (43, 103, 151)))
     put(fixture, 'images/b.png', png(42, 62, (230, 154, 68)))
     put(fixture, DRAFT, BODY.encode())
@@ -355,7 +356,7 @@ def main(candidate):
 
         with patch.multiple(gate, native_ok=adapter, verify_capability=lambda side: None,
                             backtrace_problems=lambda: [], receipt_now=lambda: {},
-                            record_version=lambda: 'TEST-RULE-REVISION'):
+                            record_version=gate.rules_version):
             status['候选程序拒绝图序错回执'] = rejected(lambda: release(BODY, initial), gate.GateError, '有序图片')
             first_head, rows = external.read()
             check(len(rows) == 1 and journal.is_file() and not gate.load_session(TEST_DAY)['releases'],

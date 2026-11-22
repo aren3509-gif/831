@@ -18,6 +18,13 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
     with sqlite3.connect(db) as cn:
         cn.execute('create table delivery(key text primary key, identity_blob text not null, receipt_blob text not null)')
     mode=['normal']; counts=dict(deliver=0,lookup=0)
+    append = g.evidence.Ledger.append
+    def append_and_probe(ledger, event, parent):
+        release_commit = append(ledger, event, parent)
+        probe = dict(schema=1, kind='probe', key='probe:concurrent', side='GPT')
+        append(ledger, probe, release_commit)
+        assert append(ledger, event, parent) == release_commit
+        return release_commit
     def adapter(side,operation,payload,field='verified'):
         if operation=='reserve-release':
             return dict(reservationId='local-test',payloadSHA256=h(payload['wire']),noUnapprovedEvents=True,
@@ -26,9 +33,13 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
         if operation=='deliver-release':
             counts['deliver']+=1
             head,events=g.evidence.Ledger(sender).read()
-            assert head==payload['remoteHead'] and events[-1]['record']['投递SHA256']==h(payload['wire'])
-            identity=dict(side=side,key=payload['key'],reservation=payload['reservation'],eventSHA256=h(events[-1]),
-                          payloadSHA256=h(payload['wire']),releaseCommit=head,remoteRef=g.evidence.BRANCH)
+            commit = payload['releaseCommit']
+            event = json.loads(helpers.git(sender,'show',commit+':event.json'))
+            assert head == payload['remoteHead'] and helpers.git(sender,'rev-parse',head+'^') == commit
+            assert events == [event, dict(schema=1, kind='probe', key='probe:concurrent', side='GPT')]
+            assert event['record']['投递SHA256']==h(payload['wire'])
+            identity=dict(side=side,key=payload['key'],reservation=payload['reservation'],eventSHA256=h(event),
+                          payloadSHA256=h(payload['wire']),releaseCommit=commit,remoteRef=g.evidence.BRANCH)
             receipt=dict(delivered=True,messageId='local-message-44',payloadSHA256=h(payload['wire']),
                          noUnapprovedEvents=True,displayedAttachments=wire['attachments'])
             with sqlite3.connect(db) as cn:
@@ -52,7 +63,9 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
     with patch.multiple(g,native_ok=adapter,verify_capability=lambda side:None,backtrace_problems=lambda:[],
                         receipt_now=lambda:{},record_version=lambda:'TEST',rules_version=lambda:'TEST',
                         class_gate=lambda: SimpleNamespace(recovery=recovery)):
-        try:g.do_release(g.load_session(1),'讲解','TEST-ADMISSION',body,'fixture.md',g.sha_text(body),'材料 TEST｜字段 1-1',[],{}, {'准入取文':binding})
+        try:
+            with patch.object(g.evidence.Ledger, 'append', append_and_probe):
+                g.do_release(g.load_session(1),'讲解','TEST-ADMISSION',body,'fixture.md',g.sha_text(body),'材料 TEST｜字段 1-1',[],{}, {'准入取文':binding})
         except g.GateError as exc: assert '持久收件后丢回执' in str(exc)
         else:raise AssertionError('应丢回执')
         rt=g.runtime();rt['occupiedClock']['lastObservedAtUTC']='2026-11-22T10:00:00Z'
@@ -84,7 +97,7 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
         results['重复查询无副作用']=msg
         sess=g.load_session(1)
         head,events=g.evidence.Ledger(sender).read()
-        assert len(events)==len(sess['releases'])==len(sess['投递回执'])==1
+        assert sum(row['kind']=='release' for row in events)==len(sess['releases'])==len(sess['投递回执'])==1
         assert sess['投递回执'][0]['messageId']=='local-message-44'
         print(json.dumps(dict(说明='临时本地Git授权及SQLite模拟宿主；lookup使用SQLite只读连接，无真实发送',
                               核心SHA256=g.sha_file(sender/'发送闸门.py'),模拟送达调用=counts['deliver'],

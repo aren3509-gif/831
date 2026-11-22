@@ -38,7 +38,9 @@ def report(pk,slot,label,kind):
     if '补审依据' in pk:row['补审依据']=pk['补审依据']
     f=p.with_name(p.stem+'.'+kind+'-'+label+'.json')
     g.save_json(f,row)
-    db[label]=(e.digest(pk),e.digest(row),dict(independent=True,blind=True,runId='运行-'+label,reviewerPrincipal='身份-'+str(slot)))
+    db[label]=(e.digest(pk),e.digest(row),dict(independent=True,blind=True,runId='运行-'+label,
+        reviewerPrincipal='身份-'+str(slot), authorPrincipals=['作者测试账号'],delegatorPrincipal='委托测试账号',
+        freshRun=True,challengeId='已签发挑战-'+label,challengeVerified=True,model=row['模型'],effort=row['强度']))
     return f
 def host(side,op,payload):
     assert side=='GPT' and op=='verify-review'
@@ -96,9 +98,32 @@ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
     g.coverage=lambda *a:[]
     e.host_request=host
     for n in [1,2]:report(packet(n=n),n,'原签'+str(n),'审查')
+    db['原签2'][2]['challengeId']=db['原签1'][2]['challengeId']
+    check('两个不同基础审查运行不能复用一次性挑战',seal()!=0)
+    db['原签2'][2]['challengeId']='已签发挑战-原签2'
     check('初版正常封存命令收两份逐字绑定原签',seal()==0)
     commit('试验基线')
     it=original()
+    full_packets = {n:packet(n=n) for n in (1,2)}
+    rv = g.load_json(p.with_name(p.stem+'.审查-原签1.json'))
+    pk = full_packets[1]
+    pool_path = g.ADD/'考核池.json'
+    original_pool = g.load_json(pool_path)
+    enlarged = copy.deepcopy(original_pool)
+    enlarged['items'].append(dict(id='池末追加',片段='追加好例',坏=False))
+    g.save_json(pool_path,enlarged)
+    check('末尾合法追加不改变原包的抽题和有效签单',not g.validate_review(rv,pk,'GPT'))
+    changed = copy.deepcopy(enlarged)
+    changed['items'][0],changed['items'][1]=changed['items'][1],changed['items'][0]
+    g.save_json(pool_path,changed)
+    check('即使历史包与审单一致也拒绝原池顺序变化',bool(g.validate_review(rv,pk,'GPT')))
+    g.save_json(pool_path,original_pool)
+    wrong_packet=copy.deepcopy(pk)
+    wrong_packet['考核'][0]['片段']+='改'
+    check('原包的考核字句必须符合实际抽取样本',bool(g.validate_review(rv,wrong_packet,'GPT')))
+    real_clause='逐项核对真实原句'
+    check('后一处完整分句可用作引用',g.clause_aligned(real_clause,'应'+real_clause+'中所述。'+real_clause+'。'))
+    check('只有句中片段仍拒绝',not g.clause_aligned(real_clause,'应'+real_clause+'中所述。'))
     rule['审查项'][2]['q']+='仅对小结生效'
     check('不适用类型变化保留旧双签',state(it) and seal()==0)
     rule['审查项'][0]['q']+='第一轮变化'
@@ -114,9 +139,12 @@ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
     report(packet('Q2',1),1,'乙1','补审')
     report(packet('Q2',2),2,'乙2','补审')
     check('旁存齐全仍必须整日重封',not state(it))
-    for field,old in [('reviewerPrincipal','身份-1'),('runId','运行-甲1'),('blind',False),('independent',False)]:
+    for field,old in [('reviewerPrincipal','身份-1'),('runId','运行-甲1'),('blind',False),('independent',False),
+                      ('model','另一型号'),('effort','另一档位'),('delegatorPrincipal','身份-2'),
+                      ('authorPrincipals',['其他作者','身份-2']),('authorPrincipals',[]),
+                      ('challengeId',''),('challengeId','已签发挑战-甲1'),('challengeId','已签发挑战-原签1'),('freshRun',False),('challengeVerified',False)]:
         record=db['甲2'][2];v=record[field];record[field]=old
-        check('阻断伪双审-'+field,seal()!=0)
+        check('阻断伪双审-'+field+'-'+str(old),seal()!=0)
         record[field]=v
     for other in ('原签1','乙1'):
         candidate=db['甲2'][2]; saved=candidate['runId'];candidate['runId']=db[other][2]['runId']
@@ -171,6 +199,7 @@ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
         report(pk,k,label,'审查')
         stored_legacy[label]=pk
     legacy=original()
+    for row in legacy['审查']:row.pop('challengeId')
     legacy.pop('原签审查包');legacy.pop('原审规则版本')
     legacy['补审']=[dict(项=['Q1','Q2'],宿主审查号='泛肯定')]
     for row in legacy['审查']:
