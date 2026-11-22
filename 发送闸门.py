@@ -1473,6 +1473,10 @@ def economics_evidence(raw,body,typ,stage,source,side,reviews,assessment=None):
     # 由可信题源服务签发，要求逐条绑定原题条件、输出和推导；两份消息审查一致不构成金标准。
     if assessment is not None:
         payload['逐输出核答']=assessment
+        if assessment.get('照片原件'):
+            observation = registered_photo_observation(assessment['作答绑定'])
+            if observation:
+                payload['既有课堂观察'] = observation
     result=native_ok(side,'verify-economics',payload)
     for key in ('goldId','sourceEvidenceId','verifierRunId','verifierPrincipal','claimSetSHA256'):
         need(isinstance(result.get(key),str) and result[key].strip(),'独立经济学核验证据缺失：'+key)
@@ -2228,6 +2232,20 @@ def frozen_photo_manifest(draft):
              and sha_file(path)==row.get('sha256'),'冻结稿所绑照片原件缺失或字节不符')
         result.append(dict(sourceRef=row['sourceRef'],sha256=row['sha256']))
     return result
+
+
+def registered_photo_observation(binding):
+    # 历史口答和受助情况不能只凭照片重建。只取已经逐稿核准的原冻结记录。
+    draft = runtime().get('frozenDrafts', {}).get(binding['冻结键'])
+    if not draft or draft.get('draftVersionId') != binding['冻结版本']:
+        return None
+    task = draft.get('taskBinding', {}).get('learningTaskId')
+    expected = d1_feedback.FROZEN_SHA.get(task)
+    if not expected or evidence.digest(draft) != expected:
+        return None
+    original = draft['historicalSubmissionEvidence']
+    return dict(冻结记录SHA256=expected, **{key:original[key] for key in
+               ('sourceLog','submittedAt','actualAssessment','helpStatus')})
 
 
 def feedback_photo_context(header,body):
@@ -3227,6 +3245,9 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
             packet['原材料字段指纹'] = fingerprint
     if photo_context:
         packet['作答照片核查']=photo_context
+        observation = registered_photo_observation(photo_context['作答绑定'])
+        if observation:
+            packet['既有课堂观察'] = observation
     if typ == '读题核对' and h.get('学生事件'):
         text, proof = read_guided_reading(current_session(), registry(), runtime(), h.get('阶段'), h['学生事件'])
         packet.update(读题三行=text, 读题依据=proof)
@@ -4788,6 +4809,89 @@ def head_session(day):
     return checked_session_day(session, day)
 
 
+def takeover_screenshot(row):
+    name = row.get('截图')
+    need(isinstance(name, str) and name.startswith('手机课堂记录/'), '接管截图路径不符')
+    path = ROOT / name
+    need(path.is_file() and not path.is_symlink() and rel(path) == name
+         and sha_file(path) == row.get('sha256'), '接管截图缺失或字节已变：' + name)
+    return name
+
+
+def current_takeover_commit(side):
+    hold_authority(side)
+    lock = head_json('授课权.json', {})
+    history = lock.get('history') or []
+    need(history and history[-1].get('event') == 'takeover' and history[-1].get('actor') == side,
+         '当前授课权缺少接管记录')
+    last_save = git('log', '-1', '--first-parent', '--format=%H', 'HEAD', '--',
+                    rel(ADD / '对账回执.json')).strip()
+    changes = git('log', '--first-parent', '--format=%H', 'HEAD', '--', '授课权.json').split()
+    for commit in changes:
+        lineage = git('rev-list', '--parents', '-n', '1', commit).split()
+        if len(lineage) != 2:
+            break
+        current_raw = revision_blob(commit, '授课权.json')
+        previous_raw = revision_blob(lineage[1], '授课权.json')
+        if current_raw is None or previous_raw is None:
+            break
+        current, previous = json.loads(current_raw), json.loads(previous_raw)
+        if current.get('history') == previous.get('history'):
+            continue  # 仅重写锁文件不能刷新旧接管。
+        if current.get('history') != history or not evidence.lock_transition(previous, current):
+            break
+        need(not last_save or (last_save != commit and
+             git('merge-base', last_save, commit, check=False).strip() == last_save),
+             '当前接管须晚于最后保存回执')
+        return commit, history[-1]
+    raise GateError('当前接管缺少追加该事件的单父授课权提交')
+
+
+def checked_takeover_receipts(sess, saved, log_head, events, logged, planned):
+    rows = sess.get('接管回执', [])
+    previous = saved.get('接管回执', [])
+    need(isinstance(rows, list) and isinstance(previous, list) and rows[:len(previous)] == previous,
+         '已保存的接管回执只许追加')
+    if not rows:
+        return set(), {}
+    need(all(isinstance(row, dict) for row in rows), '接管回执格式不符')
+    existing_delivery_receipts(sess)
+    shots = {takeover_screenshot(row): row['sha256'] for row in rows}
+    added = rows[len(previous):]
+    if not added:
+        return {row['record'] for row in rows}, shots
+    side = sess['side']
+    lock_commit, takeover = current_takeover_commit(side)
+    takeover_at = _dt.datetime.fromisoformat(takeover.get('at', ''))
+    need(takeover_at.tzinfo is not None and log_head, '接管缺接管时间或已核回的原放行日志')
+    day = sess['day']
+    event_index = {event['record']['M']: (i, event) for i, event in enumerate(events)
+                   if event['kind'] == 'release' and event['record']['day'] == day}
+    for row in added:
+        number = row['record']
+        need(number > len(saved['releases']) and (day, number) not in logged,
+             '接管回执不能补到已保存或本端直接放行的记录')
+        record = sess['releases'][number - 1]
+        need(number in event_index and event_index[number][1]['record'] == record, '接管记录与原放行日志不符')
+        sent = _dt.datetime.fromisoformat(record.get('at', ''))
+        recovered = _dt.datetime.fromisoformat(row['宿主回执'].get('recoveredAt', ''))
+        need(sent.tzinfo is not None and recovered.tzinfo is not None and sent <= takeover_at <= recovered,
+             '接管截图和回执未落在原放行、持权接管和补记的先后范围')
+        screenshot = row['截图']
+        original_shot = head_bytes(screenshot)
+        need(screenshot in planned or (original_shot is not None and sha_bytes(original_shot) == row['sha256']),
+             '新接管截图未列入本次保存：' + screenshot)
+        index, event = event_index[number]
+        release_commit = git('rev-parse', '--verify', f'{log_head}~{len(events) - index - 1}').strip()
+        payload = dict(row, event=event, takeoverCommit=lock_commit, takeover=takeover,
+                       releaseCommit=release_commit, remoteRef=evidence.BRANCH)
+        reply = native_ok(side, 'verify-takeover-receipt', payload)
+        need(reply.get('readOnly') is True and reply.get('reconciledAtOriginalRevision') is True
+             and reply.get('boundPayloadSHA256') == evidence.digest(payload),
+             '接管回执未绑定原放行、截图和接管提交的独立原版本读回')
+    return {row['record'] for row in rows}, shots
+
+
 def reconcile(write_receipt, planned_files):
     """6.1 保存对账。planned_files：协作同步本次要保存的文件。返回问题列表。"""
     probs = []
@@ -4835,8 +4939,9 @@ def reconcile(write_receipt, planned_files):
     day = rt.get('day')
     need(type(day) is int and day >= 1, '运行账缺少有效课程日')
     sess = load_session(day)
+    log_head, events = None, []
     try:
-        remote_session(sess)
+        _, log_head, events = remote_session(sess, include_events=True)
     except (GateError,evidence.EvidenceError,OSError,ValueError) as exc:
         probs.append('远端放行日志未核回：' + str(exc))
     hs = head_session(day)
@@ -4852,28 +4957,40 @@ def reconcile(write_receipt, planned_files):
             probs.append('有课堂变化（%s），却没有第%d天会话' % (class_changed[0], day))
         elif not new_rel:
             probs.append('有课堂变化（%s），自上次保存以来却没有任何放行' % class_changed[0])
+    log = local_log()
+    logged = {(json.loads(line)['day'], json.loads(line)['M']) for line in log}
+    recovered, takeover_shots = set(), {}
+    try:
+        recovered, takeover_shots = checked_takeover_receipts(sess, hs, log_head, events, logged, planned_files)
+    except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
+        probs.append('接管证据未核回：' + str(exc))
     changed_set = set(changed)
     previous_releases = []
     for previous in prior_saved_sessions(day):
         if load_session(previous['day'])['releases'] != previous['releases']:
             probs.append('第%d天已保存的放行记录被改动或删减' % previous['day'])
+        old_takeovers = previous.get('接管回执', [])
+        if load_session(previous['day']).get('接管回执', []) != old_takeovers:
+            probs.append('第%d天已保存的接管回执被改动或删减' % previous['day'])
+        try:
+            for row in old_takeovers:
+                if row['截图'] in changed_set:
+                    takeover_screenshot(row)
+        except (GateError, OSError, ValueError, KeyError, TypeError) as exc:
+            probs.append('既往接管截图未核回：' + str(exc))
         previous_releases.extend(r for r in previous['releases'] if r['草稿'] in changed_set)
     for r in previous_releases + sess['releases']:
         f = ROOT / r['草稿']
+        if (r['day'] == day and r['M'] in recovered and not f.exists() and not f.is_symlink()
+                and head_bytes(r['草稿']) is None):
+            continue
         if not f.is_file() or sha_file(f) != r['草稿SHA256']:
             probs.append('第%d天第%d条放行核不回留档草稿：%s' % (r['day'], r['M'], r['草稿']))
         elif r in new_rel and r['草稿'] not in planned_files and changed_vs_head([r['草稿']]):
             probs.append('第%d条放行的草稿未列入保存：%s' % (r['M'], r['草稿']))
-    log = local_log()
-    logged = {(json.loads(l)['day'], json.loads(l)['M']) for l in log}
     for r in new_rel:
-        recovered = next((a for a in sess.get('接管回执',[]) if a['record'] == r['M']),None)
-        if recovered:
-            try:
-                native_ok(sess['side'],'verify-takeover-receipt',recovered)
-                continue
-            except (GateError,evidence.EvidenceError,OSError) as exc:
-                probs.append('接管证据未核回：'+str(exc))
+        if r['M'] in recovered:
+            continue
         if (r['day'], r['M']) not in logged or r.get('hmac') != sign(r):
             probs.append('第%d条放行没有本地放行日志或校验不符（疑似手写）' % r['M'])
     for l in log:
@@ -4881,9 +4998,12 @@ def reconcile(write_receipt, planned_files):
         if x['day'] == day and not any(r['M'] == x['M'] for r in sess['releases']):
             probs.append('本地日志里的第%d条放行不在会话里（被删）' % x['M'])
     probs += runtime_vs_releases(rt_head, rt, sess)
-    probs += answers_vs_checks(rt_head, rt, sess, planned_files)
+    probs += answers_vs_checks(rt_head, rt, sess, planned_files, takeover_shots)
     probs += timeline_refs(sess, planned_files)
-    probs += replay_new_releases(new_rel, hs)
+    probs += replay_new_releases(new_rel, hs, recovered)
+    for path, expected in takeover_shots.items():
+        if not (ROOT / path).is_file() or sha_file(ROOT / path) != expected:
+            probs.append('接管截图在核回期间发生变化：' + path)
     if write_receipt and not probs:
         record_version()
         files = {}
@@ -4894,6 +5014,7 @@ def reconcile(write_receipt, planned_files):
                 continue
             f = ROOT / p
             files[p] = sha_file(f) if f.exists() else '已删除'
+            need(p not in takeover_shots or files[p] == takeover_shots[p], '接管截图在写回执时发生变化：' + p)
         rows = load_json(ADD / '对账回执.json', default={'items': []})
         write_save_receipt(ADD / '对账回执.json', rows, git('rev-parse','HEAD').strip(), files)
     return probs
@@ -4979,7 +5100,7 @@ def runtime_vs_releases(old, new, sess):
     return probs
 
 
-def answers_vs_checks(old,new,sess,planned):
+def answers_vs_checks(old,new,sess,planned,takeover_shots=()):
     unfrozen={}
     index,received,checked,issues = submission_events(sess,new,unfrozen=unfrozen)
     old_index = submission_index(old)
@@ -5022,7 +5143,7 @@ def answers_vs_checks(old,new,sess,planned):
                 and (m:=RECEIPT_PATTERN.fullmatch(r.get('收稿',''))) and m[2]==path and m[3]==sha for r in sess['releases'])
             if not stopped_receipt and (len(ids)!=1 or ids[0] not in received or (ids[0] not in checked and not stop)):
                 issues.append('新增作答文件未绑定唯一活动、尝试及先收后核的事件：'+path)
-        elif path.startswith('手机课堂记录/D') and not path.endswith('课堂时序.md'):
+        elif path.startswith('手机课堂记录/D') and not path.endswith('课堂时序.md') and path not in takeover_shots:
             if not any(path in json.dumps(r,ensure_ascii=False) for r in sess['releases']):
                 issues.append('新增附件无发送证据：'+path)
     return issues
@@ -5096,7 +5217,7 @@ def timeline_refs(sess, planned):
     return probs
 
 
-def replay_new_releases(new_rel, hs):
+def replay_new_releases(new_rel, hs, recovered=()):
     """自 HEAD 以来新增放行：规则版本从已保存链尾单调前行；历史版本由宿主核回原始证据。"""
     probs = []
     if not new_rel:
@@ -5127,6 +5248,14 @@ def replay_new_releases(new_rel, hs):
         version = r['规则版本']
         pre = r.get('放行前') or {}
         nreq = pre.get('requirementsCount',0)
+        if r['M'] in recovered:
+            # 原版本由受信宿主读取，后续本端放行仍须承接已核的前像。
+            prev_post = r['放行后摘要']
+            if type(nreq) is int:
+                req_index = max(req_index, nreq)
+            if version in versions[last_index:]:
+                last_index = versions.index(version, last_index)
+            continue
         if r['类型'] not in ('事务','接手报告'):
             gold=r.get('经济学核验') or {}
             try:
@@ -5693,9 +5822,10 @@ def cmd_daily(a):
     rec = receipt_now()
     names = stage_names(reg)
     lines = ['# 第%d天发送闸门日报' % sess['day'], '', '## 放行', '']
+    recovered = {row['record'] for row in sess.get('接管回执', [])}
     for r in sess['releases']:
         lines.append('- 第%d条｜%s｜%s｜%s｜审查%d份%s' % (r['M'], r['at'], r['类型'], names.get(r.get('阶段'), r.get('阶段') or '—'),
-                                                     len(r.get('审查', [])), '｜按截图补记' if r.get('接管补记') else ''))
+                                                     len(r.get('审查', [])), '｜按截图补记' if r['M'] in recovered else ''))
         if r.get('学生上条'):
             lines.append('  学生上条：' + r['学生上条'][:120])
     lines += ['', '## 漏网问题', '']
@@ -5929,10 +6059,7 @@ def cmd_takeover(a):
     sess = current_session()
     side = head_json('授课权.json',{}).get('holder')
     verify_capability(side)
-    hold_authority(side)
-    lock = head_json('授课权.json',{})
-    hist = lock.get('history') or []
-    need(hist and hist[-1].get('event') == 'takeover' and hist[-1].get('actor') == side, '当前授课权缺少接管记录')
+    _, takeover = current_takeover_commit(side)
     shots = a.shots or []
     nums = [int(n) for n in a.numbers or []]
     need(shots and len(set(nums)) == len(nums) == len(shots), '截图须与连续的真实编号逐条对应')
@@ -5953,7 +6080,7 @@ def cmd_takeover(a):
             need(path.is_file() and not path.is_symlink() and rel(path).startswith('手机课堂记录/'), '截图须为手机课堂记录中的普通文件')
             rec = row['record']
             shot_sha = sha_file(path)
-            result = native_ok(side, 'verify-takeover-delivery', dict(event=row, shotSHA256=shot_sha, takeover=hist[-1]))
+            result = native_ok(side, 'verify-takeover-delivery', dict(event=row, shotSHA256=shot_sha, takeover=takeover))
             need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'),
                  '截图与实际学生消息或时间核不回')
             recovered.append(rec)
