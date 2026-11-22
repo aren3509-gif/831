@@ -1,0 +1,262 @@
+diff --git "a/\345\217\221\351\200\201\351\227\270\351\227\250.py" "b/\345\217\221\351\200\201\351\227\270\351\227\250.py"
+index 3a908c0..b388028 100644
+--- "a/\345\217\221\351\200\201\351\227\270\351\227\250.py"
++++ "b/\345\217\221\351\200\201\351\227\270\351\227\250.py"
+@@ -1710,15 +1710,72 @@ def economics_evidence(raw,body,typ,stage,source,side,reviews,assessment=None):
+     return dict(payloadSHA256=evidence.digest(payload),**result)
+ 
+ 
++def split_feedback_answer(body):
++    """同一学生消息先核答，后接完整规范答卷。答卷子正文保留原字节。"""
++    first = '【核答】\n'
++    feedback, sep, answer = body.partition('\n【规范答卷】\n')
++    if not (sep and feedback.startswith(first) and feedback[len(first):].strip() and answer.strip()):
++        return None
++    if re.findall(r'(?m)^【(?:核答|规范答卷)】$', body) != ['【核答】', '【规范答卷】']:
++        return None
++    return feedback.rstrip('\n'), answer
++
++
++def bind_feedback_answer(parts, reg, rt, sess, ident, *, live=True):
++    need(parts is not None, '须同一条先写【核答】、后写【规范答卷】，两栏均须完整')
++    approved = approved_answer_for_feedback(reg, rt, sess, ident, live=live)
++    need(parts[1] == approved['body'], '本条规范答卷与同一作答的完整原登记答卷逐字不同')
++    return dict(items=approved['items'], projection=approved['projection'])
++
++
++def bind_joint_feedback_answer(parts, reg, rt, sess, drafts):
++    need(drafts, '合并核答缺应核学生冻结稿')
++    if len(drafts) > 1:
++        events = {(fd.get('studentMessage') or {}).get('messageId') for fd in drafts.values()}
++        attempt = {(ident[1], ident[2]) for ident in drafts}
++        detail = [fd.get('submissionBinding') or {} for fd in drafts.values()]
++        part_ids = {d.get('submissionPartId') for d in detail}
++        locations = {d.get('submissionLocation') for d in detail}
++        need(len(events)==len(attempt)==1 and None not in events and
++             len(part_ids)==len(locations)==len(drafts) and all(part_ids) and all(locations),
++             '联合核答须为同一活动、尝试和学生提交的不同真实分段，不同学生消息不得合并')
++    obtained = [bind_feedback_answer(parts, reg, rt, sess, ident) for ident in sorted(drafts)]
++    first, *rest = obtained
++    need(all(other['items'] == first['items'] for other in rest), '联合稿未绑定同一组完整规范答卷原材料')
++    if rest:
++        first['联合原许可'] = [other['projection'] for other in rest]
++    return first
++
++
++def feedback_answer_projections(binding):
++    need(isinstance(binding, dict) and binding.get('items') and isinstance(binding.get('projection'), dict),
++         '合并核答缺同一冻结稿的规范答卷原许可')
++    projections = [binding['projection'], *binding.get('联合原许可', [])]
++    need(all(isinstance(item, dict) for item in projections), '联合规范答卷存在无效许可')
++    return projections
++
++
++def check_feedback_projection(binding, answer, submissions):
++    projections = feedback_answer_projections(binding)
++    need(all(submissions) and [p.get('作答绑定') for p in projections] == submissions,
++         '规范答卷原许可与本次核答冻结身份不同')
++    attachments = attachment_manifest(answer)
++    for projection in projections:
++        verify_release_projection(projection, answer, attachments)
++
++
+ def feedback_structure_problems(body, typ):
+     if typ not in ('核答反馈', '核答材料'):
+         return []
+-    visible = prose(re.sub(r'〈[^〈〉]*〉', '', body))
++    parts = split_feedback_answer(body)
++    if not parts:
++        return [hit('F27', '一条消息须先写【核答】，后写【规范答卷】，两栏均须完整')]
++    visible = prose(re.sub(r'〈[^〈〉]*〉', '', parts[0]))
+     other = r'(?:讲解|重讲|思路|解法|解题步骤|规范答卷|参考答案|同型框架|小结|段尾|接手题|净题|下一题|得分率|评分)'
+     mixed = re.search(r'(?m)^[ \t]*(?:(?:#{1,6}\s+|【|\*\*)' + other + r'|'
+                       + other + r'\s*[:：](?=\s*\S))', visible)
+     if mixed:
+-        return [hit('F27', '核答须独立一条，讲解、答卷、小结、下一题及得分率另发', mixed[0].strip())]
++        return [hit('F27', '【核答】栏只逐项反馈，规范答卷置于原题答卷栏，小结、下一题及得分率另发', mixed[0].strip())]
+     text = re.sub(r'(?m)^\s*(?:【核答(?:反馈)?】|#{1,6}\s+核答(?:反馈)?)\s*$', '', visible)
+     pieces = [part.strip() for part in re.split(r'[，、。！；\n]+', text) if part.strip()]
+     if not pieces or all(re.fullmatch(r'(?:很好|不错|可以|收到|正确|对了|做得不错|答案正确|继续努力|及格|满分)', part)
+@@ -1752,7 +1809,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
+         hits += check_lecture_head(body, R)
+     hits += check_written_teaching(body, typ, reg, m, source)
+     hits += summary_structure_problems(typ, body, draft_header or {})
+-    if typ in ('规范答卷', '核答材料', '小结', '同型框架', '讲解'):
++    if typ in ('规范答卷', '核答材料', '核答反馈', '小结', '同型框架', '讲解'):
+         hits += check_answer_sheet(body, R)
+     if typ == '纯判定':
+         hits += check_pure_verdict(body, answer_text, R)
+@@ -1825,7 +1882,7 @@ def day_admitted_texts(reg, day, *, questions_only=False):
+ 
+ 
+ def required_reviews(typ, extra_review, sealed):
+-    if sealed or typ == '小结':
++    if sealed or typ in ('小结', '核答反馈'):
+         return 2
+     return 0 if typ in NO_REVIEW else 1
+ 
+@@ -2361,6 +2418,12 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+         repeated = confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, events, earlier_receipts)
+         if repeated is not None:
+             return repeated
++    answer_parts = split_feedback_answer(body) if typ in CHECK_TYPES else None
++    answer_submissions = []
++    if typ in CHECK_TYPES:
++        need(typ != '纯判定' and answer_parts and len(reviews) == 2, '核答和完整规范答卷须同条双审，不能单发纯判定')
++        answer_submissions = [row.get('作答绑定') for row in extra.get('分稿核答', [extra])]
++        check_feedback_projection(extra.get('规范答卷绑定'), answer_parts[1], answer_submissions)
+     need('小结继续凭据' not in extra, '小结继续凭据只能从原生宿主取得')
+     summary_proof = None
+     if typ == '小结':
+@@ -2497,6 +2560,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+             need(extra['核答依据运行账摘要']==evidence.digest(runtime()),'锁内收稿或核答依据已变，须按真实状态重核')
+         if '准入取文' in extra:
+             verify_release_projection(extra['准入取文'], body, wire['attachments'])
++        if answer_parts:
++            check_feedback_projection(extra['规范答卷绑定'], answer_parts[1], answer_submissions)
+         release_commit = ledger.append(event, pending['expectedHead'])
+         remote_head, rows = ledger.read()
+         need(ledger.event_commit(remote_head, rows, event, pending['expectedHead']) == release_commit,
+@@ -2506,6 +2571,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+                 verify_release_projection(extra['准入取文'], body, wire['attachments'])
+             except (GateError, OSError) as exc:
+                 raise GateError('本条放行已入日志，投递前复核失败，保留待处理投递记录：' + str(exc)) from exc
++        if answer_parts:
++            check_feedback_projection(extra['规范答卷绑定'], answer_parts[1], answer_submissions)
+         try:
+             keep_reserved_deadline(teaching_deadline(runtime(), sess['day'], typ, side), deadline)
+         except (GateError, evidence.EvidenceError, ValueError, TypeError, KeyError, OSError, OverflowError) as exc:
+@@ -2638,6 +2705,7 @@ def cmd_check(a):
+     if head_rules_differ():
+         need(sess['state'] == '日结中' and typ in ('收口','事务'), '规则改动先保存；日结只追加规则须核过后才能用于收口或事务')
+     need(typ in ONSPOT_TYPES, '“核”只收当场写的类型：' + '、'.join(ONSPOT_TYPES) + '；封存成品只能“取”')
++    need(typ != '纯判定', '不能单发纯判定；请同一条写【核答】和【规范答卷】并完成两份审查')
+     if sess['state'] == '待换日':
+         need(typ in ('事务', '接手报告'), '换日可信事务完成前只放行接手报告和事务')
+     if sess['state'] == '日结中':
+@@ -2651,6 +2719,7 @@ def cmd_check(a):
+     answering = answering_now(rt, sess)
+     answer_text = ''
+     reading_proof = None
++    answer_parts = split_feedback_answer(body) if typ == '核答反馈' else None
+     if typ in ('核答反馈', '纯判定', '读题核对'):
+         need(stage, '核答类须写“阶段”')
+         ref = h.get('学生原答', '')
+@@ -2688,7 +2757,8 @@ def cmd_check(a):
+             raw_scope = summary_review_scope(p, h, None)
+             # 只保同段已经实收的原文引用，仍不许绕过一份已经准备好的封存稿。
+             quoted += [part for item in raw_scope['本段正文'] for part in sentences(item['正文']) if part.strip() in body]
+-        if overlap_with_admitted(body, day_admitted_texts(reg, day), [answer_text] + quoted) > R['重合上限']:
++        if overlap_with_admitted(answer_parts[0] if answer_parts else body,
++                                 day_admitted_texts(reg, day), [answer_text] + quoted) > R['重合上限']:
+             hits.append(hit('F25', '与封存或准入正文高度重合：封存成品须用“取”；失效材料须重新双审封存'))
+     instructions = ''
+     if typ == '收口':
+@@ -2732,7 +2802,8 @@ def cmd_check(a):
+         need(ident,'收稿或核答须唯一绑定活动、尝试及冻结键')
+         extra_fields['作答绑定']=binding_fields(ident)
+         extra_fields['核答依据运行账摘要']=evidence.digest(rt)
+-        assessment=assessment_scope(reg,rt,ident,drafts[ident],body)
++        extra_fields['规范答卷绑定'] = bind_feedback_answer(answer_parts, reg, rt, sess, ident)
++        assessment=assessment_scope(reg,rt,ident,drafts[ident],answer_parts[0])
+     extra_fields['经济学核验']=economics_evidence(raw,body,typ,stage,source or '当场',sess['side'],revs,assessment)
+     if assessment is not None:
+         candidate=dict(extra_fields,类型=typ,阶段=stage,草稿=rel(p),草稿SHA256=sha_text(raw),审查=revs,
+@@ -2857,11 +2928,10 @@ def cmd_take(a):
+         extra_fields['核答依据运行账摘要']=evidence.digest(rt)
+     if it['类型']=='核答材料':
+         entries=[]
+-        if len(bound_drafts) > 1:
+-            events = {(fd.get('studentMessage') or {}).get('messageId') for fd in bound_drafts.values()}
+-            need(len(events) == 1 and None not in events, '不同学生提交须各自单独一条核答')
++        parts = split_feedback_answer(body)
++        extra_fields['规范答卷绑定'] = bind_joint_feedback_answer(parts, reg, rt, sess, bound_drafts)
+         for ident,fd in sorted(bound_drafts.items()):
+-            scope=assessment_scope(reg,rt,ident,fd,body)
++            scope=assessment_scope(reg,rt,ident,fd,parts[0])
+             gold=economics_evidence(raw,body,it['类型'],it['阶段'],it['来源'],sess['side'],actual_revs,scope)
+             entries.append(dict(学生原答='冻结稿 '+ident[0],作答绑定=binding_fields(ident),经济学核验=gold))
+         extra_fields['分稿核答']=entries
+@@ -3334,6 +3404,16 @@ def submission_events(sess,rt,reg=None,unfrozen=None):
+                 _,raw,_,body=read_draft(record['草稿'])
+                 need(sha_text(raw)==record.get('草稿SHA256') and sha_text(body)==record['正文SHA256'],
+                      '留档草稿或核答正文与本条放行指纹不一致')
++                if '规范答卷绑定' in record:
++                    parts = split_feedback_answer(body)
++                    proof = record['规范答卷绑定']
++                    need(parts and isinstance(proof, dict) and proof.get('items') and len(record.get('审查', [])) == 2,
++                         '留档合并核答缺同条的两栏、双审或答卷原材料')
++                    projections = [p for p in feedback_answer_projections(proof) if p.get('作答绑定') == binding_fields(ident)]
++                    projection = projections[0] if len(projections) == 1 else {}
++                    need(projection.get('bodySHA256') == sha_text(parts[1]) and
++                         projection.get('attachments') == attachment_manifest(parts[1]), '留档规范答卷子正文或附件与原许可不符')
++                    body = parts[0]
+                 if reg is None:
+                     reg=registry()
+                 scope=assessment_scope(reg,rt,ident,drafts[ident],body)
+@@ -4330,6 +4410,9 @@ def review_anchor(packet, question):
+     text = unit['本字段全文'] if unit else packet['正文']
+     anchor = question['锚节']
+     closing = packet.get('同条小结与段尾')
++    answer = packet.get('同条核答与规范答卷')
++    if answer and anchor in ('本份核答', '本份规范答卷原件'):
++        return [answer['核答' if anchor == '本份核答' else '规范答卷']]
+     if anchor == '本条接手原题' and packet.get('本条接手原题'):
+         return [packet['本条接手原题']]
+     if closing and anchor in ('本份小结', '段尾'):
+@@ -4386,6 +4469,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
+     p, raw, h, body = read_draft(draft_path)
+     R = rules()
+     typ = h.get('类型', '')
++    feedback = split_feedback_answer(body) if typ in ('核答反馈', '核答材料') else None
++    need(typ not in CHECK_TYPES or feedback, '审查包须同一条先核答、后规范答卷，单发纯判定不能放行')
+     closing = summary_parts(body, h.get('段尾起点', '')) if typ == '小结' else None
+     need(typ != '小结' or closing, '小结审查包须同稿包含先小结、后段尾')
+     if p.parent.parent == PREP:
+@@ -4405,9 +4490,19 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
+         added = [q for q in questions_for('接手题', R) if q['id'] not in lecture_ids]
+         question_only = {q['id'] for q in added}
+         questions += added
++    answer_review_ids = set()
++    if feedback:
++        feedback_ids = {q['id'] for q in questions}
++        answer_questions = [q for q in questions_for('规范答卷', R) if q['id'] not in feedback_ids]
++        answer_review_ids = {q['id'] for q in answer_questions} | {'Q-A06'}
++        questions += answer_questions
+     for q in questions:
+         ids = relevant_rows(q['id'], scope, R)
+         anchor = '本条接手原题' if q['id'] in question_only else q['anchor']
++        if feedback and q['id'] in answer_review_ids:
++            anchor = '本份规范答卷原件'
++        if feedback and q['id'] == 'Q-K01':
++            anchor = '本份核答'
+         if typ == '规范答卷' and anchor in ('答卷', '步骤'):
+             anchor = '本份答卷'
+         if typ == '小结' and anchor in ('小结', '步骤'):
+@@ -4417,7 +4512,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
+         if typ == '答疑' and q['id'] == 'Q-B-D':
+             anchor = '本条答疑'
+         empty_other_rules = q['id'] == 'Q-G01' and not ids
+-        not_applicable = (q['na'] or empty_other_rules) and not (closing and q['id'] in ('Q-A07', 'Q-A08'))
++        not_applicable = ((q['na'] or empty_other_rules) and not (closing and q['id'] in ('Q-A07', 'Q-A08'))
++                          and not (feedback and q['id'] in ('Q-K01','Q-A06')))
+         qs.append(dict(id=q['id'], 问题=q['q'], 可不适用=not_applicable,
+                        锚节=anchor, 条文=item_texts(ids)))
+     reqs = active_requirements(typ=typ)
+@@ -4444,7 +4540,15 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
+     if closing:
+         packet['同条小结与段尾'] = dict(小结=closing[0], 段尾=closing[1])
+         packet['段落衔接依据'] = summary_review_scope(p, h, plan if p.parent.parent == PREP else None)
+-    photo_context=feedback_photo_context(h,body)
++    if feedback:
++        packet['同条核答与规范答卷'] = dict(核答=feedback[0], 规范答卷=feedback[1])
++        if typ == '核答反馈':
++            rt = runtime()
++            ident = bind_submission(h, submission_index(rt, include_history=False), False)
++            need(ident, '合并审查包须唯一绑定原学生冻结稿')
++            bound_answer = bind_feedback_answer(feedback, registry(), rt, {'day': rt['day']}, ident, live=False)
++            packet['规范答卷原材料'] = bound_answer['items']
++    photo_context=feedback_photo_context(h,feedback[0] if feedback else body)
+     attachments = attachment_manifest(body)
+     if attachments:
+         packet['正文有序附件'] = attachments

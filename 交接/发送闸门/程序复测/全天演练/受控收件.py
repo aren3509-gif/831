@@ -157,18 +157,29 @@ def student(run,body,key=None,question=None,attachments=(),reading=False,label=N
         e=module(root/'发送闸门/放行证据.py','student_delivery_evidence')
         _,events=e.Ledger(witness).read()
         event=next((e for e in events if e.get('key')==question and e.get('kind')=='release'),None)
-        types=('讲解','接手题') if reading else ('净题','接手题')
-        need(event and event['record']['类型'] in types,'须回复实际授权的同类题面或甲型讲解')
+        need(event,'须回复实际授权的题面或带接手题的讲解')
         record=event['record']
         stage,day=record['阶段'],record['day']
-        if reading and record['类型']=='讲解':
+        runtime=read(root/RUNTIME)
+        if record.get('接手题绑定'):
+            gate=module(root/'发送闸门.py','student_inline_question')
+            stages=gate.question_release_stages(record)
+            open_stages=[s for s in stages if (a:=runtime.get('activeAttempts',{}).get(s,{})).get('attemptId')
+                         and a.get('writeClosed') is not True]
+            paired=open_stages or (list(stages) if reading else [])
+            need(len(paired)==1 and gate.sha_text(event['body'])==record['正文SHA256'],
+                 '实际讲解信封没有唯一可回答的内嵌接手阶段')
+            stage=paired[0]
+        elif reading and record['类型']=='讲解':
             gate=module(root/'发送闸门.py','student_reading_plan')
             plan=list(gate.prepared_plan(day).values())
             paired=[b['stage'] for a,b in zip(plan,plan[1:]) if a['kind']=='讲解' and a['stage']==stage
                     and a['source']==record.get('来源') and b['kind']=='接手题']
             need(len(paired)==1,'所答讲解不是唯一甲型接手题紧前一条')
             stage=paired[0]
-        runtime=read(root/RUNTIME)
+        else:
+            need(record['类型'] in (('接手题',) if reading else ('净题','接手题')),
+                 '须回复实际授权的同类题面或甲型讲解')
         attempt=runtime.get('activeAttempts',{}).get(stage,{})
         reg=read(root/'方案/课堂执行/已审课堂活动登记R5.json')
         activities=[a['activityId'] for a in reg['activities'] if a['day']==day and stage in {s['stageId'] for s in a['stages']}]
@@ -530,6 +541,11 @@ class Service:
             return 受控小结许可.read(self,payload)
         if operation=='replay-summary-continuation':
             return 受控小结许可.replay(self,payload)
+        if (operation=='verify-original-open' and self.layout_gate is not None
+                and hasattr(self.layout_gate, 'summary_continuation_side')):
+            proof=self.provider_call(operation,payload)
+            受控小结许可.record_opening(self,payload,proof,now)
+            return proof
         if operation in ('resolve-stop-event', 'verify-stop-event'):
             return self.stop_event(operation,payload)
         if operation=='observe-rehearsal-clock':

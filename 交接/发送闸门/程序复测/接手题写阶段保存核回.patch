@@ -1,0 +1,74 @@
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -1521,12 +1521,14 @@
+     return []
+ 
+ 
+-def released_stages(sess_list):
++def released_stages(sess_list, reg=None):
+     out = set()
+     for s in sess_list:
+         for r in s['releases']:
+             if r.get('阶段'):
+                 out.add(r['阶段'])
++            if r.get('接手题绑定'):
++                out.update(question_release_stages(r, reg))
+     return out
+ 
+ 
+@@ -1544,7 +1546,7 @@
+     if stage_id not in ids:
+         return [hit('F21', '阶段不属于第%d天：%s' % (day, stage_id))]
+     pend = pending_stage_ids(reg, rec)
+-    rel = released_stages([sess])
++    rel = released_stages([sess], reg)
+     rs = restart_active(rt)
+ 
+     def satisfied(st):
+@@ -6411,7 +6413,8 @@
+     """完成阶段时对比源文件的所有应发字段块；已开始的条件性材料也须发完整。"""
+     required=set()
+     delivered=set()
+-    records=[r for r in session['releases'] if r.get('阶段')==stage]
++    records = [r for r in session['releases'] if r.get('阶段') == stage or
++               (r.get('接手题绑定') and stage in question_release_stages(r, reg))]
+     activated={r.get('来源','').split('｜',1)[0].removeprefix('材料 ') for r in records}
+     for row in records:
+         if row.get('草稿'):
+@@ -6419,7 +6422,7 @@
+             if not path.is_file():
+                 continue
+             _,raw,h,body=read_draft(path)
+-            if h.get('阶段')!=stage or (row.get('草稿SHA256') and row['草稿SHA256']!=sha_text(raw)):
++            if h.get('阶段')!=row.get('阶段') or (row.get('草稿SHA256') and row['草稿SHA256']!=sha_text(raw)):
+                 continue
+             source=h.get('来源','')
+             if row.get('来源') and source!=row['来源']:
+@@ -6430,9 +6433,16 @@
+                 original,_,units,m=project_source(source,reg)
+             except (GateError,OSError,ValueError):
+                 continue
+-            if m and m['stageId']==stage and body==original and (not row.get('正文SHA256') or row['正文SHA256']==sha_text(body)):
++            if not m or m['stageId'] != row.get('阶段') or body != original or (row.get('正文SHA256') and row['正文SHA256'] != sha_text(body)):
++                continue
++            if m['stageId'] == stage:
+                 activated.add(m['materialId'])
+-                delivered.update(units)
++                delivered.update(unit for unit in units if unit[0] == m['materialId'])
++            if HANDOFF_JOIN in source and row.get('接手题绑定'):
++                prompt, _, prompt_units, question = project_source(source.split(HANDOFF_JOIN)[1],reg,row['day'])
++                if question['stageId'] == stage and row['接手题绑定'] == [handoff_binding(question,prompt)]:
++                    activated.add(question['materialId'])
++                    delivered.update(prompt_units)
+     cache={}
+     for mat in reg['materials']:
+         mid=mat['materialId']
+@@ -6452,7 +6462,7 @@
+     probs = []
+     reg = registry()
+     stage_act = {s['stageId']: s['activityId'] for a in reg['activities'] for s in [dict(st, activityId=a['activityId']) for st in a['stages']]}
+-    released = released_stages([sess])
++    released = released_stages([sess], reg)
+     new_done = set(new.get('completedStages') or {}) - set(old.get('completedStages') or {})
+     for st in sorted(new_done):
+         if st in released:

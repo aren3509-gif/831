@@ -49,11 +49,13 @@ def capture(db, body_key, body_id, text, now, *, key=None):
 
 def original(con, binding, receiver, *, require_current):
     body = binding['bodyRelease']
+    combined = body.get('combinedAssessment')
+    trigger = combined or body
     claim = con.execute('SELECT student.at,student.body,summary_continuation_input.body_key, '
                         'summary_continuation_input.body_id FROM student JOIN summary_continuation_input '
                         'ON student.id=summary_continuation_input.student_id WHERE student.id=?',
                         (binding['studentMessageId'],)).fetchone()
-    need(claim and claim[2:] == (body['key'], body['messageId']), '本次用户输入与所引真实正文不同')
+    need(claim and claim[2:] == (trigger['key'], trigger['messageId']), '本次用户输入未绑定所引最后原实收消息')
     if require_current:
         latest = con.execute('SELECT id FROM student ORDER BY rowid DESC LIMIT 1').fetchone()
         need(latest == (binding['studentMessageId'],), '所引用户原话已被后续输入替换')
@@ -86,6 +88,15 @@ def original(con, binding, receiver, *, require_current):
         following, _ = original_release(con, receiver, checked['release'], events)
         need(checked.get('frozen') and following['类型'] in (*receiver.layout_gate.CHECK_TYPES, '规范答卷'),
              '中间核答未绑定原接手题的已实收冻结稿')
+    if 'legacyQuestion' in body:
+        question, _ = original_release(con, receiver, body['legacyQuestion'], events)
+        need(question['类型'] == '接手题', '旧独立接手原题没有对应实收')
+    if combined is not None:
+        feedback, feedback_receipt = original_release(con, receiver, combined, events)
+        need(receiver.layout_gate.summary_combined_assessment_identity(feedback, feedback_receipt) == combined,
+             '合并核答的原放行、收件时间和规范答卷绑定不符')
+        need(datetime.fromisoformat(claim[0]) > datetime.fromisoformat(combined['acceptedAtUTC']),
+             '继续早于或等于同条核答和规范答卷实际收件')
     need(datetime.fromisoformat(claim[0]) > datetime.fromisoformat(accepted), '用户输入时间早于或等于正文收件')
     return dict(role='student', messageId=binding['studentMessageId'], text=claim[1].decode(),
                 attachmentRefs=[], acceptedAtUTC=claim[0])
@@ -102,6 +113,8 @@ def read(receiver, binding):
                  evidenceId=evidence_id(receiver, binding, message, opening))
     if opening is not None:
         reply['openingEvent'] = opening
+    if 'combinedAssessment' in binding['bodyRelease']:
+        reply['afterCombinedAssessment'] = True
     return reply
 
 
