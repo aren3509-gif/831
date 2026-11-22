@@ -1989,22 +1989,29 @@ def summary_assessment_releases(sess, body, body_release, receipts):
     handoffs = body.get('接手题绑定')
     if not handoffs:
         return []
-    need(isinstance(handoffs, list) and all(isinstance(row, dict) and row.get('阶段') and row.get('材料')
+    need(isinstance(handoffs, list) and len(handoffs) == 1
+         and all(isinstance(row, dict) and row.get('阶段') and row.get('材料')
           and row.get('题面SHA256') for row in handoffs), '本段正文缺可核对的原接手题阶段、材料或题面')
-    stages = {row['阶段'] for row in handoffs}
     question = {key: body_release[key] for key in ('key', 'messageId', 'payloadSHA256')}
     reg, rt = registry(), runtime()
+    handoff, = handoffs
+    material = material_by_id(reg, handoff['材料'])
+    stage = handoff['阶段']
+    activity = material.get('activityId')
+    need(material.get('contentType') == 'netQuestion' and material.get('stageId') == stage and activity,
+         '本段实际接手题的原登记活动或写阶段不符')
     drafts = {}
     index = submission_index(rt, include_history=False, drafts=drafts)
     _, received, checked, issues = submission_events(sess, rt, reg)
     need(not issues, '本段接手作答的原收稿和逐输出核答未核清：' + '；'.join(issues))
     after_body = sess['releases'][body['M']:]
-    expected = {stage: set() for stage in stages}
+    expected = set()
     for row in after_body:
         proof = row.get('收稿凭据') or {}
         binding = proof.get('binding') or {}
-        stage = binding.get('stage')
-        if stage not in expected or proof.get('intent') != 'final' or binding.get('question') != question:
+        if (binding.get('stage') != stage or binding.get('activityId') != activity
+                or binding.get('day') != sess['day']
+                or proof.get('intent') != 'final' or binding.get('question') != question):
             continue
         position = (sess['day'], row['M'])
         for ident, draft in drafts.items():
@@ -2012,11 +2019,10 @@ def summary_assessment_releases(sess, body, body_release, receipts):
             if (ident[1:4] == (binding.get('activityId'), binding.get('attemptId'), stage)
                     and original.get('messageId') == binding.get('studentMessageId')
                     and any(item[0] == position for item in received.get(ident, []))):
-                expected[stage].add(ident)
-    need(all(len(choices) == 1 for choices in expected.values()), '小结前须核回该接手题唯一确切的实际收稿与冻结稿')
-    normal = {next(iter(choices)) for choices in expected.values()}
+                expected.add(ident)
+    need(len(expected) == 1, '小结前须核回该接手题唯一确切的实际收稿与冻结稿')
     reached = {}
-    for ident in normal:
+    for ident in expected:
         number = checked.get(ident)
         need(type(number) is int and body['M'] < number <= len(sess['releases'])
              and sess['releases'][number-1].get('类型') in CHECK_TYPES,
@@ -2034,7 +2040,7 @@ def summary_assessment_releases(sess, body, body_release, receipts):
         material = material_by_id(reg, material_id) if material_id else None
         if not material or material.get('stageId') != stage or not row.get('核答依据运行账摘要'):
             continue
-        ids = {ident for ident in normal if ident[1] == material.get('activityId') and ident[4] == stage
+        ids = {ident for ident in expected if ident[1] == material.get('activityId') and ident[4] == stage
                and checked[ident] < row['M']}
         if ids and {ident[0] for ident in ids} == stage_frozen_keys(reg, stage, material):
             reached[row['M']] = ids
