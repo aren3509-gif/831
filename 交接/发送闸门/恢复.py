@@ -1,5 +1,6 @@
 """还原隔离候选并核对每个变更；只创建新目录，绝不修改基准检出。"""
 import argparse
+import gzip
 import hashlib
 import json
 import os
@@ -19,6 +20,15 @@ digest = lambda raw: hashlib.sha256(raw).hexdigest()
 def git(directory, *args):
     return subprocess.check_output(['git','-C',str(directory), *map(str,args)])
 
+def worktree_hash(target, base_revision):
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp)/'index'))
+        cmd = ['git', '-C', str(target)]
+        subprocess.run([*cmd, 'read-tree', base_revision], check=True, env=env)
+        subprocess.run([*cmd, 'add', '-A'], check=True, env=env)
+        return subprocess.check_output([*cmd, 'write-tree'], env=env).decode().strip()
+
+
 def restore_current_program(target):
     package = here / '程序复测'
     fingerprint = json.loads((package/'程序候选指纹.json').read_bytes())
@@ -36,15 +46,31 @@ def restore_current_program(target):
     apply = ['git', '-C', str(target), 'apply']
     subprocess.run([*apply, '--check', '-'], input=patch, check=True)
     subprocess.run([*apply, '-'], input=patch, check=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp)/'index'))
-        cmd = ['git', '-C', str(target)]
-        subprocess.run([*cmd, 'read-tree', candidate], check=True, env=env)
-        subprocess.run([*cmd, 'add', '-A'], check=True, env=env)
-        tree = subprocess.check_output([*cmd, 'write-tree'], env=env).decode().strip()
+    tree = worktree_hash(target, candidate)
     if tree != fingerprint['树'] or digest((target/ledger).read_bytes()) != expected_ledger:
         sys.exit('程序恢复后完整 Git 树或正式运行账指纹不符')
     return {'当前程序树': tree, '隔离程序提交': fingerprint['隔离程序提交']}
+
+
+def restore_current_rules(target, program):
+    rules_dir = here / '程序复测' / '第2条规则修订'
+    manifest = json.loads((rules_dir / '最终规则树指纹.json').read_bytes())
+    if manifest['程序基准'] != program['隔离程序提交']:
+        sys.exit('规则增量的程序基准不符')
+    patches = (
+        '七份规则文字修订.patch', '中断日结触发修订.patch', 'A1历史补登口径.patch',
+        '最终同文节确认增量.patch', '117节后25份确认.patch.gz',
+        '课前接续正式学习状态-单处修订.patch', '单行修订后确认增量.patch.gz',
+        '教师走查逐条生效范围.patch', '教师走查修订后确认增量.patch.gz',
+    )
+    for name in patches:
+        path = rules_dir / name
+        raw = gzip.decompress(path.read_bytes()) if path.suffix == '.gz' else path.read_bytes()
+        subprocess.run(['git', '-C', str(target), 'apply', '-'], input=raw, check=True)
+    tree = worktree_hash(target, manifest['程序基准'])
+    if tree != manifest['规则候选Git树'] or digest((target / ledger).read_bytes()) != expected_ledger:
+        sys.exit('规则恢复后 Git 树或正式运行账指纹不符')
+    return {'隔离规则候选树': tree}
 
 
 def main():
@@ -52,6 +78,7 @@ def main():
     parser.add_argument('--基准库', required=True, type=Path)
     parser.add_argument('--新隔离目录', required=True, type=Path)
     parser.add_argument('--当前程序', action='store_true', help='应用同分支累计程序补丁，并核对完整 Git 树')
+    parser.add_argument('--当前规则', action='store_true', help='在当前程序之上恢复已确认的第2条隔离规则树')
     args = parser.parse_args()
     source = args.基准库.resolve()
     target = args.新隔离目录.resolve()
@@ -82,7 +109,9 @@ def main():
     assert not (target/'发送闸门/备课/第01天/封存清单.json').exists()
     assert [p.name for p in (target/'发送闸门/备课').iterdir() if p.is_dir()] == ['第01天']
     assert git(target,'rev-parse','HEAD').decode().strip() == base
-    program = restore_current_program(target) if args.当前程序 else {}
+    program = restore_current_program(target) if args.当前程序 or args.当前规则 else {}
+    if args.当前规则:
+        program.update(restore_current_rules(target, program))
     subprocess.run([sys.executable,'-B','发送闸门.py','--help'],cwd=target,check=True,stdout=subprocess.DEVNULL)
     print(json.dumps({'隔离还原通过':True,'工作目录':str(target),'前置提交':base,'候选提交':candidate,
                       '逐文件核回':len(files['文件']),'运行账SHA256':expected_ledger,'正式开课':0,**program},ensure_ascii=False))
