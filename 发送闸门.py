@@ -4596,6 +4596,50 @@ def cmd_confirm(a):
     return 0
 
 
+def sample_source_matches(source, body, student_answer=""):
+    """既有文字出处可沿用；带定位的原件须从原版本逐字核回。"""
+    if isinstance(source, str):
+        return bool(source.strip())
+    if not isinstance(source, dict):
+        return False
+    name = source.get('文件')
+    if not isinstance(name, str) or not name or Path(name).is_absolute() or any(
+            part in ('', '.', '..', '.git') for part in name.split('/')):
+        return False
+    if '图片SHA256' in source:
+        path = ROOT / name
+        return (name in [ref for _, ref, _ in images(body)] and path.is_file() and not path.is_symlink()
+                and path.resolve().is_relative_to(ROOT) and sha_file(path) == source['图片SHA256'])
+    commit, pointer = source.get('提交'), source.get('字段')
+    start, end = source.get('起'), source.get('止')
+    if (not isinstance(commit, str) or not re.fullmatch(r'[a-f0-9]{40}', commit) or not isinstance(pointer, str)
+            or pointer and (not pointer.startswith('/') or re.search(r'~(?:[^01]|$)', pointer))
+            or type(start) is not int or type(end) is not int):
+        return False
+    try:
+        if git('cat-file', '-t', commit, check=False).strip() != 'commit':
+            return False
+        git('merge-base', '--is-ancestor', commit, 'HEAD')
+        value = git('show', commit + ':' + name, binary=True).decode('utf-8-sig')
+        if pointer:
+            value = json.loads(value)
+            for token in pointer[1:].split('/'):
+                key = token.replace('~1', '/').replace('~0', '~')
+                if isinstance(value, list):
+                    if not re.fullmatch(r'0|[1-9][0-9]*', key):
+                        return False
+                    value = value[int(key)]
+                else:
+                    value = value[key]
+        if not isinstance(value, str) or not 0 <= start < end <= len(value):
+            return False
+        fragment = value[start:end]
+        return (sha_text(value) == source.get('字段SHA256') and sha_text(fragment) == source.get('片段SHA256')
+                and (fragment in body or fragment in student_answer))
+    except (GateError, ValueError, KeyError, IndexError, TypeError):
+        return False
+
+
 def regression_results():
     """回归样例：期望“拦 Fxx”的须拦到该项；期望“过”的不许有问题；“审查必问 Q”须在审查包里；“待程序化”只报告。"""
     R = rules()
@@ -4612,7 +4656,7 @@ def regression_results():
             target = exp.split()[-1] if exp.startswith('审查必问 ') else s.get('审查落点')
             question = refinements.get(target, {})
             types = question.get('types', question.get('类型', []))
-            if not (s.get('来源', '').strip() and body.strip() and question.get('q', '').strip()
+            if not (sample_source_matches(s.get('来源'), body, h.get('学生原答文字','')) and body.strip() and question.get('q', '').strip()
                     and any(kind in SEALED_TYPES + ONSPOT_TYPES and kind not in NO_REVIEW for kind in types) and (typ in NO_REVIEW or typ in types)):
                 res.append((s['id'], exp, '当日漏网样例须绑定原文、来源及适用的具体审查项细化', False))
                 continue
@@ -6288,7 +6332,8 @@ def dayend_check(stop, planned):
     for rid in pending_requirement_confirmations(day):
         probs.append('日结须确认本日课堂要求的原话、取代关系及执行落点：' + rid)
     for m in miss:
-        if not (m.get('草稿','').strip() and m.get('来源','').strip()):
+        header, body = parse_draft(m.get('草稿',''))
+        if not (body.strip() and sample_source_matches(m.get('来源'), body, header.get('学生原答文字',''))):
             probs.append('当日漏网回归缺原文或来源：'+m['id'])
         if m['期望'].startswith('待程序化') and not (m.get('七项指令') and m.get('审查落点')):
             probs.append('待程序化的漏网问题须有当天的必审问题及七项指令：' + m['id'])
