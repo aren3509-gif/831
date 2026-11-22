@@ -552,6 +552,8 @@ def check_written_teaching(text, typ, reg, material, source):
         return [hit('F16', '讲课和小结须有可独立阅读的文字正文，标题、看图提示和图片不能代替正文')]
     return [hit('F16', role + '须有可独立阅读的文字正文') for role, part in review_sections(prose(text))
             if role in ('小结', '段尾') and not written_teaching(part)]
+
+
 def teaching_summary_start(text):
     """结尾的教学小结从原文中分出，原文分块和顺序保持。"""
     return next((i for i, (_, title, _) in enumerate(sections(text))
@@ -576,9 +578,7 @@ def summary_parts(text, marker=''):
         return None
     point = marks[0].start()
     summary, tail = text[:point], text[point:]
-    if not any(s.strip() and not s.lstrip().startswith('#') for s in summary.splitlines()):
-        return None
-    if not any(s.strip() and not s.lstrip().startswith('#') for s in tail.splitlines()):
+    if not written_teaching(summary) or not written_teaching(tail):
         return None
     if teaching_summary_start(tail) is not None:
         return None
