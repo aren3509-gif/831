@@ -203,9 +203,10 @@ def host_request(side, operation, payload):
     return reply['result']
 
 
+LAYOUT_MODULE = '发送闸门/完整正文排版.py'
 INSTALL_CORE = ('发送闸门.py','发送闸门/规则.json','发送闸门/说明.md','发送闸门/katex.json',
                 '发送闸门/放行证据.py','发送闸门/经济学核验.py','发送闸门/经济学题簇.json','发送闸门/历史纠正.py',
-                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py')
+                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py',LAYOUT_MODULE)
 MANIFEST='831-base-manifest.json'
 ADMISSION='方案/课堂执行/R5当前升级准入.json'
 
@@ -239,7 +240,12 @@ def locate_installation(root,pin=''):
             '手机基线未绑定首次装入提交的真实准入文件')
     protected={}
     admitted=admission.get('approvedSourceHashes') or {}
+    # 使用初装提交中的入口与文件，旧版历史签名继续按原核心集合读回。
+    includes_layout = (LAYOUT_MODULE.encode() in blob(INSTALL_CORE[0])
+                       or bool(_git(root,'ls-tree','-z',oid,'--',LAYOUT_MODULE)))
     for name in INSTALL_CORE:
+        if name == LAYOUT_MODULE and not includes_layout:
+            continue
         raw=blob(name)
         sha=hashlib.sha256(raw).hexdigest()
         require(files.get(name)==dict(bytes=len(raw),sha256=sha) and admitted.get(name)==sha,'手机基线和准入没有同时登记实际核心字节：'+name)
