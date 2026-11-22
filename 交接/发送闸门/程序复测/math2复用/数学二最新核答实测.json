@@ -1,0 +1,173 @@
+{
+  "来源": {
+    "远端HEAD": "refs/heads/main",
+    "提交": "30ce39e5582576a935b451ecce93c1749860bc5c",
+    "发送闸门SHA256": "dc6a3060daefc8d98b0d88f7929944094a57d5ba93742013c03fccb560e3025a",
+    "原脚本SHA256": "9968e5e14a59011d0ce87a1d552729076c2fe70c012f91888bd6e942b542130a",
+    "其他实取分支": [
+      {
+        "分支": "math2-day3-gate-review",
+        "提交": "bb0decebc45b2714af21e16868137d301785c4aa",
+        "发送闸门SHA256": "95fac092b8ed8838b0bcf1703e95285a4f35a135562a65e899587cd106fecc57"
+      },
+      {
+        "分支": "math2-session-handoff",
+        "提交": "434883596141f83e3d61d50611194c1b383e1b40",
+        "发送闸门SHA256": "95fac092b8ed8838b0bcf1703e95285a4f35a135562a65e899587cd106fecc57"
+      },
+      {
+        "分支": "maintenance/20261119-math2-gates-batch1",
+        "提交": "c7ff8ac41de38e48d9bc46e2706c5704eb5ca6b2",
+        "根目录发送闸门": false,
+        "范围": "N1发送负载核验及接续等较早工具"
+      }
+    ]
+  },
+  "原回归脚本": {
+    "命令": "python -B 工具/第3天课前封存回归.py -v",
+    "结果": "13/13",
+    "原输出": [
+      "test_alternative_roster_contains_both_firsts_and_one_answer (__main__.PreparationTests.test_alternative_roster_contains_both_firsts_and_one_answer) ... ok",
+      "test_available_and_required_live_steps_remain_distinct (__main__.PreparationTests.test_available_and_required_live_steps_remain_distinct) ... ok",
+      "test_changed_saved_handoff_rejects_preparation_without_altering_session (__main__.PreparationTests.test_changed_saved_handoff_rejects_preparation_without_altering_session) ... ok",
+      "test_closing_signal_scope_does_not_waive_the_ordinary_partial_boundary (__main__.PreparationTests.test_closing_signal_scope_does_not_waive_the_ordinary_partial_boundary) ... ok",
+      "test_declaring_registered_synonym_does_not_register_other_terms (__main__.PreparationTests.test_declaring_registered_synonym_does_not_register_other_terms) ... ok",
+      "test_live_copied_fixed_draft_is_rejected_even_inside_session_folder (__main__.PreparationTests.test_live_copied_fixed_draft_is_rejected_even_inside_session_folder) ... ok",
+      "test_live_stage_after_two_historical_releases_needs_entire_preparation (__main__.PreparationTests.test_live_stage_after_two_historical_releases_needs_entire_preparation) ... ok",
+      "test_normal_take_requires_real_same_stage_feedback_and_never_skips (__main__.PreparationTests.test_normal_take_requires_real_same_stage_feedback_and_never_skips) ... ok",
+      "test_old_session_cannot_continue_by_numbering_live_transaction_or_reply (__main__.PreparationTests.test_old_session_cannot_continue_by_numbering_live_transaction_or_reply) ... ok",
+      "test_partial_exam_scope_has_common_condition_and_only_assigned_question (__main__.PreparationTests.test_partial_exam_scope_has_common_condition_and_only_assigned_question) ... ok",
+      "test_preparation_with_empty_reviews_still_fails_gate (__main__.PreparationTests.test_preparation_with_empty_reviews_still_fails_gate) ... ok",
+      "test_real_roster_counts_scope_and_future_review_blindness (__main__.PreparationTests.test_real_roster_counts_scope_and_future_review_blindness) ... ok",
+      "test_required_t3_continuation_cannot_be_skipped_or_claimed_done (__main__.PreparationTests.test_required_t3_continuation_cannot_be_skipped_or_claimed_done) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 13 tests in 3.038s",
+      "",
+      "OK"
+    ]
+  },
+  "验证范围": "在独立快照执行数学二原仓测试及原回归入口。合成的进度结构探针只限 check_progress 与 advance。无实际课堂、正式审单或数学二仓改动。",
+  "原样例": [
+    {
+      "样例": "好-讲解完整段.md",
+      "命中": []
+    },
+    {
+      "样例": "坏-S10-答卷啰嗦.md",
+      "命中": [
+        "闸S10",
+        "闸S10",
+        "闸S29",
+        "闸S17",
+        "闸S20",
+        "闸S24"
+      ]
+    },
+    {
+      "样例": "坏-S24-核答尾巴夹做法.md",
+      "命中": [
+        "闸S10",
+        "闸S24"
+      ]
+    },
+    {
+      "样例": "坏-S24-核答凑对字夹带新讲法.md",
+      "命中": [
+        "闸S10",
+        "闸S24"
+      ]
+    },
+    {
+      "样例": "坏-S24-核答装新讲法免审.md",
+      "命中": [
+        "闸S10",
+        "闸S17",
+        "闸S24"
+      ]
+    },
+    {
+      "样例": "坏-S39-核答没逐处.md",
+      "命中": [
+        "闸S10",
+        "闸S39",
+        "闸S24"
+      ]
+    },
+    {
+      "样例": "坏-S22-续讲未讲.md",
+      "命中": [
+        "闸S06",
+        "闸S09",
+        "闸S27",
+        "闸S18",
+        "闸S22",
+        "闸S24"
+      ]
+    }
+  ],
+  "结构入口定点": [
+    {
+      "用例": "现有完整四节不交继续事件",
+      "S19拒因": [],
+      "阶段": "段完"
+    },
+    {
+      "用例": "四节重排只看S19",
+      "S19拒因": [],
+      "阶段": "段完"
+    },
+    {
+      "用例": "旧反序探针：规范答卷→诊断，使用原探针标签【诊断】",
+      "S19拒因": [
+        [
+          "闸S19",
+          "固定环节若不重做或取用封存答卷，须当场写完整的核答、规范答卷、小总结和段尾。"
+        ]
+      ],
+      "阶段": "待提交",
+      "适用说明": "反序对照。831 用户要求同条先【核答】个别诊断，后【规范答卷】。"
+    }
+  ],
+  "用户顺序定点与反序对照": [
+    {
+      "用例": "用户顺序：同条核答个别诊断→规范答卷，两节",
+      "识别顺序": [
+        "核答",
+        "规范答卷"
+      ],
+      "S19拒因": [
+        [
+          "闸S19",
+          "固定环节若不重做或取用封存答卷，须当场写完整的核答、规范答卷、小总结和段尾。"
+        ]
+      ],
+      "阶段": "待提交"
+    },
+    {
+      "用例": "反序对照：同名两节倒置，规范答卷→核答个别诊断",
+      "识别顺序": [
+        "规范答卷",
+        "核答"
+      ],
+      "S19拒因": [
+        [
+          "闸S19",
+          "固定环节若不重做或取用封存答卷，须当场写完整的核答、规范答卷、小总结和段尾。"
+        ]
+      ],
+      "阶段": "待提交"
+    },
+    {
+      "用例": "旧数学二四节对照：核答个别诊断→规范答卷→小总结→段尾",
+      "识别顺序": [
+        "核答",
+        "规范答卷",
+        "小总结",
+        "段尾"
+      ],
+      "S19拒因": [],
+      "阶段": "段完"
+    }
+  ]
+}

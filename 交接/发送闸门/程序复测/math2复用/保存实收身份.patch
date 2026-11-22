@@ -1,0 +1,34 @@
+diff --git "a/\345\217\221\351\200\201\351\227\270\351\227\250.py" "b/\345\217\221\351\200\201\351\227\270\351\227\250.py"
+index 64db675..08a6423 100644
+--- "a/\345\217\221\351\200\201\351\227\270\351\227\250.py"
++++ "b/\345\217\221\351\200\201\351\227\270\351\227\250.py"
+@@ -6200,6 +6200,10 @@ def reconcile(write_receipt, planned_files):
+         probs.append('学生过程记录未核回：'+str(exc))
+     if hs['releases'] != sess['releases'][:len(hs['releases'])]:
+         probs.append('会话放行记录只许追加：旧放行被改动或删减')
++    saved_direct = hs.get('投递回执', [])
++    direct = sess.get('投递回执', [])
++    if not isinstance(saved_direct, list) or not isinstance(direct, list) or direct[:len(saved_direct)] != saved_direct:
++        probs.append('已保存的直接投递回执只许追加：旧回执被改动或删减')
+     new_rel = sess['releases'][len(hs['releases']):]
+     if new_rel:
+         required_data = set(rule_files()) | {rel(ADD/'课中新要求.json'), rel(ADD/'规则版本链.json')}
+@@ -6222,12 +6226,15 @@ def reconcile(write_receipt, planned_files):
+     previous_releases = []
+     prior_sessions = list(prior_saved_sessions(day))
+     for previous in prior_sessions:
+-        if load_session(previous['day']).get('过程记录',[]) != previous.get('过程记录',[]):
++        working = load_session(previous['day'])
++        if working.get('过程记录',[]) != previous.get('过程记录',[]):
+             probs.append('第%d天已保存的学生过程记录被改动或删减' % previous['day'])
+-        if load_session(previous['day'])['releases'] != previous['releases']:
++        if working['releases'] != previous['releases']:
+             probs.append('第%d天已保存的放行记录被改动或删减' % previous['day'])
++        if working.get('投递回执', []) != previous.get('投递回执', []):
++            probs.append('第%d天已保存的直接投递回执被改动或删减' % previous['day'])
+         old_takeovers = previous.get('接管回执', [])
+-        if load_session(previous['day']).get('接管回执', []) != old_takeovers:
++        if working.get('接管回执', []) != old_takeovers:
+             probs.append('第%d天已保存的接管回执被改动或删减' % previous['day'])
+         try:
+             for row in old_takeovers:

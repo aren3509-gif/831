@@ -1,0 +1,306 @@
+diff --git a/发送闸门.py b/发送闸门.py
+index f8ece21..a8aaa12 100644
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -1422,20 +1422,46 @@ def stage_has_message(reg, st):
+     return False
+ 
+ 
++def question_release_stages(record, reg=None):
++    """旧独发题面继续使用原阶段；内嵌接手题从实际讲解原正文核回。"""
++    if record.get('类型') in ('净题', '接手题'):
++        return (record['阶段'],) if record.get('阶段') else ()
++    bindings = record.get('接手题绑定') or []
++    if not bindings:
++        return ()
++    need(record.get('类型') == '讲解' and isinstance(bindings, list), '内嵌接手题须绑定原讲解放行')
++    _, raw, _, body = read_draft(record['草稿'])
++    need(sha_text(raw) == record.get('草稿SHA256') and sha_text(body) == record.get('正文SHA256'),
++         '原讲解草稿、实际完整正文与放行指纹不同')
++    reg = registry() if reg is None else reg
++    stages = []
++    for row in bindings:
++        need(isinstance(row, dict) and set(row) == {'阶段','材料','题面SHA256'}, '内嵌接手题放行绑定格式不同')
++        stage = row['阶段']
++        question, _, _, material = project_source('材料 '+row['材料']+'｜全部主字段', reg, record['day'])
++        lesson = next((item for item in day_stages(reg, record['day']) if item['stageId'] == stage), {})
++        need(stage not in stages and material['stageId'] == stage and material['activityId'] == lesson.get('activityId')
++             and material['audience'] == 'student'
++             and material['contentType'] == 'netQuestion' and lesson.get('kind') == 'guided-write'
++             and any(p['stageId'] == record['阶段'] for p in lesson.get('prerequisites', []))
++             and question.strip() and sha_text(question) == row['题面SHA256'] and question in body,
++             '内嵌接手题与登记的讲解前置、作答阶段或同一原正文中的题面不同')
++        stages.append(stage)
++    return tuple(stages)
++
++
+ def answering_now(rt, sess):
+     attempts = rt.get('activeAttempts') or {}
+     if any(a.get('writeClosed') is not True for a in attempts.values()):
+         return True
+-    last_q = next((r for r in reversed(sess['releases']) if r['类型'] in ('净题', '接手题')), None)
+-    if last_q is None:
+-        return False
+-    stage = last_q.get('阶段')
+-    active = attempts.get(stage, {})
+-    for fd in (rt.get('frozenDrafts') or {}).values():
+-        binding = fd.get('taskBinding') or {}
+-        if binding.get('writeStageId') == stage and binding.get('attemptId') == active.get('attemptId') and active.get('writeClosed'):
+-            return False
+-    return True
++    for record in reversed(sess['releases']):
++        stages = question_release_stages(record)
++        if stages:
++            closed = {(binding.get('writeStageId'),binding.get('attemptId'))
++                      for fd in (rt.get('frozenDrafts') or {}).values() if (binding := fd.get('taskBinding'))}
++            return any(not (active := attempts.get(stage, {})).get('writeClosed')
++                       or (stage, active.get('attemptId')) not in closed for stage in stages)
++    return False
+ 
+ 
+ def independent_question_problems(reg, rt, sess, typ, stage):
+@@ -1475,6 +1501,23 @@ def independent_question_problems(reg, rt, sess, typ, stage):
+     return []
+ 
+ 
++def pending_feedback_problems(reg, rt, sess, typ):
++    """已收到的真实终稿须先有单独核答，半稿与读题交流维持原路径。"""
++    if typ in (*CHECK_TYPES, '事务', '接手报告') or (typ == '收口' and sess.get('中停')):
++        return []
++    attempts = rt.get('activeAttempts') or {}
++    stages = {stage for record in sess['releases'] for stage in question_release_stages(record, reg)}
++    current = {ident for ident in submission_index(rt, include_history=False)
++               if ident[3] in stages and attempts.get(ident[3], {}).get('attemptId') == ident[2]}
++    if not current and not any((row.get('收稿凭据') or {}).get('intent') == 'final' for row in sess['releases']):
++        return []
++    unfrozen = {}
++    _, received, checked, _ = submission_events(sess, rt, reg, unfrozen)
++    if unfrozen or (current | set(received)) - checked.keys():
++        return [hit('F27', '本次已交最终稿须先单独核答全部输出，再发得分率、后续讲解或小结')]
++    return []
++
++
+ def released_stages(sess_list):
+     out = set()
+     for s in sess_list:
+@@ -1664,6 +1707,23 @@ def economics_evidence(raw,body,typ,stage,source,side,reviews,assessment=None):
+     return dict(payloadSHA256=evidence.digest(payload),**result)
+ 
+ 
++def feedback_structure_problems(body, typ):
++    if typ not in ('核答反馈', '核答材料'):
++        return []
++    visible = prose(re.sub(r'〈[^〈〉]*〉', '', body))
++    other = r'(?:讲解|重讲|思路|解法|解题步骤|规范答卷|参考答案|同型框架|小结|段尾|接手题|净题|下一题|得分率|评分)'
++    mixed = re.search(r'(?m)^[ \t]*(?:(?:#{1,6}\s+|【|\*\*)' + other + r'|'
++                      + other + r'\s*[:：](?=\s*\S))', visible)
++    if mixed:
++        return [hit('F27', '核答须独立一条，讲解、答卷、小结、下一题及得分率另发', mixed[0].strip())]
++    text = re.sub(r'(?m)^\s*(?:【核答(?:反馈)?】|#{1,6}\s+核答(?:反馈)?)\s*$', '', visible)
++    pieces = [part.strip() for part in re.split(r'[，、。！；\n]+', text) if part.strip()]
++    if not pieces or all(re.fullmatch(r'(?:很好|不错|可以|收到|正确|对了|做得不错|答案正确|继续努力|及格|满分)', part)
++                         for part in pieces):
++        return [hit('F27', '核答须逐项对照实际作答，泛泛点评不能代替具体核答')]
++    return []
++
++
+ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False, originals=(), width_cache=None, first_block=True, stage='', source='', closing_instructions='', draft_header=None):
+     """全部程序检查（F01—F20、F22）。返回 (问题, 须审份数下限调整, 实测宽度记录)。"""
+     local=economics_local(body,typ,stage or (m or {}).get('stageId',''),source)
+@@ -1686,6 +1746,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
+         hits += check_answer_sheet(body, R)
+     if typ == '纯判定':
+         hits += check_pure_verdict(body, answer_text, R)
++    hits += feedback_structure_problems(body, typ)
+     if typ == '事务':
+         hits += check_transaction(body, answering, R, slots)
+     elif answering and typ not in ('读题核对', '核答反馈', '纯判定', '核答材料', '答疑', '收口', '接手报告'):
+@@ -2158,6 +2219,43 @@ def verified_previous_images(event, identity, readback):
+     return dict(identity=identity, readOnly=True, displayedAttachments=manifest)
+ 
+ 
++def confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, events, earlier_receipts):
++    if typ not in CHECK_TYPES:
++        return None
++    binding_keys = ('作答绑定', '学生原答')
++
++    def bindings(data):
++        return [{k: row.get(k) for k in binding_keys} for row in data.get('分稿核答', [data])]
++
++    original = next((r for r in reversed(sess['releases']) if r.get('类型') == typ and r.get('阶段') == stage
++                     and r.get('草稿SHA256') == draft_sha and r.get('正文SHA256') == sha_text(body)
++                     and bindings(r) == bindings(extra)), None)
++    if original is None:
++        return None
++    number = original['M']
++    key = 'release:%d:%d' % (sess['day'], number)
++    position, event = next((i, item) for i, item in enumerate(events) if item.get('key') == key)
++    need(event.get('record') == original and event.get('body') == body, '原核答正文未在远端日志绑定同一编号')
++    commit = git('rev-parse', f'{head}~{len(events) - position - 1}').strip()
++    side = original['端']
++    identity = dict(side=side, key=key, reservation=original['宿主预留'], eventSHA256=evidence.digest(event),
++                    payloadSHA256=original['投递SHA256'], releaseCommit=commit, remoteRef=evidence.BRANCH)
++    result = native_ok(side, 'lookup-release', identity)
++    expected = earlier_receipts[number - 1]
++    receipt = result.get('receipt') or {}
++    # 接管回执还包含接管时刻/截图见证，比较原生投递本身的身份与实收纪录。
++    same = receipt == expected
++    if expected.get('recoveredAt'):
++        fields = ('messageId','payloadSHA256','acceptedAtUTC')
++        same = all(receipt.get(k) == expected.get(k) for k in fields) and receipt.get('delivered') is True
++        same = same and receipt.get('displayedAttachments') == attachment_manifest(body)
++        check_delivery_deadline(original, receipt)
++    need(result.get('readOnly') is True and result.get('status') == 'delivered' and result.get('identity') == identity
++         and same,
++         '原核答已登记，但原宿主投递回执未核回')
++    return number, original
++
++
+ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra, *, summary_event=None):
+     side = sess['side']
+     earlier_receipts = existing_delivery_receipts(sess)
+@@ -2168,6 +2266,10 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+     ledger, head, events = remote_session(sess, allow_pending=True, include_events=True)
+     journal = ledger.git_dir / '831-gate-pending.json'
+     pending = load_json(journal) if journal.exists() else None
++    if pending is None:
++        repeated = confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, events, earlier_receipts)
++        if repeated is not None:
++            return repeated
+     need('小结继续凭据' not in extra, '小结继续凭据只能从原生宿主取得')
+     summary_proof = None
+     if typ == '小结':
+@@ -2192,6 +2294,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+     reg, rt = registry(), runtime()
+     deadline = teaching_deadline(rt, sess['day'], typ, side)
+     issues = independent_question_problems(reg, rt, sess, typ, stage)
++    if pending is None:
++        issues += pending_feedback_problems(reg, rt, sess, typ)
+     need(not issues, '；'.join(h['msg'] for h in issues))
+     if '核答依据运行账摘要' in extra:
+         need(extra['核答依据运行账摘要']==evidence.digest(runtime()),'核答依据的冻结稿或运行状态已变，请重核')
+@@ -2208,6 +2312,9 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
+             verify_release_projection(extra['准入取文'], body, wire['attachments'])
+     else:
+         need(typ != '收口' or sess.get('state') == '日结中', '收口须先进入本次日结')
++        if extra.get('接手题绑定'):
++            question_release_stages(dict(extra, 类型=typ, 阶段=stage, day=sess['day'], 草稿=draft_rel,
++                                         草稿SHA256=draft_sha, 正文SHA256=sha_text(body)), reg)
+         rec = receipt_now()
+         approval = None
+         if head_rules_differ():
+@@ -2444,7 +2551,7 @@ def cmd_check(a):
+     need(rel(p).startswith('发送闸门/会话/草稿/第%02d天/' % sess['day']), '当场草稿须放在 发送闸门/会话/草稿/第%02d天/' % sess['day'])
+     reg, rt, rec = registry(), runtime(), receipt_now()
+     stage = h.get('阶段', '')
+-    hits = []
++    hits = pending_feedback_problems(reg, rt, sess, typ)
+     lesson, lesson_hits = onsite_lesson_metadata(sess, typ, stage, body, sha_text(raw), R)
+     hits += lesson_hits
+     answering = answering_now(rt, sess)
+@@ -2650,6 +2757,9 @@ def cmd_take(a):
+         extra_fields['核答依据运行账摘要']=evidence.digest(rt)
+     if it['类型']=='核答材料':
+         entries=[]
++        if len(bound_drafts) > 1:
++            events = {(fd.get('studentMessage') or {}).get('messageId') for fd in bound_drafts.values()}
++            need(len(events) == 1 and None not in events, '不同学生提交须各自单独一条核答')
+         for ident,fd in sorted(bound_drafts.items()):
+             scope=assessment_scope(reg,rt,ident,fd,body)
+             gold=economics_evidence(raw,body,it['类型'],it['阶段'],it['来源'],sess['side'],actual_revs,scope)
+@@ -2986,7 +3096,7 @@ def submission_timeline(sess):
+             number=record.get('M')
+             valid=type(number) is int and number>previous and record.get('day',day['day'])==day['day']
+             previous=number if type(number) is int else i
+-            yield (day['day'],previous),record,valid
++            yield (day['day'],previous),record,valid,day
+ 
+ 
+ def received_frozen_identity(proof,head,record,drafts,questions):
+@@ -2997,7 +3107,9 @@ def received_frozen_identity(proof,head,record,drafts,questions):
+          binding.get('stage')==head[4]==record.get('阶段') and binding.get('day')==record.get('day') and
+          (not head[5] or head[5]==binding.get('attemptId')) and binding.get('activityId') and binding.get('attemptId'),
+          '收稿原事件的学生身份、阶段或尝试失配')
+-    need(question.get('messageId') and questions.get(question.get('key'))==(head[4],question.get('payloadSHA256')),
++    stages, payload, message_id = questions.get(question.get('key'), ((), None, None))
++    need(question.get('messageId') and head[4] in stages and question.get('payloadSHA256') == payload
++         and (message_id is None or question['messageId'] == message_id),
+          '收稿未引用此前该阶段的实际发题')
+     sources=proof.get('attachmentRefs') or []
+     if head[1]=='照片':
+@@ -3037,12 +3149,25 @@ def submission_events(sess,rt,reg=None,unfrozen=None):
+     received,checked,issues = {},{},[]
+     questions={}
+     seen_parts=set()
+-    for position,record,valid in submission_timeline(sess):
++    receipts = {}
++    for position,record,valid,day in submission_timeline(sess):
+         ordinal=position[1]
+         if not valid:
+             issues.append('作答时间线放行编号未严格递增')
+-        if record.get('类型') in ('净题','接手题') and record.get('投递SHA256'):
+-            questions['release:%d:%d'%position]=(record.get('阶段'),record['投递SHA256'])
++        try:
++            stages = question_release_stages(record, reg)
++            if stages and record.get('投递SHA256'):
++                mid = None
++                if record.get('接手题绑定'):
++                    if position[0] not in receipts:
++                        # 校验待放行核答时，会话末尾另带尚未投递的候选。
++                        delivered = len(day.get('投递回执', [])) + len(day.get('接管回执', []))
++                        receipts[position[0]] = existing_delivery_receipts(dict(day, releases=day['releases'][:delivered]))
++                    need(1 <= ordinal <= len(receipts[position[0]]), '内嵌题缺实际正文投递回执')
++                    mid = receipts[position[0]][ordinal-1]['messageId']
++                questions['release:%d:%d'%position]=(stages,record['投递SHA256'],mid)
++        except (GateError, OSError, ValueError, KeyError, TypeError) as exc:
++            issues.append('第%d条实际题面核不回：%s' % (ordinal, exc))
+         if record.get('收稿'):
+             if record.get('类型')!='事务':
+                 issues.append('第%d条收稿不是事务'%ordinal)
+@@ -3128,7 +3253,7 @@ def submission_events(sess,rt,reg=None,unfrozen=None):
+ def receipt_question(sess,stage,*,include_record=False):
+     for day in [sess,*reversed(list(prior_saved_sessions(sess['day'])))]:
+         for r in reversed(day['releases']):
+-            if r.get('类型') in ('净题','接手题') and r.get('阶段')==stage:
++            if stage in question_release_stages(r):
+                 ack=existing_delivery_receipts(day)[r['M']-1]
+                 question = dict(key='release:%d:%d'%(day['day'],r['M']),messageId=ack['messageId'],payloadSHA256=r['投递SHA256'])
+                 return (question,r) if include_record else question
+@@ -3253,21 +3378,26 @@ def cmd_progress_readback(a):
+ 
+ 
+ def read_guided_reading(sess, reg, rt, stage, event_id):
+-    plan = list(prepared_plan(sess['day']).values())
+-    target = next((i for i, item in enumerate(plan) if item['stage'] == stage and item['kind'] == '接手题'), None)
+-    need(target is not None, '乙型独立题交卷前不能核读题三行')
+-    material = material_by_id(reg, plan[target]['material_id'])
+     previous = next((r for r in reversed(sess['releases'])
+                      if r.get('类型') not in ('事务','读题核对')), {})
+     attempt = (rt.get('activeAttempts') or {}).get(stage, {})
+-    if previous.get('类型') == '接手题':
+-        need(previous.get('阶段') == stage and attempt.get('attemptId') and attempt.get('writeClosed') is not True,
+-             '读题原话须来自本次甲型接手作答')
+-    else:
+-        need(target > 0 and previous.get('类型') == '讲解' and plan[target-1]['kind'] == '讲解' and
+-             previous.get('阶段') == plan[target-1]['stage'] and previous.get('来源') == plan[target-1]['source'],
+-             '读题原话须绑定本题紧前的讲解或接手题')
++    if previous.get('接手题绑定'):
++        need(stage in question_release_stages(previous, reg), '读题原话须绑定讲解中该接手题的实际阶段')
++        material = material_by_id(reg, next(row['材料'] for row in previous['接手题绑定'] if row['阶段'] == stage))
+         need(not attempt or attempt.get('writeClosed') is not True, '本次甲型接手已经关闭')
++    else:
++        plan = list(prepared_plan(sess['day']).values())
++        target = next((i for i, item in enumerate(plan) if item['stage'] == stage and item['kind'] == '接手题'), None)
++        need(target is not None, '乙型独立题交卷前不能核读题三行')
++        material = material_by_id(reg, plan[target]['material_id'])
++        if previous.get('类型') == '接手题':
++            need(previous.get('阶段') == stage and attempt.get('attemptId') and attempt.get('writeClosed') is not True,
++                 '读题原话须来自本次甲型接手作答')
++        else:
++            need(target > 0 and previous.get('类型') == '讲解' and plan[target-1]['kind'] == '讲解' and
++                 previous.get('阶段') == plan[target-1]['stage'] and previous.get('来源') == plan[target-1]['source'],
++                 '读题原话须绑定本题紧前的讲解或接手题')
++            need(not attempt or attempt.get('writeClosed') is not True, '本次甲型接手已经关闭')
+     number = previous['M']
+     ack = existing_delivery_receipts(sess)[number-1]
+     loc = dict(studentMessageId=event_id, day=sess['day'], stage=stage, activityId=material['activityId'],
