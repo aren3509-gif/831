@@ -3386,6 +3386,64 @@ def decode_review_packet(encoded):
         raise GateError('原签审查包不能读回') from exc
 
 
+def review_semantic_problems(rv, packet, request, original):
+    policy = '831-review-semantics-1'
+    scopes, units = {}, []
+    for question in packet['逐项']:
+        qid = question['id']
+        scope = review_anchor(packet, question)
+        anchor = evidence.digest(scope)
+        scopes[anchor] = scope
+        units.append(dict(id='问题:' + qid, question=question['问题'], ruleContext=question.get('条文', []),
+                          runRequirement=question.get('规则依据'), canBeInapplicable=question['可不适用'],
+                          anchor=question['锚节'], anchorTextKey=anchor, answer=rv['逐项'][qid]))
+    units.extend(dict(id='检查点:' + point['id'], checkpoint=point, answer=rv['逐处'][point['id']])
+                 for point in packet['逐处'])
+    if packet.get('分条独审依据'):
+        units.append(dict(id='本条核查', question=packet['本条作答要求'], answer=rv['本条核查']))
+    if not units:
+        return ['审查包没有可独立核对的证据项']
+    case = dict(body=packet['正文'], scopeTexts=scopes, units=units)
+    context = {key: packet[key] for key in ('既有课堂观察', '分条独审依据', '读题三行', '正文有序附件')
+               if key in packet}
+    if context:
+        # Use the original signed packet for oral supplements, excerpt scope and attachment order.
+        case['packetContext'] = context
+    case_sha = evidence.digest(case)
+    side = rv['审查端']
+    try:
+        reply = evidence.host_request(side, 'verify-review-semantics',
+                                      dict(policy=policy, review=request, caseSHA256=case_sha, case=case))
+    except (evidence.EvidenceError, OSError, ValueError):
+        return ['未能从原审查端' + side + '核回逐项语义复核，请核对该端可信适配器与原逐项结果']
+    identity = dict(side=side, policy=policy, reviewId=request['reviewId'], originalRunId=original['runId'],
+                    originalReviewer=original['reviewerPrincipal'], originalChallengeId=original['challengeId'],
+                    packetSHA256=request['packetSHA256'],
+                    reportSHA256=request['reportSHA256'], caseSHA256=case_sha)
+    run, principal = reply.get('semanticRunId'), reply.get('semanticPrincipal')
+    checks = reply.get('checks')
+    if (reply.get('identity') != identity or not isinstance(run, str) or not run.strip()
+            or not isinstance(principal, str) or not principal.strip()
+            or not isinstance(checks, list) or len(checks) != len(units)):
+        return ['独立语义复核与本端、原签包、审单或运行不符']
+    forbidden = {*original['authorPrincipals'], original['reviewerPrincipal'], original['delegatorPrincipal']}
+    origin = reply.get('semanticOrigin')
+    original_observed = (origin == 'original-platform' and run == original['runId']
+                         and principal == original['reviewerPrincipal'])
+    independent = (origin in ('independent-platform', 'isolated-provider')
+                   and run != original['runId'] and principal not in forbidden)
+    if not (original_observed or independent):
+        return ['独立语义复核运行或身份不符']
+    for expected, actual in zip(units, checks):
+        if (not isinstance(actual, dict) or actual.get('id') != expected['id']
+                or actual.get('status') not in ('supported', 'unsupported', 'uncertain')
+                or not isinstance(actual.get('reason'), str) or not actual['reason'].strip()
+                or len(actual['reason']) > 1000):
+            return ['独立语义复核漏项或未给对应证据']
+    return [row['id'] + ' 未通过独立语义复核：' + row['reason']
+            for row in checks if row['status'] != 'supported']
+
+
 def verify_review_file(f, rv, packet, side, numbered=True):
     errors = validate_review(rv, packet, side)
     if rv.get('结论') != '通过':
@@ -3422,6 +3480,9 @@ def verify_review_file(f, rv, packet, side, numbered=True):
         if not photo_inspection_matches(inspection,photo_request,row['runId'],row['principal']):
             return None,[hit('F26','独立审查缺同一运行逐件查看原照片及核实每处原答引文的记录')]
         row['作答阅图']=inspection
+    semantic = review_semantic_problems(rv, packet, request, host)
+    if semantic:
+        return None, [hit('F26', why) for why in semantic[:6]]
     return row,[]
 
 

@@ -187,7 +187,7 @@ def host_request(side, operation, payload):
     nonce = secrets.token_hex(24)
     request = dict(version=1, operation=operation, side=side, nonce=nonce, payload=payload)
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
-        conn.settimeout(30)
+        conn.settimeout(145 if operation == 'verify-review-semantics' else 30)
         conn.connect(str(endpoint))
         _, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
         require(uid == 0, '原生适配器进程身份验证未通过')
