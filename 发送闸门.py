@@ -7,6 +7,7 @@
 """
 import argparse
 import base64
+from collections import Counter
 from contextlib import contextmanager
 import datetime as _dt
 import hashlib
@@ -859,7 +860,7 @@ def figure_registry(reg, m=None, table=None):
 
 def original_sentences(reg, m):
     """F17 原题句：等义排版副本正文（材料来源值）＋本阶段登记 scopeRoutes 对应的全部原题记录。已规范化。"""
-    out = set()
+    out = Counter()
     idx = load_json(INDEX)['members']
     by_scope = {x.get('scopeId'): x for x in idx}
     scopes = set()
@@ -874,15 +875,21 @@ def original_sentences(reg, m):
         mem = by_scope.get(sc)
         if not mem:
             continue
-        for k in ('givenConditions', 'scopeConditions'):
-            for t in mem.get(k) or []:
-                out.add(canon(t))
-                for s in sentences(t):
-                    out.add(canon(s))
-        if mem.get('completeTask'):
-            out.add(canon(mem['completeTask']))
-            out.update(canon(s) for s in sentences(mem['completeTask']))
-    return {x for x in out if x}
+        # 同一原问的条件和完整题面是重叠表示。各取实际出现次数的最大值。
+        scope_counts = Counter()
+        for field in ('givenConditions', 'scopeConditions', 'completeTask'):
+            values = mem.get(field) or []
+            if isinstance(values, str):
+                values = [values]
+            counts = Counter()
+            for value in values:
+                units = Counter(canon(line) for line in sentences(value))
+                units[canon(value)] = max(1, units[canon(value)])
+                counts.update(units)
+            scope_counts |= counts
+        out.update(scope_counts)
+    out.pop('', None)
+    return out
 
 
 def flat_units(text):
@@ -899,28 +906,47 @@ def flat_units(text):
     return out
 
 
-def check_net_question(text, R, originals, figs):
+def check_net_question(text, R, originals, figs, material=None):
     """F17。返回 (问题, 须审两份？, 多出的句子)。"""
     hits, extra = [], []
-    body_lines = []
-    for l in text.split('\n'):
-        s = l.strip()
-        if s.startswith('#'):
-            name = s.lstrip('#').strip()
-            if not re.fullmatch(R['净题标题模板'], name) and name not in R['净题节名']:
-                hits.append(hit('F17', '净题标题或节名不合模板', s[:30]))
-            body_lines.append('')
-            continue
-        body_lines.append(l)
-    blob = '\n'.join(body_lines)
-    for raw, c in flat_units(blob):
-        if not c:
-            continue
-        if raw in R['净题标准要求']:
-            continue
-        if c in originals:
-            continue
-        extra.append(raw)
+    remaining = Counter(originals)
+    requirements = False
+    seen_titles = set()
+    lines = []
+
+    def check_block():
+        for raw, key in flat_units('\n'.join(lines)):
+            if raw in R['净题标准要求']:
+                continue
+            if not requirements and remaining[key] > 0:
+                remaining[key] -= 1
+            else:
+                extra.append(raw)
+        lines.clear()
+
+    for line in text.splitlines():
+        label = line.strip()
+        heading = re.match(r'^#{1,6}\s*(.*)$', label)
+        name = heading[1].strip() if heading else label
+        instruction = re.match(r'^(?:【作答要求】[：:]?|作答要求(?:[：:]|$))\s*', name)
+        if instruction:
+            check_block()
+            requirements = True
+            lines.append(name[instruction.end():])
+        elif heading:
+            check_block()
+            if re.fullmatch(R['净题标题模板'], name) and name not in seen_titles:
+                seen_titles.add(name)
+                if requirements and material:
+                    fields, errors = material_fields(material)
+                    if not errors and any(name == line.lstrip('#').strip()
+                                          for row in fields for line in row['text'].splitlines()):
+                        requirements = False
+            elif name not in R['净题节名']:
+                hits.append(hit('F17', '净题标题或节名不合模板，或同一原题标题重复', label[:30]))
+        else:
+            lines.append(line)
+    check_block()
     for sent in extra + [alt for alt, _, _ in images(text)]:
         if re.search(r'参考答案|正确答案|正确选项|答案(?:是|为|[：:])|解题思路|解题步骤|解法[：:]|解析[：:]'
                      r'|选项?\s*[A-DＡ-Ｄ]\s*(?:正确|是对的)|(?:本题|故|所以|应)选(?:择)?\s*[A-DＡ-Ｄ]', sent):
@@ -1776,7 +1802,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
             hits.append(hit('F29', mr['说明']))
     extra_review = 0
     if typ == '净题':
-        h, needs, extra = check_net_question(body, R, originals, figs)
+        h, needs, extra = check_net_question(body, R, originals, figs, m)
         hits += h
         extra_review = 2 if needs else 0
     whits, wrec = check_width(body, width_cache)
