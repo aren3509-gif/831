@@ -50,15 +50,20 @@ def prepare(db):
         CREATE TABLE IF NOT EXISTS media(key TEXT NOT NULL, indexInMessage INTEGER NOT NULL, content BLOB NOT NULL,
                mime TEXT NOT NULL, PRIMARY KEY(key,indexInMessage));
         CREATE TABLE IF NOT EXISTS student(id TEXT PRIMARY KEY, at TEXT NOT NULL, body BLOB NOT NULL);
+        CREATE TABLE IF NOT EXISTS student_label(id TEXT PRIMARY KEY, label TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS student_context(id TEXT PRIMARY KEY, binding BLOB NOT NULL, media BLOB NOT NULL);
         """)
 
 
-def student(run,body,key=None,question=None,attachments=(),reading=False):
-    need(body.startswith('[测试]') and (body[4:].strip() or attachments),'学生事件须明确标为[测试]并有实际内容')
-    text='' if not body[4:].strip() else body
+def student(run,body,key=None,question=None,attachments=(),reading=False,label=None):
+    if label is None:
+        need(body.startswith('[测试]') and (body[4:].strip() or attachments),'学生事件须明确标为[测试]并有实际内容')
+        text='' if not body[4:].strip() else body
+    else:
+        need(label=='[测试]' and body.strip() and not question and not attachments and not reading,
+             '独立测试标注仅用于仓外口令原话')
+        text=body
     db=run/'收件.sqlite3'
-    at=now()
     prepare(db)
     id='test-student-'+(key or uuid.uuid4().hex)
     context, media = None, []
@@ -90,7 +95,7 @@ def student(run,body,key=None,question=None,attachments=(),reading=False):
              '当前题面没有唯一正在作答的登记活动及尝试')
         with closing(connection(db,True)) as con:
             delivery=con.execute('SELECT at,receipt FROM delivery WHERE key=?',(question,)).fetchone()
-        need(delivery and delivery[1] and datetime.fromisoformat(delivery[0])<=datetime.fromisoformat(at),
+        need(delivery and delivery[1],
              '本题未先由受控端实际收件并呈现')
         receipt=json.loads(delivery[1])
         need(receipt['payloadSHA256']==record['投递SHA256'],'原题回执与真实远端授权不同')
@@ -103,17 +108,28 @@ def student(run,body,key=None,question=None,attachments=(),reading=False):
     else:
         need(not attachments,'原图须绑定实际已投递题面')
     with closing(connection(db)) as con,con:
+        con.execute('BEGIN IMMEDIATE')
         existing=con.execute('SELECT at,body FROM student WHERE id=?',(id,)).fetchone()
         if existing is None:
+            at=now()
+            need(not question or datetime.fromisoformat(delivery[0])<=datetime.fromisoformat(at),
+                 '学生事件入库时刻早于题面收件')
             con.execute('INSERT INTO student VALUES(?,?,?)',(id,at,text.encode()))
+            if label is not None:
+                con.execute('INSERT INTO student_label VALUES(?,?)',(id,label))
             if context:
                 con.execute('INSERT INTO student_context VALUES(?,?,?)',(id,encoded(context),encoded(media)))
         else:
             prior=con.execute('SELECT binding,media FROM student_context WHERE id=?',(id,)).fetchone()
-            need(existing[1]==text.encode() and prior==((encoded(context),encoded(media)) if context else None),
+            prior_label=con.execute('SELECT label FROM student_label WHERE id=?',(id,)).fetchone()
+            need(existing[1]==text.encode() and prior_label==((label,) if label else None)
+                 and prior==((encoded(context),encoded(media)) if context else None),
                  '同一模拟事件键已有其他正文或题面')
             at=existing[0]
-    return dict(id=id,atUTC=at,sha256=sha(text.encode()),environment='受控仓外收件端')
+    event=dict(id=id,atUTC=at,sha256=sha(text.encode()),environment='受控仓外收件端')
+    if label is not None:
+        event.update(text=text,label=label)
+    return event
 
 
 class Service:
@@ -293,10 +309,15 @@ class Service:
             return self.lookup(payload)
         if operation=='read-student-submission':
             return self.read_student_submission(payload)
-        if operation=='preflight-open':
+        if operation in ('preflight-open','verify-user-requirement'):
             event=self.find_student(payload)
             proof=self.provider_call(operation,payload)
-            need(proof.get('userMessageId')==event[0],'输入服务原话与受控端事件ID不同')
+            need(proof.get('verified') is True and proof.get('userMessageId')==event[0],
+                 '独立输入服务未核准同一受控事件')
+            if operation=='verify-user-requirement':
+                need(proof.get('original')==event[2].decode() and
+                     datetime.fromisoformat(proof['observedAt'])==datetime.fromisoformat(event[1]),
+                     '要求的原文或观察时间与受控端原始输入不同')
             return proof
         return self.provider_call(operation,payload)
 
@@ -396,8 +417,14 @@ def serve(run,checkout,bare,a):
             except (ValueError,OSError,KeyError,TypeError,ImportError,sqlite3.Error,receiver.e.EvidenceError) as exc:
                 ok=False
                 result=dict(error=str(exc))
-            with audit.open('a') as f:
-                f.write(encoded(dict(at=now(),operation=operation,ok=ok,error=result.get('error'))) .decode()+'\n')
+            entry=dict(at=now(),operation=operation,ok=ok,error=result.get('error'),side=side)
+            if ok and result.get('verified') is True and operation in ('preflight-open','verify-user-requirement','register-requirement-event'):
+                entry.update(payloadSHA256=sha(encoded(q['payload'])),
+                             sourceId=result.get('eventId' if operation=='register-requirement-event' else 'userMessageId'))
+            with audit.open('ab') as f:
+                f.write(encoded(entry)+b'\n')
+                f.flush()
+                os.fsync(f.fileno())
             self.wfile.write(encoded(dict(ok=ok,operation=operation,side=side,nonce=q.get('nonce'),
                                           requestSHA256=sha(encoded(q)),result=result))+b'\n')
     with socketserver.UnixStreamServer(str(path),Request) as server:
@@ -422,13 +449,14 @@ def main():
     server=s.add_parser('服务'); server.add_argument('run'); server.add_argument('--端',choices=('GPT','Claude'),default='GPT')
     server.add_argument('--输入服务',type=Path); server.add_argument('--输入进程',type=int)
     e=s.add_parser('学生事件'); e.add_argument('run'); e.add_argument('--文本',required=True); e.add_argument('--键'); e.add_argument('--答复'); e.add_argument('--附件',action='append',default=[]); e.add_argument('--读题',action='store_true')
+    e.add_argument('--口令标注',choices=['[测试]'])
     s.add_parser('收件表').add_argument('run')
     a=p.parse_args()
     run,checkout,bare=sandbox(a.run)
     if a.command=='服务':
         serve(run,checkout,bare,a)
     elif a.command=='学生事件':
-        print(json.dumps(student(run,a.文本,a.键,a.答复,a.附件,a.读题),ensure_ascii=False))
+        print(json.dumps(student(run,a.文本,a.键,a.答复,a.附件,a.读题,a.口令标注),ensure_ascii=False))
     else:
         db=run/'收件.sqlite3'
         with closing(connection(db,True)) as con:

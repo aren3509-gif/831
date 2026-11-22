@@ -5,11 +5,13 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
 
 from 隔离 import prepare_runs,ADMISSION,BASE,BRANCH,MARKER,RUNS,RUNTIME,encoded,git,need,read,rel,safe_env,sandbox,sha_file,store
+from 输入核回 import decide,guard
 
 SESSION = '发送闸门/会话/第%02d天.json'
 KINDS={'领权','前检','原事务','后检','取','登记测试学生事件','核','新要求',
@@ -132,7 +134,9 @@ class Run:
         need(isinstance(plan,dict) and plan.get('schema')==1,'计划须为schema=1')
         side,day=plan['side'],plan['day']
         words=plan['openingWords']
-        need(side in ('GPT','Claude') and type(day) is int and day>=1 and words.startswith('[测试]'),
+        label=plan.get('openingEventLabel')
+        need(side in ('GPT','Claude') and type(day) is int and day>=1 and isinstance(words,str)
+             and (label=='[测试]' and words.strip() or label is None and words.startswith('[测试]')),
              '演练端、日号和[测试]开课原话无效')
         actions=plan['steps']
         validate(actions)
@@ -145,7 +149,23 @@ class Run:
             kind=item['step']
             previous=state.get('running')
             now=self.capture()
-            if previous and (previous['before']!=now or now['pending']):
+            try:
+                baseline=guard(self.root,kind,day) if kind in ('前检','新要求') else None
+            except (ValueError,OSError,subprocess.SubprocessError) as exc:
+                return dict(status='待核回',next=i,step=kind,reason=str(exc),current=now)
+            if previous and previous.get('inputGuard') is not None:
+                report=dict(before=previous['before'],after=now,confirmedFromPersistedReceipt=True)
+                try:
+                    action=decide(self.path,kind,report['before'],now,previous['inputGuard'],baseline,state,item,day,side,words)
+                    if action=='done':
+                        self.confirm(kind,item,report,'',state)
+                        state['done'].append(dict(step=kind,command=report))
+                        state.update(next=i+1,running=None,lastFailure=None)
+                        store(checkpoint,state)
+                        continue
+                except (ValueError,OSError,TypeError,KeyError,IndexError,sqlite3.Error) as exc:
+                    return dict(status='待核回',next=i,step=kind,reason=str(exc),current=now)
+            elif previous and (previous['before']!=now or now['pending']):
                 if kind in ('后检','取','核') and not now['pending']:
                     report=dict(before=previous['before'],after=now,confirmedFromPersistedReceipt=True)
                     try:
@@ -159,10 +179,10 @@ class Run:
                         continue
                 return dict(status='待核回',next=i,step=kind,before=previous['before'],current=now,
                             reason='上次执行改变了现场。保留待处理事务及证据，并核回既有结果。')
-            state['running']=dict(before=now,step=kind)
+            state['running']=previous or dict(before=now,step=kind,inputGuard=baseline)
             store(checkpoint,state)
             try:
-                report,output,error=self.execute(kind,item,side,day,words,state)
+                report,output,error=self.execute(kind,item,side,day,words,state,label)
                 step_report=dict(step=kind,command=report)
                 if report['exit']:
                     step_report.update(status='被真实入口拒绝',error=(error or output).strip()[-2500:])
@@ -178,7 +198,22 @@ class Run:
         return dict(status='驱动执行完毕',verifiedDay=day,steps=len(actions),X=state['X'],Y=state['Y'],
                     current=self.capture())
 
-    def execute(self,kind,item,side,day,words,state):
+    def execute(self,kind,item,side,day,words,state,opening_label=None):
+        if kind in ('领权','新要求'):
+            field='openingEvent' if kind=='领权' else 'requirementEvent'
+            original=words if kind=='领权' else item['words']
+            event_key=hashlib.sha256(encoded([state['digest'],state['next'],field])).hexdigest()
+            flags=['--口令标注',opening_label] if kind=='领权' and opening_label else []
+            report,out,err=self.call('登记开课原话' if kind=='领权' else '登记要求原话',
+                                     BASE/'受控收件.py','学生事件',self.path,'--键',event_key,'--文本',original,*flags)
+            if report['exit']:
+                return report,out,err
+            event=json.loads(out)
+            need(event['id']=='test-student-'+event_key and event['sha256']==hashlib.sha256(original.encode()).hexdigest(),
+                 '受控收件回读与本步原话不同')
+            need(field not in state or state[field]==event,'同一步重试的原始事件已改变')
+            state[field]=event
+            store(self.path/'流程状态.json',state)
         if kind=='领权':
             args=['start','--actor',side]
             if reason:=item.get('takeoverReason'):
@@ -196,10 +231,15 @@ class Run:
             else:
                 params=item['parameters']
             need(isinstance(params,dict),'原可信事务须有真实输入参数对象')
-            event=state.get('studentEvent')
+            event=state.get('studentEvent') or state.get('openingEvent')
             if item.get('studentEventId'):
                 need(event and event['id']==item['studentEventId'],'该原事务没有同一次受控学生事件')
             params=bind_event(params,event)
+            if item['operation']=='clock-continue-day':
+                opening=state['openingEvent']
+                review=params['clock_observation']['review']
+                need(review['sourceUserMessage']==words and review['userMessageAtUTC']==opening['atUTC']
+                     and review['liveMessageRef']==opening['id'],'接续原事务的口令、消息号和时间须来自同一开课事件')
             body=dict(operation=item['operation'],parameters=params,
                       expectedRuntimeSHA256=self.capture()['protected'][RUNTIME])
             return self.call(kind,BASE/'原可信事务.py',self.path,data=encoded(body))
@@ -230,11 +270,14 @@ class Run:
             return self.gate(kind,*args)
         if kind=='新要求':
             args=['新要求',item['words']]
-            for flag,values in (('--禁用',item.get('禁止',[])),('--必含',item.get('必含',[]))):
+            for flag,values in (('--禁用',item.get('禁止',[])),('--必含',item.get('必含',[])),
+                                ('--冲突处置',item.get('冲突处置',[]))):
                 for value in values:
                     args+=[flag,value]
             if item.get('types'):
                 args+=['--类型',item['types']]
+            if item.get('取代'):
+                args+=['--取代',item['取代']]
             return self.gate(kind,*args)
         if kind=='日结开始':
             return self.gate(kind,'日结开始')
@@ -287,6 +330,16 @@ class Run:
                     state['Y']=commit
         if kind=='前检':
             need(before['protected']==after['protected'] and after['preflight'],'前检未保持运行账或缺前检记录')
+            preflight=read(self.root/'.git/831-gate-open.json')
+            need(preflight['original']==state['openingEvent']['id'],'前检没有核回本次已收开课原话')
+        if kind=='新要求':
+            event=state['requirementEvent']
+            rows=read(self.root/'发送闸门/追加/课中新要求.json')['items']
+            matches=[r for r in rows if r.get('宿主原话号')==event['id']]
+            need(len(matches)==1 and matches[0]['原话']==item['words'] and matches[0].get('宿主登记号')
+                 and matches[0]['天']==after['day'] and matches[0]['起始编号']==before['releases']+1,
+                 '未从实际要求账读回同一原话、有效编号或登记凭据')
+            state.setdefault('observedEvents',[]).append(dict(event,priorRelease=before['releases']))
         if kind in ('后检','取','核'):
             need(after['releases']==before['releases']+1 and after['release']!=before['release'] and not after['pending'],
                  '缺连续放行、独立远端读回或确切投递回执')
@@ -295,6 +348,9 @@ class Run:
             if kind=='后检':
                 need(latest.get('类型')=='接手报告' and sess['segments'][-1].get('宿主开课事件')==latest.get('宿主开课事件'),
                      '后检未核回同一次开课的接手报告')
+                if state.get('openingEvent'):
+                    state.setdefault('observedEvents',[]).append(dict(state['openingEvent'],priorRelease=before['releases'],
+                                                                      openingSegment=len(sess['segments'])))
             if kind=='取':
                 need(latest.get('封存序号')==item['index'] and latest.get('类型')==item['role'],'实际取用不同于计划封存项')
             if kind=='核':
@@ -309,7 +365,8 @@ class Run:
         parents=git(self.root,'rev-list','--parents','-1',commit).split()
         need(parents==[commit,before['head']] and after['head']==after['main']==commit,'提交父子或远端读回不符')
         if only:
-            actual=set(git(self.root,'diff','--name-only',before['head'],commit).splitlines())
+            names=git(self.root,'diff','--name-only','-z',before['head'],commit,bytes_out=True)
+            actual={name.decode() for name in names.split(b'\0') if name}
             need(actual and actual<=only,'领权提交混入非授课权文件')
 
 
@@ -319,7 +376,8 @@ def bind_event(value,event):
     if isinstance(value,dict):
         if set(value)=={'fromTestEvent'}:
             field=value['fromTestEvent']
-            need(event and field in ('id','atUTC','sha256','environment'),'缺这次实际登记的测试输入')
+            need(event and field in ('id','atUTC','sha256','environment','text') and field in event,
+                 '缺这次实际登记的测试输入')
             return event[field]
         return {k:bind_event(v,event) for k,v in value.items()}
     return value
