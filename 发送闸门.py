@@ -315,13 +315,18 @@ def in_original(fragment, originals):
     return bool(c) and any(c in o for o in originals)
 
 
+def mask_student_quotes(text, answer_text):
+    if not answer_text:
+        return text
+    return re.sub(r'〈([^〈〉\n]+)〉',
+                  lambda m: '〈' + '答' * len(m[1]) + '〉' if m[1] in answer_text else m[0], text)
+
+
 def check_generic(text, R, originals=(), slots=(), answer_text=''):
     """F01—F10、F13、F14。originals：本消息可豁免的原题原句（已规范化）；slots：槽位原文（提交号、端名、确认码）。"""
     hits = []
     full_text = text
-    if answer_text:
-        text = re.sub(r'〈([^〈〉\n]+)〉',
-                      lambda m: '〈' + '答' * len(m[1]) + '〉' if m[1] in answer_text else m[0], text)
+    text = mask_student_quotes(text, answer_text)
     p = prose(text)
     for s in slots:
         p = p.replace(s, ' ' * len(s))
@@ -381,6 +386,19 @@ def check_generic(text, R, originals=(), slots=(), answer_text=''):
     for m in HEAD.finditer(text):
         if m.group(2).strip().startswith('为什么'):
             hits.append(hit('F14', '标题不用“为什么……”', m.group(0)[:30]))
+    return hits
+
+
+def check_formula_language(text, R, originals=(), answer_text=''):
+    """定位 KaTeX 实际输出的文字节点，沿用核实的原题和学生原答豁免。"""
+    masked = mask_student_quotes(text, answer_text)
+    hits = []
+    for start, end, rendered in _RENDERED_MATH_TEXT.get(text, ()):
+        if masked[start:end] != text[start:end] or (originals and in_original(text[start:end], originals)):
+            continue
+        for word in re.findall(r'[A-Za-z]+', unicodedata.normalize('NFKC', rendered)):
+            if len(word) > 1 and word not in R['英文白名单']:
+                hits.append(hit('F09', '公式文字含英文：' + word, excerpt(text, start)))
     return hits
 
 
@@ -899,6 +917,22 @@ def measure_widths(items):
 
 _FULL_WIDTH = {}
 _RENDERED_CODE = set()
+_RENDERED_MATH_TEXT = {}
+MATH_TEXT_READBACK = """() => {
+    const separate = new Set(['mfrac', 'msub', 'msup', 'msubsup', 'munder', 'mover',
+                              'munderover', 'mtable', 'mtr', 'mtd']);
+    const symbols = new Set(['mi', 'mn', 'mo', 'mspace', 'annotation', 'annotation-xml']);
+    function text(node) {
+        if (node.localName === 'mtext') return node.textContent;
+        if (symbols.has(node.localName)) return ' ';
+        return [...node.children].map(text).join(separate.has(node.localName) ? ' ' : '');
+    }
+    return [...document.querySelectorAll('article')].map(article =>
+        [...article.querySelectorAll('[data-eq]')].map(equation => {
+            const math = equation.querySelector('math');
+            return math ? text(math) : '';
+        }));
+}"""
 
 
 def layout_articles(bodies, image_url=None):
@@ -952,6 +986,7 @@ def measure_bodies(texts):
     articles,equations=layout_articles(bodies)
     document=layout.layout_page(articles,equations,katex_dir())
     computed = {body:{} for body in bodies}
+    math_text = {}
     try:
         with sync_playwright() as engine:
             browser = engine.chromium.launch(executable_path=browser_path,args=['--no-sandbox'])
@@ -963,12 +998,18 @@ def measure_bodies(texts):
                     rows=page.evaluate('window.layoutReady')
                     for body,row in zip(bodies,rows,strict=True):
                         computed[body][str(width)]=row
+                    if width == WIDTHS[0] and equations:
+                        for body, row in zip(bodies, page.evaluate(MATH_TEXT_READBACK), strict=True):
+                            spans = [(a, b) for kind, a, b, _ in segments(body) if kind in ('inline', 'display')]
+                            math_text[body] = [(a, b, value) for (a, b), value in zip(spans, row, strict=True)
+                                               if value.strip()]
                     page.close()
             finally:
                 browser.close()
     except BrowserError as exc:
         raise GateError('整稿 Chromium 渲染失败：'+str(exc).splitlines()[0]) from exc
     _FULL_WIDTH.update(computed)
+    _RENDERED_MATH_TEXT.update(math_text)
     for body, article in zip(bodies, articles, strict=True):
         if re.search(r'<(?:pre|code)(?=[\s>])', article):
             _RENDERED_CODE.add(body)
@@ -1559,6 +1600,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
         extra_review = 2 if needs else 0
     whits, wrec = check_width(body, width_cache)
     hits += whits
+    hits += check_formula_language(body, R, originals, answer_text if typ in CHECK_TYPES else '')
     return hits, extra_review, wrec
 
 
@@ -1800,6 +1842,37 @@ def admission_runtime_lock(required):
         recovery.release_process_runtime_lock(handle)
 
 
+def previous_image_context(events, sess, earlier_receipts):
+    previous = next((event for event in reversed(events) if event.get('kind') == 'release'), None)
+    if previous is None or not images(previous['body']):
+        return None, None
+    record = previous['record']
+    day, number = record['day'], record['M']
+    original_session = sess if day == sess['day'] else load_session(day)
+    receipts = earlier_receipts if day == sess['day'] else existing_delivery_receipts(original_session)
+    need(type(number) is int and 1 <= number <= len(receipts)
+         and original_session['releases'][number - 1] == record, '上一条有图放行缺原会话回执')
+    identity = dict(key=previous['key'], messageId=receipts[number - 1]['messageId'],
+                    payloadSHA256=record['投递SHA256'], eventSHA256=evidence.digest(previous))
+    return previous, identity
+
+
+def verified_previous_images(event, identity, readback):
+    valid = isinstance(readback, dict) and readback.get('readOnly') is True and readback.get('identity') == identity
+    need(valid and isinstance(readback.get('displayedAttachments'), list), '宿主缺上一条图片的本次实际读回')
+    manifest = readback['displayedAttachments']
+    positions = list(IMAGE.finditer(event['body']))
+    need(len(manifest) == len(positions) and all(
+        isinstance(row, dict) and set(row) == {'path', 'sha256', 'start', 'end'}
+        and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256'])
+        and (row['path'], row['start'], row['end']) == (image_source_path(pos.group(2)), pos.start(), pos.end())
+        for row, pos in zip(manifest, positions)), '上一条实际显示的图片数量、顺序或原图位不符')
+    record = event['record']
+    wire = dict(text=printable(event['body'], record['day'], record['M']), attachments=manifest)
+    need(evidence.digest(wire) == identity['payloadSHA256'], '上一条图片读回与实际原投递信封不符')
+    return dict(identity=identity, readOnly=True, displayedAttachments=manifest)
+
+
 def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra):
     side = sess['side']
     earlier_receipts = existing_delivery_receipts(sess)
@@ -1807,7 +1880,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
     hold_authority(side)
     need(not backtrace_problems(), '安装锚或提交回溯不通过')
     need(not sess.get('待处置要求'), '课中新要求尚未逐条处置')
-    ledger, head = remote_session(sess, allow_pending=True)
+    ledger, head, events = remote_session(sess, allow_pending=True, include_events=True)
     journal = ledger.git_dir / '831-gate-pending.json'
     intent = dict(day=sess['day'], side=side, draft=draft_rel, draftSHA256=draft_sha, bodySHA256=sha_text(body),
                   stage=stage, type=typ, source=source, extra=extra)
@@ -1843,18 +1916,26 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         m = len(sess['releases']) + 1
         wire = dict(text=printable(body, sess['day'], m), attachments=attachment_manifest(body))
         display_hits, _ = check_width(wire['text'])
+        if typ == '接手报告' and source == '原简报':
+            display_hits += check_formula_language(wire['text'], R)
         need(not display_hits, '；'.join(h['code'] + '：' + h['msg'] for h in display_hits))
         if '准入取文' in extra:
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
         key = 'release:%d:%d' % (sess['day'], m)
         request = dict(key=key, wire=wire, intent=intent, state=pre, approvedHead=git('rev-parse','HEAD').strip(),
                        pendingRequirements=active_requirements(reqs), previousDelivery=earlier_receipts[-1:])
+        previous_image, image_identity = previous_image_context(events, sess, earlier_receipts)
+        if image_identity is not None:
+            request['previousImageExpectation'] = image_identity
         scope_proof = release_requirement_scope(reqs, typ)
         if scope_proof is not None:
             request['requirementScopeProof'] = scope_proof
         if deadline is not None:
             request['teachingDeadlineUTC'] = deadline
         reservation = native_ok(side, 'reserve-release', request)
+        image_readback = None
+        if image_identity is not None:
+            image_readback = verified_previous_images(previous_image, image_identity, reservation.get('previousImageReadback'))
         if scope_proof is not None:
             scope_sha = evidence.digest(scope_proof)
             need(reservation.get('boundRequirementScopeSHA256') == scope_sha,
@@ -1884,6 +1965,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             record['日结追加核准'] = approval
         if scope_proof is not None:
             record['要求范围核准SHA256'] = scope_sha
+        if image_readback is not None:
+            record['上一条图片读回'] = image_readback
         if deadline is not None:
             record['teachingDeadlineUTC'] = deadline
         record['放行后摘要'] = sha_text(json.dumps(record, ensure_ascii=False, sort_keys=True))
