@@ -83,12 +83,14 @@ class Ledger:
         self.git_dir = Path(_git(root, 'rev-parse', '--absolute-git-dir').decode().strip())
         self.anchor = self.git_dir / '831-gate-remote-head.json'
 
-    def read(self):
+    def read(self, *, check_events=None, remember=True):
         response = _git(self.root, 'ls-remote', '--refs', 'origin', BRANCH).decode().splitlines()
         require(len(response) <= 1, '放行日志分支应只有一个头')
         expected = json.loads(self.anchor.read_bytes()) if self.anchor.exists() else None
         if not response:
             require(not expected, '远端放行日志已消失')
+            if check_events is not None:
+                check_events([])
             return None, []
         head, reference = response[0].split('\t')
         require(reference == BRANCH, '远端放行日志名称不符')
@@ -111,7 +113,10 @@ class Ledger:
             self.validate(event, keys, counts)
             events.append(event)
             previous = oid
-        store(self.anchor, head)
+        if check_events is not None:
+            check_events(events)
+        if remember:
+            store(self.anchor, head)
         return head, events
 
     @staticmethod

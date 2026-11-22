@@ -484,6 +484,15 @@ def check_answer_sheet(text, R):
     return hits
 
 
+_PURE_CORRECTION_ACTION = re.compile(
+    r'^(?:(?:算出|求出|计算)(?:分子|分母|差值|数值|斜率)'
+    r'|(?:画|作|添加)(?:一条)?辅助线'
+    r'|联立(?:方程|等式)|(?:照此|据此|按此)化简'
+    r'|令.+?(?:为|等于).+|查(?:图|表)(?:确定|求出)'
+    r'|(?:平方|开方|通分)(?:后|再)|把.+?(?:挪|移|换成))'
+)
+
+
 def check_pure_verdict(body, answer_text, R):
     """F20。"""
     hits = []
@@ -515,8 +524,10 @@ def check_pure_verdict(body, answer_text, R):
                 rest = tt[2:].strip().rstrip('。').rstrip()
                 if not any(char.isalnum() for char in rest):
                     hits.append(hit('F20', '“应为……”须写出更正内容', tail))
-                if len(rest) > 10:
+                elif len(rest) > 10:
                     hits.append(hit('F20', '“应为……”超过10字', tail))
+                elif _PURE_CORRECTION_ACTION.match(unicodedata.normalize('NFKC', rest)):
+                    hits.append(hit('F20', '“应为……”含做法，须走经审查的核答反馈', tail))
             elif tt not in (answer_text or ''):
                 hits.append(hit('F20', '冒号后只能接空、学生原话或“应为……”', tail[:20]))
     teacher_text = '\n'.join(teacher_lines)
@@ -1063,9 +1074,16 @@ def session_path(day):
     return SESS / ('第%02d天.json' % day)
 
 
+def checked_session_day(session, day):
+    need(isinstance(session, dict) and type(session.get('day')) is int and session['day'] == day,
+         '会话的课程日号与应核日期不符：第%d天' % day)
+    return session
+
+
 def load_session(day):
-    return load_json(session_path(day), default={'day': day, 'segments': [], 'releases': [], 'receipts': [],
-                                                  'state': 'none'})
+    session = load_json(session_path(day), default={'day': day, 'segments': [], 'releases': [], 'receipts': [],
+                                                    'state': 'none'})
+    return checked_session_day(session, day)
 
 
 def save_session(s):
@@ -1075,7 +1093,10 @@ def save_session(s):
 def current_session():
     files = sorted(SESS.glob('第*天.json'))
     need(files, '还没有会话：先运行“开课”')
-    s = load_json(files[-1])
+    path = files[-1]
+    day = re.fullmatch(r'第([0-9]+)天\.json', path.name)
+    need(day and session_path(int(day[1])) == path, '会话文件须按课程日号命名')
+    s = load_session(int(day[1]))
     need(s.get('state') in ('open', '日结中', '待换日'), '当前没有打开的会话：先运行“开课”')
     return s
 
@@ -1519,26 +1540,39 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
 def overlap_with_admitted(body, texts, allowed=()):
     """F25：10字切片与封存、准入正文的重合比例（扣除允许的引文）。"""
     b = norm_space(body)
+    pool_texts = [norm_space(text) for text in texts]
+    if b and b in pool_texts:
+        return 1.0
     for a in allowed:
         b = b.replace(norm_space(a), '')
     if len(b) < 20:
         return 0.0
     grams = {b[i:i + 10] for i in range(0, len(b) - 9)}
     pool = set()
-    for t in texts:
-        t = norm_space(t)
+    for t in pool_texts:
         pool.update(t[i:i + 10] for i in range(0, len(t) - 9))
     return len(grams & pool) / max(1, len(grams))
 
 
-def day_admitted_texts(reg, day):
+def day_admitted_texts(reg, day, *, questions_only=False):
     out = []
     cache = {}
     stage_ids = {s['stageId'] for s in day_stages(reg, day)}
     for m in reg['materials']:
-        if m.get('stageId') in stage_ids:
-            fs, _ = material_fields(m, cache)
-            out += [f['text'] for f in fs]
+        kind = m.get('contentType')
+        if m.get('stageId') not in stage_ids or (questions_only and kind not in ('netQuestion', 'teaching')):
+            continue
+        fs, _ = material_fields(m, cache)
+        if not questions_only:
+            out.extend(f['text'] for f in fs)
+            continue
+        for f in fs:
+            if f['channel'] != 'primary':
+                continue
+            if kind == 'netQuestion':
+                out.append(f['text'])
+            else:
+                out.extend(text for role, text in review_sections(f['text']) if role in ('题目', '接手'))
     return out
 
 
@@ -1550,16 +1584,19 @@ def required_reviews(typ, extra_review, sealed):
 
 def remote_session(sess, allow_pending=False, include_events=False):
     ledger = evidence.Ledger(ROOT)
-    head, events = ledger.read()
-    prior=[e['record'] for e in events if e.get('kind')=='release' and e['record']['day']<sess['day']]
-    saved=[r for day in prior_saved_sessions(sess['day']) for r in day['releases']]
-    need(prior==saved,'此前课程日已保存的放行与远端证据不符')
-    records = [e['record'] for e in events if e.get('kind') == 'release' and e['record']['day'] == sess['day']]
-    existing = sess.get('releases', [])
-    sidecar = ledger.git_dir / '831-gate-pending.json'
-    pending = load_json(sidecar) if allow_pending and sidecar.exists() else {}
-    allowed = existing + ([pending['event']['record']] if pending and pending['event']['record'] not in existing else [])
-    need(records == existing or records == allowed, '远端放行日志与本端会话不符，先恢复未完成投递或接管核回')
+
+    def check_session(events):
+        prior=[e['record'] for e in events if e.get('kind')=='release' and e['record']['day']<sess['day']]
+        saved=[r for day in prior_saved_sessions(sess['day']) for r in day['releases']]
+        need(prior==saved,'此前课程日已保存的放行与远端证据不符')
+        records = [e['record'] for e in events if e.get('kind') == 'release' and e['record']['day'] == sess['day']]
+        existing = sess.get('releases', [])
+        sidecar = ledger.git_dir / '831-gate-pending.json'
+        pending = load_json(sidecar) if allow_pending and sidecar.exists() else {}
+        allowed = existing + ([pending['event']['record']] if pending and pending['event']['record'] not in existing else [])
+        need(records == existing or records == allowed, '远端放行日志与本端会话不符，先恢复未完成投递或接管核回')
+
+    head, events = ledger.read(check_events=check_session)
     return (ledger, head, events) if include_events else (ledger, head)
 
 
@@ -1582,7 +1619,8 @@ def verify_capability(side):
     doc = load_json(path)
     need(doc.get('side') == side and doc.get('attestationId') and doc.get('version') == rules_version(), '能力记录与当前端或规则不符')
     ledger = evidence.Ledger(ROOT)
-    _,rows = ledger.read()
+    # 能力只核自己的探针，不能先于会话内容核对记住日志头。
+    _,rows = ledger.read(remember=False)
     need(any(e.get('key') == doc.get('logKey') and e.get('side') == side and e.get('attestationId') == doc.get('attestationId') for e in rows),'本端能力的远端日志探针未核回')
     native_ok(side, 'verify-capability', doc)
     return doc
@@ -1875,12 +1913,22 @@ def cmd_check(a):
     if h.get('倒退原话') and h.get('倒退原话') not in (a.student_prev or ''):
         hits.append(hit('F21', '倒退原话须是学生上条消息的原话'))
     hits += rhythm_check(sess, typ, a.student_prev)
-    allowed = [answer_text] + [q for q in h.get('原题引文', '').split('｜') if q]
     source = h.get('来源', '')
     if source.startswith('材料'):
         hits.append(hit('F25', '已审材料必须经双审封存后使用取命令'))
-    elif overlap_with_admitted(body, day_admitted_texts(reg, sess['day']), allowed) > R['重合上限']:
-        hits.append(hit('F25', '与封存或准入正文高度重合：封存成品须用“取”；失效材料须重新双审封存'))
+    else:
+        day = sess['day']
+        seal = head_json('发送闸门/备课/第%02d天/封存清单.json' % day, default={})
+        fingerprint = sha_text(body)
+        if any(it.get('正文SHA256') == fingerprint for it in seal.get('items', [])):
+            hits.append(hit('F25', '正文与已封存成品一致，须使用“取”'))
+        quoted = [q for q in h.get('原题引文', '').split('｜') if q]
+        if quoted:
+            questions = day_admitted_texts(reg, day, questions_only=True)
+            if not all(q in body and any(q in question for question in questions) for q in quoted):
+                hits.append(hit('F25', '原题引文须逐字出现在正文和当日登记题面中'))
+        if overlap_with_admitted(body, day_admitted_texts(reg, day), [answer_text] + quoted) > R['重合上限']:
+            hits.append(hit('F25', '与封存或准入正文高度重合：封存成品须用“取”；失效材料须重新双审封存'))
     instructions = ''
     if typ == '收口' and sess['state'] == '日结中':
         analysis = daily_report_analysis(sess['day'])
@@ -2335,8 +2383,7 @@ def prior_saved_sessions(day):
     for number in range(1,day):
         saved=head_json(rel(session_path(number)))
         if saved is not None:
-            need(saved.get('day')==number,'既往放行会话的课程日不符')
-            yield saved
+            yield checked_session_day(saved, number)
 
 
 def submission_timeline(sess):
@@ -3212,6 +3259,7 @@ def validate_review(rv, packet, side_expected):
     if set(ans) != set(items):
         p.append('逐项须恰好回答全部审查问题')
     quotes = []
+    terminal_punctuation = '。！？；，、.!?;,'
     for qid, x in items.items():
         a = ans.get(qid) or {}
         v = a.get('判')
@@ -3229,7 +3277,7 @@ def validate_review(rv, packet, side_expected):
         q = a.get('引用', '')
         if not any(clause_aligned(q, part) for part in review_anchor(packet, x)):
             p.append(qid + '：引用须是锚节“' + x['锚节'] + '”内按句或分句截取的正文原文')
-        quotes.append(norm_space(q))
+        quotes.append(norm_space(q).rstrip(terminal_punctuation))
     if len(set(quotes)) < len(quotes):
         p.append('同一引用用于多项')
     pts = {x['id']: x for x in packet['逐处']}
@@ -3246,9 +3294,10 @@ def validate_review(rv, packet, side_expected):
         if not any(t in basis for t in x['tokens']):
             p.append(pid + '：依据须含这一处原文的具体内容')
         nb = norm_space(basis)
-        if len(nb) < 8 or nb in seen:
+        distinct_basis = nb.rstrip(terminal_punctuation)
+        if len(nb) < 8 or distinct_basis in seen:
             p.append(pid + '：依据过短或与其他处相同')
-        seen.add(nb)
+        seen.add(distinct_basis)
     # 归档审查包与审单可以彼此一致，仍须独立核对当时使用的有序池前缀。
     length = packet.get('考核池长度')
     rows = load_json(ADD / '考核池.json')['items']
@@ -4193,11 +4242,20 @@ def regression_results():
     reg = registry()
     res = []
     suite = load_json(ADD / '回归样例.json', default={'items': []})['items']
+    refinements = {q['id']: q for q in load_json(ADD / '审查项细化.json', default={'items': []})['items']}
     premeasure(parse_draft(s['草稿'])[1] for s in suite)
     for s in suite:
         h, body = parse_draft(s['草稿'])
         typ = h.get('类型', '讲解')
         exp = s['期望']
+        if s.get('日') is not None:
+            target = exp.split()[-1] if exp.startswith('审查必问 ') else s.get('审查落点')
+            question = refinements.get(target, {})
+            types = question.get('types', question.get('类型', []))
+            if not (s.get('来源', '').strip() and body.strip() and question.get('q', '').strip()
+                    and any(kind in SEALED_TYPES + ONSPOT_TYPES and kind not in NO_REVIEW for kind in types) and (typ in NO_REVIEW or typ in types)):
+                res.append((s['id'], exp, '当日漏网样例须绑定原文、来源及适用的具体审查项细化', False))
+                continue
         if exp.startswith(('审查必问','待程序化')):
             pending = exp.startswith('待程序化')
             q = s.get('审查落点') if pending else exp.split()[-1]
@@ -4721,7 +4779,8 @@ def backtrace_problems():
 
 
 def head_session(day):
-    return head_json(rel(session_path(day)), default={'releases': [], 'segments': []})
+    session = head_json(rel(session_path(day)), default={'day': day, 'releases': [], 'segments': []})
+    return checked_session_day(session, day)
 
 
 def reconcile(write_receipt, planned_files):
@@ -4769,6 +4828,7 @@ def reconcile(write_receipt, planned_files):
     rt = runtime()
     rt_head = head_json(RUNTIME, default={})
     day = rt.get('day')
+    need(type(day) is int and day >= 1, '运行账缺少有效课程日')
     sess = load_session(day)
     try:
         remote_session(sess)
@@ -4787,10 +4847,16 @@ def reconcile(write_receipt, planned_files):
             probs.append('有课堂变化（%s），却没有第%d天会话' % (class_changed[0], day))
         elif not new_rel:
             probs.append('有课堂变化（%s），自上次保存以来却没有任何放行' % class_changed[0])
-    for r in sess['releases']:
+    changed_set = set(changed)
+    previous_releases = []
+    for previous in prior_saved_sessions(day):
+        if load_session(previous['day'])['releases'] != previous['releases']:
+            probs.append('第%d天已保存的放行记录被改动或删减' % previous['day'])
+        previous_releases.extend(r for r in previous['releases'] if r['草稿'] in changed_set)
+    for r in previous_releases + sess['releases']:
         f = ROOT / r['草稿']
         if not f.is_file() or sha_file(f) != r['草稿SHA256']:
-            probs.append('第%d条放行核不回留档草稿：%s' % (r['M'], r['草稿']))
+            probs.append('第%d天第%d条放行核不回留档草稿：%s' % (r['day'], r['M'], r['草稿']))
         elif r in new_rel and r['草稿'] not in planned_files and changed_vs_head([r['草稿']]):
             probs.append('第%d条放行的草稿未列入保存：%s' % (r['M'], r['草稿']))
     log = local_log()
@@ -5590,6 +5656,12 @@ def daily_facts(sess, rt, reg, rec, wait):
     return facts
 
 
+def daily_miss_lines(day):
+    samples = load_json(ADD / '回归样例.json', default={'items': []})['items']
+    return ['- %s｜%s｜%s' % (m['id'], m['期望'], m.get('来源', ''))
+            for m in samples if m.get('日') == day] or ['- 无']
+
+
 def cmd_daily(a):
     """生成日报：放行、审查、漏网问题、交接节（事实自动生成）。"""
     sess = current_session() if a.day is None else load_session(a.day)
@@ -5605,9 +5677,7 @@ def cmd_daily(a):
         if r.get('学生上条'):
             lines.append('  学生上条：' + r['学生上条'][:120])
     lines += ['', '## 漏网问题', '']
-    misses = load_json(ADD / '回归样例.json', default={'items': []})['items']
-    today = [m for m in misses if m.get('日') == sess['day']]
-    lines += ['- %s｜%s｜%s' % (m['id'], m['期望'], m.get('来源', '')) for m in today] or ['- 无']
+    lines += daily_miss_lines(sess['day'])
     wait = waiting_submissions(sess,rt)
     lines += ['', '## 交接（事实部分由闸门生成）', '', *daily_facts(sess, rt, reg, rec, wait), '']
     out = REPORT / ('第%02d天.md' % sess['day'])
@@ -5651,6 +5721,9 @@ def dayend_check(stop, planned):
         marker = '## 交接（事实部分由闸门生成）'
         analysis = DAILY_ANALYSIS_HEADING
         parts = re.split(r'^' + re.escape(marker) + r'$', t, flags=re.MULTILINE)
+        miss_section = re.split(r'^## 漏网问题$', parts[0], flags=re.MULTILINE)
+        if len(miss_section) != 2 or miss_section[-1].strip('\n').splitlines() != daily_miss_lines(day):
+            probs.append('日报漏网问题与当天回归原件不一致，请用“日报”更新后再保存')
         tail = parts[-1].partition('\n' + analysis + '\n')
         expected = daily_facts(sess, rt, registry(), receipt_now(), wait + issues)
         if len(parts) != 2 or not tail[1] or tail[0].strip('\n').splitlines() != expected:
