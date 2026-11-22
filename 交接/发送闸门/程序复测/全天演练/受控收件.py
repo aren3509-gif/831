@@ -27,6 +27,16 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
+
+
+def teaching_deadline(value):
+    need(isinstance(value, str) and value, '教学预约缺有效UTC截止')
+    stamp = datetime.fromisoformat(value)
+    need(stamp.utcoffset() == timezone.utc.utcoffset(stamp), '教学截止须为UTC')
+    return stamp
+
+
 def connection(db,read_only=False):
     return sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) if read_only else sqlite3.connect(db)
 
@@ -36,6 +46,7 @@ def prepare(db):
         con.executescript("""
         CREATE TABLE IF NOT EXISTS reservation(key TEXT PRIMARY KEY, reservation TEXT NOT NULL, wire BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS delivery(key TEXT PRIMARY KEY, identity BLOB NOT NULL, wire BLOB NOT NULL, at TEXT NOT NULL, receipt BLOB);
+        CREATE TABLE IF NOT EXISTS reservation_clock(key TEXT PRIMARY KEY, deadlineUTC TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS media(key TEXT NOT NULL, indexInMessage INTEGER NOT NULL, content BLOB NOT NULL,
                mime TEXT NOT NULL, PRIMARY KEY(key,indexInMessage));
         CREATE TABLE IF NOT EXISTS student(id TEXT PRIMARY KEY, at TEXT NOT NULL, body BLOB NOT NULL);
@@ -148,21 +159,39 @@ class Service:
     def reserve(self,p):
         need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
              p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'预约前实际Git或运行账不匹配')
+        kind = p['intent']['type']
+        need(isinstance(kind, str) and kind, '预约缺消息类型')
+        deadline = p.get('teachingDeadlineUTC')
+        if kind in CLOCK_EXEMPT_TYPES:
+            need('teachingDeadlineUTC' not in p, '非教学消息不得绑定教学截止')
+        else:
+            teaching_deadline(deadline)
         proof=self.provider_call('reserve-release',p)
+        if deadline is not None:
+            need(proof.get('teachingDeadlineUTC') == deadline, '独立输入服务未核准原时钟截止')
         wire=encoded(p['wire'])
         need(proof.get('verified') is True and proof.get('payloadSHA256')==sha(wire) and proof.get('reservationId'),
              '上下文依据未核准完全一致的预约载荷')
         with closing(connection(self.db)) as con,con:
+            con.execute('BEGIN IMMEDIATE')
             prior=con.execute('SELECT reservation,wire FROM reservation WHERE key=?',(p['key'],)).fetchone()
+            saved=con.execute('SELECT deadlineUTC FROM reservation_clock WHERE key=?',(p['key'],)).fetchone()
             wanted=(proof['reservationId'],wire)
             need(prior in (None,wanted),'同一编号预约了不同内容')
-            con.execute('INSERT OR IGNORE INTO reservation VALUES (?,?,?)',(p['key'],*wanted))
+            if prior:
+                need(saved == ((deadline,) if deadline is not None else None), '同一编号预约了不同的教学截止')
+            else:
+                con.execute('INSERT INTO reservation VALUES (?,?,?)',(p['key'],*wanted))
+                if deadline is not None:
+                    con.execute('INSERT INTO reservation_clock VALUES (?,?)',(p['key'],deadline))
         return proof
 
     def deliver(self,p):
         wire,key=p['wire'],p['key']
         raw=encoded(wire)
         with closing(connection(self.db)) as con,con:
+            # 先取得写锁。候队时间必须在首次实际收件前计入。
+            con.execute('BEGIN IMMEDIATE')
             reservation=con.execute('SELECT reservation,wire FROM reservation WHERE key=?',(key,)).fetchone()
             need(reservation==(p['reservation'],raw),'没有原样授权预约')
             head,rows=self.ledger.read()
@@ -170,19 +199,31 @@ class Service:
             event=next((r for r in rows if r['key']==key and r.get('kind')=='release'),None)
             need(event is not None and sha(encoded(event))==p['eventSHA256'],'没有与本次精确绑定的独立读回授权')
             record=event['record']
+            kind = record['类型']
+            deadline = p.get('teachingDeadlineUTC')
+            saved=con.execute('SELECT deadlineUTC FROM reservation_clock WHERE key=?',(key,)).fetchone()
+            if kind in CLOCK_EXEMPT_TYPES:
+                need('teachingDeadlineUTC' not in p and 'teachingDeadlineUTC' not in record and saved is None,
+                     '非教学消息不得绑定教学截止')
+                cutoff = None
+            else:
+                cutoff = teaching_deadline(deadline)
+                need(saved == (deadline,) and record.get('teachingDeadlineUTC') == deadline,
+                     '实际教学截止与独立预约或原日志不同')
             suffix='\n\n✅ 第%d天·第%d条'%(record['day'],record['M'])
             need(wire['text']==event['body']+suffix and record['宿主预留']==p['reservation'] and
                  record['投递SHA256']==sha(raw),'正文、编号、预约或有序图载荷非原字节')
             order=git(self.ledger.root,'rev-list','--reverse',head).splitlines()
             identity=dict(side=self.side,key=key,reservation=p['reservation'],eventSHA256=p['eventSHA256'],
                           payloadSHA256=record['投递SHA256'],releaseCommit=order[rows.index(event)],remoteRef=BRANCH)
-            prior=con.execute('SELECT identity,receipt FROM delivery WHERE key=?',(key,)).fetchone()
+            prior=con.execute('SELECT identity,receipt,at FROM delivery WHERE key=?',(key,)).fetchone()
             if prior:
                 need(prior[0]==encoded(identity),'同一编号已有其他实际投递')
                 if prior[1]:
                     return json.loads(prior[1])
+                accepted = prior[2]
             else:
-                con.execute('INSERT INTO delivery VALUES (?,?,?,?,NULL)',(key,encoded(identity),raw,now()))
+                media = []
                 end=0
                 for i,item in enumerate(wire['attachments']):
                     a,b=item['start'],item['end']
@@ -192,11 +233,21 @@ class Service:
                     binary=path.read_bytes()
                     mime=mimetypes.guess_type(path.name)[0]
                     need(sha(binary)==item['sha256'] and mime and mime.startswith('image/'),'图片字节或格式异常')
-                    con.execute('INSERT INTO media VALUES(?,?,?,?)',(key,i,binary,mime))
+                    media.append((key,i,binary,mime))
+                accepted = now()
+                need(cutoff is None or datetime.fromisoformat(accepted) < cutoff, '教学截止已到，未写入收件')
+                con.execute('INSERT INTO delivery VALUES (?,?,?,?,NULL)',(key,encoded(identity),raw,accepted))
+                con.executemany('INSERT INTO media VALUES(?,?,?,?)',media)
+                if cutoff is not None:
+                    accepted = now()
+                    need(datetime.fromisoformat(accepted) < cutoff, '教学截止已到，收件事务回滚')
+                    con.execute('UPDATE delivery SET at=? WHERE key=?',(accepted,key))
         screen=self.render(key,wire)
         receipt=dict(delivered=True,messageId='test-receiver-'+key,payloadSHA256=sha(raw),noUnapprovedEvents=True,
                      displayedAttachments=wire['attachments'],readbackScreenshotSHA256=sha_file(screen),
                      environment='受控Chromium')
+        if cutoff is not None:
+            receipt.update(teachingDeadlineUTC=deadline,acceptedAtUTC=accepted)
         with closing(connection(self.db)) as con,con:
             con.execute('UPDATE delivery SET receipt=? WHERE key=?',(encoded(receipt),key))
         return receipt

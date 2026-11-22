@@ -3,7 +3,10 @@ import contextlib, importlib.util, io, json, sqlite3, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+from datetime import datetime, timezone
+
 import 核回本地试具 as helpers
+from 仓外占用时钟 import test_clock_receipt
 candidate=Path(sys.argv[1]).resolve()
 results={}
 with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp:
@@ -29,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
         if operation=='reserve-release':
             return dict(reservationId='local-test',payloadSHA256=h(payload['wire']),noUnapprovedEvents=True,
                         studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,
-                        clockVerified=True,requirementsVerified=True)
+                        clockVerified=True,requirementsVerified=True, **test_clock_receipt(payload))
         if operation=='deliver-release':
             counts['deliver']+=1
             head,events=g.evidence.Ledger(sender).read()
@@ -41,7 +44,7 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
             identity=dict(side=side,key=payload['key'],reservation=payload['reservation'],eventSHA256=h(event),
                           payloadSHA256=h(payload['wire']),releaseCommit=commit,remoteRef=g.evidence.BRANCH)
             receipt=dict(delivered=True,messageId='local-message-44',payloadSHA256=h(payload['wire']),
-                         noUnapprovedEvents=True,displayedAttachments=wire['attachments'])
+                         noUnapprovedEvents=True,displayedAttachments=wire['attachments'], **test_clock_receipt(payload, delivery=True))
             with sqlite3.connect(db) as cn:
                 cn.execute('insert into delivery values(?,?,?)',(identity['key'],json.dumps(identity),json.dumps(receipt)))
             raise g.GateError('试验：持久收件后丢回执')
@@ -68,8 +71,10 @@ with tempfile.TemporaryDirectory(prefix='831-receipt-lookup-',dir='/tmp') as tmp
                 g.do_release(g.load_session(1),'讲解','TEST-ADMISSION',body,'fixture.md',g.sha_text(body),'材料 TEST｜字段 1-1',[],{}, {'准入取文':binding})
         except g.GateError as exc: assert '持久收件后丢回执' in str(exc)
         else:raise AssertionError('应丢回执')
-        rt=g.runtime();rt['occupiedClock']['lastObservedAtUTC']='2026-11-22T10:00:00Z'
+        rt = recovery.observe_occupied_time(g.runtime(), datetime.now(timezone.utc).isoformat(),
+                                            '仓外收件后的新观察', 'other', '仓外核回前的当前时刻')
         (sender/g.RUNTIME).write_bytes(helpers.dumps(rt))
+        assert g.sha_file(sender / g.RUNTIME) != binding['files'][g.RUNTIME]
         j=sender/'.git/831-gate-pending.json'
         assert j.is_file()
         def run():

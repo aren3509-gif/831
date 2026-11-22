@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 from copy import deepcopy
+from datetime import datetime, timezone
 import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import html
@@ -20,6 +21,8 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 from unittest.mock import patch
 import zlib
+
+from 仓外占用时钟 import candidate_clock
 
 sys.dont_write_bytecode = True
 BRANCH = 'refs/heads/发送闸门放行日志'
@@ -91,6 +94,10 @@ def receiver_log(checkout, database):
         con.executescript("""
             CREATE TABLE IF NOT EXISTS reservation(
                 release_key TEXT PRIMARY KEY, wire TEXT NOT NULL, reservation_id TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS reservation_clock(
+                release_key TEXT PRIMARY KEY, deadline_utc TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS delivery_clock(
+                release_key TEXT PRIMARY KEY, accepted_utc TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS delivery(
                 message_id INTEGER PRIMARY KEY, release_key TEXT NOT NULL UNIQUE,
                 text BLOB NOT NULL, wire TEXT NOT NULL, head TEXT NOT NULL);
@@ -116,27 +123,47 @@ def receiver_log(checkout, database):
                         result = self.reserve(con, payload)
                     elif self.path == '/test/deliver-release':
                         result = self.deliver(con, payload)
+                    elif self.path == '/test/lookup-release':
+                        result = self.lookup(con, payload)
                     else:
                         raise ValueError('测试操作不存在')
-            except ValueError as exc:
+            except (ValueError, gate.GateError, evidence.EvidenceError, KeyError, OSError, TypeError) as exc:
                 self.send_payload(409, {'error': str(exc)})
             else:
                 self.send_payload(200, result)
 
         def reserve(self, con, payload):
             key, wire = payload['key'], payload['wire']
+            con.execute('BEGIN IMMEDIATE')
             wire_json = dumps(wire).decode()
+            kind = payload['intent']['type']
+            deadline = payload.get('teachingDeadlineUTC')
+            if kind in ('事务', '收口', '接手报告'):
+                if 'teachingDeadlineUTC' in payload:
+                    raise ValueError('事务或收口不得绑定教学截止')
+            else:
+                if not isinstance(deadline, str) or payload['state']['runtimeSHA256'] != sha((checkout / RUNTIME).read_bytes()):
+                    raise ValueError('教学预约缺与受控原账绑定的截止')
+                if gate.teaching_deadline(gate.runtime(), gate.runtime()['day'], kind, 'GPT') != deadline:
+                    raise ValueError('教学截止与受控原时钟不同')
             reservation_id = 'TEST-' + sha(dumps(payload))
             prior = con.execute('SELECT * FROM reservation WHERE release_key=?', (key,)).fetchone()
             if prior is not None and (prior['wire'], prior['reservation_id']) != (wire_json, reservation_id):
                 raise ValueError('同编号预约了不同载荷')
-            con.execute('INSERT OR IGNORE INTO reservation VALUES (?, ?, ?)', (key, wire_json, reservation_id))
-            return dict(reservationId=reservation_id, payloadSHA256=sha(dumps(wire)),
-                        noUnapprovedEvents=True, studentContextVerified=True, previousImagesVerified=True,
-                        currentStageVerified=True, clockVerified=True, requirementsVerified=True)
+            if prior is None:
+                con.execute('INSERT INTO reservation VALUES (?, ?, ?)', (key, wire_json, reservation_id))
+                if deadline is not None:
+                    con.execute('INSERT INTO reservation_clock VALUES (?, ?)', (key, deadline))
+            result = dict(reservationId=reservation_id, payloadSHA256=sha(dumps(wire)),
+                          noUnapprovedEvents=True, studentContextVerified=True, previousImagesVerified=True,
+                          currentStageVerified=True, clockVerified=True, requirementsVerified=True)
+            if deadline is not None:
+                result['teachingDeadlineUTC'] = deadline
+            return result
 
         def deliver(self, con, payload):
             key, wire = payload['key'], payload['wire']
+            con.execute('BEGIN IMMEDIATE')
             prior = con.execute('SELECT * FROM reservation WHERE release_key=?', (key,)).fetchone()
             if prior is None or prior['reservation_id'] != payload['reservation']:
                 raise ValueError('未找到本编号的有效预约')
@@ -157,11 +184,58 @@ def receiver_log(checkout, database):
                 raise ValueError('授权未绑定预约载荷')
             if gate.attachment_manifest(event['body']) != attachments:
                 raise ValueError('有序附件、图位或文件摘要不符')
-            con.execute('INSERT OR IGNORE INTO delivery(release_key,text,wire,head) VALUES (?, ?, ?, ?)',
-                        (key, wire['text'].encode(), dumps(wire).decode(), head))
+            saved = con.execute('SELECT deadline_utc FROM reservation_clock WHERE release_key=?', (key,)).fetchone()
+            deadline = payload.get('teachingDeadlineUTC')
+            if record['类型'] in ('事务', '收口', '接手报告'):
+                if saved is not None or 'teachingDeadlineUTC' in payload or 'teachingDeadlineUTC' in record:
+                    raise ValueError('事务或收口不得绑定教学截止')
+                cutoff = None
+            else:
+                if saved is None or saved['deadline_utc'] != deadline or record.get('teachingDeadlineUTC') != deadline:
+                    raise ValueError('教学投递截止与预约或原日志不同')
+                cutoff = datetime.fromisoformat(deadline)
             row = con.execute('SELECT * FROM delivery WHERE release_key=?', (key,)).fetchone()
-            return dict(delivered=True, messageId=row['message_id'], payloadSHA256=sha(dumps(wire)),
-                        noUnapprovedEvents=True, displayedAttachments=attachments)
+            if row is None:
+                if cutoff is not None and datetime.now(timezone.utc) >= cutoff:
+                    raise ValueError('教学截止已到，未写入收件')
+                con.execute('INSERT INTO delivery(release_key,text,wire,head) VALUES (?, ?, ?, ?)',
+                            (key, wire['text'].encode(), dumps(wire).decode(), head))
+                if cutoff is not None:
+                    accepted = datetime.now(timezone.utc)
+                    if accepted >= cutoff:
+                        raise ValueError('教学截止已到，收件事务回滚')
+                    con.execute('INSERT INTO delivery_clock VALUES (?, ?)', (key, accepted.isoformat()))
+                row = con.execute('SELECT * FROM delivery WHERE release_key=?', (key,)).fetchone()
+            return self.delivery_receipt(con, row)
+
+        def delivery_receipt(self, con, row):
+            key = row['release_key']
+            wire = json.loads(row['wire'])
+            receipt = dict(delivered=True, messageId=row['message_id'], payloadSHA256=sha(dumps(wire)),
+                           noUnapprovedEvents=True, displayedAttachments=wire['attachments'])
+            clock = con.execute('SELECT deadline_utc,accepted_utc FROM reservation_clock '
+                                'JOIN delivery_clock USING(release_key) WHERE release_key=?', (key,)).fetchone()
+            if clock is not None:
+                receipt.update(teachingDeadlineUTC=clock['deadline_utc'], acceptedAtUTC=clock['accepted_utc'])
+            return receipt
+
+        def lookup(self, con, payload):
+            key = payload['key']
+            row = con.execute('SELECT * FROM delivery WHERE release_key=?', (key,)).fetchone()
+            if row is None:
+                return dict(verified=True, readOnly=True, status='unknown')
+            head, events = ledger.read(remember=False)
+            event = next((event for event in events if event['key'] == key), None)
+            if event is None:
+                raise ValueError('原投递未在独立日志读回')
+            commits = git(checkout, 'rev-list', '--reverse', head).splitlines()
+            record = event['record']
+            identity = dict(side='GPT', key=key, reservation=record['宿主预留'], eventSHA256=sha(dumps(event)),
+                            payloadSHA256=record['投递SHA256'], releaseCommit=commits[events.index(event)], remoteRef=BRANCH)
+            if dumps(payload) != dumps(identity):
+                raise ValueError('只读查询与原授权身份不同')
+            return dict(verified=True, readOnly=True, status='delivered',
+                        identity=identity, receipt=self.delivery_receipt(con, row))
 
         def do_GET(self):
             if self.path.startswith('/test/attachment/'):
@@ -283,13 +357,14 @@ def main(candidate):
     git(fixture, 'config', 'user.name', '831 Local Transport Test')
     git(fixture, 'config', 'user.email', 'transport-test@example.invalid')
     git(fixture, 'config', 'commit.gpgsign', 'false')
+    original_clock_modules = tuple(path.relative_to(candidate).as_posix()
+                                   for path in sorted((candidate / '方案/课堂执行').glob('*.py')))
     sources = {name: sha(put(fixture, name, (candidate / name).read_bytes()).read_bytes())
-               for name in (*FILES, '发送闸门/规则.json')}
+               for name in dict.fromkeys((*FILES, '发送闸门/规则.json', *original_clock_modules))}
     put(fixture, 'images/a.png', png(64, 36, (43, 103, 151)))
     put(fixture, 'images/b.png', png(42, 62, (230, 154, 68)))
     put(fixture, DRAFT, BODY.encode())
-    put(fixture, RUNTIME, dumps(dict(day=TEST_DAY, currentStageId=TEST_STAGE,
-                                   occupiedClock=dict(day=TEST_DAY, occupiedMinutes=3))))
+    put(fixture, RUNTIME, dumps(candidate_clock(candidate, TEST_DAY, 3, currentStageId=TEST_STAGE)))
     put(fixture, '方案/课堂执行/已审课堂活动登记R5.json', dumps({}))
     test_token = 'only-this-local-transport-fixture'
     put(fixture, '授课权.json', dumps({'holder': 'GPT', 'sessionHash': sha(test_token.encode())}))
@@ -352,7 +427,7 @@ def main(candidate):
             return result
 
         def release(body, session):
-            return gate.do_release(session, '事务', TEST_STAGE, body, DRAFT, sha(body.encode()), '', [], {}, {})
+            return gate.do_release(session, '讲解', TEST_STAGE, body, DRAFT, sha(body.encode()), '', [], {}, {})
 
         with patch.multiple(gate, native_ok=adapter, verify_capability=lambda side: None,
                             backtrace_problems=lambda: [], receipt_now=lambda: {},
@@ -391,6 +466,14 @@ def main(candidate):
             same = deepcopy(delivery_requests[-1])
             same_result = post(address, 'deliver-release', same)
             check(same_result[0] == 200 and same_result[1]['messageId'] == status['原样重试幂等']['messageId'], same_result)
+            receipt = same_result[1]
+            check(receipt['teachingDeadlineUTC'] == same['teachingDeadlineUTC'] and
+                  datetime.fromisoformat(receipt['acceptedAtUTC']) < datetime.fromisoformat(receipt['teachingDeadlineUTC']), receipt)
+            identity = {name: same[name] for name in ('key', 'reservation', 'eventSHA256', 'releaseCommit', 'remoteRef')}
+            identity.update(side='GPT', payloadSHA256=receipt['payloadSHA256'])
+            lookup_code, lookup = post(address, 'lookup-release', identity)
+            check(lookup_code == 200 and lookup['readOnly'] and lookup['receipt'] == receipt, lookup)
+            status['教学截止入库与只读同刻'] = {name: receipt[name] for name in ('acceptedAtUTC', 'teachingDeadlineUTC')}
             same['wire']['attachments'].reverse()
             code, reply = post(address, 'deliver-release', same)
             check(code == 409 and '预约原样不同' in reply['error'], reply)

@@ -39,7 +39,9 @@ class ReviewReached(Exception):
 
 def input_provider(op,value):
     if op=='reserve-release':
-        return dict(verified=True,reservationId='isolated-'+value['key'],payloadSHA256=sha(encoded(value['wire'])))
+        deadline = g.teaching_deadline(g.runtime(), 1, value['intent']['type'], 'GPT')
+        return dict(verified=True,reservationId='isolated-'+value['key'],payloadSHA256=sha(encoded(value['wire'])),
+                    teachingDeadlineUTC=deadline)
     assert op=='read-student-submission' and value==location
     original=dict(messageId=location['studentMessageId'],text=text,attachmentRefs=[])
     review=dict(intent='draft',purpose='reading-check',sourceMessageId=location['studentMessageId'],
@@ -61,10 +63,11 @@ def send_question(source):
     body=g.project_source(source['source'],registry,1)[0]
     wire=dict(text=g.printable(body,1,num),attachments=g.attachment_manifest(body))
     key='release:1:'+str(num)
+    deadline = g.teaching_deadline(g.runtime(), 1, source['kind'], 'GPT')
     reservation=svc.reserve(dict(approvedHead=git(root,'rev-parse','HEAD'),state=dict(runtimeSHA256=sha_file(rt_path)),
-                                 key=key,wire=wire))
+                                 key=key,wire=wire,intent=dict(type=source['kind']),teachingDeadlineUTC=deadline))
     record=dict(M=num,day=1,类型=source['kind'],阶段=source['stage'],来源=source['source'],正文SHA256=sha(body.encode()),
-                投递SHA256=sha(encoded(wire)),宿主预留=reservation['reservationId'])
+                投递SHA256=sha(encoded(wire)),宿主预留=reservation['reservationId'],teachingDeadlineUTC=deadline)
     event=dict(schema=1,kind='release',key=key,body=body,record=record)
     current,rows=ledger.read()
     previous=next((i for i,r in enumerate(rows) if r['key']==key),None)
@@ -76,7 +79,7 @@ def send_question(source):
     ledger.append(event,parent)
     head=ledger.read()[0]
     ack=svc.deliver(dict(key=key,wire=wire,reservation=reservation['reservationId'],remoteHead=head,
-                         remoteRef=BRANCH,eventSHA256=sha(encoded(event))))
+                         remoteRef=BRANCH,eventSHA256=sha(encoded(event)),teachingDeadlineUTC=deadline))
     session['releases'].append(record)
     session['投递回执'].append(ack)
     return dict(key=key,messageId=ack['messageId'],payloadSHA256=record['投递SHA256'])

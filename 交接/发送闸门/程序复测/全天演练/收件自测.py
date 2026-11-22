@@ -53,7 +53,7 @@ for name in ('first.png','two.png'):
 wire=dict(text=text+'\n\n✅ 第1天·第1条',attachments=attach)
 key='release:1:1'
 wire_hash=sha(encoded(wire))
-reserve=dict(approvedHead=git(root,'rev-parse','HEAD'),state=dict(runtimeSHA256=sha_file(rt)),key=key,wire=wire)
+reserve=dict(approvedHead=git(root,'rev-parse','HEAD'),state=dict(runtimeSHA256=sha_file(rt)),key=key,wire=wire,intent=dict(type='事务'))
 delivery=dict(key=key,reservation='only-local-transport-unit',remoteRef=BRANCH,wire=wire)
 def rejects(call,word):
     try: call()
@@ -68,7 +68,7 @@ assert svc.find_student(dict(words='[测试]这里是实际进入测试收件数
 with patch.object(svc,'provider_call',return_value=dict(verified=True,payloadSHA256=wire_hash,reservationId=delivery['reservation'])):
     svc.reserve(reserve)
 rejects(lambda:svc.deliver(dict(delivery,remoteHead=None,eventSHA256='0'*64)),'独立读回授权')
-record=dict(day=1,M=1,正文SHA256=sha(text.encode()),投递SHA256=wire_hash,宿主预留=delivery['reservation'])
+record=dict(day=1,M=1,类型='事务',正文SHA256=sha(text.encode()),投递SHA256=wire_hash,宿主预留=delivery['reservation'])
 event=dict(kind='release',schema=1,key=key,body=text,record=record)
 writer=svc.e.Ledger(root)
 head=writer.append(event,None)

@@ -4,6 +4,8 @@ import hashlib, importlib.util, json, os, struct, subprocess, zlib
 
 from pathlib import Path
 
+from 仓外占用时钟 import candidate_clock
+
 for key in list(os.environ):
     if key.startswith('GIT_'):
         del os.environ[key]
@@ -52,7 +54,7 @@ def fixture(candidate, root, reg, attachments=False):
         put(sender, item, (candidate / item).read_bytes())
     g = read_native_module(sender / '发送闸门.py', 'gate_review')
     sha = g.sha_bytes
-    runtime = dict(day=1, currentStageId='TEST-ADMISSION', occupiedClock=dict(day=1, occupiedMinutes=1))
+    runtime = candidate_clock(candidate, 1, 1, currentStageId='TEST-ADMISSION')
     put(sender, g.RUNTIME, dumps(runtime))
     put(sender, g.REGISTRY, dumps(reg))
     put(sender, g.FIGURES, dumps({}))

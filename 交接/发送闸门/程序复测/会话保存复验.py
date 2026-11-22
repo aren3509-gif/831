@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 from unittest.mock import patch
 
+from 仓外占用时钟 import clock_runtime
+
 
 
 def load(path, name):
@@ -32,7 +34,8 @@ def test(module, source, temp):
     receipt = root / sync.GATE_RECEIPT
     timeline = root / '手机课堂记录/D1课堂时序.md'
     tracks = []
-    runtime_state = dict(day=1, occupiedClock=dict(day=1, occupiedMinutes=2), completedStages={}, frozenDrafts={})
+    runtime_state = clock_runtime(gate.class_gate().recovery, gate.registry(), 1, 2,
+                                  completedStages={}, frozenDrafts={})
     module.put(runtime, runtime_state)
     timeline.write_text('# 合成课堂时序\n', encoding='utf-8')
     fixture.lesson_state(1, 'open')
@@ -200,7 +203,8 @@ def test(module, source, temp):
     assert gate.backtrace_problems() == []
 
     first_day_bytes = first_path.read_bytes()
-    runtime_state.update(day=2, occupiedClock=dict(day=2, occupiedMinutes=2))
+    runtime_state = clock_runtime(gate.class_gate().recovery, gate.registry(), 2, 2,
+                                  completedStages={}, frozenDrafts={})
     module.put(runtime, runtime_state)
     fixture.lesson_state(2, 'open')
     next_path = gate.session_path(2)

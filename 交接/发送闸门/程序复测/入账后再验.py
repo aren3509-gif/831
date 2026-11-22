@@ -9,6 +9,8 @@ import sys
 import tempfile
 from unittest.mock import patch
 
+from 仓外占用时钟 import candidate_clock, test_clock_receipt
+
 sys.dont_write_bytecode = True
 for key in list(os.environ):
     if key.startswith('GIT_'):
@@ -30,7 +32,7 @@ def fixture(root, reg, attachments=False):
         helpers.put(sender, item, (candidate / item).read_bytes())
     g = helpers.read_native_module(sender / '发送闸门.py', 'gate_review')
     sha = g.sha_bytes
-    runtime = dict(day=1, currentStageId='TEST-ADMISSION', occupiedClock=dict(day=1, occupiedMinutes=1))
+    runtime = candidate_clock(candidate, 1, 1, currentStageId='TEST-ADMISSION')
     helpers.put(sender, g.RUNTIME, helpers.dumps(runtime))
     helpers.put(sender, g.REGISTRY, helpers.dumps(reg))
     helpers.put(sender, g.ADMISSION_FILE, helpers.dumps(dict(approvedSourceHashes={g.REGISTRY:g.sha_file(sender/g.REGISTRY)})))
@@ -85,12 +87,12 @@ def race(kind, when):
                     mutate()
                 return dict(reservationId='LOCAL-FIXTURE', payloadSHA256=e.digest(payload['wire']),
                             noUnapprovedEvents=True, studentContextVerified=True, previousImagesVerified=True,
-                            currentStageVerified=True, clockVerified=True, requirementsVerified=True)
+                            currentStageVerified=True, clockVerified=True, requirementsVerified=True, **test_clock_receipt(payload))
             if operation == 'deliver-release':
                 assert when == 'append'
                 assert g.sha_file(sender / changed) != binding['files'][changed]
                 return dict(delivered=True, payloadSHA256=e.digest(payload['wire']), messageId='LOCAL-FIXTURE',
-                            noUnapprovedEvents=True, displayedAttachments=attachments)
+                            noUnapprovedEvents=True, displayedAttachments=attachments, **test_clock_receipt(payload, delivery=True))
             raise AssertionError(operation)
 
         def instrumented_append(this, event, expected):

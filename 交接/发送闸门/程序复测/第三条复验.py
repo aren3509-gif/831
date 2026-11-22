@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from 仓外占用时钟 import clock_runtime
+
 _fixture_spec = importlib.util.spec_from_file_location('scoped_review_fixture', Path(__file__).with_name('仓外审单逐项回读.py'))
 _review_fixture = importlib.util.module_from_spec(_fixture_spec)
 _fixture_spec.loader.exec_module(_review_fixture)
@@ -93,15 +95,21 @@ class Fixture:
                                'CREATE TABLE requirement(id TEXT PRIMARY KEY, body BLOB);'
                                'CREATE TABLE review(id TEXT PRIMARY KEY, packet_sha TEXT, report_sha TEXT);')
         self.day = 1
+        self.clocks = {}
         self.g.evidence.host_request = self.host
         # 安装权属、原课堂时钟切换和简报校验属于其他条款。这些夹具常量不写运行账或学习档案。
         self.g.verify_capability = lambda _side: None
         self.g.hold_authority = lambda _side: None
         self.g.backtrace_problems = lambda: []
         self.g.token = lambda: '只属于本仓外夹具'
-        self.g.runtime = lambda: {'day': self.day, 'occupiedClock': {'day': self.day, 'occupiedMinutes': 2}}
+        self.g.runtime = self.runtime
         self.g.receipt_now = lambda: {'pendingCandidates': []}
         self.g.checked_brief_code = lambda _brief, _rt, _receipt, day: f'仓外简报第{day}天'
+
+    def runtime(self):
+        if self.day not in self.clocks:
+            self.clocks[self.day] = clock_runtime(self.g.class_gate().recovery, self.g.registry(), self.day, 2)
+        return self.clocks[self.day]
 
     def git(self, *args):
         return subprocess.run(['git', '--no-optional-locks', *args], cwd=self.root, check=True,

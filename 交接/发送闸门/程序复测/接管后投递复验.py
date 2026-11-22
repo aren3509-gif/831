@@ -3,9 +3,12 @@ import contextlib,copy,io,json,sqlite3,sys,tempfile
 from pathlib import Path
 from unittest.mock import patch
 import 核回本地试具 as helpers
+from 仓外占用时钟 import test_clock_receipt
 with tempfile.TemporaryDirectory(prefix='831-takeover-receipt-',dir='/tmp') as tmp:
     root=Path(tmp)
-    g,sender,_,_=helpers.fixture(Path(sys.argv[1]).resolve(),root,dict(activities=[],materials=[]),attachments=True)
+    candidate = Path(sys.argv[1]).resolve()
+    g, sender, _, _ = helpers.fixture(candidate, root, dict(activities=[], materials=[]), attachments=True)
+    original_gate = helpers.read_native_module(candidate / '发送闸门.py', 'takeover_r5_runtime')
     db=root/'test.db'
     with sqlite3.connect(db) as cn:cn.execute('create table receipts(key text primary key, event text not null, ack text not null)')
     reserved=[]; delivered=[]
@@ -13,7 +16,8 @@ with tempfile.TemporaryDirectory(prefix='831-takeover-receipt-',dir='/tmp') as t
         if op=='reserve-release':
             reserved.append(copy.deepcopy(payload['previousDelivery']))
             return dict(reservationId='reserve-'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),noUnapprovedEvents=True,
-                studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True)
+                studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True,
+                **test_clock_receipt(payload))
         if op=='verify-takeover-delivery':
             event=payload['event']
             with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as cn:
@@ -26,12 +30,14 @@ with tempfile.TemporaryDirectory(prefix='831-takeover-receipt-',dir='/tmp') as t
         mid='test-'+payload['key']
         if payload['key']=='release:1:3':mid='test-release:1:1'
         ack=dict(delivered=True,messageId=mid,payloadSHA256=g.evidence.digest(payload['wire']),noUnapprovedEvents=True,
-                 displayedAttachments=payload['wire']['attachments'])
+                 displayedAttachments=payload['wire']['attachments'], **test_clock_receipt(payload, delivery=True))
         delivered.append(payload['key'])
         with sqlite3.connect(db) as cn:cn.execute('insert into receipts values(?,?,?)',(payload['key'],json.dumps(event),json.dumps(ack)))
         return ack
     def settings():
-        return patch.multiple(g,native_ok=adapter,verify_capability=lambda side:None,backtrace_problems=lambda:[],receipt_now=lambda:{},record_version=lambda:'TEST')
+        return patch.multiple(g, class_gate=original_gate.class_gate, native_ok=adapter,
+                              verify_capability=lambda side: None, backtrace_problems=lambda: [],
+                              receipt_now=lambda: {}, record_version=lambda: 'TEST')
     empty=dict(day=1,side='GPT',state='open',segments=[{'test':1}],releases=[])
     g.save_session(empty)
     def release(text):
