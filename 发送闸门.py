@@ -1582,14 +1582,19 @@ def required_reviews(typ, extra_review, sealed):
     return 0 if typ in NO_REVIEW else 1
 
 
+def session_log_events(events, day):
+    releases = [event for event in events if event['kind'] == 'release']
+    prior = [event['record'] for event in releases if event['record']['day'] < day]
+    saved = [record for session in prior_saved_sessions(day) for record in session['releases']]
+    need(prior == saved, '此前课程日已保存的放行与远端证据不符')
+    return [event for event in releases if event['record']['day'] == day]
+
+
 def remote_session(sess, allow_pending=False, include_events=False):
     ledger = evidence.Ledger(ROOT)
 
     def check_session(events):
-        prior=[e['record'] for e in events if e.get('kind')=='release' and e['record']['day']<sess['day']]
-        saved=[r for day in prior_saved_sessions(sess['day']) for r in day['releases']]
-        need(prior==saved,'此前课程日已保存的放行与远端证据不符')
-        records = [e['record'] for e in events if e.get('kind') == 'release' and e['record']['day'] == sess['day']]
+        records = [event['record'] for event in session_log_events(events, sess['day'])]
         existing = sess.get('releases', [])
         sidecar = ledger.git_dir / '831-gate-pending.json'
         pending = load_json(sidecar) if allow_pending and sidecar.exists() else {}
@@ -1654,7 +1659,7 @@ def cmd_capability(a):
 
 
 def cmd_log_status(a):
-    head, rows = evidence.Ledger(ROOT).read()
+    head, rows = evidence.Ledger(ROOT).read(remember=False)
     print(json.dumps({'头':head,'事件数':len(rows),'放行数':sum(r['kind'] == 'release' for r in rows)}, ensure_ascii=False))
     return 0
 
@@ -5492,21 +5497,38 @@ def daily_evidence(text, sess, rt):
     return any(anchor in source for source in origin for anchor in anchors)
 
 
-def daily_instruction_issues(instructions, sess, rt):
-    plain = instructions.strip().strip('*').strip()
-    if re.fullmatch(r'(?:无|无待改项|无待改进项|暂无待改项|没有待改项|无维护指令)[。！.!]?', plain):
-        return []
-    fields = daily_sections(instructions, DAILY_INSTRUCTION_LABELS)
+def daily_instruction_records(text):
     records = []
-    for key, value in fields:
+    for key, value in daily_sections(text, DAILY_INSTRUCTION_LABELS):
         if key == '编号':
             records.append({})
         if not records or key in records[-1]:
-            return ['改进指令须逐条列编号和七项内容']
+            return []
         records[-1][key] = value
-    if not records:
-        return ['缺七项改进指令，或明确写无待改项']
+    return records
+
+
+def daily_instruction_issues(instructions, sess, rt):
+    plain = instructions.strip().strip('*').strip()
+    no_changes = re.fullmatch(r'(?:无|无待改项|无待改进项|暂无待改项|没有待改项|无维护指令)[。！.!]?', plain)
+    records = daily_instruction_records(instructions)
     issues = []
+    samples = load_json(ADD / '回归样例.json', default={'items': []})['items']
+    for sample in samples:
+        if sample.get('日') != sess['day'] or not sample['期望'].startswith('待程序化'):
+            continue
+        binding = sample.get('七项指令')
+        if isinstance(binding, str):
+            linked = [r for r in records if r.get('编号') == binding.strip()]
+            if not linked:
+                full = daily_instruction_records(binding)
+                linked = [r for r in records if full == [r]]
+        else:
+            linked = [r for r in records if r == binding]
+        if len(linked) != 1:
+            issues.append('待程序化漏网问题没有对应的七项指令：' + sample['id'])
+    if not records and not no_changes:
+        issues.append('缺七项改进指令，须逐条列编号和七项内容，或明确写无待改项')
     for record in records:
         if any(not record.get(key) for key in DAILY_INSTRUCTION_LABELS):
             issues.append('七项改进指令有缺项：' + record.get('编号', ''))
@@ -5914,22 +5936,32 @@ def cmd_takeover(a):
     shots = a.shots or []
     nums = [int(n) for n in a.numbers or []]
     need(shots and len(set(nums)) == len(nums) == len(shots), '截图须与连续的真实编号逐条对应')
-    _, rows = evidence.Ledger(ROOT).read()
-    remote = [r for r in rows if r['kind'] == 'release' and r['record']['day'] == sess['day']]
-    existing = sess['releases']
-    need([r['record'] for r in remote[:len(existing)]] == existing,'已有会话与远端放行历史不同')
-    missing = remote[len(existing):]
-    need(nums == [r['record']['M'] for r in missing], '截图编号与远端未恢复的连续放行不符')
+    recovered = []
     receipts = []
-    for filename,row in zip(shots,missing):
-        path = ROOT / filename
-        need(path.is_file() and not path.is_symlink() and rel(path).startswith('手机课堂记录/'),'截图须为手机课堂记录中的普通文件')
-        rec = row['record']
-        result = native_ok(side,'verify-takeover-delivery',dict(event=row,shotSHA256=sha_file(path),takeover=hist[-1]))
-        need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'), '截图与实际学生消息或时间核不回')
-        receipts.append(dict(截图=rel(path),sha256=sha_file(path),record=rec['M'],宿主回执=result))
+
+    def check_takeover(rows):
+        day = sess['day']
+        need(all(row['record']['day'] <= day for row in rows if row['kind'] == 'release'),
+             '远端放行含晚于待接管会话的课程日')
+        remote = session_log_events(rows, day)
+        existing = sess['releases']
+        need([row['record'] for row in remote[:len(existing)]] == existing, '已有会话与远端放行历史不同')
+        missing = remote[len(existing):]
+        need(nums == [row['record']['M'] for row in missing], '截图编号与远端未恢复的连续放行不符')
+        for filename, row in zip(shots, missing):
+            path = ROOT / filename
+            need(path.is_file() and not path.is_symlink() and rel(path).startswith('手机课堂记录/'), '截图须为手机课堂记录中的普通文件')
+            rec = row['record']
+            shot_sha = sha_file(path)
+            result = native_ok(side, 'verify-takeover-delivery', dict(event=row, shotSHA256=shot_sha, takeover=hist[-1]))
+            need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'),
+                 '截图与实际学生消息或时间核不回')
+            recovered.append(rec)
+            receipts.append(dict(截图=rel(path), sha256=shot_sha, record=rec['M'], 宿主回执=result))
+
+    evidence.Ledger(ROOT).read(check_events=check_takeover)
     sess['side'] = side
-    sess['releases'].extend(r['record'] for r in missing)
+    sess['releases'].extend(recovered)
     sess.setdefault('接管回执',[]).extend(receipts)
     save_session(sess)
     print('已从远端逐条核回并绑定截图 %d 条。' % len(receipts))
