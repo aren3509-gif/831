@@ -1,0 +1,23 @@
+--- a/方案/课堂执行/核验R12当前接续.py
++++ b/方案/课堂执行/核验R12当前接续.py
+@@ -106,7 +106,11 @@
+     need(rd.load(GATE)['approvedSourceHashes'].get(policy_tool_path) == rd.sha(policy_tool_path),
+          '政策核验工具未绑定当前受保护装入')
+     policy_tool = rd.module(policy_tool_path, 'r12_policy_chain')
+-    policy = policy_tool.verify_policy(rd)
++    supplement_path = '方案/会话交接/20261121-模型政策v2-装后证据补充/核验政策装后证据.py'
++    need(rd.load(GATE)['approvedSourceHashes'].get(supplement_path) == rd.sha(supplement_path),
++         '政策装后证据补充未绑定当前受保护装入')
++    supplement = rd.module(supplement_path, 'r12_policy_readback_supplement')
++    policy = supplement.verify_policy(rd, policy_tool)
+     test('逐版本模型政策冻结、非作者审查及安装读回', policy['versions'] >= 2, policy)
+     test('现行模型政策绑定当前来源与真实运行账', policy['approvedSourceCount'] > 0)
+     hist = rd.module(HISTORY_DIR + '/核验交接.py', 'r12_original_handoff')
+@@ -296,6 +300,7 @@
+                 maintenanceRound='R12', formalStarted=formal, currentDay=runtime.get('day'),
+                 liveReceipt=live_receipt, checks=checks, readOnly=True,
+                 studentFactsWritten=False, recoveryPerformed=False, sourceFilesObserved=len(rd.observed),
++                policyAdoptionBinding=policy['adoptionBinding'],
+                 boundary='只读政策冻结、当前增量安装/差分实审与实际课堂来源；不把旧失败改为通过，不授开课、换日、作答或个人学习效果。')
+ 
+ def main():

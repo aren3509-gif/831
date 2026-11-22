@@ -1,0 +1,113 @@
+{
+  "actor": "GPT",
+  "admitSpec": {
+    "file": ".r13-policy-stage-input/v2-stage-admit.json",
+    "sha256": "2c18d2c6c15c474565919b6120be5ba740523bf42122bbd7ac812f5f0ad94885"
+  },
+  "baseCommit": "8a853b9b3a514ba84b910fc956e4a1679460c76c",
+  "baseline": {
+    "file": ".r13-policy-stage-input/before-admission-replay.json",
+    "sha256": "48f24c55a14eb218aeb2c1742681a54cbcd1061c09fd3b44c4a97e83d32c663e"
+  },
+  "numericReview": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/数值审单.json",
+    "sha256": "72c07cf5fd307d4ebfaa2fe641a5e0d822dec0b81ee3fe902bd8250c07c68b80"
+  },
+  "patches": [
+    {
+      "file": ".r13-policy-stage-input/v2-policy-exact-patch.json",
+      "sha256": "eba2f61bd2225fcafdc18d518149331ffded1d14ebef4bafcd33fe88144e1250"
+    }
+  ],
+  "policyV2Transition": {
+    "afterSHA256": "03183b12e87b48d63d581d358fc06371820daafc87e62aff968bd1ecc2f034a6",
+    "beforeSHA256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba",
+    "phase": "stage"
+  },
+  "preconditions": {
+    "831-base-manifest.json": "308413e69df7c4e9a4a86ddc6db60710acf455820ad9c25e625c590d98b9b517",
+    "AGENTS.override.md": "caad24885aa25a8c273650510bae21c778426abac303e4cb661ae2442d16ab7a",
+    "开课简报基准.json": "32af4e8dd6a0af841b71f95a760fe56dffc1d15f800d6d8d7f6fd35278d8bb7d",
+    "手机删除记录.json": "a390d79bccdbc900c09b33fda5329c31beb34df59dc3370af761859d82e12d30",
+    "方案/会话交接/20261121-模型政策v2-装后证据补充/核验政策装后证据.py": null,
+    "方案/会话交接/20261121-模型政策v2/v1原件/AGENTS.override.md": null,
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/模型与强度切换规则.json": null,
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/模型与强度切换规则.md": null,
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/正式教学新会话交接-模型策略补充.md": null,
+    "方案/会话交接/20261121-模型政策v2/冻结源/AGENTS.override.md": null,
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/模型与强度切换规则.json": null,
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/模型与强度切换规则.md": null,
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/正式教学新会话交接-模型策略补充.md": null,
+    "方案/会话交接/20261121-模型政策v2/政策冻结清单.json": null,
+    "方案/会话交接/20261121-模型政策v2/核验模型策略接续.py": null,
+    "方案/会话交接/20261121-模型政策v2/给新会话的指令.txt": null,
+    "方案/会话交接/20261121-模型政策v2/非作者审查.json": null,
+    "方案/会话交接/政策版本链.json": null,
+    "方案/课堂执行/R5当前升级准入.json": "eb8a02bf86c882f1e77fbba85490b278d14e77b84e7aeb10ab82ce36946586e7",
+    "方案/课堂执行/核验R12当前接续.py": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba",
+    "方案/课堂执行/模型与强度切换规则.json": "3618a660631d24eb801eb7d8d1025709b6dfe11383abaab59a6185ae4e9a22bc",
+    "方案/课堂执行/模型与强度切换规则.md": "2e7fd539d31bf10c2149c40f6886df6ac182d668faf36c2df857dfa6619950e2",
+    "方案/课堂执行/正式教学新会话交接-模型策略补充.md": "36f2171f61d1f97a7a6a38656d27d9b82301059e45f2ff3a205cd6469b701871"
+  },
+  "propagate": [],
+  "publishPaths": [
+    "831-base-manifest.json",
+    "AGENTS.override.md",
+    "开课简报基准.json",
+    "手机删除记录.json",
+    "方案/会话交接/20261121-模型政策v2-装后证据补充/核验政策装后证据.py",
+    "方案/会话交接/20261121-模型政策v2/v1原件/AGENTS.override.md",
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/模型与强度切换规则.json",
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/模型与强度切换规则.md",
+    "方案/会话交接/20261121-模型政策v2/v1原件/方案/课堂执行/正式教学新会话交接-模型策略补充.md",
+    "方案/会话交接/20261121-模型政策v2/冻结源/AGENTS.override.md",
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/模型与强度切换规则.json",
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/模型与强度切换规则.md",
+    "方案/会话交接/20261121-模型政策v2/冻结源/方案/课堂执行/正式教学新会话交接-模型策略补充.md",
+    "方案/会话交接/20261121-模型政策v2/政策冻结清单.json",
+    "方案/会话交接/20261121-模型政策v2/核验模型策略接续.py",
+    "方案/会话交接/20261121-模型政策v2/给新会话的指令.txt",
+    "方案/会话交接/20261121-模型政策v2/非作者审查.json",
+    "方案/会话交接/政策版本链.json",
+    "方案/课堂执行/R5当前升级准入.json",
+    "方案/课堂执行/核验R12当前接续.py",
+    "方案/课堂执行/模型与强度切换规则.json",
+    "方案/课堂执行/模型与强度切换规则.md",
+    "方案/课堂执行/正式教学新会话交接-模型策略补充.md"
+  ],
+  "schema": "831-r13-reviewed-edit-bundle-v1",
+  "slashReview": {
+    "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/非除法逐项审查.json",
+    "sha256": "b97c01c33a6247f275c8d4bb5bb1ed717d7eadb3d9b73d4e84addd2bd37709b5"
+  },
+  "tools": {
+    "acceptance": {
+      "file": "方案/系统维护/20261118-第14轮/阶段0-规则发布/当前维护验收.py",
+      "sha256": "7e6da1439109f9e728e4d38691ea3dae78116858e90de3fbeae8b48b3809df87"
+    },
+    "continuity": {
+      "file": "方案/课堂执行/核验R12当前接续.py",
+      "sha256": "883c1049daba0f5d1b1bfadb7b6e762a7d8b679e9597fc58c2d530b6f3cdebba"
+    },
+    "extractor": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py",
+      "sha256": "a3fad68215f196562b12099c0ac4e1780e3c3b03a69b542fb5eb931ad4b63133"
+    },
+    "phone": {
+      "file": "手机仓库核验.py",
+      "sha256": "11d732460295f35bb1197d0f1b22b50b691896fee98b720c1a11888f3b562124"
+    },
+    "r12": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py",
+      "sha256": "b68ca00417a20f5abcbaa22d49a817f60dd3679217a44d4d5aa5de84a3977c5a"
+    },
+    "reference": {
+      "file": "方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py",
+      "sha256": "f6971913d2455ea671825658e2e35d75b3990f3b33fb94fac48faf478164e129"
+    },
+    "sync": {
+      "file": "协作同步.py",
+      "sha256": "4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3"
+    }
+  }
+}

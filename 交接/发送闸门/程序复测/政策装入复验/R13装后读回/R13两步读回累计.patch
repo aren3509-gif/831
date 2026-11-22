@@ -1,0 +1,289 @@
+--- a/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
++++ b/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
+@@ -169,6 +169,194 @@
+     return ref['file']
+ 
+ 
++POLICY_V2 = '方案/会话交接/20261121-模型政策v2'
++POLICY_VERIFY = POLICY_V2 + '/核验模型策略接续.py'
++POLICY_MANIFEST = POLICY_V2 + '/政策冻结清单.json'
++POLICY_REVIEW = POLICY_V2 + '/非作者审查.json'
++POLICY_INSTALL = POLICY_V2 + '/安装与读回.json'
++POLICY_READBACK = POLICY_V2 + '/装入实物非作者读回.json'
++POLICY_FULL_WITNESS = POLICY_V2 + '/装后独立读回.json'
++POLICY_GATE = '方案/课堂执行/R5当前升级准入.json'
++TRANSITION_RECEIPT = '831-r13-policy-v2-stage-v1'
++FINAL_INPUTS = {'stageTransaction', 'installation', 'readback'}
++POLICY_SEAL_MUTABLE = {POLICY_GATE, '831-base-manifest.json', REMOVALS, '当前版本.json',
++                       '方案/系统维护/20261112-第12轮方法主干/R12装入记录.json'}
++
++
++def sha256_value(value):
++    return isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
++
++
++def policy_transition(bundle, review):
++    transition = bundle.get('policyV2Transition')
++    if transition is None:
++        return []
++    need(isinstance(transition, dict), '政策转换须为对象')
++    phase = transition.get('phase')
++    required = {'phase', 'beforeSHA256', 'afterSHA256'}
++    need((phase == 'stage' and set(transition) == required) or
++         (phase == 'finalize' and set(transition) == required | FINAL_INPUTS),
++         '政策转换字段或阶段无效')
++    old, new = transition['beforeSHA256'], transition['afterSHA256']
++    need(sha256_value(old) and sha256_value(new) and old != new, '政策接续工具须绑定不同的前后像')
++    current = bundle['tools']['continuity']['sha256']
++    need(current == (old if phase == 'stage' else new), '安装包接续工具哈希与阶段不一致')
++    publish = set(bundle['publishPaths'])
++    need(POLICY_FULL_WITNESS not in publish, '完整非作者见证须在终态默认full实际通过后另立')
++    if phase == 'stage':
++        need(FIXED_TOOLS['continuity'] in publish and not {POLICY_INSTALL, POLICY_READBACK} & publish,
++             '装入阶段须更新接续工具，且不得预写装后回执')
++        return []
++    need(FIXED_TOOLS['continuity'] not in publish and {POLICY_INSTALL, POLICY_READBACK} <= publish,
++         '终态只能添加实际安装和独立读回，不得再次换接续工具')
++    readback_reviewer(bundle, review)
++    return [transition[key] for key in sorted(FINAL_INPUTS)]
++
++
++def readback_reviewer(bundle, review):
++    # The existing exact non-author bundle review attests the reviewed receipt bytes.
++    reviewer = review.get('policyReadbackReviewer', review.get('reviewer'))
++    need(isinstance(reviewer, str) and reviewer.strip() and reviewer != bundle['actor'],
++         '精确独审未确认非作者装后读回身份')
++    return reviewer
++
++
++class ContinuityImage:
++    def __init__(self, bundle):
++        self.transition = bundle.get('policyV2Transition')
++        self.transitioned = False
++
++    def check(self, root, immutable, final=False):
++        transition = self.transition
++        if not transition or transition['phase'] != 'stage':
++            guard_immutable(root, immutable)
++            return
++        path = FIXED_TOOLS['continuity']
++        observed = file_state(root, path)
++        observed = observed['sha256'] if observed else None
++        before, after = transition['beforeSHA256'], transition['afterSHA256']
++        need(observed == after or (observed == before and not self.transitioned and not final),
++             '政策接续工具前后像不符或回退')
++        self.transitioned |= observed == after
++        guard_immutable(root, dict(immutable) | {path: observed})
++
++
++def policy_installation(root, stage_id, snapshot_after):
++    manifest = json.loads(source(root, POLICY_MANIFEST).read_bytes())
++    files = manifest['files']
++    need(manifest.get('scope') == 'model-routing-only' and manifest.get('version') == 2,
++         '装入阶段必须使用版本2原政策清单')
++    actual = {path: file_state(root, path) for path in files}
++    need(all(state and state['sha256'] == files[path] for path, state in actual.items()),
++         '装入后真实政策源未匹配清单')
++    installation = {
++        'policyId': manifest['policyId'], 'scope': manifest['scope'], 'passed': True,
++        'actualHashes': files, 'manifestSHA256': digest(source(root, POLICY_MANIFEST).read_bytes()),
++        'reviewSHA256': digest(source(root, POLICY_REVIEW).read_bytes()),
++        'studentFactsWritten': False, 'recoveryPerformed': False, 'stageId': stage_id,
++    }
++    tracked = set(snapshot_after) | set(files) | {RUNTIME, POLICY_MANIFEST, POLICY_REVIEW,
++                                                     FIXED_TOOLS['continuity'], FIXED_TOOLS['phone']}
++    return installation, {path: file_state(root, path) for path in sorted(tracked)}
++
++
++def record_policy_stage(root, transition, delta, products):
++    stage_id = uuid.uuid4().hex
++    receipt, stage_paths = policy_installation(root, stage_id, delta)
++    install_file = products.write('policy-v2-installation.json', receipt)
++    return {'schema': TRANSITION_RECEIPT, 'adopted': False, 'stageId': stage_id,
++            'paths': stage_paths, 'installationSHA256': digest(install_file.read_bytes()),
++            'beforeSHA256': transition['beforeSHA256'], 'afterSHA256': transition['afterSHA256']}
++
++
++def original_json(root, ref):
++    path = check_ref(root, ref)
++    return json.loads(source(root, path).read_bytes())
++
++
++def verify_policy_readback(root, bundle, review):
++    tr = bundle['policyV2Transition']
++    transaction = original_json(root, tr['stageTransaction'])
++    installation = original_json(root, tr['installation'])
++    receipt = original_json(root, tr['readback'])
++    recorded = transaction.get('policyV2Stage')
++    need(transaction.get('passed') is True and transaction.get('committed') is False and
++         transaction.get('pushed') is False and transaction.get('formalFactsWritten') is False and
++         transaction.get('sandboxChecksPassed') is True and transaction.get('sourceCommit') == bundle['baseCommit'] and
++         transaction.get('runnerSHA256') == digest(Path(__file__).read_bytes()) and
++         isinstance(recorded, dict) and recorded.get('schema') == TRANSITION_RECEIPT and
++         recorded.get('adopted') is False and
++         isinstance(recorded.get('paths'), dict) and
++         isinstance(transaction.get('publishedFiles'), list) and
++         set(transaction['publishedFiles']) <= recorded['paths'].keys() and
++         recorded.get('beforeSHA256') == tr['beforeSHA256'] and recorded.get('afterSHA256') == tr['afterSHA256'],
++         '缺本入口生成的真实待采用事务记录')
++    expected_installation, readback_tree = policy_installation(root, recorded['stageId'],
++                                                                recorded['paths'])
++    need(readback_tree == recorded['paths'] and installation == expected_installation and
++         recorded['installationSHA256'] == tr['installation']['sha256'],
++         '待采用事务、实物或实际装入回执已变化')
++    require_no_policy_receipts(root)
++    principal = readback_reviewer(bundle, review)
++    need(receipt.get('stageTransactionSHA256') == tr['stageTransaction']['sha256'] and
++         receipt.get('stageId') == recorded['stageId'] and
++         receipt.get('reviewer') == principal and
++         receipt.get('bindings') == {'政策冻结清单.json': installation['manifestSHA256'],
++                                     '非作者审查.json': installation['reviewSHA256'],
++                                     '安装与读回.json': tr['installation']['sha256']} and
++         receipt.get('policyId') == installation['policyId'] and receipt.get('scope') == installation['scope'] and
++         receipt.get('passed') is True and receipt.get('nonAuthor') is True and
++         receipt.get('installationObserved') is True and 'fullAdopted' not in receipt and
++         receipt.get('studentFactsWritten') is False and receipt.get('recoveryPerformed') is False and
++         receipt.get('errors') == [], '独立装后读回未绑定同一实际事务、完整回执和独立审查者')
++
++
++def require_no_policy_receipts(root):
++    need(not any(os.path.lexists(source(root, path)) for path in (POLICY_INSTALL, POLICY_READBACK, POLICY_FULL_WITNESS)),
++         '待采用树须无旧回执，不能预填实际装入或独立读回')
++
++
++def policy_history_expectation(root, bundle):
++    transition = bundle.get('policyV2Transition')
++    if not transition:
++        return None
++    gate = json.loads(source(root, POLICY_GATE).read_bytes())
++    admit = json.loads(source(root, bundle['admitSpec']['file']).read_bytes())
++    key, fields = admit['historyKey'], admit['historyFields']
++    need(isinstance(key, str) and key.startswith('R12Historical') and isinstance(fields, list) and
++         all(isinstance(field, str) for field in fields) and len(set(fields)) == len(fields),
++         '政策装入的历史归档说明不明确')
++    if transition['phase'] == 'stage':
++        need(key not in gate, '本批政策首阶段的历史归档键已存在于实际前像')
++    retained = key in gate
++    return key, retained, gate[key] if retained else {field: gate.get(field) for field in fields}
++
++
++def check_policy_history(root, expectation, *, after):
++    if expectation is None:
++        return
++    key, retained, expected = expectation
++    gate = json.loads(source(root, POLICY_GATE).read_bytes())
++    if after or retained:
++        need(key in gate and gate[key] == expected,
++             '本批装入历史归档与实际前像逐字段不符')
++    else:
++        need(key not in gate and all(gate.get(field) == value for field, value in expected.items()),
++             '应用或重绑期间改变本批实际历史前像')
++
++
++def check_policy_final_files(root, transition):
++    need(not os.path.lexists(source(root, POLICY_FULL_WITNESS)), '完整非作者见证不得预填')
++    transaction = original_json(root, transition['stageTransaction'])
++    for path, expected in transaction['policyV2Stage']['paths'].items():
++        if path not in POLICY_SEAL_MUTABLE:
++            need(file_state(root, path) == expected, '终态改变了独立读回过的政策实物：' + path)
++    for ref, path in (('installation', POLICY_INSTALL), ('readback', POLICY_READBACK)):
++        state = file_state(root, path)
++        need(state and state['sha256'] == transition[ref]['sha256'],
++             '终态拟封签回执与已审原字节不同：' + path)
++
++
+ def read_bundle(root, bundle_rel, review_rel):
+     bundle_raw = source(root, bundle_rel).read_bytes()
+     bundle = json.loads(bundle_raw)
+@@ -183,7 +371,8 @@
+     need(set(tools) == set(FIXED_TOOLS) | {'acceptance'}, 'tools需列原工具及acceptance的精确引用')
+     for key, path in FIXED_TOOLS.items():
+         need(tools[key]['file'] == path, '不允许替换为历史安装器：' + key)
+-    refs = list(tools.values()) + bundle['patches'] + bundle.get('propagate', []) + [bundle[k] for k in ('admitSpec', 'baseline', 'numericReview', 'slashReview')]
++    transition_refs = policy_transition(bundle, review)
++    refs = transition_refs + list(tools.values()) + bundle['patches'] + bundle.get('propagate', []) + [bundle[k] for k in ('admitSpec', 'baseline', 'numericReview', 'slashReview')]
+     if bundle.get('originalTermReview'):
+         refs.append(bundle['originalTermReview'])
+     for ref in refs:
+@@ -195,6 +384,12 @@
+         need((observed['sha256'] if observed else None) == expected, '写入前置SHA不符：' + f)
+     immutable = {bundle_rel: digest(bundle_raw), review_rel: digest(source(root, review_rel).read_bytes())}
+     immutable.update({ref['file']: ref['sha256'] for ref in refs})
++    transition = bundle.get('policyV2Transition')
++    if transition:
++        if transition['phase'] == 'finalize':
++            verify_policy_readback(root, bundle, review)
++        else:
++            require_no_policy_receipts(root)
+     return bundle, immutable
+ 
+ 
+@@ -346,10 +541,12 @@
+     old_protected = {f: acceptance.protected_spans(source(stage, f).read_bytes())
+                      for f in bundle['publishPaths'] if before.get(f) and f.endswith('.json')}
+     initial_ignored = ignored_names(stage)
++    continuity_image = ContinuityImage(bundle)
++    expected_history = policy_history_expectation(stage, bundle)
+     def checkpoint():
+         unapproved_ignored = ignored_names(stage) - initial_ignored - set(bundle['publishPaths'])
+         need(not unapproved_ignored, '隔离工具新增未批准ignored产物：' + ', '.join(sorted(unapproved_ignored)))
+-        guard_immutable(stage, immutable)
++        continuity_image.check(stage, immutable)
+         return protected_check(stage, before, frozen, acceptance, old_protected, bundle['publishPaths'])
+     for i, ref in enumerate(bundle['patches'], 1):
+         products.run(stage, '01-apply-' + str(i), [tools['r12']['file'], 'apply', ref['file']])
+@@ -360,7 +557,9 @@
+     products.run(stage, '03-rebind', [tools['r12']['file'], 'rebind'])
+     checkpoint()
+     removal_before = source(stage, REMOVALS).read_bytes()
++    check_policy_history(stage, expected_history, after=False)
+     products.run(stage, '04-admit', [tools['r12']['file'], 'admit', bundle['admitSpec']['file']])
++    check_policy_history(stage, expected_history, after=True)
+     transition = preserve_admit_history(stage, tools['r12']['file'], removal_before)
+     products.write('04-base-transition.json', transition)
+     checkpoint()
+@@ -404,8 +603,22 @@
+     preserved = acceptance.preservation(reader)
+     products.write('08-preservation.json', preserved)
+     need(preserved['passed'] and not reader.changed(), '最终保真或只读输入稳定性失败')
+-    continuity = json.loads(products.run(stage, '08-continuity', [tools['continuity']['file']]))
+-    need(continuity.get('passed') is True, '当前接续核验失败')
++    transition = bundle.get('policyV2Transition')
++    continuity_image.check(stage, immutable, final=True)
++    if transition and transition['phase'] == 'stage':
++        require_no_policy_receipts(stage)
++        frozen_tool = json.loads(source(stage, POLICY_MANIFEST).read_bytes())['files'].get(POLICY_VERIFY)
++        tool = file_state(stage, POLICY_VERIFY)
++        need(tool and tool['sha256'] == frozen_tool, '阶段核验器与现行政策冻结清单不符')
++        phase_report = json.loads(products.run(stage, '08-policy-before-readback',
++                                               [POLICY_VERIFY, '--phase', 'before-readback']))
++        need(phase_report.get('passed') is True and phase_report.get('adopted') is False,
++             '待采用政策前置核验失败')
++    else:
++        if transition:
++            check_policy_final_files(stage, transition)
++        continuity = json.loads(products.run(stage, '08-continuity', [tools['continuity']['file']]))
++        need(continuity.get('passed') is True, '当前接续核验失败')
+     after = checkpoint()
+     need(not reader.changed(), '最终只读核验观察到的源发生变化')
+     return after
+@@ -535,6 +748,19 @@
+                       'indexAndCredentialBytesUnchanged': True, 'formalFactsWritten': False,
+                       'committed': False, 'pushed': False, 'sandboxChecksPassed': True,
+                       'freshCheckoutRelativeEntryExecuted': runner_rel, 'workerCredentialCopied': False}
++            transition = bundle.get('policyV2Transition')
++            if transition and transition['phase'] == 'stage':
++                report['policyV2Stage'] = record_policy_stage(root, transition, delta, products)
++            if transition and transition['phase'] == 'finalize':
++                check_policy_final_files(root, transition)
++                raw_full = products.run(root, '09-policy-full-after-publish', [FIXED_TOOLS['continuity']])
++                full = json.loads(raw_full)
++                need(full.get('passed') is True and full.get('adopted') is True and
++                     sha256_value(full.get('policyAdoptionBinding')),
++                     '终态实物的默认full核验未通过')
++                report['policyV2Finalized'] = True
++                report['postPublishPolicyFull'] = {'sha256': digest(raw_full),
++                                                   'adoptionBinding': full['policyAdoptionBinding']}
+             products.write('transaction.json', report)
+             return report
+         return publish(root, stage, before, after, bundle['publishPaths'], products, finalize)

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "r13-policy-v2-isolated-stage-exact-bundle-review-v1",
+  "reviewer": "/root/history_acceptance",
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "baseCommit": "8a853b9b3a514ba84b910fc956e4a1679460c76c",
+  "bundleSHA256": "30ddced5d34d99b8721401fcdb7cd7c58d953d2e805d11b34d16de8e4590c43c",
+  "runnerSHA256": "ee6392e31a38d27d7dbb8c20e91b9e9441480d37a861cf1f231f9edfd6426416",
+  "patchSHA256": "eba2f61bd2225fcafdc18d518149331ffded1d14ebef4bafcd33fe88144e1250",
+  "reviewedPatchSHA256s": [
+    "eba2f61bd2225fcafdc18d518149331ffded1d14ebef4bafcd33fe88144e1250"
+  ],
+  "scope": "仅本次仓外 R13 v2 待采用首阶段精确输入与生成流程。新接续路由按实际差分审查，旧政策审包中16项字节相同。保留旧v1历史完整采用见证原义。独立无持权检出复跑，并未实作发布、终态封签、完整采用见证或正式课堂。",
+  "checks": {
+    "directBoundInputs": 12,
+    "gitAndWorktreePreconditions": 23,
+    "patchOperations": 19,
+    "publishedDiffPathCount": 23,
+    "exactDiffSet": true,
+    "v1ArchivedFiles": 4,
+    "v2ExactCopies": 4,
+    "oldPolicyReviewExactBytes": 16,
+    "reviewedNewContinuityImage": {
+      "inheritedReviewImageSHA256": "4cec0301779aef9ed67c95c7540deb60518f087a06eaf13b256499aaa7416963",
+      "newRoutingImageSHA256": "03183b12e87b48d63d581d358fc06371820daafc87e62aff968bd1ecc2f034a6"
+    },
+    "beforeApprovalMapExactlyRetained": true,
+    "retainedOldPhoneDeletionHistory": true,
+    "r12OriginalChecksSuccessful": 6,
+    "r12AdmissionReplayed": 3546,
+    "r12AdmissionDifferences": 0,
+    "r12AdmissionReleaseRequestsAllowed": 0,
+    "r14PublishedFields": 5507,
+    "r14DisplayIssues": {
+      "后台用语": 0,
+      "Unicode上下标": 0,
+      "未审斜线": 0,
+      "空小节": 0,
+      "套话": 0
+    },
+    "r14SlashItemsReviewed": 374,
+    "r14ModifiedTeacherBodyFields": 0,
+    "r14NewReferenceMismatchPositions": 0,
+    "r14PreservationChecks": 12,
+    "currentPolicyAdopted": false,
+    "defaultV1HistoricalFullWitnessPreserved": true,
+    "currentTeachingLedgerSHA256": "045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529"
+  },
+  "toolAndRoutingReplay": {
+    "方案/课堂执行/核验R12当前接续.py": {
+      "beforeSHA": "4cec0301779aef9ed67c95c7540deb60518f087a06eaf13b256499aaa7416963",
+      "afterSHA": "03183b12e87b48d63d581d358fc06371820daafc87e62aff968bd1ecc2f034a6",
+      "diffSHA": "84e9643149d3747d2e3dba636a902ff17e438307bbda3ddd03dedb76e068eda9"
+    },
+    "方案/系统维护/20261114-第13轮提分/工具/一键改稿.py": {
+      "beforeSHA": "3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305",
+      "afterSHA": "ee6392e31a38d27d7dbb8c20e91b9e9441480d37a861cf1f231f9edfd6426416",
+      "diffSHA": "486eefb4e869feeeae9ee59152b1cf0bc99bc13b331ba38d8930f808b4a8ca36"
+    },
+    "v1WitnessOriginalSHA256": "d4cf8253bebc1e8e492519ae1a38673942c02edd70055a2296a0d9c998fa297c",
+    "newSupplementSHA256": "89372fadf429978cdc30fc5dc33bfd6c1accd35d25d94f2dd61133cd3a7c87a8",
+    "historicalFullAdoptionAppendsActualWitnessOnly": true
+  },
+  "evidence": {
+    "独立复验.json": "bafe8811f9df97d0a3c6c14e56893e1f6d0c7ce71d2418c0c768d7f05bf5552c",
+    "历史前像守卫独立复验.json": "be786e20ae5454dde2c63b01fa514d04723c8bcc4e5d2362c9a3a197b3f0cb54",
+    "工具与路由前后像.json": "27acdaaee013861724220c311c07931dbc29f34cb9f8cd5d17b9cb837aac20d5",
+    "原工具核验日志/04-base-transition.json": "60f4a6eac17b43fb7421019e4f340508ab6f7c102de82f9af3a578a14c45d178",
+    "原工具核验日志/05-real-readback.json": "d53dbd632fbf435d1ac36c8d45bc812df124401873ef18ec132722024e1717ba",
+    "原工具核验日志/05-strict-replay.json": "0bdcd9a466f50216a2632505297abe93028aa630e50c2cb23129fef69da74ecb",
+    "原工具核验日志/06-display.json": "83259d8a12e747c8cb0117047eed7c22be4ee0ee4d75565ce457a2f4e997fc86",
+    "原工具核验日志/06-numerics.json": "c0ab72c92eaf05b73b33b05f34a5a05a92caca2158cd40c7695606776d6f1829",
+    "原工具核验日志/07-references.json": "aed99bfb4a7327fac7a59cb97fb7ead203d7b943180ffde279a1180c9382f7e4",
+    "原工具核验日志/08-preservation.json": "04fc15894f87f1eaf0c5a1776de657b40c0924cd7d67fc4a491354b05b46149d",
+    "原工具核验日志/08-policy-before-readback.stdout.txt": "d1f84b0eae0cebcf407b8928d6f5ec4041d1fee56f5e1cf39691d615300c8c79"
+  },
+  "externalPlatformIssued": false,
+  "detachedExerciseOnly": true,
+  "formalInstallPerformed": false,
+  "formalClassAuthorized": false,
+  "stagePublishedByThisReview": false,
+  "terminalReadbackPerformed": false
+}
