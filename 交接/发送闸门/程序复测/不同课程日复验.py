@@ -30,7 +30,9 @@ def execute(root):
     read_runtime_sha = lambda: g.sha_file(root / g.RUNTIME)
     before = read_runtime_sha()
     rows = []
-    results = {'本地程序SHA256': g.sha_file(root / '发送闸门.py'), '实证': rows}
+    results = {'范围': '仓外原登记和材料来源，原R5内存时钟；开课前检仅替换持权、端能力和真实宿主边界。',
+               '隔离提交': g.git('rev-parse', 'HEAD'),
+               '本地程序SHA256': g.sha_file(root / '发送闸门.py'), '实证': rows}
 
     def row(name, passed, **details):
         rows.append({'用例': name, '符合': passed, **details})
@@ -106,15 +108,17 @@ def execute(root):
     else:
         row('原可信普通换日拒绝丢一项', False)
 
-    plan = {}
-    for day in (1, 2, 3, 30):
-        plan[day] = g.prepared_plan(day)
-        sources = [item['source'] for item in plan[day].values()]
+    days = range(1, 31)
+    for day in days:
+        plan = g.prepared_plan(day)
+        sources = [item['source'] for item in plan.values()]
         defects = g.coverage(day, registry, sources)
-        omitted = g.coverage(day, registry, sources[1:])
-        row(f'真实第{day}天独立材料投影和整日缺项拦截',
-            bool(sources) and any('缺1、多0' in problem for problem in omitted),
+        row(f'真实第{day}天覆盖全部登记正文块', bool(sources) and len(sources) == len(set(sources))
+            and not any('整日来源覆盖有缺口或重复' in problem for problem in defects),
             待审稿数=len(sources), 整日覆盖阻点=defects)
+        if day in (1, 2, 3, 30):
+            omitted = g.coverage(day, registry, sources[1:])
+            row(f'真实第{day}天整日删除一块被拦', any('缺1、多0' in problem for problem in omitted))
 
     def cli(words, confirm=False):
         out = StringIO()
@@ -185,8 +189,12 @@ def execute(root):
     lost_draft['frozenDrafts'].pop(next(iter(lost_draft['frozenDrafts'])))
     run_open('第3天后检拒绝原冻结稿丢失', lost_draft, d3_receipt,
              '开始第3天', '原稿或输出事实与开课前像不一致', confirm=True, expected_day=3, proof=opening_proof)
-    d30 = dict(d2, day=30, occupiedClock=dict(d2['occupiedClock'], day=30))
-    run_open('课程第30天未整日封存，开课入口拒绝', d30, d2_receipt, '开始第30天', '第30天尚无整日封存')
+    for day in range(4, 31):
+        state = dict(source, day=day, pendingWorkFromPreviousDay=[])
+        state.pop('occupiedClock')
+        state = recovery.start_occupied_day(registry, state, '2026-12-01T02:00:00+00:00', '仓外普通日时钟前像')
+        run_open(f'真实登记第{day}天未整日封存，开课入口拒绝', state, {}, f'开始第{day}天',
+                 f'第{day}天尚无整日封存')
     row('施工读取未改正式运行账', read_runtime_sha() == before, 运行账SHA256=before)
     return results
 

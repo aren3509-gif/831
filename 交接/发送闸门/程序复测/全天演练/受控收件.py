@@ -240,6 +240,7 @@ def receiver_clock_input(run,side,request):
 class Service:
     def __init__(self,run,checkout,bare,side,provider,provider_pid):
         self.run,self.root,self.side=run,checkout,side
+        self.bare=bare
         self.db=run/'收件.sqlite3'
         self.screens=run/'显图'
         self.screens.mkdir(exist_ok=True)
@@ -399,7 +400,51 @@ class Service:
              '独立意图审查未绑定同一次实际受控输入')
         return dict(proof,observedAtUTC=row[3])
 
+    def stop_event(self, operation, payload):
+        proof = self.provider_call(operation, payload)
+        need(proof.get('verified') is True, '独立输入服务没有核准停课')
+        source = proof if operation == 'resolve-stop-event' else payload
+        day = read(self.root/RUNTIME)['day']
+        session = read(self.root/f'发送闸门/会话/第{day:02d}天.json')
+        segment = session['segments'][-1]
+        began = datetime.fromisoformat(segment['at'])
+        need(session['day'] == day and session['side'] == self.side, '当前日或收件端与停课不符')
+        if operation == 'resolve-stop-event':
+            need(payload['day'] == day and bool(payload.get('words')) != bool(payload.get('takeover')),
+                 '停课输入的日期或事件不唯一')
+            expected = '用户停课' if payload.get('words') else '断线接管'
+            need(source.get('kind', expected) == expected, '原端停课类别与输入不符')
+        else:
+            expected = source.get('kind')
+        if expected == '用户停课':
+            with closing(connection(self.db, True)) as con:
+                row = con.execute('SELECT at, body FROM student WHERE id=?', (source['eventId'],)).fetchone()
+            need(row and datetime.fromisoformat(row[0]) >= began and row[1].decode() == source['original'],
+                 '当前段 SQLite 没有同号、同文的停课输入')
+            if operation == 'resolve-stop-event':
+                need(source['original'] == payload['words'], '停课请求原话与入库原文不同')
+        else:
+            need(expected == '断线接管', '停课凭据无受支持的类别')
+            commit = source.get('takeoverCommit', source.get('eventId', ''))
+            need(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', commit),
+                 '须有可查回的接管提交')
+            try:
+                git(self.bare, 'merge-base', '--is-ancestor', commit, 'refs/heads/main')
+                current = json.loads(git(self.bare, 'show', commit + ':授课权.json'))
+                previous = json.loads(git(self.bare, 'show', commit + '^:授课权.json'))
+            except subprocess.CalledProcessError as exc:
+                raise ValueError('私有远端查不到本次接管提交或其父像') from exc
+            event = current['history'][-1]
+            need(self.e.lock_transition(previous, current) and event['event'] == 'takeover'
+                 and event['actor'] == self.side and event['reason'] == source['original']
+                 and datetime.fromisoformat(event['at']) >= began, '接管与当前段原授课权交割记录不同')
+            if operation == 'resolve-stop-event':
+                need(source['eventId'] == payload['takeover'], '接管事件号与请求不同')
+        return proof
+
     def handle(self,operation,payload):
+        if operation in ('resolve-stop-event', 'verify-stop-event'):
+            return self.stop_event(operation,payload)
         if operation=='observe-rehearsal-clock':
             from 观测输入 import observe_input
             return observe_input(self.run,self.root,payload,self.side)

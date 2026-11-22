@@ -1,0 +1,223 @@
+--- a/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
++++ b/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
+@@ -16,6 +16,7 @@
+ import stat
+ import subprocess
+ import sys
++import types
+ import uuid
+ from pathlib import Path, PurePosixPath
+ 
+@@ -27,6 +28,7 @@
+ REGISTRY = '方案/课堂执行/已审课堂活动登记R5.json'
+ CLASS_GATE = '方案/课堂执行/课堂准入核验R5.py'
+ REMOVALS = '手机删除记录.json'
++SYNC_ENTRY = '方案/系统维护/20261114-第13轮提分/工具/一键改稿-协作交接.py'
+ FIXED_TOOLS = {
+     'r12': '方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py',
+     'reference': '方案/系统维护/20261112-第12轮方法主干/工具/引用核对.py',
+@@ -446,10 +448,109 @@
+              '终态拟封签回执与已审原字节不同：' + path)
+ 
+ 
++def require_installed_sync_runner(root, head):
++    entry = source(root, SYNC_ENTRY)
++    own = Path(__file__).resolve()
++    need(own == entry and file_state(root, SYNC_ENTRY) is not None, '协作交接入口须先按原受保护程序装入')
++    raw = own.read_bytes()
++    approved = git(root, 'show', head + ':' + POLICY_GATE)
++    mobile = git(root, 'show', head + ':831-base-manifest.json')
++    need(raw == git(root, 'show', head + ':' + SYNC_ENTRY)
++         and approved == source(root, POLICY_GATE).read_bytes()
++         and mobile == source(root, '831-base-manifest.json').read_bytes(),
++         '协作交接入口和批准前像须保存于同一实际提交')
++    files = json.loads(mobile)['files']
++    need(json.loads(approved)['approvedSourceHashes'].get(SYNC_ENTRY) == digest(raw)
++         and files.get(SYNC_ENTRY) == {'sha256': digest(raw), 'bytes': len(raw)}
++         and files.get(POLICY_GATE) == {'sha256': digest(approved), 'bytes': len(approved)},
++         '协作交接入口未同时封入准入源和手机基线')
++
++
++def verify_sync_transition(root, bundle, review):
++    transition = bundle.get('syncToolTransition')
++    need(isinstance(transition, dict) and set(transition) == {'beforeSHA256', 'afterSHA256'}
++         and bundle.get('policyV2Transition') is None, '本交接入口仅接受协作工具单项过渡')
++    old, new = transition['beforeSHA256'], transition['afterSHA256']
++    path = FIXED_TOOLS['sync']
++    need(sha256_value(old) and sha256_value(new) and old != new
++         and bundle['tools']['sync']['sha256'] == bundle['preconditions'].get(path) == old
++         and path in bundle['publishPaths'] and SYNC_ENTRY not in bundle['publishPaths'],
++         '协作工具须精确声明同一路径的旧鉴权字节与新后像')
++    need(digest(git(root, 'show', bundle['baseCommit'] + ':' + path)) == old,
++         '协作鉴权工具旧字节须存在于实际父提交')
++    reviewer = review.get('reviewer')
++    need(isinstance(reviewer, str) and reviewer.strip() == reviewer and reviewer
++         and reviewer not in {'GPT', 'Claude', bundle['actor']}
++         and review.get('baseCommit') == bundle['baseCommit']
++         and review.get('syncToolTransition') == transition,
++         '缺同一实际父像、协作工具旧新像及具名非作者审单')
++    writes = []
++    for ref in bundle['patches']:
++        patch = original_json(root, ref)
++        writes.extend(op for op in patch['ops'] if relative(op['file']) == path)
++    need(len(writes) == 1 and writes[0].get('op') == 'write' and writes[0].get('overwrite') is True
++         and isinstance(writes[0].get('content'), str) and digest(writes[0]['content'].encode('utf-8')) == new,
++         '协作工具只允许一份精确整文件覆盖补丁')
++    return transition
++
++
++def sync_installation_core(raw):
++    paths = []
++    for node in ast.parse(raw).body:
++        if (isinstance(node, ast.Assign)
++                and any(isinstance(target, ast.Name) and target.id == 'INSTALL_CORE' for target in node.targets)):
++            paths.append(ast.literal_eval(node.value))
++    required = {FIXED_TOOLS['sync'], '发送闸门.py', '发送闸门/规则.json',
++                '发送闸门/说明.md', '发送闸门/katex.json', '发送闸门/放行证据.py'}
++    need(len(paths) == 1 and isinstance(paths[0], tuple) and required <= set(paths[0]),
++         '候选根闸门首装核心清单缺失或改变保护含义')
++    return {relative(path) for path in paths[0]} | {'发送闸门/普通日续时宿主接线.py'}
++
++
++def check_sync_installation_after(root, transition):
++    # 换掉旧 check/save 后，依赖程序必须和新协作工具落在同一受保护后像中。
++    anchor = source(root, '发送闸门/放行证据.py')
++    need(anchor.is_file(), '新协作程序缺同批受保护根闸门核心')
++    approved = json.loads(source(root, POLICY_GATE).read_bytes())['approvedSourceHashes']
++    mobile = json.loads(source(root, '831-base-manifest.json').read_bytes())['files']
++    for path in sync_installation_core(anchor.read_bytes()):
++        state = file_state(root, path)
++        file = source(root, path)
++        need(state and state['sha256'] == approved.get(path)
++             and mobile.get(path) == {'sha256': state['sha256'], 'bytes': file.stat().st_size},
++             '协作交接后像有未同时保护的闸门依赖：' + path)
++    rules = json.loads(source(root, '发送闸门/规则.json').read_bytes())
++    need(rules.get('协作同步SHA256') == transition['afterSHA256'],
++         '协作交接后像的闸门规则未绑定新协作工具')
++
++
++class SyncImage:
++    def __init__(self, bundle, prior_state):
++        self.transition = bundle['syncToolTransition']
++        self.old_mode = prior_state['mode']
++        self.transitioned = False
++
++    def check(self, root, immutable, final=False):
++        path = FIXED_TOOLS['sync']
++        state = file_state(root, path)
++        observed = state['sha256'] if state else None
++        before, after = self.transition['beforeSHA256'], self.transition['afterSHA256']
++        need(state and state['mode'] == self.old_mode
++             and (observed == after or (observed == before and not self.transitioned and not final)),
++             '协作工具出现未审字节、权限变化或回退')
++        checked = immutable
++        if observed == after:
++            # 先核唯一已审后像；仍交给原守卫核所有路径，包括本路径。
++            checked = dict(immutable) | {path: after}
++        guard_immutable(root, checked)
++        self.transitioned |= observed == after
++
++
+ def read_bundle(root, bundle_rel, review_rel):
+     bundle_raw = source(root, bundle_rel).read_bytes()
+     bundle = json.loads(bundle_raw)
+-    review = json.loads(source(root, review_rel).read_bytes())
++    review_raw = source(root, review_rel).read_bytes()
++    review = json.loads(review_raw)
+     need(bundle.get('schema') == SCHEMA, 'bundle schema不符')
+     need(review.get('passed') is True and review.get('nonAuthor') is True and review.get('errors') == []
+          and review.get('bundleSHA256') == digest(bundle_raw)
+@@ -468,10 +569,12 @@
+         check_ref(root, ref)
+     publish = [relative(f) for f in bundle['publishPaths']]
+     need(len(set(publish)) == len(publish) and set(bundle['preconditions']) == set(publish), 'publishPaths及preconditions须逐文件完整对应')
++    require_installed_sync_runner(root, bundle['baseCommit'])
++    verify_sync_transition(root, bundle, review)
+     for f, expected in bundle['preconditions'].items():
+         observed = file_state(root, f)
+         need((observed['sha256'] if observed else None) == expected, '写入前置SHA不符：' + f)
+-    immutable = {bundle_rel: digest(bundle_raw), review_rel: digest(source(root, review_rel).read_bytes())}
++    immutable = {bundle_rel: digest(bundle_raw), review_rel: digest(review_raw)}
+     immutable.update({ref['file']: ref['sha256'] for ref in refs})
+     transition = bundle.get('policyV2Transition')
+     if transition:
+@@ -483,8 +586,22 @@
+ 
+ 
+ def auth_and_sentinels(root, bundle):
+-    sync = load_module(root, bundle['tools']['sync']['file'], 'r13_original_collaboration')
++    ref = bundle['tools']['sync']
++    path = source(root, ref['file'])
++    return authenticate_old_sync(root, bundle, path.read_bytes())
++
++
++def authenticate_old_sync(root, bundle, raw):
++    ref = bundle['tools']['sync']
++    path = source(root, ref['file'])
++    need(ref['file'] == FIXED_TOOLS['sync'] and digest(raw) == ref['sha256'],
++         '旧协作鉴权源码不等于精确已审字节')
++    sync = types.ModuleType('r13_original_collaboration')
++    sync.__file__ = str(path)
++    with contextlib.chdir(root):
++        exec(compile(raw, str(path), 'exec'), vars(sync))
+     head = git(root, 'rev-parse', 'HEAD').decode().strip()
++    need(head == bundle['baseCommit'], '鉴权时实际父提交不符')
+     lock = sync.lock_at(head)
+     need(sync.mine(lock, bundle['actor']), '授课权不在本检出；先按原流程start，不接管')
+     gitdir = Path(git(root, 'rev-parse', '--absolute-git-dir').decode().strip()).resolve()
+@@ -630,12 +747,13 @@
+     old_protected = {f: acceptance.protected_spans(source(stage, f).read_bytes())
+                      for f in bundle['publishPaths'] if before.get(f) and f.endswith('.json')}
+     initial_ignored = ignored_names(stage)
+-    continuity_image = ContinuityImage(bundle)
++    sync_image = SyncImage(bundle, before[FIXED_TOOLS['sync']])
++    sync_image.check(stage, immutable)
+     expected_history = policy_history_expectation(stage, bundle)
+     def checkpoint():
+         unapproved_ignored = ignored_names(stage) - initial_ignored - set(bundle['publishPaths'])
+         need(not unapproved_ignored, '隔离工具新增未批准ignored产物：' + ', '.join(sorted(unapproved_ignored)))
+-        continuity_image.check(stage, immutable)
++        sync_image.check(stage, immutable)
+         return protected_check(stage, before, frozen, acceptance, old_protected, bundle['publishPaths'])
+     for i, ref in enumerate(bundle['patches'], 1):
+         products.run(stage, '01-apply-' + str(i), [tools['r12']['file'], 'apply', ref['file']])
+@@ -693,7 +811,8 @@
+     products.write('08-preservation.json', preserved)
+     need(preserved['passed'] and not reader.changed(), '最终保真或只读输入稳定性失败')
+     transition = bundle.get('policyV2Transition')
+-    continuity_image.check(stage, immutable, final=True)
++    sync_image.check(stage, immutable, final=True)
++    check_sync_installation_after(stage, bundle['syncToolTransition'])
+     if transition and transition['phase'] == 'stage':
+         require_no_policy_receipts(stage)
+         frozen_tool = json.loads(source(stage, POLICY_MANIFEST).read_bytes())['files'].get(POLICY_VERIFY)
+@@ -759,6 +878,7 @@
+ 
+ def execute(root, bundle_rel, review_rel, products):
+     bundle, immutable = read_bundle(root, bundle_rel, review_rel)
++    actual_review = original_json(root, {'file': review_rel, 'sha256': immutable[review_rel]})
+     runner = Path(__file__).resolve()
+     need(runner.is_relative_to(root), '主入口必须先作为仓库相对文件装入，不能从外部脚本冒运行')
+     runner_rel = runner.relative_to(root).as_posix()
+@@ -827,7 +947,9 @@
+         need(not changed(before, snapshot(root, extra)), '真实工作树出现未知并发变化，未回写')
+         need(git(root, 'rev-parse', 'HEAD').decode().strip() == bundle['baseCommit']
+              and sentinel_values(sentinels) == sentinel_before, 'HEAD/索引/授课凭据变化，未回写')
+-        auth_and_sentinels(root, bundle)
++        again_gitdir, again_watch, again_values = auth_and_sentinels(root, bundle)
++        need((again_gitdir, again_watch, again_values) == (gitdir, sentinels, sentinel_before),
++             '提交前旧工具重鉴时权证或索引发生变化')
+         def finalize(delta):
+             need(not changed(after, snapshot(root, set(before) | set(after))), '发布后发现未知并发变化')
+             need(git(root, 'rev-parse', 'HEAD').decode().strip() == bundle['baseCommit']
+@@ -837,6 +959,10 @@
+                       'indexAndCredentialBytesUnchanged': True, 'formalFactsWritten': False,
+                       'committed': False, 'pushed': False, 'sandboxChecksPassed': True,
+                       'freshCheckoutRelativeEntryExecuted': runner_rel, 'workerCredentialCopied': False}
++            check_sync_installation_after(root, bundle['syncToolTransition'])
++            report['syncToolTransition'] = dict(bundle['syncToolTransition'], path=FIXED_TOOLS['sync'],
++                                               reviewer=actual_review['reviewer'], reviewSHA256=immutable[review_rel],
++                                               oldToolAuthorityRecheckedBeforePublish=True)
+             transition = bundle.get('policyV2Transition')
+             if transition and transition['phase'] == 'stage':
+                 report['policyV2Stage'] = record_policy_stage(root, transition, delta, products)
