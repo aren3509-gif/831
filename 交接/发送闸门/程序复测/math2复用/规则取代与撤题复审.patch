@@ -1,0 +1,167 @@
+diff --git a/发送闸门.py b/发送闸门.py
+index 99f8638..2b66951 100644
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -1105,11 +1105,31 @@ def append_requirements():
+     return rows
+ 
+ 
+-def active_requirements(reqs=None):
++def requirement_types(row):
++    return set(row.get('类型') or (*ONSPOT_TYPES, *SEALED_TYPES, *NO_REVIEW))
++
++
++def active_requirements(reqs=None, *, typ=None):
+     if reqs is None:
+         reqs = append_requirements()
+-    superseded = {r.get('取代') for r in reqs if r.get('取代')}
+-    return [r for r in reqs if r['id'] not in superseded]
++    active = {}
++    for row in reqs:
++        superseded = row.get('取代')
++        scope = requirement_types(row)
++        if superseded in active:
++            old, remaining = active[superseded]
++            # 已登记的旧事件保留原有整条取代含义。
++            remaining = remaining - scope if row.get('取代按类型') is True else set()
++            if remaining:
++                active[superseded] = old, remaining
++            else:
++                del active[superseded]
++        active[row['id']] = row, scope
++    if typ is not None:
++        # 逐稿审查附绑定原事件，别的类型缩减范围时本类型原签保持有效。
++        return [row for row, remaining in active.values() if typ in remaining]
++    return [row if remaining == requirement_types(row) else dict(row, 类型=sorted(remaining))
++            for row, remaining in active.values()]
+ 
+ 
+ def practice_feedback(row, sessions):
+@@ -3308,9 +3328,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
+         empty_other_rules = q['id'] == 'Q-G01' and not ids
+         qs.append(dict(id=q['id'], 问题=q['q'], 可不适用=q['na'] or empty_other_rules,
+                        锚节=anchor, 条文=item_texts(ids)))
+-    for r in active_requirements():
+-        if not r.get('类型') or typ in r['类型']:
+-            qs.append(dict(id='Q-R-' + r['id'], 问题='课中新要求：' + r['原话'], 规则依据=r, 可不适用=False, 锚节='全文', 条文=[]))
++    for r in active_requirements(typ=typ):
++        qs.append(dict(id='Q-R-' + r['id'], 问题='课中新要求：' + r['原话'], 规则依据=r, 可不适用=False, 锚节='全文', 条文=[]))
+     for pr in practices():
+         if not pr.get('类型') or typ in pr['类型']:
+             qs.append(dict(id='Q-R-' + pr['id'], 问题='已验证有效做法：' + pr['做法'], 规则依据=pr, 可不适用=True, 锚节='全文', 条文=[]))
+@@ -3675,10 +3694,15 @@ def packet_fingerprints(packet):
+     return result
+ 
+ 
+-def changed_questions_since(original, current):
+-    """仅比较这份稿实际被问及的问题、所附有序条文及锚节。"""
++def changed_questions_since(original, current, *, sealed=None):
++    """比较本稿现在仍需回答的问题，已撤的问题保原签供回溯。"""
+     old, new = packet_fingerprints(original), packet_fingerprints(current)
+-    return {q: (old.get(q), fp) for q, fp in new.items() if old.get(q) != fp}
++    if sealed is None:
++        sealed = old  # 旧封存没有记录当时适用的题目集合。
++    need(isinstance(sealed, dict) and all(q in old and old[q] == fp for q, fp in sealed.items()),
++         '封存适用问题有未审或与原签指纹不符的条目')
++    # 已撤且经重封的问题重新生效时只补这一问，原签指纹仍作追溯锚。
++    return {q: (old.get(q), fp) for q, fp in new.items() if sealed.get(q) != fp}
+ 
+ 
+ def review_context(packet):
+@@ -3780,19 +3804,19 @@ def prior_question_reviews(it, current, side):
+ def supplementary_reviews(it, current, side, *, reseal=False, plan=None):
+     """每个变化Q分别在前一次有效审查上补签；新审单只在重封时生效。"""
+     reviewed, versions, used_challenges = prior_question_reviews(it, current, side)
+-    changes = changed_questions_since(reviewed, current)
++    changes = changed_questions_since(reviewed, current, sealed=it.get('封存适用审查项'))
+     accepted, errors = list(it.get('补审', [])), []
+     used_runs = {r['runId'] for r in it['审查'] + it.get('历史审单', []) + accepted}
+     p = ROOT / current['草稿']
+     version = rules_version() if reseal and changes else None
+     candidates = [(f, load_json(f)) for f in sorted(p.parent.glob(p.stem + '.补审-*.json'))] if version else []
+-    for qid in changes:
++    for qid, (before, after) in changes.items():
+         original_version = versions.get(qid, it['原审规则版本'])
+         valid = []
+         for path, rv in candidates:
+             binding = rv.get('补审依据') or {}
+             if (binding.get('问题'), binding.get('新版本'), binding.get('原指纹'), binding.get('新指纹')) != (
+-                    qid, version, *changes[qid]):
++                    qid, version, before, after):
+                 continue
+             need(not path.is_symlink(), '补审单须是稿件旁的普通文件')
+             full = make_packet(p, rv.get('审查序号'), rv.get('考核池长度'), plan)
+@@ -4806,6 +4830,7 @@ def cmd_seal(a):
+         n = required_reviews(typ, extra, True)
+         revs = []
+         packets, supplements, history, original_version = {}, [], [], version
++        applicable_questions = {}
+         if n and not hits:
+             prior = prior_by_path.get(rel(p), {})
+             original_issues = retained_review_issues(review_files(prior))
+@@ -4826,6 +4851,7 @@ def cmd_seal(a):
+             if reuse:
+                 prior = recover_original_packets(prior, plan)
+                 current = make_packet(p, plan=plan)
++                applicable_questions = packet_fingerprints(current)
+                 packets = prior['原签审查包']
+                 original_version = prior['原审规则版本']
+                 revs, rh = reviews_for(p, raw, body, typ, n, 'GPT' if day>1 else None, True, plan, archived=packets)
+@@ -4837,6 +4863,8 @@ def cmd_seal(a):
+                 old = prior.get('审查', []) + prior.get('补审', [])
+                 history.extend({k:r[k] for k in ('file','sha256','runId','challengeId') if k in r} for r in old if 'runId' in r)
+                 revs, rh = reviews_for(p,raw,body,typ,n,'GPT' if day>1 else None,True,plan,capture=packets,files=fresh)
++                if packets:
++                    applicable_questions = packet_fingerprints(decode_review_packet(next(iter(packets.values()))))
+                 if any({r.get(k) for r in revs} & {r[k] for r in history if k in r} for k in ('runId', 'challengeId')):
+                     rh.append(hit('F26','重新全审不得复用历史审查运行'))
+             hits += rh
+@@ -4850,7 +4878,8 @@ def cmd_seal(a):
+         prep=preparation_attestation(day,raw,h,revs)
+         items.append(dict(序号=i, 草稿=rel(p), 草稿SHA256=sha_text(raw), 正文SHA256=sha_text(body), 类型=typ, 阶段=stage,
+                           材料=mid, 来源=source, 来源SHA256=src_sha, 备课核验=prep,经济学核验=gold, 审查=revs, 宽度=wrec,
+-                          规则版本=version, 原审规则版本=original_version, 原签审查包=packets, 补审=supplements, 历史审单=history))
++                          规则版本=version, 原审规则版本=original_version, 原签审查包=packets, 补审=supplements,
++                          历史审单=history, 封存适用审查项=applicable_questions))
+     if bad:
+         print('封存未通过：')
+         for name, hits in bad:
+@@ -6130,8 +6159,11 @@ def cmd_new_requirement(a):
+         save_session(sess)
+         print('已登记 ' + existing[0]['id'] + '，沿用原生效编号。')
+         return 0
++    active = active_requirements(rows['items'])
+     if scope['取代']:
+-        need(any(r['id']==scope['取代'] for r in active_requirements(rows['items'])), '取代项须是实际生效的旧要求')
++        replaced = next((r for r in active if r['id'] == scope['取代']), None)
++        need(replaced is not None, '取代项须是实际生效的旧要求')
++        need(requirement_types(replaced) & requirement_types(scope), '新旧要求适用类型无交集，不能取代')
+     need(requirement_checks(dict(scope,id='待编号')), '要求仅面向免审消息时须有可执行的禁用或必含落点')
+     observed = proof.get('observedAt')
+     try:
+@@ -6142,10 +6174,12 @@ def cmd_new_requirement(a):
+     rid = 'REQ-%s-%03d' % (instant.astimezone(BJ).strftime('%Y%m%d'), len(rows['items']) + 1)
+     item = dict(id=rid, 原话=a.words, 时间=observed, 天=sess['day'], 起始编号=len(sess['releases'])+1,
+                 登记端=sess['side'], 前缀SHA256=evidence.digest(rows['items']), **scope)
+-    fake = dict(id=rid, file='发送闸门/追加/课中新要求.json', section=rid, text=a.words, fp=item_fp(a.words))
+-    cands = conflict_candidates(fake)
+-    for old in active_requirements(rows['items']):
+-        overlap = not old['类型'] or not scope['类型'] or bool(set(old['类型']) & set(scope['类型']))
++    if scope['取代']:
++        item['取代按类型'] = True
++    draft = dict(id=rid, file='发送闸门/追加/课中新要求.json', section=rid, text=a.words, fp=item_fp(a.words))
++    cands = conflict_candidates(draft)
++    for old in active:
++        overlap = bool(requirement_types(old) & requirement_types(scope))
+         opposing = overlap and (any(re.search(p,w) for p in old.get('禁用',[]) for w in scope['必含'])
+                                 or any(re.search(p,w) for p in scope['禁用'] for w in old.get('必含',[])))
+         if opposing or old['id']==scope['取代']:
+@@ -6285,7 +6319,7 @@ def cmd_packet(a):
+         need(it, '须先有已保存的原封存')
+         it = recover_original_packets(it)
+         original, versions, _ = prior_question_reviews(it, pk, stored_review_side(it['审查']))
+-        changes = changed_questions_since(original, pk)
++        changes = changed_questions_since(original, pk, sealed=it.get('封存适用审查项'))
+         pk = supplement_packet(pk, a.question, changes, versions.get(a.question, it['原审规则版本']), rules_version())
+     out = Path(a.out) if a.out else None
+     text = json.dumps(pk, ensure_ascii=False, indent=1)

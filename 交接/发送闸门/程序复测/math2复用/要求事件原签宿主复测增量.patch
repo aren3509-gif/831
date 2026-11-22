@@ -1,0 +1,148 @@
+--- a/交接/发送闸门/程序复测/规则变化复测.py
++++ b/交接/发送闸门/程序复测/规则变化复测.py
+@@ -51,8 +51,47 @@
+         service['versions'].append(payload['version'])
+         return {'attestationId':'试验-'+payload['version'][:10], 'boundPayloadSHA256':g.evidence.digest(payload)}
+     if op=='reserve-release':
+-        return dict(reservationId='预留'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),
++        def original_event(row, expected):
++            actual = dict(row)
++            event_id = actual.pop('宿主登记号')
++            if expected.get(event_id) != g.evidence.encoded(actual):
++                raise g.GateError('试验宿主：预留中的要求与原登记不同')
++
++        with contextlib.closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)) as conn:
++            saved = dict(conn.execute('select id,event from requirements'))
++        for row in payload['pendingRequirements']:
++            original_event(row, saved)
++        result = dict(reservationId='预留'+payload['key'],payloadSHA256=g.evidence.digest(payload['wire']),
+             noUnapprovedEvents=True,studentContextVerified=True,previousImagesVerified=True,currentStageVerified=True,clockVerified=True,requirementsVerified=True)
++        proof = payload.get('requirementScopeProof')
++        service['reservations'].append((payload['intent']['type'], copy.deepcopy(proof)))
++        if proof is not None:
++            typ, prefix = proof['type'], proof['requirementPrefix']
++            assert typ == payload['intent']['type']
++            assert g.evidence.digest(prefix) == payload['state']['requirementsSHA256']
++            assert len(prefix) == payload['state']['requirementsCount']
++            all_types = set(g.ONSPOT_TYPES + g.SEALED_TYPES + g.NO_REVIEW)
++            scopes = {}
++            for index, row in enumerate(prefix):
++                original_event(row, saved)
++                assert row['前缀SHA256'] == g.evidence.digest(prefix[:index])
++                declared = set(row['类型']) if row['类型'] else all_types
++                old = row.get('取代')
++                if old in scopes:
++                    if row.get('取代按类型'):
++                        scopes[old] = scopes[old] - declared
++                        if not scopes[old]:
++                            del scopes[old]
++                    else:
++                        del scopes[old]
++                scopes[row['id']] = declared
++            assert list(scopes) == [row['id'] for row in payload['pendingRequirements']]
++            assert [rid for rid, types in scopes.items() if typ in types] == proof['effectiveRequirementIds']
++            if service['scopeReply'] == '错摘要':
++                result['boundRequirementScopeSHA256'] = '0'*64
++            elif service['scopeReply'] == '核准':
++                result['boundRequirementScopeSHA256'] = g.evidence.digest(proof)
++        return result
+     if op=='deliver-release':
+         event=json.loads(subprocess.run(['git','--git-dir',str(bare),'show',payload['releaseCommit']+':event.json'],check=True,capture_output=True).stdout)
+         assert event['key']==payload['key'] and g.evidence.digest(event)==payload['eventSHA256']
+@@ -71,7 +110,9 @@
+         with contextlib.closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)) as reader:
+             commit,wire=reader.execute('select oid,wire from delivery where id=?',(key,)).fetchone()
+         event=json.loads(subprocess.run(['git','--git-dir',str(bare),'show',commit+':event.json'],check=True,capture_output=True).stdout)
+-        assert event['record']==r and json.loads(wire)['text']==g.printable(event['body'],r['day'],r['M'])
++        if event['record']!=r:
++            raise g.GateError('仓外回放输入与持久放行不符')
++        assert json.loads(wire)['text']==g.printable(event['body'],r['day'],r['M'])
+         pack=g.verify_rule_package(payload['rulePackage'])
+         assert pack['版本']==r['规则版本'] and g.sha_file(root/'发送闸门.py')==pack['文件SHA256']['发送闸门.py']
+         active,loader=g.active_requirements,g.load_json
+@@ -82,7 +123,7 @@
+                 if data is not None:return json.loads(data)
+                 if default is not None:return default
+             return loader(path,default)
+-        g.load_json=snapshot_json;g.active_requirements=lambda reqs=None:active(payload['requirementPrefix'] if reqs is None else reqs)
++        g.load_json=snapshot_json;g.active_requirements=lambda reqs=None, **kwargs:active(payload['requirementPrefix'] if reqs is None else reqs, **kwargs)
+         try:
+             failures=g.body_checks(event['body'],r['类型'],r['day'],g.rules(),g.registry(),None,'',r['放行前']['answering'],stage=r['阶段'],source=r['来源'])[0]
+             if failures:raise g.GateError('历史字节重跑机械检查失败：'+str(failures))
+@@ -102,8 +143,8 @@
+     before_facts=facts();runtime_sha=g.sha_file(root/g.RUNTIME)
+     baseline=g.record_version();chainfile=g.ADD/'规则版本链.json'
+     cmd('add',g.rel(chainfile));cmd('-c','user.email=test@invalid','-c','user.name=规则试验','commit','-qm','登记基线规则包')
+-    service={'versions':[]}
+-    msg={'以后事务不要说稍等':'课堂测试消息一','更正为事务必须说稍等':'课堂测试消息二','工程范围试验':'课堂测试消息三','以后事务和接手报告须用收到':'课堂测试消息四','只将接手报告更正为稍等':'课堂测试消息五','更正上一项要求的实际适用范围':'课堂测试消息六'}
++    service={'versions':[],'reservations':[],'scopeReply':'核准'}
++    msg={'以后事务不要说稍等':'课堂测试消息一','更正为事务必须说稍等':'课堂测试消息二','工程范围试验':'课堂测试消息三','以后事务和接手报告须用收到':'课堂测试消息四','只将接手报告更正为稍等':'课堂测试消息五','更正上一项要求的实际适用范围':'课堂测试消息六','以后事务和净题都带收到':'课堂测试消息七','只重定事务的必含项':'课堂测试消息八'}
+     # 安装能力、授课权、外部宿主和账本是组件夹具；使用实际规则读取、验前缀、封包、回放及落盘逻辑。
+     g.native_ok=bind_host
+     g.verify_capability=lambda side:None
+@@ -139,8 +180,9 @@
+     scoped=g.append_requirements()[-1]
+     test_entry('只改接手报告且保事务原要求',True,'新要求','只将接手报告更正为稍等','--类型','接手报告','--必含','稍等',
+                '--取代',scoped['id'],'--冲突处置',scoped['id']+'=以新要求为准，原话只更正接手报告')
+-    assert_case('未被取代的事务仍使用旧要求原ID与生效范围',
+-                any(x['id']==scoped['id'] and x['类型']==['事务'] for x in g.active_requirements()))
++    assert_case('未被取代的事务保留原登记字节且旧项退出被取代的接手报告',
++                scoped in g.active_requirements(typ='事务') and scoped not in g.active_requirements(typ='接手报告')
++                and scoped in g.active_requirements())
+     # 课外登记的下一日并未生成真实会话或记作开课；只检跨日 F22。
+     first_day=g.load_session(1);first_day['state']='closed';g.save_session(first_day)
+     cmd('add',g.rel(g.session_path(1)),g.rel(g.ADD/'课中新要求.json'))
+@@ -166,6 +208,7 @@
+     test_entry('跨日后仍拒绝缺被保留必含项的事务',False,'核',scope2,reason='课中新要求必含：收到')
+     ok2=save_draft(2,'事务','收到。','次日正例')
+     test_entry('跨日后满足保留义务的事务可投递',True,'核',ok2)
++    assert_case('本稿义务未改变时宿主请求保旧结构',service['reservations'][-1]==('事务',None))
+     s2=g.load_session(2)
+     s2['state']='closed';g.save_session(s2)
+     # current_session 取最后一个已创建的日文件，本例不再模拟课时倒退。
+@@ -178,6 +221,25 @@
+     test_entry('显式取代并解决对应冲突',True,'新要求','更正为事务必须说稍等','--类型','事务','--必含','稍等','--取代',req['id'],'--冲突处置',req['id']+'=以新要求为准，学生这次明确更正原话')
+     new2=save_draft(2,'事务','收到，稍等。','次日同时保留未撤要求')
+     test_entry('取代后原先被拦的事务按新要求通过',True,'核',new2)
++    test_entry('宿主登记同时适用事务与净题的测试要求',True,
++               '新要求','以后事务和净题都带收到','--类型','事务,净题','--必含','收到')
++    rule_two=g.append_requirements()[-1]
++    test_entry('按签字范围只取代事务，对净题继续保原事件',True,
++               '新要求','只重定事务的必含项','--类型','事务','--必含','收到','--取代',rule_two['id'],
++               '--冲突处置',rule_two['id']+'=以新要求为准，只改事务范围')
++    original_count=len(g.load_session(2)['releases'])
++    for reply in ('缺回绑','错摘要'):
++        service['scopeReply']=reply
++        test_entry('宿主范围'+reply+'不投递',False,'核',new2,reason='可信宿主未核准本稿按原事件计算的取代范围')
++        assert len(g.load_session(2)['releases'])==original_count
++    service['scopeReply']='核准'
++    test_entry('只排除本稿被取代义务并核回全量原事件后投递',True,'核',new2)
++    typ, proof=service['reservations'][-1]
++    release=g.load_session(2)['releases'][-1]
++    assert_case('实际投递绑定按稿型原事件证明，原宽范围事件保持逐字',
++                typ=='事务' and rule_two in proof['requirementPrefix']
++                and rule_two['id'] not in proof['effectiveRequirementIds']
++                and release['要求范围核准SHA256']==g.evidence.digest(proof))
+     close=save_draft(2,'收口','今天到这里。\n\n改进指令：无待改项','收口')
+     test_entry('实际日结开始入口',True,'日结开始')
+     note='\n'.join(f'{kind}：\n好的：暂无证据。\n不足：暂无证据。' for kind in ('学生','讲课','系统'))+'\n改进指令：无待改项'
+@@ -240,7 +302,18 @@
+     assert_case('同次保存前两个不同版本依序生效',len(rows)==3 and first['规则版本']!=second['规则版本'] and len(service['versions'])==2)
+     assert_case('收口附测试宿主不可串用的版本回执',all(r['日结追加核准']['version']==r['规则版本'] for r in (first,second)))
+     check=g.replay_new_releases(s['releases'],{'releases':[]})
+-    assert_case('旧事务与两次新版收口取原包全过程回放',not check,check)
++    assert_case('旧事务、带范围核准事务与两次新版收口取原包全过程回放',not check,check)
++    for case,change in (
++            ('需核准的历史记录漏掉摘要',lambda r:r.pop('要求范围核准SHA256')),
++            ('需核准的历史记录改写摘要',lambda r:r.update(要求范围核准SHA256='0'*64)),
++            ('未改变本稿范围时夹入摘要',lambda r:r.update(要求范围核准SHA256='0'*64))):
++        mutated=copy.deepcopy(s['releases'])
++        needs_scope=not case.startswith('未改变')
++        row=next(row for row in mutated if ('要求范围核准SHA256' in row)==needs_scope)
++        change(row)
++        readback=g.replay_new_releases(mutated,{'releases':[]})
++        assert_case(case+'被实际规则前缀拒绝',
++            '第%d条放行的适用要求范围核准与原事件不符'%row['M'] in readback,readback)
+     # 已发原件中的核准号必须由回放宿主独立返回。只改回放证明的读回号。
+     saved_native=g.native_ok
+     def bad_approval(side,op,payload,field='verified'):

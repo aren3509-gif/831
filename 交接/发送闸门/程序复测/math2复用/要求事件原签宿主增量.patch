@@ -1,0 +1,150 @@
+--- a/发送闸门.py
++++ b/发送闸门.py
+@@ -1109,9 +1109,7 @@
+     return set(row.get('类型') or (*ONSPOT_TYPES, *SEALED_TYPES, *NO_REVIEW))
+ 
+ 
+-def active_requirements(reqs=None, *, typ=None):
+-    if reqs is None:
+-        reqs = append_requirements()
++def requirement_scopes(reqs):
+     active = {}
+     for row in reqs:
+         superseded = row.get('取代')
+@@ -1125,11 +1123,21 @@
+             else:
+                 del active[superseded]
+         active[row['id']] = row, scope
+-    if typ is not None:
+-        # 逐稿审查附绑定原事件，别的类型缩减范围时本类型原签保持有效。
+-        return [row for row, remaining in active.values() if typ in remaining]
+-    return [row if remaining == requirement_types(row) else dict(row, 类型=sorted(remaining))
+-            for row, remaining in active.values()]
++    return active
++
++
++def active_requirements(reqs=None, *, typ=None):
++    # 供放行和逐稿审查使用的都是宿主登记原事件。范围计算只决定是否纳入。
++    active = requirement_scopes(append_requirements() if reqs is None else reqs)
++    return [row for row, remaining in active.values() if typ is None or typ in remaining]
++
++
++def release_requirement_scope(reqs, typ):
++    active = requirement_scopes(reqs)
++    if any(typ in requirement_types(row) and typ not in remaining for row, remaining in active.values()):
++        return dict(type=typ, requirementPrefix=reqs,
++                    effectiveRequirementIds=[row['id'] for row, remaining in active.values() if typ in remaining])
++    return None
+ 
+ 
+ def practice_feedback(row, sessions):
+@@ -1376,8 +1384,9 @@
+     drafts = rt.get('frozenDrafts') or {}
+     return all(isinstance(drafts.get(k),dict) and drafts[k].get('frozen') is True for k in keys)
+ 
+-def state_snapshot(reg, rt, rec, sess, rv):
+-    reqs = append_requirements()
++def state_snapshot(reg, rt, rec, sess, rv, reqs=None):
++    if reqs is None:
++        reqs = append_requirements()
+     st = dict(runtimeSHA256=sha_file(ROOT / RUNTIME), day=rt.get('day'), currentStageId=rt.get('currentStageId'),
+               pending=sorted(pending_stage_ids(reg, rec)), frozenKeys=sorted((rt.get('frozenDrafts') or {}).keys()),
+               releasedStages=sorted(released_stages([sess])), count=len(sess['releases']),
+@@ -1518,9 +1527,7 @@
+     elif answering and typ not in ('读题核对', '核答反馈', '纯判定', '核答材料', '答疑', '收口', '接手报告'):
+         if typ not in ('净题', '接手题'):
+             hits.append(hit('F19', '学生作答期间只许发事务、读题核对、答疑或交卷后的核答'))
+-    for r in active_requirements():
+-        if r.get('类型') and typ not in r['类型']:
+-            continue
++    for r in active_requirements(typ=typ):
+         for pat in r.get('禁用', []):
+             if re.search(pat, body):
+                 hits.append(hit('F22', '课中新要求禁用：' + r['原话'][:20]))
+@@ -1818,17 +1825,25 @@
+         rv = record_version()
+         if approval:
+             need(approval['version'] == rv, '日结规则在核准后又有变动')
+-        pre = state_snapshot(reg, rt, rec, sess, rv)
++        reqs = append_requirements()
++        pre = state_snapshot(reg, rt, rec, sess, rv, reqs)
+         m = len(sess['releases']) + 1
+         wire = dict(text=printable(body, sess['day'], m), attachments=attachment_manifest(body))
+         if '准入取文' in extra:
+             verify_release_projection(extra['准入取文'], body, wire['attachments'])
+         key = 'release:%d:%d' % (sess['day'], m)
+         request = dict(key=key, wire=wire, intent=intent, state=pre, approvedHead=git('rev-parse','HEAD').strip(),
+-                       pendingRequirements=active_requirements(), previousDelivery=earlier_receipts[-1:])
++                       pendingRequirements=active_requirements(reqs), previousDelivery=earlier_receipts[-1:])
++        scope_proof = release_requirement_scope(reqs, typ)
++        if scope_proof is not None:
++            request['requirementScopeProof'] = scope_proof
+         if deadline is not None:
+             request['teachingDeadlineUTC'] = deadline
+         reservation = native_ok(side, 'reserve-release', request)
++        if scope_proof is not None:
++            scope_sha = evidence.digest(scope_proof)
++            need(reservation.get('boundRequirementScopeSHA256') == scope_sha,
++                 '可信宿主未核准本稿按原事件计算的取代范围')
+         if deadline is not None:
+             need(reservation.get('teachingDeadlineUTC') == deadline, '可信宿主未独立核准本次教学截止')
+         need(reservation.get('reservationId') and reservation.get('payloadSHA256') == evidence.digest(wire) and
+@@ -1852,6 +1867,8 @@
+                       运行账快照=rel(snap), 宿主预留=reservation['reservationId'], 投递SHA256=evidence.digest(wire), **extra)
+         if approval:
+             record['日结追加核准'] = approval
++        if scope_proof is not None:
++            record['要求范围核准SHA256'] = scope_sha
+         if deadline is not None:
+             record['teachingDeadlineUTC'] = deadline
+         record['放行后摘要'] = sha_text(json.dumps(record, ensure_ascii=False, sort_keys=True))
+@@ -3894,7 +3911,10 @@
+             assigned.setdefault(check, []).append((item['file'], item['section'], item['fp']))
+     for q in R['审查项'] + extra:
+         out[q['id']] = evidence.digest([q, assigned.get(q['id'], [])])
+-    for row in active_requirements() + practices():
++    for row, remaining in requirement_scopes(append_requirements()).values():
++        out['Q-R-' + row['id']] = evidence.digest(row if remaining == requirement_types(row)
++                                                   else [row, sorted(remaining)])
++    for row in practices():
+         out['Q-R-' + row['id']] = evidence.digest(row)
+     return out
+ 
+@@ -5496,6 +5516,10 @@
+             probs.append('第%d条放行与当时要求事件的原文前缀或生效编号不符'%r['M'])
+         else:
+             req_index = count
++            scoped = release_requirement_scope(reqs[:count], r['类型'])
++            if scoped is not None or '要求范围核准SHA256' in r:
++                if scoped is None or r.get('要求范围核准SHA256') != evidence.digest(scoped):
++                    probs.append('第%d条放行的适用要求范围核准与原事件不符' % r['M'])
+         if not pre or pre.get('previousPost') != prev_post:
+             probs.append('第%d条放行的放行前状态与上一条衔接不上' % r['M'])
+         if r.get('放行前摘要') != sha_text(json.dumps(pre, ensure_ascii=False, sort_keys=True)):
+@@ -6159,11 +6183,12 @@
+         save_session(sess)
+         print('已登记 ' + existing[0]['id'] + '，沿用原生效编号。')
+         return 0
+-    active = active_requirements(rows['items'])
++    active = requirement_scopes(rows['items'])
++    types = requirement_types(scope)
+     if scope['取代']:
+-        replaced = next((r for r in active if r['id'] == scope['取代']), None)
++        replaced = active.get(scope['取代'])
+         need(replaced is not None, '取代项须是实际生效的旧要求')
+-        need(requirement_types(replaced) & requirement_types(scope), '新旧要求适用类型无交集，不能取代')
++        need(replaced[1] & types, '新旧要求适用类型无交集，不能取代')
+     need(requirement_checks(dict(scope,id='待编号')), '要求仅面向免审消息时须有可执行的禁用或必含落点')
+     observed = proof.get('observedAt')
+     try:
+@@ -6178,8 +6203,8 @@
+         item['取代按类型'] = True
+     draft = dict(id=rid, file='发送闸门/追加/课中新要求.json', section=rid, text=a.words, fp=item_fp(a.words))
+     cands = conflict_candidates(draft)
+-    for old in active:
+-        overlap = bool(requirement_types(old) & requirement_types(scope))
++    for old, remaining in active.values():
++        overlap = bool(remaining & types)
+         opposing = overlap and (any(re.search(p,w) for p in old.get('禁用',[]) for w in scope['必含'])
+                                 or any(re.search(p,w) for p in scope['禁用'] for w in old.get('必含',[])))
+         if opposing or old['id']==scope['取代']:

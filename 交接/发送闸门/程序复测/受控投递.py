@@ -359,8 +359,9 @@ def main(candidate):
     git(fixture, 'config', 'commit.gpgsign', 'false')
     original_clock_modules = tuple(path.relative_to(candidate).as_posix()
                                    for path in sorted((candidate / '方案/课堂执行').glob('*.py')))
+    layout = tuple(str(path.relative_to(candidate)) for path in candidate.glob('发送闸门/完整正文排版.py'))
     sources = {name: sha(put(fixture, name, (candidate / name).read_bytes()).read_bytes())
-               for name in dict.fromkeys((*FILES, '发送闸门/规则.json', *original_clock_modules))}
+               for name in dict.fromkeys((*FILES, *layout, '发送闸门/规则.json', *original_clock_modules))}
     put(fixture, 'images/a.png', png(64, 36, (43, 103, 151)))
     put(fixture, 'images/b.png', png(42, 62, (230, 154, 68)))
     put(fixture, DRAFT, BODY.encode())

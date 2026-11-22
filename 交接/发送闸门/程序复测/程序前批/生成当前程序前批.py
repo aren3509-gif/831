@@ -99,13 +99,23 @@ def observe(proc, root):
     return {"exit": proc.returncode, "detail": detail[-850:]}
 
 
-def prepare(base_repo, candidate_repo, output, lab):
+def prepare(base_repo, candidate_repo, output, lab, current=False):
     base = git(base_repo, "rev-parse", "--verify", BASE + "^{commit}").decode().strip()
-    candidate = git(candidate_repo, "rev-parse", "--verify", CANDIDATE + "^{commit}").decode().strip()
+    revision = CANDIDATE
+    if current:
+        manifest = json.loads((Path(__file__).resolve().parents[1] / "程序候选指纹.json").read_bytes())
+        revision = manifest["隔离程序提交"]
+    candidate = git(candidate_repo, "rev-parse", "--verify", revision + "^{commit}").decode().strip()
     tree = git(candidate_repo, "rev-parse", candidate + "^{tree}").decode().strip()
     parts = git(candidate_repo, "diff", "--name-status", "--no-renames", "-z", base, candidate, "--", "*.py").split(b"\0")
     deltas = {path.decode(): state.decode() for state, path in zip(parts[:-1:2], parts[1:-1:2], strict=True)}
-    need(len(deltas) == 13 and set(deltas.values()) == {"A", "M"} and {SYNC, CONTINUITY} <= set(deltas),
+    original = git(candidate_repo, "diff", "--name-only", "--no-renames", "-z", base, CANDIDATE, "--", "*.py")
+    paths = {name.decode() for name in original.split(b"\0") if name}
+    need(len(paths) == 13 and {SYNC, CONTINUITY} <= paths, "原批程序路径与交接不符")
+    if current:
+        need(tree == manifest["树"], "当前程序完整 Git 树不符")
+        paths.add("发送闸门/完整正文排版.py")
+    need(set(deltas) == paths and set(deltas.values()) == {"A", "M"},
          "当前纯程序差分范围与已核定 Git 对象不符")
     ops, fingerprints = [], {}
     for path, status in sorted(deltas.items()):
@@ -222,6 +232,7 @@ def prepare(base_repo, candidate_repo, output, lab):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--当前程序", action="store_true", help="使用交接分支当前已核程序指纹")
     for name in ("基准库", "候选库", "输出"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
@@ -231,7 +242,7 @@ def main():
     os.umask(0o077)
     output.mkdir()
     with tempfile.TemporaryDirectory(prefix="831-current-program-front-") as scratch:
-        result = prepare(base, candidate, output, Path(scratch))
+        result = prepare(base, candidate, output, Path(scratch), current=args.当前程序)
     record(output / "当前差分实测.json", result)
     sys.stdout.buffer.write(encode(result))
 

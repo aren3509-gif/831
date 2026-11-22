@@ -1,0 +1,119 @@
+--- a/交接/发送闸门/程序复测/规则变化复测.py
++++ b/交接/发送闸门/程序复测/规则变化复测.py
+@@ -103,7 +103,7 @@
+     baseline=g.record_version();chainfile=g.ADD/'规则版本链.json'
+     cmd('add',g.rel(chainfile));cmd('-c','user.email=test@invalid','-c','user.name=规则试验','commit','-qm','登记基线规则包')
+     service={'versions':[]}
+-    msg={'以后事务不要说稍等':'课堂测试消息一','更正为事务必须说稍等':'课堂测试消息二','工程范围试验':'课堂测试消息三'}
++    msg={'以后事务不要说稍等':'课堂测试消息一','更正为事务必须说稍等':'课堂测试消息二','工程范围试验':'课堂测试消息三','以后事务和接手报告须用收到':'课堂测试消息四','只将接手报告更正为稍等':'课堂测试消息五','更正上一项要求的实际适用范围':'课堂测试消息六'}
+     # 安装能力、授课权、外部宿主和账本是组件夹具；使用实际规则读取、验前缀、封包、回放及落盘逻辑。
+     g.native_ok=bind_host
+     g.verify_capability=lambda side:None
+@@ -135,6 +135,12 @@
+     test_entry('第二次原话的适用类型拼错即不得生效',False,'新要求','工程范围试验','--类型','不存在',reason='未知消息类型')
+     test_entry('未完成处置时阻断下一次放行',False,'核',ok1,reason='尚未逐条处置')
+     test_entry('同一原话修正范围解除待处置',True,'新要求','工程范围试验','--类型','小结','--必含','工程范围内容')
++    test_entry('登记同时用于事务和接手报告的要求',True,'新要求','以后事务和接手报告须用收到','--类型','事务,接手报告','--必含','收到')
++    scoped=g.append_requirements()[-1]
++    test_entry('只改接手报告且保事务原要求',True,'新要求','只将接手报告更正为稍等','--类型','接手报告','--必含','稍等',
++               '--取代',scoped['id'],'--冲突处置',scoped['id']+'=以新要求为准，原话只更正接手报告')
++    assert_case('未被取代的事务仍使用旧要求原ID与生效范围',
++                any(x['id']==scoped['id'] and x['类型']==['事务'] for x in g.active_requirements()))
+     # 课外登记的下一日并未生成真实会话或记作开课；只检跨日 F22。
+     first_day=g.load_session(1);first_day['state']='closed';g.save_session(first_day)
+     cmd('add',g.rel(g.session_path(1)),g.rel(g.ADD/'课中新要求.json'))
+@@ -156,21 +162,32 @@
+     s2=g.load_session(2);s2.update(state='open',side='GPT',segments=[{'端':'GPT'}]);g.save_session(s2)
+     no2=save_draft(2,'事务','稍等。','次日事务')
+     test_entry('下一课程日继续按同一要求拒绝',False,'核',no2,reason='F22')
++    scope2=save_draft(2,'事务','好的。','次日部分取代检查')
++    test_entry('跨日后仍拒绝缺被保留必含项的事务',False,'核',scope2,reason='课中新要求必含：收到')
++    ok2=save_draft(2,'事务','收到。','次日正例')
++    test_entry('跨日后满足保留义务的事务可投递',True,'核',ok2)
++    s2=g.load_session(2)
+     s2['state']='closed';g.save_session(s2)
+     # current_session 取最后一个已创建的日文件，本例不再模拟课时倒退。
+     s2['state']='open';g.save_session(s2)
++    test_entry('拒绝无交集的取代',False,'新要求','更正上一项要求的实际适用范围','--类型','讲解','--必含','稍等','--取代',scoped['id'],reason='适用类型无交集')
++    test_entry('修复前次范围请求',True,'新要求','更正上一项要求的实际适用范围','--类型','事务','--必含','收到','--取代',scoped['id'],
++               '--冲突处置',scoped['id']+'=以新要求为准，只改已有重合类型')
+     test_entry('取代不存在的要求不能生效',False,'新要求','更正为事务必须说稍等','--类型','事务','--必含','稍等','--取代','不存在',reason='实际生效')
+     test_entry('直接叠加相反要求不得生效',False,'新要求','更正为事务必须说稍等','--类型','事务','--必含','稍等',reason='相冲突')
+     test_entry('显式取代并解决对应冲突',True,'新要求','更正为事务必须说稍等','--类型','事务','--必含','稍等','--取代',req['id'],'--冲突处置',req['id']+'=以新要求为准，学生这次明确更正原话')
+-    test_entry('取代后原先被拦的事务按新要求通过',True,'核',no2)
++    new2=save_draft(2,'事务','收到，稍等。','次日同时保留未撤要求')
++    test_entry('取代后原先被拦的事务按新要求通过',True,'核',new2)
+     close=save_draft(2,'收口','今天到这里。\n\n改进指令：无待改项','收口')
+     test_entry('实际日结开始入口',True,'日结开始')
+     note='\n'.join(f'{kind}：\n好的：暂无证据。\n不足：暂无证据。' for kind in ('学生','讲课','系统'))+'\n改进指令：无待改项'
+     test_entry('仓外日报经正常命令写入当次交接',True,'日报','--分析',note)
+     last_req=g.append_requirements()[-1]
+-    assert_case('本日新要求未转入已确认落点前在日结列出',g.pending_requirement_confirmations(2)==[last_req['id']])
++    assert_case('本日新要求未转入已确认落点前在日结列出',g.pending_requirement_confirmations(2)==[x['id'] for x in g.append_requirements() if x['天']==2])
+     test_entry('指向没有执行的检查不能确认要求',False,'确认对照',last_req['id'],'--检查','Q-假的','--确认人','测试端',reason='实际执行')
+     test_entry('日结用原话和取代关系确认实际F22落点',True,'确认对照',last_req['id'],'--确认人','测试端',reason='F22')
++    for rid in g.pending_requirement_confirmations(2):
++        test_entry('逐个确认额外范围试验要求',True,'确认对照',rid,'--确认人','测试端')
+     assert_case('完成确认后本日要求没有遗漏',not g.pending_requirement_confirmations(2))
+     sample={'id':'24-日结新增','日':2,'草稿':'---\n类型：收口\n---\n本次示例。','期望':'审查必问 Q-24-日结','来源':'仓外数据化新增例'}
+     question={'id':'Q-24-日结','q':'是否已对本次示例逐条查明','anchor':'全文','types':['收口'],'na':False}
+--- a/交接/发送闸门/程序复测/逐稿规则补审.py
++++ b/交接/发送闸门/程序复测/逐稿规则补审.py
+@@ -81,6 +81,23 @@
+ c3=g.make_packet(day_open,plan=real_plan)
+ check('第1天新增适用问题的原指纹为空',g.changed_questions_since(c1,c3)['Q-临时'][0] is None)
+ g.rules=old_rules
++source_rows=g.append_requirements
++both=dict(id='试验第一项', 原话='本次仅试验原范围', 类型=['开场','讲解'], 必含=[], 禁用=[])
++replacement=dict(id='试验第二项',原话='只改讲解范围',类型=['讲解'],取代=both['id'],取代按类型=True,必含=[],禁用=[])
++g.append_requirements=lambda:[both]
++before_open=g.make_packet(day_open,plan=real_plan)
++before_lecture=g.make_packet(lecture,plan=real_plan)
++g.append_requirements=lambda:[both,replacement]
++after_open=g.make_packet(day_open,plan=real_plan)
++after_lecture=g.make_packet(lecture,plan=real_plan)
++check('正式类型包对未被取代的开场逐项字节相同',before_open['逐项']==after_open['逐项'])
++changed=g.changed_questions_since(before_lecture,after_lecture)
++check('受影响的讲解包只补替换后新增适用的问题',
++      list(changed)==['Q-R-试验第二项'] and changed['Q-R-试验第二项'][0] is None)
++legacy=dict(replacement)
++legacy.pop('取代按类型')
++check('原宿主已登记的无范围标记事件不改解释',g.active_requirements([both,legacy],typ='开场')==[])
++g.append_requirements=source_rows
+ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
+     g.ROOT=Path(td)
+     g.G=g.ROOT/'发送闸门';g.PREP=g.G/'备课';g.SESS=g.G/'会话';g.ADD=g.G/'追加'
+@@ -208,6 +225,9 @@
+     saved_file.write_bytes(saved_bytes)
+     commit('改稿新签')
+     check('新旧全审单共存时再次封存选中当前两份',seal()==0 and len(original()['审查'])==2)
++    before_legacy_files={g.ROOT/row['file']:(g.ROOT/row['file']).read_bytes() for row in original()['审查']}
++    before_legacy_db=copy.deepcopy(db)
++    before_legacy_scoped=copy.deepcopy(scoped_reviews)
+     # 模拟上一格式存在的真实签包序列：签名服务的原始载荷和审单逐字校验。
+     stored_legacy={}
+     for k in (1,2):
+@@ -250,4 +270,23 @@
+     assembler.reconcile_directory(g,2,planned_day,True)
+     check('仓外备课变稿保留旧全审补审文件原路径原字节',full.read_text()=='旧全审字节' and supp.read_text()=='旧补审字节')
+     check('仓外备课后标记旧封存失效并见新正文',not (folder/'封存清单.json').exists() and (folder/'001-开场.md').read_text().endswith('新稿正文'))
++    e.host_request=host
++    for path, value in before_legacy_files.items():path.write_bytes(value)
++    db.update(before_legacy_db)
++    scoped_reviews.update(before_legacy_scoped)
++    rule['审查项'][0]['q']=rule['审查项'][0]['q'].removesuffix('第三轮变化')
++    previous_rules=copy.deepcopy(rule['审查项'])
++    original_reviews=original()['审查']
++    previous_fp=original()['封存适用审查项']['Q2']
++    rule['审查项']=[r for r in rule['审查项'] if r['id']!='Q2']
++    check('单独撤题后其余原签仍有效且可不新增签单重封',state(original()) and seal()==0)
++    check('重新封存记录适用问题集合且保两份原签',
++          'Q2' not in original()['封存适用审查项'] and original()['审查']==original_reviews)
++    commit('重封保留其余原签并存撤后有效题目范围')
++    rule['审查项']=previous_rules
++    check('恢复同字节的旧题也按撤后封存的适用集合重新核这个问题',
++          not state(original()) and seal()!=0 and packet('Q2')['补审依据']['原指纹']==previous_fp)
++    for k in (1,2):report(packet('Q2',k),k,'回退新增问'+str(k),'补审')
++    check('恢复一问只补该问两份新签并复用其余原审',
++          seal()==0 and state(original()) and original()['审查']==original_reviews)
+ print(json.dumps({'范围':'隔离组件及封存、审查包命令；演练签名服务，非平台签发，非正式封存','通过':sum(results.values()),'项目':results},ensure_ascii=False,indent=2))

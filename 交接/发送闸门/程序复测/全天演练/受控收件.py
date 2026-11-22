@@ -270,6 +270,9 @@ class Service:
             need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
                  p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版期间实际Git或运行账已改变')
         proof=self.provider_call('reserve-release',p)
+        if 'requirementScopeProof' in p:
+            need(proof.get('boundRequirementScopeSHA256') == sha(encoded(p['requirementScopeProof'])),
+                 '独立输入服务未核准本稿的要求范围')
         if deadline is not None:
             need(proof.get('teachingDeadlineUTC') == deadline, '独立输入服务未核准原时钟截止')
         wire=encoded(p['wire'])

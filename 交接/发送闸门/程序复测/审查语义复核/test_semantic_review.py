@@ -25,6 +25,7 @@ def load_gate(root):
     for item in (
         '发送闸门/历史纠正.py', '发送闸门/经济学核验.py',
         '方案/课堂执行/第1天原稿补核答可信接线.py',
+        *(str(path.relative_to(CANDIDATE)) for path in CANDIDATE.glob('发送闸门/完整正文排版.py')),
     ):
         target = root / item
         target.parent.mkdir(parents=True, exist_ok=True)

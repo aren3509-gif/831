@@ -81,6 +81,23 @@ actual_rules['审查项'].append(qextra)
 c3=g.make_packet(day_open,plan=real_plan)
 check('第1天新增适用问题的原指纹为空',g.changed_questions_since(c1,c3)['Q-临时'][0] is None)
 g.rules=old_rules
+source_rows=g.append_requirements
+both=dict(id='试验第一项', 原话='本次仅试验原范围', 类型=['开场','讲解'], 必含=[], 禁用=[])
+replacement=dict(id='试验第二项',原话='只改讲解范围',类型=['讲解'],取代=both['id'],取代按类型=True,必含=[],禁用=[])
+g.append_requirements=lambda:[both]
+before_open=g.make_packet(day_open,plan=real_plan)
+before_lecture=g.make_packet(lecture,plan=real_plan)
+g.append_requirements=lambda:[both,replacement]
+after_open=g.make_packet(day_open,plan=real_plan)
+after_lecture=g.make_packet(lecture,plan=real_plan)
+check('正式类型包对未被取代的开场逐项字节相同',before_open['逐项']==after_open['逐项'])
+changed=g.changed_questions_since(before_lecture,after_lecture)
+check('受影响的讲解包只补替换后新增适用的问题',
+      list(changed)==['Q-R-试验第二项'] and changed['Q-R-试验第二项'][0] is None)
+legacy=dict(replacement)
+legacy.pop('取代按类型')
+check('原宿主已登记的无范围标记事件不改解释',g.active_requirements([both,legacy],typ='开场')==[])
+g.append_requirements=source_rows
 with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
     g.ROOT=Path(td)
     g.G=g.ROOT/'发送闸门';g.PREP=g.G/'备课';g.SESS=g.G/'会话';g.ADD=g.G/'追加'
@@ -208,6 +225,9 @@ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
     saved_file.write_bytes(saved_bytes)
     commit('改稿新签')
     check('新旧全审单共存时再次封存选中当前两份',seal()==0 and len(original()['审查'])==2)
+    before_legacy_files={g.ROOT/row['file']:(g.ROOT/row['file']).read_bytes() for row in original()['审查']}
+    before_legacy_db=copy.deepcopy(db)
+    before_legacy_scoped=copy.deepcopy(scoped_reviews)
     # 模拟上一格式存在的真实签包序列：签名服务的原始载荷和审单逐字校验。
     stored_legacy={}
     for k in (1,2):
@@ -250,4 +270,23 @@ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
     assembler.reconcile_directory(g,2,planned_day,True)
     check('仓外备课变稿保留旧全审补审文件原路径原字节',full.read_text()=='旧全审字节' and supp.read_text()=='旧补审字节')
     check('仓外备课后标记旧封存失效并见新正文',not (folder/'封存清单.json').exists() and (folder/'001-开场.md').read_text().endswith('新稿正文'))
+    e.host_request=host
+    for path, value in before_legacy_files.items():path.write_bytes(value)
+    db.update(before_legacy_db)
+    scoped_reviews.update(before_legacy_scoped)
+    rule['审查项'][0]['q']=rule['审查项'][0]['q'].removesuffix('第三轮变化')
+    previous_rules=copy.deepcopy(rule['审查项'])
+    original_reviews=original()['审查']
+    previous_fp=original()['封存适用审查项']['Q2']
+    rule['审查项']=[r for r in rule['审查项'] if r['id']!='Q2']
+    check('单独撤题后其余原签仍有效且可不新增签单重封',state(original()) and seal()==0)
+    check('重新封存记录适用问题集合且保两份原签',
+          'Q2' not in original()['封存适用审查项'] and original()['审查']==original_reviews)
+    commit('重封保留其余原签并存撤后有效题目范围')
+    rule['审查项']=previous_rules
+    check('恢复同字节的旧题也按撤后封存的适用集合重新核这个问题',
+          not state(original()) and seal()!=0 and packet('Q2')['补审依据']['原指纹']==previous_fp)
+    for k in (1,2):report(packet('Q2',k),k,'回退新增问'+str(k),'补审')
+    check('恢复一问只补该问两份新签并复用其余原审',
+          seal()==0 and state(original()) and original()['审查']==original_reviews)
 print(json.dumps({'范围':'隔离组件及封存、审查包命令；演练签名服务，非平台签发，非正式封存','通过':sum(results.values()),'项目':results},ensure_ascii=False,indent=2))
