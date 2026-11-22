@@ -177,11 +177,18 @@ with tempfile.TemporaryDirectory(prefix='831-补审-无远端-') as td:
     try:state(altered);blocked=False
     except g.GateError:blocked=True
     check('阻断封存后改补审规则版本',blocked)
+    commit('保存第二轮补签')
+    manifest.unlink()
+    commit('撤下旧版整日清单')
+    check('清单撤下后旧签只供追溯，不能据此开课',
+          not g.sealed_status(1,committed=True)[1] and g.last_saved_seal(p.parent)['items'][0] == it3)
     p.write_bytes(p.read_bytes()+b'!')
     check('正文一字变化须重新完整双审',seal()!=0)
     preserved={f:f.read_bytes() for f in p.parent.glob(p.stem+'.审查-*.json')}
     for k in (1,2):report(packet(n=k),k,'新全审'+str(k),'审查')
     check('改稿两份新全审重封后重新起算',seal()==0 and not original()['补审'])
+    check('撤下清单再重封仍将原两份整审和六份补签留在历史',
+          {r['file'] for r in original()['历史审单']} == {r['file'] for r in it3['审查'] + it3['补审']})
     check('另存新全审后所有旧审单逐字保留',all(f.read_bytes()==raw for f,raw in preserved.items()))
     saved_file=next(iter(preserved))
     saved_bytes=saved_file.read_bytes()
