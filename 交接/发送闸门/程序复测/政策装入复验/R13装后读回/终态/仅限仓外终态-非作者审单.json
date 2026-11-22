@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "r13-policy-v2-isolated-terminal-exact-bundle-review-v1",
+  "reviewer": "/root/history_acceptance",
+  "policyReadbackReviewer": "/root/history_acceptance",
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "bundleSHA256": "e04c3864056816d415d3d5ffaa43fac5920e2324598ed2487b765eb2ec2b5f04",
+  "runnerSHA256": "c59ae65a6ee391b31fba391adf1fa39b83bcf510cfa4d2ca4c8d7d5665103ff2",
+  "baseCommit": "8a853b9b3a514ba84b910fc956e4a1679460c76c",
+  "patchSHA256": "018f572da07d237b0aed88f9f5c88318575eb61e31443b483679434306e71289",
+  "reviewedPatchSHA256s": [
+    "018f572da07d237b0aed88f9f5c88318575eb61e31443b483679434306e71289"
+  ],
+  "scope": "仅隔离演练终态精确包。前两版退回保留。独立副本实跑最新apply、rebind、admit及默认full；核17路径和21个安装后像，旧v1七原件只封签。原长链前半证据按未改范围复用，真实终态发布及完整见证仍待实际入口与独立实读。",
+  "actualStageReadbackSHA256": "b3e7b3cf8b93dd8648f8efe2c8d521f7faab1291cc9b0a509706646d2688e704",
+  "checks": {
+    "patchedOperations": 15,
+    "terminalPathCount": 17,
+    "latestInstallationFileAfterImages": 21,
+    "approvedOriginalV1Files": 7,
+    "isolatedDefaultFullCheckCount": 24,
+    "isolatedDefaultFullAdopted": true,
+    "isolatedAdoptionBinding": "afe63b900e2018307564bd5fd615f3180f1baea12e5f730157099e414cbe5056",
+    "runtimeAndOriginalWitnessUnchanged": true,
+    "fullWitnessPrewritten": false
+  },
+  "evidence": {
+    "当前无凭据定向复验": "54809220b2821255bd2f4d902d2292b83ffcb73c9bbc36f6fa3b0d4cd5f3774f",
+    "默认完整输出": "7e1ea7a7848c6ac68df159333a60e9c019e89326617d37cbadaafbd03bdc7c86",
+    "前一版原长链结果": "e2b25eaa2545d1c4e14d38a3a7eff1aad4f0bb2f156d050d2551e1535e8c2771",
+    "前一版原长链准入逐条结果": "0bdcd9a466f50216a2632505297abe93028aa630e50c2cb23129fef69da74ecb",
+    "前一版原长链保真": "66fb899978b3706b3983c5d56dbb9b46a4368580653ad2ce864914fa1e721bd8",
+    "第二版只补v1封签退回": "4ad56ed7624145d1c3b3b7e127b3fd5fd6dbb6f4a423f7597c1f5a321f6b0210"
+  },
+  "formalInstallPerformed": false,
+  "formalClassAuthorized": false,
+  "externalPlatformIssued": false,
+  "actualTerminalPublishedByThisReview": false,
+  "detachedExerciseOnly": true
+}

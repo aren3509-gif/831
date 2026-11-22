@@ -1,0 +1,99 @@
+--- a/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
++++ b/方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
+@@ -178,7 +178,11 @@
+ POLICY_FULL_WITNESS = POLICY_V2 + '/装后独立读回.json'
+ POLICY_GATE = '方案/课堂执行/R5当前升级准入.json'
+ TRANSITION_RECEIPT = '831-r13-policy-v2-stage-v1'
+-FINAL_INPUTS = {'stageTransaction', 'installation', 'readback'}
++FINAL_INPUTS = {'stageTransaction', 'installation', 'readback', 'priorStageRunner',
++                'priorStageReview', 'briefBefore'}
++FINAL_IMAGES = {'versionBeforeSHA256', 'versionAfterSHA256'}
++POLICY_BRIEF = '开课简报基准.json'
++POLICY_VERSION = '当前版本.json'
+ POLICY_SEAL_MUTABLE = {POLICY_GATE, '831-base-manifest.json', REMOVALS, '当前版本.json',
+                        '方案/系统维护/20261112-第12轮方法主干/R12装入记录.json'}
+ 
+@@ -195,7 +199,7 @@
+     phase = transition.get('phase')
+     required = {'phase', 'beforeSHA256', 'afterSHA256'}
+     need((phase == 'stage' and set(transition) == required) or
+-         (phase == 'finalize' and set(transition) == required | FINAL_INPUTS),
++         (phase == 'finalize' and set(transition) == required | FINAL_INPUTS | FINAL_IMAGES),
+          '政策转换字段或阶段无效')
+     old, new = transition['beforeSHA256'], transition['afterSHA256']
+     need(sha256_value(old) and sha256_value(new) and old != new, '政策接续工具须绑定不同的前后像')
+@@ -210,6 +214,12 @@
+     need(FIXED_TOOLS['continuity'] not in publish and {POLICY_INSTALL, POLICY_READBACK} <= publish,
+          '终态只能添加实际安装和独立读回，不得再次换接续工具')
+     readback_reviewer(bundle, review)
++    need({POLICY_BRIEF, POLICY_VERSION} <= publish and
++         all(sha256_value(transition[key]) for key in FINAL_IMAGES) and
++         transition['versionBeforeSHA256'] == bundle['preconditions'].get(POLICY_VERSION) and
++         transition['versionBeforeSHA256'] != transition['versionAfterSHA256'] and
++         transition['briefBefore']['sha256'] == bundle['preconditions'].get(POLICY_BRIEF),
++         '终态简报派生的源版本及实际旧像绑定不符')
+     return [transition[key] for key in sorted(FINAL_INPUTS)]
+ 
+ 
+@@ -279,11 +289,17 @@
+     transaction = original_json(root, tr['stageTransaction'])
+     installation = original_json(root, tr['installation'])
+     receipt = original_json(root, tr['readback'])
++    prior_review = original_json(root, tr['priorStageReview'])
++    prior_runner = check_ref(root, tr['priorStageRunner'])
+     recorded = transaction.get('policyV2Stage')
+     need(transaction.get('passed') is True and transaction.get('committed') is False and
+          transaction.get('pushed') is False and transaction.get('formalFactsWritten') is False and
+          transaction.get('sandboxChecksPassed') is True and transaction.get('sourceCommit') == bundle['baseCommit'] and
+-         transaction.get('runnerSHA256') == digest(Path(__file__).read_bytes()) and
++         transaction.get('runnerSHA256') == digest(source(root, prior_runner).read_bytes()) and
++         prior_review.get('passed') is True and prior_review.get('nonAuthor') is True and
++         prior_review.get('errors') == [] and prior_review.get('reviewer') and
++         prior_review.get('runnerSHA256') == transaction.get('runnerSHA256') and
++         prior_review.get('bundleSHA256') == transaction.get('bundleSHA256') and
+          isinstance(recorded, dict) and recorded.get('schema') == TRANSITION_RECEIPT and
+          recorded.get('adopted') is False and
+          isinstance(recorded.get('paths'), dict) and
+@@ -297,6 +313,12 @@
+          recorded['installationSHA256'] == tr['installation']['sha256'],
+          '待采用事务、实物或实际装入回执已变化')
+     require_no_policy_receipts(root)
++    brief_before = file_state(root, POLICY_BRIEF)
++    version_before = file_state(root, POLICY_VERSION)
++    need(brief_before == recorded['paths'].get(POLICY_BRIEF) and
++         brief_before and brief_before['sha256'] == tr['briefBefore']['sha256'] and
++         version_before and version_before['sha256'] == tr['versionBeforeSHA256'],
++         '实际待采用树的简报或当前版本旧像不符')
+     principal = readback_reviewer(bundle, review)
+     need(receipt.get('stageTransactionSHA256') == tr['stageTransaction']['sha256'] and
+          receipt.get('stageId') == recorded['stageId'] and
+@@ -345,12 +367,28 @@
+              '应用或重绑期间改变本批实际历史前像')
+ 
+ 
++def validate_terminal_brief(root, transition, before_state):
++    before_path = check_ref(root, transition['briefBefore'])
++    version = file_state(root, POLICY_VERSION)
++    need(version and version['sha256'] == transition['versionAfterSHA256'] and
++         before_state['sha256'] == transition['briefBefore']['sha256'], '终态简报派生的版本前后像失配')
++    helper = load_module(root, FIXED_TOOLS['r12'], 'r13_policy_brief_format')
++    doc, fmt = helper.fmt_of(source(root, before_path).read_bytes())
++    covers = doc.get('pending', {}).get('digestCovers', {})
++    need(covers.get(POLICY_VERSION) == transition['versionBeforeSHA256'], '简报原唯一覆盖指针未绑定当前版本前像')
++    covers[POLICY_VERSION] = version['sha256']
++    expected = {'sha256': digest(helper.dump(doc, fmt)), 'mode': before_state['mode']}
++    need(file_state(root, POLICY_BRIEF) == expected,
++         '简报终态只允许一个已审当前版本覆盖指针精确派生')
++
++
+ def check_policy_final_files(root, transition):
+     need(not os.path.lexists(source(root, POLICY_FULL_WITNESS)), '完整非作者见证不得预填')
+     transaction = original_json(root, transition['stageTransaction'])
+     for path, expected in transaction['policyV2Stage']['paths'].items():
+-        if path not in POLICY_SEAL_MUTABLE:
++        if path not in POLICY_SEAL_MUTABLE and path != POLICY_BRIEF:
+             need(file_state(root, path) == expected, '终态改变了独立读回过的政策实物：' + path)
++    validate_terminal_brief(root, transition, transaction['policyV2Stage']['paths'][POLICY_BRIEF])
+     for ref, path in (('installation', POLICY_INSTALL), ('readback', POLICY_READBACK)):
+         state = file_state(root, path)
+         need(state and state['sha256'] == transition[ref]['sha256'],
