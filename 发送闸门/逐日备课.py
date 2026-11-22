@@ -121,5 +121,26 @@ def build_day(root, day, gate=None):
                     add(sid, mid, '小结', source+f'字段 {i+1}｜块 {summary_start+1}-{len(pieces)}',
                         ''.join(pieces[summary_start:]), [_field(f,offset,len(f['text']))], False)
                 i += 1
+    # 一份正文只能接同活动同阶段或紧接讲解目标的原登记甲型题。
+    materials = {m['materialId']: m for m in reg['materials']}
+    by_id = {s['stageId']: s for s in stages}
+    combined = []
+    for item in items:
+        if item['kind'] == '接手题':
+            previous = next((x for x in reversed(combined) if x['kind'] != '小结'), None)
+            if previous and previous['kind'] == '讲解' and '接手题绑定' not in previous:
+                teacher = materials[previous['material_id']]
+                question = materials[item['material_id']]
+                if gate.handoff_pair(teacher, question, by_id[item['stage']]):
+                    previous['source'] += gate.HANDOFF_JOIN + item['source']
+                    previous['body'] = gate.handoff_body(previous['body'], item['body'])
+                    previous['body_sha256'] = _sha(previous['body'])
+                    previous['fields'] += item['fields']
+                    previous['接手题绑定'] = [gate.handoff_binding(question, item['body'])]
+                    continue
+        combined.append(item)
+    items = combined
+    for index, item in enumerate(items, 1):
+        item['filename'] = f"{index:03d}-{item['kind']}.md"
     return {'day':day, 'items':items, 'excluded':excluded, 'activity_count':len(activities),
             'stage_count':len(stages), 'material_count':n_materials}
