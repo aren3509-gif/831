@@ -184,6 +184,11 @@ def day_stages(reg, day):
 MATH = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]|\$\$(.*?)\$\$|(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)', re.S)
 IMAGE = re.compile(r'!\[([^\]]*)\]\(([^)]*)\)')
 HEAD = re.compile(r'^(#{1,6})\s*(.*)$', re.M)
+BARE_ARITHMETIC = (
+    r'(?<![A-Za-z0-9_.])(?:[0-9]+(?:\.[0-9]+)?|[A-Za-z])\s*'
+    r'(?:[<>]=?|[=+×÷≤≥≠−])\s*[+−-]?(?:[0-9]+(?:\.[0-9]+)?|[A-Za-z])'
+    r'(?![A-Za-z0-9_.])'
+)
 CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
 
 
@@ -346,7 +351,7 @@ def check_generic(text, R, originals=(), slots=(), answer_text=''):
             hits.append(hit('F03', '正文斜线（分式、和或、单位都不许）', excerpt(text, m.start())))
     for m in re.finditer(R['上下标正则'], text):
         hits.append(hit('F04', 'Unicode上下标', excerpt(text, m.start())))
-    for m in re.finditer(R['裸公式正则'], p):
+    for m in re.finditer(r'(?:' + R['裸公式正则'] + r')|' + BARE_ARITHMETIC, p):
         if not exempt(m.start()):
             hits.append(hit('F05', '没有数学定界符的公式', excerpt(text, m.start())))
     for m in re.finditer('`', text):
@@ -891,6 +896,7 @@ def measure_widths(items):
 
 
 _FULL_WIDTH = {}
+_RENDERED_CODE = set()
 
 
 def layout_articles(bodies, image_url=None):
@@ -961,6 +967,9 @@ def measure_bodies(texts):
     except BrowserError as exc:
         raise GateError('整稿 Chromium 渲染失败：'+str(exc).splitlines()[0]) from exc
     _FULL_WIDTH.update(computed)
+    for body, article in zip(bodies, articles, strict=True):
+        if re.search(r'<(?:pre|code)(?=[\s>])', article):
+            _RENDERED_CODE.add(body)
 
 
 def premeasure(texts):
@@ -983,7 +992,7 @@ def premeasure(texts):
 
 
 def check_width(text, cached=None):
-    """F11。cached：封存时实测结果（同一 KaTeX 版本和同一式子时沿用）。返回 (问题, 实测记录)。"""
+    """核验实际排版的代码格式及 F11 四宽，返回 (问题, 实测记录)。"""
     items = [(c.strip(), k == 'display') for k, c in maths(text)]
     try:
         measure_bodies([text])
@@ -991,6 +1000,8 @@ def check_width(text, cached=None):
         return [hit('F11','本稿完整排版未通过：'+str(exc))], {}
     layout = _FULL_WIDTH[text]
     layout_hits = [hit('F11',f'{w}像素整稿越界、公式解析或图显示失败',str(row)) for w,row in layout.items() if row[1]>row[0] or any(row[2:])]
+    if text in _RENDERED_CODE:
+        layout_hits.append(hit('F06', '整稿实际排版出现代码格式'))
     if not items:
         return layout_hits, dict(整稿=layout)
     pack_sha = load_json(KATEX).get('packSHA256')
@@ -1829,6 +1840,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         pre = state_snapshot(reg, rt, rec, sess, rv, reqs)
         m = len(sess['releases']) + 1
         wire = dict(text=printable(body, sess['day'], m), attachments=attachment_manifest(body))
+        display_hits, _ = check_width(wire['text'])
+        need(not display_hits, '；'.join(h['code'] + '：' + h['msg'] for h in display_hits))
         if '准入取文' in extra:
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
         key = 'release:%d:%d' % (sess['day'], m)
