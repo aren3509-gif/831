@@ -5909,7 +5909,9 @@ def cmd_dayend_start(a):
     if a.stop:
         need(bool(a.words) != bool(a.takeover), '中停须提供当次用户停课原话或真实断线接管事件')
         proof = native_ok(sess['side'],'resolve-stop-event',dict(day=sess['day'],words=a.words,takeover=a.takeover))
-        proof['kind'] = '用户停课' if a.words else '断线接管'
+        kind = '用户停课' if a.words else '断线接管'
+        need(proof.get('kind', kind) == kind, '中停类别与原端核准事实不一致')
+        proof = dict(proof, kind=kind)
         need(proof.get('eventId') and proof.get('original') and
              (proof['original'] == a.words if a.words else proof['eventId'] == a.takeover), '中停未匹配原生学生消息或授课权接管事件')
     if sess.get('state') == '日结中':
