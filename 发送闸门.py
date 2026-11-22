@@ -4610,8 +4610,10 @@ def sample_source_matches(source, body, student_answer=""):
         return False
     if '图片SHA256' in source:
         path = ROOT / name
-        return (name in [ref for _, ref, _ in images(body)] and path.is_file() and not path.is_symlink()
-                and path.resolve().is_relative_to(ROOT) and sha_file(path) == source['图片SHA256'])
+        committed = head_bytes(name)
+        return (name in [ref for _, ref, _ in images(body)] and figure_registry(registry()).get(name) == source['图片SHA256']
+                and committed is not None and sha_bytes(committed) == source['图片SHA256'] and path.is_file()
+                and not path.is_symlink() and path.resolve().is_relative_to(ROOT) and sha_file(path) == source['图片SHA256'])
     commit, pointer = source.get('提交'), source.get('字段')
     start, end = source.get('起'), source.get('止')
     if (not isinstance(commit, str) or not re.fullmatch(r'[a-f0-9]{40}', commit) or not isinstance(pointer, str)
