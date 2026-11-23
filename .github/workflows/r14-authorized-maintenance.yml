@@ -1,0 +1,591 @@
+name: R14 authorized day 2 maintenance on a review branch
+
+# DRAFT. Publish to the runtime branch only after independent review of this workflow.
+# The workflow supplies an execution environment for the existing 831 programs.
+# It never edits those programs, invents a review, exports a teaching credential,
+# or pushes teaching content to main.
+#
+# Ready envelope on work/r14-inputs-20261124, at .github/r14-ready.json:
+# {
+#   "schema": "831-r14-execution-inputs-v1",
+#   "baseCommit": "the actual claim commit C returned by this run",
+#   "scope": "r14-day02-content-maintenance-no-main-merge",
+#   "bundle": {"file": "方案/系统维护/20261118-第14轮/第2天备课/流水线输入.json", "sha256": "..."},
+#   "review": {"file": "方案/系统维护/20261118-第14轮/第2天备课/一键入口非作者签证.json", "sha256": "..."},
+#   "inputs": [{"file": "each NEW input under that same day-2 directory", "sha256": "..."}]
+# }
+# Include the bundle and its actual independent review in inputs. All copied
+# inputs must be new regular .json/.md/.zip files, never executable programs.
+# An envelope does not constitute a review: the original one-click entry checks
+# the actual reviewed bundle, the original runner hash, and all immutable refs.
+
+"on":
+  push:
+    branches:
+      - work/r14-runtime-20261124
+    paths:
+      - .github/workflows/r14-authorized-maintenance.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: 831-r14-authorized-maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    if: github.repository == 'aren3509-gif/831'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+        working-directory: 831
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      R14_EXPECTED_MAIN: 944a50075cacb8e8ffe7579d79c5c4744791c049
+      R14_INPUT_BRANCH: work/r14-inputs-20261124
+      R14_CONTENT_BRANCH: work/r14-gpt-local-reconstruction
+      R14_READY_PATH: .github/r14-ready.json
+      R14_SCOPE: r14-day02-content-maintenance-no-main-merge
+      R14_INPUT_PREFIX: 方案/系统维护/20261118-第14轮/第2天备课/
+      R14_SYNC_SHA: 4c42157c0551f94412525c3093f6f9f3d21eba44087535143f79aab22e9ce5d3
+      R14_RUNNER: 方案/系统维护/20261114-第13轮提分/工具/一键改稿.py
+      R14_RUNNER_SHA: 3bbb5a7ec0301572abdde728fc5383a7d4395492ee053ea70c524213855bd305
+      R14_TAKEOVER_REASON: 用户已授权本会话接管831，旧会话额度耗尽；本次仅为第14轮维护执行原程序，不推进课堂；只以已推送真实记录为准。
+      R14_WAIT_MINUTES: "120"
+
+    steps:
+      - name: Check out the real main with complete history in this one checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+          path: 831
+
+      - name: Verify the exact baseline and claim through the original collaboration entry
+        id: claim
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, importlib.util, json, os, re, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          transfer = Path(os.environ['RUNNER_TEMP']) / 'r14-transfer'
+          transfer.mkdir(exist_ok=False)
+          for name in ('claim', 'evidence', 'recovery', 'final'):
+              (transfer / name).mkdir()
+          state_path = transfer / 'state.json'
+          state = {'preflightComplete': False, 'claimConfirmed': False,
+                   'contentRemoteConfirmed': False, 'credentialExported': False}
+          def save():
+              state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          def remote(branch):
+              lines = git('ls-remote', 'origin', 'refs/heads/' + branch).splitlines()
+              if len(lines) > 1:
+                  raise RuntimeError('Ambiguous remote branch')
+              return lines[0].split()[0] if lines else None
+          def need(ok, why):
+              if not ok:
+                  raise RuntimeError(why)
+          save()
+          expected = os.environ['R14_EXPECTED_MAIN']
+          need(re.fullmatch(r'[0-9a-f]{40}', expected), 'Invalid expected main')
+          need(git('rev-parse', 'HEAD') == expected and remote('main') == expected,
+               'main differs from the exact reviewed baseline; no claim attempted')
+          need(not git('status', '--porcelain'), 'Checkout is not clean; no claim attempted')
+          for name, digest in [('协作同步.py', os.environ['R14_SYNC_SHA']),
+                               (os.environ['R14_RUNNER'], os.environ['R14_RUNNER_SHA'])]:
+              need(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest,
+                   'Original program hash mismatch: ' + name)
+          target_before = remote(os.environ['R14_CONTENT_BRANCH'])
+          need(target_before in (None, expected), 'Content branch has new work; no claim attempted')
+          need(os.environ['R14_TAKEOVER_REASON'].strip(), 'Actual authorized takeover reason is required')
+          wait_minutes = int(os.environ['R14_WAIT_MINUTES'])
+          need(1 <= wait_minutes <= 240, 'wait_minutes must be between 1 and 240')
+          git('config', '--local', 'user.name', 'GPT 831 maintenance')
+          git('config', '--local', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+          state.update(preflightComplete=True, expectedMain=expected,
+                       targetBefore=target_before, waitMinutes=wait_minutes)
+          save()
+          result = subprocess.run([sys.executable, '-I', '-B', '协作同步.py', 'start',
+                                   '--actor', 'GPT', '--takeover', os.environ['R14_TAKEOVER_REASON']],
+                                  capture_output=True)
+          (transfer / 'evidence' / 'start.stdout.txt').write_bytes(result.stdout)
+          (transfer / 'evidence' / 'start.stderr.txt').write_bytes(result.stderr)
+          head = git('rev-parse', 'HEAD')
+          spec = importlib.util.spec_from_file_location('original_831_sync', root / '协作同步.py')
+          sync = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(sync)
+          owned = sync.mine(sync.lock_at(head), 'GPT')
+          observed_remote = remote('main')
+          changed = git('diff', '--name-only', expected, head).splitlines()
+          state.update(claimCommit=head, localCredentialOwned=owned,
+                       remoteAfterClaim=observed_remote, startReturnCode=result.returncode,
+                       claimChangedPaths=changed, claimBundlePrerequisite=expected)
+          state['claimConfirmed'] = (result.returncode == 0 and owned and observed_remote == head
+                                     and git('rev-parse', head + '^') == expected
+                                     and changed == ['授课权.json']
+                                     and not git('status', '--porcelain'))
+          save()
+          (transfer / 'claim' / 'claim.json').write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+          need(state['claimConfirmed'], 'Original start did not establish the exact expected claim; cleanup will inspect it')
+          # This incremental Git bundle requires the exact existing baseline B.
+          # It contains the real new Git objects, never .git configuration,
+          # checkout credentials, or the teaching session token.
+          bundle = transfer / 'claim' / 'claimed-base.bundle'
+          git('bundle', 'create', str(bundle), 'HEAD', '^' + expected)
+          verified = subprocess.run(['git', 'bundle', 'verify', str(bundle)], capture_output=True)
+          (transfer / 'claim' / 'bundle-verification.txt').write_bytes(verified.stdout + verified.stderr)
+          need(verified.returncode == 0, 'Claim bundle verification failed')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('confirmed=true\nbase=' + head + '\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write('### Actual claimed baseline\n\n`' + head + '`\n\n'
+                        'Only 授课权.json changed on main. The same checkout retains the credential.\n')
+          print(json.dumps({'claimConfirmed': True, 'baseCommit': head,
+                            'changedPaths': changed, 'credentialExported': False}, ensure_ascii=False))
+          PY
+
+      - name: Publish the actual claim baseline for final input preparation
+        if: steps.claim.outputs.confirmed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r14-claim-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r14-transfer/claim/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+      - name: Wait for the exact reviewed input envelope and copy only new day 2 inputs
+        id: inputs
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, re, subprocess, time
+          from pathlib import Path, PurePosixPath
+          root = Path.cwd()
+          transfer = Path(os.environ['RUNNER_TEMP']) / 'r14-transfer'
+          state_path = transfer / 'state.json'
+          state = json.loads(state_path.read_text())
+          claim = state['claimCommit']
+          prefix = os.environ['R14_INPUT_PREFIX']
+          def git(*args, binary=False):
+              raw = subprocess.check_output(['git', *args], stderr=subprocess.PIPE)
+              return raw if binary else raw.decode().strip()
+          def need(ok, why):
+              if not ok:
+                  raise ValueError(why)
+          def relative(name):
+              need(isinstance(name, str) and name and '\\' not in name and '\n' not in name
+                   and '\r' not in name and '\x00' not in name, 'Invalid relative path')
+              p = PurePosixPath(name)
+              need(not p.is_absolute() and p.as_posix() == name
+                   and all(part not in ('.', '..', '.git') for part in p.parts), 'Unsafe relative path')
+              return name
+          def ref(value):
+              need(isinstance(value, dict) and set(value) == {'file', 'sha256'}, 'Invalid exact ref')
+              relative(value['file'])
+              need(isinstance(value['sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', value['sha256']), 'Invalid SHA256')
+              return value
+          def blob(commit, name):
+              listing = git('ls-tree', '-z', commit, '--', name, binary=True)
+              rows = [r for r in listing.split(b'\0') if r]
+              need(len(rows) == 1, 'Input is missing or ambiguous: ' + name)
+              header, actual = rows[0].split(b'\t', 1)
+              mode, kind, oid = header.decode().split()
+              need(actual.decode() == name and mode == '100644' and kind == 'blob',
+                   'Only non-executable regular input files are permitted: ' + name)
+              return git('cat-file', 'blob', oid, binary=True)
+          def allowed_publish(name):
+              relative(name)
+              fixed = {'831-base-manifest.json', '开课简报基准.json', '当前版本.json',
+                       '手机删除记录.json', '逐日正文精确来源与段落映射.json',
+                       '方案/系统维护/20261112-第12轮方法主干/R12装入记录.json'}
+              forbidden = {'方案/30天任务配置.json', '方案/课堂执行/正式课堂运行证据R5.json',
+                           '授课权.json', '持有端.json'}
+              need(name not in forbidden and not name.endswith('.py'), 'Day-2 scope forbids this publish path: ' + name)
+              need(name in fixed or name.startswith(prefix)
+                   or name.startswith('资料/教学备课/')
+                   or (name.startswith('方案/课堂执行/') and name.endswith('.json')),
+                   'Publish path is outside the day-2 content/required-binding scope: ' + name)
+          deadline = time.monotonic() + 60 * state['waitMinutes']
+          last_rejected = None
+          print('Waiting for exact reviewed inputs bound to ' + claim, flush=True)
+          while time.monotonic() < deadline:
+              need(git('rev-parse', 'HEAD') == claim, 'Local HEAD changed while waiting')
+              remote_main = git('ls-remote', 'origin', 'refs/heads/main').split()[0]
+              need(remote_main == claim, 'main changed while waiting; do not execute stale inputs')
+              fetched = subprocess.run(['git', 'fetch', '--quiet', '--no-tags', 'origin',
+                                        'refs/heads/' + os.environ['R14_INPUT_BRANCH']], capture_output=True)
+              if fetched.returncode:
+                  time.sleep(15)
+                  continue
+              input_commit = git('rev-parse', 'FETCH_HEAD')
+              try:
+                  ready_raw = blob(input_commit, os.environ['R14_READY_PATH'])
+                  ready = json.loads(ready_raw)
+                  need(set(ready) == {'schema', 'baseCommit', 'scope', 'bundle', 'review', 'inputs'}, 'Unexpected ready envelope fields')
+                  need(ready['schema'] == '831-r14-execution-inputs-v1', 'Wrong ready schema')
+                  need(ready['baseCommit'] == claim and ready['scope'] == os.environ['R14_SCOPE'], 'Wrong ready base or task scope')
+                  bundle_ref, review_ref = ref(ready['bundle']), ref(ready['review'])
+                  need(isinstance(ready['inputs'], list) and ready['inputs'], 'No exact inputs')
+                  data, hashes = {}, {}
+                  for entry in ready['inputs']:
+                      entry = ref(entry)
+                      name = entry['file']
+                      need(name.startswith(prefix) and PurePosixPath(name).suffix in ('.json', '.md', '.zip'),
+                           'Only new day-2 data/evidence inputs may be copied')
+                      need(name not in data, 'Duplicate input path')
+                      need(not os.path.lexists(root / name), 'Input would overwrite an existing file: ' + name)
+                      raw = blob(input_commit, name)
+                      need(hashlib.sha256(raw).hexdigest() == entry['sha256'], 'Input digest mismatch: ' + name)
+                      data[name], hashes[name] = raw, entry['sha256']
+                  for item in (bundle_ref, review_ref):
+                      need(hashes.get(item['file']) == item['sha256'], 'Bundle/review not included exactly in inputs')
+                  bundle = json.loads(data[bundle_ref['file']])
+                  review = json.loads(data[review_ref['file']])
+                  need(bundle.get('schema') == '831-r13-reviewed-edit-bundle-v1'
+                       and bundle.get('baseCommit') == claim and bundle.get('actor') == 'GPT', 'Wrong original bundle identity')
+                  need(review.get('passed') is True and review.get('nonAuthor') is True and review.get('errors') == []
+                       and review.get('bundleSHA256') == bundle_ref['sha256']
+                       and review.get('runnerSHA256') == os.environ['R14_RUNNER_SHA'], 'Actual exact input review is not present')
+                  publish = bundle['publishPaths']
+                  need(isinstance(publish, list) and len(set(publish)) == len(publish)
+                       and set(bundle['preconditions']) == set(publish), 'Invalid publish/precondition sets')
+                  for name in publish:
+                      allowed_publish(name)
+                  need(not (set(publish) & set(data)), 'Immutable new inputs cannot also be transaction outputs')
+              except (ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+                  rejection = {'inputCommit': input_commit, 'reason': str(exc)}
+                  if rejection != last_rejected:
+                      (transfer / 'evidence' / 'latest-input-rejection.json').write_text(json.dumps(rejection, ensure_ascii=False, indent=2) + '\n')
+                      print(json.dumps(rejection, ensure_ascii=False), flush=True)
+                      last_rejected = rejection
+                  time.sleep(15)
+                  continue
+              need(not git('status', '--porcelain'), 'Checkout became dirty before input import')
+              # Record the complete permitted set before the first new byte is written.
+              state.update(inputCommit=input_commit, inputHashes=hashes, publishPaths=publish,
+                           bundlePath=bundle_ref['file'], reviewPath=review_ref['file'],
+                           readySHA256=hashlib.sha256(ready_raw).hexdigest())
+              state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+              for name, raw in data.items():
+                  target = root / name
+                  need(target.resolve().is_relative_to(root), 'Input path escapes checkout')
+                  need(not any(p.is_symlink() for p in target.parents if p != root.parent), 'Input parent is a symlink')
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644)
+                  with os.fdopen(fd, 'wb') as output:
+                      output.write(raw)
+              (transfer / 'evidence' / 'accepted-input-envelope.json').write_bytes(ready_raw)
+              (transfer / 'evidence' / 'accepted-input-commit.txt').write_text(input_commit + '\n')
+              print(json.dumps({'ready': True, 'baseCommit': claim, 'inputCommit': input_commit,
+                                'newInputFiles': len(data), 'approvedPublishPaths': len(publish)}, ensure_ascii=False))
+              break
+          else:
+              raise RuntimeError('Timed out waiting for exact reviewed inputs; retain evidence and release through the original flow')
+          PY
+
+      - name: Run the unchanged original one-click entry, then save only the reviewed content branch
+        id: content
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          transfer = Path(os.environ['RUNNER_TEMP']) / 'r14-transfer'
+          state_path = transfer / 'state.json'
+          state = json.loads(state_path.read_text())
+          claim = state['claimCommit']
+          def git(*args, binary=False):
+              raw = subprocess.check_output(['git', *args], stderr=subprocess.PIPE)
+              return raw if binary else raw.decode().strip()
+          def need(ok, why):
+              if not ok:
+                  raise RuntimeError(why)
+          def remote(branch):
+              rows = git('ls-remote', 'origin', 'refs/heads/' + branch).splitlines()
+              return rows[0].split()[0] if rows else None
+          def changed():
+              names = git('diff', 'HEAD', '--name-only', '-z', binary=True).split(b'\0')
+              names += git('ls-files', '--others', '--exclude-standard', '-z', binary=True).split(b'\0')
+              return {p.decode() for p in names if p}
+          need(git('rev-parse', 'HEAD') == claim and remote('main') == claim, 'Claim baseline has drifted')
+          for name, digest in [('协作同步.py', os.environ['R14_SYNC_SHA']),
+                               (os.environ['R14_RUNNER'], os.environ['R14_RUNNER_SHA'])]:
+              need(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest, 'Original entry bytes changed')
+          need(changed() == set(state['inputHashes']), 'Unexpected changes before the original transaction')
+          for name, expected in state['inputHashes'].items():
+              need(hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, 'Imported input changed')
+          products = transfer / 'original-transaction'
+          result = subprocess.run([sys.executable, '-I', '-B', os.environ['R14_RUNNER'],
+                                   '--bundle', state['bundlePath'], '--review', state['reviewPath'],
+                                   '--out', str(products)], capture_output=True, timeout=5400)
+          (transfer / 'evidence' / 'oneclick.stdout.txt').write_bytes(result.stdout)
+          (transfer / 'evidence' / 'oneclick.stderr.txt').write_bytes(result.stderr)
+          state['oneclickReturnCode'] = result.returncode
+          state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+          need(result.returncode == 0, 'Original one-click transaction failed; no content branch push')
+          receipt = json.loads((products / 'transaction.json').read_text())
+          need(receipt.get('passed') is True and receipt.get('sourceCommit') == claim
+               and receipt.get('runnerSHA256') == os.environ['R14_RUNNER_SHA']
+               and receipt.get('formalFactsWritten') is False and receipt.get('committed') is False
+               and receipt.get('pushed') is False and receipt.get('workerCredentialCopied') is False,
+               'Original success receipt is missing or does not match this run')
+          need(git('rev-parse', 'HEAD') == claim and remote('main') == claim, 'main or local HEAD moved during validation')
+          permitted = set(state['publishPaths']) | set(state['inputHashes'])
+          actual = changed()
+          need(actual and actual <= permitted, 'Changes exceed bundle publishPaths plus exact new inputs')
+          need(not git('diff', '--cached', '--name-only'), 'Unexpected staged changes before branch commit')
+          need(remote(os.environ['R14_CONTENT_BRANCH']) == state['targetBefore'], 'Content branch changed concurrently')
+          local_branch = 'r14-result-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+          git('switch', '-c', local_branch)
+          git('add', '--', *sorted(actual))
+          staged = {p.decode() for p in git('diff', '--cached', '--name-only', '-z', binary=True).split(b'\0') if p}
+          need(staged == actual, 'Staged file set is not the exact approved actual change set')
+          git('commit', '-m', '第14轮：第2天备课，原一键实测，独立分支待合并\n\nTeaching-Client: GPT')
+          content_commit = git('rev-parse', 'HEAD')
+          state.update(contentCommit=content_commit, committedFiles=sorted(actual))
+          state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+          need(not git('status', '--porcelain'), 'Worktree changed during content commit')
+          need(git('rev-parse', content_commit + '^') == claim, 'Unexpected content commit parent')
+          git('push', 'origin', 'HEAD:refs/heads/' + os.environ['R14_CONTENT_BRANCH'])
+          need(remote(os.environ['R14_CONTENT_BRANCH']) == content_commit, 'Exact remote content commit readback failed')
+          state['contentRemoteConfirmed'] = True
+          state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+          (transfer / 'evidence' / 'content-branch-readback.json').write_text(json.dumps({
+              'branch': os.environ['R14_CONTENT_BRANCH'], 'commit': content_commit,
+              'sourceCommit': claim, 'files': sorted(actual), 'mainContentMerged': False
+          }, ensure_ascii=False, indent=2) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('remote_confirmed=true\ncommit=' + content_commit + '\n')
+          print(json.dumps({'contentBranchSaved': True, 'commit': content_commit,
+                            'mainContentMerged': False}, ensure_ascii=False))
+          PY
+
+      - name: Preserve exact known work before any cleanup and collect logs without checkout or git directories
+        id: preserve
+        if: always()
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, shutil, stat, subprocess, tarfile
+          from pathlib import Path
+          root = Path.cwd()
+          transfer = Path(os.environ['RUNNER_TEMP']) / 'r14-transfer'
+          state_path = transfer / 'state.json'
+          if not state_path.is_file():
+              print('No claim state exists; no cleanup mutation is attempted')
+              raise SystemExit(0)
+          state = json.loads(state_path.read_text())
+          def git(*args, binary=False):
+              raw = subprocess.check_output(['git', *args], stderr=subprocess.PIPE)
+              return raw if binary else raw.decode().strip()
+          def need(ok, why):
+              if not ok:
+                  raise RuntimeError(why)
+          def output(key, value):
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  out.write(key + '=' + str(value).lower() + '\n')
+          def snapshot(names):
+              result = {}
+              for name in names:
+                  p = root / name
+                  if not os.path.lexists(p):
+                      result[name] = None
+                  else:
+                      need(p.is_file() and not p.is_symlink(), 'Unexpected non-regular changed file: ' + name)
+                      raw = p.read_bytes()
+                      result[name] = {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
+                                      'mode': stat.S_IMODE(p.stat().st_mode)}
+              return result
+          try:
+              # Original --out includes an internal clone. Never upload that clone
+              # or any .git directory; copy only the external original evidence.
+              products = transfer / 'original-transaction'
+              evidence = transfer / 'evidence' / 'original-transaction'
+              if products.is_dir():
+                  for current, dirs, files in os.walk(products, followlinks=False):
+                      dirs[:] = [d for d in dirs if d not in ('.git', 'checkout')
+                                 and not (Path(current) / d).is_symlink()]
+                      for name in files:
+                          source = Path(current) / name
+                          need(not source.is_symlink() and source.is_file(), 'Unexpected evidence link')
+                          relative = source.relative_to(products)
+                          need('.git' not in relative.parts and 'checkout' not in relative.parts, 'Forbidden evidence directory')
+                          target = evidence / relative
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copy2(source, target)
+              if not state.get('preflightComplete') or not state.get('localCredentialOwned'):
+                  output('safe_to_release', False)
+                  raise SystemExit(0)
+              claim = state['claimCommit']
+              head = git('rev-parse', 'HEAD')
+              need(head in {claim, state.get('contentCommit')}, 'Unexpected HEAD; preserve checkout and do not switch')
+              names = git('diff', 'HEAD', '--name-only', '-z', binary=True).split(b'\0')
+              names += git('ls-files', '--others', '--exclude-standard', '-z', binary=True).split(b'\0')
+              actual = {p.decode() for p in names if p}
+              permitted = set(state.get('publishPaths', [])) | set(state.get('inputHashes', {}))
+              need(actual <= permitted, 'Unknown changed paths; retain checkout and do not reset, clean, or switch')
+              saved_remote = False
+              if state.get('contentRemoteConfirmed') and head == state.get('contentCommit') and not actual:
+                  line = git('ls-remote', 'origin', 'refs/heads/' + os.environ['R14_CONTENT_BRANCH'])
+                  saved_remote = bool(line) and line.split()[0] == head
+              needs_archive = bool(actual) or (head != claim and not saved_remote)
+              if needs_archive:
+                  before = snapshot(actual)
+                  recovery = transfer / 'recovery'
+                  with tarfile.open(recovery / 'changed-bytes.tar.gz', 'w:gz') as archive:
+                      for name in sorted(actual):
+                          if before[name] is not None:
+                              archive.add(root / name, arcname=name, recursive=False)
+                  need(snapshot(actual) == before, 'Changed bytes drifted during rescue archive; do not switch')
+                  (recovery / 'changed-files.json').write_text(json.dumps(before, ensure_ascii=False, indent=2) + '\n')
+                  if actual:
+                      rescue = 'r14-rescue-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']
+                      git('switch', '-c', rescue)
+                      git('add', '--', *sorted(actual))
+                      staged = {p.decode() for p in git('diff', '--cached', '--name-only', '-z', binary=True).split(b'\0') if p}
+                      need(staged == actual and snapshot(actual) == before, 'Rescue staging drifted; do not switch away')
+                      git('commit', '-m', '仅本地保全：第14轮维护未发布字节，不代表验收通过')
+                  need(not git('status', '--porcelain') and snapshot(actual) == before, 'Rescue commit is not a stable exact snapshot')
+                  rescue_commit = git('rev-parse', 'HEAD')
+                  bundle = recovery / 'unpublished-work.bundle'
+                  git('bundle', 'create', str(bundle), 'HEAD')
+                  checked = subprocess.run(['git', 'bundle', 'verify', str(bundle)], capture_output=True)
+                  (recovery / 'bundle-verification.txt').write_bytes(checked.stdout + checked.stderr)
+                  need(checked.returncode == 0, 'Recovery bundle could not be verified')
+                  state['rescueCommit'] = rescue_commit
+                  state['recoveryUploadRequired'] = True
+                  output('recovery_required', True)
+              else:
+                  need(not git('status', '--porcelain'), 'Checkout is not clean')
+                  state['recoveryUploadRequired'] = False
+                  output('recovery_required', False)
+              state['savedHeadBeforeRelease'] = git('rev-parse', 'HEAD')
+              state['safeToReleaseAfterPreservation'] = True
+              output('safe_to_release', True)
+          except Exception as exc:
+              state['preservationError'] = type(exc).__name__ + ': ' + str(exc)
+              state['safeToReleaseAfterPreservation'] = False
+              output('safe_to_release', False)
+              print(state['preservationError'])
+              raise
+          finally:
+              state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+              (transfer / 'final' / 'state-before-release.json').write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+          PY
+
+      - name: Save any unpublished recovery bundle before switching away from it
+        id: recovery_upload
+        if: always() && steps.preserve.outputs.recovery_required == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r14-unpublished-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r14-transfer/recovery/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Release only through the unchanged original save command in the same checkout
+        id: release
+        if: always() && steps.preserve.outputs.safe_to_release == 'true' && (steps.preserve.outputs.recovery_required != 'true' || steps.recovery_upload.outcome == 'success')
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, importlib.util, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path.cwd()
+          transfer = Path(os.environ['RUNNER_TEMP']) / 'r14-transfer'
+          state_path = transfer / 'state.json'
+          state = json.loads(state_path.read_text())
+          report = {'contentMergedToMain': False, 'credentialExported': False, 'released': False}
+          def git(*args):
+              return subprocess.check_output(['git', *args], stderr=subprocess.PIPE, text=True).strip()
+          def need(ok, why):
+              if not ok:
+                  raise RuntimeError(why)
+          def original(args, label):
+              result = subprocess.run([sys.executable, '-I', '-B', '协作同步.py', *args], capture_output=True)
+              (transfer / 'evidence' / (label + '.stdout.txt')).write_bytes(result.stdout)
+              (transfer / 'evidence' / (label + '.stderr.txt')).write_bytes(result.stderr)
+              return result
+          try:
+              need(state.get('safeToReleaseAfterPreservation') is True, 'No stable preservation proof')
+              need(git('rev-parse', 'HEAD') == state['savedHeadBeforeRelease']
+                   and not git('status', '--porcelain'), 'Checkout drifted after preservation; do not switch')
+              need(hashlib.sha256((root / '协作同步.py').read_bytes()).hexdigest() == os.environ['R14_SYNC_SHA'], 'Original collaboration entry changed')
+              # This changes only the checked-out branch. All prior changes have
+              # a verified remote commit or a successfully uploaded rescue bundle.
+              # The same .git directory and its original session token stay local.
+              git('switch', '--detach', state['claimCommit'])
+              need(not git('status', '--porcelain'), 'Claim checkout is not clean')
+              # No actor: original read-only start may fast-forward a newer main,
+              # but cannot claim, take over, or forge a lock if another client moved it.
+              refreshed = original(['start'], 'release-readonly-start')
+              need(refreshed.returncode == 0, 'Original read-only refresh refused; no release attempted')
+              need(hashlib.sha256((root / '协作同步.py').read_bytes()).hexdigest() == os.environ['R14_SYNC_SHA'],
+                   'Current main changed the collaboration entry; do not load or run an unreviewed replacement')
+              base = git('rev-parse', 'HEAD')
+              report['releaseBase'] = base
+              spec = importlib.util.spec_from_file_location('original_831_release_sync', root / '协作同步.py')
+              sync = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(sync)
+              lock = sync.lock_at(base)
+              if not sync.mine(lock, 'GPT'):
+                  report.update(superseded=True, currentHolder=lock.get('holder'),
+                                reason='Current remote authority no longer belongs to this checkout; no takeover or lock edit attempted')
+                  raise RuntimeError(report['reason'])
+              args = ['save', '--base', base, '--actor', 'GPT', '--release',
+                      '--message', '仅释放第14轮第2天维护授课权；内容保存在独立审阅分支']
+              preview = original([*args, '--dry-run'], 'release-dry-run')
+              need(preview.returncode == 0, 'Original release dry-run failed')
+              proposed = json.loads(preview.stdout)
+              need(proposed.get('passed') is True and proposed.get('release') is True
+                   and proposed.get('files') == ['授课权.json'], 'Dry-run would change something besides the lock')
+              released = original(args, 'release')
+              report['originalSaveReturnCode'] = released.returncode
+              need(released.returncode == 0, 'Original save failed; do not recreate credentials or push main through another route')
+              receipt = json.loads(released.stdout)
+              commit = git('rev-parse', 'HEAD')
+              need(receipt.get('passed') is True and receipt.get('released') is True
+                   and receipt.get('commit') == commit, 'Original release receipt mismatch')
+              need(git('rev-parse', commit + '^') == base
+                   and git('diff', '--name-only', base, commit).splitlines() == ['授课权.json'],
+                   'Release commit contains unexpected paths')
+              need(git('ls-remote', 'origin', 'refs/heads/main').split()[0] == commit, 'Exact released main readback failed')
+              final_lock = sync.lock_at(commit)
+              need(final_lock.get('holder') is None and not sync.SESSION_FILE.exists(), 'Original release is not complete')
+              report.update(released=True, releaseCommit=commit, changedPaths=['授课权.json'])
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  out.write('released=true\ncommit=' + commit + '\n')
+              print(json.dumps(report, ensure_ascii=False))
+          except Exception as exc:
+              report['error'] = type(exc).__name__ + ': ' + str(exc)
+              print(report['error'])
+              raise
+          finally:
+              state['release'] = report
+              state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+              (transfer / 'final' / 'release.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+              (transfer / 'final' / 'final-state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n')
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  out.write('\n### Maintenance result\n\n'
+                            + '- Content remote confirmed: ' + str(state.get('contentRemoteConfirmed', False)) + '\n'
+                            + '- Content commit: `' + str(state.get('contentCommit', 'none')) + '`\n'
+                            + '- Original release completed: ' + str(report['released']) + '\n'
+                            + '- Release commit: `' + str(report.get('releaseCommit', 'none')) + '`\n'
+                            + '- Content merged to main: false\n')
+          PY
+
+      - name: Retain original receipts and recovery diagnostics without any git directory or token
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r14-execution-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/r14-transfer/evidence/
+            ${{ runner.temp }}/r14-transfer/final/
+          if-no-files-found: warn
+          retention-days: 14
