@@ -52,7 +52,7 @@ jobs:
               figures=[]
               for material in row['materials']:
                   registered=byid[material['materialId']]
-                  for index,fig in enumerate(registered.get('figureReleaseInstructions',[])):
+                  for index,fig in enumerate(registered.get('figureReleaseInstructions') or []):
                       assert material['materialId']=='R5-W-A01-L01-TEACH-02::guided-task-answer'
                       assert registered['requiresFrozenDraft']==fig['requiresFrozenDraft']=='R5-W-A01-L01-TEACH-02#GUIDED-WRITE#END-FROZEN'
                       assert row['text'].count(captions[index])==1
