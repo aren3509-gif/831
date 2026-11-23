@@ -1,0 +1,57 @@
+name: 831 Round 14 source and baseline verification
+on:
+  push:
+    branches: [work/r14-runtime-20261124]
+    paths: [.github/workflows/r14-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  verify-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 944a50075cacb8e8ffe7579d79c5c4744791c049
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify original baseline without claiming teaching rights
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r14-export"
+          test "$(git rev-parse HEAD)" = "944a50075cacb8e8ffe7579d79c5c4744791c049"
+          git status --porcelain
+          python3 -I -B 手机仓库核验.py . > "$RUNNER_TEMP/r14-export/mobile-verification.json"
+          python3 -I -B 方案/课堂执行/核验R12当前接续.py > "$RUNNER_TEMP/r14-export/continuation-verification.json"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root=pathlib.Path.cwd()
+          records={}
+          for name in ["授课权.json","方案/课堂执行/正式课堂运行证据R5.json","方案/课堂执行/课堂准入核验R5.py","方案/30天任务配置.json"]:
+              before=subprocess.check_output(["git","show","HEAD:"+name])
+              after=(root/name).read_bytes()
+              assert before==after, name
+              records[name]=hashlib.sha256(after).hexdigest()
+          assert not subprocess.check_output(["git","status","--porcelain"])
+          target=pathlib.Path(os.environ["RUNNER_TEMP"])/"r14-export"/"protected-files.json"
+          target.write_text(json.dumps({"baseline":"944a50075cacb8e8ffe7579d79c5c4744791c049","unchanged":records},ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({"originalChecksCompleted":True,"protectedFilesUnchanged":True,"teachingRightClaimed":False,"mainWritten":False}))
+          PY
+      - name: Export exact tracked source for isolated maintenance
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r14-export"
+          git archive --format=tar 944a50075cacb8e8ffe7579d79c5c4744791c049 | gzip -1 > "$RUNNER_TEMP/r14-export/831-source-944a500.tar.gz"
+          cd "$RUNNER_TEMP/r14-export"
+          sha256sum 831-source-944a500.tar.gz > source-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 831-r14-baseline-source
+          path: ${{ runner.temp }}/r14-export/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
