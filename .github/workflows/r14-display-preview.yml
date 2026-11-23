@@ -26,14 +26,15 @@ jobs:
           root=pathlib.Path(os.environ['RUNNER_TEMP'])/'day2-display-source'
           out=pathlib.Path(os.environ['RUNNER_TEMP'])/'day2-display-results'
           out.mkdir()
-          base='944a50075cacb8e8ffe7579d79c5c4744791c049'
+          base='97d3a8b21f71625d0d9758aa5ca9b2e53b9016bd'
           subprocess.run(['git','clone','--quiet','--no-hardlinks','--no-checkout',str(workspace),str(root)],check=True)
+          subprocess.run(['git','fetch','--quiet','--no-tags',str(workspace),base],cwd=root,check=True)
           subprocess.run(['git','checkout','--quiet','--detach',base],cwd=root,check=True)
           patch=workspace/'方案/系统维护/20261118-第14轮/第2天备课/完整教稿R12补丁.json'
           data=json.loads(patch.read_text())
           for op in data['ops']:
               f=op['file']
-              assert f.startswith('资料/教学备课/') or f=='逐日正文精确来源与段落映射.json',f
+              assert f.startswith('资料/教学备课/') or f in ['逐日正文精确来源与段落映射.json','方案/课堂执行/已审课堂活动登记R5.json'],f
               assert f.endswith(('.md','.json')) and '..' not in pathlib.PurePosixPath(f).parts,f
           runner='方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py'
           result=subprocess.run(['python3','-I','-B',runner,'apply',str(patch)],cwd=root,capture_output=True,text=True)
@@ -43,11 +44,29 @@ jobs:
           extractor='方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py'
           subprocess.run(['python3','-I','-B',extractor,'--root',str(root),'--out',str(out/'extracted'),'--days','2:2'],cwd=root,check=True)
           rows=json.loads((out/'extracted/published-fields.json').read_text())
+          registry=json.loads((root/'方案/课堂执行/已审课堂活动登记R5.json').read_text())
+          byid={m['materialId']:m for m in registry['materials']}
+          captions=['**看图：五期收入与消费：两人总资源相同。**','**看图：六个期初财富：弗朗哥首期借款与期末清零。**']
+          image_count=0
+          for row in rows:
+              figures=[]
+              for material in row['materials']:
+                  registered=byid[material['materialId']]
+                  for index,fig in enumerate(registered.get('figureReleaseInstructions',[])):
+                      assert material['materialId']=='R5-W-A01-L01-TEACH-02::guided-task-answer'
+                      assert registered['requiresFrozenDraft']==fig['requiresFrozenDraft']=='R5-W-A01-L01-TEACH-02#GUIDED-WRITE#END-FROZEN'
+                      assert row['text'].count(captions[index])==1
+                      raw=(root/fig['file']).read_bytes()
+                      assert hashlib.sha256(raw).hexdigest()==fig['sha256']
+                      figures.append({'file':fig['file'],'sha256':fig['sha256'],'captionAnchor':captions[index],'requiresFrozenDraft':fig['requiresFrozenDraft']})
+              row['figures']=figures
+              image_count+=len(figures)
+          assert image_count==2
           card_file='资料/教学备课/R2每日开场.json'
           card=json.loads((root/card_file).read_text())['days'][1]['studentOpeningCard']
           rows.append({'file':card_file,'pointer':'/days/1/studentOpeningCard','text':card,'valueSHA256':hashlib.sha256(card.encode()).hexdigest(),'materials':[]})
           (out/'render-fields.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
-          (out/'source-identity.json').write_text(json.dumps({'baseCommit':base,'patchSHA256':hashlib.sha256(patch.read_bytes()).hexdigest(),'fields':len(rows),'readOnlyPreview':True,'studentFactsWritten':False},ensure_ascii=False,indent=2)+'\n')
+          (out/'source-identity.json').write_text(json.dumps({'baseCommit':base,'patchSHA256':hashlib.sha256(patch.read_bytes()).hexdigest(),'fields':len(rows),'registeredFigureFiles':image_count,'readOnlyPreview':True,'studentFactsWritten':False,'figureMode':'preview of registered after-freeze output only; no classroom release performed'},ensure_ascii=False,indent=2)+'\n')
           PY
       - name: Install display dependencies outside repository
         shell: bash
@@ -94,7 +113,12 @@ jobs:
               const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
               for(let index=0;index<rows.length;index++){
                 const r=rows[index];
-                const html='<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><base href="'+pathToFileURL(source+'/').href+'"><style>'+css.replaceAll('url(fonts/','url('+fontBase+'fonts/')+'\n*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/1.75 "Noto Sans CJK SC","Noto Sans",sans-serif;color:#18181b;background:white}h1,h2{font-size:21px;line-height:1.45}h3,h4{font-size:18px;line-height:1.5}p{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #bbb;padding:6px;text-align:left}img{display:block;max-width:100%;height:auto}.katex-display{margin:16px 0}code{white-space:normal}ul,ol{padding-left:24px}</style><main>'+body(r.text,index)+'</main></html>';
+                let displayText=r.text;
+                for(const fig of r.figures??[]){
+                  const imageURL=pathToFileURL(path.join(source,fig.file)).href;
+                  displayText=displayText.replace(fig.captionAnchor,fig.captionAnchor+'\n\n<img alt="'+esc(fig.captionAnchor.replaceAll('*',''))+'" src="'+imageURL+'">');
+                }
+                const html='<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><base href="'+pathToFileURL(source+'/').href+'"><style>'+css.replaceAll('url(fonts/','url('+fontBase+'fonts/')+'\n*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/1.75 "Noto Sans CJK SC","Noto Sans",sans-serif;color:#18181b;background:white}h1,h2{font-size:21px;line-height:1.45}h3,h4{font-size:18px;line-height:1.5}p{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #bbb;padding:6px;text-align:left}img{display:block;max-width:100%;height:auto}.katex-display{margin:16px 0}code{white-space:normal}ul,ol{padding-left:24px}</style><main>'+body(displayText,index)+'</main></html>';
                 const htmlPath=path.join(out,'field-'+index+'.html');fs.writeFileSync(htmlPath,html);
                 await page.goto(pathToFileURL(htmlPath).href,{waitUntil:'load'});
                 await page.evaluate(()=>document.fonts.ready);
@@ -106,7 +130,7 @@ jobs:
                 });
                 records.push({index,width,file:r.file,pointer:r.pointer,valueSHA256:r.valueSHA256,...check});
                 if(check.documentWidth>width+1||check.overflow.length||check.images.some(x=>!x.loaded))errors.push({index,width,kind:'display',...check});
-                if(width===320&&([1,5,6,49,53,54,55,56,61,63,69,71,73,85].includes(index)))await page.screenshot({path:path.join(out,'screenshots','field-'+index+'-'+width+'.png'),fullPage:true});
+                if(width===320&&([1,5,6,16,18,24,40,48,50,52,53,54,55,56,58,61,63,67,69,71,73,75,77,78,79,80,81,82,83,84].includes(index)))await page.screenshot({path:path.join(out,'screenshots','field-'+index+'-'+width+'.png'),fullPage:true});
               }
               await page.close();
             }
