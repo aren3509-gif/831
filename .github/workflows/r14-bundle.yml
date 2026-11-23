@@ -1,0 +1,35 @@
+name: 831 Round 14 exact Git history export
+on:
+  push:
+    branches: [work/r14-runtime-20261124]
+    paths: [.github/workflows/r14-bundle.yml]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 944a50075cacb8e8ffe7579d79c5c4744791c049
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export verified Git objects without checkout credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "944a50075cacb8e8ffe7579d79c5c4744791c049"
+          mkdir -p "$RUNNER_TEMP/r14-git"
+          git bundle create "$RUNNER_TEMP/r14-git/831-baseline.bundle" HEAD
+          git bundle verify "$RUNNER_TEMP/r14-git/831-baseline.bundle"
+          git bundle list-heads "$RUNNER_TEMP/r14-git/831-baseline.bundle" > "$RUNNER_TEMP/r14-git/bundle-heads.txt"
+          cd "$RUNNER_TEMP/r14-git"
+          sha256sum 831-baseline.bundle > bundle-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 831-r14-exact-git
+          path: ${{ runner.temp }}/r14-git/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
