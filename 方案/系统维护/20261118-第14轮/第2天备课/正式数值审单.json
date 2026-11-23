@@ -1,0 +1,329 @@
+{
+  "passed": true,
+  "nonAuthor": true,
+  "errors": [],
+  "reviewer": "/root/day2_content_audit（本会话独立子代理；未编写本次教学正文、补丁或验收流水线）",
+  "patchSHA256": "fa49ca4eb138225f21a2b1c0953a428ed384c82b81335c2cd43c0dbb5d71fb40",
+  "baseCommit": "97d3a8b21f71625d0d9758aa5ca9b2e53b9016bd",
+  "coverageRule": "与当前真实HEAD比较，全30天实际发布primary:teaching或primary:answer已变字符串；按原算法排除R12ReadingGuide。本人重新计算需覆盖集合并与44项逐一对齐。",
+  "coveredFields": [
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+      "valueSHA256": "fb82b726fbe20c047f62669232dbe7aea57d20979397c8e016ec9930e86d73a0",
+      "resultConsistent": true,
+      "basis": "生命周期原问的三段式仍完整。独立推导TC=W+RY、C=W/T+(R/T)Y、APC=W/(TY)+R/T；正T、Y及固定W>0时APC导数为−W/(TY²)，MPC为R/T，二者差为W/(TY)>0。只中性化备查标题并等义分行完整论证；考场版与改前及R3逐字一致，W=0、家庭截面、长期年龄结构条件仍保留。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/formalCompleteBaseline/teacherChecks/0/answerMarkdown",
+      "valueSHA256": "c5f3b299ffa92d203981cb86657449eb4d23fb044024bf9de263e7705844995b",
+      "resultConsistent": true,
+      "basis": "两理论比较的共同对象、当前收入与永久收入、实际余额、相对回报及稳定函数边界逐命题对照。货币自身可有收益，函数稳定不推出余额或速度固定。此次只改完整论证中性标题；考场版与改前及R3逐字一致，无数值或命题变化。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/formalCompleteBaseline/teacherChecks/1/answerMarkdown",
+      "valueSHA256": "e331fc3faeac65c9c1dee95a63021cdd47ab0951dd044fdcef093bed49fb4386",
+      "resultConsistent": true,
+      "basis": "新旧数量论保持MV=PY与Md=kPY的对象区别，古典比例价格结论仍需要V或k及实际产出条件；比例余额及均衡下V=1/k，固定k才固定V。需求与供给、价格与实际产出分解的条件保留。只中性化完整论证标题，考场版与改前及R3逐字一致。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/9/deliveryRounds/0/teacherText/0",
+      "valueSHA256": "0a5fd0666af27e6c6e0a424f6bfcdbff0c14a54c70c798930ce3de595145e02d",
+      "resultConsistent": true,
+      "basis": "开工净收益200−90=110，出租80，差额30；共同资产互斥使用与机会成本含义一致，新增用途和小结未改变原结果。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/微观必要二十二单元.json",
+      "pointer": "/units/9/deliveryRounds/0/teacherText/1",
+      "valueSHA256": "2fffd69e6c996d1c43226cd1a1ca2f30597aabf63a91848e0057d8698c1c9a00",
+      "resultConsistent": true,
+      "basis": "共同沉没支出500同时落在两行动中，比较时相抵；短期两边必付与长期可避免费用分别处理。用途和小结仍只服务原成本选择，没有新增金额或暗改保持条件。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/0/rounds/0/teacherText",
+      "valueSHA256": "c66376ce76d4877b992ad5affbc004b74d94168e9e153b84b15b5ada1feb6c1e",
+      "resultConsistent": true,
+      "basis": "示范G=20联立Y=20+0.5Y+10+20得到Y=100、C=70；接手G=30得Y=120、C=80；目标Y=100反求G=20。逐式代回一致，末版仅分行长等式，行为式和短期闭合的条件未变。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/0/rounds/0/teacherAnswer",
+      "valueSHA256": "0f04ce740e67c9360d22b7e045e7683d05b3152382653fd7bffdac88867f89d4",
+      "resultConsistent": true,
+      "basis": "接手G=30解得Y=120、C=80，80+10+30=120；另定Y=100且G调节时C=70、G=20。原答案长式等义分行，研究增长、就业、通胀对象不混，未增加数值结论。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/0/rounds/1/teacherText",
+      "valueSHA256": "feee690c11654fcc62c05ffe32f9c56f1dbf8ed5d5da621caff9f54dfd9fafa8",
+      "resultConsistent": true,
+      "basis": "简化、行为假设、均衡条件的作用逐句核对；实证预测与规范主张仍区分，反例只能反驳保持条件下预测而非直接说明价值选择。只完善用途与已讲小结。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/0/teacherText",
+      "valueSHA256": "d2f1be5a604ac478c2cf511a1ac7d85bd814ef092a4921f4014d02b8792661ef",
+      "resultConsistent": true,
+      "basis": "名义GDP基年200、本年360，本年实际240，平减指数150及价格涨幅50%；面粉增加值100、面包260合计360。等式分行不改变数额，本期生产、旧房转手、转移和福利边界均与原题同口径。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/0/teacherAnswer",
+      "valueSHA256": "292b03393e722bf6042f32d80b825784e5a7ec5ae3b2b74c4673de5c2170d48f",
+      "resultConsistent": true,
+      "basis": "两年名义量200、360与实际240，指数150、涨幅50%，增加值100与260逐项算回原数据；只把并列算式分行，结果保持。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/1/teacherText",
+      "valueSHA256": "09033af44056554a774054349d0b8cc2c6491cf7ff846713851cf5e2deabe83c",
+      "resultConsistent": true,
+      "basis": "固定篮子原成本240、本年380；指数为475/3，涨幅为(175/3)%，约58.33%。进口消费品、固定权重及替代偏差条件仍按原题，未把指数值当涨幅。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/2/teacherText",
+      "valueSHA256": "4e4ac7c30236c3794aa19af8afee9ca8cd1a764f434e70546d9ed888561989bf",
+      "resultConsistent": true,
+      "basis": "就业570不变；初始劳动力600、失业30，退出后590与20。失业率5%降至200/59%，参与率60%降至59%，下降不能解释为增加就业；新状态记号与分母一致。"
+    },
+    {
+      "file": "资料/教学备课/R12现行共同课/宏观基础十单元.json",
+      "pointer": "/units/1/rounds/2/teacherAnswer",
+      "valueSHA256": "65e36ea8fbb64d73fd30f95064a942c90b433372031a8d4d5f759ce4c671edaf",
+      "resultConsistent": true,
+      "basis": "答案失业率30/600与20/590、参与率600/1000与590/1000均独立重算，结果分别5%、200/59%、60%、59%；改动仅分行与说明。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/4/deliveryRounds/1/teacherAnswer",
+      "valueSHA256": "647ecbe05ff46a531db7c2fb1b6fba41c36fbd4d848b5cfc389111e16786b039",
+      "resultConsistent": true,
+      "basis": "线性两式0.5ΔY+Δi=2、0.5ΔY−Δi=0解得ΔY=2、Δi=1并两式回代。第二组左端成两倍而右端为1、3，矛盾故无解；未误记无穷多解。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/5/teacherAnswer",
+      "valueSHA256": "d3a51c99a2ef217068ac126c1e91515e05dc5ab19fd1641b92d6116c26bbe066",
+      "resultConsistent": true,
+      "basis": "状态财富8和16，期望财富12；期望效用为2+√2，平均财富的效用为2√3，彼此不同。全部重算一致；删除不服务本轮的对数旁支并未改变平方根主解。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/6/teacherAnswer",
+      "valueSHA256": "36f104646b307ccc244991680b65c7cd507b31405472607c6e012ea45a11e928",
+      "resultConsistent": true,
+      "basis": "C=q²+4满足C′=2q及C(0)=4；C(3)−C(1)=8，0至2的3x²积分为8；所有初值、区间和原数值一致。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/7/teacherAnswer",
+      "valueSHA256": "e704fdfdc8d5608ec8cc1c2af91f3b885258aec0c18bd5c7e4c8c817e6dd1bb5",
+      "resultConsistent": true,
+      "basis": "正输入下乘积幂对数为(1/2)lnA+(1/4)lnB，ln(A+B)无相同拆分规则；ln1=0足以区分排序保留与数值不变。只删除未示范的风险效用迁移，无原计算误改。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/0/actualTeachingText",
+      "valueSHA256": "1c97fc7f65701060c28c1b7abe1e8ea76230da4d8784a7758f476f295304a414",
+      "resultConsistent": true,
+      "basis": "M>0下V=PY/M与MV=PY等价；交易版改用P_T、T、V_T对应平均交易价格、交易量、交易速度，未换统计对象。恒等式不自动固定速度；最终分行保持同一两式。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/0/teacherKey",
+      "valueSHA256": "8cdab9e04cf6d6230df203ead414a206a506af12ab781e23c05b49a3c7ef9c90",
+      "resultConsistent": true,
+      "basis": "核答的产出与交易两种数量方程各有对应价格与速度；P_T和交易量口径与讲解一致。只补齐对象和符号，不改变恒等式及其非因果边界。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/1/actualTeachingText",
+      "valueSHA256": "ab1f9400bb09868e4edc0cbdf7474615e93dec889bcacec8830e5daabf75697a",
+      "resultConsistent": true,
+      "basis": "已独立发现并核对保持条件冲突：在货币自身回报固定时，债券利率降低使债券相对货币回报下降，故持币机会成本降低。现文修正该条件；L为实际货币余额、收入和名义利率的含义及陷阱另需状态条件均成立。无原数值错误被虚构。",
+      "intentionalCorrection": {
+        "before": "在其他条件不变、货币相对回报不变时，债券利率下降使放弃的利息减少。",
+        "after": "保持货币自身回报不变，债券利率下降使相对持币的机会成本下降。",
+        "reason": "修正保持条件的语义矛盾：若相对回报固定就不能由该差额推出机会成本变化；此处有意改正条件，未声称原题有数值计算错误。"
+      }
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/1/teacherKey",
+      "valueSHA256": "95590d781f6b8e5cebec921a18215431592574f8372a541a0b79931c226731d1",
+      "resultConsistent": true,
+      "basis": "核答把原其他条件不变明确为货币自身回报不变，使债券利率下降与机会成本下降一致。收入、三动机及流动性陷阱判断未变，无新增数值。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/2/actualTeachingText",
+      "valueSHA256": "8a52cd9ae4e26d8556a7a7990a4bf677d78d46de3d2b9ba8bd3b24247dd9bf2a",
+      "resultConsistent": true,
+      "basis": "永久收入作财富尺度，货币与其他资产比较相对回报。独立展开(rb+Δr)−(rm+Δr)=rb−rm；一对回报差不变不等于所有资产替代条件不变，保持条件准确。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/2/teacherKey",
+      "valueSHA256": "776f7c062390fd2dfe147a41524bf85eeac9a7c6a8f13ff9350204186e43b005",
+      "resultConsistent": true,
+      "basis": "两种变动分别核算：债券回报单独增加使rb−rm增大；共同增加Δr后差值仍为rb−rm。最终只将同一等式拆行，原方向与对其他决定量的保留不变。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/29/teachingRounds/3/actualTeachingText",
+      "valueSHA256": "7d4486740290fbb1b13931029a2063854a1610b8708be8dd9decbd9f6e2a9f0f",
+      "resultConsistent": true,
+      "basis": "明确P、Y、k为正，Md/P=kY等价于Md=kPY；另加市场均衡M=Md才代入V=PY/M，精确约分为1/k。固定k才有固定V，不能仅凭需求函数稳定推出常数速度。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/0/actualTeachingText",
+      "valueSHA256": "fd5548ac0e32db39da2b07e7d460bede50f5797b98bfbb2594574e0bbc43641d",
+      "resultConsistent": true,
+      "basis": "两人原美元收入均累计300000；零利率逐期递推求和得到ΣCt=W1+ΣYt−W6。Σ、期内流量、期初财富与终点条件分别说明；初末财富0作为采用条件标明，原收入表转置每个值保持。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/0/teacherKey",
+      "valueSHA256": "a148b7946b662bd42261ddcc78b27ac174fd7d1df14332370f63081602bf241d",
+      "resultConsistent": true,
+      "basis": "两人总收入300000，资源恒等式ΣCt=W1+ΣYt−W6逐项推导一致；现分行不改求和上下限和期初期末身份。小结移去未讲现值方法，未删本题输出。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/1/actualTeachingText",
+      "valueSHA256": "94ba68f4a88b5d254646ca1bd79c8df6d0f6f222d906dcbbb17ac623188abe98",
+      "resultConsistent": true,
+      "basis": "总资源300000除5得每期60000；弗朗哥首期储蓄−20000、第二期期初财富−20000、第三期期初财富20000。完整收入表使接手自足，Wt+1=Wt+St的时点及负储蓄含义正确。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/1/teacherKey",
+      "valueSHA256": "aedf03b0e9f34a33976890b59727f787243caf1355331fcd87465a7eba255ada",
+      "resultConsistent": true,
+      "basis": "以万美元逐期重算：消费均6；阿尔伯特储蓄[4,4,4,−6,−6]、六期初财富[0,4,8,12,6,0]；弗朗哥储蓄[−2,4,10,−6,−6]、财富[0,−2,2,12,6,0]。竖表逐格与原表一致，两人期末0，图与这些数值一致。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/2/actualTeachingText",
+      "valueSHA256": "d51f54152d3d8d5e9df089b7b5bb06040e8f1d234db4e794e8c30c6b9447498a",
+      "resultConsistent": true,
+      "basis": "C=W/T+(R/T)Y，APC=W/(TY)+R/T；Y为各剩余工作期共同收入参数，固定W、T、R得MPC=R/T。APC−MPC=W/(TY)，APC对Y导数−W/(TY²)，严格号所需正域完整。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/2/teacherKey",
+      "valueSHA256": "57628bec9b6d651e9dc173d43d8da08506733b4dd10e9139296fa979bc759b51",
+      "resultConsistent": true,
+      "basis": "核答资源、消费、APC三式等义换行；正收入时比例定义合法，固定正财富时APC递减，W=0时比例常数，Y=0时C/Y未定义。家庭年龄系数、财富收入比及长期稳定条件保留，原数值与论证一致。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
+      "pointer": "/plans/41/teachingRounds/3/actualTeachingText",
+      "valueSHA256": "fbaa8dd3a7c2c59e7944fdf4fad0bf23edbf358cd8086232f90f38f188a01f81",
+      "resultConsistent": true,
+      "basis": "同一资源模型分别解释短期固定量、截面财富收入比和年龄差异、长期比例与年龄结构稳定。新增用途和小结没有把条件结论扩大为所有家庭规律，未新增公式或数值。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/2/deliveryRounds/0/teacherAnswer",
+      "valueSHA256": "5a9dde266da689f063005aaa93a887da11c4eb8c1374f799446515a4c315e900",
+      "resultConsistent": true,
+      "basis": "差商2q+h必须h≠0；q=3处导数6，q从3整增1的费用差7。重新展开与代回均一致，仅改小结标题。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/2/deliveryRounds/0/teacherText",
+      "valueSHA256": "01e41cb6c1d5fd23051f6618bcef8cc114a829e1509e465152369528b0fda72b",
+      "resultConsistent": true,
+      "basis": "新费用减旧费用为2qΔq+(Δq)²，除非零增量得2q+Δq，趋零得2q，整增1得到2q+1。h与Δq明确是同一增量；最终等义分行不改任何代数步骤。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/2/deliveryRounds/1/teacherText",
+      "valueSHA256": "495d57bae6b64e51dcc559fb6b7ccc5fbe672b16589f4d46a3a149757aae5e01",
+      "resultConsistent": true,
+      "basis": "w<4下u′=−(1/3)(4−w)^(−2/3)，u″=−(2/9)(4−w)^(−5/3)；第二次系数(−1/3)(−2/3)(−1)=−2/9。w=3验证−1/3与−2/9；新因果思路和分行保持求导规则与给定域。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/2/deliveryRounds/1/teacherAnswer",
+      "valueSHA256": "1b5d9a9bdf33d258e029c5f54fb3b11ef971e29e430b9ca6b3514c8b3f7943a1",
+      "resultConsistent": true,
+      "basis": "正底数域w<4，两阶导数和第二次系数−2/9逐项核算同原答案；不因三分之一次幂的更大自然域扩充题给域。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/4/deliveryRounds/0/teacherAnswer",
+      "valueSHA256": "9acb00cf8312bfad9b6c2e7c0f8551eaaf977d1eac2b9a15fb0b665f8866ff53",
+      "resultConsistent": true,
+      "basis": "F=x²+3xy，Fx(1,2)=8、Fy(1,2)=3，dF=8dx+3dy；一般有限变化另有二阶项。答案小结未提前引入下一轮联立模型，数学结果不变。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/4/deliveryRounds/0/teacherText",
+      "valueSHA256": "c6db99d0100affbfdda9c88ae8fc1bb2deeda3b67b5ecda6a63f1b1094f0854a",
+      "resultConsistent": true,
+      "basis": "先固定另一变量分别得Fx=2x+3y、Fy=3x；两偏导必须同点取值。精确展开有限差后，一阶部分与(Δx)²+3ΔxΔy分离正确；思路补理由、最终分行不改变符号和条件。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/4/deliveryRounds/1/teacherText",
+      "valueSHA256": "b549b4efe9fffd0b09697be8f84d25fc3abeb926b6080d31f84d8f4d341efad8",
+      "resultConsistent": true,
+      "basis": "原模型相减得0.5ΔY+Δi=ΔG、0.5ΔY−Δi=ΔM，故ΔY=ΔG+ΔM、Δi=(ΔG−ΔM)/2，两个结果回代成立。重复左端同右端为重复约束、不同右端无解；两问题分开说明，未改变接手输出。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/6/teacherText",
+      "valueSHA256": "3885e2c90735122ec3362e76efbc07b10a2a12e527ba0cb9932da0ef1a01f1ee",
+      "resultConsistent": true,
+      "basis": "用求导回验k·x^(n+1)/(n+1)的原函数规则，初值决定积分常数，区间差为上下端原函数值之差。对应费用差和3x²积分均为8；新因果解释没有把某一点变化率当成整个区间的变化量。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/5/teacherText",
+      "valueSHA256": "a3296bdb8149d9390d83ad2f5c1d8d8cf88b33206963c23fa640ac81f4e5eafe",
+      "resultConsistent": true,
+      "basis": "初始10减费用2加状态收益0或8，最终财富8、16；EW=12，EU=2+√2，u(EW)=2√3。状态均在平方根合法域；最后仅将状态算式拆行，原概率与计算次序保持。"
+    },
+    {
+      "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
+      "pointer": "/tasks/7/teacherText",
+      "valueSHA256": "eea131842c8d383720037172356382a47cdab7f2cd17eb1141ff43e6c8242caf",
+      "resultConsistent": true,
+      "basis": "正数输入的乘积及幂规则由指数运算解释，加法不得照拆；e约2.718、ln1=0、lne=1及ln(2³·5)=3ln2+ln5正确。确定性正效用排序与数值区分保留，五环理由和分行不改变原式。"
+    },
+    {
+      "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+      "pointer": "/items/6/studentText",
+      "valueSHA256": "244cdcc798e1d7253bc299ee4f378212c91692562c6e8313b0f465b40b82c10e",
+      "resultConsistent": true,
+      "basis": "条件桥段f(t)=(6−2t)^(1/2)、t<3，符号求导得f′=−(6−2t)^(−1/2)、f″=−(6−2t)^(−3/2)；二阶系数(−1)(−1/2)(−2)=−1，两阶独立相减均为0。"
+    },
+    {
+      "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+      "pointer": "/items/18/studentText",
+      "valueSHA256": "c6f72684bc5d3ecae4f0221b0fdc4df934c558cec4042bda6756ad752031528a",
+      "resultConsistent": true,
+      "basis": "新增当前显示副本承接原冻结后u题核答：w<4，u′=−(1/3)(4−w)^(−2/3)、u″=−(2/9)(4−w)^(−5/3)，w=3核值−1/3与−2/9。旧check和return共享这个等义分行叶，原两材料与冻结门条件仍在。"
+    },
+    {
+      "file": "资料/教学备课/R13学生显示/首周分阶段讲解与核后框架.json",
+      "pointer": "/items/19/studentText",
+      "valueSHA256": "642aaf9f987c2b28017426c541f037c96e09340d53af4eeaddfd46adc910ace1",
+      "resultConsistent": true,
+      "basis": "新增当前T04桥段使用G=a²+2ab，在(1,3)固定b求a导数8、固定a求b导数2，全微分8da+2db。有限差余项(Δa)²+2ΔaΔb；Δa=1、Δb=0时函数7→16、实际增9，一阶8、余项1。具体算例、目的和小结一致，条件触发与原题未变。"
+    }
+  ],
+  "formalEvidence": {
+    "file": "day2-independent-formal-evidence.json",
+    "sha256": "3ddc059ab5c8747f83dbd03cb0ee966dd121631119837da5cc77209844c88162"
+  },
+  "reviewMethod": "初版完整独立读稿及重算后仅审修版差分；每项最终字符串从实际源读回并核SHA。数值、定义、保持条件、仅排版或用途小结变动分别记录，不用抽样代替逐字段覆盖。"
+}
