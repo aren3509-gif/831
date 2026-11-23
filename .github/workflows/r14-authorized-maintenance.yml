@@ -44,7 +44,9 @@ jobs:
         working-directory: 831
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      R14_EXPECTED_MAIN: 944a50075cacb8e8ffe7579d79c5c4744791c049
+      R14_EXPECTED_MAIN: 1b347d6017bb736ca6362601ea37e573ed74312a
+      R14_EXPECTED_CONTENT_HEAD: 944a50075cacb8e8ffe7579d79c5c4744791c049
+      R14_BUNDLE_PREREQUISITE: 944a50075cacb8e8ffe7579d79c5c4744791c049
       R14_INPUT_BRANCH: work/r14-inputs-20261124
       R14_CONTENT_BRANCH: work/r14-gpt-local-reconstruction
       R14_READY_PATH: .github/r14-ready.json
@@ -102,12 +104,13 @@ jobs:
               need(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest,
                    'Original program hash mismatch: ' + name)
           target_before = remote(os.environ['R14_CONTENT_BRANCH'])
-          need(target_before in (None, expected), 'Content branch has new work; no claim attempted')
+          need(target_before in (None, os.environ['R14_EXPECTED_CONTENT_HEAD']), 'Content branch has new work; no claim attempted')
           need(os.environ['R14_TAKEOVER_REASON'].strip(), 'Actual authorized takeover reason is required')
           wait_minutes = int(os.environ['R14_WAIT_MINUTES'])
           need(1 <= wait_minutes <= 240, 'wait_minutes must be between 1 and 240')
           git('config', '--local', 'user.name', 'GPT 831 maintenance')
           git('config', '--local', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+          git('config', '--local', 'core.quotepath', 'false')
           state.update(preflightComplete=True, expectedMain=expected,
                        targetBefore=target_before, waitMinutes=wait_minutes)
           save()
@@ -125,7 +128,8 @@ jobs:
           changed = git('diff', '--name-only', expected, head).splitlines()
           state.update(claimCommit=head, localCredentialOwned=owned,
                        remoteAfterClaim=observed_remote, startReturnCode=result.returncode,
-                       claimChangedPaths=changed, claimBundlePrerequisite=expected)
+                       claimChangedPaths=changed,
+                       claimBundlePrerequisite=os.environ['R14_BUNDLE_PREREQUISITE'])
           state['claimConfirmed'] = (result.returncode == 0 and owned and observed_remote == head
                                      and git('rev-parse', head + '^') == expected
                                      and changed == ['授课权.json']
@@ -137,7 +141,7 @@ jobs:
           # It contains the real new Git objects, never .git configuration,
           # checkout credentials, or the teaching session token.
           bundle = transfer / 'claim' / 'claimed-base.bundle'
-          git('bundle', 'create', str(bundle), 'HEAD', '^' + expected)
+          git('bundle', 'create', str(bundle), 'HEAD', '^' + os.environ['R14_BUNDLE_PREREQUISITE'])
           verified = subprocess.run(['git', 'bundle', 'verify', str(bundle)], capture_output=True)
           (transfer / 'claim' / 'bundle-verification.txt').write_bytes(verified.stdout + verified.stderr)
           need(verified.returncode == 0, 'Claim bundle verification failed')
@@ -537,8 +541,10 @@ jobs:
                   report.update(superseded=True, currentHolder=lock.get('holder'),
                                 reason='Current remote authority no longer belongs to this checkout; no takeover or lock edit attempted')
                   raise RuntimeError(report['reason'])
-              args = ['save', '--base', base, '--actor', 'GPT', '--release',
-                      '--message', '仅释放第14轮第2天维护授课权；内容保存在独立审阅分支']
+              release_message = ('仅释放第14轮第2天维护授课权；已核实内容保存在独立审阅分支'
+                                 if state.get('contentRemoteConfirmed') else
+                                 '仅释放第14轮第2天维护授课权；未发布教学内容')
+              args = ['save', '--base', base, '--actor', 'GPT', '--release', '--message', release_message]
               preview = original([*args, '--dry-run'], 'release-dry-run')
               need(preview.returncode == 0, 'Original release dry-run failed')
               proposed = json.loads(preview.stdout)
