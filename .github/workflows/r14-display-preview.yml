@@ -1,0 +1,126 @@
+name: R14 day 2 read-only display preview
+on:
+  push:
+    branches: [work/r14-runtime-20261124]
+    paths:
+      - .github/workflows/r14-display-preview.yml
+      - 方案/系统维护/20261118-第14轮/第2天备课/完整教稿R12补丁.json
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare isolated original-source preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json,hashlib
+          workspace=pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'day2-display-source'
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/'day2-display-results'
+          out.mkdir()
+          base='944a50075cacb8e8ffe7579d79c5c4744791c049'
+          subprocess.run(['git','clone','--quiet','--no-hardlinks','--no-checkout',str(workspace),str(root)],check=True)
+          subprocess.run(['git','checkout','--quiet','--detach',base],cwd=root,check=True)
+          patch=workspace/'方案/系统维护/20261118-第14轮/第2天备课/完整教稿R12补丁.json'
+          data=json.loads(patch.read_text())
+          for op in data['ops']:
+              f=op['file']
+              assert f.startswith('资料/教学备课/') or f=='逐日正文精确来源与段落映射.json',f
+              assert f.endswith(('.md','.json')) and '..' not in pathlib.PurePosixPath(f).parts,f
+          runner='方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py'
+          result=subprocess.run(['python3','-I','-B',runner,'apply',str(patch)],cwd=root,capture_output=True,text=True)
+          (out/'apply.stdout.txt').write_text(result.stdout)
+          (out/'apply.stderr.txt').write_text(result.stderr)
+          assert result.returncode==0,result.stderr
+          extractor='方案/系统维护/20261112-第12轮方法主干/段7/工具/实际发布字段抽取.py'
+          subprocess.run(['python3','-I','-B',extractor,'--root',str(root),'--out',str(out/'extracted'),'--days','2:2'],cwd=root,check=True)
+          rows=json.loads((out/'extracted/published-fields.json').read_text())
+          card_file='资料/教学备课/R2每日开场.json'
+          card=json.loads((root/card_file).read_text())['days'][1]['studentOpeningCard']
+          rows.append({'file':card_file,'pointer':'/days/1/studentOpeningCard','text':card,'valueSHA256':hashlib.sha256(card.encode()).hexdigest(),'materials':[]})
+          (out/'render-fields.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+          (out/'source-identity.json').write_text(json.dumps({'baseCommit':base,'patchSHA256':hashlib.sha256(patch.read_bytes()).hexdigest(),'fields':len(rows),'readOnlyPreview':True,'studentFactsWritten':False},ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Install display dependencies outside repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/display-deps"
+          cd "$RUNNER_TEMP/display-deps"
+          npm install --no-audit --no-fund playwright katex marked
+          npx playwright install --with-deps chromium
+      - name: Render every field at four phone widths
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/display-deps"
+          cat > render.cjs <<'JS'
+          const fs=require('fs'), path=require('path'), crypto=require('crypto');
+          const {pathToFileURL}=require('url');
+          const {chromium}=require('playwright');
+          const katex=require('katex');
+          (async()=>{
+            const {marked}=await import('marked');
+            const out=path.join(process.env.RUNNER_TEMP,'day2-display-results');
+            const source=path.join(process.env.RUNNER_TEMP,'day2-display-source');
+            const rows=JSON.parse(fs.readFileSync(path.join(out,'render-fields.json'),'utf8'));
+            const css=fs.readFileSync(require.resolve('katex/dist/katex.min.css'),'utf8');
+            const fontBase=pathToFileURL(path.dirname(require.resolve('katex/dist/katex.min.css'))+'/').href;
+            const browser=await chromium.launch({headless:true});
+            const records=[], errors=[];
+            fs.mkdirSync(path.join(out,'screenshots'),{recursive:true});
+            const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+            function body(text,index){
+              const slots=[];
+              text=text.replace(/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\\\(([\s\S]*?)\\\)|(?<!\\)\$([^$\n]+?)(?<!\\)\$/g,(all,a,b,c,d)=>{
+                const display=a!==undefined||b!==undefined;
+                const tex=(a??b??c??d);
+                let html;
+                try{html=katex.renderToString(tex,{displayMode:display,throwOnError:true,strict:'ignore',trust:false});}
+                catch(e){errors.push({index,kind:'math-parse',message:String(e),tex});html='<span class="math-error">'+esc(tex)+'</span>';}
+                const key='MATHPLACEHOLDER'+slots.length+'END';slots.push(html);return key;
+              });
+              return marked.parse(text).replace(/MATHPLACEHOLDER(\d+)END/g,(_,n)=>slots[+n]);
+            }
+            for(const width of [320,375,390,430]){
+              const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+              for(let index=0;index<rows.length;index++){
+                const r=rows[index];
+                const html='<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><base href="'+pathToFileURL(source+'/').href+'"><style>'+css.replaceAll('url(fonts/','url('+fontBase+'fonts/')+'\n*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/1.75 "Noto Sans CJK SC","Noto Sans",sans-serif;color:#18181b;background:white}h1,h2{font-size:21px;line-height:1.45}h3,h4{font-size:18px;line-height:1.5}p{margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #bbb;padding:6px;text-align:left}img{display:block;max-width:100%;height:auto}.katex-display{margin:16px 0}code{white-space:normal}ul,ol{padding-left:24px}</style><main>'+body(r.text,index)+'</main></html>';
+                const htmlPath=path.join(out,'field-'+index+'.html');fs.writeFileSync(htmlPath,html);
+                await page.goto(pathToFileURL(htmlPath).href,{waitUntil:'load'});
+                await page.evaluate(()=>document.fonts.ready);
+                const check=await page.evaluate(()=>{
+                  const limit=document.documentElement.clientWidth;
+                  const overflow=Array.from(document.querySelectorAll('main .katex-display,main table,main img,main p,main li,main h2,main h3')).filter(el=>el.getBoundingClientRect().right>limit+1||el.getBoundingClientRect().left < -1||el.scrollWidth>el.clientWidth+1).map(el=>({tag:el.tagName,className:el.className,text:el.textContent.slice(0,140),width:el.clientWidth,scroll:el.scrollWidth,right:el.getBoundingClientRect().right}));
+                  const images=Array.from(document.images).map(im=>({src:im.getAttribute('src'),loaded:im.complete&&im.naturalWidth>0}));
+                  return {documentWidth:document.documentElement.scrollWidth,viewportWidth:limit,overflow,images};
+                });
+                records.push({index,width,file:r.file,pointer:r.pointer,valueSHA256:r.valueSHA256,...check});
+                if(check.documentWidth>width+1||check.overflow.length||check.images.some(x=>!x.loaded))errors.push({index,width,kind:'display',...check});
+                if(width===320&&([1,5,6,49,53,54,55,56,61,63,69,71,73,85].includes(index)))await page.screenshot({path:path.join(out,'screenshots','field-'+index+'-'+width+'.png'),fullPage:true});
+              }
+              await page.close();
+            }
+            const result={passed:errors.length===0,readOnlyPreview:true,renderer:{browser:await browser.version(),katex:katex.version},widths:[320,375,390,430],fields:rows.length,renders:records.length,errors,records};
+            fs.writeFileSync(path.join(out,'display-result.json'),JSON.stringify(result,null,2)+'\n');
+            await browser.close();console.log(JSON.stringify({passed:result.passed,fields:rows.length,renders:records.length,errors:errors.length}));
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node render.cjs
+          cp render.cjs "$RUNNER_TEMP/day2-display-results/render.cjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 831-r14-day2-display
+          path: ${{ runner.temp }}/day2-display-results
+          retention-days: 7
+          if-no-files-found: error
