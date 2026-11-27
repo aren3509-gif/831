@@ -1507,24 +1507,18 @@ def question_release_stages(record, reg=None):
     if not bindings:
         return ()
     need(record.get('类型') == '讲解' and isinstance(bindings, list), '内嵌接手题须绑定原讲解放行')
-    _, raw, _, body = read_draft(record['草稿'])
+    _, raw, header, body = read_draft(record['草稿'])
     need(sha_text(raw) == record.get('草稿SHA256') and sha_text(body) == record.get('正文SHA256'),
          '原讲解草稿、实际完整正文与放行指纹不同')
     reg = registry() if reg is None else reg
-    stages = []
-    for row in bindings:
-        need(isinstance(row, dict) and set(row) == {'阶段','材料','题面SHA256'}, '内嵌接手题放行绑定格式不同')
-        stage = row['阶段']
-        question, _, _, material = project_source('材料 '+row['材料']+'｜全部主字段', reg, record['day'])
-        lesson = next((item for item in day_stages(reg, record['day']) if item['stageId'] == stage), {})
-        need(stage not in stages and material['stageId'] == stage and material['activityId'] == lesson.get('activityId')
-             and material['audience'] == 'student'
-             and material['contentType'] == 'netQuestion' and lesson.get('kind') == 'guided-write'
-             and any(p['stageId'] == record['阶段'] for p in lesson.get('prerequisites', []))
-             and question.strip() and sha_text(question) == row['题面SHA256'] and question in body,
-             '内嵌接手题与登记的讲解前置、作答阶段或同一原正文中的题面不同')
-        stages.append(stage)
-    return tuple(stages)
+    source = header.get('来源', '')
+    need(header.get('阶段') == record.get('阶段') and source == record.get('来源', source)
+         and HANDOFF_JOIN in source, '内嵌接手须回到同一讲解原稿的组合来源')
+    expected, _, _, teacher = project_source(source, reg, record['day'])
+    prompt, _, _, question = project_source(source.split(HANDOFF_JOIN)[1], reg, record['day'])
+    need(expected == body and teacher['stageId'] == record['阶段']
+         and bindings == [handoff_binding(question,prompt)], '接手题绑定与原登记讲解、整道原题或实际放行字节不同')
+    return (question['stageId'],)
 
 
 def answering_now(rt, sess):
@@ -1598,12 +1592,14 @@ def pending_feedback_problems(reg, rt, sess, typ):
     return []
 
 
-def released_stages(sess_list):
+def released_stages(sess_list, reg=None):
     out = set()
     for s in sess_list:
         for r in s['releases']:
             if r.get('阶段'):
                 out.add(r['阶段'])
+            if r.get('接手题绑定'):
+                out.update(question_release_stages(r, reg))
     return out
 
 
@@ -1621,7 +1617,7 @@ def progress_check(reg, rt, rec, sess, stage_id, typ, back_words, resend_reason,
     if stage_id not in ids:
         return [hit('F21', '阶段不属于第%d天：%s' % (day, stage_id))]
     pend = pending_stage_ids(reg, rec)
-    rel = released_stages([sess])
+    rel = released_stages([sess], reg)
     rs = restart_active(rt)
 
     def satisfied(st):
@@ -1787,15 +1783,72 @@ def economics_evidence(raw,body,typ,stage,source,side,reviews,assessment=None):
     return dict(payloadSHA256=evidence.digest(payload),**result)
 
 
+def split_feedback_answer(body):
+    """同一学生消息先核答，后接完整规范答卷。答卷子正文保留原字节。"""
+    first = '【核答】\n'
+    feedback, sep, answer = body.partition('\n【规范答卷】\n')
+    if not (sep and feedback.startswith(first) and feedback[len(first):].strip() and answer.strip()):
+        return None
+    if re.findall(r'(?m)^【(?:核答|规范答卷)】$', body) != ['【核答】', '【规范答卷】']:
+        return None
+    return feedback.rstrip('\n'), answer
+
+
+def bind_feedback_answer(parts, reg, rt, sess, ident, *, live=True):
+    need(parts is not None, '须同一条先写【核答】、后写【规范答卷】，两栏均须完整')
+    approved = approved_answer_for_feedback(reg, rt, sess, ident, live=live)
+    need(parts[1] == approved['body'], '本条规范答卷与同一作答的完整原登记答卷逐字不同')
+    return dict(items=approved['items'], projection=approved['projection'])
+
+
+def bind_joint_feedback_answer(parts, reg, rt, sess, drafts):
+    need(drafts, '合并核答缺应核学生冻结稿')
+    if len(drafts) > 1:
+        events = {(fd.get('studentMessage') or {}).get('messageId') for fd in drafts.values()}
+        attempt = {(ident[1], ident[2]) for ident in drafts}
+        detail = [fd.get('submissionBinding') or {} for fd in drafts.values()]
+        part_ids = {d.get('submissionPartId') for d in detail}
+        locations = {d.get('submissionLocation') for d in detail}
+        need(len(events)==len(attempt)==1 and None not in events and
+             len(part_ids)==len(locations)==len(drafts) and all(part_ids) and all(locations),
+             '联合核答须为同一活动、尝试和学生提交的不同真实分段，不同学生消息不得合并')
+    obtained = [bind_feedback_answer(parts, reg, rt, sess, ident) for ident in sorted(drafts)]
+    first, *rest = obtained
+    need(all(other['items'] == first['items'] for other in rest), '联合稿未绑定同一组完整规范答卷原材料')
+    if rest:
+        first['联合原许可'] = [other['projection'] for other in rest]
+    return first
+
+
+def feedback_answer_projections(binding):
+    need(isinstance(binding, dict) and binding.get('items') and isinstance(binding.get('projection'), dict),
+         '合并核答缺同一冻结稿的规范答卷原许可')
+    projections = [binding['projection'], *binding.get('联合原许可', [])]
+    need(all(isinstance(item, dict) for item in projections), '联合规范答卷存在无效许可')
+    return projections
+
+
+def check_feedback_projection(binding, answer, submissions):
+    projections = feedback_answer_projections(binding)
+    need(all(submissions) and [p.get('作答绑定') for p in projections] == submissions,
+         '规范答卷原许可与本次核答冻结身份不同')
+    attachments = attachment_manifest(answer)
+    for projection in projections:
+        verify_release_projection(projection, answer, attachments)
+
+
 def feedback_structure_problems(body, typ):
     if typ not in ('核答反馈', '核答材料'):
         return []
-    visible = prose(re.sub(r'〈[^〈〉]*〉', '', body))
+    parts = split_feedback_answer(body)
+    if not parts:
+        return [hit('F27', '一条消息须先写【核答】，后写【规范答卷】，两栏均须完整')]
+    visible = prose(re.sub(r'〈[^〈〉]*〉', '', parts[0]))
     other = r'(?:讲解|重讲|思路|解法|解题步骤|规范答卷|参考答案|同型框架|小结|段尾|接手题|净题|下一题|得分率|评分)'
     mixed = re.search(r'(?m)^[ \t]*(?:(?:#{1,6}\s+|【|\*\*)' + other + r'|'
                       + other + r'\s*[:：](?=\s*\S))', visible)
     if mixed:
-        return [hit('F27', '核答须独立一条，讲解、答卷、小结、下一题及得分率另发', mixed[0].strip())]
+        return [hit('F27', '【核答】栏只逐项反馈，规范答卷置于原题答卷栏，小结、下一题及得分率另发', mixed[0].strip())]
     text = re.sub(r'(?m)^\s*(?:【核答(?:反馈)?】|#{1,6}\s+核答(?:反馈)?)\s*$', '', visible)
     pieces = [part.strip() for part in re.split(r'[，、。！；\n]+', text) if part.strip()]
     if not pieces or all(re.fullmatch(r'(?:很好|不错|可以|收到|正确|对了|做得不错|答案正确|继续努力|及格|满分)', part)
@@ -1830,7 +1883,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
         hits += check_lecture_head(body, R)
     hits += check_written_teaching(body, typ, reg, m, source)
     hits += summary_structure_problems(typ, body, draft_header or {})
-    if typ in ('规范答卷', '核答材料', '小结', '同型框架', '讲解'):
+    if typ in ('规范答卷', '核答材料', '核答反馈', '小结', '同型框架', '讲解'):
         hits += check_answer_sheet(body, R)
     if typ == '纯判定':
         hits += check_pure_verdict(body, answer_text, R)
@@ -1903,7 +1956,7 @@ def day_admitted_texts(reg, day, *, questions_only=False):
 
 
 def required_reviews(typ, extra_review, sealed):
-    if sealed or typ == '小结':
+    if sealed or typ in ('小结', '核答反馈'):
         return 2
     return 0 if typ in NO_REVIEW else 1
 
@@ -2108,7 +2161,7 @@ def summary_legacy_handoff(sess, body, reg):
         need(source == row.get('来源') and source and source.startswith('材料 '), '旧接手题缺原登记来源')
         projection, _, _, material = project_source(source, reg, day)
         need(sha_text(raw) == row['草稿SHA256'] and sha_text(text) == row['正文SHA256'] and text == projection
-             and material and handoff_pair(teacher, material, stage)
+             and material and handoff_pair(teacher, material, stage, reg)
              and material.get('stageId') == row['阶段'] and material.get('activityId') == stage['activityId'],
              '旧独立接手题与同日同段的原登记甲型关系或原放行正文不同')
         return dict(阶段=row['阶段'], 材料=material['materialId'], 题面SHA256=sha_text(projection)), row
@@ -2544,6 +2597,12 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         repeated = confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, events, earlier_receipts)
         if repeated is not None:
             return repeated
+    answer_parts = split_feedback_answer(body) if typ in CHECK_TYPES else None
+    answer_submissions = []
+    if typ in CHECK_TYPES:
+        need(typ != '纯判定' and answer_parts and len(reviews) == 2, '核答和完整规范答卷须同条双审，不能单发纯判定')
+        answer_submissions = [row.get('作答绑定') for row in extra.get('分稿核答', [extra])]
+        check_feedback_projection(extra.get('规范答卷绑定'), answer_parts[1], answer_submissions)
     need('小结继续凭据' not in extra, '小结继续凭据只能从原生宿主取得')
     summary_proof = None
     if typ == '小结':
@@ -2586,6 +2645,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
     else:
         need(typ != '收口' or sess.get('state') == '日结中', '收口须先进入本次日结')
+        need(typ != '规范答卷', '新放行的规范答卷须随本份冻稿核答合并送达')
         if typ == '接手题':
             need(not any(r.get('接手题绑定') and stage in question_release_stages(r, reg) for r in sess['releases']),
                  '本接手题已随同一讲解正文投递，不再另发同题')
@@ -2680,6 +2740,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             need(extra['核答依据运行账摘要']==evidence.digest(runtime()),'锁内收稿或核答依据已变，须按真实状态重核')
         if '准入取文' in extra:
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
+        if answer_parts:
+            check_feedback_projection(extra['规范答卷绑定'], answer_parts[1], answer_submissions)
         release_commit = ledger.append(event, pending['expectedHead'])
         remote_head, rows = ledger.read()
         need(ledger.event_commit(remote_head, rows, event, pending['expectedHead']) == release_commit,
@@ -2689,6 +2751,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
                 verify_release_projection(extra['准入取文'], body, wire['attachments'])
             except (GateError, OSError) as exc:
                 raise GateError('本条放行已入日志，投递前复核失败，保留待处理投递记录：' + str(exc)) from exc
+        if answer_parts:
+            check_feedback_projection(extra['规范答卷绑定'], answer_parts[1], answer_submissions)
         try:
             keep_reserved_deadline(teaching_deadline(runtime(), sess['day'], typ, side), deadline)
         except (GateError, evidence.EvidenceError, ValueError, TypeError, KeyError, OSError, OverflowError) as exc:
@@ -2821,6 +2885,7 @@ def cmd_check(a):
     if head_rules_differ():
         need(sess['state'] == '日结中' and typ in ('收口','事务'), '规则改动先保存；日结只追加规则须核过后才能用于收口或事务')
     need(typ in ONSPOT_TYPES, '“核”只收当场写的类型：' + '、'.join(ONSPOT_TYPES) + '；封存成品只能“取”')
+    need(typ != '纯判定', '不能单发纯判定；请同一条写【核答】和【规范答卷】并完成两份审查')
     if sess['state'] == '待换日':
         need(typ in ('事务', '接手报告'), '换日可信事务完成前只放行接手报告和事务')
     if sess['state'] == '日结中':
@@ -2834,6 +2899,7 @@ def cmd_check(a):
     answering = answering_now(rt, sess)
     answer_text = ''
     reading_proof = None
+    answer_parts = split_feedback_answer(body) if typ == '核答反馈' else None
     if typ in ('核答反馈', '纯判定', '读题核对'):
         need(stage, '核答类须写“阶段”')
         ref = h.get('学生原答', '')
@@ -2871,7 +2937,8 @@ def cmd_check(a):
             raw_scope = summary_review_scope(p, h, None)
             # 只保同段已经实收的原文引用，仍不许绕过一份已经准备好的封存稿。
             quoted += [part for item in raw_scope['本段正文'] for part in sentences(item['正文']) if part.strip() in body]
-        if overlap_with_admitted(body, day_admitted_texts(reg, day), [answer_text] + quoted) > R['重合上限']:
+        if overlap_with_admitted(answer_parts[0] if answer_parts else body,
+                                 day_admitted_texts(reg, day), [answer_text] + quoted) > R['重合上限']:
             hits.append(hit('F25', '与封存或准入正文高度重合：封存成品须用“取”；失效材料须重新双审封存'))
     instructions = ''
     if typ == '收口':
@@ -2915,7 +2982,8 @@ def cmd_check(a):
         need(ident,'收稿或核答须唯一绑定活动、尝试及冻结键')
         extra_fields['作答绑定']=binding_fields(ident)
         extra_fields['核答依据运行账摘要']=evidence.digest(rt)
-        assessment=assessment_scope(reg,rt,ident,drafts[ident],body)
+        extra_fields['规范答卷绑定'] = bind_feedback_answer(answer_parts, reg, rt, sess, ident)
+        assessment=assessment_scope(reg,rt,ident,drafts[ident],answer_parts[0])
     extra_fields['经济学核验']=economics_evidence(raw,body,typ,stage,source or '当场',sess['side'],revs,assessment)
     if assessment is not None:
         candidate=dict(extra_fields,类型=typ,阶段=stage,草稿=rel(p),草稿SHA256=sha_text(raw),审查=revs,
@@ -2926,6 +2994,31 @@ def cmd_check(a):
     m, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields, **continuation)
     print(printable(body, sess['day'], m))
     return 0
+
+
+def sealed_review_readback(day,it,p,raw,h,body):
+    hits = []
+    it = recover_original_packets(it)
+    hits.extend(hit('F26', why) for why in seal_storage_problems(it))
+    hits.extend(hit('F26', why) for why in retained_review_issues(it.get('历史审单', [])))
+    actual_revs, errs = reviews_for(p, raw, body, it['类型'], 2, stored_review_side(it['审查']), True,
+                                   archived=it.get('原签审查包'))
+    hits += errs
+    if not errs:
+        prep=preparation_attestation(day,raw,h,actual_revs)
+        if day>1 and it.get('备课核验')!=prep:
+            hits.append(hit('F26','第%d天真实GPT备课凭据与封存不一致'%day))
+        gold=economics_evidence(raw,body,it['类型'],it['阶段'],it['来源'],stored_review_side(actual_revs),actual_revs)
+        if not it.get('经济学核验') or it['经济学核验'].get('payloadSHA256')!=gold.get('payloadSHA256'):
+            hits.append(hit('F26','封存后题源、独立经济学核验或正文绑定不同'))
+    if not review_rows_match(actual_revs, it['审查']):
+        hits.append(hit('F26', '成品未绑定本次核回的两份有效审查'))
+    for rv_ in it['审查']:
+        f = ROOT / rv_['file']
+        if not f.is_file() or sha_file(f) != rv_['sha256']:
+            hits.append(hit('F26', '封存审查记录缺失或改过：' + rv_['file']))
+    hits += supplementary_reviews_missing(it)
+    return it, actual_revs, hits
 
 
 def cmd_take(a):
@@ -2949,11 +3042,14 @@ def cmd_take(a):
         it = next((x for x in items if x['序号'] == a.index), None)
         need(it, '封存清单没有序号 %s' % a.index)
     else:
-        cand = [x for x in items if x['序号'] not in done and not progress_check(reg, rt, rec, sess, x['阶段'], x['类型'], '', '', False)]
+        cand = [x for x in items if x['类型'] != '规范答卷' and x['序号'] not in done and not progress_check(reg, rt, rec, sess, x['阶段'], x['类型'], '', '', False)]
         need(cand, '没有当前可放行的封存成品')
         it = cand[0]
     need(getattr(a, 'summary_event', None) is None or it['类型'] == '小结', '“--继续事件”仅用于正文结束后的合并小结')
     hits = []
+    if it['类型'] == '规范答卷':
+        print('规范答卷随这份冻结稿的核答合并送达，只占一个放行号。')
+        return 1
     if it['类型'] == '接手题':
         hits.append(hit('F23', '新放行的接手题须与本次登记讲解合为一份正文并分别取得许可'))
     if it['序号'] in done and not (a.resend_reason or a.back_words):
@@ -3002,26 +3098,8 @@ def cmd_take(a):
         if field and not any(row.get('阶段') == it['阶段'] and row.get('来源', '').startswith(field + '｜块 1-')
                              for row in sess['releases']):
             hits.append(hit('F16', '单发配图前须已放行同目标的讲解正文'))
-    it = recover_original_packets(it)
-    hits.extend(hit('F26', why) for why in seal_storage_problems(it))
-    hits.extend(hit('F26', why) for why in retained_review_issues(it.get('历史审单', [])))
-    actual_revs, errs = reviews_for(p, raw, body, it['类型'], 2, stored_review_side(it['审查']), True,
-                                   archived=it.get('原签审查包'))
-    hits += errs
-    if not errs:
-        prep=preparation_attestation(day,raw,h,actual_revs)
-        if day>1 and it.get('备课核验')!=prep:
-            hits.append(hit('F26','第%d天真实GPT备课凭据与封存不一致'%day))
-        gold=economics_evidence(raw,body,it['类型'],it['阶段'],it['来源'],stored_review_side(actual_revs),actual_revs)
-        if not it.get('经济学核验') or it['经济学核验'].get('payloadSHA256')!=gold.get('payloadSHA256'):
-            hits.append(hit('F26','封存后题源、独立经济学核验或正文绑定不同'))
-    if not review_rows_match(actual_revs, it['审查']):
-        hits.append(hit('F26', '成品未绑定本次核回的两份有效审查'))
-    for rv_ in it['审查']:
-        f = ROOT / rv_['file']
-        if not f.is_file() or sha_file(f) != rv_['sha256']:
-            hits.append(hit('F26', '封存审查记录缺失或改过：' + rv_['file']))
-    hits += supplementary_reviews_missing(it)
+    it, actual_revs, review_hits = sealed_review_readback(day,it,p,raw,h,body)
+    hits += review_hits
     if hits:
         print_hits(hits)
         print('（不能发。规则或材料变了的，按说明“需重审”处理，完成双审后重新封存。）')
@@ -3040,11 +3118,10 @@ def cmd_take(a):
         extra_fields['核答依据运行账摘要']=evidence.digest(rt)
     if it['类型']=='核答材料':
         entries=[]
-        if len(bound_drafts) > 1:
-            events = {(fd.get('studentMessage') or {}).get('messageId') for fd in bound_drafts.values()}
-            need(len(events) == 1 and None not in events, '不同学生提交须各自单独一条核答')
+        parts = split_feedback_answer(body)
+        extra_fields['规范答卷绑定'] = bind_joint_feedback_answer(parts, reg, rt, sess, bound_drafts)
         for ident,fd in sorted(bound_drafts.items()):
-            scope=assessment_scope(reg,rt,ident,fd,body)
+            scope=assessment_scope(reg,rt,ident,fd,parts[0])
             gold=economics_evidence(raw,body,it['类型'],it['阶段'],it['来源'],sess['side'],actual_revs,scope)
             entries.append(dict(学生原答='冻结稿 '+ident[0],作答绑定=binding_fields(ident),经济学核验=gold))
         extra_fields['分稿核答']=entries
@@ -3517,6 +3594,16 @@ def submission_events(sess,rt,reg=None,unfrozen=None):
                 _,raw,_,body=read_draft(record['草稿'])
                 need(sha_text(raw)==record.get('草稿SHA256') and sha_text(body)==record['正文SHA256'],
                      '留档草稿或核答正文与本条放行指纹不一致')
+                if '规范答卷绑定' in record:
+                    parts = split_feedback_answer(body)
+                    proof = record['规范答卷绑定']
+                    need(parts and isinstance(proof, dict) and proof.get('items') and len(record.get('审查', [])) == 2,
+                         '留档合并核答缺同条的两栏、双审或答卷原材料')
+                    projections = [p for p in feedback_answer_projections(proof) if p.get('作答绑定') == binding_fields(ident)]
+                    projection = projections[0] if len(projections) == 1 else {}
+                    need(projection.get('bodySHA256') == sha_text(parts[1]) and
+                         projection.get('attachments') == attachment_manifest(parts[1]), '留档规范答卷子正文或附件与原许可不符')
+                    body = parts[0]
                 if reg is None:
                     reg=registry()
                 scope=assessment_scope(reg,rt,ident,drafts[ident],body)
@@ -3782,16 +3869,52 @@ def handoff_binding(material, question):
     return dict(阶段=material['stageId'], 材料=material['materialId'], 题面SHA256=sha_text(question))
 
 
-def handoff_pair(teacher, question, stage):
+def handoff_pair(teacher, question, stage, reg):
     guided = ('guided' in stage['kind'] or 'GUIDED-WRITE' in stage['stageId']
               or question.get('role') in ('clean-first-task','clean-guided-task','recovery-local-task',
                                            'ability-recovery-write','conditional-recovery-rewrite'))
+    if (not guided or teacher['contentType'] != 'teaching' or question['contentType'] != 'netQuestion'
+            or question['audience'] != 'student' or teacher['activityId'] != question['activityId']
+            or question.get('protection') or bool(teacher.get('conditionalRecoveryOnly')) != bool(question.get('conditionalRecoveryOnly'))):
+        return False
     priors = {p if isinstance(p,str) else p.get('stageId',p.get('id')) for p in stage.get('prerequisites',[])}
-    return (guided and teacher['contentType'] == 'teaching' and question['contentType'] == 'netQuestion'
-            and question['audience'] == 'student' and teacher['activityId'] == question['activityId']
-            and (teacher['stageId'] == question['stageId'] or teacher['stageId'] in priors)
-            and not teacher.get('conditionalRecoveryOnly') and not question.get('conditionalRecoveryOnly')
-            and not question.get('protection'))
+    if teacher['stageId'] != question['stageId'] and teacher['stageId'] not in priors:
+        return False
+    if not question.get('conditionalRecoveryOnly'):
+        return True
+    bridge, write = teacher['materialId'], question['materialId']
+    if not teacher.get('role','').endswith('bridge'):
+        return False
+    reviewed = stage.get('reviewedRecoveryMaterialIds',[])
+    if bridge in reviewed and write in reviewed:
+        return reviewed.index(bridge) < reviewed.index(write)
+    for spec in reg.get('R10GroupedRecoverySpecs',[]):
+        if {bridge,write}.issubset(spec['materialIds']):
+            return True
+    for family in ('R8ConditionalAbilityRecoverySpecs','R11DepthRecoverySpecs','postAssessmentRecoverySpecs'):
+        for spec in reg.get(family,[]):
+            acts = spec['actions']
+            if any(left['actionId'] == 'bridge' and right['actionId'] in ('write','rewrite')
+                   and (left['materialId'],right['materialId']) == (bridge,write) for left,right in zip(acts,acts[1:])):
+                return True
+    return False
+
+
+def recovery_source_request(mat, reg, rt):
+    """仅从已实际打开的原预约取片段，交回原 R5 核断点、先后、预算与激活。"""
+    candidates = []
+    for cid, record in rt.get('continuations',{}).items():
+        if record.get('status') != 'open':
+            continue
+        actions = {a['actionId'] for a in record['proposal']['unfinishedActions'] if a['materialId'] == mat['materialId']}
+        for fragment in record['fragments']:
+            if fragment['day'] != rt['day']:
+                continue
+            for chunk in fragment['chunks']:
+                if chunk['actionId'] in actions and not class_gate().recovery.chunk_done(record,chunk):
+                    candidates.append(dict(continuationId=cid,chunkId=chunk['chunkId']))
+    need(len(candidates)==1, '条件材料缺当天唯一仍待执行的已登记预约动作片段：'+mat['materialId'])
+    return candidates[0]
 
 
 def handoff_body(teaching, question):
@@ -3810,7 +3933,7 @@ def project_source(source, reg, day=None, source_hashes=None):
              '接手须完整保留原题、选项及附件顺序')
         stage = next((s for a in reg['activities'] if a['activityId'] == q['activityId']
                       for s in a['stages'] if s['stageId'] == q['stageId']), None)
-        need(stage and handoff_pair(teacher, q, stage), '接手原题与讲解未登记为同一目标的甲型组合')
+        need(stage and handoff_pair(teacher, q, stage, reg), '接手原题与讲解未登记为同一目标的甲型组合')
         return (handoff_body(text, prompt), evidence.digest([components,field_hash,prompt_hash]),
                 units + q_units, teacher)
     if source.startswith('文件 '):
@@ -4038,6 +4161,8 @@ def admitted_equal(source, body, reg, live=False, stage=None, sealed=None, day=N
             request = dict(action='release', audience='student', stageId=stage, source=source, day=day)
             if mat:
                 request.update(activityId=mat['activityId'], stageId=mat['stageId'], materialId=mat['materialId'])
+                if mat.get('conditionalRecoveryOnly'):
+                    request.update(recovery_source_request(mat,reg,runtime()))
             else:
                 need(type(day) is int and stage == '开场', '开场来源须绑定准确日号和开场阶段')
                 if opening_replay:
@@ -4059,6 +4184,97 @@ def admitted_equal(source, body, reg, live=False, stage=None, sealed=None, day=N
         return []
     except (GateError, KeyError, IndexError, TypeError, ValueError, OSError) as exc:
         return [hit('F23', str(exc))]
+
+
+def approved_answer_for_feedback(reg, rt, sess, ident, *, live=True):
+    """按本次实际冻结身份找已登记整份规范答卷；发前逐封存项核原签及当次原 R5 许可。"""
+    day = sess['day']
+    drafts = {}
+    submission_index(rt,include_history=False,drafts=drafts)
+    need(ident in drafts and rt.get('day') == day, '核答须绑定本日同一活动、尝试及当前冻结版本')
+    issues = class_gate().check_final_frozen_submission(drafts[ident])
+    need(not issues, '规范答卷前须核清真实最终提交：'+'；'.join(issues))
+    freeze, activity, _, _, stage = ident[:5]
+    candidates, required_keys = {}, {}
+    for mat in reg['materials']:
+        if mat['activityId'] != activity or mat['stageId'] != stage or mat['contentType'] != 'answer':
+            continue
+        required = set(mat.get('requiresAllFrozenDrafts') or [])
+        if mat.get('requiresFrozenDraft'):
+            required.add(mat['requiresFrozenDraft'])
+        if freeze in required:
+            candidates[mat['materialId']] = mat
+            required_keys[mat['materialId']] = required
+    plan = prepared_plan(day)
+    selected = [row for row in plan.values() if row['kind'] == '规范答卷' and row['stage'] == stage
+                and row['material_id'] in candidates]
+    need(selected, '本次冻结版本没有对应的已登记规范答卷')
+    required_versions = {}
+    for key in sorted(set.union(*(required_keys[row['material_id']] for row in selected))):
+        current = [other for other in drafts if other[0] == key]
+        need(len(current) == 1, '联合规范答卷须先收齐每份登记的实际冻结稿：'+key)
+        bound = current[0]
+        problems = class_gate().check_final_frozen_submission(drafts[bound])
+        need(not problems, '联合规范答卷缺真实最终提交：'+'；'.join(problems))
+        required_versions[key] = binding_fields(bound)
+    if live:
+        score_problems = score_rate_before_answer(sess,stage,reg)
+        need(not score_problems,'；'.join(x['msg'] for x in score_problems))
+    seal_name = rel(PREP / ('第%02d天' % day) / '封存清单.json')
+    files, proofs, items, material_units, full_answers = {}, [], [], {}, []
+    if live:
+        seal_bytes = head_bytes(seal_name)
+        need(seal_bytes is not None and sha_file(ROOT/seal_name) == sha_bytes(seal_bytes),
+             '当日规范答卷缺已提交且原字节未动的封存清单')
+        seal = json.loads(seal_bytes)
+        need(seal.get('day') == day, '规范答卷封存日号不同')
+        files[seal_name] = sha_bytes(seal_bytes)
+    for row in selected:
+        source = row['source']
+        fragment, _, units, mat = project_source(source,reg,day)
+        mid = mat['materialId']
+        need(fragment == row['body'] and sha_text(fragment) == row['body_sha256']
+             and mid == row['material_id'], '原规范答卷与备课登记字节不同')
+        material_units.setdefault(mid,[]).extend(units)
+        items.append(dict(阶段=stage,材料=mid,来源=source,正文SHA256=sha_text(fragment)))
+        if not live:
+            continue
+        path = PREP / ('第%02d天' % day) / row['filename']
+        matching = [x for x in seal['items'] if x['草稿'] == rel(path) and x['来源'] == source
+                    and x['类型'] == '规范答卷' and x['阶段'] == stage and x['材料'] == mid]
+        need(len(matching) == 1,'缺这份规范答卷唯一对应的原封存项')
+        sealed = matching[0]
+        proof = {}
+        errs = admitted_equal(source,fragment,reg,live=True,stage=stage,sealed=sealed,day=day,projection=proof)
+        need(not errs,'；'.join(x['msg'] for x in errs))
+        path, raw, header, text = read_draft(path)
+        confirm_prepared(path,header,text,plan)
+        need(text == fragment and sha_text(raw) == sealed['草稿SHA256'],'规范答卷与原封存草稿不同')
+        sealed, _, errs = sealed_review_readback(day,sealed,path,raw,header,text)
+        need(not errs,'；'.join(x['msg'] for x in errs))
+        reviewed = {r['file']:r['sha256'] for r in review_files(sealed)}
+        for name, digest in {**proof['files'], rel(path):sealed['草稿SHA256'], **reviewed}.items():
+            need(name not in files or files[name] == digest,'规范答卷不同来源未经同一快照准入')
+            files[name] = digest
+        proofs.append(proof)
+    for mid, covered in material_units.items():
+        full, _, expected, _ = project_source('材料 '+mid+'｜全部主字段',reg,day)
+        need(covered == expected,'规范答卷的原主字段或连续块缺失、重复、次序不同')
+        full_answers.append(full)
+    body = '\n\n'.join(full_answers)
+    sources = [x['来源'] for x in items]
+    result = dict(body=body, source=sources, items=items, projection={})
+    if live:
+        versions = {p['rulesVersion'] for p in proofs}
+        need(len(versions)==1 and files.get(RUNTIME)==sha_file(ROOT/RUNTIME)
+             and rt==runtime(),'规范答卷各次取文未绑定同一份真实运行账与规则')
+        requests = [p['requestSHA256'] for p in proofs]
+        projection = dict(files=files, rulesVersion=versions.pop(), requests=requests,
+                          requestSHA256=evidence.digest(requests), bodySHA256=sha_text(body),
+                          attachments=attachment_manifest(body), 作答绑定=binding_fields(ident), 所需冻结版本=required_versions)
+        verify_release_projection(projection,body,projection['attachments'])
+        result['projection'] = projection
+    return result
 
 
 def is_first_block(source):
@@ -4513,6 +4729,9 @@ def review_anchor(packet, question):
     text = unit['本字段全文'] if unit else packet['正文']
     anchor = question['锚节']
     closing = packet.get('同条小结与段尾')
+    answer = packet.get('同条核答与规范答卷')
+    if answer and anchor in ('本份核答', '本份规范答卷原件'):
+        return [answer['核答' if anchor == '本份核答' else '规范答卷']]
     if anchor == '本条接手原题' and packet.get('本条接手原题'):
         return [packet['本条接手原题']]
     if closing and anchor in ('本份小结', '段尾'):
@@ -4569,6 +4788,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
     p, raw, h, body = read_draft(draft_path)
     R = rules()
     typ = h.get('类型', '')
+    feedback = split_feedback_answer(body) if typ in ('核答反馈', '核答材料') else None
+    need(typ not in CHECK_TYPES or feedback, '审查包须同一条先核答、后规范答卷，单发纯判定不能放行')
     closing = summary_parts(body, h.get('段尾起点', '')) if typ == '小结' else None
     need(typ != '小结' or closing, '小结审查包须同稿包含先小结、后段尾')
     if p.parent.parent == PREP:
@@ -4588,9 +4809,19 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
         added = [q for q in questions_for('接手题', R) if q['id'] not in lecture_ids]
         question_only = {q['id'] for q in added}
         questions += added
+    answer_review_ids = set()
+    if feedback:
+        feedback_ids = {q['id'] for q in questions}
+        answer_questions = [q for q in questions_for('规范答卷', R) if q['id'] not in feedback_ids]
+        answer_review_ids = {q['id'] for q in answer_questions} | {'Q-A06'}
+        questions += answer_questions
     for q in questions:
         ids = relevant_rows(q['id'], scope, R)
         anchor = '本条接手原题' if q['id'] in question_only else q['anchor']
+        if feedback and q['id'] in answer_review_ids:
+            anchor = '本份规范答卷原件'
+        if feedback and q['id'] == 'Q-K01':
+            anchor = '本份核答'
         if typ == '规范答卷' and anchor in ('答卷', '步骤'):
             anchor = '本份答卷'
         if typ == '小结' and anchor in ('小结', '步骤'):
@@ -4600,7 +4831,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
         if typ == '答疑' and q['id'] == 'Q-B-D':
             anchor = '本条答疑'
         empty_other_rules = q['id'] == 'Q-G01' and not ids
-        not_applicable = (q['na'] or empty_other_rules) and not (closing and q['id'] in ('Q-A07', 'Q-A08'))
+        not_applicable = ((q['na'] or empty_other_rules) and not (closing and q['id'] in ('Q-A07', 'Q-A08'))
+                          and not (feedback and q['id'] in ('Q-K01','Q-A06')))
         qs.append(dict(id=q['id'], 问题=q['q'], 可不适用=not_applicable,
                        锚节=anchor, 条文=item_texts(ids)))
     reqs = active_requirements(typ=typ)
@@ -4630,7 +4862,15 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
     if closing:
         packet['同条小结与段尾'] = dict(小结=closing[0], 段尾=closing[1])
         packet['段落衔接依据'] = summary_review_scope(p, h, plan if p.parent.parent == PREP else None)
-    photo_context=feedback_photo_context(h,body)
+    if feedback:
+        packet['同条核答与规范答卷'] = dict(核答=feedback[0], 规范答卷=feedback[1])
+        if typ == '核答反馈':
+            rt = runtime()
+            ident = bind_submission(h, submission_index(rt, include_history=False), False)
+            need(ident, '合并审查包须唯一绑定原学生冻结稿')
+            bound_answer = bind_feedback_answer(feedback, registry(), rt, {'day': rt['day']}, ident, live=False)
+            packet['规范答卷原材料'] = bound_answer['items']
+    photo_context=feedback_photo_context(h,feedback[0] if feedback else body)
     attachments = attachment_manifest(body)
     if attachments:
         packet['正文有序附件'] = attachments
@@ -6604,7 +6844,8 @@ def stage_completion_problems(reg,rt,session,stage):
     """完成阶段时对比源文件的所有应发字段块；已开始的条件性材料也须发完整。"""
     required=set()
     delivered=set()
-    records=[r for r in session['releases'] if r.get('阶段')==stage]
+    records = [r for r in session['releases'] if r.get('阶段') == stage or
+               (r.get('接手题绑定') and stage in question_release_stages(r, reg))]
     activated={r.get('来源','').split('｜',1)[0].removeprefix('材料 ') for r in records}
     for row in records:
         if row.get('草稿'):
@@ -6612,20 +6853,42 @@ def stage_completion_problems(reg,rt,session,stage):
             if not path.is_file():
                 continue
             _,raw,h,body=read_draft(path)
-            if h.get('阶段')!=stage or (row.get('草稿SHA256') and row['草稿SHA256']!=sha_text(raw)):
+            if h.get('阶段')!=row.get('阶段') or (row.get('草稿SHA256') and row['草稿SHA256']!=sha_text(raw)):
                 continue
             source=h.get('来源','')
             if row.get('来源') and source!=row['来源']:
                 continue
+            answer = row.get('规范答卷绑定')
+            if answer:
+                ident = bind_submission(row,submission_index(rt,include_history=False),False)
+                if ident is None or row.get('类型') not in CHECK_TYPES or row.get('正文SHA256') != sha_text(body):
+                    continue
+                original_answer = approved_answer_for_feedback(reg,rt,session,ident,live=False)
+                projection = answer.get('projection') or {}
+                if (answer.get('items') != original_answer['items'] or projection.get('作答绑定') != binding_fields(ident)
+                        or projection.get('bodySHA256') != sha_text(original_answer['body'])
+                        or not body.endswith('\n【规范答卷】\n'+original_answer['body'])):
+                    continue
+                for part in original_answer['source']:
+                    _, _, units, material = project_source(part,reg,session['day'])
+                    activated.add(material['materialId'])
+                    delivered.update(units)
             if not source.startswith('材料 '):
                 continue
             try:
                 original,_,units,m=project_source(source,reg)
             except (GateError,OSError,ValueError):
                 continue
-            if m and m['stageId']==stage and body==original and (not row.get('正文SHA256') or row['正文SHA256']==sha_text(body)):
+            if not m or m['stageId'] != row.get('阶段') or body != original or (row.get('正文SHA256') and row['正文SHA256'] != sha_text(body)):
+                continue
+            if m['stageId'] == stage:
                 activated.add(m['materialId'])
-                delivered.update(units)
+                delivered.update(unit for unit in units if unit[0] == m['materialId'])
+            if HANDOFF_JOIN in source and row.get('接手题绑定'):
+                prompt, _, prompt_units, question = project_source(source.split(HANDOFF_JOIN)[1],reg,row['day'])
+                if question['stageId'] == stage and row['接手题绑定'] == [handoff_binding(question,prompt)]:
+                    activated.add(question['materialId'])
+                    delivered.update(prompt_units)
     cache={}
     for mat in reg['materials']:
         mid=mat['materialId']
@@ -6645,7 +6908,7 @@ def runtime_vs_releases(old, new, sess):
     probs = []
     reg = registry()
     stage_act = {s['stageId']: s['activityId'] for a in reg['activities'] for s in [dict(st, activityId=a['activityId']) for st in a['stages']]}
-    released = released_stages([sess])
+    released = released_stages([sess], reg)
     new_done = set(new.get('completedStages') or {}) - set(old.get('completedStages') or {})
     for st in sorted(new_done):
         if st in released:

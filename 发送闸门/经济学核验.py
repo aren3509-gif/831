@@ -4,8 +4,209 @@ from functools import lru_cache
 import re
 
 
+class _Radical:
+    """精确根式：有理系数乘若干素数的分数次幂。只做乘法与幂，输出按 sympy 的写法。"""
+    def __init__(self, coef, powers=None):
+        self.coef, self.powers = Fraction(coef), dict(powers or {})
+        self._normalize()
+
+    @staticmethod
+    def _factor(n):
+        out, d = {}, 2
+        while d * d <= n:
+            while n % d == 0:
+                out[d] = out.get(d, 0) + 1
+                n //= d
+            d += 1
+        if n > 1:
+            out[n] = out.get(n, 0) + 1
+        return out
+
+    @classmethod
+    def power(cls, base, exponent):
+        base, exponent = Fraction(base), Fraction(exponent)
+        if base < 0:
+            raise ValueError('核验器不处理负底数的分数次幂')
+        if base == 0:
+            return cls(0)
+        powers = {}
+        for prime, k in cls._factor(base.numerator).items():
+            powers[prime] = powers.get(prime, 0) + k * exponent
+        for prime, k in cls._factor(base.denominator).items():
+            powers[prime] = powers.get(prime, 0) - k * exponent
+        return cls(1, powers)
+
+    def __mul__(self, other):
+        other = other if isinstance(other, _Radical) else _Radical(other)
+        powers = dict(self.powers)
+        for prime, e in other.powers.items():
+            powers[prime] = powers.get(prime, 0) + e
+        return _Radical(self.coef * other.coef, powers)
+
+    def _normalize(self):
+        rest = {}
+        for prime, e in self.powers.items():
+            e = Fraction(e)
+            whole = e.numerator // e.denominator
+            self.coef *= Fraction(prime) ** whole
+            if e - whole:
+                rest[prime] = e - whole
+        self.powers = rest
+
+    def __str__(self):
+        if not self.powers or self.coef == 0:
+            return str(self.coef)
+        if set(self.powers.values()) != {Fraction(1, 2)}:
+            raise ValueError('核验器只输出平方根形式的根式')
+        radicand = 1
+        for prime in self.powers:
+            radicand *= prime
+        root = 'sqrt(' + str(radicand) + ')'
+        return root if self.coef == 1 else str(self.coef) + '*' + root
+
+
+def _poly_mul(a, b):
+    out = [Fraction(0)] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += Fraction(x) * Fraction(y)
+    return out
+
+
+def _poly_diff(a):
+    return [i * Fraction(c) for i, c in enumerate(a)][1:] or [Fraction(0)]
+
+
+def _poly_eval(a, x):
+    return sum(Fraction(c) * Fraction(x) ** i for i, c in enumerate(a))
+
+
+# 符号恒等式在这些互不相同的一般有理点上逐点精确求值；涉及的式子都是低次有理式。
+_GENERIC = [Fraction(n, d) for n, d in ((2, 7), (3, 11), (5, 13), (7, 17), (11, 19), (13, 23), (17, 29), (19, 31))]
+
+
+def _exact_reference_results():
+    """不依赖第三方库的独立精确重算：有理数、多项式求导和根式均用标准库实现。"""
+    Q = Fraction
+    output = {}
+    def record(name, computed, expected):
+        computed = [str(v) for v in computed]
+        if computed != [str(v) for v in expected]:
+            raise ValueError('核验器的独立重算不一致：' + name)
+        output[name] = computed
+    def identity(name, func, args_count):
+        for k in range(len(_GENERIC) - args_count + 1):
+            if not func(*_GENERIC[k:k + args_count]):
+                raise ValueError('核验器的符号恒等式不成立：' + name)
+        return True
+    p_r, p_v = (2, 1)
+    record('最低费用与可行域', [3 - 1, 3 * p_r + 4 * p_v, 5 * p_r + 4 * p_v, 12 - p_r], [2, 10, 14, 10])
+    cube = next(r for r in range(0, 28) if r ** 3 == 27)
+    record('幂、根号与零的定义域', [Q(3) ** -2, cube ** 2], [Q(1, 9), 9])
+    product = _poly_mul([0, 1 / Q(1, 10)], [1 / Q(1, 4), -1 / Q(1, 4)])
+    first = _poly_diff(product)
+    if len(first) != 2 or first[1] == 0:
+        raise ValueError('保罗题一阶条件不是一次式')
+    opt = -first[0] / first[1]
+    second = _poly_diff(first)[0]
+    record('保罗的两商品选择', [opt, second, opt / Q(1, 10), (1 - opt) / Q(1, 4), _Radical.power(_poly_eval(product, opt), Q(1, 2))],
+           [Q(1, 2), -80, 5, 2, 'sqrt(10)'])
+    # u = x^(1/3) y^(2/3)：单项式（系数, x次数, y次数）求偏导。
+    u = (Q(1), Q(1, 3), Q(2, 3))
+    mu_x = (u[0] * u[1], u[1] - 1, u[2])
+    mu_y = (u[0] * u[2], u[1], u[2] - 1)
+    ratio = (mu_x[0] / mu_y[0], mu_x[1] - mu_y[1], mu_x[2] - mu_y[2])
+    if (ratio[1], ratio[2]) != (-1, 1):
+        raise ValueError('边际替代率不是 y/x 的倍数')
+    gap = 0 if ratio == (Q(1, 2), -1, 1) else 1
+    slope = Q(1, 2) / ratio[0]
+    x_opt = Q(12) / (1 + 2 * slope)
+    y_opt = slope * x_opt
+    utility = _Radical.power(x_opt, u[1]) * _Radical.power(y_opt, u[2])
+    record('两商品边际效用及最优', [gap, x_opt, y_opt, utility], [0, 4, 4, 4])
+    def general(beta, gamma, px, py, pz, m):
+        eta = 1 - beta - gamma
+        shares, prices = [beta, gamma, eta], [px, py, pz]
+        demands = [a * m / p for a, p in zip(shares, prices)]
+        ok = sum(v * p for v, p in zip(demands, prices)) - m == 0
+        return ok and all(a / (v * p) == 1 / m for a, v, p in zip(shares, demands, prices))
+    identity('三商品一般需求', lambda b, g, x, y, z: general(b / 3, g / 3, x, y, z, b + g + 1), 5)
+    record('三商品一般需求', [0, '1/m', '1/m', '1/m'], [0, '1/m', '1/m', '1/m'])
+    q = [Q(1, 2), Q(1, 4), Q(1, 4)]
+    p = [2, 1, 4]
+    d = [16 * a / b for a, b in zip(q, p)]
+    total = _Radical(1)
+    for v, a in zip(d, q):
+        total = total * _Radical.power(v, a)
+    record('三商品数值例', [*d, total], [4, 4, 1, '2*sqrt(2)'])
+    def shifted(beta, gamma, px, py, pz, m, a, b, c):
+        eta = 1 - beta - gamma
+        rem = m - (px * a + py * b + pz * c)
+        tot = [lo + r * rem / pr for lo, r, pr in zip([a, b, c], [beta, gamma, eta], [px, py, pz])]
+        return sum(v * pr for v, pr in zip(tot, [px, py, pz])) - m == 0
+    for k in range(len(_GENERIC)):
+        pts = [_GENERIC[(k + j) % len(_GENERIC)] for j in range(9)]
+        if not shifted(pts[0] / 3, pts[1] / 3, *pts[2:]):
+            raise ValueError('核验器的符号恒等式不成立：2018原问最低消费平移')
+    record('2018原问最低消费平移', [0], [0])
+    lo = [2, 1, 0]
+    ps = [1, 2, 1]
+    q = [Q(1, 4), Q(1, 2), Q(1, 4)]
+    minimum = sum(a * b for a, b in zip(lo, ps))
+    left = 16 - minimum
+    extra = [left * a / b for a, b in zip(q, ps)]
+    total = _Radical(1)
+    for v, r in zip(extra, q):
+        total = total * _Radical.power(v, r)
+    record('2018核后图中金额与数量', [minimum, left, *[i + j for i, j in zip(lo, extra)], total], [4, 12, 5, 4, 3, 3])
+    record('财富存量和储蓄流量', [10 - 6, 20 + 10 - 6], [4, 24])
+    saving = 10 - 6
+    record('本题财富期初为零的例外', [saving, 20 + saving, 0 + saving], [4, 24, 4])
+    Y, C, G, NX, T = (1200, 720, 180, -60, 240)
+    I = Y - C - G - NX
+    sp = Y - T - C
+    sg = T - G
+    record('储蓄和投资核算', [I, Y - T, sp, sg, sp + sg, sp + sg - I], [360, 960, 240, 60, 300, -60])
+    pr = [Q('1.5'), Q('1.8'), Q('1.8')]
+    real = [900 / v for v in pr]
+    record('实际购买力与相邻涨幅', [*real, pr[1] / pr[0] - 1, pr[2] / pr[1] - 1], [600, 500, 500, Q(1, 5), 0])
+    cut = {30 + Q(4, 5) * (y - (t - 10)) - (30 + Q(4, 5) * (y - t)) for y, t in zip(_GENERIC, _GENERIC[1:])}
+    if len(cut) != 1:
+        raise ValueError('核验器的符号恒等式不成立：固定产出时的减税')
+    record('固定产出时的减税', [cut.pop()], [8])
+    account = lambda alpha, ratio, basis: basis / (alpha + ratio * (1 - alpha))
+    record('公开购债和两套加总', [20 + 80, 20 + 10, Q(20 + 80, 20 + 10)], [100, 30, Q(10, 3)])
+    sign = lambda v: (v > 0) - (v < 0)
+    small = [account(Q(1, 4), r, 120) for r in (Q(1, 5), 1, 2)]
+    big = [account(Q(1, 2), r, 120) for r in (Q(1, 5), 1, 2)]
+    record('提高持现比例的三方向', [sign(v - u) for u, v in zip(small, big)], [-1, 0, 1])
+    record('零存款边界', [0 + 10 - 10, 10 + 0, 10 + 3], [0, 10, 13])
+    dep = Q(12000) / (2 + Q(1, 4))
+    old = [2 * dep, dep, dep / 4]
+    mon = old[0] + old[1]
+    M = account(Q(3, 5), Q(1, 5), 12000)
+    new = [M * Q(3, 5), M * Q(2, 5), M * Q(2, 25)]
+    record('混合货币题初始账户', [old[0] / mon, old[0] / dep, mon / 12000, mon, *old], [Q(2, 3), 2, Q(4, 3), 16000, Q(32000, 3), Q(16000, 3), Q(4000, 3)])
+    record('混合货币题新账户', [new[0] / new[1], M / 12000, M, new[0] + new[1], new[0] + new[2]], [Q(3, 2), Q(25, 17), Q(300000, 17), Q(300000, 17), 12000])
+    record('参数不等式的三个解集', [a * v <= 4 for a, v in [(2, 1), (2, 2), (2, 3), (-2, -3), (-2, -2), (-2, 0), (0, -100), (0, 100)]], [True, True, False, False, True, True, True, True])
+    record('生产和成本的齐次次数', [_Radical.power(8, Q(1, 3) + Q(2, 3)), _Radical.power(8, Q(1, 3)), Q(2, 3) + Q(1, 4)], [8, 2, Q(11, 12)])
+    return output
+
+
 @lru_cache(maxsize=1)
 def reference_results():
+    """标准库精确重算始终执行；装有 sympy 时再用符号运算独立重算一遍，两者须逐项一致。"""
+    exact = _exact_reference_results()
+    try:
+        symbolic = _sympy_reference_results()
+    except ImportError:
+        return exact
+    if symbolic != exact:
+        raise ValueError('两套独立重算不一致：' + '、'.join(k for k in exact if exact.get(k) != symbolic.get(k)))
+    return exact
+
+
+def _sympy_reference_results():
     import sympy as s
     from sympy import Rational as Q
     output = {}
