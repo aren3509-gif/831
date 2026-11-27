@@ -139,6 +139,7 @@ _GATE_MOD = None
 evidence = load_module('发送闸门/放行证据.py', 'gate831_delivery')
 correction = load_module('发送闸门/历史纠正.py', 'gate831_correction')
 economics = load_module('发送闸门/经济学核验.py', 'gate831_economics')
+cold = load_module('发送闸门/冷读.py', 'gate831_cold_read')
 D1_FEEDBACK = '方案/课堂执行/第1天原稿补核答可信接线.py'
 d1_feedback = load_module(D1_FEEDBACK, 'gate831_d1_feedback')
 layout = load_module('发送闸门/完整正文排版.py', 'gate831_layout')
@@ -1714,7 +1715,7 @@ def rule_files():
     R = rules()
     monitored = R['监控']
     files = set(monitored['markdown']) | set(monitored['节选']) | set(monitored['json']) | set(monitored['三表'])
-    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
+    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
     files.add(D1_FEEDBACK)
     files.update(rel(ADD / n) for n in APPEND_FILES if n not in LEDGER_FILES)
     return sorted(files)
@@ -5188,7 +5189,32 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
             capture[rel(f)] = encode_review_packet(packet)
     if len(good) != n:
         probs.append(hit('F26', '需要 %d 份不同审查者的通过审查，现有 %d 份' % (n, len(good))))
+    if n > 0 and archived is None:
+        probs.extend(hit('F26', why) for why in cold_read_check(p, raw, body, draft_head, good))
     return good, probs
+
+
+def cold_packet_for(p, raw, body, head):
+    words = head.get('学生原话', [])
+    words = [words] if isinstance(words, str) else list(words)
+    return cold.packet(p, head, body, sha_text(raw), rules().get('术语表', []), words)
+
+
+def cold_read_check(p, raw, body, head, good):
+    formal = []
+    for row in good:
+        rv = load_json(ROOT / row['file'])
+        formal.append(dict(row, 审查者=rv.get('审查者'), 审查会话=rv.get('审查会话'), 宿主审查号=rv.get('宿主审查号'),
+                           写稿人=rv.get('写稿人')))
+    return cold.problems(p, head, body, sha_text(raw), cold_packet_for(p, raw, body, head), formal, clause_aligned)
+
+
+def cmd_cold_packet(a):
+    p, raw, h, body = read_draft(a.draft)
+    need(h.get('类型') in cold.COLD_TYPES, '该类型不做冷读：' + h.get('类型', ''))
+    pk = cold_packet_for(p, raw, body, h)
+    print(json.dumps(dict(pk, 冷读包SHA256=cold.digest(pk)), ensure_ascii=False, indent=1))
+    return 0
 
 
 def stored_review_side(reviews):
@@ -8098,6 +8124,7 @@ def main(argv=None):
     p = sub.add_parser('审查包'); p.add_argument('draft'); p.add_argument('--序号', dest='n', type=int, default=1)
     p.add_argument('--补审', dest='question', metavar='问题编号', help='每个变化问题分别用 --序号 1 和 2 交两位审查者独立新开运行。答卷保留补审依据，另存 草稿名.补审-代号.json，再整日封存')
     p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
+    p = sub.add_parser('冷读包'); p.add_argument('draft'); p.set_defaults(fn=cmd_cold_packet)
     p = sub.add_parser('备课'); p.add_argument('day',type=int); p.set_defaults(fn=cmd_prepare)
     p = sub.add_parser('封存'); p.add_argument('day', type=int); p.set_defaults(fn=cmd_seal)
     p = sub.add_parser('新要求'); p.add_argument('words'); p.add_argument('--类型', dest='types', default='')
