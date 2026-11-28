@@ -56,14 +56,14 @@ UNDATED_ARCHIVE = {
 }
 
 
-def source_days(prep, stage):
+def source_days(sources, stage):
     """按备课来源中的日号、文件名、阶段、稿件指纹识别缺天旧稿；同稿归属多天则无法判定。"""
     days = {}
-    for path in prep.glob('第*天/备课来源.json'):
+    for path, raw in sources:
         folder = re.fullmatch(r'第(\d+)天', path.parent.name)
         if not folder:
             continue
-        source = json.loads(path.read_text(encoding='utf-8'))
+        source = json.loads(raw.decode('utf-8'))
         day = str(int(folder.group(1)))
         if str(source.get('day')) != day:
             continue
@@ -73,32 +73,54 @@ def source_days(prep, stage):
     return days
 
 
-def stage_receipts(draft, header, archive, prep):
-    origins = None
+def stage_receipts(draft, header, archive, prep, tracked, tracked_sources):
     stage, day = header.get('阶段', ''), str(header.get('天', ''))
-    files = set(receipt_files(draft))
-    if stage:
-        files.update(draft.parent.parent.rglob('*.冷读-*.json'))
-        if archive is not None:
-            files.update(archive.rglob('*.冷读-*.json'))
-    for other in sorted(files):
-        try:
-            rv = json.loads(other.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            continue
-        if not isinstance(rv, dict) or rv.get('阶段', '') != stage:
-            continue
-        receipt_day = str(rv.get('天', ''))
-        if not receipt_day:
-            sha = str(rv.get('草稿SHA256'))
-            receipt_day = UNDATED_ARCHIVE.get((stage, sha, str(rv.get('冷读包SHA256'))), '')
-            if not receipt_day and prep is not None:
-                if origins is None:
-                    origins = source_days(prep, stage)
-                name = other.name.split('.冷读-', 1)[0] + '.md'
-                days = origins.get((name, sha), set())
-                if len(days) == 1:
-                    receipt_day, = days
+
+    def matching(rows, sources, known_bytes=()):
+        origins = None
+        for other, raw in rows:
+            if raw in known_bytes:
+                continue
+            try:
+                rv = json.loads(raw.decode('utf-8'))
+            except ValueError:
+                continue
+            if not isinstance(rv, dict) or rv.get('阶段', '') != stage:
+                continue
+            receipt_day = str(rv.get('天', ''))
+            if not receipt_day:
+                sha = str(rv.get('草稿SHA256'))
+                receipt_day = UNDATED_ARCHIVE.get((stage, sha, str(rv.get('冷读包SHA256'))), '')
+                if not receipt_day and prep is not None:
+                    if origins is None:
+                        origins = source_days(sources, stage)
+                    name = other.name.split('.冷读-', 1)[0] + '.md'
+                    days = origins.get((name, sha), set())
+                    if len(days) == 1:
+                        receipt_day, = days
+            yield raw, rv, receipt_day
+
+    def working_receipts():
+        files = set(receipt_files(draft))
+        if stage:
+            files.update(draft.parent.parent.rglob('*.冷读-*.json'))
+            if archive is not None:
+                files.update(archive.rglob('*.冷读-*.json'))
+        for other in sorted(files):
+            try:
+                yield other, other.read_bytes()
+            except OSError:
+                continue
+
+    sources = () if prep is None else ((p, p.read_bytes()) for p in prep.glob('第*天/备课来源.json'))
+    # Git 前像补入历史；现场移走或改写不抹掉前轮，原字节另存不改变名单及轮号。
+    known_bytes = set()
+    for raw, rv, receipt_day in matching(tracked, tracked_sources):
+        if receipt_day:
+            known_bytes.add(raw)
+        if receipt_day == day:
+            yield rv
+    for _, rv, receipt_day in matching(working_receipts(), sources, known_bytes):
         if receipt_day == day:
             yield rv
 
@@ -131,10 +153,10 @@ def packet_content(draft, header, body, sha, terms, before):
     }
 
 
-def packet(draft, stage_packets, archive=None, prep=None):
+def packet(draft, stage_packets, archive=None, prep=None, *, tracked=(), tracked_sources=()):
     content = stage_packets[draft.name]
     stage_sha = digest(stage_packets)
-    retained = [(round_key(rv), rv) for rv in stage_receipts(draft, content, archive, prep)]
+    retained = [(round_key(rv), rv) for rv in stage_receipts(draft, content, archive, prep, tracked, tracked_sources)]
     latest = max((key[0] for key, _ in retained if key), default=0)
 
     def prior_readers(current):

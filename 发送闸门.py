@@ -10,6 +10,7 @@ import base64
 from collections import Counter
 from contextlib import contextmanager
 import datetime as _dt
+from functools import lru_cache
 import hashlib
 import hmac
 import importlib.util
@@ -5305,6 +5306,43 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
     return good, probs
 
 
+@lru_cache(maxsize=64)
+def cold_git_tree(root, revision, folder):
+    """仅列出冷读相关目录；同一提交的大批草稿共用不可变的 Git 树。"""
+    scope = [] if folder == root else [folder.relative_to(root).as_posix() + '/']
+    rows = []
+    for entry in git('--no-replace-objects', '--literal-pathspecs', 'ls-tree', '-rz',
+                     revision, '--', *scope, binary=True).split(b'\0'):
+        if entry:
+            metadata, name = entry.split(b'\t', 1)
+            mode, kind, obj = metadata.decode('ascii').split()
+            if kind == 'blob' and mode in ('100644', '100755'):
+                rows.append((root / os.fsdecode(name), obj))
+    return tuple(rows)
+
+
+@lru_cache(maxsize=1024)
+def cold_git_blob(root, obj):
+    return git('--no-replace-objects', 'cat-file', 'blob', obj, binary=True)
+
+
+def cold_git_history(draft, stage, archive, revision):
+    folder = draft.resolve().parent
+    within = folder.parent if stage and folder.parent.is_relative_to(ROOT) else folder
+    scopes = (within, archive) if stage and not archive.is_relative_to(within) else (within,)
+    for scope in scopes:
+        for path, obj in cold_git_tree(ROOT, revision, scope):
+            if path.match('*.冷读-*.json') and (stage or
+                    path.parent == folder and path.name.startswith(draft.stem + '.冷读-')):
+                yield path, cold_git_blob(ROOT, obj)
+
+
+def cold_git_sources(revision):
+    for path, obj in cold_git_tree(ROOT, revision, PREP):
+        if path.parent.parent == PREP and path.name == '备课来源.json':
+            yield path, cold_git_blob(ROOT, obj)
+
+
 def cold_packet_for(p, raw, body, head):
     """学生已学只取此前实际出现过的术语：前几天的备课稿、当天排在本稿之前的稿件。不把全课程术语表当成已学。"""
     found = re.search(r'第(\d+)天', p.parent.name)
@@ -5345,7 +5383,13 @@ def cold_packet_for(p, raw, body, head):
             header = dict(header, 天=str(day) if day else header.get('天', ''))
             stage_packets[name] = cold.packet_content(q, header, message, sha_text(text), learned, before)
         stage_before.append(message)
-    return cold.packet(p, stage_packets, archive=ROOT / '交接/Claude施工', prep=PREP)
+    archive = ROOT / '交接/Claude施工'
+    if not (ROOT / '.git').exists():
+        return cold.packet(p, stage_packets, archive=archive, prep=PREP)
+    revision = git('rev-parse', '--verify', 'HEAD').strip()
+    return cold.packet(p, stage_packets, archive=archive, prep=PREP,
+                       tracked=cold_git_history(p, stage, archive, revision),
+                       tracked_sources=cold_git_sources(revision))
 
 
 def cold_read_check(p, raw, body, head, good):
@@ -6238,18 +6282,19 @@ def cold_round_regression(sample):
         def put(path, row):
             path.write_text(json.dumps(row, ensure_ascii=False), encoding='utf-8')
 
-        def issues(index, formal=()):
+        def issues(index, formal=(), base=root):
             rows = []
             for i, review in enumerate(formal):
                 name = '试审%d.json' % i
-                put(root / name, review)
+                put(base / name, review)
                 rows.append(dict(review, file=name))
-            with patch.dict(globals(), ROOT=root, PREP=folder.parent):
-                p, raw, head, body = read_draft(drafts[index])
+            with patch.dict(globals(), ROOT=base, PREP=base / '备课'):
+                p, raw, head, body = read_draft(base / drafts[index].relative_to(root))
                 return '；'.join(cold_read_check(p, raw, body, head, rows))
 
         legacy = receipt(packets()[0], 'legacy-reader')
         del legacy['冷读轮']
+        source_item = dict(file=drafts[0].name, stage=legacy['阶段'], draft=legacy['草稿SHA256'])
         put(folder / '001-讲解.冷读-legacy.json', legacy)
         put(archive / '旧的另一阶段.冷读-legacy.json', dict(legacy, 阶段='另一阶段', 冷读者='other-stage'))
         initial = packets()
@@ -6267,6 +6312,91 @@ def cold_round_regression(sample):
         for field in ('审查者', '审查会话', '宿主审查号', 'principal', 'runId'):
             if '写稿人' not in issues(0, [{'principal': 'independent'}, {field: 'first-reader-run'}]):
                 return '正式审查身份重合未被拦截：' + field
+
+        with tempfile.TemporaryDirectory(prefix='831-cold-tracked-') as tracked:
+            target = Path(tracked) / '检出'
+            shutil.copytree(root, target)
+            copied_day = target / folder.relative_to(root)
+            copied_archive = target / archive.relative_to(root)
+            first_files = sorted(copied_day.glob('*.冷读-first.json'))
+            dropped = copied_archive / '原读者.冷读-legacy.json'
+            source = copied_day / '备课来源.json'
+            missing_day = copied_archive / '001-讲解.冷读-缺天原回执.json'
+            put(source, dict(day=1, items=[source_item]))
+            put(dropped, dict(legacy, 冷读者='archive-reader'))
+            put(missing_day, dict(legacy, 天='', 冷读者='source-tracked-reader'))
+            put(copied_archive / '另一日.冷读-legacy.json', dict(legacy, 天='2', 冷读者='other-day'))
+            for path in first_files:
+                path.unlink()
+            tracked_initial = packets(target)
+            for path, packet in zip(first_files, tracked_initial):
+                put(path, receipt(packet, 'first-reader'))
+            with patch.dict(globals(), ROOT=target):
+                git('init', '-q')
+                git('config', 'user.name', '831 回归')
+                git('config', 'user.email', 'test@example.invalid')
+                git('-c', 'commit.gpgsign=false', 'commit', '--allow-empty', '-qm', '试装基线')
+            if packets(target) != tracked_initial or issues(0, base=target):
+                return '试装中未跟踪的冷读前轮或本轮回执不能使用'
+            with patch.dict(globals(), ROOT=target):
+                git('add', '--', '备课', '交接/Claude施工')
+                git('-c', 'commit.gpgsign=false', 'commit', '-qm', '首轮回执')
+            if (packets(target) != tracked_initial or issues(0, base=target)
+                    or not {'archive-reader', 'source-tracked-reader'} <= set(tracked_initial[0]['前轮冷读者'])
+                    or 'other-day' in tracked_initial[0]['前轮冷读者']):
+                return '原字节未改的已提交回执不能通过或归入另一日'
+            moved_receipt = copied_archive / first_files[0].name
+            first_files[0].rename(moved_receipt)
+            if packets(target) != tracked_initial or '现有 0 份' not in issues(0, base=target):
+                return '归档原件改变同轮包或替代了现场应收的当轮回执'
+            changed = copied_day / drafts[1].name
+            changed.write_text(second.replace('写下', '记录'), encoding='utf-8')
+            tracked_amended = packets(target)
+            moved_receipt.unlink()
+            first_files[1].unlink()
+            put(first_files[2], dict(receipt(tracked_initial[2], '替换后的名字'), 阶段='另一阶段'))
+            dropped.unlink()
+            original_missing_day = missing_day.read_bytes()
+            missing_day.unlink()
+            source.unlink()
+            if packets(target) != tracked_amended:
+                return '删除或改写已提交回执后，冷读轮次或前轮身份丢失'
+            replacement = copied_day / '001-讲解.冷读-new.json'
+            for reader, session in [('first-reader', None), ('someone-else', 'first-reader-run'),
+                                    ('archive-reader', None), ('source-tracked-reader', None)]:
+                put(replacement, receipt(tracked_amended[0], reader, session))
+                if '前轮已读过' not in issues(0, base=target):
+                    return '删改已提交历史后仍能复用前轮冷读者或会话'
+            put(replacement, receipt(tracked_amended[0], 'new-tracked-reader'))
+            if issues(0, base=target) or packets(target) != tracked_amended:
+                return '补回已提交历史后，当前新读者的同轮回执不能通过或轮次变化'
+            foreign_day = copied_day.with_name('第02天')
+            foreign_day.mkdir()
+            put(foreign_day / '备课来源.json', dict(day=2, items=[source_item]))
+            missing_day.with_name('001-讲解.冷读-迁移.json').write_bytes(original_missing_day)
+            foreign = foreign_day / drafts[0].name
+            foreign.write_text(first.replace('天：1\n', '天：2\n', 1), encoding='utf-8')
+            with patch.dict(globals(), ROOT=target, PREP=copied_day.parent):
+                path, raw, header, body = read_draft(foreign)
+                readers = cold_packet_for(path, raw, body, header)['前轮冷读者']
+            if 'other-day' not in readers or 'source-tracked-reader' in readers:
+                return '精确迁移的缺天回执被现场来源改归到另一日'
+
+            root_draft = target / '第01天' / drafts[0].name
+            root_draft.parent.mkdir()
+            root_draft.write_text(first, encoding='utf-8')
+            sibling_receipt = target / '隔壁稿/002-讲解.冷读-前轮.json'
+            sibling_receipt.parent.mkdir()
+            put(sibling_receipt, receipt(tracked_initial[1], 'sibling-reader'))
+            with patch.dict(globals(), ROOT=target, PREP=copied_day.parent):
+                path, raw, header, body = read_draft(root_draft)
+                before = cold_packet_for(path, raw, body, header)
+                git('add', '--', '第01天', '隔壁稿')
+                git('-c', 'commit.gpgsign=false', 'commit', '-qm', '根目录同段前轮回执')
+                sibling_receipt.unlink()
+                after = cold_packet_for(path, raw, body, header)
+            if before != after or 'sibling-reader-run' not in after['前轮冷读者']:
+                return '根目录同段的隔壁稿回执删除后，丢失已提交的冷读轮次或会话'
 
         drafts[1].write_text(second.replace('写下', '记录'), encoding='utf-8')
         amended = packets()
@@ -6339,7 +6469,6 @@ def cold_round_regression(sample):
                                                     for k in ('冷读者', '冷读会话'))):
                 return '缺天试点回执未依原稿和原包准确归入第1天原阶段'
         # 对未收录的缺天旧回执，只有备课来源能唯一证明所属日时才纳入。
-        source_item = dict(file=drafts[0].name, stage=legacy['阶段'], draft=legacy['草稿SHA256'])
         put(folder / '备课来源.json', dict(day=1, items=[source_item]))
         put(archive / '001-讲解.冷读-缺天.json', dict(legacy, 天='', 冷读者='source-reader'))
         if 'source-reader' not in packets()[0]['前轮冷读者']:
