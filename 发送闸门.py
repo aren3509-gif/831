@@ -141,6 +141,7 @@ evidence = load_module('发送闸门/放行证据.py', 'gate831_delivery')
 correction = load_module('发送闸门/历史纠正.py', 'gate831_correction')
 economics = load_module('发送闸门/经济学核验.py', 'gate831_economics')
 cold = load_module('发送闸门/冷读.py', 'gate831_cold_read')
+margins = load_module('发送闸门/图片边距.py', 'gate831_margins')
 D1_FEEDBACK = '方案/课堂执行/第1天原稿补核答可信接线.py'
 d1_feedback = load_module(D1_FEEDBACK, 'gate831_d1_feedback')
 layout = load_module('发送闸门/完整正文排版.py', 'gate831_layout')
@@ -1286,8 +1287,43 @@ def attachment_manifest(body):
         need(not re.match(r'^[A-Za-z]:', source) and not Path(source).is_absolute()
              and '..' not in Path(source).parts and path.resolve().is_relative_to(ROOT)
              and path.is_file() and not path.is_symlink(), '图片不在登记的仓库普通文件中')
-        result.append(dict(path=source, sha256=sha_file(path), start=image.start(), end=image.end()))
+        entry = dict(path=source, sha256=sha_file(path), start=image.start(), end=image.end())
+        copy = outbound_copy(source)
+        if copy:
+            entry.update(path=copy['path'], sha256=copy['sha256'], 原图=source, 原图SHA256=entry['sha256'], 留白=copy['留白'])
+        result.append(entry)
     return result
+
+
+OUTBOUND = G / '出站图'
+
+
+def outbound_copy(source, create=False):
+    """数学二教训 D1：左右边带有图形的图，手机会裁边。发送时改发四周加底色留白的出站副本，
+    原像素逐点保留；副本须事先用“出站图”命令生成并随仓库提交，发送时只核不写。"""
+    data = (ROOT / source).read_bytes()
+    if not source.lower().endswith('.png') or not margins.side_ink(data):
+        return None
+    made = margins.padded(data)
+    need(made is not None, '图片格式无法加留白：' + source)
+    out, offset = made
+    target = OUTBOUND / (hashlib.sha256(data).hexdigest()[:16] + '-' + Path(source).name)
+    if create and not target.is_file():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(out)
+    need(target.is_file(), '该图左右边留白不足，手机上会被裁；先运行“出站图”生成留白副本并提交：' + source)
+    need(target.read_bytes() == out and margins.preserved(data, out, offset), '出站留白副本与原图确定性生成结果不符：' + rel(target))
+    return dict(path=rel(target), sha256=hashlib.sha256(out).hexdigest(), 留白=list(offset))
+
+
+def cmd_outbound_images(a):
+    figs = figure_registry(registry())
+    made = 0
+    for source in sorted(figs):
+        if (ROOT / source).is_file() and outbound_copy(source, create=True):
+            made += 1
+    print('需要留白副本的已登记图：%d 张，副本在 %s' % (made, rel(OUTBOUND)))
+    return 0
 
 def session_path(day):
     return SESS / ('第%02d天.json' % day)
@@ -1716,7 +1752,7 @@ def rule_files():
     R = rules()
     monitored = R['监控']
     files = set(monitored['markdown']) | set(monitored['节选']) | set(monitored['json']) | set(monitored['三表'])
-    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
+    files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/图片边距.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
     files.add(D1_FEEDBACK)
     files.update(rel(ADD / n) for n in APPEND_FILES if n not in LEDGER_FILES)
     return sorted(files)
@@ -7781,6 +7817,51 @@ def daily_miss_lines(day):
             for m in samples if m.get('日') == day] or ['- 无']
 
 
+def display_path(day):
+    return SESS / '显示核对' / ('第%02d天.json' % day)
+
+
+def display_records(day):
+    return load_json(display_path(day), default={'day': day, 'items': []})
+
+
+def cmd_display_check(a):
+    """数学二教训 D7：手机上实际显示是否完整，平台读不回时不拦保存，只记“平台显示待核”；
+    学生或用户发来截图时用本命令登记，绑定截图字节和所核放行号；结论只记看到的事实。"""
+    sess = current_session() if a.day is None else load_session(a.day)
+    day = sess['day']
+    numbers = {r['M'] for r in sess['releases']}
+    need(a.number in numbers, '第%d天没有第%d条放行' % (day, a.number))
+    shot = ROOT / a.shot
+    need(shot.is_file() and shot.resolve().is_relative_to(ROOT / '手机课堂记录'), '截图须先存入 手机课堂记录/ 并随进度提交')
+    need(a.result in ('完整', '有缺'), '结论只能写 完整 或 有缺')
+    need(a.result == '完整' or a.detail, '有缺时须写清缺在哪（哪张图、哪一边、哪段文字）')
+    data = display_records(day)
+    entry = dict(M=a.number, 截图=rel(shot), 截图SHA256=sha_file(shot), 结论=a.result, 说明=a.detail or '', 登记=now())
+    dup = [x for x in data['items'] if x['M'] == a.number and x['截图SHA256'] == entry['截图SHA256']]
+    need(not dup or (dup[0]['结论'], dup[0]['说明']) == (entry['结论'], entry['说明']), '同一截图已登记了不同结论')
+    if not dup:
+        data['items'].append(entry)
+        save_json(display_path(day), data)
+    print('已登记第%d天第%d条手机显示：%s' % (day, a.number, a.result))
+    return 0
+
+
+def display_pending_lines(sess):
+    seen = {}
+    for x in display_records(sess['day'])['items']:
+        seen.setdefault(x['M'], []).append(x)
+    out = []
+    for r in sess['releases']:
+        rows = seen.get(r['M'], [])
+        if any(x['结论'] == '有缺' for x in rows):
+            out.append('- 第%d条手机显示有缺：%s' % (r['M'], '；'.join(x['说明'] for x in rows if x['结论'] == '有缺')))
+    pending = [str(r['M']) for r in sess['releases'] if r['M'] not in seen]
+    if pending:
+        out.append('- 平台显示待核（不拦保存，收到截图后用“显示核对”登记）：第' + '、'.join(pending) + '条')
+    return out or ['- 本日放行的手机显示均已核']
+
+
 def cmd_daily(a):
     """生成日报：放行、审查、漏网问题、交接节（事实自动生成）。"""
     sess = current_session() if a.day is None else load_session(a.day)
@@ -7796,6 +7877,8 @@ def cmd_daily(a):
                                                      len(r.get('审查', [])), '｜按截图补记' if r['M'] in recovered else ''))
         if r.get('学生上条'):
             lines.append('  学生上条：' + r['学生上条'][:120])
+    lines += ['', '## 手机显示', '']
+    lines += display_pending_lines(sess)
     lines += ['', '## 漏网问题', '']
     lines += daily_miss_lines(sess['day'])
     wait = waiting_submissions(sess,rt)
@@ -8203,6 +8286,10 @@ def main(argv=None):
     p.add_argument('--补审', dest='question', metavar='问题编号', help='每个变化问题分别用 --序号 1 和 2 交两位审查者独立新开运行。答卷保留补审依据，另存 草稿名.补审-代号.json，再整日封存')
     p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
     p = sub.add_parser('冷读包'); p.add_argument('draft'); p.set_defaults(fn=cmd_cold_packet)
+    p = sub.add_parser('显示核对'); p.add_argument('--天', dest='day', type=int); p.add_argument('--条', dest='number', type=int, required=True)
+    p.add_argument('--截图', dest='shot', required=True); p.add_argument('--结论', dest='result', required=True); p.add_argument('--说明', dest='detail', default='')
+    p.set_defaults(fn=cmd_display_check)
+    p = sub.add_parser('出站图'); p.set_defaults(fn=cmd_outbound_images)
     p = sub.add_parser('外部核验'); p.add_argument('--提交', dest='commit', default='origin/main'); p.set_defaults(fn=cmd_external_check)
     p = sub.add_parser('备课'); p.add_argument('day',type=int); p.set_defaults(fn=cmd_prepare)
     p = sub.add_parser('封存'); p.add_argument('day', type=int); p.set_defaults(fn=cmd_seal)
