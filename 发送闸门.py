@@ -5264,25 +5264,45 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
 
 def cold_packet_for(p, raw, body, head):
     """学生已学只取此前实际出现过的术语：前几天的备课稿、当天排在本稿之前的稿件。不把全课程术语表当成已学。"""
-    words = head.get('学生原话', [])
-    words = [words] if isinstance(words, str) else list(words)
     found = re.search(r'第(\d+)天', p.parent.name)
-    day = int(head.get('天') or (found.group(1) if found else 0) or 0)
-    head = dict(head, 天=str(day) if day else head.get('天', ''))
-    earlier = []
+    folder_day = int(found.group(1)) if found else 0
+    day = int(head.get('天') or folder_day)
+    stage = head.get('阶段', '')
+    cohort = {p.name: (p, raw, head, body)}
+    for q in sorted(p.parent.glob('*.md')):
+        if q == p or (not stage and q.name >= p.name):
+            continue
+        row = read_draft(q)
+        other = row[2]
+        if other.get('阶段', '') == stage and int(other.get('天') or folder_day) == day:
+            cohort[q.name] = row
+
+    # 每份包的先修只取学生见过的材料。一次读取来源，再按各稿实际位置截取。
+    earlier_days, same_day = [], []
+    last_name = max(cohort)
     for folder in sorted(PREP.glob('第*天')):
         m = re.search(r'第(\d+)天', folder.name)
         if not m or int(m.group(1)) > day:
             continue
         for q in sorted(folder.glob('*.md')):
-            if int(m.group(1)) < day or q.name < p.name:
-                earlier.append(read_draft(q)[3])
-    seen = '\n'.join(earlier)
-    learned = [term for term in rules().get('术语表', []) if term in seen]
-    same = [read_draft(q) for folder in [p.parent] for q in sorted(folder.glob('*.md')) if q.name < p.name]
-    stage = [x[3] for x in same if x[2].get('阶段') == head.get('阶段')]
-    before = '\n\n——（下一条）——\n\n'.join(stage) if stage else (earlier[-1] if earlier and p.parent.name.startswith('第') else '')
-    return cold.packet(p, head, body, sha_text(raw), learned, words, before)
+            if int(m.group(1)) < day:
+                earlier_days.append(read_draft(q)[3])
+            elif q.name < last_name:
+                same_day.append((q.name, read_draft(q)[3]))
+
+    terms = rules().get('术语表', [])
+    stage_packets, stage_before = {}, []
+    for name, (q, text, header, message) in sorted(cohort.items()):
+        if stage or q == p:
+            earlier = earlier_days + [b for n, b in same_day if n < name]
+            seen = '\n'.join(earlier)
+            learned = [term for term in terms if term in seen]
+            before = '\n\n——（下一条）——\n\n'.join(stage_before) if stage_before else (
+                earlier[-1] if earlier and q.parent.name.startswith('第') else '')
+            header = dict(header, 天=str(day) if day else header.get('天', ''))
+            stage_packets[name] = cold.packet_content(q, header, message, sha_text(text), learned, before)
+        stage_before.append(message)
+    return cold.packet(p, stage_packets, archive=ROOT / '交接/Claude施工', prep=PREP)
 
 
 def cold_read_check(p, raw, body, head, good):
@@ -6138,6 +6158,162 @@ def sample_source_matches(source, body, student_answer=""):
         return False
 
 
+def cold_round_regression(sample):
+    """在隔离目录模拟同段收件、改稿留下历史及改回原字节。"""
+    import shutil
+    from itertools import permutations
+    from unittest.mock import patch
+
+    pilot_dir = ROOT / '交接/Claude施工/试点'
+    pilot = load_json(pilot_dir / '002-讲解.冷读-cold0001.json')
+    pilot_packet = load_json(pilot_dir / '002-讲解.冷读包.json')
+    with tempfile.TemporaryDirectory(prefix='831-cold-round-') as directory:
+        root = Path(directory)
+        folder, archive = root / '备课/第01天', root / '交接/Claude施工'
+        folder.mkdir(parents=True)
+        archive.mkdir(parents=True)
+        drafts = [folder / ('%03d-讲解.md' % i) for i in (1, 2, 3)]
+        first, second = sample['草稿'], sample['同段冷读草稿']
+        for draft, raw in zip(drafts, (first, second, first)):
+            draft.write_text(raw, encoding='utf-8')
+        prerequisite = folder / '000-先修.md'
+        different_stage = first.replace('模拟冷读阶段', '另一阶段')
+        prerequisite.write_text(different_stage, encoding='utf-8')
+        (folder / '000-间隔.md').write_text(different_stage, encoding='utf-8')
+
+        def packets(base=root):
+            with patch.dict(globals(), ROOT=base, PREP=base / '备课'):
+                rows = [read_draft(base / p.relative_to(root)) for p in drafts]
+                return [cold_packet_for(p, raw, body, head) for p, raw, head, body in rows]
+
+        def receipt(packet, reader, session=None):
+            bindings = {key: packet[key] for key in ('天', '阶段', '草稿SHA256', '冷读轮')}
+            return dict(bindings, 冷读包SHA256=cold.digest(packet), 冷读者=reader, 冷读会话=session or reader + '-run',
+                        逐句=[dict(原句=line, 学生此时='我知道这句话要我留意什么') for line in packet['正文'].splitlines()],
+                        必须改=[], 可改=[], 结论='过')
+
+        def put(path, row):
+            path.write_text(json.dumps(row, ensure_ascii=False), encoding='utf-8')
+
+        def issues(index, formal=()):
+            rows = []
+            for i, review in enumerate(formal):
+                name = '试审%d.json' % i
+                put(root / name, review)
+                rows.append(dict(review, file=name))
+            with patch.dict(globals(), ROOT=root, PREP=folder.parent):
+                p, raw, head, body = read_draft(drafts[index])
+                return '；'.join(cold_read_check(p, raw, body, head, rows))
+
+        legacy = receipt(packets()[0], 'legacy-reader')
+        del legacy['冷读轮']
+        put(folder / '001-讲解.冷读-legacy.json', legacy)
+        put(archive / '旧的另一阶段.冷读-legacy.json', dict(legacy, 阶段='另一阶段', 冷读者='other-stage'))
+        initial = packets()
+        if initial[0]['冷读轮'] != initial[1]['冷读轮'] or initial[0]['前轮冷读者'] != ['legacy-reader', 'legacy-reader-run']:
+            return '整段轮次未共用或旧格式历史归类错误'
+        for order in permutations(range(len(drafts))):
+            for index in order:
+                path = folder / (drafts[index].stem + '.冷读-first.json')
+                put(path, receipt(initial[index], 'first-reader'))
+                if packets() != initial or issues(index):
+                    return '同轮逐份写入使已生成的冷读包漂移或不能通过：' + issues(index)
+            if order != (2, 1, 0):
+                for path in folder.glob('*.冷读-first.json'):
+                    path.unlink()
+        for field in ('审查者', '审查会话', '宿主审查号', 'principal', 'runId'):
+            if '写稿人' not in issues(0, [{'principal': 'independent'}, {field: 'first-reader-run'}]):
+                return '正式审查身份重合未被拦截：' + field
+
+        drafts[1].write_text(second.replace('写下', '记录'), encoding='utf-8')
+        amended = packets()
+        if amended[0]['草稿SHA256'] != initial[0]['草稿SHA256'] or amended[1]['草稿SHA256'] == initial[1]['草稿SHA256']:
+            return '仅改一条的样例失去预设'
+        if amended[0]['冷读轮'] == initial[0]['冷读轮'] or '现有 0 份' not in issues(0):
+            return '同段改一条后，未改字节的另一条旧回执仍然有效'
+        new_path = folder / '001-讲解.冷读-second.json'
+        for reader, session in [('first-reader（子代理）', None), ('different-reader', 'first-reader-run 会话'),
+                                ('legacy-reader', None)]:
+            put(new_path, receipt(amended[0], reader, session))
+            if '前轮已读过' not in issues(0):
+                return '改稿后未拦截旧轮读者或旧会话'
+        put(new_path, receipt(amended[0], 'second-reader'))
+        if packets() != amended or issues(0):
+            return '改稿后新读者的回执不稳定或未通过：' + issues(0)
+        new_path.rename(archive / new_path.name)
+        if packets() != amended:
+            return '归档后已见轮次丢失'
+
+        drafts[1].write_text(second, encoding='utf-8')
+        reverted = packets()
+        initial_round, reverted_round = initial[0]['冷读轮'], reverted[0]['冷读轮']
+        if (reverted_round['阶段草稿SHA256'] != initial_round['阶段草稿SHA256']
+                or reverted_round['序号'] <= amended[0]['冷读轮']['序号'] or '现有 0 份' not in issues(0)):
+            return '改回已读过的原字节时复活了旧轮'
+        for reader, expected in [('first-reader', '前轮已读过'), ('second-reader', '前轮已读过'),
+                                 ('fixture-author', '写稿人')]:
+            put(new_path, receipt(reverted[0], reader))
+            if expected not in issues(0):
+                return '字节回退后未保留前轮或写稿身份排除'
+        put(new_path, dict(receipt(initial[0], 'new-reader'), 冷读轮=reverted_round))
+        if '没有绑定' not in issues(0):
+            return '只换轮次标签的旧摘要未被拦截'
+        put(new_path, receipt(reverted[0], 'new-reader'))
+        if issues(0) or packets() != reverted:
+            return '回退后新读者的回执不稳定或未通过：' + issues(0)
+        put(folder / '001-讲解.冷读-duplicate.json', receipt(reverted[0], 'duplicate-reader'))
+        if '现有 2 份' not in issues(0):
+            return '同一稿同一轮的重复回执未被拦截'
+        # 稿件均不动，仅在更早的另一阶段引入术语（最邻近的先修正文也不动）。
+        prerequisite.write_text(different_stage + '效用', encoding='utf-8')
+        contextual = packets()
+        for index, (old, new) in enumerate(zip(reverted, contextual)):
+            if (old['草稿SHA256'] != new['草稿SHA256'] or old['学生此前读过的本段各条'] != new['学生此前读过的本段各条']
+                    or '效用' in old['学生已学'] or '效用' not in new['学生已学'] or new['冷读轮'] == old['冷读轮']
+                    or new['冷读轮'] != contextual[0]['冷读轮'] or '现有 0 份' not in issues(index)):
+                return '先修知识变化未使整段旧回执失效'
+        path = folder / '001-讲解.冷读-补读.json'
+        put(path, receipt(contextual[0], 'new-reader'))
+        if '前轮已读过' not in issues(0):
+            return '先修知识变化后复用旧读者未被拦截'
+        put(path, receipt(contextual[0], 'context-reader'))
+        if issues(0) or packets() != contextual:
+            return '保留旧回执后，新先修包收件不稳定或未通过'
+        put(archive / '补录历史.冷读-legacy.json', dict(legacy, 冷读者='late-legacy'))
+        refreshed = packets()[0]
+        if (refreshed['冷读轮'] == contextual[0]['冷读轮'] or '现有 0 份' not in issues(0)
+                or not {'context-reader', 'late-legacy'} <= set(refreshed['前轮冷读者'])):
+            return '补录前轮身份时未隔离旧回执'
+        # 历史试点取自原包与原回执。新稿摘要无需仍等于试点稿；同名异日、异阶段不能借用。
+        if pilot.get('天') or pilot_packet.pop('冷读包SHA256') != cold.digest(pilot_packet):
+            return '真实试点档案与样例不符'
+        put(archive / '002-讲解.冷读-cold0001.json', pilot)
+        put(archive / '无依据.冷读-legacy.json', dict(pilot, 草稿SHA256='e' * 64, 冷读者='unknown-reader'))
+        for day, stage, expected in [('1', pilot['阶段'], True), ('2', pilot['阶段'], False), ('1', '无关阶段', False)]:
+            changed = dict(pilot_packet, 天=day, 阶段=stage, 草稿SHA256='f' * 64)
+            readers = cold.packet(drafts[1], {drafts[1].name: changed}, archive)['前轮冷读者']
+            if ('unknown-reader' in readers or any((cold.name_key(pilot[k]) in readers) != expected
+                                                    for k in ('冷读者', '冷读会话'))):
+                return '缺天试点回执未依原稿和原包准确归入第1天原阶段'
+        # 对未收录的缺天旧回执，只有备课来源能唯一证明所属日时才纳入。
+        source_item = dict(file=drafts[0].name, stage=legacy['阶段'], draft=legacy['草稿SHA256'])
+        put(folder / '备课来源.json', dict(day=1, items=[source_item]))
+        put(archive / '001-讲解.冷读-缺天.json', dict(legacy, 天='', 冷读者='source-reader'))
+        if 'source-reader' not in packets()[0]['前轮冷读者']:
+            return '备课来源已证明旧稿身份，缺天回执仍没有归入'
+        other_day = folder.parent / '第02天'
+        other_day.mkdir()
+        put(other_day / '备课来源.json', dict(day=2, items=[source_item]))
+        if 'source-reader' in packets()[0]['前轮冷读者']:
+            return '同稿在多日均出现时擅自推定了缺失的日号'
+        with tempfile.TemporaryDirectory(prefix='831-cold-moved-') as moved:
+            target = Path(moved) / '检出'
+            shutil.copytree(root, target)
+            if packets(target) != packets():
+                return '整目录迁移后冷读轮或冷读包改变'
+    return ''
+
+
 def regression_results():
     """回归样例：期望“拦 Fxx”的须拦到该项；期望“过”的不许有问题；“审查必问 Q”须在审查包里；“待程序化”只报告。"""
     R = rules()
@@ -6158,6 +6334,10 @@ def regression_results():
                     and any(kind in SEALED_TYPES + ONSPOT_TYPES and kind not in NO_REVIEW for kind in types) and (typ in NO_REVIEW or typ in types)):
                 res.append((s['id'], exp, '当日漏网样例须绑定原文、来源及适用的具体审查项细化', False))
                 continue
+        if '同段冷读草稿' in s:
+            problem = cold_round_regression(s)
+            res.append((s['id'], exp, problem or exp, not problem))
+            continue
         if exp.startswith(('审查必问','待程序化')):
             pending = exp.startswith('待程序化')
             q = s.get('审查落点') if pending else exp.split()[-1]
