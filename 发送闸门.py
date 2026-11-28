@@ -5234,9 +5234,23 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
 
 
 def cold_packet_for(p, raw, body, head):
+    """学生已学只取此前实际出现过的术语：前几天的备课稿、当天排在本稿之前的稿件。不把全课程术语表当成已学。"""
     words = head.get('学生原话', [])
     words = [words] if isinstance(words, str) else list(words)
-    return cold.packet(p, head, body, sha_text(raw), rules().get('术语表', []), words)
+    found = re.search(r'第(\d+)天', p.parent.name)
+    day = int(head.get('天') or (found.group(1) if found else 0) or 0)
+    head = dict(head, 天=str(day) if day else head.get('天', ''))
+    earlier = []
+    for folder in sorted(PREP.glob('第*天')):
+        m = re.search(r'第(\d+)天', folder.name)
+        if not m or int(m.group(1)) > day:
+            continue
+        for q in sorted(folder.glob('*.md')):
+            if int(m.group(1)) < day or q.name < p.name:
+                earlier.append(read_draft(q)[3])
+    seen = '\n'.join(earlier)
+    learned = [term for term in rules().get('术语表', []) if term in seen]
+    return cold.packet(p, head, body, sha_text(raw), learned, words)
 
 
 def cold_read_check(p, raw, body, head, good):
