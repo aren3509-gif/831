@@ -17,6 +17,7 @@ import json
 import os
 import re
 import subprocess
+import urllib.parse
 import sys
 import tempfile
 import zlib
@@ -6286,6 +6287,53 @@ def checked_brief_code(brief, runtime_state, receipt, expected):
     return code.group(1)
 
 
+# ───── 第二层：GitHub 服务器上的外部核验（用户 2026-11-28 07:06 同意两层方案）─────
+# 授课会话经代理不能触发、改写或伪造 Actions 运行；闸门只认 github-actions 签出的“核验831”检查。
+# 核验程序与工作流的版本固定在此；改动它们会被外部核验列入“待另一端复核”。
+EXTERNAL_CHECK = '核验831'
+EXTERNAL_FILES = {'.github/workflows/verify-831.yml': '20c2cb22153113b6a5257ac323598bfa836b53a8e9449ca11d8564b04d2563dd',
+                  '发送闸门/外部校验/核验.py': '16e9dbd5ef46f3bda33d7ab63dc80e212dd52ae8a94d22959b64e4265d188c7d'}
+EXTERNAL_REMOTES = ('github.com/aren3509-gif/831', 'github.com:aren3509-gif/831')
+
+
+def github_json(path):
+    out = subprocess.run(['gh', 'api', path], capture_output=True, text=True, timeout=60)
+    need(out.returncode == 0, 'GitHub 接口不可达：' + (out.stderr or '').strip()[:200])
+    return json.loads(out.stdout)
+
+
+def external_check_problems(commit):
+    """返回空列表表示该提交已由 GitHub 服务器上的外部核验通过；非正式远端（隔离演练）不适用。"""
+    url = git('remote', 'get-url', 'origin').strip()
+    if not any(r in url for r in EXTERNAL_REMOTES):
+        return []
+    probs = []
+    for name, expected in EXTERNAL_FILES.items():
+        blob = git('show', commit + ':' + name, check=False, binary=True)
+        if hashlib.sha256(blob).hexdigest() != expected:
+            probs.append('外部核验程序或工作流与闸门固定版本不同：' + name)
+    try:
+        runs = github_json('repos/aren3509-gif/831/commits/' + commit + '/check-runs?check_name=' + urllib.parse.quote(EXTERNAL_CHECK))
+    except (GateError, ValueError, OSError, subprocess.SubprocessError) as exc:
+        return probs + ['查不到外部核验结果：' + str(exc)]
+    good = [r for r in runs.get('check_runs', []) if r.get('app', {}).get('slug') == 'github-actions'
+            and r.get('head_sha') == commit and r.get('status') == 'completed']
+    if not good:
+        probs.append('提交 ' + commit[:8] + ' 尚无 GitHub 服务器上的外部核验结果（推送后约两分钟出结果）')
+    elif good[0].get('conclusion') != 'success':
+        probs.append('提交 ' + commit[:8] + ' 外部核验未通过：' + str(good[0].get('html_url', '')))
+    return probs
+
+
+def cmd_external_check(a):
+    commit = git('rev-parse', a.commit).strip()
+    probs = external_check_problems(commit)
+    for x in probs:
+        print('✗ ' + x)
+    print('外部核验通过：' + commit if not probs else '外部核验未通过')
+    return 0 if not probs else 1
+
+
 def cmd_open(a):
     R = rules()
     need(a.words and any(re.search(p, a.words) for p in R['开课口令']), '开课原话须是用户当次说的开课口令原文（如“开始第N天”“开始今天的课”“继续第1天”）')
@@ -6308,6 +6356,7 @@ def cmd_open(a):
     remote_session(load_session(day))
     probs = self_test(day, committed=True)
     probs += backtrace_problems()
+    probs += external_check_problems(git('rev-parse', 'HEAD').strip())
     tok = token()
     if not tok:
         probs.append('本检出没有授课权会话令牌：先运行 协作同步.py start')
@@ -8125,6 +8174,7 @@ def main(argv=None):
     p.add_argument('--补审', dest='question', metavar='问题编号', help='每个变化问题分别用 --序号 1 和 2 交两位审查者独立新开运行。答卷保留补审依据，另存 草稿名.补审-代号.json，再整日封存')
     p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
     p = sub.add_parser('冷读包'); p.add_argument('draft'); p.set_defaults(fn=cmd_cold_packet)
+    p = sub.add_parser('外部核验'); p.add_argument('--提交', dest='commit', default='origin/main'); p.set_defaults(fn=cmd_external_check)
     p = sub.add_parser('备课'); p.add_argument('day',type=int); p.set_defaults(fn=cmd_prepare)
     p = sub.add_parser('封存'); p.add_argument('day', type=int); p.set_defaults(fn=cmd_seal)
     p = sub.add_parser('新要求'); p.add_argument('words'); p.add_argument('--类型', dest='types', default='')
