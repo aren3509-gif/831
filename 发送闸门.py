@@ -6237,6 +6237,11 @@ def self_test(day_for_seal=None, verbose=True, *, committed=False):
                        ('如果要开始第3天应该怎么说？', True), ('他说“开始第3天”', True), ('开始第3天还是第4天', True)):
         if bool(command_problems(words, '口令')) != bad:
             probs.append('口令识别回归失败：' + words)
+    for case, expected in ((('讲解', True, []), '等学生作答'), (('接手题', False, ['甲']), '先单发核答'),
+                           (('核答反馈', False, []), '等学生说“继续”'), (('小结', False, []), '取下一份'),
+                           (('收口', False, []), '日结')):
+        if expected not in next_step_from(*case):
+            probs.append('接手报告下一步回归失败：' + case[0])
     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
     if sum(x.get('坏') is True for x in pool) < 20 or sum(x.get('坏') is False for x in pool) < 4:
         probs.append('考核池尚未达到20条坏例和4条好例')
@@ -6492,7 +6497,26 @@ def handover_report(s, receipt, code):
     pend = [names.get(x, x) for x in sorted(pending_stage_ids(reg, receipt))]
     stop = names.get(receipt.get('currentStageId'), '')
     return R['接手报告模板'].format(天=s['day'], 停点=stop or '无', 未完成='、'.join(pend) or '无',
-                                  端=s['side'], 条=len(s['releases']) + 1, 确认码=code)
+                                  端=s['side'], 条=len(s['releases']) + 1, 确认码=code) + '｜' + next_step(s, runtime())
+
+
+def next_step(s, rt):
+    """数学二教训 S1/S5：接手报告的“下一步”由程序按课堂状态给出，与闸门准许的动作一致，
+    不让换端后跳过核答、小结或直接进下一段。"""
+    last = s['releases'][-1] if s['releases'] else {}
+    return next_step_from(last.get('类型'), bool(last.get('接手题绑定')), waiting_submissions(s, rt))
+
+
+def next_step_from(kind, bound, wait):
+    if wait:
+        return '下一步：学生已交的作答先单发核答（' + '、'.join(wait) + '）'
+    if kind in ('核答反馈', '核答材料', '纯判定'):
+        return '下一步：等学生说“继续”，再单发小结和段尾'
+    if kind in ('净题', '接手题') or bound:
+        return '下一步：等学生作答，不发新内容'
+    if kind == '收口':
+        return '下一步：日结'
+    return '下一步：按封存清单取下一份'
 
 
 def day_carryover_preimage(rt, clock):
