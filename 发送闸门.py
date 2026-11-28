@@ -5279,7 +5279,9 @@ def cold_packet_for(p, raw, body, head):
                 earlier.append(read_draft(q)[3])
     seen = '\n'.join(earlier)
     learned = [term for term in rules().get('术语表', []) if term in seen]
-    before = earlier[-1] if earlier and p.parent.name.startswith('第') else ''
+    same = [read_draft(q) for folder in [p.parent] for q in sorted(folder.glob('*.md')) if q.name < p.name]
+    stage = [x[3] for x in same if x[2].get('阶段') == head.get('阶段')]
+    before = '\n\n——（下一条）——\n\n'.join(stage) if stage else (earlier[-1] if earlier and p.parent.name.startswith('第') else '')
     return cold.packet(p, head, body, sha_text(raw), learned, words, before)
 
 
