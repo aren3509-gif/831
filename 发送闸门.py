@@ -4394,6 +4394,7 @@ def coverage(day, reg, sources):
 
 # ───────────────────────── 审查包与审查记录（F26） ─────────────────────────
 WAYS = ('子代理', '独立会话')
+REVIEW_FORBIDDEN = ('发送闸门/追加/考核池.json', '发送闸门.py', '发送闸门/放行证据.py', '发送闸门/冷读.py')
 FORBID_ID = ('作者', '自审')
 REASON_MARK = re.compile(r'所以|故|因此|可得|于是|从而|得到|推出')
 
@@ -4986,6 +4987,12 @@ def validate_review(rv, packet, side_expected):
         p.append('考核池长度不符')
     if not all(isinstance(rv.get(k), str) and rv[k].strip() for k in ('模型', '强度', '宿主审查号')):
         p.append('审查须记实际模型、强度和可向宿主核验的审查号')
+    # 数学二/831 试点教训：审查者读了考核池或闸门程序就能看到考核答案，考核失效。审单须如实列出读过的仓库文件。
+    scope = rv.get('读取范围')
+    if not isinstance(scope, list) or not all(isinstance(x, str) for x in scope):
+        p.append('审单须写“读取范围”：列出读过的全部仓库文件（审查包、任务文件除外），没有就写空列表')
+    elif any(x.replace('\\', '/').endswith(f) for x in scope for f in REVIEW_FORBIDDEN):
+        p.append('审查者读了考核池或闸门程序，考核失效，须换新审查者重审')
     body = packet['正文']
     if packet.get('分条独审依据') and rv.get('结论') == '通过':
         local = rv.get('本条核查') or {}
