@@ -4,23 +4,80 @@
   "scope": "仅模型与推理强度调度；非课程/准入/学习事实更新",
   "humanPolicy": "方案/课堂执行/模型与强度切换规则.md",
   "allActuallyAvailableModelsAndSupportedEffortsAuthorized": true,
-  "supersedesOnlyModelRestrictions": ["停止Astra极高", "不调用Max或Ultra", "固定后续非作者Sol High"],
-  "default": {"model": "gpt-6.1-sol", "effort": "high"},
-  "defaultFallback": {"model": "gpt-6-sol", "effort": "high", "condition": "6.1不可用且当前结果可核达标"},
+  "supersedesOnlyModelRestrictions": [
+    "停止Astra极高",
+    "不调用Max或Ultra",
+    "固定后续非作者Sol High"
+  ],
+  "default": {
+    "model": "gpt-6.1-sol",
+    "effort": "high"
+  },
+  "defaultFallback": {
+    "model": "gpt-6-sol",
+    "effort": "high",
+    "condition": "6.1不可用且当前结果可核达标"
+  },
   "routes": [
-    {"id": "daily", "model": "gpt-6.1-sol", "effort": "high"},
-    {"id": "simple", "model": "gpt-6.1-sol", "effort": "medium", "batchAlternative": {"model": "gpt-6-luna", "effort": "high"}, "deterministicChecksFirst": "local"},
-    {"id": "complex", "model": "gpt-6.1-sol", "effort": "xhigh"},
-    {"id": "redesign", "model": "gpt-6-astra", "effort": "high"},
-    {"id": "system", "model": "gpt-6-astra", "effort": "high", "ifNeeded": "xhigh"},
-    {"id": "hardest", "model": "gpt-6-astra", "effort": "max", "requires": "具体难题在前述配置仍未解决；限明确范围"},
-    {"id": "parallel", "model": "per-subtask", "effort": "per-subtask", "ultraOnlyWhenUsefulAndSupported": true},
-    {"id": "fallback", "model": "actually-available-and-adequate", "effort": "task-appropriate", "preserveCheckpointBeforeChange": true}
+    {
+      "id": "daily",
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+    },
+    {
+      "id": "simple",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "batchAlternative": {
+        "model": "gpt-6-luna",
+        "effort": "high"
+      },
+      "deterministicChecksFirst": "local"
+    },
+    {
+      "id": "complex",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "redesign",
+      "model": "gpt-6-astra",
+      "effort": "high"
+    },
+    {
+      "id": "system",
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "ifNeeded": "xhigh"
+    },
+    {
+      "id": "hardest",
+      "model": "gpt-6-astra",
+      "effort": "max",
+      "requires": "具体难题在前述配置仍未解决；限明确范围"
+    },
+    {
+      "id": "parallel",
+      "model": "per-subtask",
+      "effort": "per-subtask",
+      "ultraOnlyWhenUsefulAndSupported": true
+    },
+    {
+      "id": "fallback",
+      "model": "actually-available-and-adequate",
+      "effort": "task-appropriate",
+      "preserveCheckpointBeforeChange": true
+    }
   ],
   "otherModelsAndEfforts": "允许所有当前实际支持选项；按任务证据适配，不能默认能力等效或调用已成功",
   "notice": {
     "beforeEveryRecommendedMainModelOrEffortChange": true,
-    "fields": ["模型与强度", "原因", "本轮范围", "换回配置与条件"],
+    "fields": [
+      "模型与强度",
+      "原因",
+      "本轮范围",
+      "换回配置与条件"
+    ],
     "remindReturnAfterCompletion": true,
     "distinguishSuggestedUserReportedAndVerifiedSwitch": true,
     "claimAutomaticMainSessionSwitch": false,
@@ -35,11 +92,25 @@
     "lowerTeachingStandardsToSaveUsage": false,
     "guaranteeQualityOr140ByModelName": false
   },
-  "classroomBudget": {"dailyTotalMinutes": 300, "days": 30, "includeSwitchingAndClassroomWait": true, "claimSavingBeforeActualEvidence": false},
-  "formalStarted": {"file": "方案/课堂执行/正式课堂运行证据R5.json", "jsonPointer": "/formalStarted"},
-  "formalStartDate": {"file": "方案/课堂执行/正式课堂运行证据R5.json", "jsonPointer": "/formalStartDate"},
+  "classroomBudget": {
+    "dailyTotalMinutes": 300,
+    "days": 30,
+    "includeSwitchingAndClassroomWait": true,
+    "claimSavingBeforeActualEvidence": false
+  },
+  "formalStarted": {
+    "file": "方案/课堂执行/正式课堂运行证据R5.json",
+    "jsonPointer": "/formalStarted"
+  },
+  "formalStartDate": {
+    "file": "方案/课堂执行/正式课堂运行证据R5.json",
+    "jsonPointer": "/formalStartDate"
+  },
   "formalEndDate": null,
-  "currentFormalDay": {"file": "方案/课堂执行/正式课堂运行证据R5.json", "jsonPointer": "/day"},
+  "currentFormalDay": {
+    "file": "方案/课堂执行/正式课堂运行证据R5.json",
+    "jsonPointer": "/day"
+  },
   "writesLearningFacts": false,
   "recoveryPerformed": false,
   "futureAuthorizedMaintenanceUsesItsOwnCurrentAdmission": true,
