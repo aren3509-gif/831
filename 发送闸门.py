@@ -6416,6 +6416,49 @@ def command_problems(words, label):
     return probs
 
 
+def cmd_environment(a):
+    """数学二教训 J3：新检出先实跑一条公式排版、一张图的留白检查和经济学双算，借用的依赖要报出版本。"""
+    rows, bad = [], []
+    def check(name, ok, detail=''):
+        rows.append(('✓ ' if ok else '✗ ') + name + ('：' + detail if detail else ''))
+        if not ok:
+            bad.append(name)
+    check('Python', sys.version_info >= (3, 10), sys.version.split()[0])
+    try:
+        import playwright
+        from importlib.metadata import version
+        check('Playwright（Python）', True, version('playwright'))
+    except Exception as exc:
+        check('Playwright（Python）', False, str(exc))
+    check('Chrome/Chromium', bool(chrome_path()), chrome_path() or '未找到')
+    try:
+        import sympy
+        rows.append('· sympy（可选，有则双算）：' + sympy.__version__)
+    except ImportError:
+        rows.append('· sympy（可选）：未装，经济学核验只用标准库精确重算')
+    try:
+        widths = measure_widths(['预算约束写成 \\(0.1t+0.25s\\le1\\)，分式写成 \\(\\frac{1}{0.1}=10\\)。'])
+        check('公式实排（四宽）', widths is not None, '' if widths is not None else '排版引擎不可用')
+    except Exception as exc:
+        check('公式实排（四宽）', False, str(exc)[:200])
+    try:
+        economics.reference_results()
+        check('经济学独立重算', True)
+    except Exception as exc:
+        check('经济学独立重算', False, str(exc)[:200])
+    figures = sorted(figure_registry(registry()))
+    sample = next((f for f in figures if f.endswith('.png') and (ROOT / f).is_file()), None)
+    if sample:
+        try:
+            margins.edge_ink((ROOT / sample).read_bytes())
+            check('图片留白检查', True, sample)
+        except Exception as exc:
+            check('图片留白检查', False, str(exc)[:200])
+    print('\n'.join(rows))
+    print('环境自检通过' if not bad else '环境自检未通过：' + '、'.join(bad))
+    return 0 if not bad else 1
+
+
 def cmd_open(a):
     R = rules()
     need(a.words and any(re.search(p, a.words) for p in R['开课口令']), '开课原话须是用户当次说的开课口令原文（如“开始第N天”“开始今天的课”“继续第1天”）')
@@ -8324,6 +8367,7 @@ def main(argv=None):
     p.add_argument('--补审', dest='question', metavar='问题编号', help='每个变化问题分别用 --序号 1 和 2 交两位审查者独立新开运行。答卷保留补审依据，另存 草稿名.补审-代号.json，再整日封存')
     p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
     p = sub.add_parser('冷读包'); p.add_argument('draft'); p.set_defaults(fn=cmd_cold_packet)
+    p = sub.add_parser('环境自检'); p.set_defaults(fn=cmd_environment)
     p = sub.add_parser('显示核对'); p.add_argument('--天', dest='day', type=int); p.add_argument('--条', dest='number', type=int, required=True)
     p.add_argument('--截图', dest='shot', required=True); p.add_argument('--结论', dest='result', required=True); p.add_argument('--说明', dest='detail', default='')
     p.set_defaults(fn=cmd_display_check)
