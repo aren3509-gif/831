@@ -110,6 +110,18 @@ def git(*args, check=True, binary=False):
     return r.stdout if binary else r.stdout.decode('utf-8', 'replace')
 
 
+def git_paths(*args, status=False):
+    paths = []
+    for entry in git(*args, binary=True).split(b'\0'):
+        if entry:
+            path = entry[3:] if status else entry  # porcelain 的两位状态和空格
+            try:
+                paths.append(path.decode('utf-8'))
+            except UnicodeDecodeError as exc:
+                raise GateError(f'Git 路径不是有效 UTF-8：{path!r}；请核对原始路径字节。') from exc
+    return paths
+
+
 def head_bytes(relpath):
     r = subprocess.run(['git', '--no-optional-locks', 'show', 'HEAD:' + relpath], cwd=ROOT, capture_output=True)
     return r.stdout if r.returncode == 0 else None
@@ -7183,12 +7195,8 @@ DAYEND_PRODUCTS = [r'^手机课堂记录/(?:第\d+天|D\d+)日结-教师自查\.
 
 
 def changed_vs_head(paths=None):
-    out = git('status', '--porcelain', '--no-renames', '-z', '--untracked-files=all', *(['--'] + paths if paths else []), binary=True)
-    res = []
-    for e in out.split(b'\0'):
-        if e:
-            res.append(e[3:].decode('utf-8'))
-    return res
+    return git_paths('status', '--porcelain', '--no-renames', '-z', '--untracked-files=all',
+                     *(['--'] + paths if paths else []), status=True)
 
 
 def is_class_fact(p):
@@ -7227,7 +7235,10 @@ def backtrace_problems():
         if len(git('rev-list','--parents','-n','1',c).split()) != 2:
             probs.append('提交 %s 不是单父可核回提交' % c[:8])
             continue
-        files = [f for f in git('diff-tree', '--no-renames', '--no-commit-id', '--name-only', '-r', '-z', c).split('\0') if f]
+        try:
+            files = git_paths('diff-tree', '--no-renames', '--no-commit-id', '--name-only', '-r', '-z', c)
+        except GateError as exc:
+            return probs + ['提交 %s 的历史路径无法核回：%s' % (c[:8], exc)]
         rest = [f for f in files if f not in ('授课权.json', '持有端.json')]
         if '授课权.json' in files:
             parent=git('rev-parse',c+'^').strip()
@@ -8011,7 +8022,8 @@ def repair_commit(target):
     lineage = git('rev-list','--parents','-n','1',commit).split()
     need(len(lineage) == 2 and commit != base, '补核仅接受装入后的单父提交')
     parent = lineage[1]
-    paths = sorted(p for p in git('diff','--no-renames','--name-only','-z',parent,commit).split('\0') if p and p not in ('持有端.json','授课权.json'))
+    paths = sorted(p for p in git_paths('diff','--no-renames','--name-only','-z',parent,commit)
+                   if p not in ('持有端.json','授课权.json'))
     side = head_json('授课权.json',{}).get('holder')
     hold_authority(side)
     rows = load_json(ADD/'补核回执.json', default={'items':[]})

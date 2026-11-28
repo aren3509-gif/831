@@ -34,10 +34,10 @@ def lock_at(commit):
     """从已核对的提交读取授课权；工作区文件不作权限依据。
     只有该提交确实不含授课权文件时才视为首次无锁；其余读取或结构错误一律停止。"""
     commit = git('rev-parse', '--verify', commit + '^{commit}')
-    listed = git('ls-tree', '-z', '--name-only', commit, '--', LOCK).rstrip('\0')
+    listed = git_z('ls-tree', '-z', '--name-only', commit, '--', LOCK)
     if not listed:
         return {'holder': None, 'since': None, 'history': []}
-    demand(listed == LOCK, '授课权文件路径异常；停止操作。')
+    demand(listed == [LOCK], '授课权文件路径异常；停止操作。')
     p = subprocess.run(['git', 'show', f'{commit}:{LOCK}'], cwd=ROOT, capture_output=True, text=True)
     demand(p.returncode == 0, '读取授课权失败；不能当作无人持有，先诊断。')
     try:
@@ -97,15 +97,27 @@ def push_and_readback(commit):
     return commit
 
 
-def run(*args):
-    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+def run(*args, binary=False):
+    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=not binary)
     if p.returncode:
         raise RuntimeError(f'{args[0]} 执行失败（退出码 {p.returncode}）；请在本机检查该命令，保留本地成果。')
-    return p.stdout.strip()
+    return p.stdout if binary else p.stdout.strip()
 
 
 def git(*args):
     return run('git', *args)
+
+
+def git_z(*args):
+    """以 NUL 分开记录，保留各记录内的空白和换行。"""
+    records = []
+    for entry in run('git', *args, binary=True).split(b'\0'):
+        if entry:
+            try:
+                records.append(entry.decode('utf-8'))
+            except UnicodeDecodeError as exc:
+                raise RuntimeError(f'Git 路径不是有效 UTF-8：{entry!r}；请核对原始路径字节。') from exc
+    return records
 
 
 def demand(ok, message):
@@ -162,9 +174,9 @@ GATE_VERSIONS = '发送闸门/追加/规则版本链.json'
 
 
 def changed_paths():
-    tracked = git('diff', '--no-renames', '--name-only', '-z').split('\0')
-    untracked = git('ls-files', '--others', '--exclude-standard', '-z').split('\0')
-    return set(filter(None, tracked + untracked))
+    tracked = git_z('diff', '--no-renames', '--name-only', '-z')
+    untracked = git_z('ls-files', '--others', '--exclude-standard', '-z')
+    return set(tracked + untracked)
 
 
 def validate_path(name):
@@ -322,6 +334,12 @@ def publish_save(record, pending, remote=None):
     save_result(record)
 
 
+def recheck_save(head, tree):
+    check()
+    demand(git('rev-parse', 'HEAD') == head and git('write-tree') == tree
+           and not changed_paths(), '重验期间保存现场变化。')
+
+
 def retry_save(args, pending):
     request = save_request(args)
     if not pending.exists():
@@ -344,12 +362,9 @@ def retry_save(args, pending):
     head = git('rev-parse', 'HEAD')
     if head == args.base:
         demand(remote == head, '远端已另有提交，保留本地保存现场。')
-        demand(mine(lock_at(head), args.actor) and git('write-tree') == record['tree']
-               and not git('diff', '--no-renames', '--name-only') and not git('ls-files', '--others', '--exclude-standard'),
+        demand(mine(lock_at(head), args.actor) and git('write-tree') == record['tree'] and not changed_paths(),
                '暂存或工作副本与已核保存现场不符。')
-        check()
-        demand(git('rev-parse', 'HEAD') == head and git('write-tree') == record['tree']
-               and not git('diff', '--no-renames', '--name-only'), '重验期间保存现场变化。')
+        recheck_save(head, record['tree'])
         git('commit', '--cleanup=verbatim', '-m', record['commitMessage'])
     publish_save(record, pending, remote)
     return True
@@ -441,13 +456,13 @@ def dispatch(args):
 
 
 def commit_save(args, lock, files):
-    changed = changed_paths()
-    demand(changed <= files, '核验期间发现未列入的变更。')
     def snapshot():
-        return (git('status', '--porcelain', '--no-renames', '-z'), {
+        return (git_z('status', '--porcelain', '--no-renames', '-z', '--untracked-files=all'), {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
             if (ROOT / name).is_file() else None for name in files})
     before = snapshot()
+    changed = changed_paths()
+    demand(changed <= files, '核验期间发现未列入的变更。')
     count = check()
     demand(snapshot() == before, '核验期间文件发生变化；停止保存，请重新核验。')
     planned = sorted(changed | ({LOCK} if args.release else set()))
@@ -463,9 +478,9 @@ def commit_save(args, lock, files):
                             releasedBy=args.actor, releasedAt=at))
         stage = sorted(files | ({LOCK} if args.release else set()))
         git('--literal-pathspecs', 'add', '--', *stage)
-        demand(snapshot()[1] == before[1] and not git('diff', '--no-renames', '--name-only'),
+        demand(snapshot()[1] == before[1] and not changed_paths(),
                '暂存期间文件发生变化；人工核对后重新核验。')
-        demand(set(filter(None, git('diff', '--no-renames', '--cached', '--name-only', '-z').split('\0'))) == set(planned),
+        demand(set(git_z('diff', '--no-renames', '--cached', '--name-only', '-z')) == set(planned),
                '暂存文件集合变化；先人工核对。')
         message = args.message + '\n\nTeaching-Client: ' + args.actor
         commit_message = subprocess.run(['git', 'stripspace'], cwd=ROOT, input=message, text=True,
