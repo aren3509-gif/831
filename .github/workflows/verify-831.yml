@@ -8,6 +8,7 @@ on:
     branches: ['**']
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -20,15 +21,15 @@ jobs:
         with:
           fetch-depth: 0
       - name: 取全部分支（含放行日志）
-        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+        run: git fetch --no-tags --prune origin '+refs/heads/*:refs/remotes/origin/*'
       - name: 逐项重核
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.run_id }}
-        run: python3 -I 发送闸门/外部校验/核验.py --目标 . --提交 "${{ github.sha }}" --结果目录 核验结果 --配置 发送闸门/外部校验/核验配置.json --仓库 "${{ github.repository }}"
+        run: python3 -I 发送闸门/外部校验/核验.py --目标 . --提交 "$GITHUB_SHA" --结果目录 "$RUNNER_TEMP/831-verify" --配置 发送闸门/外部校验/核验配置.json --仓库 "$GITHUB_REPOSITORY"
       - name: 留存核验结果
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 核验结果-${{ github.sha }}
-          path: 核验结果/
+          name: 核验结果-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/831-verify/

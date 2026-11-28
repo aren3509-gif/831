@@ -2764,6 +2764,8 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             need(approval['version'] == rv, '日结规则在核准后又有变动')
         reqs = append_requirements()
         pre = state_snapshot(reg, rt, rec, sess, rv, reqs)
+        if '冷读前像' in extra:
+            need(extra['冷读前像']['基准提交'] == pre['ruleHead'], '现场冷读之后规则提交变化，请重核')
         m = len(sess['releases']) + 1
         wire = dict(text=printable(body, sess['day'], m), attachments=attachment_manifest(body))
         if summary_proof is not None:
@@ -3057,16 +3059,16 @@ def cmd_check(a):
     if typ == '纯判定' and answer_text == '':
         hits.append(hit('F20', '照片原答不许纯判定'))
     nrev = required_reviews(typ, extra, False)
-    revs = []
+    revs, cold_capture = [], {}
     if nrev and not hits:
-        revs, rh = reviews_for(p, raw, body, typ, nrev, sess.get('side'), False)
+        revs, rh = reviews_for(p, raw, body, typ, nrev, sess.get('side'), False, cold_capture=cold_capture)
         hits += rh
         if reading_proof and any(r.get('读题依据SHA256') != evidence.digest(reading_proof) for r in revs):
             hits.append(hit('F26','本次读题原件或事件与独审核回的三行不同'))
     if hits:
         print_hits(hits)
         return 1
-    extra_fields=dict(学生上条=a.student_prev or '',倒退原话=h.get('倒退原话',''),学生原答=h.get('学生原答',''),收稿=h.get('收稿',''))
+    extra_fields=dict(学生上条=a.student_prev or '',倒退原话=h.get('倒退原话',''),学生原答=h.get('学生原答',''),收稿=h.get('收稿',''), **cold_capture)
     if lesson:
         extra_fields['课段'] = lesson
     if reading_proof is not None:
@@ -3204,12 +3206,17 @@ def cmd_take(a):
             hits.append(hit('F16', '单发配图前须已放行同目标的讲解正文'))
     it, actual_revs, review_hits = sealed_review_readback(day,it,p,raw,h,body)
     hits += review_hits
+    cold_capture = {}
+    if not hits and it['类型'] in cold.COLD_TYPES:
+        hits += [hit('F26', why) for why in cold_read_check(p, raw, body, h, actual_revs, capture=cold_capture)]
+        if not hits and cold_capture.get('冷读证据') != it.get('冷读证据'):
+            hits.append(hit('F26', '本次冷读原件与封存项不同，须重新封存'))
     if hits:
         print_hits(hits)
         print('（不能发。规则或材料变了的，按说明“需重审”处理，完成双审后重新封存。）')
         return 1
     extra_fields=dict(封存序号=it['序号'],经济学核验=it['经济学核验'],学生上条=a.student_prev or '',
-                      倒退原话=a.back_words or '',重发原因=a.resend_reason or '')
+                      倒退原话=a.back_words or '',重发原因=a.resend_reason or '', **cold_capture)
     if section:
         extra_fields['课段'] = section
     extra_fields['封存清单SHA256'] = sha_bytes(hb)
@@ -5260,7 +5267,7 @@ def review_rows_match(actual, stored):
     return True
 
 
-def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived=None, capture=None, files=None):
+def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived=None, capture=None, files=None, cold_capture=None):
     """找草稿旁的审查记录（草稿名.审查-代号.json），核验并返回 [(file, sha256)]。"""
     p = Path(draft_path)
     if archived is not None:
@@ -5302,7 +5309,7 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
     if len(good) != n:
         probs.append(hit('F26', '需要 %d 份不同审查者的通过审查，现有 %d 份' % (n, len(good))))
     if n > 0 and archived is None:
-        probs.extend(hit('F26', why) for why in cold_read_check(p, raw, body, draft_head, good))
+        probs.extend(hit('F26', why) for why in cold_read_check(p, raw, body, draft_head, good, capture=cold_capture))
     return good, probs
 
 
@@ -5392,13 +5399,69 @@ def cold_packet_for(p, raw, body, head):
                        tracked_sources=cold_git_sources(revision))
 
 
-def cold_read_check(p, raw, body, head, good):
+def cold_worktree_delta(p, head):
+    """固定现场送审时尚未提交的冷读输入；原规则提交中的其他字节可直接核回。"""
+    folder, scope = rel(p.parent), rel(p.parent.parent)
+    archive, prep = '交接/Claude施工', rel(PREP)
+    stage = head.get('阶段', '')
+    found = re.search(r'第(\d+)天', p.parent.name)
+    day = int(head.get('天') or (found[1] if found else 0))
+    draft = rel(p)
+    sources = {}
+    for name in changed_vs_head([folder, scope, archive, prep]):
+        q = Path(name)
+        receipt = re.fullmatch(r'.+\.冷读-.*\.json', q.name)
+        prepared = re.fullmatch(re.escape(prep) + r'/第(\d+)天/[^/]+\.md', name)
+        needed = (name == draft or str(q.parent) == folder and (q.suffix == '.md' or receipt)
+                  or stage and receipt and name.startswith((scope + '/', archive + '/'))
+                  or stage and re.fullmatch(re.escape(prep) + r'/第\d+天/备课来源\.json', name)
+                  or prepared and int(prepared[1]) <= day)
+        if needed:
+            path = ROOT / name
+            need(not path.is_symlink(), '冷读输入须为普通文件：' + name)
+            sources[name] = base64.b64encode(path.read_bytes()).decode('ascii') if path.is_file() else None
+    return dict(基准提交=git('rev-parse', 'HEAD').strip(), 差异字节=sources)
+
+
+def cold_read_check(p, raw, body, head, good, *, capture=None):
+    if head.get('类型') not in cold.COLD_TYPES:
+        return []
     formal = []
     for row in good:
         rv = load_json(ROOT / row['file'])
         formal.append(dict(row, 审查者=rv.get('审查者'), 审查会话=rv.get('审查会话'), 宿主审查号=rv.get('宿主审查号'),
                            写稿人=rv.get('写稿人')))
-    return cold.problems(p, head, body, sha_text(raw), cold_packet_for(p, raw, body, head), formal, clause_aligned)
+    freeze = capture is not None and p.is_relative_to(SESS / '草稿')
+    before = cold_worktree_delta(p, head) if freeze else None
+    packet = cold_packet_for(p, raw, body, head)
+    draft_sha = sha_text(raw)
+    observed = {}
+    if capture is not None:
+        for f in cold.receipt_files(p):
+            if f.is_symlink():
+                return ['冷读回执须为仓库内的原件：' + f.name]
+            observed[f] = f.read_bytes()
+    issues = cold.problems(p, head, body, draft_sha, packet, formal, clause_aligned)
+    if issues or capture is None:
+        return issues
+    if (p.read_bytes() != raw.encode() or cold.receipt_files(p) != list(observed)
+            or any(f.is_symlink() or f.read_bytes() != data for f, data in observed.items())):
+        return ['冷读原稿或回执在核验期间发生变化']
+    stamp = packet['冷读轮']
+    found = []
+    for f, data in observed.items():
+        receipt = json.loads(data)
+        if receipt.get('草稿SHA256') == draft_sha and receipt.get('冷读轮') == stamp:
+            found.append((f, data, receipt))
+    if len(found) != 1 or found[0][2].get('冷读包SHA256') != cold.digest(packet):
+        return ['冷读原回执在核验期间发生变化']
+    f, data, _ = found[0]
+    if freeze and before != cold_worktree_delta(p, head):
+        return ['冷读原前像在核验期间发生变化']
+    capture['冷读证据'] = dict(file=rel(f), sha256=sha_bytes(data), 冷读包SHA256=cold.digest(packet), 冷读轮=stamp)
+    if freeze:
+        capture['冷读前像'] = before
+    return []
 
 
 def cmd_cold_packet(a):
@@ -6736,8 +6799,8 @@ def checked_brief_code(brief, runtime_state, receipt, expected):
 # 授课会话经代理不能触发、改写或伪造 Actions 运行；闸门只认 github-actions 签出的“核验831”检查。
 # 核验程序与工作流的版本固定在此；改动它们会被外部核验列入“待另一端复核”。
 EXTERNAL_CHECK = '核验831'
-EXTERNAL_FILES = {'.github/workflows/verify-831.yml': '20c2cb22153113b6a5257ac323598bfa836b53a8e9449ca11d8564b04d2563dd',
-                  '发送闸门/外部校验/核验.py': '16e9dbd5ef46f3bda33d7ab63dc80e212dd52ae8a94d22959b64e4265d188c7d'}
+EXTERNAL_FILES = {'.github/workflows/verify-831.yml': '0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
+                  '发送闸门/外部校验/核验.py': '257548477cc9cd5a545de353f417f117607a016f4e103dfdd10a9b9eb15f2703'}
 EXTERNAL_REMOTES = ('github.com/aren3509-gif/831', 'github.com:aren3509-gif/831')
 
 
@@ -7042,6 +7105,7 @@ def cmd_seal(a):
         n = required_reviews(typ, extra, True)
         revs = []
         packets, supplements, history, original_version = {}, [], [], version
+        cold_capture = {}
         applicable_questions = {}
         if n and not hits:
             prior = prior_by_path.get(rel(p), {})
@@ -7069,12 +7133,15 @@ def cmd_seal(a):
                 revs, rh = reviews_for(p, raw, body, typ, n, 'GPT' if day>1 else None, True, plan, archived=packets)
                 if not rh and review_rows_match(revs, prior['审查']):
                     supplements, rh = supplementary_reviews(prior, current, stored_review_side(revs), reseal=True, plan=plan)
+                    if not rh:
+                        rh = [hit('F26', why) for why in cold_read_check(p, raw, body, h, revs, capture=cold_capture)]
                 elif not rh:
                     rh = [hit('F26','原签宿主运行或身份与上次封存不同')]
             else:
                 old = prior.get('审查', []) + prior.get('补审', [])
                 history.extend({k:r[k] for k in ('file','sha256','runId','challengeId') if k in r} for r in old if 'runId' in r)
-                revs, rh = reviews_for(p,raw,body,typ,n,'GPT' if day>1 else None,True,plan,capture=packets,files=fresh)
+                revs, rh = reviews_for(p,raw,body,typ,n,'GPT' if day>1 else None,True,plan,capture=packets,files=fresh,
+                                       cold_capture=cold_capture)
                 if packets:
                     applicable_questions = packet_fingerprints(decode_review_packet(next(iter(packets.values()))))
                 if any({r.get(k) for r in revs} & {r[k] for r in history if k in r} for k in ('runId', 'challengeId')):
@@ -7091,7 +7158,7 @@ def cmd_seal(a):
         items.append(dict(序号=i, 草稿=rel(p), 草稿SHA256=sha_text(raw), 正文SHA256=sha_text(body), 类型=typ, 阶段=stage,
                           材料=mid, 来源=source, 来源SHA256=src_sha, 备课核验=prep,经济学核验=gold, 审查=revs, 宽度=wrec,
                           规则版本=version, 原审规则版本=original_version, 原签审查包=packets, 补审=supplements,
-                          历史审单=history, 封存适用审查项=applicable_questions))
+                          历史审单=history, 封存适用审查项=applicable_questions, **cold_capture))
         if plan[p.name].get('接手题绑定'):
             items[-1]['接手题绑定'] = plan[p.name]['接手题绑定']
     if bad:

@@ -7,20 +7,87 @@
 只用标准库；对目标仓库只读。
 """
 import argparse
+import base64
 import hashlib
+import io
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
 import urllib.request
+import urllib.parse
+import zipfile
+from contextlib import closing
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 LOG = '发送闸门放行日志'
 COLD_TYPES = ('开场', '续段开场', '讲解', '重讲', '专练', '补救', '答疑', '核答反馈', '小结', '同型框架', '收口')
-GATE_FILES = ('发送闸门.py', '发送闸门/放行证据.py', '发送闸门/经济学核验.py', '发送闸门/冷读.py', '协作同步.py',
-              '发送闸门/规则.json', '发送闸门/说明.md')
+PROTECTED = {
+    '方案/课堂执行/正式课堂运行证据R5.json': '045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529',
+    '方案/课堂执行/课堂准入核验R5.py': '136b7a43daaf79fdcfecebd6b1059dbde260042331b527446ad35c70d34c97c8',
+}
+CONFIG = '发送闸门/外部校验/核验配置.json'
+WORKFLOW = '.github/workflows/verify-831.yml'
+VERIFIER = '发送闸门/外部校验/核验.py'
+# 旧线上版本只能提供已经观测到的日志头。它没有逐条保留 GitHub 推送时间，也没有核全父边。
+LEGACY_CHECK = ('20c2cb22153113b6a5257ac323598bfa836b53a8e9449ca11d8564b04d2563dd',
+                '16e9dbd5ef46f3bda33d7ab63dc80e212dd52ae8a94d22959b64e4265d188c7d')
+OID = re.compile(r'[0-9a-f]{40}')
+ZERO = '0' * 40
+SESSIONS = '发送闸门/会话/'
+PREP = '发送闸门/备课'
+DRAFTS = SESSIONS + '草稿'
+ARCHIVE = '交接/Claude施工'
+T9 = '678e52af22684537c406b5e5ff7f5d80edba7989'
+COLD_FILE = re.compile(r'.+\.冷读-.*\.json')
+COURSE_DAY = re.compile(r'第(\d+)天')
+HEX = re.compile(r'[0-9a-f]{64}')
+COLD_PUNCT = re.compile(r'[\s，。、；：！？,.;:!?（）()【】\[\]“”"‘’\'《》<>—\-…·]+')
+# 与 T9 冷读包的学生侧展示内容及已入库的缺天试点指纹一致。
+SEND_TIME = {
+    '小结': '学生交了本段接手题、教师单发核答之后，学生说“继续”才发',
+    '同型框架': '核答之后、学生说“继续”才发',
+    '核答反馈': '学生交卷后，针对学生原答单发',
+    '收口': '当天最后一项核完后',
+    '开场': '当天第一条',
+}
+COLD_REQUEST = (
+    '你只拿到这份冷读包，不读任何规则文件。按“学生已学”、“学生此前读过的本段各条”、“发送时点”和“学生原话”设想学生此刻的知识，'
+    '从头逐句读正文：每读一句写下学生此时在做什么、能否看懂、卡在哪个没学过或没交代的词。'
+    '对照“学生原话”逐条判断学生说过的问题会不会再出现。'
+    '把会让学生看不懂或再犯原问题的地方列进“必须改”，可改可不改的列进“可改”。'
+    '回执照抄冷读包SHA256、草稿SHA256、天、阶段和整个“冷读轮”对象，并写冷读者（稳定号）、冷读会话、逐句（至少3条，每条含原句和学生此时）、'
+    '必须改（列表）、可改（列表）、结论（必须改为空才写过）。')
+PILOT = ('R5-FIRST:A1#TEACH', '5bdf8b59575a1a74f0b8a673c2ff11261c001fbccf09f70dbf7c2366c3fcf4f7',
+         '8d4e6a7a7ec19f5e8381f9a1373839fe8f54d2619bc40396b0713706013ce2aa')
+HOST = '手机课堂记录/本地宿主/'
+SIDES = ('GPT', 'Claude')
+DATABASES = {
+    '收件.sqlite3': ('reservation', 'delivery', 'reservation_clock', 'media', 'student', 'student_label',
+                    'student_context', 'summary_continuation_input', 'summary_continuation_opening',
+                    'summary_continuation_reservation'),
+    '本地输入服务.sqlite3': ('review_number', 'intent', 'attestation', 'requirement', 'opening'),
+    '时钟观察.sqlite3': ('opening',),
+}
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+
+
+def stamp(text):
+    value = datetime.fromisoformat(text.replace('Z', '+00:00'))
+    require(value.tzinfo is not None, '时间缺时区')
+    return value
 
 
 def git(root, *args, binary=False):
@@ -35,6 +102,10 @@ def show(root, rev, path):
         return None
 
 
+def paths(root, rev, *names):
+    return git(root, 'ls-tree', '-rz', '--name-only', rev, '--', *names).split('\0')[:-1]
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -45,27 +116,64 @@ def key(value):
     return re.sub(r'[\s:：,，、]+', '', text).lower()
 
 
-def api(repo, path):
-    token = os.environ.get('GH_TOKEN', '')
-    request = urllib.request.Request(f'https://api.github.com/repos/{repo}/{path}',
-                                     headers={'Accept': 'application/vnd.github+json',
-                                              **({'Authorization': 'Bearer ' + token} if token else {})})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read())
+class GitHubRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        require(urllib.parse.urlsplit(newurl).scheme == 'https', 'GitHub 下载重定向必须使用 HTTPS')
+        redirect = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirect is not None and urllib.parse.urlsplit(newurl).netloc != 'api.github.com':
+            redirect.remove_header('Authorization')
+        return redirect
 
 
-def push_times(repo, branch):
-    """GitHub 服务器记录的每次推送：after 提交 → 推送时间（服务器时间，授课端改不了）。"""
-    times = {}
-    page = 1
-    while page <= 10:
-        rows = api(repo, f'activity?ref=refs/heads/{urllib.request.quote(branch)}&per_page=100&page={page}')
-        if not rows:
-            break
+def github_response(repo, path):
+    url = path if path.startswith('https://') else f'https://api.github.com/repos/{repo}/{path}'
+    require(urllib.parse.urlsplit(url).netloc == 'api.github.com', 'GitHub 分页链接来源不符')
+    request = urllib.request.Request(url, headers={'Accept': 'application/vnd.github+json'})
+    if token := os.environ.get('GH_TOKEN'):
+        request.add_unredirected_header('Authorization', 'Bearer ' + token)
+    return urllib.request.build_opener(GitHubRedirect()).open(request, timeout=30)
+
+
+def api_pages(repo, path):
+    seen = set()
+    while path:
+        require(path not in seen, 'GitHub 分页链接循环')
+        seen.add(path)
+        with github_response(repo, path) as response:
+            data = json.load(response)
+            following = re.search(r'<(https://[^>]+)>;\s*rel="next"', response.headers.get('Link', ''))
+        yield data
+        path = following[1] if following else None
+
+
+def earliest(times, edge, at):
+    if edge not in times or stamp(at) < stamp(times[edge]):
+        times[edge] = at
+
+
+def push_times(repo, branch, prior):
+    """反向读活动直到已完整查过的原行，并保留每条精确边的最早时间。"""
+    ref = 'refs/heads/' + branch
+    query = urllib.parse.urlencode(dict(ref=ref, direction='desc', per_page=100))
+    anchor = prior['活动锚']
+    times = dict(prior['首推边'])
+    newest = None
+    for rows in api_pages(repo, 'activity?' + query):
+        require(isinstance(rows, list), 'GitHub 分支活动响应无效')
         for row in rows:
-            times[row['after']] = row['timestamp']
-        page += 1
-    return times
+            if row.get('ref') != ref or row.get('activity_type') not in ('push', 'branch_creation'):
+                continue
+            at, before, after, kind = (row[k] for k in ('timestamp', 'before', 'after', 'activity_type'))
+            stamp(at)
+            require(OID.fullmatch(before) and OID.fullmatch(after), 'GitHub 分支活动的提交不符')
+            if type(row.get('id')) is int:
+                evidence = [row['id'], at, before, after, kind]
+                if newest is None:
+                    newest = evidence
+                if evidence == anchor:
+                    return {'活动锚': newest, '首推边': times}
+            earliest(times, before + after, at)
+    return {'活动锚': newest or anchor, '首推边': times}
 
 
 def ledger(root, head):
@@ -74,121 +182,923 @@ def ledger(root, head):
         oid, *parents = line.split()
         if parents != ([previous] if previous else []):
             problems.append('放行日志不是单一只追加链：' + oid[:8])
-        names = git(root, 'ls-tree', '--name-only', oid).split()
-        if names != ['event.json']:
-            problems.append('日志提交只能含 event.json：' + oid[:8])
-        event = json.loads(show(root, oid, 'event.json') or b'{}')
+        listing = git(root, 'ls-tree', '-z', oid)
+        require(re.fullmatch(r'100644 blob [0-9a-f]+\tevent\.json\x00', listing), '日志提交只能含普通 event.json')
+        event = json.loads(show(root, oid, 'event.json'))
         k = event.get('key')
-        if not k or k in keys:
-            problems.append('日志键缺失或重复：' + oid[:8])
+        require(event.get('schema') == 1 and isinstance(k, str) and k and k not in keys, '日志版本或键无效')
         keys.add(k)
-        if event.get('kind') == 'release':
-            record = event.get('record', {})
-            day, m = record.get('day'), record.get('M')
-            if m != counts.get(day, 0) + 1 or k != f'release:{day}:{m}':
-                problems.append(f'第{day}天编号不连续：{k}')
-            counts[day] = m if isinstance(m, int) else counts.get(day, 0)
-            if sha((event.get('body') or '').encode()) != record.get('正文SHA256'):
-                problems.append(f'{k} 正文与正文SHA256不符')
+        if event.get('kind') == 'probe':
+            require(k.startswith('probe:') and event.get('side') in SIDES, '日志探针无效')
+        else:
+            require(event.get('kind') == 'release', '未知日志事件')
+            record = event['record']
+            day, m = record['day'], record['M']
+            require(type(day) is int and day > 0 and type(m) is int and m == counts.get(day, 0) + 1
+                    and k == f'release:{day}:{m}', '放行编号不连续或键不符：' + k)
+            counts[day] = m
+            require(sha(event['body'].encode()) == record.get('正文SHA256'), k + ' 正文摘要不符')
         events.append((oid, event))
         previous = oid
     return events, problems
 
 
-def check_reviews(root, rev, record):
-    problems = []
-    rows = record.get('审查') or []
-    author = None
-    reviewers = []
+def ancestor(root, older, newer):
+    return bool(isinstance(older, str) and OID.fullmatch(older)
+                and subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', older, newer],
+                                   capture_output=True).returncode == 0)
+
+
+def prior_artifact(repo, run, legacy):
+    oid, run_id = run['head_sha'], run['id']
+    name = '核验结果-' + oid
+    if not legacy:
+        name += '-' + str(run['run_attempt'])
+    query = urllib.parse.urlencode(dict(name=name, per_page=100))
+    artifacts = [item for page in api_pages(repo, f'actions/runs/{run_id}/artifacts?{query}')
+                 for item in page['artifacts'] if item['name'] == name and item['expired'] is False]
+    require(len(artifacts) == 1 and type(artifacts[0]['id']) is int, '前次成功核验的结果归档缺失、过期或重复')
+    limit = 6 * 1024 * 1024
+    with github_response(repo, f'actions/artifacts/{artifacts[0]["id"]}/zip') as response:
+        raw = response.read(limit + 1)
+    require(len(raw) <= limit, '前次核验结果归档过大')
+    digest = artifacts[0].get('digest')
+    require(not digest or digest == 'sha256:' + sha(raw), '前次核验结果归档摘要不符')
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        names = ['最新.json', oid + '.json']
+        infos = [entry for entry in archive.infolist() if entry.filename in names]
+        require(sorted(i.filename for i in infos) == sorted(names) and all(i.file_size <= limit for i in infos),
+                '前次核验结果归档缺目标文件或文件过大')
+        data = archive.read(names[0])
+        require(data == archive.read(names[1]), '前次核验的两个结果字节不同')
+    last = json.loads(data)
+    require(isinstance(last, dict) and last.get('通过') is True and last.get('问题') == []
+            and last.get('目标提交') == oid and last.get('运行') == str(run_id)
+            and '日志头' in last and (last['日志头'] is None or OID.fullmatch(last['日志头'])),
+            '前次核验结果未绑定同一真实运行或目标提交')
+    return last
+
+
+def verify_run_identity(run, repo, ref, workflow_id):
+    require(type(run['id']) is int and type(run['run_number']) is int
+            and type(run['run_attempt']) is int and run['run_attempt'] > 0
+            and run['workflow_id'] == workflow_id and run['head_branch'] == ref.removeprefix('refs/heads/')
+            and run['event'] == 'push' and OID.fullmatch(run['head_sha'])
+            and run['head_repository']['full_name'].casefold() == repo.casefold()
+            and run['path'] in (WORKFLOW, WORKFLOW + '@' + ref), 'GitHub 核验运行身份不符')
+
+
+def merge_activity(current, other):
+    for edge, at in other['首推边'].items():
+        require(re.fullmatch(r'[0-9a-f]{80}', edge), '已核日志推送边无效')
+        stamp(at)
+        earliest(current['首推边'], edge, at)
+    anchor = other['活动锚']
+    if anchor is not None:
+        require(isinstance(anchor, list) and len(anchor) == 5 and type(anchor[0]) is int
+                and OID.fullmatch(anchor[2]) and OID.fullmatch(anchor[3])
+                and anchor[4] in ('push', 'branch_creation') and anchor[2] + anchor[3] in other['首推边'],
+                '已核日志活动锚无效')
+        at = stamp(anchor[1])
+        if current['活动锚'] is None or at > stamp(current['活动锚'][1]):
+            current['活动锚'] = anchor
+
+
+def previous_result(root, repo, rev, ref, before, current_id, current_number, current_attempt):
+    branch = ref.removeprefix('refs/heads/')
+    with github_response(repo, f'actions/runs/{current_id}') as response:
+        active = json.load(response)
+    workflow_id = active['workflow_id']
+    require(active['id'] == current_id and active['run_number'] == current_number and active['head_sha'] == rev
+            and active['run_attempt'] == current_attempt and type(workflow_id) is int, '本次 GitHub 核验运行身份不符')
+    verify_run_identity(active, repo, ref, workflow_id)
+    live_workflow = show(root, rev, WORKFLOW)
+    require(live_workflow is not None, '缺本次核验工作流')
+    current = (sha(live_workflow), sha(Path(__file__).read_bytes()))
+    # GitHub 给带 branch/event/status 参数的查询限 1000 项。逐页读未过滤的列表，
+    # 才能看到较早启动、较晚完成，以及最新重试改变结论前的成功运行。
+    workflow = f'actions/workflows/{workflow_id}/runs?per_page=100'
+    runs = {run['id']: run for page in api_pages(repo, workflow) for run in page['workflow_runs']
+            if run['head_branch'] == branch and run['event'] == 'push' and run['run_number'] < current_number}
+    runs[current_id] = active
+    baseline, heads, recorded, covered = None, set(), {}, set()
+    activity = {'活动锚': None, '首推边': {}}
+    for run in sorted(runs.values(), key=lambda r: r['run_number'], reverse=True):
+        verify_run_identity(run, repo, ref, workflow_id)
+        run_id, oid = run['id'], run['head_sha']
+        latest_attempt = run['run_attempt'] - int(run_id == current_id)
+        for attempt in range(latest_attempt, 0, -1):
+            identity = (run_id, attempt)
+            if identity in covered:
+                continue
+            completed = run
+            if attempt != run['run_attempt']:
+                with github_response(repo, f'actions/runs/{run_id}/attempts/{attempt}') as response:
+                    completed = json.load(response)
+                verify_run_identity(completed, repo, ref, workflow_id)
+                require((completed['id'], completed['run_attempt'], completed['head_sha'], completed['run_number'])
+                        == (run_id, attempt, oid, run['run_number']), '前次 GitHub 核验运行尝试身份不符')
+            if completed['status'] != 'completed' or completed['conclusion'] != 'success':
+                continue
+            boundary = rev if run_id == current_id else before or rev
+            require(ancestor(root, oid, boundary), '当前分支移除了前次成功核验的 Git 历史')
+            files = [show(root, oid, name) for name in (WORKFLOW, VERIFIER)]
+            fingerprint = tuple(sha(data) if data is not None else None for data in files)
+            require(fingerprint in (LEGACY_CHECK, current), '前次 GitHub 核验程序或工作流版本无法确认')
+            legacy = fingerprint == LEGACY_CHECK
+            require(not legacy or attempt == 1, '旧核验结果无法绑定重试尝试')
+            last = prior_artifact(repo, completed, legacy)
+            if last['日志头'] is not None:
+                heads.add(last['日志头'])
+            covered.add(identity)
+            if legacy:
+                continue
+            require(last.get('核验分支') == ref and last.get('历史边已核') is True
+                    and last.get('核验运行尝试') == attempt and isinstance(last.get('日志推送时间'), dict)
+                    and isinstance(last.get('已承接成功运行'), list) and isinstance(last.get('日志活动前像'), dict),
+                    '前次成功核验结果缺分支、运行尝试、历史链或时间记录')
+            if baseline is None and ancestor(root, oid, before or rev):
+                baseline = oid
+            for evidence in last['已承接成功运行']:
+                require(isinstance(evidence, list) and len(evidence) == 2
+                        and all(type(n) is int and n > 0 for n in evidence) and tuple(evidence) != identity,
+                        '已承接成功运行身份无效')
+                covered.add(tuple(evidence))
+            for oid_time, at in last['日志推送时间'].items():
+                require(OID.fullmatch(oid_time), '已核日志提交不符')
+                stamp(at)
+                earliest(recorded, oid_time, at)
+            merge_activity(activity, last['日志活动前像'])
+    return dict(目标提交=baseline, 历史边已核=baseline is not None, 历次日志头=heads, 日志推送时间=recorded,
+                日志活动前像=activity, 已承接成功运行=sorted(covered))
+
+
+def github_context(repo, rev):
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return None, None, None, None, None
+    event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
+    ref, before = event['ref'], event['before']
+    require(os.environ['GITHUB_EVENT_NAME'] == 'push' and event['deleted'] is False
+            and ref == os.environ['GITHUB_REF'] and ref.startswith('refs/heads/')
+            and event['after'] == rev == os.environ['GITHUB_SHA']
+            and event['repository']['full_name'].casefold() == repo.casefold() and OID.fullmatch(before),
+            '当前 GitHub 推送事件、分支或提交不符')
+    return (ref, None if before == ZERO else before, int(os.environ['RUN_ID']),
+            int(os.environ['GITHUB_RUN_NUMBER']), int(os.environ['GITHUB_RUN_ATTEMPT']))
+
+
+@lru_cache(maxsize=32)
+def cold_tree(root, rev, scope):
+    rows = git(root, 'ls-tree', '-rz', rev, '--', PREP, scope, ARCHIVE, '发送闸门/规则.json').split('\0')[:-1]
+    entries = {}
     for row in rows:
-        data = show(root, rev, row.get('file', ''))
-        if data is None or sha(data) != row.get('sha256'):
-            problems.append('审单缺失或字节不符：' + str(row.get('file')))
+        entry, name = row.split('\t', 1)
+        entries[name] = entry.split()
+    return entries
+
+
+@lru_cache(maxsize=4096)
+def original_blob(root, oid):
+    return git(root, 'cat-file', 'blob', oid, binary=True)
+
+
+def prep_day(name):
+    path = Path(name)
+    match = COURSE_DAY.fullmatch(path.parent.name)
+    return int(match[1]) if match and str(path.parent.parent) == PREP else None
+
+
+class ColdTree:
+    """只从原 Git 树及放行日志固定的现场差异读冷读输入。"""
+    def __init__(self, root, rev, draft, day, stage, overlay=None):
+        self.root, self.rev, self.draft = root, rev, Path(draft)
+        self.prior_receipts = {}
+        self.day, self.stage = day, stage
+        self.folder, self.scope = str(self.draft.parent), str(self.draft.parent.parent)
+        folder_day = COURSE_DAY.search(self.draft.parent.name)
+        self.folder_day = int(folder_day[1]) if folder_day else 0
+        self.entries = cold_tree(root, rev, self.scope)
+        self.overlay = {}
+        if overlay is not None:
+            require(isinstance(overlay, dict) and set(overlay) == {'基准提交', '差异字节'}
+                    and overlay['基准提交'] == rev and isinstance(overlay['差异字节'], dict), '冷读前像基准或格式不符')
+            for name, raw in overlay['差异字节'].items():
+                file = Path(name)
+                require(file.as_posix() == name and '..' not in file.parts and self.relevant(name),
+                        '冷读前像含范围外文件：' + name)
+                self.overlay[name] = None if raw is None else base64.b64decode(raw, validate=True)
+        self.names = sorted((self.entries.keys() | self.overlay.keys()) - {n for n in self.overlay if self.overlay[n] is None})
+
+    def receipt(self, name):
+        p = Path(name)
+        if not COLD_FILE.fullmatch(p.name):
+            return False
+        if self.stage:
+            return name.startswith((self.scope + '/', ARCHIVE + '/'))
+        return str(p.parent) == self.folder and p.name.startswith(self.draft.stem + '.冷读-')
+
+    def relevant(self, name):
+        p = Path(name)
+        day = prep_day(name)
+        return (p == self.draft or self.receipt(name) or str(p.parent) == self.folder and
+                (p.suffix == '.md' or COLD_FILE.fullmatch(p.name))
+                or day is not None and (p.suffix == '.md' and day <= self.day
+                                        or self.stage and p.name == '备课来源.json'))
+
+    def read(self, name):
+        if name in self.overlay:
+            return self.overlay[name]
+        entry = self.entries.get(name)
+        if entry is None:
+            return None
+        mode, kind, oid = entry
+        require(kind == 'blob' and mode in ('100644', '100755'), '冷读输入须为 Git 普通文件：' + name)
+        return original_blob(self.root, oid)
+
+    def own_receipts(self):
+        for name in self.names:
+            p = Path(name)
+            if str(p.parent) == self.folder and COLD_FILE.fullmatch(p.name) and p.name.startswith(self.draft.stem + '.冷读-'):
+                raw = self.read(name)
+                rv = json.loads(raw)
+                require(isinstance(rv, dict), '冷读原回执须为对象：' + name)
+                yield name, raw, rv
+
+    def archived_days(self):
+        days = {}
+        for name in self.names:
+            if Path(name).name != '备课来源.json' or (day := prep_day(name)) is None:
+                continue
+            source = json.loads(self.read(name))
+            if str(source.get('day')) != str(day):
+                continue
+            for row in source.get('items', []):
+                if row.get('stage') == self.stage:
+                    days.setdefault((row['file'], row['draft']), set()).add(str(day))
+        return days
+
+    def attributed_receipts(self):
+        origin = None
+        for name in self.names:
+            if not self.receipt(name):
+                continue
+            try:
+                raw = self.read(name)
+                rv = json.loads(raw)
+            except (UnicodeError, ValueError):
+                continue
+            if not isinstance(rv, dict) or rv.get('阶段', '') != self.stage:
+                continue
+            day = str(rv.get('天', ''))
+            if not day:
+                if (self.stage, rv.get('草稿SHA256'), rv.get('冷读包SHA256')) == PILOT:
+                    day = '1'
+                else:
+                    if origin is None:
+                        origin = self.archived_days()
+                    possibilities = origin.get((Path(name).name.split('.冷读-', 1)[0] + '.md', rv.get('草稿SHA256')), set())
+                    if len(possibilities) == 1:
+                        day, = possibilities
+            if day:
+                yield (name, raw), day
+
+    def receipt_history(self):
+        rows = dict(git_cold_receipts(self.root, self.rev, str(self.draft), self.day, self.stage))
+        rows.update(self.prior_receipts)
+        # 先按原件出现时的来源定日。现场改来源或移动同一份原件不能给它换天。
+        assigned = {raw: day for (_, raw), day in rows.items()}
+        for (name, raw), day in self.attributed_receipts():
+            rows[name, raw] = assigned.get(raw, day)
+        return rows
+
+    def receipts(self):
+        seen = set()
+        for (name, raw), day in self.receipt_history().items():
+            if day == str(self.day) and self.receipt(name) and raw not in seen:
+                rv = json.loads(raw)
+                if rv.get('阶段', '') == self.stage:
+                    seen.add(raw)
+                    yield rv
+
+
+@lru_cache(maxsize=128)
+def git_cold_receipts(root, rev, draft, day, stage):
+    # 沿可达父边读改过回执或归属来源的原树，保留已删和原路径被复用的字节。
+    tree = ColdTree(root, rev, draft, day, stage)
+    scope = tree.scope if stage else tree.folder
+    specs = [f':(glob){scope}/**/*.冷读-*.json']
+    if stage:
+        specs.extend([f':(glob){ARCHIVE}/**/*.冷读-*.json', f':(glob){PREP}/第*天/备课来源.json'])
+    revisions = git(root, 'log', '--full-history', '--reverse', '--topo-order', '--format=%H',
+                    rev, '--', *specs).splitlines()
+    rows, assigned = {}, {}
+    for commit in revisions:
+        historical = ColdTree(root, commit, draft, day, stage)
+        for (name, raw), assigned_day in historical.attributed_receipts():
+            rows[name, raw] = assigned.setdefault(raw, assigned_day)
+    return rows
+
+
+def cold_draft(tree, name):
+    raw = tree.read(name)
+    require(raw is not None, '缺冷读原稿：' + name)
+    text = raw.decode()
+    header_text, marker, body = text[4:].partition('\n---\n')
+    require(text.startswith('---\n') and marker and header_text, '冷读原稿教师头不符：' + name)
+    header = {}
+    for line in header_text.split('\n'):
+        if line.strip():
+            match = re.fullmatch(r'([^：:]+)[：:](.*)', line)
+            require(match is not None, '冷读原稿教师头字段不符：' + name)
+            header[match[1].strip()] = match[2].strip()
+    return header, body, sha(raw)
+
+
+def cold_content(tree, target):
+    draft = tree.draft.name
+    cohort = {draft: target}
+    for name in tree.names:
+        p = Path(name)
+        if (p.name == draft or p.suffix != '.md' or str(p.parent) != tree.folder
+                or not tree.stage and p.name >= draft):
             continue
+        row = cold_draft(tree, name)
+        if row[0].get('阶段', '') == tree.stage and int(row[0].get('天') or tree.folder_day) == tree.day:
+            cohort[p.name] = row
+    earlier, same_day = [], []
+    last = max(cohort)
+    for name in tree.names:
+        p = Path(name)
+        day = prep_day(name)
+        if day is not None and p.suffix == '.md' and (day < tree.day or day == tree.day and p.name < last):
+            text = cold_draft(tree, name)[1]
+            if day < tree.day:
+                earlier.append(text)
+            else:
+                same_day.append((p.name, text))
+    terms = json.loads(tree.read('发送闸门/规则.json'))['术语表']
+    packets, preceding = {}, []
+    for name, (header, body, digest) in sorted(cohort.items()):
+        if tree.stage or name == draft:
+            learned_from = earlier + [text for p, text in same_day if p < name]
+            seen = '\n'.join(learned_from)
+            previous = '\n\n——（下一条）——\n\n'.join(preceding) if preceding else (learned_from[-1] if learned_from else '')
+            typ = header.get('类型', '')
+            packets[name] = {'学生此前读过的本段各条': previous, '发送时点': SEND_TIME.get(typ, '按课堂顺序发送'),
+                             '草稿': name, '草稿SHA256': digest, '类型': typ, '天': str(tree.day), '阶段': tree.stage,
+                             '正文': body, '学生已学': sorted(t for t in terms if t in seen),
+                             '学生原话': [header['学生原话']] if '学生原话' in header else [], '作答要求': COLD_REQUEST}
+        preceding.append(body)
+    return packets
+
+
+def cold_round(receipt):
+    mark = receipt.get('冷读轮')
+    if mark is None:
+        return None
+    require(isinstance(mark, dict), '冷读轮字段无效')
+    keys = ('阶段草稿SHA256', '前轮名单SHA256') if '前轮名单SHA256' in mark else ('阶段草稿SHA256',)
+    require(set(mark) == {'序号', *keys} and type(mark['序号']) is int and mark['序号'] > 0
+            and all(isinstance(mark[k], str) and HEX.fullmatch(mark[k]) for k in keys), '冷读轮字段无效')
+    return (mark['序号'], *(mark[k] for k in keys))
+
+
+def cold_packet(tree, target):
+    packets = cold_content(tree, target)
+    stage_sha = sha(encoded(packets))
+    retained = [(cold_round(rv), rv) for rv in tree.receipts()]
+    numbers = {mark[0] for mark, _ in retained if mark}
+    last = max(numbers, default=0)
+    require(last == len(numbers), '冷读轮序号不连续')
+    active = {mark for mark, _ in retained if mark and mark[0] == last}
+    require(len(active) == 1, '本阶段缺唯一的当前冷读轮')
+    mark, = active
+    previous = sorted({key(rv.get(k)) for old, rv in retained if old != mark for k in ('冷读者', '冷读会话')} - {''})
+    require(mark == (last, stage_sha, sha(encoded(previous))), '本阶段当前冷读轮与实际整段草稿、先修或前轮名单不符')
+    prior_marks = {prior for prior, _ in retained if prior and prior[0] == last - 1}
+    if len(prior_marks) == 1:
+        prior, = prior_marks
+        older_names = sorted({key(rv.get(k)) for old, rv in retained if old not in (prior, mark)
+                              for k in ('冷读者', '冷读会话')} - {''})
+        require(prior[1:] != (stage_sha, sha(encoded(older_names))), '冷读轮在整段与原前轮名单不变时虚增')
+    stamp = dict(序号=last, 阶段草稿SHA256=stage_sha, 前轮名单SHA256=mark[2])
+    return dict(packets[tree.draft.name], 冷读轮=stamp, 前轮冷读者=previous)
+
+
+def clause_matches(quote, body):
+    bounds = set('。！？；，、：\n）)】]# ')
+    offset = body.find(quote)
+    while offset >= 0:
+        end = offset + len(quote)
+        if (offset == 0 or body[offset - 1] in bounds) and (end == len(body) or quote[-1] in '。！？；，：）)】' or body[end] in bounds):
+            return True
+        offset = body.find(quote, offset + 1)
+    return False
+
+
+def checked_cold(tree, record, taken, binding, *, legacy=False):
+    draft = str(tree.draft)
+    header, body, digest = cold_draft(tree, draft)
+    require(digest == record['草稿SHA256'] and sha(body.encode()) == record['正文SHA256']
+            and int(header.get('天') or tree.folder_day) == tree.day and header.get('阶段', '') == tree.stage
+            and header.get('类型') == record['类型'], '冷读原稿与条目的日号、阶段、类型或摘要不符：' + draft)
+    packet = None if legacy else cold_packet(tree, (header, body, digest))
+    stamp = packet['冷读轮'] if packet else None
+    matches = [(name, raw, rv) for name, raw, rv in tree.own_receipts()
+               if rv.get('草稿SHA256') == digest and rv.get('冷读轮') == stamp]
+    require(len(matches) == 1, '当前稿和冷读轮须恰有一份冷读回执：' + draft)
+    name, raw, rv = matches[0]
+    digest = rv.get('冷读包SHA256')
+    require(isinstance(digest, str) and HEX.fullmatch(digest), '冷读包摘要不符：' + draft)
+    if packet:
+        require(binding == dict(file=name, sha256=sha(raw), 冷读包SHA256=sha(encoded(packet)), 冷读轮=stamp)
+                and digest == binding['冷读包SHA256'], '冷读原件、条目绑定或重建包摘要不符：' + draft)
+    quotes = set()
+    for line in rv.get('逐句', []):
+        quote, state = line.get('原句', '').strip(), line.get('学生此时', '')
+        plain = COLD_PUNCT.sub('', quote)
+        if len(plain) >= 6 and len(COLD_PUNCT.sub('', state)) >= 6 and clause_matches(quote, body):
+            quotes.add(plain)
+    require(len(quotes) >= 3, '冷读缺逐句正文原句：' + draft)
+    taken = taken | {key(header.get(k)) for k in ('写稿人', '写稿会话')}
+    if packet:
+        taken.update(packet['前轮冷读者'])
+    reader, run = key(rv.get('冷读者')), key(rv.get('冷读会话'))
+    require(reader and run and not {reader, run} & taken and rv.get('必须改') == [] and rv.get('结论') == '过'
+            and rv.get('天') == str(tree.day) and rv.get('阶段') == tree.stage,
+            '冷读身份、日期、阶段或结论不符：' + draft)
+
+
+def checked_reviews(root, rev, record, hosts):
+    draft = record.get('草稿') or ''
+    typ = record['类型']
+    rows = record.get('审查') or []
+    count = 2 if draft.startswith('发送闸门/备课/') or typ in ('核答反馈', '小结') else int(typ not in ('事务', '接手报告', '纯判定'))
+    require(len(rows) == count, '放行所需审单数量不符')
+    taken, reviewers = set(), set()
+    for row in rows:
+        data = show(root, rev, row['file'])
+        require(data is not None and sha(data) == row['sha256'], '审单缺失或字节不符：' + row['file'])
         rv = json.loads(data)
-        author = author or rv.get('写稿人')
-        reviewers.append(key(rv.get('审查者')))
-        if not rv.get('审查者') or key(rv.get('审查者')) == key(rv.get('写稿人')):
-            problems.append('审查者与写稿人相同或缺失：' + row['file'])
-    if len(set(reviewers)) != len(reviewers):
-        problems.append('同一放行的两份审查出自同一审查者')
-    if rows and record.get('类型') in COLD_TYPES:
-        draft = record.get('草稿') or ''
-        stem = draft[:-3] if draft.endswith('.md') else draft
-        folder = str(Path(draft).parent)
-        listing = git(root, 'ls-tree', '--name-only', rev, folder + '/').split('\n') if folder else []
-        colds = [n for n in listing if Path(n).name.startswith(Path(stem).name + '.冷读-')]
-        good = []
-        for name in colds:
-            rv = json.loads(show(root, rev, name) or b'{}')
-            if rv.get('草稿SHA256') == record.get('草稿SHA256'):
-                good.append(rv)
-        if len(good) != 1:
-            problems.append('冷读回执不是恰好一份：' + draft)
+        author, reviewer = key(rv.get('写稿人')), key(rv.get('审查者'))
+        require(rv.get('结论') == '通过' and rv.get('草稿SHA256') == record['草稿SHA256'], '审单未通过或稿件不符')
+        require(author and reviewer and reviewer != author and reviewer not in reviewers, '审查身份缺失或重复')
+        reviewers.add(reviewer)
+        taken.update(key(rv.get(k)) for k in ('写稿人', '写稿会话', '审查者', '审查会话', '宿主审查号'))
+        taken.update(key(row.get(k)) for k in ('principal', 'runId'))
+        rid = rv.get('宿主审查号') or ''
+        if rid.startswith('local-rv-'):
+            issued = hosts.get((rv.get('审查端'), '本地输入服务.sqlite3'), {}).get('review_number', {})
+            binding = issued.get((rid,))
+            require(binding and binding['used'] == sha(encoded(rv)) and binding['draft'] == draft
+                    and key(binding['reviewer']) == reviewer and key(binding['author']) == author
+                    and binding['model'] == rv.get('模型') and binding['effort'] == rv.get('强度')
+                    and row.get('runId') == rid, '本地审查号与原审单不符：' + rid)
+    return taken
+
+
+def draft_folder(day, sealed):
+    return f'{PREP if sealed else DRAFTS}/第{day:02d}天'
+
+
+def checked_draft_path(name, day, sealed):
+    folder = draft_folder(day, sealed)
+    require(isinstance(name, str) and name.startswith(folder + '/') and Path(name).as_posix() == name
+            and '..' not in Path(name).parts and (not sealed or re.fullmatch(re.escape(folder) + r'/[^/]+\.md', name)),
+            '冷读条目草稿路径与日号或放行方式不符')
+
+
+def seal_path(day):
+    return draft_folder(day, True) + '/封存清单.json'
+
+
+@lru_cache(maxsize=64)
+def read_seal(root, rev, day):
+    path = seal_path(day)
+    data = ColdTree(root, rev, path, day, '').read(path)
+    require(data is not None, '缺放行所指的原封存清单')
+    seal = json.loads(data)
+    require(seal.get('day') == day and isinstance(seal.get('items'), list) and seal['items'], '封存清单日号或条目无效')
+    drafts = set()
+    for index, item in enumerate(seal['items'], 1):
+        require(type(item['序号']) is int and item['序号'] == index and item['草稿'] not in drafts,
+                '封存条目序号或稿件重复、错置')
+        checked_draft_path(item['草稿'], day, True)
+        drafts.add(item['草稿'])
+    return sha(data), seal
+
+
+@lru_cache(maxsize=32)
+def cold_save_origins(root, rev, day):
+    path = SESSIONS + f'第{day:02d}天.json'
+
+    @lru_cache(maxsize=128)
+    def rows(commit):
+        raw = show(root, commit, path)
+        return json.loads(raw)['releases'] if raw is not None else []
+
+    origins = {}
+    for commit in git(root, 'log', '--full-history', '--topo-order', '--reverse',
+                      '--format=%H', rev, '--', path).splitlines():
+        releases = rows(commit)
+        inherited = 0
+        for parent in git(root, 'rev-list', '-n', '1', '--parents', commit).split()[1:]:
+            prior = rows(parent)
+            require(releases[:len(prior)] == prior, '放行首存链有删除或改写')
+            inherited = max(inherited, len(prior))
+        for number in range(inherited + 1, len(releases) + 1):
+            require(number not in origins, '同一放行存在多个独立首存提交')
+            origins[number] = commit
+    # 合并可能与带入条目的父树完全相同，按路径简化的 Git 历史会省去这种合并。
+    joins = {}
+    for line in git(root, 'rev-list', '--merges', '--parents', rev).splitlines():
+        merge, *parents = line.split()
+        count = len(rows(merge))
+        if not count:
+            continue
+        counts = [len(rows(parent)) for parent in parents]
+        for n in range(min(counts) + 1, max(counts) + 1):
+            joins.setdefault(n, set()).update(parent for parent, total in zip(parents, counts) if total < n)
+    return [(origins[n], joins.get(n, set())) for n in range(1, len(rows(rev)) + 1)]
+
+
+@lru_cache(maxsize=256)
+def legacy_commit(root, rev):
+    # 只有实际 T9 之前的祖先实物可走旧协议。以后引用一个旧规则头不构成历史旧放行。
+    return rev != T9 and ancestor(root, rev, T9)
+
+
+def check_tracked_overlay(tree, first, overlay, binding):
+    tracked_changes = {name for name in tree.overlay if name in tree.entries and
+                       (name.endswith('.md') or Path(name).name == '备课来源.json')}
+    if not tracked_changes:
+        return
+    args = (str(tree.draft), tree.day, tree.stage)
+    saved = ColdTree(tree.root, first, *args)
+    for name in tracked_changes:
+        require(tree.read(name) == saved.read(name), '已入库冷读输入的现场改动缺首存字节佐证：' + name)
+    parent = ColdTree(tree.root, tree.rev, *args)
+    parent.prior_receipts = tree.prior_receipts
+    if any(cold_round(rv) == cold_round(binding) for rv in parent.receipts()):
+        # 当前工作区可以改稿；旧轮不能覆盖直接父提交已经改变的整段。
+        unchanged = {n: v for n, v in overlay['差异字节'].items() if n not in tracked_changes}
+        prior = ColdTree(tree.root, tree.rev, *args, dict(基准提交=tree.rev, 差异字节=unchanged))
+        prior_packets = cold_content(prior, cold_draft(prior, str(tree.draft)))
+        require(sha(encoded(prior_packets)) == binding['冷读轮']['阶段草稿SHA256'],
+                '既有冷读轮不能覆盖已提交的整段改动')
+
+
+def release_cold(root, rev, record, taken, cold_history=None, anchors=()):
+    if record['类型'] not in COLD_TYPES:
+        return
+    day, draft, stage = record['day'], record['草稿'], record.get('阶段', '')
+    revisions = cold_save_origins(root, rev, day)
+    number = record['M']
+    require(0 < number <= len(revisions), '缺放行首存的 Git 前像')
+    first, merge_bases = revisions[number - 1]
+    original = record.get('放行前', {}).get('ruleHead')
+    require(ancestor(root, original, first) and original != first, '冷读放行缺原规则提交祖先')
+    sealed = '封存序号' in record or '封存清单SHA256' in record
+    checked_draft_path(draft, day, sealed)
+    binding = record.get('冷读证据')
+    legacy = binding is None and legacy_commit(root, first)
+    require(isinstance(binding, dict) or legacy, '新放行缺冷读原件绑定')
+    overlay = record.get('冷读前像')
+    if not legacy:
+        parents = git(root, 'rev-list', '--parents', '-n', '1', first).split()[1:]
+        require(parents == [original], '冷读基准须为放行首存的唯一直接父提交')
+        for anchor in (set(anchors) - {None}) | merge_bases:
+            require(ancestor(root, first, anchor) or ancestor(root, anchor, original),
+                    '放行首存父树未承接 GitHub 推送或已核分支基准')
+    if sealed:
+        digest, seal = read_seal(root, original, day)
+        require(digest == record.get('封存清单SHA256') and stamp(seal['sealedAt']) <= stamp(record.get('放行时间') or record['at']),
+                '封存清单摘要或原封存时点不符')
+        index = record.get('封存序号')
+        require(type(index) is int and 1 <= index <= len(seal['items']), '放行未绑定原封存序号')
+        item = seal['items'][index - 1]
+        fields = ('草稿', '草稿SHA256', '正文SHA256', '类型', '阶段', '审查', '冷读证据')
+        require(all(item.get(k) == record.get(k) for k in fields) and overlay is None, '放行与原封存条目或冷读绑定不符')
+    else:
+        require(isinstance(overlay, dict) or legacy, '现场放行缺原冷读前像')
+        if legacy:
+            original = first
+    tree = ColdTree(root, original, draft, day, stage, overlay)
+    if cold_history is not None:
+        tree.prior_receipts = cold_history
+    if overlay is not None:
+        check_tracked_overlay(tree, first, overlay, binding)
+    checked_cold(tree, record, taken, binding, legacy=legacy)
+    if cold_history is not None:
+        cold_history.update(tree.receipt_history())
+
+
+def check_seals(root, rev, hosts):
+    for path in paths(root, rev, PREP):
+        if Path(path).name != '封存清单.json' or (day := prep_day(path)) is None or path != seal_path(day):
+            continue
+        origin = git(root, 'log', '-1', '--first-parent', '--format=%H', rev, '--', path).strip()
+        _, seal = read_seal(root, origin, day)
+        for item in seal['items']:
+            if item['类型'] not in COLD_TYPES:
+                continue
+            binding = item.get('冷读证据')
+            legacy = binding is None and legacy_commit(root, origin)
+            require(isinstance(binding, dict) or legacy, '新封存缺冷读原件绑定')
+            tree = ColdTree(root, origin, item['草稿'], day, item.get('阶段', ''))
+            taken = checked_reviews(root, origin, item, hosts)
+            checked_cold(tree, item, taken, binding, legacy=legacy)
+
+
+def snapshot(blob, name):
+    """只读 Git blob；按 SQLite 的真实主键索引并保留行序，不比较数据库页布局。"""
+    with closing(sqlite3.connect(':memory:')) as con:
+        con.deserialize(blob)
+        con.execute('PRAGMA trusted_schema=OFF')
+        con.execute('PRAGMA query_only=ON')
+        require(con.execute('PRAGMA integrity_check').fetchall() == [('ok',)], 'SQLite 库损坏')
+        schema, tables = {}, {}
+        for table, sql in con.execute("SELECT name,sql FROM sqlite_schema WHERE type='table'"):
+            require(re.fullmatch(r'[a-z_]+', table) and sql.upper().startswith('CREATE TABLE '), '宿主表无效')
+            schema[table] = sql
+            info = con.execute(f'PRAGMA table_info("{table}")').fetchall()
+            columns = [row[1] for row in info]
+            keys = [row[1] for row in sorted(info, key=lambda r: r[5]) if row[5]]
+            require(keys and 'rowid' not in columns, '宿主表缺主键或行号异常：' + table)
+            records = {}
+            for values in con.execute(f'SELECT rowid,* FROM "{table}" ORDER BY rowid'):
+                row = dict(zip(['rowid', *columns], values, strict=True))
+                pk = tuple(row[k] for k in keys)
+                require(None not in pk and pk not in records, '宿主主键无效或重复：' + table)
+                records[pk] = row
+            tables[table] = records
+        require(set(DATABASES[name]) <= tables.keys(), '宿主库缺必要表：' + name)
+        return schema, tables
+
+
+def append_only(previous, current):
+    old_schema, old_tables = previous
+    schema, tables = current
+    for table, records in old_tables.items():
+        require(schema.get(table) == old_schema[table], '旧表结构改变：' + table)
+        new = tables[table]
+        require(list(new)[:len(records)] == list(records), '旧行被删或顺序变动：' + table)
+        for pk, old in records.items():
+            row = new[pk]
+            if row == old:
+                continue
+            # 两个正式协议均只允许由 NULL 填一次；已填过的终态必须逐字节保留。
+            final = {'delivery': 'receipt', 'review_number': 'used'}.get(table)
+            require(final and old[final] is None and row[final] is not None and dict(row, **{final: None}) == old,
+                    '宿主历史行被修改：' + table)
+
+
+def host_databases(root, rev, parents):
+    hosts = {}
+    for name in paths(root, rev, HOST):
+        if re.search(r'\.sqlite3-(wal|shm|journal)$', name):
+            raise ValueError('宿主库含未合入的并行事务文件：' + name)
+    for side in SIDES:
+        for name in DATABASES:
+            path = HOST + side + '/' + name
+            blob = show(root, rev, path)
+            current = snapshot(blob, name) if blob is not None else None
+            for parent in parents:
+                old = show(root, parent, path)
+                if old is not None and old != blob:
+                    require(current is not None, '宿主库被删除：' + path)
+                    append_only(snapshot(old, name), current)
+            if current is not None:
+                hosts[side, name] = current[1]
+    return hosts
+
+
+def saved_sessions(root, rev):
+    sessions = {}
+    for path in paths(root, rev, SESSIONS):
+        match = re.fullmatch(SESSIONS + r'第(\d+)天\.json', path)
+        if match:
+            day = int(match[1])
+            session = json.loads(show(root, rev, path))
+            require(session.get('day') == day and path == SESSIONS + f'第{day:02d}天.json'
+                    and isinstance(session.get('releases'), list), '已保存会话的日号或放行清单不符')
+            sessions[day] = session
+    return sessions
+
+
+def check_history(root, rev, before, last):
+    require(before is None or ancestor(root, before, rev), '目标提交未保留本次推送前的 Git 历史')
+    baseline = last['目标提交'] if last and last.get('历史边已核') is True else None
+    require(baseline is None or ancestor(root, baseline, before or rev), '目标提交未保留已核 Git 基准')
+    # 没有新版成功基准时补核完整可达历史，避免失败推送后再推无关提交掩盖中间删改。
+    commits = git(root, 'rev-list', '--parents', '--topo-order', '--reverse',
+                  f'{baseline}..{rev}' if baseline else rev).splitlines()
+    for line in commits:
+        child, *parents = line.split()
+        for parent in parents:
+            changed = git(root, 'diff', '--no-renames', '--name-only', '-z', parent, child, '--', HOST, SESSIONS)
+            paths_changed = changed.split('\0')[:-1]
+            if any(path.startswith(HOST) for path in paths_changed):
+                host_databases(root, child, [parent])
+            if any(path.startswith(SESSIONS) for path in paths_changed):
+                current = saved_sessions(root, child)
+                for day, old in saved_sessions(root, parent).items():
+                    for field in ('releases', '投递回执', '接管回执'):
+                        prefix = old.get(field, [])
+                        require(current.get(day, {}).get(field, [])[:len(prefix)] == prefix,
+                                '删改已保存的会话放行或回执：' + field)
+
+
+def saved_receipts(session):
+    releases = session['releases']
+    recovered = {}
+    for row in session.get('接管回执', []):
+        number = row['record']
+        require(type(number) is int and 1 <= number <= len(releases) and number not in recovered
+                and row['宿主回执'].get('recoveredAt'), '接管回执编号重复或缺失')
+        recovered[number] = row['宿主回执']
+    direct = session.get('投递回执', [])
+    require(len(direct) + len(recovered) == len(releases), '已保存放行与回执数量不同')
+    proofs = iter(direct)
+    result, seen = {}, set()
+    for number, record in enumerate(releases, 1):
+        receipt = recovered[number] if number in recovered else next(proofs)
+        message = receipt.get('messageId')
+        require(type(message) in (str, int) and message and message not in seen and record['M'] == number
+                and record['投递SHA256'] == receipt.get('payloadSHA256'), '会话投递回执映射错或重复')
+        seen.add(message)
+        result[f'release:{session["day"]}:{number}'] = receipt, number in recovered
+    return result
+
+
+def verify_delivery(side, db, entry, oid, event, saved):
+    record, k = event['record'], event['key']
+    reservation = db['reservation'].get((k,))
+    require(reservation and record['端'] == side and reservation['reservation'] == record['宿主预留']
+            and reservation['wire'] == entry['wire'] and sha(entry['wire']) == record['投递SHA256'],
+            '预约或原信封与日志不符')
+    wire = json.loads(entry['wire'])
+    require(wire['text'] == event['body'] + f'\n\n✅ 第{record["day"]}天·第{record["M"]}条', '原文与投递编号不同')
+    identity = dict(side=side, key=k, reservation=record['宿主预留'], eventSHA256=sha(encoded(event)),
+                    payloadSHA256=record['投递SHA256'], releaseCommit=oid, remoteRef='refs/heads/' + LOG)
+    if '小结继续凭据' in record:
+        proof = record['小结继续凭据']
+        identity['summaryContinuationSHA256'] = sha(encoded(proof))
+        claim = db['summary_continuation_reservation'].get((proof['binding']['studentMessageId'],))
+        require(claim and claim['closing_key'] == k and claim['proof'] == encoded(proof), '缺小结原继续预约')
+    require(entry['identity'] == encoded(identity), '投递未绑定原日志提交与端别')
+    attachments = wire['attachments']
+    require(isinstance(attachments, list), '信封附件无效')
+    stored = sorted((index, sha(row['content'])) for (message, index), row in db['media'].items() if message == k)
+    require(stored == [(i, a['sha256']) for i, a in enumerate(attachments)], '入库附件与信封不符')
+    at = stamp(entry['at'])
+    deadline = record.get('teachingDeadlineUTC')
+    clock = db['reservation_clock'].get((k,))
+    require((clock['deadlineUTC'] if clock else None) == deadline and (deadline is None or at < stamp(deadline)),
+            '预约时限或实际入库时间不符')
+    if entry['receipt'] is None:
+        require(saved is None, '已保存放行缺最终投递回执')
+        return
+    raw_receipt = entry['receipt']
+    proof = json.loads(raw_receipt)
+    require(isinstance(proof, dict) and type(raw_receipt) is bytes and raw_receipt == encoded(proof),
+            '最终回执不是宿主规范 BLOB 原字节')
+    require(proof.get('delivered') is True and proof.get('noUnapprovedEvents') is True and proof.get('messageId')
+            and proof.get('payloadSHA256') == record['投递SHA256'] and proof.get('displayedAttachments') == attachments
+            and proof.get('summaryContinuationSHA256') == identity.get('summaryContinuationSHA256')
+            and proof.get('teachingDeadlineUTC') == deadline and (deadline is None or stamp(proof['acceptedAtUTC']) == at),
+            '最终回执与原信封、显示或时限不符')
+    if saved is not None:
+        receipt, recovered = saved
+        if recovered:
+            fields = ('messageId', 'payloadSHA256', 'acceptedAtUTC', 'teachingDeadlineUTC', 'summaryContinuationSHA256')
+            require(all(encoded(proof.get(f)) == encoded(receipt.get(f)) for f in fields)
+                    and stamp(receipt['recoveredAt']) >= at,
+                    '接管回执与实际收件不符')
         else:
-            reader = key(good[0].get('冷读者'))
-            if not reader or reader in set(reviewers) | {key(author)} or good[0].get('必须改') != [] \
-                    or good[0].get('结论') != '过':
-                problems.append('冷读者与写稿人或审查者相同，或冷读未过：' + draft)
-    return problems
+            require(raw_receipt == encoded(receipt), '已存会话回执与实际收件不符')
 
 
-def verify(root, repo, config, last, rev):
+def check_hosts(hosts, events, saved):
+    delivered = set()
+    for side in SIDES:
+        db = hosts.get((side, '收件.sqlite3'), {})
+        provider = hosts.get((side, '本地输入服务.sqlite3'), {})
+        require(not db.get('student_label') and all(id.startswith('student-') for id, in db.get('student', {})),
+                '正式宿主库混入演练输入')
+        require(db.get('student_context', {}).keys() <= db.get('student', {}).keys()
+                and db.get('summary_continuation_input', {}).keys() <= db.get('student', {}).keys(),
+                '学生消息原件与关联表不符')
+        for row in provider.get('review_number', {}).values():
+            require(row['used'] is None or re.fullmatch(r'[a-f0-9]{64}', row['used']), '审查号终态缺原审单摘要')
+        require(provider.get('intent', {}).keys() <= db.get('student', {}).keys(), '登记意图缺原实收学生消息')
+        for (k,), row in db.get('reservation', {}).items():
+            # 预约可发生在独立日志写入之前。凡已有日志，都须与原预约一致。
+            if k in events:
+                _, event = events[k]
+                rec = event['record']
+                require(rec['端'] == side and rec['宿主预留'] == row['reservation']
+                        and rec['投递SHA256'] == sha(row['wire']), '正式预约与日志不一致：' + k)
+        require(db.get('reservation_clock', {}).keys() <= db.get('reservation', {}).keys(), '教学时限缺预约')
+        for (k,), row in db.get('delivery', {}).items():
+            require(k in events, '实际投递缺原放行日志：' + k)
+            require(k not in delivered, '同一放行在两端入库：' + k)
+            delivered.add(k)
+            oid, event = events[k]
+            verify_delivery(side, db, row, oid, event, saved.get(k))
+        require(all((k,) in db['delivery'] for k, _ in db.get('media', {})), '附件缺原投递')
+    for k in saved:
+        rec = events[k][1]['record']
+        if rec.get('hostKind') == 'local-teacher-host' or str(rec.get('宿主预留', '')).startswith('local-res-'):
+            require(k in delivered and (rec['端'], '本地输入服务.sqlite3') in hosts, '已保存本地放行缺正式宿主库或投递：' + k)
+
+
+def verify(root, repo, config, last, rev, *, before=None, ref=None, attempt=None):
+    prior = last or {}
+    activity = prior.get('日志活动前像', {'活动锚': None, '首推边': {}})
     result = dict(目标提交=rev, 核验时间=datetime.now(timezone.utc).isoformat(), 运行=os.environ.get('RUN_ID'),
-                  检查={}, 问题=[], 待另一端复核=[])
-    # 1 受保护字节
-    for path, expected in config.get('受保护', {}).items():
-        data = show(root, rev, path)
-        ok = data is not None and sha(data) == expected
-        result['检查']['受保护:' + path] = ok
-        if not ok:
-            result['问题'].append('受保护文件被改动：' + path)
-    # 2 放行日志
+                  核验运行尝试=attempt, 核验分支=ref, 历史边已核=False, 日志推送时间={}, 日志活动前像=activity,
+                  已承接成功运行=prior.get('已承接成功运行', []), 检查={}, 问题=[], 待另一端复核=[])
+    checks, problems = result['检查'], result['问题']
     try:
-        head = git(root, 'rev-parse', 'origin/' + LOG).strip()
+        committed_config = json.loads(show(root, rev, CONFIG) or b'{}')
+    except (UnicodeError, ValueError):
+        committed_config = None
+    if not isinstance(config, dict):
+        config = {}
+    if not isinstance(committed_config, dict) or committed_config != config or config.get('受保护') != PROTECTED:
+        problems.append('配置的受保护文件或固定摘要缺失、改变')
+    for path, expected in PROTECTED.items():
+        data = show(root, rev, path)
+        checks['受保护:' + path] = data is not None and sha(data) == expected
+        if not checks['受保护:' + path]:
+            problems.append('受保护文件缺失或字节改变：' + path)
+    try:
+        head = git(root, 'rev-parse', '--verify', 'refs/remotes/origin/' + LOG).strip()
     except subprocess.CalledProcessError:
         head = None
-    events = []
-    if head:
-        events, problems = ledger(root, head)
-        result['问题'] += problems
-        if last and last.get('日志头'):
-            if subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', last['日志头'], head]).returncode:
-                result['问题'].append('放行日志改写了已核过的历史')
-        # 3 服务器推送时间
-        try:
-            pushed = push_times(repo, LOG)
-            late = []
-            for oid, event in events:
-                at = (event.get('record') or {}).get('放行时间') or (event.get('record') or {}).get('at')
-                server = pushed.get(oid)
-                if at and server and datetime.fromisoformat(at.replace('Z', '+00:00')) > \
-                        datetime.fromisoformat(server.replace('Z', '+00:00')):
-                    late.append(event.get('key'))
-            result['检查']['放行时间不晚于服务器推送'] = not late
-            if late:
-                result['问题'].append('放行记录时间晚于 GitHub 服务器推送时间：' + '、'.join(late[:5]))
-        except OSError as exc:
-            result['检查']['服务器推送时间'] = '未取到：' + str(exc)
     result['日志头'] = head
-    # 4 会话与日志一致 + 5 审查与冷读
-    by_day = {}
-    for _, event in events:
-        if event.get('kind') == 'release':
-            by_day.setdefault(event['record']['day'], []).append(event['record'])
-    for day, records in by_day.items():
-        data = show(root, rev, f'发送闸门/会话/第{day:02d}天.json')
-        saved = json.loads(data)['releases'] if data else []
-        if records[:len(saved)] != saved:
-            result['问题'].append(f'第{day}天会话放行与远端日志不一致')
-        for record in saved:
-            result['问题'] += [f'第{day}天第{record.get("M")}条：' + p for p in check_reviews(root, rev, record)]
-    # 6 闸门程序改动
+    try:
+        prior_heads = prior.get('历次日志头', [prior['日志头']] if prior.get('日志头') else [])
+        require(all(head and ancestor(root, seen, head) for seen in prior_heads), '日志删除或改写了已核过的历史')
+        entries, issues = ledger(root, head) if head else ([], [])
+        problems.extend(issues)
+        events = {event['key']: (oid, event) for oid, event in entries if event['kind'] == 'release'}
+        recorded = prior.get('日志推送时间', {})
+        require(isinstance(recorded, dict) and recorded.keys() <= {oid for oid, _ in events.values()},
+                '前次推送时间记录超出当前独立日志')
+        if events:
+            checks['放行时间不晚于服务器推送'] = False
+            edges, previous = {}, ZERO
+            for oid, event in entries:
+                if event['kind'] == 'release':
+                    edges[oid] = previous + oid
+                previous = oid
+            pushed = dict(recorded)
+            if any(oid not in pushed and edge not in activity['首推边'] for oid, edge in edges.items()):
+                activity = push_times(repo, LOG, activity)
+                result['日志活动前像'] = activity
+            for oid, edge in edges.items():
+                if edge in activity['首推边']:
+                    earliest(pushed, oid, activity['首推边'][edge])
+            for k, (oid, event) in events.items():
+                record = event['record']
+                require(oid in pushed, '缺 GitHub 服务器推送时间：' + k)
+                require(stamp(record.get('放行时间') or record['at']) <= stamp(pushed[oid]), '放行晚于 GitHub 推送：' + k)
+                result['日志推送时间'][oid] = pushed[oid]
+            checks['放行时间不晚于服务器推送'] = True
+        check_history(root, rev, before, last)
+        result['历史边已核'] = True
+        hosts = host_databases(root, rev, [])
+        check_seals(root, rev, hosts)
+        sessions = saved_sessions(root, rev)
+        saved = {}
+        cold_bases = (before, prior.get('目标提交') if prior.get('历史边已核') is True else None)
+        for day, session in sessions.items():
+            cold_history = {}
+            for number, record in enumerate(session['releases'], 1):
+                k = f'release:{day}:{number}'
+                require(k in events and events[k][1]['record'] == record, '已保存放行与日志不一致：' + k)
+                taken = checked_reviews(root, rev, record, hosts)
+                release_cold(root, rev, record, taken, cold_history, cold_bases)
+            saved.update(saved_receipts(session))
+        check_hosts(hosts, events, saved)
+        checks['已核正式宿主数据库'] = len(hosts)
+        checks['已核保存放行'] = len(saved)
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, AttributeError, subprocess.CalledProcessError) as exc:
+        problems.append('日志、会话或正式宿主核验失败：' + str(exc))
     base = config.get('已复核程序提交')
-    if base:
-        result['待另一端复核'] = [f for f in GATE_FILES + ('发送闸门/外部校验/核验.py', '.github/workflows/verify-831.yml')
-                              if show(root, base, f) != show(root, rev, f)]
-    result['通过'] = not result['问题']
+    try:
+        require(isinstance(base, str) and re.fullmatch(r'[a-f0-9]{40}', base), '缺有效的已复核程序提交')
+        require(subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', base, rev]).returncode == 0,
+                '已复核程序提交不是本提交祖先')
+        changed = git(root, 'diff', '--no-renames', '--name-only', '-z', base, rev, '--',
+                      '发送闸门.py', '协作同步.py', '.github/', '发送闸门/').split('\0')[:-1]
+        result['待另一端复核'] = [p for p in changed if p.startswith('.github/') or p.endswith('.py')
+                              or p.startswith(('发送闸门/外部校验/', '发送闸门/追加/')) or p.count('/') <= 1]
+    except (ValueError, subprocess.CalledProcessError) as exc:
+        problems.append(str(exc))
+    result['通过'] = not problems
     return result
 
 
@@ -202,9 +1112,20 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     config = json.loads(Path(a.配置).read_text(encoding='utf-8'))
     latest = out / '最新.json'
-    last = json.loads(latest.read_text(encoding='utf-8')) if latest.is_file() else None
-    rev = git(Path(a.目标), 'rev-parse', a.提交).strip()
-    result = verify(Path(a.目标), a.仓库, config, last, rev)
+    root = Path(a.目标)
+    rev = git(root, 'rev-parse', a.提交).strip()
+    ref, before, last, attempt, history_error = None, None, None, None, None
+    try:
+        ref, before, run_id, number, attempt = github_context(a.仓库, rev)
+        if ref:
+            last = previous_result(root, a.仓库, rev, ref, before, run_id, number, attempt)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError,
+            zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
+        history_error = 'GitHub 前次核验承接失败：' + str(exc)
+    result = verify(root, a.仓库, config, last, rev, before=before, ref=ref, attempt=attempt)
+    if history_error:
+        result['问题'].append(history_error)
+        result['通过'] = False
     text = json.dumps(result, ensure_ascii=False, indent=1) + '\n'
     (out / (result['目标提交'] + '.json')).write_text(text, encoding='utf-8')
     latest.write_text(text, encoding='utf-8')
