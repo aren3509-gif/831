@@ -206,7 +206,7 @@ def host_request(side, operation, payload):
 LAYOUT_MODULE = '发送闸门/完整正文排版.py'
 OVERTIME_MODULE = '发送闸门/普通日续时宿主接线.py'
 INSTALL_CORE = ('发送闸门.py','发送闸门/规则.json','发送闸门/说明.md','发送闸门/katex.json',
-                '发送闸门/放行证据.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/经济学题簇.json','发送闸门/历史纠正.py',
+                '发送闸门/放行证据.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/图片边距.py','发送闸门/经济学题簇.json','发送闸门/历史纠正.py',
                 '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py','发送闸门/完整正文排版.py','发送闸门/普通日续时宿主接线.py')
 MANIFEST='831-base-manifest.json'
 ADMISSION='方案/课堂执行/R5当前升级准入.json'
