@@ -1,0 +1,1085 @@
+==================== 1332
+1325     saved = head_json(rel(path),default={'items':[]})['items']
+1326     need(isinstance(rows,list) and rows[:len(saved)] == saved, '课堂要求原事件或已保存顺序被改动')
+1327     for index, row in enumerate(rows):
+1328         if '宿主登记号' not in row:
+1329             need(index < len(saved), '新增要求缺原宿主登记凭据，不能应用或保存')
+1330             payload = dict(event=row, priorSHA256=evidence.digest(rows[:index]))
+1331             legacy_side = (head_json(rel(session_path(row['天'])),default={}) or {}).get('side')
+1332             proof = native_ok(legacy_side, 'read-legacy-requirement-event', payload)
+1333             need(proof.get('readOnly') is True and proof.get('boundPayloadSHA256')==evidence.digest(payload),
+1334                  '旧课堂要求未核回真实原话和当时生效落点')
+1335             continue
+1336         need(row.get('登记端') in ('GPT','Claude') and row.get('前缀SHA256')==evidence.digest(rows[:index])
+1337              and isinstance(row['宿主登记号'],str) and row['宿主登记号'].strip(), '课堂要求的宿主登记号、前缀或端不符')
+1338         event = {k:v for k,v in row.items() if k!='宿主登记号'}
+1339         proof = native_ok(row['登记端'],'read-requirement-event',dict(eventId=row['宿主登记号'], event=event))
+1340         need(proof.get('readOnly') is True and proof.get('eventId')==row['宿主登记号']
+1341              and proof.get('boundPayloadSHA256')==evidence.digest(event), '课堂要求不能从原宿主逐字核回')
+1342     return rows
+1343 
+1344 
+1345 def requirement_types(row):
+1346     scope = set(row.get('类型') or (*ONSPOT_TYPES, *SEALED_TYPES, *NO_REVIEW))
+1347     if '小结' in scope:
+1348         scope.add('同型框架')
+1349     return scope
+1350 
+1351 
+1352 def requirement_scopes(reqs):
+1353     active = {}
+1354     for row in reqs:
+==================== 1339
+1332             proof = native_ok(legacy_side, 'read-legacy-requirement-event', payload)
+1333             need(proof.get('readOnly') is True and proof.get('boundPayloadSHA256')==evidence.digest(payload),
+1334                  '旧课堂要求未核回真实原话和当时生效落点')
+1335             continue
+1336         need(row.get('登记端') in ('GPT','Claude') and row.get('前缀SHA256')==evidence.digest(rows[:index])
+1337              and isinstance(row['宿主登记号'],str) and row['宿主登记号'].strip(), '课堂要求的宿主登记号、前缀或端不符')
+1338         event = {k:v for k,v in row.items() if k!='宿主登记号'}
+1339         proof = native_ok(row['登记端'],'read-requirement-event',dict(eventId=row['宿主登记号'], event=event))
+1340         need(proof.get('readOnly') is True and proof.get('eventId')==row['宿主登记号']
+1341              and proof.get('boundPayloadSHA256')==evidence.digest(event), '课堂要求不能从原宿主逐字核回')
+1342     return rows
+1343 
+1344 
+1345 def requirement_types(row):
+1346     scope = set(row.get('类型') or (*ONSPOT_TYPES, *SEALED_TYPES, *NO_REVIEW))
+1347     if '小结' in scope:
+1348         scope.add('同型框架')
+1349     return scope
+1350 
+1351 
+1352 def requirement_scopes(reqs):
+1353     active = {}
+1354     for row in reqs:
+1355         superseded = row.get('取代')
+1356         scope = requirement_types(row)
+1357         if superseded in active:
+1358             old, remaining = active[superseded]
+1359             # 已登记的旧事件保留原有整条取代含义。
+1360             remaining = remaining - scope if row.get('取代按类型') is True else set()
+1361             if remaining:
+==================== 1405
+1398             sessions[day] = session, existing_delivery_receipts(session)
+1399         session, receipts = sessions[day]
+1400         need(number <= len(receipts), '有效做法引用的放行编号不存在')
+1401         record, receipt = session['releases'][number - 1], receipts[number - 1]
+1402         release = dict(key='release:%d:%d' % (day, number), messageId=receipt['messageId'],
+1403                        payloadSHA256=record['投递SHA256'], releaseSHA256=evidence.digest(record))
+1404         payload = dict(practice=facts, release=release)
+1405         reply = native_ok(record.get('端') or session.get('side'), 'read-practice-feedback', payload)
+1406         message = reply.get('studentMessage')
+1407         need(isinstance(message, dict), '宿主未读回学生的原消息')
+1408         text, attachments = message.get('text', ''), message.get('attachmentRefs', [])
+1409         need(reply.get('readOnly') is True and reply.get('boundPayloadSHA256') == evidence.digest(payload)
+1410              and reply.get('teacherDelivered') is True and reply.get('afterRelease') is True
+1411              and reply.get('sameConversation') is True and reply.get('supportsPractice') is True
+1412              and message.get('role') == 'student'
+1413              and isinstance(message.get('messageId'), (str, int)) and not isinstance(message['messageId'], bool)
+1414              and message['messageId'] and message['messageId'] != receipt['messageId']
+1415              and isinstance(text, str) and isinstance(attachments, list) and (text.strip() or attachments)
+1416              and isinstance(reply.get('feedbackEvidenceId'), str) and reply['feedbackEvidenceId'].strip(),
+1417              '有效做法须由宿主读回原放行之后、同一课堂中支持该做法的真实学生回应')
+1418         if attachments:
+1419             need(reply.get('inspectedAttachmentsSHA256') == evidence.digest(attachments)
+1420                  and not class_gate().check_attachment_refs(message), '有效做法引用的学生回应缺实际附件原件核对')
+1421         proofs.append(dict(放行=release, 学生原话号=message['messageId'],
+1422                            原话SHA256=evidence.digest(student_message_bytes(message)),
+1423                            原生反馈号=reply['feedbackEvidenceId']))
+1424     return proofs
+1425 
+1426 
+1427 _PRACTICE_CACHE = None
+==================== 1772
+1765     # 由可信题源服务签发，要求逐条绑定原题条件、输出和推导；两份消息审查一致不构成金标准。
+1766     if assessment is not None:
+1767         payload['逐输出核答']=assessment
+1768         if assessment.get('照片原件'):
+1769             observation = registered_photo_observation(assessment['作答绑定'])
+1770             if observation:
+1771                 payload['既有课堂观察'] = observation
+1772     result=native_ok(side,'verify-economics',payload)
+1773     for key in ('goldId','sourceEvidenceId','verifierRunId','verifierPrincipal','claimSetSHA256'):
+1774         need(isinstance(result.get(key),str) and result[key].strip(),'独立经济学核验证据缺失：'+key)
+1775     need(result['verifierRunId'] not in payload['审查运行'] and result['verifierPrincipal'] not in {r.get('principal') for r in reviews}
+1776          and result.get('independentOfDraftAndReviews') is True and result.get('allClaimsAndConditionsVerified') is True
+1777          and result.get('boundPayloadSHA256')==evidence.digest(payload), '经济学核对缺独立来源或未覆盖全部实际断言与边界')
+1778     assertions=result.get('claims')
+1779     need(isinstance(assertions,list) and assertions and evidence.digest(assertions)==result['claimSetSHA256'],'未核回逐项金标准声明')
+1780     for claim in assertions:
+1781         need(isinstance(claim,dict) and isinstance(claim.get('quote'),str) and claim['quote'] and claim['quote'] in body
+1782              and claim.get('sourceRef') and claim.get('method') and claim.get('result') and claim.get('correct') is True,
+1783              '金标准声明缺正文锚、原题来源、独立核法或具体结果')
+1784     return dict(payloadSHA256=evidence.digest(payload),**result)
+1785 
+1786 
+1787 def split_feedback_answer(body):
+1788     """同一学生消息先核答，后接完整规范答卷。答卷子正文保留原字节。"""
+1789     first = '【核答】\n'
+1790     feedback, sep, answer = body.partition('\n【规范答卷】\n')
+1791     if not (sep and feedback.startswith(first) and feedback[len(first):].strip() and answer.strip()):
+1792         return None
+1793     if re.findall(r'(?m)^【(?:核答|规范答卷)】$', body) != ['【核答】', '【规范答卷】']:
+1794         return None
+==================== 2002
+1995     return G / '端能力' / (side + '.json')
+1996 
+1997 
+1998 def verify_capability(side):
+1999     path = cap_path(side)
+2000     if not path.is_file():
+2001         # A missing adapter and a missing capability are separately diagnosable.
+2002         native_ok(side, 'availability', {'purpose':'发送闸门'})
+2003         raise GateError('缺少已实测的本端能力记录，先运行端能力验证')
+2004     doc = load_json(path)
+2005     need(doc.get('side') == side and doc.get('attestationId') and doc.get('version') == rules_version(), '能力记录与当前端或规则不符')
+2006     ledger = evidence.Ledger(ROOT)
+2007     # 能力只核自己的探针，不能先于会话内容核对记住日志头。
+2008     _,rows = ledger.read(remember=False)
+2009     need(any(e.get('key') == doc.get('logKey') and e.get('side') == side and e.get('attestationId') == doc.get('attestationId') for e in rows),'本端能力的远端日志探针未核回')
+2010     native_ok(side, 'verify-capability', doc)
+2011     return doc
+2012 
+2013 
+2014 def cmd_capability(a):
+2015     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
+2016     native_ok(a.side, 'availability', {'purpose':'发送闸门'})
+2017     need(sum(r['坏'] is True for r in pool) >= 20 and sum(r['坏'] is False for r in pool) >= 4, '考核池数量不足')
+2018     import secrets
+2019     case = secrets.choice([r for r in pool if r['坏']])
+2020     challenge = {'id':case['id'], '片段':case['片段'], 'probe':secrets.token_hex(24), 'version':rules_version(), '公共条文目录':public_rule_catalog(rules())}
+2021     reply = native_ok(a.side, 'challenge-capabilities', challenge)
+2022     need(all(reply.get(k) is True for k in ('independentReview','interceptsAllSends','imageReceipt','idempotentDelivery','canReadStudentEvents'))
+2023          and reply.get('attestationId') and reply.get('reviewerPrincipal'), '宿主能力或独立审查身份不全')
+2024     issues=canary_response_issues(case,reply,challenge['公共条文目录'])
+==================== 2010
+2003         raise GateError('缺少已实测的本端能力记录，先运行端能力验证')
+2004     doc = load_json(path)
+2005     need(doc.get('side') == side and doc.get('attestationId') and doc.get('version') == rules_version(), '能力记录与当前端或规则不符')
+2006     ledger = evidence.Ledger(ROOT)
+2007     # 能力只核自己的探针，不能先于会话内容核对记住日志头。
+2008     _,rows = ledger.read(remember=False)
+2009     need(any(e.get('key') == doc.get('logKey') and e.get('side') == side and e.get('attestationId') == doc.get('attestationId') for e in rows),'本端能力的远端日志探针未核回')
+2010     native_ok(side, 'verify-capability', doc)
+2011     return doc
+2012 
+2013 
+2014 def cmd_capability(a):
+2015     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
+2016     native_ok(a.side, 'availability', {'purpose':'发送闸门'})
+2017     need(sum(r['坏'] is True for r in pool) >= 20 and sum(r['坏'] is False for r in pool) >= 4, '考核池数量不足')
+2018     import secrets
+2019     case = secrets.choice([r for r in pool if r['坏']])
+2020     challenge = {'id':case['id'], '片段':case['片段'], 'probe':secrets.token_hex(24), 'version':rules_version(), '公共条文目录':public_rule_catalog(rules())}
+2021     reply = native_ok(a.side, 'challenge-capabilities', challenge)
+2022     need(all(reply.get(k) is True for k in ('independentReview','interceptsAllSends','imageReceipt','idempotentDelivery','canReadStudentEvents'))
+2023          and reply.get('attestationId') and reply.get('reviewerPrincipal'), '宿主能力或独立审查身份不全')
+2024     issues=canary_response_issues(case,reply,challenge['公共条文目录'])
+2025     need(not issues,'端能力独立考核未通过：'+'；'.join(issues))
+2026     widths = measure_widths([('x+1', False)])
+2027     need(widths and set(widths)==set(WIDTHS) and all(len(rows)==1 and 0<rows[0][0]<=rows[0][1] and not rows[0][2] for rows in widths.values()), '本端实测公式宽度失败')
+2028     ledger = evidence.Ledger(ROOT)
+2029     head, _ = ledger.read()
+2030     event = dict(schema=1, kind='probe', key='probe:' + challenge['probe'], side=a.side,
+2031                  attestationId=reply['attestationId'], version=challenge['version'])
+2032     newhead = ledger.append(event, head)
+==================== 2021
+2014 def cmd_capability(a):
+2015     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
+2016     native_ok(a.side, 'availability', {'purpose':'发送闸门'})
+2017     need(sum(r['坏'] is True for r in pool) >= 20 and sum(r['坏'] is False for r in pool) >= 4, '考核池数量不足')
+2018     import secrets
+2019     case = secrets.choice([r for r in pool if r['坏']])
+2020     challenge = {'id':case['id'], '片段':case['片段'], 'probe':secrets.token_hex(24), 'version':rules_version(), '公共条文目录':public_rule_catalog(rules())}
+2021     reply = native_ok(a.side, 'challenge-capabilities', challenge)
+2022     need(all(reply.get(k) is True for k in ('independentReview','interceptsAllSends','imageReceipt','idempotentDelivery','canReadStudentEvents'))
+2023          and reply.get('attestationId') and reply.get('reviewerPrincipal'), '宿主能力或独立审查身份不全')
+2024     issues=canary_response_issues(case,reply,challenge['公共条文目录'])
+2025     need(not issues,'端能力独立考核未通过：'+'；'.join(issues))
+2026     widths = measure_widths([('x+1', False)])
+2027     need(widths and set(widths)==set(WIDTHS) and all(len(rows)==1 and 0<rows[0][0]<=rows[0][1] and not rows[0][2] for rows in widths.values()), '本端实测公式宽度失败')
+2028     ledger = evidence.Ledger(ROOT)
+2029     head, _ = ledger.read()
+2030     event = dict(schema=1, kind='probe', key='probe:' + challenge['probe'], side=a.side,
+2031                  attestationId=reply['attestationId'], version=challenge['version'])
+2032     newhead = ledger.append(event, head)
+2033     doc = dict(side=a.side, version=challenge['version'], attestationId=reply['attestationId'],
+2034                challenge=challenge, review=reply, widths=widths, logKey=event['key'], logHead=newhead)
+2035     native_ok(a.side, 'verify-capability', doc)
+2036     save_json(cap_path(a.side), doc)
+2037     print('本端原生能力验证通过：' + a.side)
+2038     return 0
+2039 
+2040 
+2041 def cmd_log_status(a):
+2042     head, rows = evidence.Ledger(ROOT).read(remember=False)
+2043     print(json.dumps({'头':head,'事件数':len(rows),'放行数':sum(r['kind'] == 'release' for r in rows)}, ensure_ascii=False))
+==================== 2035
+2028     ledger = evidence.Ledger(ROOT)
+2029     head, _ = ledger.read()
+2030     event = dict(schema=1, kind='probe', key='probe:' + challenge['probe'], side=a.side,
+2031                  attestationId=reply['attestationId'], version=challenge['version'])
+2032     newhead = ledger.append(event, head)
+2033     doc = dict(side=a.side, version=challenge['version'], attestationId=reply['attestationId'],
+2034                challenge=challenge, review=reply, widths=widths, logKey=event['key'], logHead=newhead)
+2035     native_ok(a.side, 'verify-capability', doc)
+2036     save_json(cap_path(a.side), doc)
+2037     print('本端原生能力验证通过：' + a.side)
+2038     return 0
+2039 
+2040 
+2041 def cmd_log_status(a):
+2042     head, rows = evidence.Ledger(ROOT).read(remember=False)
+2043     print(json.dumps({'头':head,'事件数':len(rows),'放行数':sum(r['kind'] == 'release' for r in rows)}, ensure_ascii=False))
+2044     return 0
+2045 
+2046 
+2047 def hold_authority(side):
+2048     lock = head_json('授课权.json', {})
+2049     need(token() and lock.get('holder') == side and lock.get('sessionHash') == sha_text(token()), '须持有当前授课权和匹配的本地会话令牌')
+2050 
+2051 
+2052 CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
+2053 
+2054 
+2055 def verify_ordinary_overtime(rt, side, recovery):
+2056     clock = rt['occupiedClock']
+2057     day = rt['day']
+==================== 2076
+2069              and grant['extraOccupiedMinutes'] <= 120, '普通日续时分钟与原观察不符')
+2070         entries.append(dict(grant=grant, observation=observation))
+2071     need(entries and side in ('GPT', 'Claude'), '普通日续时缺当前宿主原话核对')
+2072     refs = [entry['grant']['liveMessageRef'] for entry in entries]
+2073     need(all(isinstance(ref, str) and ref.strip() for ref in refs) and len(set(refs)) == len(refs),
+2074          '普通日续时缺唯一用户消息出处')
+2075     payload = dict(day=day, clockStartedAtUTC=clock['startedAtUTC'], entries=entries)
+2076     proof = native_ok(side, 'verify-live-overtime-grants', payload)
+2077     messages = proof.get('messages')
+2078     need(proof.get('readOnly') is True and proof.get('boundPayloadSHA256') == evidence.digest(payload)
+2079          and isinstance(messages, list) and len(messages) == len(entries), '普通日续时宿主回执未绑定当次授权')
+2080     seen = set()
+2081     limit = 300
+2082     for entry, message in zip(entries, messages):
+2083         grant, observation = entry['grant'], entry['observation']
+2084         need(isinstance(message, dict), '普通日继续原话回执格式不符')
+2085         message_id = message.get('userMessageId')
+2086         need(isinstance(message_id, str) and message_id.strip() and message_id not in seen
+2087              and message.get('affirmative') is True and message.get('original') == grant['sourceUserMessage']
+2088              and message.get('liveMessageRef') == grant['liveMessageRef'], '普通日须为当次明确继续的真实用户原话')
+2089         at = recovery._utc(message.get('userMessageAtUTC'))
+2090         observed_end = recovery._utc(observation['toUTC'])
+2091         need(recovery._utc(observation['fromUTC']) <= at <= observed_end,
+2092              '普通日继续消息时间不在本次占用观察')
+2093         occupied_when_asked = grant['occupiedMinutesAtGrant'] - (observed_end - at).total_seconds() / 60
+2094         need(occupied_when_asked >= limit - recovery.EPS, '普通日须用尽当次占用上限后再明确继续')
+2095         limit += grant['extraOccupiedMinutes']
+2096         seen.add(message_id)
+2097 
+2098 
+==================== 2422
+2415         need(receipt.get('summaryContinuationSHA256') == evidence.digest(proof), '小结实收回执未绑定原继续凭据')
+2416         need(summary_continuation_time(receipt.get('acceptedAtUTC')) >
+2417              summary_continuation_time(proof['studentMessage']['acceptedAtUTC']), '小结实际收件必须晚于用户的继续原话')
+2418     return proof
+2419 
+2420 
+2421 def read_summary_continuation(binding):
+2422     reply = native_ok(summary_continuation_side(binding), 'read-summary-continuation', binding)
+2423     need(reply.get('readOnly') is True and reply.get('boundPayloadSHA256') == evidence.digest(binding)
+2424          and reply.get('bodyDelivered') is True and reply.get('sameConversation') is True
+2425          and reply.get('afterBodyCompleted') is True and reply.get('currentStudentMessage') is True
+2426          and isinstance(reply.get('evidenceId'), str)
+2427          and reply['evidenceId'], '原生宿主未核回本段正文后当次用户继续原话')
+2428     if binding['schema'] == SUMMARY_HANDOFF_CONTINUATION_SCHEMA:
+2429         need(reply.get('afterCombinedAssessment') is True, '原生宿主未核回合并核答送达后的新继续')
+2430     message = reply.get('studentMessage')
+2431     opening = reply.get('openingEvent')
+2432     summary_continuation_message(binding, message, opening)
+2433     proof = dict(binding=binding, evidenceId=reply['evidenceId'], studentMessage=message)
+2434     if opening is not None:
+2435         proof['openingEvent'] = opening
+2436     return proof
+2437 
+2438 
+2439 def replay_summary_continuation(sess, record, receipts, *, require_handoff_boundary=False):
+2440     proof = check_summary_continuation_record(record, receipts[record['M'] - 1])
+2441     binding = proof['binding']
+2442     earlier = sess['releases'][:record['M'] - 1]
+2443     seg = [row for row in sess['segments'] if row['开始前放行数'] < record['M']]
+2444     body = earlier[record['课段']['bodyRelease'] - 1]
+==================== 2454
+2447         body = dict(body, 课段={'id':binding['sectionId'], 'role':'body', 'complete':True})
+2448     prefix = dict(sess, releases=earlier, segments=seg, 投递回执=receipts[:record['M'] - 1], 接管回执=[])
+2449     expected = summary_continuation_binding(prefix, record['端'], record['阶段'], record['来源'], record['草稿SHA256'],
+2450                                             record['正文SHA256'], record['投递SHA256'], binding['studentMessageId'], body,
+2451                                             binding['bodyRelease'], require_handoff_boundary=require_handoff_boundary)
+2452     need(expected == binding, '原小结的正文课段、续段、回执或当次编号无法核回')
+2453     payload = dict(proof=proof, releaseSHA256=evidence.digest(record), receiptMessageId=receipts[record['M'] - 1]['messageId'])
+2454     reply = native_ok(summary_continuation_side(binding), 'replay-summary-continuation', payload)
+2455     need(reply.get('readOnly') is True and reply.get('sameOriginalMessage') is True
+2456          and reply.get('boundPayloadSHA256') == evidence.digest(payload), '原生宿主未核回原继续消息的实际单次消费')
+2457 
+2458 
+2459 def teaching_deadline(rt, day, typ, side):
+2460     clock = rt.get('occupiedClock') or {}
+2461     need(rt.get('day') == day and clock.get('day') == day, '会话、运行账和真实时钟的日号不一致')
+2462     if typ in CLOCK_EXEMPT_TYPES:
+2463         return None
+2464     need(not clock.get('closed') and not clock.get('paused'), '已关闭或暂停的时钟不能放行教学')
+2465     used = clock.get('occupiedMinutes')
+2466     need(isinstance(used, (int, float)) and not isinstance(used, bool) and 0 <= used < float('inf'),
+2467          '缺少有效的当日占用')
+2468     need(rt.get('timeBasis') == 'occupied-wall-clock-v1', '缺少有效的实际占用时钟，不能放行教学')
+2469     recovery = class_gate().recovery
+2470     remaining = recovery.occupied_remaining_now(rt)
+2471     need(remaining > recovery.EPS, '当前实际占用上限已用尽；报告未完，等当次明确继续')
+2472     grants = recovery.user_overtime_grant_minutes(rt, day)
+2473     if not clock.get('continuationSession'):
+2474         if remaining - grants <= recovery.EPS:
+2475             verify_ordinary_overtime(rt, side, recovery)
+2476             need(recovery.occupied_remaining_now(rt) > recovery.EPS, '普通日当次续时已用尽')
+==================== 2570
+2563     key = 'release:%d:%d' % (sess['day'], number)
+2564     position, event = next((i, item) for i, item in enumerate(events) if item.get('key') == key)
+2565     need(event.get('record') == original and event.get('body') == body, '原核答正文未在远端日志绑定同一编号')
+2566     commit = git('rev-parse', f'{head}~{len(events) - position - 1}').strip()
+2567     side = original['端']
+2568     identity = dict(side=side, key=key, reservation=original['宿主预留'], eventSHA256=evidence.digest(event),
+2569                     payloadSHA256=original['投递SHA256'], releaseCommit=commit, remoteRef=evidence.BRANCH)
+2570     result = native_ok(side, 'lookup-release', identity)
+2571     expected = earlier_receipts[number - 1]
+2572     receipt = result.get('receipt')
+2573     need(isinstance(receipt, dict), '原核答投递查询缺少原回执')
+2574     # 接管回执还包含接管时刻/截图见证，比较原生投递本身的身份与实收纪录。
+2575     same = receipt == expected
+2576     if expected.get('recoveredAt'):
+2577         fields = ('messageId','payloadSHA256','acceptedAtUTC')
+2578         same = all(receipt.get(k) == expected.get(k) for k in fields) and receipt.get('delivered') is True
+2579         same = same and receipt.get('displayedAttachments') == attachment_manifest(body)
+2580         check_delivery_deadline(original, receipt)
+2581     need(result.get('readOnly') is True and result.get('status') == 'delivered' and result.get('identity') == identity
+2582          and same,
+2583          '原核答已登记，但原宿主投递回执未核回')
+2584     return number, original
+2585 
+2586 
+2587 def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra, *, summary_event=None):
+2588     side = sess['side']
+2589     earlier_receipts = existing_delivery_receipts(sess)
+2590     verify_capability(side)
+2591     hold_authority(side)
+2592     need(not backtrace_problems(), '安装锚或提交回溯不通过')
+==================== 2690
+2683         scope_proof = release_requirement_scope(reqs, typ)
+2684         if scope_proof is not None:
+2685             request['requirementScopeProof'] = scope_proof
+2686         if deadline is not None:
+2687             request['teachingDeadlineUTC'] = deadline
+2688         if summary_proof is not None:
+2689             request['summaryContinuationProof'] = summary_proof
+2690         reservation = native_ok(side, 'reserve-release', request)
+2691         image_readback = None
+2692         if image_identity is not None:
+2693             image_readback = verified_previous_images(previous_image, image_identity, reservation.get('previousImageReadback'))
+2694         if summary_proof is not None:
+2695             need(reservation.get('boundSummaryContinuationSHA256') == evidence.digest(summary_proof),
+2696                  '原生宿主未独占预约本条小结使用的当次继续凭据')
+2697         if scope_proof is not None:
+2698             scope_sha = evidence.digest(scope_proof)
+2699             need(reservation.get('boundRequirementScopeSHA256') == scope_sha,
+2700                  '可信宿主未核准本稿按原事件计算的取代范围')
+2701         if deadline is not None:
+2702             need(reservation.get('teachingDeadlineUTC') == deadline, '可信宿主未独立核准本次教学截止')
+2703         need(reservation.get('reservationId') and reservation.get('payloadSHA256') == evidence.digest(wire) and
+2704              all(reservation.get(x) is True for x in ('noUnapprovedEvents','studentContextVerified','previousImagesVerified','currentStageVerified','clockVerified','requirementsVerified')),
+2705              '待投递的正文、当前活动、学生原话、时钟或图片未获宿主确认')
+2706         rt_bytes = (ROOT / RUNTIME).read_bytes()
+2707         if '核答依据运行账摘要' in extra:
+2708             need(extra['核答依据运行账摘要']==evidence.digest(json.loads(rt_bytes)),'核答依据在放行期间发生变化')
+2709         snap = SESS / '运行账快照' / ('第%02d天' % sess['day']) / (sha_bytes(rt_bytes) + '.json')
+2710         snap.parent.mkdir(parents=True, exist_ok=True)
+2711         if not snap.exists():
+2712             with tempfile.NamedTemporaryFile(dir=snap.parent, delete=False) as stream:
+==================== 2768
+2761         delivery = dict(key=event['key'], reservation=record['宿主预留'], wire=wire,
+2762                         remoteHead=remote_head, releaseCommit=release_commit,
+2763                         remoteRef=evidence.BRANCH, eventSHA256=evidence.digest(event))
+2764         if deadline is not None:
+2765             delivery['teachingDeadlineUTC'] = deadline
+2766         if summary_proof is not None:
+2767             delivery['summaryContinuationSHA256'] = evidence.digest(summary_proof)
+2768         ack = native_ok(side, 'deliver-release', delivery, 'delivered')
+2769     complete_delivery(sess, record, wire, ack, journal)
+2770     return record['M'], record
+2771 
+2772 
+2773 def check_delivery_deadline(record, proof):
+2774     if 'teachingDeadlineUTC' not in record:
+2775         return
+2776     deadline = record['teachingDeadlineUTC']
+2777     recovery = class_gate().recovery
+2778     try:
+2779         accepted = recovery._utc(proof.get('acceptedAtUTC'))
+2780         cutoff = recovery._utc(deadline)
+2781     except (TypeError, ValueError) as exc:
+2782         raise GateError('宿主教学回执缺实际入库UTC或有效截止') from exc
+2783     need(proof.get('teachingDeadlineUTC') == deadline and accepted < cutoff,
+2784          '宿主教学回执未绑定原截止，或实际入库不早于截止')
+2785 
+2786 
+2787 def existing_delivery_receipts(sess):
+2788     """按放行序号读回两种已存格式，接管行的宿主回执保存在截图记录中。"""
+2789     released = sess['releases']
+2790     takeover = {}
+==================== 2868
+2861          isinstance(wire.get('attachments'), list) and evidence.digest(wire) == record['投递SHA256'],
+2862          '待核回的原信封与远端放行文字、编号或有序附件不符')
+2863     release_commit = ledger.event_commit(head, rows, event, pending['expectedHead'])
+2864     identity = dict(side=side, key=key, reservation=record['宿主预留'], eventSHA256=evidence.digest(event),
+2865                     payloadSHA256=record['投递SHA256'], releaseCommit=release_commit, remoteRef=evidence.BRANCH)
+2866     if '小结继续凭据' in record:
+2867         identity['summaryContinuationSHA256'] = evidence.digest(check_summary_continuation_record(record))
+2868     result = native_ok(side, 'lookup-release', identity)
+2869     need(result.get('readOnly') is True and result.get('status') == 'delivered',
+2870          '宿主只读查询未证实已经投递，保留原日志及待处理记录')
+2871     need(result.get('identity') == identity and isinstance(result.get('receipt'), dict),
+2872          '宿主原回执与待查询的授课端、原授权提交、预留或信封不符')
+2873     complete_delivery(sess, record, wire, result['receipt'], journal)
+2874     print('已核回第%d天第%d条的原投递回执。' % (day, number))
+2875     return 0
+2876 
+2877 def cmd_check(a):
+2878     """核：当场写的消息。"""
+2879     R = rules()
+2880     sess = current_session()
+2881     verify_capability(sess['side'])
+2882     remote_session(sess, allow_pending=True)
+2883     need(sess['state'] in ('open', '日结中', '待换日'), '会话未打开')
+2884     p, raw, h, body = read_draft(a.draft)
+2885     typ = h.get('类型', '')
+2886     if head_rules_differ():
+2887         need(sess['state'] == '日结中' and typ in ('收口','事务'), '规则改动先保存；日结只追加规则须核过后才能用于收口或事务')
+2888     need(typ in ONSPOT_TYPES, '“核”只收当场写的类型：' + '、'.join(ONSPOT_TYPES) + '；封存成品只能“取”')
+2889     need(typ != '纯判定', '不能单发纯判定；请同一条写【核答】和【规范答卷】并完成两份审查')
+2890     if sess['state'] == '待换日':
+==================== 3639
+3632 
+3633 
+3634 def student_message_bytes(message):
+3635     return dict(messageId=message.get('messageId'),text=message.get('text') or '',attachmentRefs=message.get('attachmentRefs') or [])
+3636 
+3637 
+3638 def read_progress_event(side, binding):
+3639     reply = native_ok(side, 'read-student-submission', binding)
+3640     message = reply.get('studentMessage')
+3641     intent = reply.get('intentReview')
+3642     observed = reply.get('observedAtUTC')
+3643     need(reply.get('readOnly') is True and reply.get('binding') == binding and
+3644          isinstance(message,dict) and message.get('messageId') == binding['studentMessageId'] and
+3645          isinstance(message.get('text',''),str) and isinstance(message.get('attachmentRefs',[]),list) and
+3646          isinstance(intent,dict) and intent.get('intent') in ('draft','help','critique') and
+3647          intent.get('purpose') != 'reading-check', '过程记录须核回本次半稿、求助或批评的学生原事件')
+3648     instant = _dt.datetime.fromisoformat(observed) if isinstance(observed,str) else None
+3649     need(instant is not None and instant.utcoffset() == _dt.timedelta(0), '过程记录缺宿主实际入库 UTC')
+3650     problems = class_gate().inspect_student_intent(message,intent) + class_gate().check_attachment_refs(message)
+3651     need(not problems, '过程原件或其意图不符：' + '；'.join(problems))
+3652     for attachment in message.get('attachmentRefs',[]):
+3653         name = attachment['sourceRef']
+3654         path = ROOT / name
+3655         need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT/'手机课堂记录') and
+3656              rel(path) == name and sha_file(path) == attachment['sha256'], '过程原件路径或实际字节不同')
+3657     return student_message_bytes(message), intent, observed
+3658 
+3659 
+3660 def progress_rows(sess, saved):
+3661     rows = sess.get('过程记录',[])
+==================== 3777
+3770                  '读题原话须绑定本题紧前的讲解或接手题')
+3771             need(not attempt or attempt.get('writeClosed') is not True, '本次甲型接手已经关闭')
+3772     number = previous['M']
+3773     ack = existing_delivery_receipts(sess)[number-1]
+3774     loc = dict(studentMessageId=event_id, day=sess['day'], stage=stage, activityId=material['activityId'],
+3775                attemptId=attempt.get('attemptId'), question=dict(key='release:%d:%d'%(sess['day'], number),
+3776                messageId=ack['messageId'], payloadSHA256=previous['投递SHA256']))
+3777     reply = native_ok(sess['side'], 'read-student-submission', loc)
+3778     msg, review = reply.get('studentMessage'), reply.get('intentReview')
+3779     need(reply.get('readOnly') is True and reply.get('binding') == loc and isinstance(msg, dict) and
+3780          msg.get('messageId') == event_id and isinstance(review, dict) and review.get('purpose') == 'reading-check'
+3781          and review.get('intent') == 'draft', '宿主未核回同一讲解或接手、尝试及学生读题事件')
+3782     issues = class_gate().inspect_student_intent(msg, review) + class_gate().check_attachment_refs(msg)
+3783     need(not issues, '读题原件或其意图不符：'+'；'.join(issues))
+3784     text = msg.get('text')
+3785     need(isinstance(text, str) and len([l for l in text.splitlines() if l.strip()]) == 3,
+3786          '缺该次学生实际写下的读题三行')
+3787     return text, dict(binding=loc, messageSHA256=evidence.digest(student_message_bytes(msg)),
+3788                       intentReviewSHA256=evidence.digest(review), textSHA256=sha_text(text))
+3789 
+3790 
+3791 def check_receipt_header(v,sess,rt,event_id=None,capture=None):
+3792     match = RECEIPT_PATTERN.fullmatch(v)
+3793     if not match:
+3794         return [hit('F19','收稿须写明文字或照片、原件完整哈希与作答阶段；同阶段多尝试须写尝试号')]
+3795     kind,file,sha,stage,attempt = match.groups()
+3796     try:
+3797         active=(rt.get('activeAttempts') or {}).get(stage) or {}
+3798         aid,attempt_id=active.get('activityId'),active.get('attemptId')
+3799         need(event_id and aid and attempt_id and active.get('startedEvidence') and (not attempt or attempt==attempt_id),
+==================== 3803
+3796     try:
+3797         active=(rt.get('activeAttempts') or {}).get(stage) or {}
+3798         aid,attempt_id=active.get('activityId'),active.get('attemptId')
+3799         need(event_id and aid and attempt_id and active.get('startedEvidence') and (not attempt or attempt==attempt_id),
+3800              '收稿须有学生事件号及本作答阶段已经开始的真实尝试')
+3801         loc=dict(studentMessageId=event_id,day=sess['day'],stage=stage,activityId=aid,attemptId=attempt_id,
+3802                  question=receipt_question(sess,stage))
+3803         replay=native_ok(sess['side'],'read-student-submission',loc)
+3804         need(replay.get('readOnly') is True and replay.get('binding')==loc,'宿主未读回与实际发题、活动和尝试相连的学生事件')
+3805         message=replay.get('studentMessage')
+3806         review=replay.get('intentReview')
+3807         need(isinstance(message,dict) and message.get('messageId')==event_id and isinstance(review,dict),
+3808              '缺收到的学生原事件或其意图判读')
+3809         problems=class_gate().inspect_student_intent(message,review)+class_gate().check_attachment_refs(message)
+3810         need(not problems and review.get('intent')=='final','只有经核实的最终提交才可收稿：'+'；'.join(problems))
+3811         msg=student_message_bytes(message)
+3812         need(isinstance(msg['text'],str),'学生原文字节无法核回')
+3813         known_drafts={}
+3814         submission_index(rt,drafts=known_drafts)
+3815         need(all((fd.get('submissionBinding') or {}).get('sourceMessageId')!=event_id
+3816                  for fd in known_drafts.values()),'本学生事件已经冻结，不得倒填收稿')
+3817         if kind=='照片' or file:
+3818             path=ROOT/(file or '')
+3819             need(file and path.resolve().is_relative_to(ROOT/'手机课堂记录') and path.is_file()
+3820                  and not path.is_symlink() and sha_file(path)==sha,'收稿须绑定课堂目录中的真实原件及完整指纹')
+3821         if kind=='照片':
+3822             need(any((a.get('sourceRef'),a.get('sha256'))==(file,sha) for a in msg['attachmentRefs']),
+3823                  '该照片不在这次学生事件的原件中')
+3824         else:
+3825             need(msg['text'] and sha_text(msg['text'])==sha,'收稿文字与实际学生事件的原文字节不同')
+==================== 5249
+5242         packet.pop('原材料字段指纹', None)
+5243         for q in packet['逐项']:
+5244             q.pop('规则依据', None)
+5245         try:
+5246             proof, errors = verify_review_file(f, rv, packet, rv['审查端'])
+5247             need(not errors and review_rows_match([proof], [row]), '当前版本未能重建原签包')
+5248         except (GateError, evidence.EvidenceError):
+5249             response = native_ok(rv['审查端'], 'read-review-packet', dict(reviewId=rv['宿主审查号'],
+5250                 reportSHA256=evidence.digest(rv), draftSHA256=it['草稿SHA256'], version=version))
+5251             packet = response.get('packet')
+5252             need(isinstance(packet, dict), '旧版签发端未提供可独立复验的原包，须重新双审')
+5253             proof, errors = verify_review_file(f, rv, packet, rv['审查端'])
+5254             need(not errors and review_rows_match([proof], [row]), '取回的历史包与原宿主签单不符')
+5255         archived[row['file']] = encode_review_packet(packet)
+5256     return dict(it, 原签审查包=archived, 原审规则版本=version, 补审=[])
+5257 
+5258 
+5259 def packet_fingerprints(packet):
+5260     rows = packet['逐项']
+5261     result = {q['id']: evidence.digest(q) for q in rows}
+5262     need(len(result) == len(rows), '审查包中问题编号重复')
+5263     return result
+5264 
+5265 
+5266 def changed_questions_since(original, current, *, sealed=None):
+5267     """比较本稿现在仍需回答的问题，已撤的问题保原签供回溯。"""
+5268     old, new = packet_fingerprints(original), packet_fingerprints(current)
+5269     if sealed is None:
+5270         sealed = old  # 旧封存没有记录当时适用的题目集合。
+5271     need(isinstance(sealed, dict) and all(q in old and old[q] == fp for q, fp in sealed.items()),
+==================== 6109
+6102 # ───────────────────────── 自检、开课、封存 ─────────────────────────
+6103 def preparation_attestation(day,raw,header,reviews):
+6104     if day==1:
+6105         return None
+6106     need(stored_review_side(reviews)=='GPT','第%d天须由GPT备课并取得两份GPT独审'%day)
+6107     payload=dict(day=day,draftSHA256=sha_text(raw),source=header['来源'],stage=header['阶段'],
+6108                  reviewRuns=[r['runId'] for r in reviews])
+6109     grant=native_ok('GPT','verify-preparation',payload)
+6110     need(grant.get('preparedBySide')=='GPT' and grant.get('authorRunId') and grant.get('authorPrincipal')
+6111          and grant.get('authorRunId') not in payload['reviewRuns'] and grant.get('authorPrincipal') not in {r['principal'] for r in reviews}
+6112          and grant.get('boundPayloadSHA256')==evidence.digest(payload) and grant.get('preparationId'),
+6113          '第%d天没有可核回的GPT备课和两份独立复审身份'%day)
+6114     return dict(id=grant['preparationId'],payloadSHA256=evidence.digest(payload),authorRunId=grant['authorRunId'])
+6115 
+6116 
+6117 def sealed_status(day, *, committed=False, planned=()):
+6118     """返回 (状态行列表, 是否全部有效, 缺什么)。"""
+6119     seal_f = PREP / ('第%02d天' % day) / '封存清单.json'
+6120     if not seal_f.is_file():
+6121         return ['第%d天没有封存清单' % day], False, ['第%d天全部准入材料消息还没封存' % day]
+6122     seal = load_json(seal_f)
+6123     if committed and head_bytes(rel(seal_f)) != seal_f.read_bytes():
+6124         return [], False, ['整日封存清单尚未按当前字节保存']
+6125     R = rules()
+6126     reg = registry()
+6127     lines, lack, ok = [], [], True
+6128     try:
+6129         problems = coverage(day, reg, [x['来源'] for x in seal['items']])
+6130         plan = prepared_plan(day)
+6131     except (GateError, ValueError, KeyError, IndexError, OSError) as exc:
+==================== 6338
+6331     code = checked_brief_code(brief, rt, receipt, day)
+6332     need(runtime_sha == sha_file(ROOT / RUNTIME) and version == rules_version(),
+6333          '核对简报期间运行账或规则发生变化，须重读')
+6334     gate_file = git_dir() / '831-gate-open.json'
+6335     request = dict(day=day, words=a.words, side=a.side, briefCode=code,
+6336                    runtimeSHA256=runtime_sha, rulesVersion=version)
+6337     if not a.confirm:
+6338         check = native_ok(a.side, 'preflight-open', request)
+6339         need(check.get('userMessageId'), '须有实际开课原话的宿主消息号')
+6340         preflight = dict(request=request, original=check['userMessageId'])
+6341         if advancing:
+6342             preflight['carryover'] = day_carryover_preimage(rt, rt['occupiedClock'])
+6343         save_json(gate_file, preflight)
+6344         print('前检通过，请在原可信事务完成后运行开课后检。')
+6345         return 0
+6346     need(gate_file.is_file(), '开课后检缺少前检记录')
+6347     pre = load_json(gate_file)
+6348     need(all(pre['request'].get(k) == request[k] for k in ('day', 'side', 'words', 'rulesVersion')),
+6349          '前检与后检的日号、端、口令或规则版本不一致')
+6350     clock = rt.get('occupiedClock') or {}
+6351     need(rt.get('day') == day and not advancing and clock and not clock.get('closed'), '原可信事务尚未打开当天时钟')
+6352     if 'carryover' in pre:
+6353         archived = (rt.get('occupiedClockHistory') or {}).get(str(day - 1), {})
+6354         need(pre['carryover'] == day_carryover_preimage(rt, archived),
+6355              '次日原封存欠项、原稿或输出事实与开课前像不一致')
+6356     check = native_ok(a.side, 'verify-original-open', dict(preflight=pre,current=request))
+6357     event = check.get('openingEventId')
+6358     need(event and check.get('userMessageId') == pre['original'] and check.get('briefCode') == request['briefCode'], '开课事务、简报或学生口令未绑定')
+6359     if not any(x.get('宿主开课事件') == event for x in s['segments']):
+6360         s['segments'].append(dict(at=now(), 原话=a.words, 端=a.side, 宿主开课事件=event, 开始前放行数=len(s['releases'])))
+==================== 6356
+6349          '前检与后检的日号、端、口令或规则版本不一致')
+6350     clock = rt.get('occupiedClock') or {}
+6351     need(rt.get('day') == day and not advancing and clock and not clock.get('closed'), '原可信事务尚未打开当天时钟')
+6352     if 'carryover' in pre:
+6353         archived = (rt.get('occupiedClockHistory') or {}).get(str(day - 1), {})
+6354         need(pre['carryover'] == day_carryover_preimage(rt, archived),
+6355              '次日原封存欠项、原稿或输出事实与开课前像不一致')
+6356     check = native_ok(a.side, 'verify-original-open', dict(preflight=pre,current=request))
+6357     event = check.get('openingEventId')
+6358     need(event and check.get('userMessageId') == pre['original'] and check.get('briefCode') == request['briefCode'], '开课事务、简报或学生口令未绑定')
+6359     if not any(x.get('宿主开课事件') == event for x in s['segments']):
+6360         s['segments'].append(dict(at=now(), 原话=a.words, 端=a.side, 宿主开课事件=event, 开始前放行数=len(s['releases'])))
+6361     s.update(side=a.side,state='open')
+6362     save_session(s)
+6363     body = handover_report(s, receipt, request['briefCode'])
+6364     p = SESS / '草稿' / ('第%02d天' % day) / ('接手-' + sha_text(str(event)) + '.md')
+6365     p.parent.mkdir(parents=True, exist_ok=True)
+6366     raw = '---\n类型：接手报告\n来源：原简报\n---\n' + body
+6367     p.write_bytes(raw.encode())
+6368     m, _ = do_release(s, '接手报告', '', body, rel(p), sha_text(raw), '原简报', [], R, dict(宿主开课事件=event))
+6369     gate_file.unlink()
+6370     print(printable(body, day, m))
+6371     return 0
+6372 
+6373 
+6374 def handover_report(s, receipt, code):
+6375     R = rules()
+6376     reg = registry()
+6377     names = stage_names(reg)
+6378     pend = [names.get(x, x) for x in sorted(pending_stage_ids(reg, receipt))]
+==================== 6551
+6544         import stat
+6545         for filename in (signers.parent,signers):
+6546             mode=filename.lstat()
+6547             need(mode.st_uid==0 and not stat.S_ISLNK(mode.st_mode) and not mode.st_mode&0o022,'安装签名信任配置的属主或权限错误')
+6548         evidence.verify_installation_signature(ROOT,proof,signers)
+6549     else:
+6550         side=head_json('授课权.json',{}).get('holder') or 'GPT'
+6551         grant=native_ok(side,'verify-installation',proof)
+6552         need(grant.get('readbackVerified') is True and grant.get('independentInstallationReview') is True
+6553              and grant.get('authorizedInstaller') and grant.get('boundPayloadSHA256')==evidence.digest(proof),
+6554              '首次装入缺可信签字、独立复审或真实提交读回')
+6555     return proof['commit']
+6556 
+6557 
+6558 def backtrace_problems():
+6559     """6.3：闸门装入提交之后，每个提交要么只改授课权文件，要么带有相符的对账回执。"""
+6560     try:
+6561         base=checked_installation()
+6562     except (evidence.EvidenceError,GateError,OSError,ValueError) as exc:
+6563         return [str(exc)]
+6564     commits = git('rev-list', '--reverse', base + '..HEAD').split()
+6565     probs = []
+6566     for c in commits:
+6567         if len(git('rev-list','--parents','-n','1',c).split()) != 2:
+6568             probs.append('提交 %s 不是单父可核回提交' % c[:8])
+6569             continue
+6570         files = [f for f in git('diff-tree', '--no-renames', '--no-commit-id', '--name-only', '-r', '-z', c).split('\0') if f]
+6571         rest = [f for f in files if f not in ('授课权.json', '持有端.json')]
+6572         if '授课权.json' in files:
+6573             parent=git('rev-parse',c+'^').strip()
+==================== 6687
+6680         original_shot = head_bytes(screenshot)
+6681         need(screenshot in planned or (original_shot is not None and sha_bytes(original_shot) == row['sha256']),
+6682              '新接管截图未列入本次保存：' + screenshot)
+6683         index, event = event_index[number]
+6684         release_commit = git('rev-parse', '--verify', f'{log_head}~{len(events) - index - 1}').strip()
+6685         payload = dict(row, event=event, takeoverCommit=lock_commit, takeover=takeover,
+6686                        releaseCommit=release_commit, remoteRef=evidence.BRANCH)
+6687         reply = native_ok(side, 'verify-takeover-receipt', payload)
+6688         need(reply.get('readOnly') is True and reply.get('reconciledAtOriginalRevision') is True
+6689              and reply.get('boundPayloadSHA256') == evidence.digest(payload),
+6690              '接管回执未绑定原放行、截图和接管提交的独立原版本读回')
+6691     return {row['record'] for row in rows}, shots
+6692 
+6693 
+6694 def reconcile(write_receipt, planned_files):
+6695     """6.1 保存对账。planned_files：协作同步本次要保存的文件。返回问题列表。"""
+6696     probs = []
+6697     try:
+6698         append_requirements()
+6699     except (GateError,evidence.EvidenceError,OSError,ValueError) as exc:
+6700         return ['课堂要求登记核验失败：'+str(exc)]
+6701     R = rules()
+6702     for kind, it in mapping_problems():
+6703         probs.append('对照未确认或不合规：%s｜%s' % (kind, it['id']))
+6704         if len(probs) > 20:
+6705             break
+6706     if sha_file(ROOT / SYNC) != R['协作同步SHA256']:
+6707         probs.append('协作同步.py 与核心规则记录不符')
+6708     for name in APPEND_FILES:
+6709         f = ADD / name
+==================== 7147
+7140             if version in versions[last_index:]:
+7141                 last_index = versions.index(version, last_index)
+7142             continue
+7143         if r['类型'] not in ('事务','接手报告'):
+7144             gold=r.get('经济学核验') or {}
+7145             try:
+7146                 need(bool(gold.get('goldId')),'历史放行缺独立经济学核验')
+7147                 native_ok(r['端'],'replay-economics',dict(gold=gold,version=version,bodySHA256=r['正文SHA256'],stage=r['阶段']))
+7148             except (GateError,evidence.EvidenceError,OSError) as exc:
+7149                 probs.append('历史经济学依据复放失败：'+str(exc))
+7150         try:
+7151             last_index = versions.index(version,last_index)
+7152             chain_index = max(0,len(base)-1) + last_index
+7153             if chain_index not in packages:
+7154                 packages[chain_index] = verify_rule_package(rows[chain_index])
+7155         except ValueError:
+7156             probs.append('第%d条放行的规则版本未登记或在链上倒退' % r['M'])
+7157         except (GateError, OSError, KeyError) as exc:
+7158             probs.append('历史规则内容不能读回：' + str(exc))
+7159         try:
+7160             candidate = packages.get(max(0,len(base)-1)+last_index)
+7161             need(candidate and candidate['版本']==version,'缺可核回原版本内容')
+7162             rule_head = pre.get('ruleHead')
+7163             approval = r.get('日结追加核准', {})
+7164             if rule_head:
+7165                 pair = (rule_head,version)
+7166                 if pair not in changed_at_head:
+7167                     different = set()
+7168                     for name, fp in candidate['文件SHA256'].items():
+7169                         data = revision_blob(rule_head,name)
+==================== 7182
+7175                     need(different <= {rel(ADD/n) for n in APPEND_FILES if n not in LEDGER_FILES}
+7176                          and r['类型'] in ('事务','收口') and approval.get('version')==version and approval.get('attestationId'),
+7177                          '放行时存在未核准的规则改动')
+7178                     original_package = {k:candidate[k] for k in ('基准提交','差异字节')}
+7179                     original_payload = dict(day=r['day'],type=r['类型'],nextM=r['M'],version=version,
+7180                                             previousVersion=approval.get('previousVersion'),manifest=candidate['文件SHA256'],package=original_package)
+7181                     need(approval.get('payloadSHA256') == evidence.digest(original_payload), '日结追加授权与实际版本包不同')
+7182             reply = native_ok(r['端'],'replay-historical-release',dict(record=r,version=version,current=(version==cur),
+7183                               rulePackage=candidate, requirementPrefix=reqs[:nreq] if type(nreq) is int and 0<=nreq<=len(reqs) else []))
+7184             need(reply.get('reconciledAtOriginalRevision') is True and reply.get('releaseSHA256') == evidence.digest(r),
+7185                  '宿主回放缺少原版本和放行记录绑定')
+7186             if approval:
+7187                 need(reply.get('ruleAttestationId')==approval['attestationId'], '宿主未核回日结追加的原核准号')
+7188         except (GateError,evidence.EvidenceError,OSError) as err:
+7189             probs.append('历史版本重放未核回：' + str(err))
+7190         count = pre.get('requirementsCount')
+7191         if count is None and not reqs and not pre.get('requirements'):
+7192             count = 0  # 没有要求事件时，旧放行的空前缀可唯一还原。
+7193         prefix_ok = (type(count) is int and req_index <= count <= len(reqs)
+7194                      and pre.get('requirements', []) == [x['id'] for x in active_requirements(reqs[:count])]
+7195                      and (pre.get('requirementsSHA256') == evidence.digest(reqs[:count])
+7196                           or (not reqs and 'requirementsCount' not in pre)))
+7197         if prefix_ok:
+7198             point = (r['day'], r['M'])
+7199             prefix_ok = all((i < count) == ((evt['天'],evt['起始编号']) <= point)
+7200                             for i,evt in enumerate(reqs) if '起始编号' in evt)
+7201         if not prefix_ok:
+7202             probs.append('第%d条放行与当时要求事件的原文前缀或生效编号不符'%r['M'])
+7203         else:
+7204             req_index = count
+==================== 7303
+7296                  and dict(after,items=[]) == dict(before,items=[]) and after['items'][:len(before['items'])] == before['items']
+7297                  and len(after['items']) > len(before['items']), '日结规则须相对已保存及上一生效版本逐项追加：' + name)
+7298     current_items(refresh=True)
+7299     problems = self_test()
+7300     need(not problems, '日结新增落点、回归或对照未生效：'+'；'.join(problems[:3]))
+7301     payload = dict(day=sess['day'], type=typ, nextM=len(sess['releases'])+1, version=evidence.digest(files),
+7302                    previousVersion=chain[-1]['版本'] if chain else None, manifest=files, package=package)
+7303     receipt = native_ok(sess['side'],'verify-dayend-rule-version',payload)
+7304     need(isinstance(receipt.get('attestationId'),str) and receipt['attestationId'].strip()
+7305          and receipt.get('boundPayloadSHA256')==evidence.digest(payload), '日结规则版本和内容包未获独立核准')
+7306     return dict(version=payload['version'], previousVersion=payload['previousVersion'],
+7307                 attestationId=receipt['attestationId'], payloadSHA256=evidence.digest(payload))
+7308 
+7309 
+7310 def record_version():
+7311     rows = load_json(ADD / '规则版本链.json', default={'items': []})
+7312     files = rule_manifest()
+7313     v = evidence.digest(files)
+7314     if not rows['items'] or rows['items'][-1]['版本'] != v:
+7315         previous = rows['items'][-1] if rows['items'] else None
+7316         rows['items'].append(dict(版本=v, 时间=now(), 文件SHA256=files, 审查项指纹=question_fingerprints(),
+7317                                   序号=len(rows['items'])+1, 前项SHA256=evidence.digest(previous) if previous else None,
+7318                                   **rule_package(files)))
+7319         save_json(ADD / '规则版本链.json', rows)
+7320     return v
+7321 
+7322 
+7323 def historical_confirmation(commit, parent, paths):
+7324     rows = load_json(ADD/'补核回执.json', default={'items':[]})['items']
+7325     matches = [row for row in rows if row.get('commit') == commit]
+==================== 7339
+7332         if row.get('kind') == 'quarantined':
+7333             current = correction.read_anchor(ROOT, commit, row.get('anchor'))
+7334             correction.authenticate(ROOT, row, current, native_ok)
+7335             print('历史隔离 %s：原提交仍非法；恢复提交 %s；范围 %s' % (commit, current['repair'], '、'.join(current['paths'])), file=sys.stderr)
+7336             return True
+7337         if row.get('kind') is not None or not row.get('auditId'):
+7338             return False
+7339         response = native_ok(row['side'], 'verify-historical-replay', row)
+7340         return response.get('reconciledAtOriginalRevision') is True
+7341     except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError):
+7342         return False
+7343 
+7344 
+7345 def repair_commit(target):
+7346     need(re.fullmatch('[0-9a-fA-F]{7,64}',target), '补核须指定提交号')
+7347     base=checked_installation()
+7348     commit = git('rev-parse','--verify',target+'^{commit}').strip()
+7349     git('merge-base','--is-ancestor',base,commit)
+7350     git('merge-base','--is-ancestor',commit,'HEAD')
+7351     lineage = git('rev-list','--parents','-n','1',commit).split()
+7352     need(len(lineage) == 2 and commit != base, '补核仅接受装入后的单父提交')
+7353     parent = lineage[1]
+7354     paths = sorted(p for p in git('diff','--no-renames','--name-only','-z',parent,commit).split('\0') if p and p not in ('持有端.json','授课权.json'))
+7355     side = head_json('授课权.json',{}).get('holder')
+7356     hold_authority(side)
+7357     rows = load_json(ADD/'补核回执.json', default={'items':[]})
+7358     existing = [r for r in rows['items'] if r.get('commit')==commit]
+7359     if existing:
+7360         need(historical_confirmation(commit,parent,paths),'既有补核或纠正条目不再匹配独立证据')
+7361         print(('原非法事件仍隔离，后续投影纠正记录已核回：' if existing[0].get('kind')=='quarantined' else '历史补核记录已核回：')+commit)
+==================== 7378
+7371         preceding=git('rev-list',base+'..'+parent).split()
+7372         need(not any(c[:8] in problem for c in preceding for problem in problems),'异常点之前仍有未清的历史问题')
+7373         entry=dict(canonical,side=side)
+7374         correction.authenticate(ROOT,entry,canonical,native_ok)
+7375         message='已登记后续投影纠正；原非法事件未获准，不得追认：'
+7376     else:
+7377         payload = dict(commit=commit,parent=parent,paths=paths,tree=git('rev-parse',commit+'^{tree}').strip(),side=side)
+7378         response = native_ok(side,'replay-historical-commit',payload)
+7379         need(response.get('reconciledAtOriginalRevision') is True and response.get('auditId'), '原事件不合法或资料不足；须保留原失败并核回合法纠正结案')
+7380         entry=dict(payload,auditId=response['auditId'])
+7381         response=native_ok(side,'verify-historical-replay',entry)
+7382         need(response.get('reconciledAtOriginalRevision') is True,'历史补核回执未被核准')
+7383         message='历史提交已按原版本和证据补核：'
+7384     rows['items'].append(entry)
+7385     evidence.store(ADD/'补核回执.json',rows)
+7386     print(message+commit)
+7387     return 0
+7388 
+7389 
+7390 def cmd_reconcile(a):
+7391     if a.repair:
+7392         return repair_commit(a.repair)
+7393     planned = [x for x in (a.files or [])]
+7394     probs = reconcile(a.write, planned)
+7395     if probs:
+7396         print('保存对账不过：')
+7397         for x in probs[:60]:
+7398             print('  ' + x)
+7399         return 1
+7400     print('保存对账通过。')
+==================== 7381
+7374         correction.authenticate(ROOT,entry,canonical,native_ok)
+7375         message='已登记后续投影纠正；原非法事件未获准，不得追认：'
+7376     else:
+7377         payload = dict(commit=commit,parent=parent,paths=paths,tree=git('rev-parse',commit+'^{tree}').strip(),side=side)
+7378         response = native_ok(side,'replay-historical-commit',payload)
+7379         need(response.get('reconciledAtOriginalRevision') is True and response.get('auditId'), '原事件不合法或资料不足；须保留原失败并核回合法纠正结案')
+7380         entry=dict(payload,auditId=response['auditId'])
+7381         response=native_ok(side,'verify-historical-replay',entry)
+7382         need(response.get('reconciledAtOriginalRevision') is True,'历史补核回执未被核准')
+7383         message='历史提交已按原版本和证据补核：'
+7384     rows['items'].append(entry)
+7385     evidence.store(ADD/'补核回执.json',rows)
+7386     print(message+commit)
+7387     return 0
+7388 
+7389 
+7390 def cmd_reconcile(a):
+7391     if a.repair:
+7392         return repair_commit(a.repair)
+7393     planned = [x for x in (a.files or [])]
+7394     probs = reconcile(a.write, planned)
+7395     if probs:
+7396         print('保存对账不过：')
+7397         for x in probs[:60]:
+7398             print('  ' + x)
+7399         return 1
+7400     print('保存对账通过。')
+7401     return 0
+7402 
+7403 
+==================== 7409
+7402 
+7403 
+7404 def verified_stop(sess):
+7405     proof = sess.get('中停凭据') or {}
+7406     if proof.get('kind') not in ('用户停课','断线接管') or not proof.get('eventId') or not proof.get('original'):
+7407         return False
+7408     try:
+7409         native_ok(sess['side'],'verify-stop-event',proof)
+7410         return True
+7411     except (evidence.EvidenceError,GateError,OSError):
+7412         return False
+7413 
+7414 
+7415 def cmd_dayend_start(a):
+7416     sess = current_session()
+7417     wait,issues=pending_submissions(sess,runtime())
+7418     need(not issues,'日结前须核清收稿与核答记录：'+'；'.join(issues))
+7419     need(a.stop or not wait,'普通日结须先完成待核作答：'+'、'.join(wait))
+7420     proof = None
+7421     if a.stop:
+7422         need(bool(a.words) != bool(a.takeover), '中停须提供当次用户停课原话或真实断线接管事件')
+7423         proof = native_ok(sess['side'],'resolve-stop-event',dict(day=sess['day'],words=a.words,takeover=a.takeover))
+7424         kind = '用户停课' if a.words else '断线接管'
+7425         need(proof.get('kind', kind) == kind, '中停类别与原端核准事实不一致')
+7426         proof = dict(proof, kind=kind)
+7427         need(proof.get('eventId') and proof.get('original') and
+7428              (proof['original'] == a.words if a.words else proof['eventId'] == a.takeover), '中停未匹配原生学生消息或授课权接管事件')
+7429     if sess.get('state') == '日结中':
+7430         need(bool(sess.get('中停')) == bool(a.stop) and
+7431              (not a.stop or (sess.get('中停凭据') or {}).get('eventId') == proof['eventId']),
+==================== 7423
+7416     sess = current_session()
+7417     wait,issues=pending_submissions(sess,runtime())
+7418     need(not issues,'日结前须核清收稿与核答记录：'+'；'.join(issues))
+7419     need(a.stop or not wait,'普通日结须先完成待核作答：'+'、'.join(wait))
+7420     proof = None
+7421     if a.stop:
+7422         need(bool(a.words) != bool(a.takeover), '中停须提供当次用户停课原话或真实断线接管事件')
+7423         proof = native_ok(sess['side'],'resolve-stop-event',dict(day=sess['day'],words=a.words,takeover=a.takeover))
+7424         kind = '用户停课' if a.words else '断线接管'
+7425         need(proof.get('kind', kind) == kind, '中停类别与原端核准事实不一致')
+7426         proof = dict(proof, kind=kind)
+7427         need(proof.get('eventId') and proof.get('original') and
+7428              (proof['original'] == a.words if a.words else proof['eventId'] == a.takeover), '中停未匹配原生学生消息或授课权接管事件')
+7429     if sess.get('state') == '日结中':
+7430         need(bool(sess.get('中停')) == bool(a.stop) and
+7431              (not a.stop or (sess.get('中停凭据') or {}).get('eventId') == proof['eventId']),
+7432              '本次已进入日结，停课事实须与原事件相符')
+7433         print('本次日结已开始。')
+7434         return 0
+7435     sess.update(state='日结中', 中停=bool(a.stop), 中停凭据=proof, 日结开始=now(),
+7436                 日结开始前放行数=len(sess['releases']))
+7437     save_session(sess)
+7438     print('第%d天进入日结。' % sess['day'])
+7439     return 0
+7440 
+7441 def daily_product_paths(day):
+7442     folder = ROOT / '手机课堂记录'
+7443     reports = [p for p in folder.glob('*日结-教师自查.md')
+7444                if re.fullmatch(r'(?:D0*%d|第0*%d天)日结-教师自查\.md' % (day, day), p.name)]
+7445     teacher_reports = [rel(p) for p in sorted(reports)] or ['手机课堂记录/第%d天日结-教师自查.md' % day]
+==================== 7852
+7845 
+7846 def cmd_new_requirement(a):
+7847     sess = current_session()
+7848     rows = {'items':append_requirements()}
+7849     need(not (git_dir()/'831-gate-pending.json').exists(),'先核回上一条已预留的真实投递，再登记新要求')
+7850     scope = dict(类型=[x.strip() for x in (a.types or '').split(',') if x.strip()],
+7851                  禁用=a.ban or [], 必含=a.must or [], 取代=a.replaces or '')
+7852     proof = native_ok(sess['side'],'verify-user-requirement',dict(day=sess['day'], words=a.words, scope=scope))
+7853     need(proof.get('userMessageId') and proof.get('original') == a.words,'课堂要求必须绑定学生真实原话')
+7854     if sess.get('待处置要求'):
+7855         need(sess['待处置要求'] == proof['userMessageId'],'先处置上一条要求')
+7856     sess['待处置要求'] = proof['userMessageId']
+7857     save_session(sess)
+7858     need(proof.get('boundScopeSHA256') == evidence.digest(scope),
+7859          '宿主未核实此原话的适用类型、取代关系及具体执行落点')
+7860     need(set(scope['类型']) <= set(ONSPOT_TYPES + SEALED_TYPES + NO_REVIEW),'要求含未知消息类型，须修正适用范围')
+7861     need(all(isinstance(w,str) and w.strip() for w in scope['必含']+scope['禁用']),'禁用和必含内容不得为空')
+7862     for pattern in scope['禁用']:
+7863         try:
+7864             re.compile(pattern)
+7865         except re.error as exc:
+7866             raise GateError('禁用正则无效：'+str(exc)) from exc
+7867     existing = [r for r in rows['items'] if r.get('宿主原话号') == proof['userMessageId']]
+7868     if existing:
+7869         need(len(existing)==1 and existing[0]['原话']==a.words and all(existing[0].get(k)==v for k,v in scope.items()),
+7870              '同一要求消息已有不同落点；修改须取新的用户原话')
+7871         sess.pop('待处置要求',None)
+7872         save_session(sess)
+7873         print('已登记 ' + existing[0]['id'] + '，沿用原生效编号。')
+7874         return 0
+==================== 7916
+7909     if lack:
+7910         print('候选冲突条目（逐条处置后才生效）：')
+7911         for c in lack:
+7912             print('  ' + c['id'] + '｜' + c['text'][:80].replace('\n', ' '))
+7913         return 1
+7914     need(all(len(v.split('：',1)[-1].strip()) >= 4 for v in disp.values()), '每一候选冲突须有对应理由')
+7915     item.update(冲突处置=disp, 宿主原话号=proof['userMessageId'])
+7916     attestation = native_ok(sess['side'],'register-requirement-event',item)
+7917     need(isinstance(attestation.get('eventId'),str) and attestation['eventId'].strip()
+7918          and attestation.get('boundPayloadSHA256')==evidence.digest(item),'真实原话、范围、取代与生效编号未获宿主登记')
+7919     item['宿主登记号'] = attestation['eventId']
+7920     rows['items'].append(item)
+7921     save_json(ADD / '课中新要求.json', rows)
+7922     sess.pop('待处置要求',None)
+7923     save_session(sess)
+7924     print('已登记 %s，下一条起生效。' % rid)
+7925     return 0
+7926 
+7927 
+7928 def cmd_practice(a):
+7929     sess_open = any(load_json(f).get('state') == 'open' for f in SESS.glob('第*天.json'))
+7930     need(not sess_open, '课中不追加有效做法：日结开始后再加')
+7931     need(a.text.strip(), '有效做法须有实际正文')
+7932     existing = practices()
+7933     pid = 'PR-%03d' % (len(existing) + 1)
+7934     fake = dict(id=pid, file='发送闸门/追加/已验证有效做法.json', section=pid, text=a.text, fp=item_fp(a.text))
+7935     cands = conflict_candidates(fake)
+7936     disp = {}
+7937     for value in a.conflicts or []:
+7938         match = re.fullmatch(r'(\S+?)=(不冲突|已改成一致)[，,:：]\s*(\S.*)', value)
+==================== 7980
+7973         missing = remote[len(existing):]
+7974         need(nums == [row['record']['M'] for row in missing], '截图编号与远端未恢复的连续放行不符')
+7975         for filename, row in zip(shots, missing):
+7976             path = ROOT / filename
+7977             need(path.is_file() and not path.is_symlink() and rel(path).startswith('手机课堂记录/'), '截图须为手机课堂记录中的普通文件')
+7978             rec = row['record']
+7979             shot_sha = sha_file(path)
+7980             result = native_ok(side, 'verify-takeover-delivery', dict(event=row, shotSHA256=shot_sha, takeover=takeover))
+7981             need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'),
+7982                  '截图与实际学生消息或时间核不回')
+7983             check_delivery_deadline(rec, result)
+7984             if '小结继续凭据' in rec or (rec.get('类型') == '小结' and rec.get('课段')):
+7985                 check_summary_continuation_record(rec, result)
+7986             recovered.append(rec)
+7987             receipts.append(dict(截图=rel(path), sha256=shot_sha, record=rec['M'], 宿主回执=result))
+7988 
+7989     evidence.Ledger(ROOT).read(check_events=check_takeover)
+7990     sess['side'] = side
+7991     sess['releases'].extend(recovered)
+7992     sess.setdefault('接管回执',[]).extend(receipts)
+7993     save_session(sess)
+7994     print('已从远端逐条核回并绑定截图 %d 条。' % len(receipts))
+7995     return 0
+7996 
+7997 def cmd_canary(a):
+7998     need(not any(load_json(f).get('state') == 'open' for f in SESS.glob('第*天.json')),
+7999          '课中不能更新考核池：日结开始后再加')
+8000     rows = load_json(ADD / '考核池.json', default={'items': []})
+8001     i = a.snippet.find(a.error) if a.error else -1
+8002     if a.bad:
