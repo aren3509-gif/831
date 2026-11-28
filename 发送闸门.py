@@ -3070,6 +3070,8 @@ def cmd_take(a):
         return 1
     restart_ok = restart_review_allowed(it['阶段'], rt, sess, reg)
     hits += progress_check(reg, rt, rec, sess, it['阶段'], it['类型'], a.back_words or '', a.resend_reason or '', restart_ok)
+    if a.back_words:
+        hits.extend(hit('F21', x) for x in command_problems(a.back_words, '倒退原话'))
     if a.back_words and a.back_words not in (a.student_prev or ''):
         hits.append(hit('F21', '倒退原话须是学生上条消息的原话'))
     if it['类型'] == '规范答卷':
@@ -6195,6 +6197,10 @@ def self_test(day_for_seal=None, verbose=True, *, committed=False):
     regression = regression_results()
     if not regression:
         probs.append('回归样例为空')
+    for words, bad in (('开始第3天', False), ('开始今天的课', False), ('先别开始第3天', True),
+                       ('如果要开始第3天应该怎么说？', True), ('他说“开始第3天”', True), ('开始第3天还是第4天', True)):
+        if bool(command_problems(words, '口令')) != bad:
+            probs.append('口令识别回归失败：' + words)
     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
     if sum(x.get('坏') is True for x in pool) < 20 or sum(x.get('坏') is False for x in pool) < 4:
         probs.append('考核池尚未达到20条坏例和4条好例')
@@ -6334,9 +6340,32 @@ def cmd_external_check(a):
     return 0 if not probs else 1
 
 
+# 数学二教训（S3）：只认一句明确的肯定指令。否定、疑问、引用、多个课次号都不算口令，
+# 例如“先别开始第3天”“如果要开始第3天应该怎么说？”“他说‘开始第3天’”“开始第3天还是第4天”。
+NEGATION = re.compile(r'(先别|别|不要|不用|暂不|暂时不|不必|不想|没让|没说|不是要|取消)\s*[^，。！？,.!?]{0,6}?(开始|继续|重启|重发|重新|倒回|回到|退回)')
+QUESTION = re.compile(r'[？?]|吗[。！!]?$|怎么|如何|是否|能不能|可不可以|要不要|该不该|应该.{0,4}说')
+QUOTED = re.compile(r'[“”"「」『』‘’]')
+
+
+def command_problems(words, label):
+    text = (words or '').strip()
+    probs = []
+    if NEGATION.search(text):
+        probs.append(label + '含否定词，不是指令')
+    if QUESTION.search(text):
+        probs.append(label + '是疑问或询问说法，不是指令')
+    if QUOTED.search(text):
+        probs.append(label + '带引号，像是转述或引用，不是本人当次指令')
+    if len(set(re.findall(r'第\s*(\d+)\s*[天条段]', text))) > 1:
+        probs.append(label + '同时出现多个课次或条号')
+    return probs
+
+
 def cmd_open(a):
     R = rules()
     need(a.words and any(re.search(p, a.words) for p in R['开课口令']), '开课原话须是用户当次说的开课口令原文（如“开始第N天”“开始今天的课”“继续第1天”）')
+    probs0 = command_problems(a.words, '开课原话')
+    need(not probs0, '；'.join(probs0) + '。认不出时照实告诉用户该怎么说，不替用户改写。')
     need(a.side in ('Claude', 'GPT'), '端只能写 Claude 或 GPT')
     runtime_sha = sha_file(ROOT / RUNTIME)
     rt = runtime()
