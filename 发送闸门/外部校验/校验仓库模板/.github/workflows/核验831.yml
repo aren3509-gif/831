@@ -1,0 +1,54 @@
+name: 核验831
+
+# 校验仓库由用户本人创建并持有；不安装 Claude 的 GitHub 应用，授课会话无法改动本仓库。
+# 定时与手动两种触发。每次把 831 仓库各分支尚未核过的新提交逐个重核，结果提交回本仓库 核验结果/ 目录。
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-831
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: 取本仓库（核验程序与已核记录）
+        uses: actions/checkout@v4
+        with:
+          path: verifier
+
+      - name: 取 831 仓库（只读令牌）
+        uses: actions/checkout@v4
+        with:
+          repository: aren3509-gif/831
+          token: ${{ secrets.READ_831 }}
+          path: target
+          fetch-depth: 0
+
+      - name: 取放行日志分支
+        working-directory: target
+        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+
+      - name: 逐个核验新提交
+        env:
+          GH_TOKEN: ${{ secrets.READ_831 }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 -I verifier/核验.py --目标 target --结果目录 verifier/核验结果 --配置 verifier/核验配置.json --仓库 aren3509-gif/831
+
+      - name: 提交核验结果
+        working-directory: verifier
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 核验结果
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "核验结果：运行 ${{ github.run_id }}"
+          git push -q
