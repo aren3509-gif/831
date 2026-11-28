@@ -42,6 +42,7 @@ FIGURES = '资料/教学备课/课堂图示实际取用.json'
 INDEX = '资料/教学备课/教师全量训练任务索引.json'
 OPENING = '资料/教学备课/R5每日开场/第{:02d}天.md'
 SYNC = '协作同步.py'
+TEACHING_LOCK = '授课权.json'
 SESSION_TOKEN = '831-teaching-session'
 LOCAL_LOG = '发送闸门放行日志'
 BJ = _dt.timezone(_dt.timedelta(hours=8))
@@ -130,6 +131,18 @@ def head_bytes(relpath):
 def head_json(relpath, default=None):
     b = head_bytes(relpath)
     return json.loads(b.decode('utf-8-sig')) if b is not None else default
+
+
+def teaching_lock_at(commit=None):
+    if commit is None:
+        commit = git('rev-parse', 'HEAD').strip()
+    source = f'提交 {commit[:8]} 的 {TEACHING_LOCK}'
+    listing = git('ls-tree', '-z', commit, '--', TEACHING_LOCK, binary=True)
+    if not listing:
+        return {'holder': None, 'since': None, 'history': []}
+    need(listing.startswith((b'100644 blob ', b'100755 blob ')), f'{source} 必须是普通文件')
+    raw = git('show', f'{commit}:{TEACHING_LOCK}', binary=True)
+    return evidence.parse_teaching_lock(raw, source)
 
 
 def git_dir():
@@ -2160,8 +2173,9 @@ def cmd_log_status(a):
 
 
 def hold_authority(side):
-    lock = head_json('授课权.json', {})
-    need(token() and lock.get('holder') == side and lock.get('sessionHash') == sha_text(token()), '须持有当前授课权和匹配的本地会话令牌')
+    lock = teaching_lock_at()
+    need(side is not None and token() and lock['holder'] == side and lock.get('sessionHash') == sha_text(token()),
+         '须持有当前授课权和匹配的本地会话令牌')
 
 
 CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
@@ -7215,7 +7229,7 @@ def checked_installation():
             need(mode.st_uid==0 and not stat.S_ISLNK(mode.st_mode) and not mode.st_mode&0o022,'安装签名信任配置的属主或权限错误')
         evidence.verify_installation_signature(ROOT,proof,signers)
     else:
-        side=head_json('授课权.json',{}).get('holder') or 'GPT'
+        side=teaching_lock_at()['holder'] or 'GPT'
         grant=native_ok(side,'verify-installation',proof)
         need(grant.get('readbackVerified') is True and grant.get('independentInstallationReview') is True
              and grant.get('authorizedInstaller') and grant.get('boundPayloadSHA256')==evidence.digest(proof),
@@ -7239,14 +7253,18 @@ def backtrace_problems():
             files = git_paths('diff-tree', '--no-renames', '--no-commit-id', '--name-only', '-r', '-z', c)
         except GateError as exc:
             return probs + ['提交 %s 的历史路径无法核回：%s' % (c[:8], exc)]
-        rest = [f for f in files if f not in ('授课权.json', '持有端.json')]
-        if '授课权.json' in files:
+        rest = [f for f in files if f not in (TEACHING_LOCK, '持有端.json')]
+        if TEACHING_LOCK in files:
             parent=git('rev-parse',c+'^').strip()
-            previous=json.loads(git('show',parent+':授课权.json',binary=True))
-            current=json.loads(git('show',c+':授课权.json',binary=True))
+            try:
+                previous = teaching_lock_at(parent)
+                current = teaching_lock_at(c)
+            except (GateError, evidence.EvidenceError) as exc:
+                probs.append(f'提交 {c[:8]} 的授课权变更无法核回：{exc}')
+                continue
             if not evidence.lock_transition(previous,current):
                 probs.append('提交 %s 的授课权历史、身份、令牌或事件转换不符'%c[:8])
-        if '持有端.json' in files and (git('ls-tree',c,'--','持有端.json').strip() or '授课权.json' not in files):
+        if '持有端.json' in files and (git('ls-tree',c,'--','持有端.json').strip() or TEACHING_LOCK not in files):
             probs.append('提交 %s 的旧锁变化缺正常迁移'%c[:8])
         if not rest:
             continue
@@ -7257,7 +7275,12 @@ def backtrace_problems():
         added = new[len(old):]
         parent = git('rev-parse', c + '^').strip()
         if new[:len(old)] != old or len(added) != 1 or added[0].get('父提交') != parent:
-            if historical_confirmation(c, parent, rest):
+            try:
+                confirmed = historical_confirmation(c, parent, rest)
+            except (GateError, evidence.EvidenceError) as exc:
+                probs.append(f'提交 {c[:8]} 的历史补核无法核回：{exc}')
+                continue
+            if confirmed:
                 continue
             probs.append('提交 %s 改了 %s 等文件，却没有带相符的对账回执（绕开了保存对账）' % (c[:8], rest[0]))
             continue
@@ -7290,22 +7313,20 @@ def takeover_screenshot(row):
 
 def current_takeover_commit(side):
     hold_authority(side)
-    lock = head_json('授课权.json', {})
+    lock = teaching_lock_at()
     history = lock.get('history') or []
-    need(history and history[-1].get('event') == 'takeover' and history[-1].get('actor') == side,
+    need(isinstance(history, list) and history and isinstance(history[-1], dict)
+         and history[-1].get('event') == 'takeover' and history[-1].get('actor') == side,
          '当前授课权缺少接管记录')
     last_save = git('log', '-1', '--first-parent', '--format=%H', 'HEAD', '--',
                     rel(ADD / '对账回执.json')).strip()
-    changes = git('log', '--first-parent', '--format=%H', 'HEAD', '--', '授课权.json').split()
+    changes = git('log', '--first-parent', '--format=%H', 'HEAD', '--', TEACHING_LOCK).split()
     for commit in changes:
         lineage = git('rev-list', '--parents', '-n', '1', commit).split()
         if len(lineage) != 2:
             break
-        current_raw = revision_blob(commit, '授课权.json')
-        previous_raw = revision_blob(lineage[1], '授课权.json')
-        if current_raw is None or previous_raw is None:
-            break
-        current, previous = json.loads(current_raw), json.loads(previous_raw)
+        current = teaching_lock_at(commit)
+        previous = teaching_lock_at(lineage[1])
         if current.get('history') == previous.get('history'):
             continue  # 仅重写锁文件不能刷新旧接管。
         if current.get('history') != history or not evidence.lock_transition(previous, current):
@@ -7999,6 +8020,8 @@ def historical_confirmation(commit, parent, paths):
     row = matches[0]
     if row.get('parent') != parent or row.get('paths') != sorted(paths):
         return False
+    for revision in (parent, commit):
+        teaching_lock_at(revision)
     try:
         if row.get('kind') == 'quarantined':
             current = correction.read_anchor(ROOT, commit, row.get('anchor'))
@@ -8022,9 +8045,11 @@ def repair_commit(target):
     lineage = git('rev-list','--parents','-n','1',commit).split()
     need(len(lineage) == 2 and commit != base, '补核仅接受装入后的单父提交')
     parent = lineage[1]
+    for revision in (parent, commit):
+        teaching_lock_at(revision)
     paths = sorted(p for p in git_paths('diff','--no-renames','--name-only','-z',parent,commit)
-                   if p not in ('持有端.json','授课权.json'))
-    side = head_json('授课权.json',{}).get('holder')
+                   if p not in ('持有端.json', TEACHING_LOCK))
+    side = teaching_lock_at()['holder']
     hold_authority(side)
     rows = load_json(ADD/'补核回执.json', default={'items':[]})
     existing = [r for r in rows['items'] if r.get('commit')==commit]
@@ -8673,7 +8698,7 @@ def cmd_practice(a):
 
 def cmd_takeover(a):
     sess = current_session()
-    side = head_json('授课权.json',{}).get('holder')
+    side = teaching_lock_at()['holder']
     verify_capability(side)
     _, takeover = current_takeover_commit(side)
     shots = a.shots or []

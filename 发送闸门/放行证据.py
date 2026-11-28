@@ -265,10 +265,32 @@ def verify_installation_signature(root,proof,signers):
          '-c','gpg.ssh.allowedSignersFile='+str(ref.resolve()),'verify-commit',proof['commit'])
 
 
+def checked_lock_holder(lock, source):
+    require(isinstance(lock, dict), f'{source}：授课权必须是 JSON 对象')
+    require('holder' in lock, f'{source}：授课权缺少 holder 字段')
+    holder = lock['holder']
+    if holder is not None:
+        require(isinstance(holder, str), f'{source}：授课权 holder 类型错误')
+        require(holder in ('GPT', 'Claude'), f'{source}：授课权 holder 是未知端别')
+    return holder
+
+
+def parse_teaching_lock(raw, source):
+    try:
+        lock = json.loads(raw.decode('utf-8-sig'))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise EvidenceError(f'{source}：授课权不是有效 JSON：{exc}') from exc
+    checked_lock_holder(lock, source)
+    return lock
+
+
 def lock_transition(previous,current):
     import datetime
     import re
-    if not isinstance(previous,dict) or not isinstance(current,dict):
+    try:
+        holder = checked_lock_holder(previous, '父提交')
+        current_holder = checked_lock_holder(current, '子提交')
+    except EvidenceError:
         return False
     ph,ch=previous.get('history'),current.get('history')
     if not isinstance(ph,list) or not isinstance(ch,list) or len(ch)!=len(ph)+1 or ch[:-1]!=ph or not isinstance(ch[-1],dict):
@@ -283,9 +305,8 @@ def lock_transition(previous,current):
             return False
     except (KeyError,TypeError,ValueError):
         return False
-    holder=previous.get('holder')
     if kind=='release':
-        if holder!=actor or any(current.get(k) is not None for k in ('holder','since','sessionHash')):
+        if holder!=actor or current_holder is not None or any(current.get(k) is not None for k in ('since','sessionHash')):
             return False
         fields={'holder','history','since'}
         if set(current)==fields | {'releasedBy','releasedAt'}:
@@ -296,5 +317,5 @@ def lock_transition(previous,current):
         return False
     if kind=='takeover' and not (isinstance(last.get('reason'),str) and last['reason'].strip()):
         return False
-    return (set(current)=={'holder','history','since','sessionHash'} and current.get('holder')==actor and current.get('since')==at
+    return (set(current)=={'holder','history','since','sessionHash'} and current_holder==actor and current.get('since')==at
             and bool(re.fullmatch('[0-9a-f]{64}',str(current.get('sessionHash','')))) and current.get('sessionHash')!=previous.get('sessionHash'))

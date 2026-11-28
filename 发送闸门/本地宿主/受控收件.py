@@ -534,12 +534,16 @@ class Service:
             try:
                 git(self.witness, 'fetch', '--quiet', 'origin')
                 git(self.witness, 'merge-base', '--is-ancestor', commit, 'refs/remotes/origin/main')
-                current = json.loads(git(self.witness, 'show', commit + ':授课权.json'))
-                previous = json.loads(git(self.witness, 'show', commit + '^:授课权.json'))
+                parent = git(self.witness, 'rev-parse', commit + '^')
+                current = self.e.parse_teaching_lock(git(self.witness, 'show', commit + ':授课权.json', bytes_out=True),
+                                                     f'提交 {commit[:8]} 的授课权.json')
+                previous = self.e.parse_teaching_lock(git(self.witness, 'show', parent + ':授课权.json', bytes_out=True),
+                                                      f'提交 {parent[:8]} 的授课权.json')
             except subprocess.CalledProcessError as exc:
                 raise ValueError('私有远端查不到本次接管提交或其父像') from exc
+            need(self.e.lock_transition(previous, current), '接管与当前段原授课权交割记录不同')
             event = current['history'][-1]
-            need(self.e.lock_transition(previous, current) and event['event'] == 'takeover'
+            need(event['event'] == 'takeover'
                  and event['actor'] == self.side and event['reason'] == source['original']
                  and datetime.fromisoformat(event['at']) >= began, '接管与当前段原授课权交割记录不同')
             if operation == 'resolve-stop-event':
