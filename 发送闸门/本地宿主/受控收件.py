@@ -44,6 +44,35 @@ def connection(db,read_only=False):
     return sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) if read_only else sqlite3.connect(db)
 
 
+def read_received_receipt(raw, key):
+    message = f'受控收件回执格式不符：{key}'
+    need(type(raw) is bytes, message)
+    try:
+        receipt = json.loads(raw)
+        canonical = encoded(receipt)
+    except (ValueError, RecursionError) as exc:
+        raise ValueError(message) from exc
+    need(isinstance(receipt, dict) and raw == canonical, message)
+    return receipt
+
+
+def verify_received_presentation(key, receipt, payload_sha, attachments):
+    mid = receipt.get('messageId')
+    need(type(mid) in (int, str) and mid, f'受控收件号无效：{key}')
+    need(receipt.get('payloadSHA256') == payload_sha, f'受控收件回执与原信封散列不同：{key}')
+    need(receipt.get('delivered') is True and receipt.get('noUnapprovedEvents') is True,
+         f'受控收件回执未确认合规投递：{key}')
+    need(receipt.get('displayedAttachments') == attachments,
+         f'受控收件回执与原信封的有序附件不同：{key}')
+
+
+def verify_received_media(con, key, attachments):
+    expected_media = [(i,item['sha256']) for i,item in enumerate(attachments)]
+    stored_media = con.execute('SELECT indexInMessage,content FROM media WHERE key=? ORDER BY indexInMessage',(key,))
+    need([(i,sha(content)) for i,content in stored_media] == expected_media,
+         f'受控收件中实际附件数量、顺序或字节与信封不同：{key}')
+
+
 def received_range(con, day, first, proofs, recovered=()):
     """一份演练只运行一天。旧段可在源库，当前段按收件事务插入顺序整段核回。"""
     need(type(first) is int and 0 <= first < len(proofs), '受控收件核回缺有效开课段')
@@ -56,8 +85,7 @@ def received_range(con, day, first, proofs, recovered=()):
         match = re.fullmatch(r'release:([1-9][0-9]*):([1-9][0-9]*)', key)
         need(match, '受控收件库有无法归属的投递行')
         row_day, number = map(int, match.groups())
-        original = json.loads(receipt) if receipt else {}
-        need(isinstance(original,dict), f'受控收件回执格式不符：{key}')
+        original = read_received_receipt(receipt, key) if receipt is not None else {}
         mid = original.get('messageId')
         if mid is not None:
             need(type(mid) in (int,str) and mid, f'受控收件号无效：{key}')
@@ -88,10 +116,9 @@ def received_range(con, day, first, proofs, recovered=()):
                  f'接管核回时间早于实际入库：{key}')
         else:
             need(original == proof, f'原放行的收件回执不同：{key}')
-        expected_media = [(i,item['sha256']) for i,item in enumerate(json.loads(wire)['attachments'])]
-        stored_media = con.execute('SELECT indexInMessage,content FROM media WHERE key=? ORDER BY indexInMessage',(key,))
-        need([(i,sha(content)) for i,content in stored_media] == expected_media,
-             f'受控收件中实际附件数量、顺序或字节与信封不同：{key}')
+        attachments = json.loads(wire)['attachments']
+        verify_received_presentation(key, original, proof['payloadSHA256'], attachments)
+        verify_received_media(con, key, attachments)
         selected.append((number, at, original, identity))
     need(next_number == len(proofs)+1,
          f'受控收件比本段放行少：应有 {len(proofs)-first} 条，实有 {next_number-first-1} 条')
@@ -474,12 +501,24 @@ class Service:
         return receipt
 
     def lookup(self,p):
-        with closing(connection(self.db,True)) as con:
-            row=con.execute('SELECT identity,receipt FROM delivery WHERE key=?',(p['key'],)).fetchone()
-        if row is None or row[1] is None:
-            return dict(verified=True,readOnly=True,status='unknown')
-        need(json.loads(row[0])==p,'查回请求不等于原持久授权身份')
-        return dict(verified=True,readOnly=True,status='delivered',identity=json.loads(row[0]),receipt=json.loads(row[1]))
+        key = p['key']
+        with closing(connection(self.db,True)) as con, con:
+            # 入库行与附件同事务写入，呈现回执随后写入。查回用同一读快照。
+            con.execute('BEGIN')
+            row = con.execute('SELECT identity,wire,receipt FROM delivery WHERE key=?',(key,)).fetchone()
+            if row is None:
+                return dict(verified=True,readOnly=True,status='unknown')
+            identity_bytes, wire, receipt = row
+            identity = json.loads(identity_bytes)
+            need(identity == p,'查回请求不等于原持久授权身份')
+            need(sha(wire) == identity['payloadSHA256'],f'受控收件信封字节与原持久授权不同：{key}')
+            attachments = json.loads(wire)['attachments']
+            verify_received_media(con, key, attachments)
+            if receipt is None:
+                return dict(verified=True,readOnly=True,status='unknown')
+            receipt = read_received_receipt(receipt, key)
+            verify_received_presentation(key, receipt, identity['payloadSHA256'], attachments)
+            return dict(verified=True,readOnly=True,status='delivered',identity=identity,receipt=receipt)
 
     def find_student(self,p):
         with closing(connection(self.db,True)) as con:
