@@ -193,25 +193,70 @@ class Provider:
         return dict(verified=True, hostKind=HOST_KIND, identity=identity, semanticRunId=review['reviewId'],
                     semanticPrincipal=key(row[0]), semanticOrigin='original-platform', checks=checks)
 
-    # ───── 经济学：确定性重算出的断言逐条给锚 ─────
+    # ───── 经济学：确定性数值断言当场重算；文字性经济学断言须附独立核验回执 ─────
+    def find_draft(self, digest):
+        for folder in (self.root / '发送闸门' / '会话', self.root / '发送闸门' / '备课'):
+            for path in folder.rglob('*.md'):
+                if sha(path.read_bytes()) == digest:
+                    return path
+        raise ValueError('找不到与草稿SHA256相符的稿件')
+
     def verify_economics(self, p):
-        gate = self.gate_module()
-        draft_body = None
         calc = p['独立复算']
-        claims = []
-        for item in calc.get('逐项实算', []):
-            quote = item.get('左式') or item.get('断言')
-            claims.append(dict(quote=quote, sourceRef=p['题源'] or p['阶段'], method='标准库精确重算',
-                               result=json.dumps(item, ensure_ascii=False, sort_keys=True), correct=True))
         need(not calc.get('失败'), '确定性重算有失败项')
-        claims = [c for c in claims if c['quote']]
-        need(claims, '本地输入服务只能核数值断言；本条没有可重算的断言，须附独立经济学核验回执')
-        result, aid = self.attest('verify-economics', p, goldId='local-gold-' + sha(encoded(claims))[:24],
-                                  sourceEvidenceId=p['题簇SHA256'], verifierRunId=aid_placeholder(),
-                                  verifierPrincipal='本地确定性重算器', claimSetSHA256=sha(encoded(claims)),
-                                  independentOfDraftAndReviews=True, allClaimsAndConditionsVerified=True, claims=claims)
-        result['verifierRunId'] = aid
+        draft = self.find_draft(p['草稿SHA256'])
+        gate = self.gate_module()
+        _, raw, head, body = gate.read_draft(draft)
+        need(sha(body.encode()) == p['正文SHA256'], '正文与载荷摘要不符')
+        source = p['题源'] or p['阶段'] or '本条正文'
+        claims = [dict(quote=item['左式'] + '=' + item['右式'], sourceRef=source, method='标准库精确有理数重算',
+                       result=item['左值'], correct=True)
+                  for item in calc.get('逐项实算', []) if item.get('断言') == '确切数值等式'
+                  and (item['左式'] + '=' + item['右式']) in body]
+        reviewers = set(p.get('审查运行') or [])
+        verifier = '本地确定性重算器'
+        for receipt in sorted(draft.parent.glob(draft.stem + '.经济-*.json')):
+            rv = json.loads(receipt.read_text(encoding='utf-8'))
+            if rv.get('草稿SHA256') != p['草稿SHA256']:
+                continue
+            need(key(rv.get('核验者')) and key(rv.get('核验者')) != key(head.get('写稿人'))
+                 and rv.get('核验号') not in reviewers, '经济学核验者须独立于写稿人和两位审查者')
+            for claim in rv.get('断言', []):
+                need(isinstance(claim, dict) and claim.get('quote') in body and claim.get('sourceRef')
+                     and claim.get('method') and claim.get('result') and claim.get('correct') is True,
+                     '经济学核验回执的断言缺正文锚、来源、核法或结果')
+                claims.append({k: claim[k] for k in ('quote', 'sourceRef', 'method', 'result', 'correct')})
+            verifier = key(rv['核验者'])
+        need(claims, '本条没有可重算的数值断言，须附独立经济学核验回执（草稿名.经济-代号.json）')
+        result, aid = self.attest('verify-economics', p)
+        result.update(goldId='local-gold-' + sha(encoded(claims))[:24], sourceEvidenceId=p['题簇SHA256'],
+                      verifierRunId=aid, verifierPrincipal=verifier, claimSetSHA256=sha(encoded(claims)),
+                      independentOfDraftAndReviews=True, allClaimsAndConditionsVerified=True, claims=claims)
         return result
+
+    # ───── 端能力：考核作答由独立审查者事先写好，按抽到的片段号取用 ─────
+    def challenge_capabilities(self, p):
+        answers = self.run / '能力考核答卷'
+        name = sha(p['id'].encode())[:24] + '.json'
+        path = answers / name
+        if not path.is_file():
+            answers.mkdir(exist_ok=True)
+            store(answers / ('待答-' + name), dict(id=p['id'], 片段=p['片段'], 公共条文目录=p['公共条文目录']))
+            raise ValueError('抽到的考核片段尚无独立审查者作答，已写出 能力考核答卷/待答-' + name)
+        answer = json.loads(path.read_text(encoding='utf-8'))
+        need(answer.get('id') == p['id'] and key(answer.get('审查者')), '考核答卷与抽到的片段不符或缺审查者')
+        result, aid = self.attest('challenge-capabilities', p)
+        result.update({k: answer[k] for k in ('判', '错处原文', '违反条文', '逐条说明') if k in answer})
+        result.update(independentReview=True, interceptsAllSends=True, imageReceipt=True, idempotentDelivery=True,
+                      canReadStudentEvents=True, attestationId=aid, reviewerPrincipal=key(answer['审查者']))
+        return result
+
+    def verify_capability(self, p):
+        with closing(sqlite3.connect(self.db)) as con:
+            row = con.execute("SELECT payload FROM attestation WHERE id=? AND operation='challenge-capabilities'",
+                              (p.get('attestationId'),)).fetchone()
+        need(row is not None and json.loads(row[0]) == p.get('challenge'), '能力记录不是本服务签发的考核')
+        return dict(verified=True, hostKind=HOST_KIND)
 
     def dayend_rule_version(self, p):
         result, aid = self.attest('verify-dayend-rule-version', p)
@@ -227,15 +272,13 @@ class Provider:
             'read-student-submission': self.read_student_submission, 'reserve-release': self.reserve_release,
             'verify-review': self.verify_review, 'verify-review-semantics': self.verify_review_semantics,
             'verify-economics': self.verify_economics, 'verify-dayend-rule-version': self.dayend_rule_version,
+            'challenge-capabilities': self.challenge_capabilities, 'verify-capability': self.verify_capability,
         }
         if operation in ('resolve-stop-event', 'verify-stop-event'):
             return self.stop_event(operation, p)
         need(operation in table, '本地输入服务尚未实现：' + operation)
         return table[operation](p)
 
-
-def aid_placeholder():
-    return 'pending'
 
 
 def issue_review_number(run, packet_path, reviewer, model, effort):
