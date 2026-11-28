@@ -345,11 +345,11 @@ def retry_save(args, pending):
     if head == args.base:
         demand(remote == head, '远端已另有提交，保留本地保存现场。')
         demand(mine(lock_at(head), args.actor) and git('write-tree') == record['tree']
-               and not git('diff', '--name-only') and not git('ls-files', '--others', '--exclude-standard'),
+               and not git('diff', '--no-renames', '--name-only') and not git('ls-files', '--others', '--exclude-standard'),
                '暂存或工作副本与已核保存现场不符。')
         check()
         demand(git('rev-parse', 'HEAD') == head and git('write-tree') == record['tree']
-               and not git('diff', '--name-only'), '重验期间保存现场变化。')
+               and not git('diff', '--no-renames', '--name-only'), '重验期间保存现场变化。')
         git('commit', '--cleanup=verbatim', '-m', record['commitMessage'])
     publish_save(record, pending, remote)
     return True
@@ -428,7 +428,7 @@ def dispatch(args):
         return
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
     demand(remote_head() == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
-    demand(not git('diff', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
+    demand(not git('diff', '--no-renames', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
     lock = lock_at(args.base)
     demand(mine(lock, args.actor),
            f'授课权不在本会话（当前：{lock.get("holder")}）；先 start --actor 领取，不能替另一端写入。')
@@ -444,7 +444,7 @@ def commit_save(args, lock, files):
     changed = changed_paths()
     demand(changed <= files, '核验期间发现未列入的变更。')
     def snapshot():
-        return (git('status', '--porcelain', '-z'), {
+        return (git('status', '--porcelain', '--no-renames', '-z'), {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
             if (ROOT / name).is_file() else None for name in files})
     before = snapshot()
@@ -463,9 +463,9 @@ def commit_save(args, lock, files):
                             releasedBy=args.actor, releasedAt=at))
         stage = sorted(files | ({LOCK} if args.release else set()))
         git('--literal-pathspecs', 'add', '--', *stage)
-        demand(snapshot()[1] == before[1] and not git('diff', '--name-only'),
+        demand(snapshot()[1] == before[1] and not git('diff', '--no-renames', '--name-only'),
                '暂存期间文件发生变化；人工核对后重新核验。')
-        demand(set(filter(None, git('diff', '--cached', '--name-only', '-z').split('\0'))) == set(planned),
+        demand(set(filter(None, git('diff', '--no-renames', '--cached', '--name-only', '-z').split('\0'))) == set(planned),
                '暂存文件集合变化；先人工核对。')
         message = args.message + '\n\nTeaching-Client: ' + args.actor
         commit_message = subprocess.run(['git', 'stripspace'], cwd=ROOT, input=message, text=True,
