@@ -668,22 +668,43 @@ class Service:
 
 
 def serve(run,checkout,bare,a):
+    from contextlib import ExitStack
+    from tempfile import TemporaryDirectory
+
     side=a.端
     if a.输入服务:
         p=a.输入服务.resolve()
         need(p.is_relative_to(run) and a.输入进程,'输入服务必须在同一状态目录')
     else:
         p=None
-    receiver=Service(run,checkout,bare,side,p,a.输入进程)
-    folder=Path(a.端点目录) if getattr(a,'端点目录',None) else run/'ipc'/'client'
-    folder.mkdir(parents=True,exist_ok=True,mode=0o700)
-    folder.parent.chmod(0o700)
+    if a.command=='服务-正式':
+        from 启动 import NATIVE, directory
+        folder=Path(a.端点目录)
+        need(folder==NATIVE,'正式收件端须使用本宿主的原生端点目录')
+        directory(folder.parent)
+        folder.mkdir(exist_ok=True,mode=0o755)
+        directory(folder)
+    else:
+        ipc=run/'ipc'
+        ipc.mkdir(exist_ok=True,mode=0o700)
+        st=ipc.lstat()
+        need(stat.S_ISDIR(st.st_mode) and st.st_uid==os.geteuid(),'隔离 IPC 须是本次演练的目录')
+        ipc.chmod(0o700)
+        folder=ipc/'client'
+        folder.mkdir(exist_ok=True,mode=0o700)
+        st=folder.lstat()
+        need(stat.S_ISDIR(st.st_mode) and st.st_uid==os.geteuid() and not (st.st_mode & 0o077),
+             '隔离收件端点目录须由本次演练独占')
     path=folder/(side+'.sock')
-    need(not path.exists(),'仍有同端地址，先核实既往收件进程')
+    need(not os.path.lexists(path),'仍有同端地址，先核实既往收件进程')
+    receiver=Service(run,checkout,bare,side,p,a.输入进程)
     audit=run/'收件操作.jsonl'
     class Request(socketserver.StreamRequestHandler):
         def handle(self):
-            q=json.loads(self.rfile.readline(2**20))
+            line=self.rfile.readline(2**20)
+            if not line:
+                return
+            q=json.loads(line)
             operation=q.get('operation')
             try:
                 need(q.get('version')==1 and q.get('side')==side and isinstance(q.get('payload'),dict),'收件端输入版本、端别或结构不符')
@@ -702,20 +723,71 @@ def serve(run,checkout,bare,a):
                 os.fsync(f.fileno())
             self.wfile.write(encoded(dict(ok=ok,operation=operation,side=side,nonce=q.get('nonce'),
                                           requestSHA256=sha(encoded(q)),result=result))+b'\n')
-    with socketserver.UnixStreamServer(str(path),Request) as server:
-        path.chmod(0o600)
-        config=run/'受控进程.json'
-        store(config,dict(pid=os.getpid(),side=side,http=receiver.origin,hasIndependentInputService=p is not None))
-        print(str(config),flush=True)
-        def stop_service(*_):
+    def remove_owned(path, owned):
+        if owned is not None:
+            try:
+                if os.path.samestat(owned,path.lstat()):
+                    path.unlink()
+            except FileNotFoundError:
+                pass
+
+    initializing,stopping=True,False
+    def stop_service(*_):
+        nonlocal stopping
+        # 先记住停止请求，等本次创建的文件都已取得身份再退出。
+        stopping=True
+        if not initializing:
             raise SystemExit(0)
-        signal.signal(signal.SIGTERM,stop_service)
+
+    config=run/'受控进程.json'
+    previous={}
+    try:
+        for signum in (signal.SIGTERM,signal.SIGINT):
+            previous[signum]=signal.signal(signum,stop_service)
+        with ExitStack() as resources:
+            socket_stage=resources.enter_context(TemporaryDirectory(prefix='.收件-',dir=folder))
+            config_stage=resources.enter_context(TemporaryDirectory(prefix='.收件-',dir=run))
+            staged_socket=Path(socket_stage)/path.name
+            staged_config=Path(config_stage)/config.name
+            # 用目录 fd 缩短 bind 地址，避免临时目录名占用 AF_UNIX 路径长度。
+            fd=os.open(socket_stage,os.O_DIRECTORY|os.O_NOFOLLOW)
+            resources.callback(os.close,fd)
+            address=f'/proc/self/fd/{fd}/{path.name}'
+            server=resources.enter_context(socketserver.UnixStreamServer(address,Request,bind_and_activate=False))
+            bound=config_file=None
+            try:
+                server.server_bind()
+                bound=staged_socket.lstat()
+                if stopping:
+                    raise SystemExit(0)
+                staged_socket.chmod(0o600)
+                server.server_activate()
+                # 私有路径保留到退出，使最终路径被替换时原 inode 不会被复用。
+                os.link(staged_socket,path)
+                server.server_address=str(path)
+                store(staged_config,dict(pid=os.getpid(),side=side,http=receiver.origin,
+                                         hasIndependentInputService=p is not None))
+                config_file=staged_config.lstat()
+                os.link(staged_config,config)
+                need(os.path.samestat(bound,path.lstat()),'收件套接字在启动期间已被替换')
+                need(os.path.samestat(config_file,config.lstat()),'受控进程.json 在启动期间已被替换')
+                initializing=False
+                if stopping:
+                    raise SystemExit(0)
+                print(str(config),flush=True)
+                server.serve_forever()
+            finally:
+                initializing=True
+                try:
+                    remove_owned(config,config_file)
+                finally:
+                    remove_owned(path,bound)
+    finally:
         try:
-            server.serve_forever()
-        finally:
-            config.unlink(missing_ok=True)
-            path.unlink(missing_ok=True)
             receiver.http.shutdown()
+        finally:
+            for signum,handler in previous.items():
+                signal.signal(signum,handler)
 
 
 def main():

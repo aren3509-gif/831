@@ -317,7 +317,10 @@ def serve(run, side, root=None):
 
     class Request(socketserver.StreamRequestHandler):
         def handle(self):
-            q = json.loads(self.rfile.readline(2 ** 20))
+            line = self.rfile.readline(2 ** 20)
+            if not line:
+                return
+            q = json.loads(line)
             operation = q.get('operation')
             try:
                 need(q.get('version') == 1 and q.get('side') == side and isinstance(q.get('payload'), dict),

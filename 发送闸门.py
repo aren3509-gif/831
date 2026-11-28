@@ -6713,6 +6713,16 @@ def cmd_environment(a):
                                 capture_output=True, text=True)
     check('留白图准入、四宽收件与下一条读回', image_test.returncode == 0,
           image_test.stderr.strip()[-600:] if image_test.returncode else '')
+    for side in ('GPT', 'Claude'):
+        host = subprocess.run([sys.executable, '-B', str(G / '本地宿主/启动.py'), '状态', '--端', side],
+                              capture_output=True, text=True)
+        name = '本地宿主（' + side + '）'
+        detail = (host.stdout.strip() or host.stderr.strip())[-600:]
+        if host.returncode == 1 and detail.startswith('未运行：' + side + '（'):
+            rows.append('· ' + name + '：' + detail)
+        else:
+            check(name, host.returncode == 0 and detail.startswith('运行中：' + side + '（'),
+                  detail or '宿主状态命令没有输出')
     print('\n'.join(rows))
     print('环境自检通过' if not bad else '环境自检未通过：' + '、'.join(bad))
     return 0 if not bad else 1
