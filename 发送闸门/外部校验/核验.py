@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""831 外部核验（在用户持有的校验仓库里由 GitHub Actions 运行，授课会话改不了本程序）。
+"""831 外部核验（由 GitHub Actions 在 GitHub 服务器上运行；授课会话经代理不能触发、改写或伪造运行结果）。
 
 逐项重核 831 仓库最新保存：受保护文件字节、放行日志只追加与编号、放行时间与 GitHub 服务器推送时间、
-会话放行与日志一致、审查与冷读回执齐全且身份分离、闸门程序改动。结果写入 核验结果/<提交>.json。
+会话放行与日志一致、审查与冷读回执齐全且身份分离、闸门程序改动。结果写入 核验结果/<提交>.json，
+有问题时以非零退出，使检查结论为 failure。
 只用标准库；对目标仓库只读。
 """
 import argparse
@@ -132,8 +133,7 @@ def check_reviews(root, rev, record):
     return problems
 
 
-def verify(root, repo, config, last):
-    rev = git(root, 'rev-parse', 'origin/main').strip()
+def verify(root, repo, config, last, rev):
     result = dict(目标提交=rev, 核验时间=datetime.now(timezone.utc).isoformat(), 运行=os.environ.get('RUN_ID'),
                   检查={}, 问题=[], 待另一端复核=[])
     # 1 受保护字节
@@ -184,9 +184,10 @@ def verify(root, repo, config, last):
         for record in saved:
             result['问题'] += [f'第{day}天第{record.get("M")}条：' + p for p in check_reviews(root, rev, record)]
     # 6 闸门程序改动
-    if last and last.get('目标提交'):
-        changed = [f for f in GATE_FILES if show(root, last['目标提交'], f) != show(root, rev, f)]
-        result['待另一端复核'] = changed
+    base = config.get('已复核程序提交')
+    if base:
+        result['待另一端复核'] = [f for f in GATE_FILES + ('发送闸门/外部校验/核验.py', '.github/workflows/verify-831.yml')
+                              if show(root, base, f) != show(root, rev, f)]
     result['通过'] = not result['问题']
     return result
 
@@ -195,21 +196,20 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--目标', required=True); p.add_argument('--结果目录', required=True)
     p.add_argument('--配置', required=True); p.add_argument('--仓库', required=True)
+    p.add_argument('--提交', default='origin/main')
     a = p.parse_args()
     out = Path(a.结果目录)
     out.mkdir(parents=True, exist_ok=True)
     config = json.loads(Path(a.配置).read_text(encoding='utf-8'))
     latest = out / '最新.json'
     last = json.loads(latest.read_text(encoding='utf-8')) if latest.is_file() else None
-    result = verify(Path(a.目标), a.仓库, config, last)
-    if last and last.get('目标提交') == result['目标提交'] and last.get('日志头') == result['日志头']:
-        print('没有新提交')
-        return 0
+    rev = git(Path(a.目标), 'rev-parse', a.提交).strip()
+    result = verify(Path(a.目标), a.仓库, config, last, rev)
     text = json.dumps(result, ensure_ascii=False, indent=1) + '\n'
     (out / (result['目标提交'] + '.json')).write_text(text, encoding='utf-8')
     latest.write_text(text, encoding='utf-8')
-    print(json.dumps({'通过': result['通过'], '问题数': len(result['问题'])}, ensure_ascii=False))
-    return 0
+    print(json.dumps({'通过': result['通过'], '问题': result['问题'], '待另一端复核': result['待另一端复核']}, ensure_ascii=False, indent=1))
+    return 0 if result['通过'] else 1
 
 
 if __name__ == '__main__':

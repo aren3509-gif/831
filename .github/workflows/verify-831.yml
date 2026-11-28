@@ -1,0 +1,33 @@
+name: 核验831
+
+# 第二层核验：在 GitHub 服务器上重核每次推送。授课会话经代理不能触发、改写或伪造 Actions 运行与检查结论；
+# 闸门只认 app 为 github-actions、名称为“核验831”、结论 success 的检查运行，且本文件与核验程序的
+# 版本须等于闸门里固定的指纹（改动会被列入“待另一端复核”）。
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  核验831:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 取全部分支（含放行日志）
+        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: 逐项重核
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: python3 -I 发送闸门/外部校验/核验.py --目标 . --提交 "${{ github.sha }}" --结果目录 核验结果 --配置 发送闸门/外部校验/核验配置.json --仓库 "${{ github.repository }}"
+      - name: 留存核验结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 核验结果-${{ github.sha }}
+          path: 核验结果/
