@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""返工试装：在仓库外新克隆里按序 apply 返工补丁 → rebind → 备课 N → 为改动过的稿生成冷读包。
+"""返工试装：在仓库外新克隆里按序 apply 返工补丁 → rebind → 备课 N → 生成冷读包。
 
 用法（在仓库根运行）：
   python3 -B 交接/Claude施工/工具/返工试装.py --天 1 --出 /tmp/返工试装 交接/Claude施工/返工/A1/patch.json [更多 patch.json …]
+默认对改动稿出包；可重复指定 --阶段 阶段ID，为指定阶段所有需冷读的稿出包，包括未改动的稿。
 输出：/tmp/返工试装/检出（已试装的克隆）、/tmp/返工试装/冷读包/<稿名>.冷读包.json、/tmp/返工试装/改动稿.json。
 真实检出不动；克隆里的改动不提交。
 """
 import argparse
 import json
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -23,10 +25,27 @@ def run(cwd, *args):
     return out.stdout
 
 
+def drafts_for_stages(clone, folder, stages):
+    gate = runpy.run_path(str(clone / '发送闸门.py'))
+    found = set()
+    selected = []
+    for path in sorted((clone / folder).glob('*.md')):
+        _, _, header, _ = gate['read_draft'](path.absolute())
+        stage = header.get('阶段')
+        if stage in stages:
+            found.add(stage)
+            if header.get('类型') in gate['cold'].COLD_TYPES:
+                selected.append(path.relative_to(clone).as_posix())
+    if missing := stages - found:
+        raise SystemExit('备课稿中没有指定阶段：' + '、'.join(sorted(missing)))
+    return selected
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--天', type=int, required=True)
     p.add_argument('--出', required=True)
+    p.add_argument('--阶段', action='append', help='可重复，按阶段为所有需冷读的稿出包')
     p.add_argument('patches', nargs='+')
     a = p.parse_args()
     root = Path.cwd()
@@ -46,16 +65,20 @@ def main():
         print(run(clone, sys.executable, '-I', '-B', R12, 'apply', str(copy)).strip()[-300:])
     run(clone, sys.executable, '-I', '-B', R12, 'rebind')
     print(run(clone, sys.executable, '-B', '发送闸门.py', '备课', str(a.天)).strip()[-200:])
+    folder = '发送闸门/备课/第%02d天' % a.天
     changed = [line[3:].strip().strip('"') for line in run(clone, 'git', '-c', 'core.quotepath=false', 'status', '--porcelain',
-                                                            '--', '发送闸门/备课/第%02d天' % a.天).splitlines()]
+                                                            '--', folder).splitlines()]
     drafts = sorted(c for c in changed if c.endswith('.md'))
+    packet_drafts = drafts_for_stages(clone, folder, set(a.阶段)) if a.阶段 else drafts
     (out / '冷读包').mkdir()
     made = []
-    for d in drafts:
+    for d in packet_drafts:
         r = subprocess.run([sys.executable, '-B', '发送闸门.py', '冷读包', d], cwd=clone, capture_output=True, text=True)
         if r.returncode == 0:
             (out / '冷读包' / (Path(d).stem + '.冷读包.json')).write_text(r.stdout, encoding='utf-8')
             made.append(Path(d).stem)
+        elif a.阶段:
+            raise SystemExit('生成冷读包失败：' + d + '\n' + r.stdout[-2000:] + r.stderr[-2000:])
     (out / '改动稿.json').write_text(json.dumps(dict(改动稿=drafts, 冷读包=made), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(dict(改动稿=drafts, 冷读包=made), ensure_ascii=False))
 
