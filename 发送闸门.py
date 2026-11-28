@@ -1279,6 +1279,28 @@ def printable(body, day, m):
     return body + '\n\n✅ 第%d天·第%d条' % (day, m)
 
 
+def print_delivery(body, day, m):
+    """打印放行原文，并附 Claude 端发送顺序（数学二教训 J1/J5）：文字段用 SendUserMessage 逐字照贴，
+    〔发图〕处用 SendUserFile 发所列文件（宽图为留白副本）；GPT 端照原文整条发送。"""
+    text = printable(body, day, m)
+    print(text)
+    manifest = attachment_manifest(body)
+    if not manifest:
+        return
+    print('\n——— Claude 端发送顺序（文字逐字照贴，图按位置发，不加任何别的话）———')
+    pos = 0
+    for k, item in enumerate(manifest, 1):
+        chunk = body[pos:item['start']].strip('\n')
+        if chunk.strip():
+            print('〔文字段〕\n' + chunk + '\n〔以上一段文字〕')
+        print('〔发图〕' + item['path'])
+        pos = item['end']
+    tail = text[pos:].strip('\n')
+    if tail.strip():
+        print('〔文字段〕\n' + tail + '\n〔以上一段文字〕')
+    print('——— 发送结束 ———')
+
+
 def attachment_manifest(body):
     result = []
     for image in IMAGE.finditer(body):
@@ -3030,7 +3052,7 @@ def cmd_check(a):
         need(not issues and ident in checked,'；'.join(issues) or '核答前须收齐同一冻结版本的原件并核清全部输出')
     continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
     m, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields, **continuation)
-    print(printable(body, sess['day'], m))
+    print_delivery(body, sess['day'], m)
     return 0
 
 
@@ -3172,7 +3194,7 @@ def cmd_take(a):
     continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
     mm, _ = do_release(sess, it['类型'], it['阶段'], body, it['草稿'], it['草稿SHA256'], h.get('来源', ''), it['审查'], R,
                        extra_fields, **continuation)
-    print(printable(body, day, mm))
+    print_delivery(body, day, mm)
     return 0
 
 
@@ -5250,7 +5272,8 @@ def cold_packet_for(p, raw, body, head):
                 earlier.append(read_draft(q)[3])
     seen = '\n'.join(earlier)
     learned = [term for term in rules().get('术语表', []) if term in seen]
-    return cold.packet(p, head, body, sha_text(raw), learned, words)
+    before = earlier[-1] if earlier and p.parent.name.startswith('第') else ''
+    return cold.packet(p, head, body, sha_text(raw), learned, words, before)
 
 
 def cold_read_check(p, raw, body, head, good):
@@ -6543,7 +6566,7 @@ def cmd_open(a):
     p.write_bytes(raw.encode())
     m, _ = do_release(s, '接手报告', '', body, rel(p), sha_text(raw), '原简报', [], R, dict(宿主开课事件=event))
     gate_file.unlink()
-    print(printable(body, day, m))
+    print_delivery(body, day, m)
     return 0
 
 

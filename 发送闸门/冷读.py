@@ -13,7 +13,7 @@ MIN_LINES = 3
 PUNCT = re.compile(r'[\s，。、；：！？,.;:!?（）()【】\[\]“”"‘’\'《》<>—\-…·]+')
 
 ANSWER_REQUIREMENT = (
-    '你只拿到这份冷读包，不读任何规则文件。按“学生已学”和“学生原话”设想学生此刻的知识，'
+    '你只拿到这份冷读包，不读任何规则文件。按“学生已学”、“学生刚读过的上一条”和“学生原话”设想学生此刻的知识，'
     '从头逐句读正文：每读一句写下学生此时在做什么、能否看懂、卡在哪个没学过或没交代的词。'
     '对照“学生原话”逐条判断学生说过的问题会不会再出现。'
     '把会让学生看不懂或再犯原问题的地方列进“必须改”，可改可不改的列进“可改”。'
@@ -59,8 +59,9 @@ def prior_readers(draft, header, sha):
     return readers
 
 
-def packet(draft, header, body, sha, terms, student_words):
+def packet(draft, header, body, sha, terms, student_words, before=''):
     return {
+        '学生刚读过的上一条': before,
         '草稿': str(draft.name), '草稿SHA256': sha, '类型': header.get('类型', ''),
         '天': header.get('天', ''), '阶段': header.get('阶段', ''), '正文': body,
         '学生已学': sorted(terms), '学生原话': list(student_words),
