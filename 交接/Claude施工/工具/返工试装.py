@@ -38,8 +38,12 @@ def main():
     branch = run(root, 'git', 'rev-parse', '--abbrev-ref', 'HEAD').strip()
     run(out, 'git', 'clone', '-q', '--no-local', str(root), str(clone))
     run(clone, 'git', 'checkout', '-q', branch)
-    for patch in a.patches:
-        print(run(clone, sys.executable, '-I', '-B', R12, 'apply', str((root / patch).resolve())).strip()[-300:])
+    staged = out / '补丁'
+    staged.mkdir()
+    for k, patch in enumerate(a.patches):
+        copy = staged / ('%02d-' % k + Path(patch).parent.name + '.json')
+        shutil.copyfile(root / patch, copy)   # apply 会在补丁旁写 pairs 文件，不能写进真实检出
+        print(run(clone, sys.executable, '-I', '-B', R12, 'apply', str(copy)).strip()[-300:])
     run(clone, sys.executable, '-I', '-B', R12, 'rebind')
     print(run(clone, sys.executable, '-B', '发送闸门.py', '备课', str(a.天)).strip()[-200:])
     changed = [line[3:].strip().strip('"') for line in run(clone, 'git', '-c', 'core.quotepath=false', 'status', '--porcelain',
