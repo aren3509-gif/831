@@ -1303,14 +1303,16 @@ def print_delivery(body, day, m):
 
 def attachment_manifest(body):
     result = []
+    generated = {}
     for image in IMAGE.finditer(body):
         source = image_source_path(image.group(2))
         path = ROOT / source
         need(not re.match(r'^[A-Za-z]:', source) and not Path(source).is_absolute()
              and '..' not in Path(source).parts and path.resolve().is_relative_to(ROOT)
              and path.is_file() and not path.is_symlink(), '图片不在登记的仓库普通文件中')
-        entry = dict(path=source, sha256=sha_file(path), start=image.start(), end=image.end())
-        copy = outbound_copy(source)
+        data = path.read_bytes()
+        entry = dict(path=source, sha256=sha_bytes(data), start=image.start(), end=image.end())
+        copy = outbound_copy(source, data=data, generated=generated)
         if copy:
             entry.update(path=copy['path'], sha256=copy['sha256'], 原图=source, 原图SHA256=entry['sha256'], 留白=copy['留白'])
         result.append(entry)
@@ -1320,22 +1322,63 @@ def attachment_manifest(body):
 OUTBOUND = G / '出站图'
 
 
-def outbound_copy(source, create=False):
+def outbound_target(source, digest):
+    return OUTBOUND / (digest[:16] + '-' + Path(source).name)
+
+
+def attachment_original(row):
+    """从原信封读取图的登记身份。历史回执不能依赖后来检出的图片。"""
+    fields = {'path', 'sha256', 'start', 'end'}
+    need(isinstance(row, dict) and set(row) in (fields, fields | {'原图', '原图SHA256', '留白'})
+         and type(row['start']) is int and type(row['end']) is int
+         and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
+         '原投递附件字段、图位或指纹无效')
+    if '原图' not in row:
+        return row['path'], row['sha256']
+    source, digest, offsets = row['原图'], row['原图SHA256'], row['留白']
+    need(isinstance(source, str) and isinstance(digest, str) and re.fullmatch(r'[a-f0-9]{64}', digest)
+         and row['path'] == outbound_target(source, digest).relative_to(ROOT).as_posix()
+         and isinstance(offsets, list) and len(offsets) == 2 and all(type(n) is int and n > 0 for n in offsets),
+         '留白附件与原图登记身份不同')
+    return source, digest
+
+
+def outbound_copy(source, create=False, *, data=None, generated=None):
     """数学二教训 D1：左右边带有图形的图，手机会裁边。发送时改发四周加底色留白的出站副本，
     原像素逐点保留；副本须事先用“出站图”命令生成并随仓库提交，发送时只核不写。"""
-    data = (ROOT / source).read_bytes()
-    if not source.lower().endswith('.png') or not margins.side_ink(data):
+    if not source.lower().endswith('.png'):
         return None
-    made = margins.padded(data)
-    need(made is not None, '图片格式无法加留白：' + source)
+    if data is None:
+        data = (ROOT / source).read_bytes()
+    # 一次清单内复用精确原/副本字节的像素核验；各图位照常读取当前两份文件并核提交。
+    if generated is not None and data in generated:
+        made, verified_copies = generated[data]
+    else:
+        try:
+            made = margins.padded(data)
+        except margins.PNGError as exc:
+            raise GateError('图片格式无法核查留白：' + source + '；' + str(exc)) from exc
+        if made is not None:
+            need(margins.preserved(data, *made), '出站留白副本与原图确定性生成结果不符：' + source)
+        verified_copies = set()
+        if generated is not None:
+            generated[data] = (made, verified_copies)
+    if made is None:
+        return None
     out, offset = made
-    target = OUTBOUND / (hashlib.sha256(data).hexdigest()[:16] + '-' + Path(source).name)
+    target = outbound_target(source, hashlib.sha256(data).hexdigest())
     if create and not target.is_file():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(out)
-    need(target.is_file(), '该图左右边留白不足，手机上会被裁；先运行“出站图”生成留白副本并提交：' + source)
-    need(target.read_bytes() == out and margins.preserved(data, out, offset), '出站留白副本与原图确定性生成结果不符：' + rel(target))
-    return dict(path=rel(target), sha256=hashlib.sha256(out).hexdigest(), 留白=list(offset))
+    need(target.is_file() and not target.is_symlink() and target.resolve().is_relative_to(ROOT),
+         '该图需要仓内普通文件作为留白副本；先核对“出站图”生成的文件：' + source)
+    name, stored = rel(target), target.read_bytes()
+    if not create:
+        need(stored == head_bytes(name), '出站留白副本与已提交的精确字节不同：' + name)
+    if stored not in verified_copies:
+        need(margins.same_padded_png(stored, out), '出站留白副本与原图确定性生成结果不符：' + name)
+        verified_copies.add(stored)
+    return dict(path=name, sha256=sha_bytes(stored), 留白=list(offset))
 
 
 def cmd_outbound_images(a):
@@ -2595,9 +2638,7 @@ def verified_previous_images(event, identity, readback):
     manifest = readback['displayedAttachments']
     positions = list(IMAGE.finditer(event['body']))
     need(len(manifest) == len(positions) and all(
-        isinstance(row, dict) and set(row) == {'path', 'sha256', 'start', 'end'}
-        and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256'])
-        and (row['path'], row['start'], row['end']) == (image_source_path(pos.group(2)), pos.start(), pos.end())
+        (attachment_original(row)[0], row['start'], row['end']) == (image_source_path(pos.group(2)), pos.start(), pos.end())
         for row, pos in zip(manifest, positions)), '上一条实际显示的图片数量、顺序或原图位不符')
     record = event['record']
     wire = dict(text=printable(event['body'], record['day'], record['M']), attachments=manifest)
@@ -4161,7 +4202,9 @@ class ClassroomAdmission:
         figures = (question_figures(mat) if mat and mat.get('contentType') in ('netQuestion', 'neutralTimerAdministration')
                    else figure_registry(current, mat, snapshot_json(FIGURES)))
         for item in attachments:
-            need(figures.get(item['path']) == item['sha256'], '本次所取附件与登记图指纹不同')
+            origin, digest = attachment_original(item)
+            need(figures.get(origin) == digest, '本次所取附件与登记图指纹不同')
+            files[origin] = digest
             files[item['path']] = item['sha256']
         if 'studentText' in result or 'attachments' in result:
             need(result.get('studentText') == text and result.get('attachments') == attachments,
@@ -6666,6 +6709,10 @@ def cmd_environment(a):
             check('图片留白检查', True, sample)
         except Exception as exc:
             check('图片留白检查', False, str(exc)[:200])
+    image_test = subprocess.run([sys.executable, '-B', str(G / '本地宿主/留白图回归.py')],
+                                capture_output=True, text=True)
+    check('留白图准入、四宽收件与下一条读回', image_test.returncode == 0,
+          image_test.stderr.strip()[-600:] if image_test.returncode else '')
     print('\n'.join(rows))
     print('环境自检通过' if not bad else '环境自检未通过：' + '、'.join(bad))
     return 0 if not bad else 1

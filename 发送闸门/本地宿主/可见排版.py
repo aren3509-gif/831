@@ -26,7 +26,7 @@ class Projection(HTMLParser):
 
 
 def article(gate,key,wire):
-    by_position={(row['start'],row['end'],row['path']):i for i,row in enumerate(wire['attachments'])}
+    by_position={(row['start'],row['end'],gate.attachment_original(row)[0]):i for i,row in enumerate(wire['attachments'])}
     seen=[]
     def media(start,end,path):
         index=by_position.get((start,end,path))

@@ -438,6 +438,10 @@ class Service:
                     return json.loads(prior[1])
                 accepted = prior[2]
             else:
+                if self.layout_gate:
+                    expected = self.layout_gate.attachment_manifest(event['body'])
+                    need(encoded(wire['attachments']) == encoded(expected),
+                         '收件附件与原文图位、顺序或确定性出站文件不同')
                 media = []
                 end=0
                 for i,item in enumerate(wire['attachments']):
