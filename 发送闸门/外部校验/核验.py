@@ -77,6 +77,16 @@ COURSE_RULES = '方案/带学规则.json'
 T6_REQUEST = COLD_REQUEST.replace('“学生已学”、', '“学生已学”、“忘过的词”、').replace(
     '对照“学生原话”', '“忘过的词”列出学生此前自述有时想不起的内容。空表表示此前没有已核实可列的记录。'
     '写出“最早断点”的正文原句；没有就填空字符串。对照“学生原话”')
+A1_RESTART_SOURCE = '材料 R5-FIRST:A1#TEACH::teacher-first-goal｜字段 1｜块 5-6'
+A1_FIRST_HANDOFF = A1_RESTART_SOURCE + ' ＋接手 材料 R5-FIRST:A1#WRITE::clean-first-task｜全部主字段'
+RESTART_ROUTE_FIELD = '已核答后重启路线'
+PREVIEW_MESSAGE_TYPES = ('开场', '续段开场')
+RESTART_BODY_TIME = 'A1原接手题已有可信核答。重启接续讲解，前两块实收后单发本条。'
+RESTART_SUMMARY_TIME = 'A1原接手题已有可信核答。本轮讲解正文完整实收后，等学生本次说“继续”才发。'
+ROUTE_REQUIREMENT = (
+    '包顶层的本段前文、已学术语和发送时点对应首学。请按“已核答后重启路线”独立冷读同一组正文原句。'
+    '用顶层的“逐句、最早断点、必须改、可改、结论”填写首学判断，在回执的“已核答后重启路线”对象中再填写同样五项。'
+    '每条路线至少检查三句，并在“学生此时”写明该路线的阅读依据。两条路线都能看懂才能通过。')
 PILOT = ('R5-FIRST:A1#TEACH', '5bdf8b59575a1a74f0b8a673c2ff11261c001fbccf09f70dbf7c2366c3fcf4f7',
          '8d4e6a7a7ec19f5e8381f9a1373839fe8f54d2619bc40396b0713706013ce2aa')
 HOST = '手机课堂记录/本地宿主/'
@@ -688,11 +698,128 @@ def delivered_cold_context(root, prior, day):
             wire = dict(text=body + f'\n\n✅ 第{n}天·第{number}条', attachments=ack.get('displayedAttachments'))
             if (header.get('阶段', '') == row.get('阶段', '') and sha(body.encode()) == row['正文SHA256']
                     and isinstance(wire['attachments'], list) and sha(encoded(wire)) == ack['payloadSHA256']):
-                confirmed.append((n, number, path, row['草稿SHA256'], header.get('阶段', ''), body))
+                confirmed.append((n, number, path, row['草稿SHA256'], header.get('阶段', ''), header.get('类型'), body))
     return sorted(confirmed)
 
 
-def prepared_context(tree):
+R11_ROUTE_FIELD = '条件补桥路线'
+R11_ROUTE_TITLE = '本包路线'
+R11_ROUTE_REQUIREMENT = (
+    '这是按登记推演的阅读路线。只有前文列出的材料可用于当前判读。'
+    '同题补桥属于原冻结稿上的复做，即便原规范答案未展示，也已经读题并有首次稿。'
+    '如有“条件补桥路线”，逐条另写同一组正文原句的逐句、最早断点、必须改、可改、结论，'
+    '用相同路线名称放进回执的“条件补桥路线”对象。任何一路的必须改未清都不得通过。')
+R11_MAIN_CLOSING = '本段接手原稿已冻结；同一条核答与规范答卷确已实收，学生本次说“继续”后才发。'
+R11_BRIDGE = '接手原稿已冻结，确认真实断点并完成付费定位后才进入补桥。当前讲解使用示范题。'
+R11_LOCAL_CHECK = '补桥后撤下示范和新增提示，单发同一道原净题复做；本次新稿另行提交并冻结，全部输出核答后才发。'
+R11_LOCAL_RETURN = R11_LOCAL_CHECK + ' 本条框架用于随本次新稿核答衔接回原目标。'
+
+
+def depth_cold_specs(register):
+    """首日两条补救用核答宿主锚定，取原课序和分支动作的登记身份。"""
+    stages = {s['stageId']: s for a in register.get('activities', []) for s in a['stages']}
+    specs = []
+    for raw in register.get('R11DepthRecoverySpecs', []):
+        if raw.get('taskId') not in ('R11-DEPTH-B2', 'R11-DEPTH-B3'):
+            continue
+        write = raw['originalWriteStageId']
+        teach, = (p['stageId'] for p in stages[write]['prerequisites'])
+        actions = {a['actionId']: a['materialId'] for a in raw['actions']}
+        label = raw['taskId'].removeprefix('R11-DEPTH-')
+        specs.append((label, (teach, write, raw['originStageId']), actions, raw['beforeEventId']))
+    return specs
+
+
+def depth_cold_context(rows, day, stage, specs):
+    """先按主线阶段和补救动作拆路；登记顺序只用于同一动作内的分块。"""
+    current = next((spec for spec in specs if stage in spec[1]), None) if day == 1 else None
+    if current is None:
+        return {}
+
+    def row_order(row):
+        _, _, _, kind, _, _ = row
+        if kind == '小结':
+            return 2
+        if kind == '规范答卷':
+            return 1
+        return 0
+
+    _, (_, _, current_origin), current_actions, _ = current
+    own = {mid: action for action, mid in current_actions.items()}
+    conditional_ids = {mid for spec in specs for mid in spec[2].values()}
+    targets = [row for row in rows if row[0] == day and row[2] == stage]
+    result = {}
+    for target in targets:
+        action = own.get(target[4])
+        label = current[0]
+        # 主线讲解的前文仍由正常先修词汇补充；桥内关联的是同一题原讲解及本次桥，不是同阶段稿件集合。
+        previous_routes = [('', [])]
+        for prior_label, prior_stages, prior_actions, next_stage in specs:
+            if next_stage not in current[1]:
+                continue
+            prior_main = [row for row in rows if row[0] == day and row[2] in prior_stages
+                          and row[4] not in conditional_ids and row[3] in ('讲解', '规范答卷', '小结', '同型框架')]
+            prior_main.sort(key=row_order)
+            prior_branch = [row for row in rows if row[0] == day and row[4] in
+                            {prior_actions[k] for k in ('bridge', 'write', 'check', 'return')}]
+            prior_lessons = [row for row in prior_main if row[3] == '讲解']
+            previous_routes = [
+                (f'（{prior_label}直接回主线）', prior_main),
+                (f'（{prior_label}补桥，桥前未实收原答卷）', prior_lessons + prior_branch),
+                (f'（{prior_label}补桥，桥前已实收原答卷）', prior_main + prior_branch),
+            ]
+
+        if action:
+            main_lessons = [row for row in rows if row[0] == day and row[2] == current[1][0]
+                            and row[3] == '讲解' and row[4] not in conditional_ids]
+            first_answer = [row for row in rows if row[0] == day and row[2] == current_origin
+                            and row[3] in ('规范答卷', '同型框架') and row[4] not in conditional_ids]
+            prior_branch = [row for row in rows if row[0] == day and row[4] in own and row[1] < target[1]]
+            timing = {'check': R11_LOCAL_CHECK, 'return': R11_LOCAL_RETURN}.get(action, R11_BRIDGE)
+            current_routes = [
+                (f'{label}补桥，未实收原答卷', main_lessons + prior_branch, timing),
+                (f'{label}补桥，已实收原答卷', main_lessons + first_answer + prior_branch, timing),
+            ]
+        else:
+            before = [row for row in targets if row[4] not in conditional_ids and row[1] < target[1]]
+            timing = None
+            if target[3] == '小结':
+                before += [row for row in rows if row[0] == day and row[2] == current_origin
+                           and row[3] in ('规范答卷', '同型框架') and row[4] not in conditional_ids]
+                next_main = '接下来的主线是三商品讲解。' if label == 'B2' else '接下来的主线是三商品真题。'
+                timing = R11_MAIN_CLOSING + next_main + '实际发现适用断点时，先按已登记条件补桥，再回主线。'
+            current_routes = [(f'{label}主线', before, timing)]
+
+        paths = {}
+        for prior_name, prior in previous_routes:
+            for title, before, timing in current_routes:
+                paths[title + prior_name] = ([(row[3], row[5]) for row in prior + before], timing)
+        result[target[1]] = paths
+    return result
+
+
+def depth_cold_packet(content, paths, terms, established, *, exclude_preview=False):
+    if not paths:
+        return
+    projected = {}
+    for name, (messages, timing) in paths.items():
+        shown = [body for _, body in messages]
+        known = '\n'.join([established, *(body for kind, body in messages
+                                         if not exclude_preview or kind not in PREVIEW_MESSAGE_TYPES)])
+        projected[name] = {
+            '学生此前读过的本段各条': '\n\n——（下一条）——\n\n'.join(shown),
+            '学生已学': sorted(t for t in terms if t in known),
+            '发送时点': timing or content['发送时点'],
+        }
+    main = next(iter(projected))
+    content.update(projected.pop(main))
+    content[R11_ROUTE_TITLE] = main
+    if projected:
+        content[R11_ROUTE_FIELD] = projected
+    content['作答要求'] += R11_ROUTE_REQUIREMENT
+
+
+def prepared_context(tree, with_routes=False, with_depth=False, exclude_preview=False):
     # 从原规则树的阶段依赖独立追溯；工作树差异只能给出当次备课原件。
     raw = saved_cold_blob(tree.root, tree.rev, REGISTRY)
     register = json.loads(raw or b'{}')
@@ -705,7 +832,10 @@ def prepared_context(tree):
             route.add(sid)
             todo.extend(p['stageId'] for p in edges.get(sid, []))
     route.discard(tree.stage)
-    earlier, segment, result = [], [], {}
+    plan, depth_rows = [], []
+    specs = depth_cold_specs(register) if with_depth else []
+    depth_stages = {sid for _, stages, _, _ in specs for sid in stages}
+    first_name, restart_piece = None, None
     for n in range(1, tree.day + 1):
         source = draft_folder(n, True) + '/备课来源.json'
         data = tree.read(source)
@@ -717,6 +847,7 @@ def prepared_context(tree):
         for item in index.get('items', []):
             name = item['file']
             if (item.get('stage') not in route and item.get('stage') not in (tree.stage, '开场')
+                    and not (tree.day == n == 1 and tree.stage in depth_stages and item.get('stage') in depth_stages)
                     or Path(name).name != name or not name.endswith('.md')):
                 continue
             path = str(Path(source).with_name(name))
@@ -727,13 +858,41 @@ def prepared_context(tree):
             sid = hdr.get('阶段', '')
             if sid != item.get('stage') or int(hdr.get('天') or n) != n:
                 continue
+            kind = hdr.get('类型')
+            if tree.day == n == 1 and tree.stage in depth_stages and sid in depth_stages:
+                mid = hdr.get('来源', '').partition('｜')[0].removeprefix('材料 ')
+                if mid != item.get('material') or not mid.startswith(('R5-FIRST:', 'R11:DEPTH:')):
+                    continue
+                depth_rows.append((n, name, sid, kind, mid, message))
+            row = (n, name, sid, kind, message)
+            if with_routes and n == 1 and kind == '讲解':
+                if hdr.get('来源') == A1_RESTART_SOURCE:
+                    restart_piece = row
+                    continue
+                if hdr.get('来源') == A1_FIRST_HANDOFF:
+                    first_name = name
+            plan.append(row)
+
+    def contexts(rows):
+        earlier, segment_terms, segment, result = [], [], [], {}
+        for n, name, sid, kind, message in rows:
             if n == tree.day and sid == tree.stage:
-                result[name] = ('\n'.join(earlier + segment), '\n\n——（下一条）——\n\n'.join(segment))
+                result[name] = ('\n'.join(earlier + segment_terms), '\n\n——（下一条）——\n\n'.join(segment))
                 segment.append(message)
-            elif (sid in route and hdr.get('类型') == '讲解'
-                  or n == tree.day and sid == hdr.get('类型') == '开场'):
+                if not exclude_preview or kind not in PREVIEW_MESSAGE_TYPES:
+                    segment_terms.append(message)
+            elif sid in route and kind == '讲解' or not exclude_preview and n == tree.day and sid == kind == '开场':
                 earlier.append(message)
-    return result
+        return result
+
+    alternate = {}
+    if first_name and restart_piece:
+        alternate = contexts(restart_piece if row[:2] == (1, first_name) else row for row in plan)
+    depths = depth_cold_context(depth_rows, tree.day, tree.stage, specs)
+    base = '\n'.join(message for n, _, sid, kind, message in plan if sid not in depth_stages
+                     and (sid in route and kind == '讲解'
+                          or not exclude_preview and n == tree.day and sid == kind == '开场')) if depths else ''
+    return contexts(plan), alternate, depths, base
 
 
 def cold_content(tree, target):
@@ -762,22 +921,30 @@ def cold_content(tree, target):
                 same_day.append((p.name, text))
     terms = json.loads(tree.read('发送闸门/规则.json'))['术语表']
     forgotten = historical_forgotten_terms(tree, terms) if modern else []
-    planned = prepared_context(tree) if prepared and modern else {}
+    # 以原规则提交中的程序标记选协议，现场差异和回执里的自报字段不能改写历史。
+    protocol = saved_cold_blob(tree.root, tree.rev, '发送闸门/冷读.py') or b''
+    with_routes = prepared and modern and b'\nA1_COLD_ROUTES = 1\n' in protocol
+    with_depth = prepared and modern and b'\nR11_DEPTH_COLD_ROUTES = 1\n' in protocol
+    exclude_preview = modern and b'\nOPENING_PREVIEW_TERMS = 1\n' in protocol
+    planned, restarted, depth_routes, depth_base = (
+        prepared_context(tree, with_routes, with_depth, exclude_preview) if prepared and modern else ({}, {}, {}, ''))
     packets, preceding = {}, []
     for name, (header, body, digest) in sorted(cohort.items()):
         if tree.stage or name == draft:
             learned_from = earlier + [text for p, text in same_day if p < name]
             known_forgotten = forgotten
             if modern and prepared:
-                seen, previous = planned.get(name, ('', ''))
+                restart_only = name not in planned and name in restarted
+                seen, previous = (restarted if restart_only else planned).get(name, ('', ''))
             elif modern:
                 path = tree.folder + '/' + name
                 confirmed = delivered_cold_context(tree.root, tree.rev, tree.day)
                 earlier_live, same_stage = [], []
-                for n, number, sent, fingerprint, sid, message in confirmed:
+                for n, number, sent, fingerprint, sid, kind, message in confirmed:
                     if n == tree.day and sent == path and fingerprint == digest:
                         break
-                    earlier_live.append(message)
+                    if not exclude_preview or kind not in PREVIEW_MESSAGE_TYPES:
+                        earlier_live.append(message)
                     if n == tree.day and tree.stage and sid == tree.stage:
                         same_stage.append(message)
                 seen = '\n'.join(earlier_live)
@@ -795,6 +962,19 @@ def cold_content(tree, target):
                              '学生原话': [header['学生原话']] if '学生原话' in header else [], '作答要求': COLD_REQUEST}
             if modern:
                 packets[name].update(忘过的词=known_forgotten, 作答要求=T6_REQUEST)
+            if with_routes and restart_only:
+                packets[name]['发送时点'] = RESTART_BODY_TIME
+            elif with_routes and name in restarted:
+                alt_seen, alt_previous = restarted[name]
+                variant = {'学生此前读过的本段各条': alt_previous,
+                           '学生已学': sorted(t for t in terms if t in alt_seen),
+                           '发送时点': RESTART_SUMMARY_TIME if typ == '小结' and alt_previous != previous
+                           else packets[name]['发送时点']}
+                if any(packets[name][key] != value for key, value in variant.items()):
+                    packets[name][RESTART_ROUTE_FIELD] = variant
+                    packets[name]['作答要求'] += ROUTE_REQUIREMENT
+            depth_cold_packet(packets[name], depth_routes.get(name), terms, depth_base,
+                             exclude_preview=exclude_preview)
         preceding.append(body)
     return packets
 
@@ -843,6 +1023,22 @@ def clause_matches(quote, body):
     return False
 
 
+def cold_readings(receipt, body):
+    readings = {}
+    lines = receipt.get('逐句')
+    for line in lines if isinstance(lines, list) else []:
+        if not isinstance(line, dict):
+            continue
+        quote, state = line.get('原句'), line.get('学生此时')
+        if not isinstance(quote, str) or not isinstance(state, str):
+            continue
+        source = COLD_PUNCT.sub('', quote)
+        reading = COLD_PUNCT.sub('', state)
+        if len(source) >= 6 and len(reading) >= 6 and clause_matches(quote.strip(), body):
+            readings.setdefault(source, reading)
+    return readings
+
+
 def checked_cold(tree, record, taken, binding, *, legacy=False):
     draft = str(tree.draft)
     header, body, digest = cold_draft(tree, draft)
@@ -860,13 +1056,8 @@ def checked_cold(tree, record, taken, binding, *, legacy=False):
     if packet:
         require(binding == dict(file=name, sha256=sha(raw), 冷读包SHA256=sha(encoded(packet)), 冷读轮=stamp)
                 and digest == binding['冷读包SHA256'], '冷读原件、条目绑定或重建包摘要不符：' + draft)
-    quotes = set()
-    for line in rv.get('逐句', []):
-        quote, state = line.get('原句', '').strip(), line.get('学生此时', '')
-        plain = COLD_PUNCT.sub('', quote)
-        if len(plain) >= 6 and len(COLD_PUNCT.sub('', state)) >= 6 and clause_matches(quote, body):
-            quotes.add(plain)
-    require(len(quotes) >= 3, '冷读缺逐句正文原句：' + draft)
+    readings = cold_readings(rv, body)
+    require(len(readings) >= 3, '冷读缺逐句正文原句：' + draft)
     taken = taken | {key(header.get(k)) for k in ('写稿人', '写稿会话')}
     if '最早断点' in rv or packet and '忘过的词' in packet:
         require(rv.get('最早断点') == '', '通过的冷读回执须明确最早断点为空：' + draft)
@@ -876,6 +1067,29 @@ def checked_cold(tree, record, taken, binding, *, legacy=False):
     require(reader and run and not {reader, run} & taken and rv.get('必须改') == [] and rv.get('结论') == '过'
             and rv.get('天') == str(tree.day) and rv.get('阶段') == tree.stage,
             '冷读身份、日期、阶段或结论不符：' + draft)
+    if packet and RESTART_ROUTE_FIELD in packet:
+        require(isinstance(rv.get('可改'), list), '首学路线须填写可改列表：' + draft)
+        alternate = rv.get(RESTART_ROUTE_FIELD)
+        require(isinstance(alternate, dict) and isinstance(alternate.get('可改'), list)
+                and alternate.get('最早断点') == '' and alternate.get('必须改') == [] and alternate.get('结论') == '过',
+                '已核答后重启路线缺完整独立冷读通过判读：' + draft)
+        other_readings = cold_readings(alternate, body)
+        require(other_readings.keys() == readings.keys()
+                and all(other_readings[k] != v for k, v in readings.items()),
+                '首学和重启须各自判读同一组正文原句：' + draft)
+
+    if packet and R11_ROUTE_TITLE in packet:
+        variants = packet.get(R11_ROUTE_FIELD, {})
+        alternatives = rv.get(R11_ROUTE_FIELD, {})
+        require(isinstance(rv.get('可改'), list) and isinstance(alternatives, dict)
+                and alternatives.keys() == variants.keys(), '条件补桥须完整填写包内各路线的独立判读')
+        for alternate in alternatives.values():
+            require(isinstance(alternate, dict) and isinstance(alternate.get('可改'), list)
+                    and alternate.get('最早断点') == '' and alternate.get('必须改') == [] and alternate.get('结论') == '过',
+                    '条件补桥路线缺完整独立冷读通过判读：' + draft)
+            other = cold_readings(alternate, body)
+            require(other.keys() == readings.keys() and other != readings,
+                    '条件补桥路线须独立判读同一组正文原句并写出阅读依据：' + draft)
 
 
 def checked_reviews(root, rev, record, hosts):

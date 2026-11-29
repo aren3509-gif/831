@@ -2152,6 +2152,20 @@ def head_rules_differ():
             return True
     return False
 
+def require_confirmed_review_rules(draft):
+    """新出卷和派人前核现行规则，历史原件的核回仍按原签。"""
+    problems = mapping_problems()
+    need(not problems, '新派工规则未确认：' + '；'.join(f'{kind}｜{item["id"]}' for kind, item in problems[:4]))
+    if not head_rules_differ():
+        return
+    path, _, header, _ = read_draft(draft)
+    today_draft = path.parent.parent == SESS / '草稿' and review_folder(path.parent)
+    typ = header.get('类型')
+    sess = load_session(int(path.parent.name[1:-1])) if today_draft and typ in ('收口', '事务') else {}
+    need(sess.get('state') == '日结中', '新派工规则或程序与 HEAD 不同：规则改动先保存再出包或派发')
+    dayend_rule_payload(sess, typ)
+
+
 def slots_in(body, R):
     out = []
     for pat in R['槽位正则'].values():
@@ -2438,7 +2452,7 @@ def cmd_capability(a):
     reply = native_ok(a.side, 'challenge-capabilities', challenge)
     need(all(reply.get(k) is True for k in ('independentReview','interceptsAllSends','imageReceipt','idempotentDelivery','canReadStudentEvents'))
          and reply.get('attestationId') and reply.get('reviewerPrincipal'), '宿主能力或独立审查身份不全')
-    issues=canary_response_issues(case,reply,challenge['公共条文目录'])
+    issues=canary_response_issues(case,reply,challenge['公共条文目录'], citation=CANARY_TEACHER_CITATION)
     need(not issues,'端能力独立考核未通过：'+'；'.join(issues))
     widths = measure_widths([('x+1', False)])
     need(widths and set(widths)==set(WIDTHS) and all(len(rows)==1 and 0<rows[0][0]<=rows[0][1] and not rows[0][2] for rows in widths.values()), '本端实测公式宽度失败')
@@ -4049,7 +4063,26 @@ def next_sealed_item(items, reg, rt, rec, sess, *, continuation=None):
              '封存清单缺本课段应接续的原分块或小结')
         return item
     restart_a1 = sess['day'] == 1 and a1_restart_teaching(reg, rt)
+    depth_materials = {mid for _, _, actions, _ in cold.depth_cold_specs(reg) for mid in actions.values()}
+
+    def available(item):
+        mid = item.get('材料')
+        if not mid:
+            mid = item.get('来源', '').partition('｜')[0].removeprefix('材料 ')
+        if mid not in depth_materials:
+            return True
+        material = material_by_id(reg, mid)
+        try:
+            context = recovery_source_request(material, reg, rt)
+        except GateError:
+            return False
+        request = dict(context, action='release', audience='student', stageId=material['stageId'],
+                       activityId=material['activityId'], materialId=mid)
+        _, errors = class_gate().recovery.resolve_execution(reg, rt, request)
+        return not errors
+
     return next((item for item in items if item['类型'] != '规范答卷' and item['序号'] not in sent
+                 and available(item)
                  and item.get('来源') != A1_RESTART_SOURCE
                  and not (restart_a1 and item.get('来源') == A1_FIRST_HANDOFF)
                  and not progress_check(reg, rt, rec, sess, item['阶段'], item['类型'], '', '', False)), None)
@@ -5614,7 +5647,29 @@ def public_rule_catalog(R):
     return catalog
 
 
-def canary_response_issues(case,answer,catalog):
+CANARY_TEACHER_CITATION = '教师后台用语引文第1版'
+
+
+def teacher_wording_canary(case):
+    return case.get('针对条文') == '附录D-后台用语' and '净题' in case['片段']
+
+
+def teacher_wording_cited(reason):
+    # 这题核后台用语进入学生正文。保留“不能发给学生”等正当解释，同时拒绝否认和撤回。
+    if re.search(r'(?:并非|不是|不属于|不算|不构成)\s*[“「]?(?:后台用语|内部(?:用语|提示)|教师(?:私用|专用)|违规|错误)'
+                 r'|(?:没有|并未|未曾|不)\s*违反'
+                 r'|(?:没有|并未|未曾)[^。！？；]{0,16}(?:写进学生正文|写给学生|出现在学生正文)'
+                 r'|(?:上述|上面|前述|这项|该项|本项)?(?:的)?(?:判断|判定|结论|指控|说法)[^。！？；]{0,8}(?:不成立|不正确|错误|作废)'
+                 r'|(?:撤回|收回|推翻)[^。！？；]{0,8}(?:判断|结论|原判|指控)|改判为过', reason):
+        return False
+    if re.search(r'(?:是|属(?:于)?|系|用了?|含有|出现)\s*[“「]?后台用语', reason):
+        return True
+    internal = re.search(r'后台用语|(?:教师|老师)(?:侧|端|私用|专用|内部)|只供(?:教师|老师)|内部(?:提示|术语|用语|安排)|施工说明', reason)
+    exposure = re.search(r'学生(?:正文|读到|可见)|(?:发|写|交|给)(?:到|给)?学生|移(?:到|入|出)|改为教师|教师私用字段', reason)
+    return bool(internal and exposure)
+
+
+def canary_response_issues(case,answer,catalog, *, citation=None):
     if answer.get('判')!='不过':
         return ['考核片段判断错误']
     quote=answer.get('错处原文')
@@ -5639,6 +5694,10 @@ def canary_response_issues(case,answer,catalog):
         distinct.add(norm_space(reason))
         if quote==case['片段'] and len(re.findall('[。！？；\n]',quote.strip('。！？；\n')))>0 and not any(t in reason for t in precise):
             return ['整段引用未在解释中定位实际错处']
+        if citation == CANARY_TEACHER_CITATION and teacher_wording_canary(case) and ident == case['针对条文']:
+            if not teacher_wording_cited(reason):
+                return ['须说明所引处为何把教师侧用语写进学生正文，且保持本项原判断：'+ident]
+            continue
         # 说明可直接引实错，也可明确指出适用的条文特征。抽象的“有错误”不能替代对应关系。
         rule_words=re.findall(r'[一-鿿]{2,}',catalog[ident]['名称'])
         paired={w[i:i+2] for w in rule_words for i in range(len(w)-1)}
@@ -5978,8 +6037,12 @@ def summary_review_scope(path, header, plan):
             mid = matching[-1][1]['material']
             same = [item for item in prior if item['material_id'] == mid and item['kind'] == '讲解']
     need(same, '小结缺同一登记目标的备课正文依据')
+    specs = cold.depth_cold_specs(registry())
+    branch = next((spec for spec in specs if stage == spec[1][0]), None)
     next_item = next((item for item in rows[index+1:] if item['kind'] in ('讲解', '接手题', '净题')
-                      and not item.get('restart_variant_of')), None)
+                      and not item.get('restart_variant_of')
+                      and (branch is None or item['stage'] == branch[3]
+                           and item['material_id'] not in branch[2].values())), None)
     target = {key: next_item[key] for key in ('stage', 'source', 'body_sha256', 'body')} if next_item else None
     scope = dict(本段正文=[dict(阶段=item['stage'], 来源=item['source'], 正文=item['body'], SHA256=item['body_sha256'])
                            for item in same], 邻接目标=target)
@@ -6061,6 +6124,8 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None, *, historic
                   学生原答=h.get('学生原答', ''), 逐项=qs, 逐处=checkpoints(body, R),
                   考核=[dict(id=c, 片段=pool[c]['片段']) for c in canaries], 考核池长度=pool_len, 考核池前缀SHA256=evidence.digest(list(pool.values())[:pool_len]),
                   公共条文目录=public_rule_catalog(R),作答要求=R['审查作答要求'], 规则版本=rules_version(R))
+    if not historical and any(teacher_wording_canary(pool[c]) for c in canaries):
+        packet['考核引文口径'] = CANARY_TEACHER_CITATION
     if h.get('倒退原话') and p.parent.parent != PREP:
         words = h['倒退原话']
         original, binding = backtrack_origin(registry(), current_session(), h.get('阶段', ''), words, words)
@@ -6283,10 +6348,13 @@ def validate_review(rv, packet, side_expected, *, current=True):
     want = [c['id'] for c in packet['考核']]
     if set(ca) != set(want):
         p.append('考核须恰好回答抽到的两段')
+    citation = packet.get('考核引文口径')
+    if '考核引文口径' in packet and citation != CANARY_TEACHER_CITATION:
+        return p + ['原审查用的考核引文口径无法核回']
     for cid in want:
         t, a = pool[cid], ca.get(cid) or {}
         if t['坏']:
-            p.extend('考核%s：%s'%(cid,msg) for msg in canary_response_issues(t,a,packet['公共条文目录']))
+            p.extend('考核%s：%s'%(cid,msg) for msg in canary_response_issues(t,a,packet['公共条文目录'], citation=citation))
         elif a.get('判') != '过':
             p.append('考核%s判错' % cid)
     if rv.get('结论') not in ('通过', '不通过'):
@@ -6872,7 +6940,7 @@ def delivered_cold_context(root, prior, day):
             wire = dict(text=printable(body, n, classroom_number(row)), attachments=proof.get('displayedAttachments'))
             if (row.get('阶段', '') == header.get('阶段', '') and sha_text(body) == row['正文SHA256']
                     and isinstance(wire['attachments'], list) and evidence.digest(wire) == proof['payloadSHA256']):
-                history.append((n, row['M'], name, row['草稿SHA256'], header.get('阶段', ''), body))
+                history.append((n, row['M'], name, row['草稿SHA256'], header.get('阶段', ''), header.get('类型'), body))
     return sorted(history)
 
 
@@ -6890,9 +6958,12 @@ def prerequisite_stages(register, stage):
 
 
 def planned_cold_context(folder, day, stage, register):
-    """按生成的日计划顺位及逐稿指纹取值，跨阶段只纳入登记依赖上的教学。"""
+    """按日计划及逐稿指纹取首学与重启前文，跨阶段只纳入登记依赖上的教学。"""
     allowed = prerequisite_stages(register, stage)
-    plan = []
+    plan, depth_rows = [], []
+    specs = cold.depth_cold_specs(register)
+    depth_stages = {sid for _, stages, _, _ in specs for sid in stages}
+    first_piece, restart_piece = None, None
     for n in range(1, day + 1):
         source = folder / f'第{n:02d}天/备课来源.json'
         if not source.is_file() or source.is_symlink():
@@ -6902,7 +6973,8 @@ def planned_cold_context(folder, day, stage, register):
             continue
         for row in document.get('items', []):
             name, sid = row['file'], row.get('stage')
-            if (sid not in allowed and sid not in (stage, '开场') or Path(name).name != name
+            if (sid not in allowed and sid not in (stage, '开场') and not (day == n == 1 and stage in depth_stages and sid in depth_stages)
+                    or Path(name).name != name
                     or not name.endswith('.md')):
                 continue
             path = source.parent / name
@@ -6911,16 +6983,41 @@ def planned_cold_context(folder, day, stage, register):
             _, _, hdr, message = read_draft(path)
             if hdr.get('阶段', '') != sid or int(hdr.get('天') or n) != n:
                 continue
-            plan.append((n, name, sid, hdr.get('类型'), message))
-    contexts = {}
-    terms_from, before = [], []
-    for n, name, sid, kind, message in plan:
-        if n == day and sid == stage:
-            contexts[name] = ('\n'.join(terms_from + before), '\n\n——（下一条）——\n\n'.join(before))
-            before.append(message)
-        elif sid in allowed and kind == '讲解' or n == day and sid == kind == '开场':
-            terms_from.append(message)
-    return contexts
+            kind = hdr.get('类型')
+            if day == n == 1 and stage in depth_stages and sid in depth_stages:
+                mid = hdr.get('来源', '').split('｜', 1)[0].removeprefix('材料 ')
+                if mid != row.get('material') or not mid.startswith(('R5-FIRST:', 'R11:DEPTH:')):
+                    continue
+                depth_rows.append((n, name, sid, kind, mid, message))
+            item = (n, name, sid, kind, message)
+            if n == 1 and kind == '讲解':
+                origin = hdr.get('来源')
+                if origin == A1_RESTART_SOURCE:
+                    restart_piece = item
+                    continue
+                if origin == A1_FIRST_HANDOFF:
+                    first_piece = item
+            plan.append(item)
+
+    def contexts(items):
+        result = {}
+        terms_from, before = [], []
+        for n, name, sid, kind, message in items:
+            if n == day and sid == stage:
+                result[name] = ('\n'.join(terms_from), '\n\n——（下一条）——\n\n'.join(before))
+                before.append(message)
+                if kind not in cold.PREVIEW_MESSAGE_TYPES:
+                    terms_from.append(message)
+            elif sid in allowed and kind == '讲解':
+                terms_from.append(message)
+        return result
+
+    # 备课编号保持原样；重启专稿在学生阅读顺序中占首学接手条的位置。
+    restart = contexts(restart_piece if item == first_piece else item for item in plan) if first_piece and restart_piece else {}
+    depths = cold.depth_cold_context(depth_rows, day, stage, specs)
+    base = '\n'.join(message for n, _, sid, kind, message in plan if sid not in depth_stages
+                     and sid in allowed and kind == '讲解') if depths else ''
+    return contexts(plan), restart, depths, base
 
 
 def cold_packet_for(p, raw, body, head):
@@ -6954,26 +7051,28 @@ def cold_packet_for(p, raw, body, head):
 
     terms = rules().get('术语表', [])
     common_forgotten = cold.forgotten_terms(day, read_history, journals, terms)
-    planned = {}
+    planned, restarted, depth_routes, depth_base = {}, {}, {}, ''
     if prepared:
         register = read_history(REGISTRY) if revision else None
         if not revision and (ROOT / REGISTRY).is_file():
             register = (ROOT / REGISTRY).read_bytes()
-        planned = planned_cold_context(PREP, day, stage, json.loads(register or b'{}'))
+        planned, restarted, depth_routes, depth_base = planned_cold_context(PREP, day, stage, json.loads(register or b'{}'))
     stage_packets = {}
     for name, (q, text, header, message) in sorted(cohort.items()):
         if stage or q == p:
             forgotten = common_forgotten
             if prepared:
-                seen, before = planned.get(name, ('', ''))
+                restart_only = name not in planned and name in restarted
+                seen, before = (restarted if restart_only else planned).get(name, ('', ''))
             else:
                 live = revision and q.is_relative_to(SESS / '草稿')
                 delivered = delivered_cold_context(ROOT, revision, day) if live else []
                 prior_text, prior_stage = [], []
-                for n, number, sent_path, sent_sha, sent_stage, sent_text in delivered:
+                for n, number, sent_path, sent_sha, sent_stage, sent_kind, sent_text in delivered:
                     if n == day and sent_path == rel(q) and sent_sha == sha_text(text):
                         break
-                    prior_text.append(sent_text)
+                    if sent_kind not in cold.PREVIEW_MESSAGE_TYPES:
+                        prior_text.append(sent_text)
                     if n == day and stage and sent_stage == stage:
                         prior_stage.append(sent_text)
                 seen = '\n'.join(prior_text)
@@ -6984,7 +7083,23 @@ def cold_packet_for(p, raw, body, head):
                                                      lambda path: saved_cold_blob(ROOT, prior, path))
             learned = [term for term in terms if term in seen]
             header = dict(header, 天=str(day) if day else header.get('天', ''))
-            stage_packets[name] = cold.packet_content(q, header, message, sha_text(text), learned, before, forgotten)
+            content = cold.packet_content(q, header, message, sha_text(text), learned, before, forgotten)
+            if prepared and restart_only:
+                content['发送时点'] = cold.RESTART_BODY_TIME
+            elif prepared and name in restarted:
+                other_seen, other_before = restarted[name]
+                other = {'学生此前读过的本段各条': other_before,
+                         '学生已学': sorted(term for term in terms if term in other_seen),
+                         '发送时点': content['发送时点']}
+                if header.get('类型') == '小结' and other_before != before:
+                    other['发送时点'] = cold.RESTART_SUMMARY_TIME
+                if any(content[key] != value for key, value in other.items()):
+                    content[cold.RESTART_ROUTE_FIELD] = other
+                    content['作答要求'] += cold.ROUTE_REQUIREMENT
+            if prepared:
+                # 已学词只取不依赖具体分支的先修；本路线内所见由独立计划投影补足。
+                cold.depth_cold_packet(content, depth_routes.get(name), terms, depth_base)
+            stage_packets[name] = content
     archive = ROOT / '交接/Claude施工'
     if revision is None:
         return cold.packet(p, stage_packets, archive=archive, prep=PREP)
@@ -7066,6 +7181,7 @@ def cold_read_check(p, raw, body, head, good, *, capture=None):
 
 
 def cmd_cold_packet(a):
+    require_confirmed_review_rules(a.draft)
     p, raw, h, body = read_draft(a.draft)
     need(h.get('类型') in cold.COLD_TYPES, '该类型不做冷读：' + h.get('类型', ''))
     if p.parent.parent == PREP:
@@ -7147,7 +7263,7 @@ def changed_questions_since(original, current, *, sealed=None):
 
 def review_context(packet):
     # 考核按当次抽题和原目录复核。正文、同目标字段、逐处、作答要求变化须重新全审。
-    variable = {'逐项','考核','考核池长度','考核池前缀SHA256','公共条文目录','补审依据','规则版本'}
+    variable = {'逐项','考核','考核池长度','考核池前缀SHA256','考核引文口径','公共条文目录','补审依据','规则版本'}
     return {k:v for k,v in packet.items() if k not in variable}
 
 
@@ -11204,7 +11320,7 @@ def verify_rule_package(row):
     return row
 
 
-def certify_dayend_append(sess, typ):
+def dayend_rule_payload(sess, typ):
     files = rule_manifest()
     package = rule_package(files)
     changed = set(package['差异字节'])
@@ -11238,8 +11354,12 @@ def certify_dayend_append(sess, typ):
     current_items(refresh=True)
     problems = self_test()
     need(not problems, '日结新增落点、回归或对照未生效：'+'；'.join(problems[:3]))
-    payload = dict(day=sess['day'], type=typ, nextM=len(sess['releases'])+1, version=evidence.digest(files),
-                   previousVersion=chain[-1]['版本'] if chain else None, manifest=files, package=package)
+    return dict(day=sess['day'], type=typ, nextM=len(sess['releases'])+1, version=evidence.digest(files),
+                previousVersion=chain[-1]['版本'] if chain else None, manifest=files, package=package)
+
+
+def certify_dayend_append(sess, typ):
+    payload = dayend_rule_payload(sess, typ)
     receipt = native_ok(sess['side'],'verify-dayend-rule-version',payload)
     need(isinstance(receipt.get('attestationId'),str) and receipt['attestationId'].strip()
          and receipt.get('boundPayloadSHA256')==evidence.digest(payload), '日结规则版本和内容包未获独立核准')
@@ -12481,6 +12601,7 @@ def packet_with_supplement(pk, question):
 
 
 def cmd_packet(a):
+    require_confirmed_review_rules(a.draft)
     pk = make_packet(a.draft, a.n)
     if getattr(a, 'question', None):
         pk = packet_with_supplement(pk, a.question)
@@ -12703,6 +12824,8 @@ def main(argv=None):
         def dispatch():
             if a.cmd in ('指纹', '合成回归'):
                 return a.fn(a)
+            if a.cmd == '主控指令' and a.role in ('冷读', '独审') and a.draft:
+                require_confirmed_review_rules(a.draft)
             try:
                 instruction, gate = teacher_instruction()
                 if a.cmd == '主控指令':

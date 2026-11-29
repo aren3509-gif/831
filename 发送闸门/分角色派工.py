@@ -327,7 +327,7 @@ def 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_s
     图 = 附件顺序(附件)
     冷读首件 = None
     if 需要冷读:
-        冷读首件 = 冷读交付格式(当前冷读包, 冷读输入['包SHA256'], 冷读材料清单(gate, 当前冷读包, 图))
+        冷读首件 = 冷读交付格式(gate, 当前冷读包, 冷读输入['包SHA256'], 冷读材料清单(gate, 当前冷读包, 图))
     原答照片 = [{'附件序号': 序号, '文件名': Path(项['path']).name, 'SHA256': 项['sha256'],
                '包内文件': f'作答原件/{序号:02d}-{Path(项["path"]).name}'}
               for 序号, 项 in enumerate(作答附件, 1)]
@@ -637,8 +637,26 @@ def 冷读学生视图(gate, 原包, 图序):
     视图 = {键: 原包[键] for 键 in 字段}
     图路 = iter(项['包内文件'] for 项 in 图序)
     视图['正文'] = gate.IMAGE.sub(lambda 图: f'![{图[1]}]({quote(next(图路))})', 视图['正文'])
-    视图['学生此前读过的本段各条'] = gate.IMAGE.sub(
-        lambda 图: f'【此前配图：{图[1]}】' if 图[1] else '【此前配图】', 视图['学生此前读过的本段各条'])
+    前文字段 = '学生此前读过的本段各条'
+
+    def 阅读视图(路线):
+        return dict(路线, **{前文字段: gate.IMAGE.sub(
+            lambda 图: f'【此前配图：{图[1]}】' if 图[1] else '【此前配图】', 路线[前文字段])})
+
+    def 下级路线视图(路线):
+        return 阅读视图({键: 路线[键] for 键 in (前文字段, '学生已学', '发送时点')})
+
+    视图 = 阅读视图(视图)
+    for 键 in ('RESTART_ROUTE_FIELD', 'R11_ROUTE_TITLE', 'R11_ROUTE_FIELD'):
+        字段名 = getattr(gate.cold, 键, None)
+        if not 字段名 or 字段名 not in 原包:
+            continue
+        内容 = 原包[字段名]
+        if 键 == 'RESTART_ROUTE_FIELD':
+            内容 = 下级路线视图(内容)
+        elif 键 == 'R11_ROUTE_FIELD':
+            内容 = {名: 下级路线视图(路线) for 名, 路线 in 内容.items()}
+        视图[字段名] = 内容
     实际图序 = [目标 for _, 目标, 是图 in local_links(视图['正文']) if 是图]
     gate.need(实际图序 == [项['包内文件'] for 项 in 图序], '学生正文实际图序与出包附件不同，请核对图位后重新出包')
     视图['冷读包SHA256'] = gate.cold.digest(原包)
@@ -650,8 +668,8 @@ def 冷读材料清单(gate, 冷读包, 图序):
     return {冷读包文件: gate.sha_bytes(视图), **{项['包内文件']: 项['SHA256'] for 项 in 图序}}
 
 
-def 冷读交付格式(冷读包, 包摘要, 清单):
-    return {
+def 冷读交付格式(gate, 冷读包, 包摘要, 清单):
+    首件 = {
         '冷读包SHA256': 包摘要,
         **{键: 冷读包[键] for 键 in ('草稿SHA256', '天', '阶段', '冷读轮')},
         '冷读者': '本人稳定号',
@@ -663,6 +681,14 @@ def 冷读交付格式(冷读包, 包摘要, 清单):
         '结论': '过或不过。过时必须改为 []，不过时至少写一项必改',
         '学生材料SHA256': 清单,
     }
+    路线首件 = {键: 首件[键] for 键 in ('逐句', '最早断点', '必须改', '可改', '结论')}
+    重启 = getattr(gate.cold, 'RESTART_ROUTE_FIELD', None)
+    补桥 = getattr(gate.cold, 'R11_ROUTE_FIELD', None)
+    if 重启 and 重启 in 冷读包:
+        首件[重启] = 路线首件
+    if 补桥 and 补桥 in 冷读包:
+        首件[补桥] = {名称: 路线首件 for 名称 in 冷读包[补桥]}
+    return 首件
 
 
 def 交前核对指令(稿名):
@@ -709,7 +735,14 @@ def 核对冷读首件(gate, draft_path, source, archive):
     问题 = gate.cold.receipt_problems(回执, 本次['稿头'], 本次['正文'], 本次['当前冷读包'], [],
                                      gate.clause_aligned, allow_rejection=True)
     gate.need(not 问题, '；'.join(问题))
-    return 回执['结论']
+    重启 = getattr(gate.cold, 'RESTART_ROUTE_FIELD', None)
+    补桥 = getattr(gate.cold, 'R11_ROUTE_FIELD', None)
+    判读 = [回执]
+    if 重启 and 重启 in 本次['当前冷读包']:
+        判读.append(回执[重启])
+    if 补桥 and 补桥 in 本次['当前冷读包']:
+        判读.extend(回执[补桥].values())
+    return '不过' if any(路线['结论'] == '不过' for 路线 in 判读) else '过'
 
 
 def 包内材料(gate, 本次, 卡, packet, role):

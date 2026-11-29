@@ -121,6 +121,10 @@ def build_day(root, day, gate=None):
                     add(sid, mid, '小结', source+f'字段 {i+1}｜块 {summary_start+1}-{len(pieces)}',
                         ''.join(pieces[summary_start:]), [_field(f,offset,len(f['text']))], False)
                 i += 1
+    # 首日B2/B3补桥与撤桥复作分别是原R11有价动作，不能作为同条放行。
+    separate_rewrites = {a['materialId'] for spec in reg.get('R11DepthRecoverySpecs', [])
+                         if spec['taskId'] in ('R11-DEPTH-B2', 'R11-DEPTH-B3')
+                         for a in spec['actions'] if a['actionId'] == 'write'}
     # 一份正文只能接同活动同阶段或紧接讲解目标的原登记甲型题。
     materials = {m['materialId']: m for m in reg['materials']}
     by_id = {s['stageId']: s for s in stages}
@@ -130,6 +134,10 @@ def build_day(root, day, gate=None):
     for item in items:
         if item['kind'] == '接手题':
             question = materials[item['material_id']]
+            if question['materialId'] in separate_rewrites:
+                item['kind'] = '净题'
+                combined.append(item)
+                continue
             previous = next((part for part in reversed(combined) if part['kind'] == '讲解'
                              and '接手题绑定' not in part and gate.handoff_pair(
                                  materials[part['material_id']], question, by_id[item['stage']], reg)), None)

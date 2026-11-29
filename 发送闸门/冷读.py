@@ -10,6 +10,17 @@ import re
 
 COLD_TYPES = ('开场', '续段开场', '讲解', '重讲', '专练', '补救', '答疑', '核答反馈', '小结', '同型框架', '收口')
 MIN_LINES = 3
+A1_COLD_ROUTES = 1
+R11_DEPTH_COLD_ROUTES = 1
+OPENING_PREVIEW_TERMS = 1
+PREVIEW_MESSAGE_TYPES = ('开场', '续段开场')
+RESTART_ROUTE_FIELD = '已核答后重启路线'
+RESTART_BODY_TIME = 'A1原接手题已有可信核答。重启接续讲解，前两块实收后单发本条。'
+RESTART_SUMMARY_TIME = 'A1原接手题已有可信核答。本轮讲解正文完整实收后，等学生本次说“继续”才发。'
+ROUTE_REQUIREMENT = (
+    '包顶层的本段前文、已学术语和发送时点对应首学。请按“已核答后重启路线”独立冷读同一组正文原句。'
+    '用顶层的“逐句、最早断点、必须改、可改、结论”填写首学判断，在回执的“已核答后重启路线”对象中再填写同样五项。'
+    '每条路线至少检查三句，并在“学生此时”写明该路线的阅读依据。两条路线都能看懂才能通过。')
 SEND_TIME = {
     '小结': '学生交了本段接手题、教师单发核答之后，学生说“继续”才发',
     '同型框架': '核答之后、学生说“继续”才发',
@@ -252,6 +263,123 @@ def round_key(rv):
     return None
 
 
+R11_ROUTE_FIELD = '条件补桥路线'
+R11_ROUTE_TITLE = '本包路线'
+R11_ROUTE_REQUIREMENT = (
+    '这是按登记推演的阅读路线。只有前文列出的材料可用于当前判读。'
+    '同题补桥属于原冻结稿上的复做，即便原规范答案未展示，也已经读题并有首次稿。'
+    '如有“条件补桥路线”，逐条另写同一组正文原句的逐句、最早断点、必须改、可改、结论，'
+    '用相同路线名称放进回执的“条件补桥路线”对象。任何一路的必须改未清都不得通过。')
+R11_MAIN_CLOSING = '本段接手原稿已冻结；同一条核答与规范答卷确已实收，学生本次说“继续”后才发。'
+R11_BRIDGE = '接手原稿已冻结，确认真实断点并完成付费定位后才进入补桥。当前讲解使用示范题。'
+R11_LOCAL_CHECK = '补桥后撤下示范和新增提示，单发同一道原净题复做；本次新稿另行提交并冻结，全部输出核答后才发。'
+R11_LOCAL_RETURN = R11_LOCAL_CHECK + ' 本条框架用于随本次新稿核答衔接回原目标。'
+
+
+def depth_cold_specs(register):
+    """首日两条补救用核答宿主锚定，取原课序和分支动作的登记身份。"""
+    stages = {s['stageId']: s for a in register.get('activities', []) for s in a['stages']}
+    specs = []
+    for raw in register.get('R11DepthRecoverySpecs', []):
+        if raw.get('taskId') not in ('R11-DEPTH-B2', 'R11-DEPTH-B3'):
+            continue
+        write = raw['originalWriteStageId']
+        teach, = (p['stageId'] for p in stages[write]['prerequisites'])
+        actions = {a['actionId']: a['materialId'] for a in raw['actions']}
+        label = raw['taskId'].removeprefix('R11-DEPTH-')
+        specs.append((label, (teach, write, raw['originStageId']), actions, raw['beforeEventId']))
+    return specs
+
+
+def depth_cold_context(rows, day, stage, specs):
+    """先按主线阶段和补救动作拆路；登记顺序只用于同一动作内的分块。"""
+    current = next((spec for spec in specs if stage in spec[1]), None) if day == 1 else None
+    if current is None:
+        return {}
+
+    def row_order(row):
+        _, _, _, kind, _, _ = row
+        if kind == '小结':
+            return 2
+        if kind == '规范答卷':
+            return 1
+        return 0
+
+    _, (_, _, current_origin), current_actions, _ = current
+    own = {mid: action for action, mid in current_actions.items()}
+    conditional_ids = {mid for spec in specs for mid in spec[2].values()}
+    targets = [row for row in rows if row[0] == day and row[2] == stage]
+    result = {}
+    for target in targets:
+        action = own.get(target[4])
+        label = current[0]
+        # 主线讲解的前文仍由正常先修词汇补充；桥内关联的是同一题原讲解及本次桥，不是同阶段稿件集合。
+        previous_routes = [('', [])]
+        for prior_label, prior_stages, prior_actions, next_stage in specs:
+            if next_stage not in current[1]:
+                continue
+            prior_main = [row for row in rows if row[0] == day and row[2] in prior_stages
+                          and row[4] not in conditional_ids and row[3] in ('讲解', '规范答卷', '小结', '同型框架')]
+            prior_main.sort(key=row_order)
+            prior_branch = [row for row in rows if row[0] == day and row[4] in
+                            {prior_actions[k] for k in ('bridge', 'write', 'check', 'return')}]
+            prior_lessons = [row for row in prior_main if row[3] == '讲解']
+            previous_routes = [
+                (f'（{prior_label}直接回主线）', prior_main),
+                (f'（{prior_label}补桥，桥前未实收原答卷）', prior_lessons + prior_branch),
+                (f'（{prior_label}补桥，桥前已实收原答卷）', prior_main + prior_branch),
+            ]
+
+        if action:
+            main_lessons = [row for row in rows if row[0] == day and row[2] == current[1][0]
+                            and row[3] == '讲解' and row[4] not in conditional_ids]
+            first_answer = [row for row in rows if row[0] == day and row[2] == current_origin
+                            and row[3] in ('规范答卷', '同型框架') and row[4] not in conditional_ids]
+            prior_branch = [row for row in rows if row[0] == day and row[4] in own and row[1] < target[1]]
+            timing = {'check': R11_LOCAL_CHECK, 'return': R11_LOCAL_RETURN}.get(action, R11_BRIDGE)
+            current_routes = [
+                (f'{label}补桥，未实收原答卷', main_lessons + prior_branch, timing),
+                (f'{label}补桥，已实收原答卷', main_lessons + first_answer + prior_branch, timing),
+            ]
+        else:
+            before = [row for row in targets if row[4] not in conditional_ids and row[1] < target[1]]
+            timing = None
+            if target[3] == '小结':
+                before += [row for row in rows if row[0] == day and row[2] == current_origin
+                           and row[3] in ('规范答卷', '同型框架') and row[4] not in conditional_ids]
+                next_main = '接下来的主线是三商品讲解。' if label == 'B2' else '接下来的主线是三商品真题。'
+                timing = R11_MAIN_CLOSING + next_main + '实际发现适用断点时，先按已登记条件补桥，再回主线。'
+            current_routes = [(f'{label}主线', before, timing)]
+
+        paths = {}
+        for prior_name, prior in previous_routes:
+            for title, before, timing in current_routes:
+                paths[title + prior_name] = ([(row[3], row[5]) for row in prior + before], timing)
+        result[target[1]] = paths
+    return result
+
+
+def depth_cold_packet(content, paths, terms, established):
+    if not paths:
+        return
+    projected = {}
+    for name, (messages, timing) in paths.items():
+        shown = [body for _, body in messages]
+        known = '\n'.join([established, *(body for kind, body in messages
+                                         if kind not in PREVIEW_MESSAGE_TYPES)])
+        projected[name] = {
+            '学生此前读过的本段各条': '\n\n——（下一条）——\n\n'.join(shown),
+            '学生已学': sorted(t for t in terms if t in known),
+            '发送时点': timing or content['发送时点'],
+        }
+    main = next(iter(projected))
+    content.update(projected.pop(main))
+    content[R11_ROUTE_TITLE] = main
+    if projected:
+        content[R11_ROUTE_FIELD] = projected
+    content['作答要求'] += R11_ROUTE_REQUIREMENT
+
+
 def packet_content(draft, header, body, sha, terms, before, forgotten):
     words = header.get('学生原话', [])
     return {
@@ -288,6 +416,23 @@ def packet(draft, stage_packets, archive=None, prep=None, *, tracked=(), tracked
 def assigned_reader_matches(receipt, recipient):
     return all(name_key(receipt.get(字段)) == name_key(recipient[键])
                for 键, 字段 in (('稳定号', '冷读者'), ('会话', '冷读会话')) if 键 in recipient)
+
+
+
+def route_observations(receipt, body, clause_aligned):
+    observations = {}
+    lines = receipt.get('逐句')
+    if isinstance(lines, list):
+        for item in lines:
+            if not isinstance(item, dict):
+                continue
+            quote, state = item.get('原句', ''), item.get('学生此时', '')
+            if not isinstance(quote, str) or not isinstance(state, str):
+                continue
+            key, reading = plain(quote), plain(state)
+            if len(key) >= 6 and key not in observations and clause_aligned(quote, body) and len(reading) >= 6:
+                observations[key] = reading
+    return observations
 
 
 def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned, *, material_check=None, assignment=None):
@@ -345,21 +490,42 @@ def receipt_problems(rv, header, body, cold_packet, formal_rows, clause_aligned,
         out.append('冷读者或冷读会话与写稿人、正式审查者或其会话相同')
     if reader in set(cold_packet['前轮冷读者']) or session in set(cold_packet['前轮冷读者']):
         out.append('冷读者在本阶段前轮已读过，改稿后须换新冷读者')
+    observations = route_observations(rv, body, clause_aligned)
+    out.extend(route_problems(rv, body, observations, strict=strict, allow_rejection=allow_rejection))
+    if RESTART_ROUTE_FIELD in cold_packet:
+        if not isinstance(rv.get('可改'), list):
+            out.append('首学路线须填写可改列表')
+        alternate = rv.get(RESTART_ROUTE_FIELD)
+        if not isinstance(alternate, dict) or not isinstance(alternate.get('可改'), list):
+            out.append('冷读回执须单独填写“已核答后重启路线”的五项判读')
+        else:
+            other = route_observations(alternate, body, clause_aligned)
+            out.extend('已核答后重启路线：' + issue for issue in route_problems(alternate, body, other, strict=strict,
+                                                                 allow_rejection=allow_rejection))
+            if other.keys() != observations.keys() or any(other[k] == v for k, v in observations.items()):
+                out.append('首学和重启须各自判读同一组正文原句，写明各自的阅读依据')
+    if R11_ROUTE_TITLE in cold_packet:
+        variants = cold_packet.get(R11_ROUTE_FIELD, {})
+        alternatives = rv.get(R11_ROUTE_FIELD, {})
+        if not isinstance(rv.get('可改'), list) or not isinstance(alternatives, dict) or alternatives.keys() != variants.keys():
+            out.append('条件补桥须完整填写包内各路线的独立判读')
+        else:
+            for name, alternate in alternatives.items():
+                if not isinstance(alternate, dict) or not isinstance(alternate.get('可改'), list):
+                    out.append(name + '：缺完整判读')
+                    continue
+                other = route_observations(alternate, body, clause_aligned)
+                out.extend(name + '：' + issue for issue in route_problems(alternate, body, other, strict=strict,
+                                                                 allow_rejection=allow_rejection))
+                if other.keys() != observations.keys() or other == observations:
+                    out.append(name + '：须独立判读同一组正文原句并写出阅读依据')
+    return out
+
+
+def route_problems(rv, body, observations, *, strict, allow_rejection):
+    out = []
     lines = rv.get('逐句')
-    seen = set()
-    good = 0
-    if isinstance(lines, list):
-        for item in lines:
-            if not isinstance(item, dict):
-                continue
-            quote, state = item.get('原句', ''), item.get('学生此时', '')
-            if not isinstance(quote, str) or not isinstance(state, str):
-                continue
-            key = plain(quote)
-            if len(key) >= 6 and key not in seen and clause_aligned(quote, body) and len(plain(state)) >= 6:
-                seen.add(key)
-                good += 1
-    if good < MIN_LINES:
+    if len(observations) < MIN_LINES:
         out.append('冷读逐句须至少%d条不同的正文原句，并写出学生此时在做什么' % MIN_LINES)
     first = rv.get('最早断点')
     if not isinstance(first, str) or first and (not first.strip() or first not in body):
