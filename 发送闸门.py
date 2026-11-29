@@ -1146,6 +1146,51 @@ def measure_widths(items):
 _FULL_WIDTH = {}
 _RENDERED_CODE = set()
 _RENDERED_MATH_TEXT = {}
+_DETACHED_PUNCTUATION = {}
+PUNCTUATION_READBACK = r"""() => [...document.querySelectorAll('article')].map(article => {
+    const walk = document.createTreeWalker(article, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+            return node.parentElement?.closest('[data-eq]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    const detached = new Set();
+    let equation = null;
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.matches('[data-eq]')) equation = node.querySelector('.katex-display .katex-html');
+            else if (node.matches('img, hr, ul, ol, table, h1, h2, h3, h4, h5, h6')) equation = null;
+            continue;
+        }
+        // 引文、表格或相邻列表项均有自己的正文起点。
+        const scope = 'blockquote, li, td, th, dt, dd, pre, figcaption';
+        if (equation && node.parentElement.closest(scope) !== equation.closest(scope)) equation = null;
+        const start = node.data.search(/[^\s\p{Cf}]/u);
+        if (start < 0 || !equation) continue;
+        const text = node.data.slice(start);
+        // 小数点和数字可被 Markdown 强调拆成两个文本节点。
+        // 只在同一段落内向后读，独立图、公式和换行会中断小数。
+        let decimal = false;
+        if (/^[.．]/u.test(text)) {
+            const block = node.parentElement.closest('p, li, td, th, dd, dt, article');
+            const tail = document.createRange();
+            tail.selectNodeContents(block);
+            tail.setStart(node, start + 1);
+            const fragment = tail.cloneContents();
+            for (const boundary of fragment.querySelectorAll('br, img, [data-eq], p, li, blockquote, table'))
+                boundary.replaceWith(' ');
+            decimal = /^[0-9０-９]/u.test(fragment.textContent.replace(/^\p{Cf}+/u, ''));
+        }
+        if (!decimal && /^[，。；：、！？…,:;!?.．]/u.test(text)) {
+            const range = document.createRange();
+            range.setStart(node, start);
+            range.setEnd(node, start + 1);
+            if (range.getBoundingClientRect().top >= equation.getBoundingClientRect().bottom - 1)
+                detached.add(text[0]);
+        }
+        equation = null;
+    }
+    return [...detached];
+})"""
 MATH_TEXT_READBACK = """() => {
     const separate = new Set(['mfrac', 'msub', 'msup', 'msubsup', 'munder', 'mover',
                               'munderover', 'mtable', 'mtr', 'mtd']);
@@ -1215,6 +1260,7 @@ def measure_bodies(texts):
     document=layout.layout_page(articles,equations,katex_dir())
     computed = {body:{} for body in bodies}
     math_text = {}
+    detached = {body:set() for body in bodies}
     try:
         with sync_playwright() as engine:
             browser = engine.chromium.launch(executable_path=browser_path,args=['--no-sandbox'])
@@ -1226,6 +1272,9 @@ def measure_bodies(texts):
                     rows=page.evaluate('window.layoutReady')
                     for body,row in zip(bodies,rows,strict=True):
                         computed[body][str(width)]=row
+                    if equations:
+                        for body, marks in zip(bodies, page.evaluate(PUNCTUATION_READBACK), strict=True):
+                            detached[body].update(marks)
                     if width == WIDTHS[0] and equations:
                         for body, row in zip(bodies, page.evaluate(MATH_TEXT_READBACK), strict=True):
                             spans = [(a, b) for kind, a, b, _ in segments(body) if kind in ('inline', 'display')]
@@ -1238,6 +1287,7 @@ def measure_bodies(texts):
         raise GateError('整稿 Chromium 渲染失败：'+str(exc).splitlines()[0]) from exc
     _FULL_WIDTH.update(computed)
     _RENDERED_MATH_TEXT.update(math_text)
+    _DETACHED_PUNCTUATION.update(detached)
     for body, article in zip(bodies, articles, strict=True):
         if re.search(r'<(?:pre|code)(?=[\s>])', article):
             _RENDERED_CODE.add(body)
@@ -1271,6 +1321,8 @@ def check_width(text, cached=None):
         return [hit('F11','本稿完整排版未通过：'+str(exc))], {}
     layout = _FULL_WIDTH[text]
     layout_hits = [hit('F11',f'{w}像素整稿越界、公式解析或图显示失败',str(row)) for w,row in layout.items() if row[1]>row[0] or any(row[2:])]
+    for mark in sorted(_DETACHED_PUNCTUATION.get(text, ())):
+        layout_hits.append(hit('F11', '独占公式后的句读另起，请将句读纳入该式或改写前后句', mark))
     if text in _RENDERED_CODE:
         layout_hits.append(hit('F06', '整稿实际排版出现代码格式'))
     if not items:
