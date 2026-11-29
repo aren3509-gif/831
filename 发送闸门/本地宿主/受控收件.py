@@ -42,6 +42,12 @@ def release_footer(day, number):
     return f'{RELEASE_SEPARATOR}✅ 第{day}天·第{number}条'
 
 
+def release_classroom_number(record, fallback):
+    number = record.get('课堂条号', fallback) if record is not None else fallback
+    need(type(number) is int and 0 < number <= fallback, '原放行的课堂条号无效')
+    return number
+
+
 def teaching_deadline(value):
     need(isinstance(value, str) and value, '教学预约缺有效UTC截止')
     stamp = datetime.fromisoformat(value)
@@ -202,6 +208,7 @@ def received_row_problems(con, key, at, original, identity, wire, proof, recover
         _, row_day, number = key.split(':')
         need(isinstance(envelope, dict) and isinstance(envelope.get('text'), str), '正文信封格式不符')
         text = envelope['text']
+        number = release_classroom_number(record, int(number))
         if not text.endswith(release_footer(row_day, number)):
             problems.append(f'受控收件正文末尾放行编号不同：{key}')
         need(isinstance(envelope.get('attachments'), list), '附件信封格式不符')
@@ -425,6 +432,7 @@ def prepare(db):
         CREATE TABLE IF NOT EXISTS reservation(key TEXT PRIMARY KEY, reservation TEXT NOT NULL, wire BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS delivery(key TEXT PRIMARY KEY, identity BLOB NOT NULL, wire BLOB NOT NULL, at TEXT NOT NULL, receipt BLOB);
         CREATE TABLE IF NOT EXISTS reservation_clock(key TEXT PRIMARY KEY, deadlineUTC TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS reservation_reissue(key TEXT PRIMARY KEY, bindingSHA256 TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS media(key TEXT NOT NULL, indexInMessage INTEGER NOT NULL, content BLOB NOT NULL,
                mime TEXT NOT NULL, PRIMARY KEY(key,indexInMessage));
         CREATE TABLE IF NOT EXISTS student(id TEXT PRIMARY KEY, at TEXT NOT NULL, body BLOB NOT NULL);
@@ -756,6 +764,61 @@ class Service:
                 need(len(received) == 1 and received[0].ok and sha(received[0].body()) == item['sha256'],
                      '上一条默认页取到的图片与原件不同')
 
+    def verify_numbered_reissue(self, con, key, document, wire, event_rows=None):
+        binding = document.get('原号重发')
+        if binding is None:
+            need('课堂条号' not in document and '重发原条' not in document, '课堂原号缺受控重发绑定')
+            return None
+        need(self.layout_gate is not None, '本端缺原号重发校验程序')
+        if event_rows is None:
+            _, event_rows = self.ledger.read(remember=False)
+        _, day, number = key.split(':')
+        day, number = int(day), int(number)
+        releases = [r['record'] for r in event_rows if r.get('kind') == 'release'
+                    and r['record']['day'] == day and r['record']['M'] < number]
+        try:
+            original_number = self.layout_gate.reissue_release_number(
+                dict(day=day, releases=releases), self.layout_gate.runtime(), self.layout_gate.registry(),
+                document['类型'], document['阶段'], wire['text'].removesuffix(
+                    release_footer(day, document['课堂条号'])), document)
+        except self.layout_gate.GateError as exc:
+            raise ValueError(str(exc)) from exc
+        need(original_number == document['课堂条号'], '原号重发缺对应当日开放登记')
+        source = binding['原稿']
+        source_event = next((r for r in event_rows if r.get('key') == source['key']), None)
+        row = con.execute('SELECT identity,at,wire,receipt FROM delivery WHERE key=?', (source['key'],)).fetchone()
+        need(source_event and row and row[3] and sha(encoded(source_event['record'])) == source['releaseSHA256'],
+             '受控端无本次原讲解的原日志或实际呈现回执')
+        identity, accepted, original_wire, receipt = row
+        receipt = read_received_receipt(receipt, source['key'])
+        identity = json.loads(identity)
+        need(identity.get('eventSHA256') == sha(encoded(source_event))
+             and identity.get('payloadSHA256') == source['payloadSHA256'] == sha(original_wire)
+             and encoded(wire) == original_wire
+             and wire['text'] == source_event['body'] + release_footer(day, original_number),
+             '原号重发与原放行的正文、课堂号或有序图片信封不同')
+        verify_received_presentation(source['key'], receipt, source['payloadSHA256'], wire['attachments'])
+        verify_received_media(con, source['key'], wire['attachments'])
+        student = binding['学生消息']
+        seen = con.execute('SELECT at,body FROM student WHERE id=?', (student['id'],)).fetchone()
+        need(seen and seen[1] == student['text'].encode()
+             and datetime.fromisoformat(seen[0]) > datetime.fromisoformat(accepted),
+             '重发原话须是原放行实际呈现后真实收到的当次学生消息')
+        cutoff_key = f"release:{day}:{binding['登记']['afterRelease']}"
+        cutoff_event = next((r for r in event_rows if r.get('key') == cutoff_key), None)
+        cutoff_row = con.execute('SELECT identity,at,receipt FROM delivery WHERE key=?', (cutoff_key,)).fetchone()
+        need(cutoff_event and cutoff_row and cutoff_row[2]
+             and json.loads(cutoff_row[0]).get('eventSHA256') == sha(encoded(cutoff_event))
+             and read_received_receipt(cutoff_row[2], cutoff_key).get('payloadSHA256') == cutoff_event['record']['投递SHA256'],
+             '本次登记截点缺独立原放行和实收回执')
+        need(datetime.fromisoformat(seen[0]) > datetime.fromisoformat(cutoff_row[1]),
+             '重发原话必须是本次登记截点对应放行之后新收到的学生消息')
+        context = con.execute('SELECT media FROM student_context WHERE id=?', (student['id'],)).fetchone()
+        need(context is None or json.loads(context[0]) == [], '原号重发须使用单独的编号指令')
+        latest = con.execute('SELECT id FROM student ORDER BY rowid DESC LIMIT 1').fetchone()
+        need(latest == (student['id'],), '登记的重发原话已经被后续学生输入替换')
+        return sha(encoded(binding))
+
     def reserve(self,p):
         need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
              p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'预约前实际Git或运行账不匹配')
@@ -794,17 +857,25 @@ class Service:
              '上下文依据未核准完全一致的预约载荷')
         with closing(connection(self.db)) as con,con:
             con.execute('BEGIN IMMEDIATE')
+            reissue_sha = self.verify_numbered_reissue(
+                con, p['key'], dict(p['intent'].get('extra', {}), 类型=kind, 阶段=p['intent'].get('stage')), p['wire'])
             continuation_sha=受控小结许可.reserve(con,self,p)
             prior=con.execute('SELECT reservation,wire FROM reservation WHERE key=?',(p['key'],)).fetchone()
             saved=con.execute('SELECT deadlineUTC FROM reservation_clock WHERE key=?',(p['key'],)).fetchone()
+            saved_reissue = con.execute('SELECT bindingSHA256 FROM reservation_reissue WHERE key=?', (p['key'],)).fetchone()
             wanted=(proof['reservationId'],wire)
             need(prior in (None,wanted),'同一编号预约了不同内容')
             if prior:
                 need(saved == ((deadline,) if deadline is not None else None), '同一编号预约了不同的教学截止')
+                need(saved_reissue == ((reissue_sha,) if reissue_sha is not None else None), '同一编号预约了不同的原号重发')
             else:
                 con.execute('INSERT INTO reservation VALUES (?,?,?)',(p['key'],*wanted))
                 if deadline is not None:
                     con.execute('INSERT INTO reservation_clock VALUES (?,?)',(p['key'],deadline))
+                if reissue_sha is not None:
+                    con.execute('INSERT INTO reservation_reissue VALUES (?,?)', (p['key'], reissue_sha))
+        if reissue_sha is not None:
+            proof = dict(proof, boundReissueSHA256=reissue_sha)
         if continuation_sha is not None:
             proof=dict(proof,boundSummaryContinuationSHA256=continuation_sha)
         return dict(proof, previousImageReadback=image_readback) if image_readback is not None else proof
@@ -833,7 +904,7 @@ class Service:
                 cutoff = teaching_deadline(deadline)
                 need(saved == (deadline,) and record.get('teachingDeadlineUTC') == deadline,
                      '实际教学截止与独立预约或原日志不同')
-            suffix = release_footer(record['day'], record['M'])
+            suffix = release_footer(record['day'], release_classroom_number(record, record['M']))
             need(wire['text']==event['body']+suffix and record['宿主预留']==p['reservation'] and
                  record['投递SHA256']==sha(raw),'正文、编号、预约或有序图载荷非原字节')
             order=git(self.ledger.root,'rev-list','--reverse',head).splitlines()
@@ -842,6 +913,12 @@ class Service:
                 need(p.get('releaseCommit') == identity['releaseCommit'], '请求提交与远端原事件不符')
                 need(record.get('端') == self.side, '原授权属于另一端')
             prior=con.execute('SELECT identity,receipt,at FROM delivery WHERE key=?',(key,)).fetchone()
+            binding = record.get('原号重发')
+            saved_reissue = con.execute('SELECT bindingSHA256 FROM reservation_reissue WHERE key=?', (key,)).fetchone()
+            need(saved_reissue == ((sha(encoded(binding)),) if binding is not None else None),
+                 '原号重发与原预约的依据不同')
+            if prior is None:
+                self.verify_numbered_reissue(con, key, record, wire, rows)
             continuation_sha=受控小结许可.deliver(con,self,record,p,already_accepted=prior is not None)
             if continuation_sha is not None:
                 identity['summaryContinuationSHA256']=continuation_sha

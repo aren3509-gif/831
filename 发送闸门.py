@@ -1318,6 +1318,137 @@ def read_draft(path):
     return p, raw, h, body
 
 
+def classroom_number(record):
+    """既有放行没有单列课堂号，当时显示的编号等于流水。"""
+    number = record.get('课堂条号', record['M'])
+    need(type(number) is int and 0 < number <= record['M'], '放行的课堂条号无效')
+    return number
+
+
+def reissue_request_number(words):
+    """只认一条独立、当次、明示课堂号的重发指令。"""
+    if not isinstance(words, str) or any(char in words for char in '\r\n') or command_problems(words, '重发原话'):
+        return None
+    command = re.fullmatch(r'(?:请(?:你)?[ \t]*)?(?:把[ \t]*)?'
+                           r'(?:(?:重发|重新输出|重新发|重新发送|重讲|重新讲|再发)[ \t]*第[ \t]*([1-9][0-9]{0,8})[ \t]*条'
+                           r'|第[ \t]*([1-9][0-9]{0,8})[ \t]*条[ \t]*(?:重发|重新输出|重新发|重新发送|重讲|重新讲|再发))'
+                           r'[。！!]?\s*', words.strip())
+    return int(command.group(1) or command.group(2)) if command else None
+
+
+REISSUE_REGISTRATION = ('day', 'event', 'segment', 'number', 'afterRelease')
+
+
+def reissue_position(row, stages):
+    stage = row.get('阶段')
+    event = stages.get(stage)
+    section = row.get('课段') or {}
+    segment = section.get('index', row.get('段'))
+    if row.get('事件', event) != event or row.get('段', segment) != segment:
+        return None
+    return (event, segment)
+
+
+def reissue_scope(sess, rt, reg):
+    """从已登记的流水截点定位原讲解，并按新放行绑定判定是否完成。"""
+    registered = rt.get('pendingClassroomReissue')
+    if registered is None:
+        return None
+    need(isinstance(registered, dict) and all(key in registered for key in REISSUE_REGISTRATION),
+         '原号重发登记缺日号、活动、段、课堂号或流水截点')
+    request = {key: registered[key] for key in REISSUE_REGISTRATION}
+    day, event, segment, number, cutoff = request.values()
+    need(type(day) is int and day > 0, '原号重发登记日号无效')
+    if day != sess['day'] or day != rt.get('day'):
+        return None
+    stages = {stage['stageId']: stage['activityId'] for stage in day_stages(reg, day)}
+    need(isinstance(event, str) and event in stages.values(), '原号重发登记活动不在当日日表')
+    if stages.get(rt.get('currentStageId')) != event:
+        return None
+    releases = sess['releases']
+    need(all(type(item) is int and item > 0 for item in (segment, number, cutoff))
+         and cutoff <= len(releases), '原号重发登记的段、课堂号或流水截点无效')
+    originals = [row for row in releases[:cutoff] if row.get('类型') == '讲解' and row.get('day') == day
+                 and classroom_number(row) == number and reissue_position(row, stages) == (event, segment)]
+    need(len(originals) == 1, '登记截点之前找不到唯一的同活动同段原课堂放行')
+    original = originals[0]
+    need(type(original['M']) is int and 0 < original['M'] <= cutoff
+         and releases[original['M'] - 1] == original, '原讲解流水与会话原位置不符')
+    origin = dict(key=f"release:{day}:{original['M']}", stage=original['阶段'],
+                  releaseSHA256=evidence.digest(original), draftSHA256=original['草稿SHA256'],
+                  bodySHA256=original['正文SHA256'], payloadSHA256=original['投递SHA256'])
+    for row in releases[cutoff:]:
+        binding = row.get('原号重发') or {}
+        if (row.get('类型') == '重讲' and row.get('day') == day and row['M'] > cutoff
+                and row.get('阶段') == origin['stage'] and row.get('课堂条号') == row.get('重发原条') == number
+                and row.get('事件', event) == event and row.get('段', segment) == segment
+                and row.get('正文SHA256') == origin['bodySHA256']
+                and row.get('投递SHA256') == origin['payloadSHA256']
+                and binding.get('登记') == request and binding.get('原稿') == origin):
+            return request, origin, row
+    return request, origin, None
+
+
+def reissue_next_step(sess, rt):
+    """报告与放行入口共用同一原号重发判断。"""
+    try:
+        scope = reissue_scope(sess, rt, registry())
+    except (GateError, KeyError, TypeError) as exc:
+        return '下一步：核回原号重发登记和原放行（' + str(exc) + '）'
+    if scope is None:
+        return ''
+    request, _, delivered = scope
+    number = request['number']
+    if delivered is None:
+        return f'下一步：等学生明确要求重发第{number}条，再从该条开头原号重发'
+    if not any(r.get('类型') not in ('事务', '接手报告')
+               for r in sess['releases'][delivered['M']:]) and not waiting_submissions(sess, rt):
+        return f'下一步：第{number}条已原号重发，等学生作答'
+    return ''
+
+
+def reissue_intent(sess, rt, reg, header, student_prev, body):
+    typ, stage = header.get('类型'), header.get('阶段')
+    text = header.get('学生原话', '')
+    raw_number = header.get('重发原条', '')
+    scope = reissue_scope(sess, rt, reg)
+    if not raw_number and (scope is None or scope[2] is not None or typ in ('事务', '接手报告')):
+        need(typ != '重讲' or not (reissue_request_number(text) or reissue_request_number(student_prev)),
+             '编号重发须使用已登记的原号重发，并填写“重发原条”')
+        return None
+    need(scope is not None and scope[2] is None, '当前没有待办理的同段原号重发登记')
+    request, origin, _ = scope
+    need(typ == '重讲' and stage == origin['stage'] and raw_number == str(request['number']),
+         f"须先在本段原号重发第{request['number']}条")
+    student_event = header.get('学生事件', '')
+    need(reissue_request_number(text) == request['number'] and text == student_prev
+         and re.fullmatch(r'[^\s]{1,200}', student_event),
+         '原号重发须逐字引用用户当次明确指明同一条号的原话，并填写其学生事件号')
+    need(sha_text(body) == origin['bodySHA256'], '原号重发须逐字使用原放行正文')
+    return {'登记': request, '原稿': origin, '学生消息': {'id': student_event, 'text': text}}
+
+
+def reissue_release_number(sess, rt, reg, typ, stage, body, extra):
+    """直达放行入口也只能发本次登记的原正文，由收件端再核用户事件。"""
+    scope = reissue_scope(sess, rt, reg)
+    binding = extra.get('原号重发')
+    need(binding is None or isinstance(binding, dict), '原号重发绑定格式不符')
+    if scope is None or scope[2] is not None or typ in ('事务', '接手报告'):
+        need(binding is None and '重发原条' not in extra and '课堂条号' not in extra,
+             '当前没有待办理的同段原号重发登记')
+        return None
+    request, origin, _ = scope
+    student = (binding or {}).get('学生消息') or {}
+    need(typ == '重讲' and stage == origin['stage'] and binding is not None and isinstance(student, dict)
+         and binding.get('登记') == request and binding.get('原稿') == origin
+         and extra.get('重发原条') == request['number'] == extra.get('课堂条号')
+         and reissue_request_number(student.get('text')) == request['number']
+         and type(student.get('id')) is str and bool(student['id'])
+         and sha_text(body) == origin['bodySHA256'],
+         f"须先按用户明确原话重发本段第{request['number']}条，再核答或继续")
+    return request['number']
+
+
 def printable(body, day, m):
     return body + '\n\n✅ 第%d天·第%d条' % (day, m)
 
@@ -2686,7 +2817,7 @@ def verified_previous_images(event, identity, readback):
         (attachment_original(row)[0], row['start'], row['end']) == (image_source_path(pos.group(2)), pos.start(), pos.end())
         for row, pos in zip(manifest, positions)), '上一条实际显示的图片数量、顺序或原图位不符')
     record = event['record']
-    wire = dict(text=printable(event['body'], record['day'], record['M']), attachments=manifest)
+    wire = dict(text=printable(event['body'], record['day'], classroom_number(record)), attachments=manifest)
     need(evidence.digest(wire) == identity['payloadSHA256'], '上一条图片读回与实际原投递信封不符')
     return dict(identity=identity, readOnly=True, displayedAttachments=manifest)
 
@@ -2786,6 +2917,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
     intent = dict(day=sess['day'], side=side, draft=draft_rel, draftSHA256=draft_sha, bodySHA256=sha_text(body),
                   stage=stage, type=typ, source=source, extra=extra)
     reg, rt = registry(), runtime()
+    reissue_no = reissue_release_number(sess, rt, reg, typ, stage, body, extra)
     deadline = teaching_deadline(rt, sess['day'], typ, side)
     issues = independent_question_problems(reg, rt, sess, typ, stage)
     if pending is None:
@@ -2801,6 +2933,9 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         deadline = record.get('teachingDeadlineUTC')
         need(record['规则版本']==rules_version() and record['放行前'].get('requirementsSHA256')==evidence.digest(append_requirements()),
              '原预留后的规则或要求已经变化，先只读核回该次投递')
+        if reissue_no is not None:
+            need(wire['text'] == printable(body, sess['day'], reissue_no)
+                 and evidence.digest(wire) == extra['原号重发']['原稿']['payloadSHA256'], '重试的原号投递信封与原稿不同')
         if '准入取文' in extra:
             need(wire['text'] == printable(body, sess['day'], record['M']), '重试的准入取文正文与原投递不同')
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
@@ -2826,7 +2961,10 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         if '冷读前像' in extra:
             need(extra['冷读前像']['基准提交'] == pre['ruleHead'], '现场冷读之后规则提交变化，请重核')
         m = len(sess['releases']) + 1
-        wire = dict(text=printable(body, sess['day'], m), attachments=attachment_manifest(body))
+        wire = dict(text=printable(body, sess['day'], reissue_no or m), attachments=attachment_manifest(body))
+        if reissue_no is not None:
+            need(evidence.digest(wire) == extra['原号重发']['原稿']['payloadSHA256'],
+                 '原号重发的正文、原号或有序图片字节与原投递不同')
         if summary_proof is not None:
             need(summary_proof['binding']['closing']['payloadSHA256'] == evidence.digest(wire),
                  '原继续许可与当前小结的投递信封已不同')
@@ -2850,6 +2988,9 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         if summary_proof is not None:
             request['summaryContinuationProof'] = summary_proof
         reservation = native_ok(side, 'reserve-release', request)
+        if reissue_no is not None:
+            need(reservation.get('boundReissueSHA256') == evidence.digest(extra['原号重发']),
+                 '宿主未核准本段的原放行和本次真实用户原话')
         image_readback = None
         if image_identity is not None:
             image_readback = verified_previous_images(previous_image, image_identity, reservation.get('previousImageReadback'))
@@ -2897,7 +3038,10 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             verify_release_projection(extra['准入取文'], body, wire['attachments'])
         save_json(journal, pending)
     real_teaching_clock = typ not in CLOCK_EXEMPT_TYPES and rt.get('timeBasis') == 'occupied-wall-clock-v1'
-    with admission_runtime_lock(real_teaching_clock or '准入取文' in extra or '核答依据运行账摘要' in extra):
+    with admission_runtime_lock(real_teaching_clock or reissue_no is not None or '准入取文' in extra or '核答依据运行账摘要' in extra):
+        if reissue_no is not None:
+            reissue_release_number(sess, runtime(), reg, typ, stage, body, extra)
+            need(wire['attachments'] == attachment_manifest(body), '锁内原号重发的有序图片字节已变')
         keep_reserved_deadline(teaching_deadline(runtime(), sess['day'], typ, side), deadline)
         if '核答依据运行账摘要' in extra:
             need(extra['核答依据运行账摘要']==evidence.digest(runtime()),'锁内收稿或核答依据已变，须按真实状态重核')
@@ -3019,7 +3163,7 @@ def cmd_recover_delivery(a):
     key = 'release:%d:%d' % (day, number)
     need(event.get('kind') == 'release' and event.get('key') == key and event in rows,
          '远端缺本次待核回的原始放行事件，保留待处理记录')
-    need(wire.get('text') == printable(event['body'], day, number) and sha_text(event['body']) == record['正文SHA256'] and
+    need(wire.get('text') == printable(event['body'], day, classroom_number(record)) and sha_text(event['body']) == record['正文SHA256'] and
          isinstance(wire.get('attachments'), list) and evidence.digest(wire) == record['投递SHA256'],
          '待核回的原信封与远端放行文字、编号或有序附件不符')
     release_commit = ledger.event_commit(head, rows, event, pending['expectedHead'])
@@ -3033,10 +3177,13 @@ def cmd_recover_delivery(a):
     need(result.get('identity') == identity and isinstance(result.get('receipt'), dict),
          '宿主原回执与待查询的授课端、原授权提交、预留或信封不符')
     complete_delivery(sess, record, wire, result['receipt'], journal)
+    visible = classroom_number(record)
+    identifier = (f'第{day}天第{number}条' if visible == number else
+                  f'第{day}天流水{number}（课堂第{visible}条）')
     if result['receipt'].get('scope') == 'local-checkout':
-        print('已核回第%d天第%d条的本地受控收件回执。平台显示另按原入口核对。' % (day, number))
+        print(f'已核回{identifier}的本地受控收件回执。平台显示另按原入口核对。')
     else:
-        print('已核回第%d天第%d条的原投递回执。' % (day, number))
+        print(f'已核回{identifier}的原投递回执。')
     return 0
 
 def cmd_check(a):
@@ -3060,8 +3207,11 @@ def cmd_check(a):
     reg, rt, rec = registry(), runtime(), receipt_now()
     stage = h.get('阶段', '')
     hits = pending_feedback_problems(reg, rt, sess, typ)
-    lesson, lesson_hits = onsite_lesson_metadata(sess, typ, stage, body, sha_text(raw), R)
-    hits += lesson_hits
+    reissue = reissue_intent(sess, rt, reg, h, a.student_prev or '', body)
+    lesson = {}
+    if reissue is None:
+        lesson, lesson_hits = onsite_lesson_metadata(sess, typ, stage, body, sha_text(raw), R)
+        hits += lesson_hits
     answering = answering_now(rt, sess)
     answer_text = ''
     reading_proof = None
@@ -3080,13 +3230,15 @@ def cmd_check(a):
     receipt_proof={}
     if typ == '事务' and h.get('收稿'):
         hits += check_receipt_header(h['收稿'],sess,rt,h.get('学生事件'),receipt_proof)
-    if typ != '小结' or not lesson:
+    if reissue is None and (typ != '小结' or not lesson):
         hits += progress_check(reg, rt, rec, sess, stage, typ, h.get('倒退原话', ''), '', False)
     if h.get('倒退原话') and h.get('倒退原话') not in (a.student_prev or ''):
         hits.append(hit('F21', '倒退原话须是学生上条消息的原话'))
     hits += rhythm_check(sess, typ, a.student_prev)
     source = h.get('来源', '')
-    if source.startswith('材料'):
+    if reissue is not None:
+        need(source in ('', '当场') and not h.get('倒退原话'), '原号重发须用当场稿并保留原放行绑定')
+    elif source.startswith('材料'):
         hits.append(hit('F25', '已审材料必须经双审封存后使用取命令'))
     else:
         day = sess['day']
@@ -3115,7 +3267,7 @@ def cmd_check(a):
         if not daily_closing_matches(body, instructions):
             hits.append(hit('F19', '本续段收口须逐字使用日报中的改进指令'))
             instructions = ''
-    bh, extra, _ = body_checks(body, typ, sess['day'], R,reg,None,answer_text,answering,stage=stage,source=source,
+    bh, extra, _ = body_checks(body, typ, sess['day'], R,reg,None,answer_text,answering and reissue is None,stage=stage,source=source,
                                closing_instructions=instructions if not hits else '',draft_header=h)
     hits += bh
     if typ == '纯判定' and answer_text == '':
@@ -3133,6 +3285,9 @@ def cmd_check(a):
     extra_fields=dict(学生上条=a.student_prev or '',倒退原话=h.get('倒退原话',''),学生原答=h.get('学生原答',''),收稿=h.get('收稿',''), **cold_capture)
     if lesson:
         extra_fields['课段'] = lesson
+    if reissue is not None:
+        number = reissue['登记']['number']
+        extra_fields.update(课堂条号=number, 重发原条=number, 原号重发=reissue)
     if reading_proof is not None:
         extra_fields.update(读题依据=reading_proof, 核答依据运行账摘要=evidence.digest(rt))
     need(not extra_fields['收稿'] or typ=='事务','只有事务可以登记收稿')
@@ -3157,8 +3312,8 @@ def cmd_check(a):
         _,_,checked,issues=submission_events(dict(sess,releases=sess['releases']+[candidate]),rt,reg)
         need(not issues and ident in checked,'；'.join(issues) or '核答前须收齐同一冻结版本的原件并核清全部输出')
     continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
-    m, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields, **continuation)
-    print_delivery(body, sess['day'], m)
+    _, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields, **continuation)
+    print_delivery(body, sess['day'], classroom_number(rec_))
     return 0
 
 
@@ -5469,7 +5624,7 @@ def delivered_cold_context(root, prior, day):
             if raw is None or sha_bytes(raw) != row['草稿SHA256']:
                 continue
             header, body = parse_draft(raw.decode())
-            wire = dict(text=printable(body, n, row['M']), attachments=proof.get('displayedAttachments'))
+            wire = dict(text=printable(body, n, classroom_number(row)), attachments=proof.get('displayedAttachments'))
             if (row.get('阶段', '') == header.get('阶段', '') and sha_text(body) == row['正文SHA256']
                     and isinstance(wire['attachments'], list) and evidence.digest(wire) == proof['payloadSHA256']):
                 history.append((n, row['M'], name, row['草稿SHA256'], header.get('阶段', ''), body))
@@ -7840,6 +7995,9 @@ def handover_report(s, receipt, code):
 def next_step(s, rt):
     """数学二教训 S1/S5：接手报告的“下一步”由程序按课堂状态给出，与闸门准许的动作一致，
     不让换端后跳过核答、小结或直接进下一段。"""
+    resume = reissue_next_step(s, rt)
+    if resume:
+        return resume
     last = s['releases'][-1] if s['releases'] else {}
     return next_step_from(last.get('类型'), bool(last.get('接手题绑定')), waiting_submissions(s, rt))
 
