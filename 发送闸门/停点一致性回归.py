@@ -129,7 +129,7 @@ def main(root):
                 assert projection['plan'][2]['stageId'] == selected, (label, projection)
             if stop:
                 assert projection['stop'] == stop, (label, projection)
-                assert report.startswith(f"{sess['day']}｜{gate.stage_names(registry)[stop]}｜"), (label, report)
+                assert report.startswith(f"{sess['day']}｜{gate.stage_names(registry).get(stop, stop)}｜"), (label, report)
             if locator:
                 aid, step = locator
                 lines = output.splitlines()
@@ -421,8 +421,9 @@ def main(root):
         clock.update(closed=True, closeEvidence={'pendingWork': [{'reference': day1_resume}]})
         clock['closedSHA256'] = gate.evidence.digest(clock)
         state = sealed_state
-        verify('第1天封存有未完，等待当次真实续课授权', session(k=1), selected=day1_resume, stop=day1_resume,
-               locator=(day1_activity, 2), brief_text='第1天已封存有未完，须取得本次真实续课授权')
+        verify('第1天封存有未完，等待当次真实续课授权', session(k=1), selected=opening, stop='开场',
+               action='按封存清单取开场白', brief_text='第1天已封存有未完，须取得本次真实续课授权')
+        assert '- 第1天计划恢复点：' not in brief.build()
 
         state = copy.deepcopy(state)
         state['currentStageId'] = opening
@@ -431,8 +432,8 @@ def main(root):
         state['occupiedClock'].update(continuationSession=1, restartPolicy=policy,
                                       startedAtUTC='2099-01-01T01:00:00Z')
         state['occupiedContinuationHistory'] = {'1': [{'restartPolicy': policy}]}
-        verify('第1天已合法开始重启续段，虽有旧完成仍回开场', session(k=1), selected=opening, stop=opening,
-               locator=('S6-A1', 1), brief_text='第1天重启已开始')
+        verify('第1天已合法开始重启续段，虽有旧完成仍回开场', session(k=1), selected=opening, stop='开场',
+               action='按封存清单取重启开场白', locator=('S6-A1', 1), brief_text='第1天重启已开始')
 
         restart_activity, restart_attempt = 'S6-D1-WORK', 'S6-D1-Attempt'
         d1_teach, d1_write, d1_freeze, d1_check = 'S6-D1-T', 'S6-D1-W', 'S6-D1-F', 'S6-D1-C'

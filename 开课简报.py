@@ -197,6 +197,13 @@ def restart_active(state):
             and policy.get('choice') == '重启第1天' and history[-1].get('restartPolicy') == policy)
 
 
+def awaiting_first_restart(state, pending):
+    clock = state.get('occupiedClock') or {}
+    return (state.get('formalStarted') is True and state.get('day') == 1
+            and clock.get('closed') is True and not restart_active(state)
+            and bool(pending or (clock.get('closeEvidence') or {}).get('pendingWork')))
+
+
 def plan_focus(reg, state, receipt, day, done):
     if not receipt or receipt.get('day') != day:
         return None
@@ -285,6 +292,8 @@ def day_plan_selection(reg, day, done, *, report_progress=True, focus=None):
 def opening_plan(reg, state, receipt, day, done):
     """简报和闸门校验共用原日表选段及进度显示。"""
     state = state or {}
+    if day == 1 and awaiting_first_restart(state, (receipt or {}).get('pendingCandidates')):
+        return False, None, day_plan_selection(reg, day, done, report_progress=False)
     focus = plan_focus(reg, state, receipt, day, done)
     report_progress = day != 1 or state.get('formalStarted') is not True
     if not report_progress and receipt and receipt.get('day') == day and not restart_active(state):
@@ -546,7 +555,7 @@ def restart_point_lines(state, pending):
                              if row.get('day') == 1 and row.get('stageId'))
         return ['- 下一起点：**第1天重启已开始**。按实际发送、各稿补核和当前只读回执核对下一段。',
                 f"- 已登记的第1天复习发送：{'、'.join(sent) or '无'}。"]
-    if clock.get('closed') is not True:
+    if not awaiting_first_restart(state, pending):
         return []
     names = supplemental_check_names(pending)
     return ['- 下一起点：**第1天已封存有未完，须取得本次真实续课授权；重启从开场白开始，按重启教稿完整重教**；' +
@@ -558,6 +567,10 @@ def plan_resume_line(day, resume):
     if resume:
         return f"- 第{day}天计划恢复点：{resume[0]['activityId']} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。"
     return f'- 第{day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。'
+
+
+def opening_action_line(position):
+    return '- 闸门接续动作：' + position['next'].removeprefix('下一步：')
 
 
 def report_footer(code, timestamp):
@@ -667,6 +680,7 @@ def build():
             out.append(f'- **第{day}天停点核对失败：{exc}。先诊断，再定位。**')
         else:
             total, plan_lines = day_plan(opening)
+            out.append(opening_action_line(opening))
             if opening['show_plan_resume']:
                 out.append(plan_resume_line(plan_day, opening['plan']))
         cp = json.dumps(state.get('checkpoint'), ensure_ascii=False)

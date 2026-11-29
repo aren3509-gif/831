@@ -8598,6 +8598,9 @@ def opening_position(rt, receipt, sess, reg, brief_program):
              '当前可信只读回执缺少实际学习事件或未完清单')
     done = brief_program.completed_ids(rt, receipt) if formal else set()
     position = resolve_opening_position(rt, receipt, sess, reg, brief_program, done)
+    if position['day'] == 1 and brief_program.awaiting_first_restart(rt, receipt.get('pendingCandidates')):
+        position.update(stop='开场',
+                        next='下一步：先取得本次续课授权并核回原重启事务，再按封存清单取开场白')
     reissue_action = reissue_next_step(sess, rt)
     if reissue_action:
         position['next'] = reissue_action
@@ -9047,6 +9050,9 @@ def resolve_opening_position(rt, receipt, sess, reg, brief_program, done):
     if closing:
         position['next'] = next_step_from('收口', False, [])
     elif restart and day == current_day and not focus:
+        if not sess['releases'] and not rt.get('day1RestartReviewDeliveries'):
+            position.update(stop='开场', next='下一步：按封存清单取重启开场白')
+            return position
         candidate = restart_teaching_next(rt, receipt, sess, reg)
         if candidate:
             stage = candidate['阶段']
@@ -9124,6 +9130,8 @@ def checked_brief_code(brief, runtime_state, receipt, sess):
         need(restart_lines == brief_program.restart_point_lines(runtime_state, pending),
              '简报重启起点与当前停点不一致')
         plan_lines = [line for line in status_lines if re.match(r'^- 第\d+天计划(?:恢复点|阶段均已完成)', line)]
+        need([line for line in status_lines if line.startswith('- 闸门接续动作：')]
+             == [brief_program.opening_action_line(position)], '简报闸门接续动作与当前停点不一致')
         if position['show_plan_resume']:
             need(plan_lines == [brief_program.plan_resume_line(expected, position['plan'])],
                  '简报计划恢复点与当前阶段不一致')
