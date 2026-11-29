@@ -7778,6 +7778,22 @@ def cmd_synthetic_sample(a):
     return 0
 
 
+def replay_final_receipt(record, day):
+    proof = record['收稿凭据']
+    binding = proof['binding']
+    replay = native_ok(record['端'], 'read-student-submission', binding)
+    original = replay.get('studentMessage')
+    review = replay.get('intentReview')
+    need(isinstance(original, dict), '收稿缺原宿主学生消息')
+    message = student_message_bytes(original)
+    need(replay.get('readOnly') is True and replay.get('binding') == binding
+         and binding.get('day') == day and message['messageId'] == binding['studentMessageId']
+         and evidence.digest(message) == proof['messageSHA256'] and isinstance(review, dict)
+         and review.get('intent') == proof['intent'] == 'final' and evidence.digest(review) == proof['intentReviewSHA256'],
+         '同批收稿与原宿主事件不符')
+    return message, replay.get('observedAtUTC')
+
+
 def regression_pending_words():
     """同次保存的新原话也先拦。只从原过程准入或原宿主收稿读文字，不用其作已提交定位。"""
     words = set()
@@ -7797,15 +7813,7 @@ def regression_pending_words():
             proof = record.get('收稿凭据')
             if proof is None:
                 continue
-            binding = proof['binding']
-            replay = native_ok(record['端'], 'read-student-submission', binding)
-            message = student_message_bytes(replay.get('studentMessage'))
-            review = replay.get('intentReview')
-            need(replay.get('readOnly') is True and replay.get('binding') == binding
-                 and binding.get('day') == pending['day'] and message['messageId'] == binding['studentMessageId']
-                 and evidence.digest(message) == proof['messageSHA256'] and isinstance(review, dict)
-                 and review.get('intent') == proof['intent'] == 'final' and evidence.digest(review) == proof['intentReviewSHA256'],
-                 '同批收稿与原宿主事件不符')
+            message, _ = replay_final_receipt(record, pending['day'])
             words.add(message['text'].rstrip('\r\n'))
     return words - {''}
 
@@ -10824,14 +10832,58 @@ def cmd_reconcile(a):
     return 0
 
 
+def check_student_stop(sess, proof, *, starting=False):
+    segment = sess['segments'][-1]
+    control = evidence.student_stop_control(proof, sess['side'], sess['day'], segment, starting=starting)
+    if control is None or control['prerequisite'] == 'none':
+        need(not any((record.get('收稿凭据') or {}).get('binding', {}).get('studentMessageId') == proof['eventId']
+                     for record in sess['releases']), '同一原事件已有终稿收稿，须按合并交卷的停课路径复核')
+        return
+    start = segment.get('开始前放行数', 0)
+    stop = sess.get('日结开始前放行数', len(sess['releases'])) if sess.get('state') != 'open' else len(sess['releases'])
+    need(type(start) is int and type(stop) is int and 0 <= start <= stop <= len(sess['releases']), '中停收稿区间无效')
+    rows = [record for record in sess['releases'][start:stop] if record.get('类型') == '事务'
+            and (record.get('收稿凭据') or {}).get('binding', {}).get('studentMessageId') == proof['eventId']]
+    need(rows, '交卷并停课须先按同一学生事件的原件、活动及尝试完成真实收稿')
+    existing_delivery_receipts(sess)
+    first = rows[0]['收稿凭据']
+    need(all(record.get('day') == sess['day'] and record.get('端') == sess['side']
+             and record['收稿凭据'] == first for record in rows)
+         and first['binding'] == control['submissionBinding'], '真实收稿与独立判读的授课端、活动或尝试不同')
+    message, observed = replay_final_receipt(rows[0], sess['day'])
+    media = message['attachmentRefs']
+    need(message['text'] == proof['original'] and observed == control['observedAtUTC']
+         and evidence.digest(media) == control['attachmentRefsSHA256'] and first.get('attachmentRefs') == media
+         and first.get('textSHA256') == control['originalSHA256'], '原宿主收稿文字、时点或原附件与停课判读不一致')
+    parts = set()
+    for record in rows:
+        receipt = RECEIPT_PATTERN.fullmatch(record.get('收稿', ''))
+        need(receipt and receipt[4] == first['binding']['stage'] and record.get('阶段') == receipt[4]
+             and (not receipt[5] or receipt[5] == first['binding']['attemptId']), '真实收稿的原件、阶段或尝试不同')
+        parts.add((receipt[1], receipt[2] or '', receipt[3]))
+    expected = {('照片', item['sourceRef'], item['sha256']) for item in media} or {('文字', '', control['originalSHA256'])}
+    need(expected <= parts, '同一学生事件的文字或全部照片尚未实际收稿')
+    for name, digest in ((item['sourceRef'], item['sha256']) for item in media):
+        path = ROOT / name
+        need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(ROOT / '手机课堂记录')
+             and rel(path) == name and sha_file(path) == digest, '收稿照片原件路径或字节不同')
+
+
 def verified_stop(sess):
     proof = sess.get('中停凭据') or {}
     if proof.get('kind') not in ('用户停课','断线接管') or not proof.get('eventId') or not proof.get('original'):
         return False
     try:
-        native_ok(sess['side'],'verify-stop-event',proof)
+        checked = native_ok(sess['side'],'verify-stop-event',proof)
+        if proof['kind'] == '用户停课':
+            if 'control' in proof:
+                need(checked.get('control') == proof['control'] and checked.get('eventId') == proof['eventId'],
+                     '原端未读回同一消息的独立停课判读')
+                if proof['control'].get('prerequisite') == 'none':
+                    need(checked.get('hasSubmission') is False, '原端没有核回单独停课的无终稿结论')
+            check_student_stop(sess, proof)
         return True
-    except (evidence.EvidenceError,GateError,OSError):
+    except (evidence.EvidenceError, GateError, OSError, ValueError, KeyError, TypeError, IndexError):
         return False
 
 
@@ -10849,9 +10901,12 @@ def cmd_dayend_start(a):
         proof = dict(proof, kind=kind)
         need(proof.get('eventId') and proof.get('original') and
              (proof['original'] == a.words if a.words else proof['eventId'] == a.takeover), '中停未匹配原生学生消息或授课权接管事件')
+        if kind == '用户停课':
+            check_student_stop(sess, proof, starting=True)
     if sess.get('state') == '日结中':
         need(bool(sess.get('中停')) == bool(a.stop) and
-             (not a.stop or (sess.get('中停凭据') or {}).get('eventId') == proof['eventId']),
+             (not a.stop or ((prior := sess.get('中停凭据') or {}).get('eventId') == proof['eventId']
+                             and prior.get('control') == proof.get('control'))),
              '本次已进入日结，停课事实须与原事件相符')
         print('本次日结已开始。')
         return 0
@@ -11100,6 +11155,13 @@ def daily_closing_prose(body, instructions):
     return body.replace(instructions, verified, 1)
 
 
+def daily_stop_fact(proof):
+    original = proof['original']
+    if '\n' in original or '\r' in original:
+        original = json.dumps(original, ensure_ascii=False)
+    return '- 中停依据：' + proof['kind'] + '｜' + str(proof['eventId']) + '｜' + original
+
+
 def daily_facts(sess, rt, reg, rec, wait):
     names = stage_names(reg)
     pending = [names.get(x, x) for x in sorted(pending_stage_ids(reg, rec))]
@@ -11116,7 +11178,7 @@ def daily_facts(sess, rt, reg, rec, wait):
     if sess.get('中停'):
         need(verified_stop(sess), '日报缺实际中停依据')
         proof = sess['中停凭据']
-        facts.append('- 中停依据：' + proof['kind'] + '｜' + proof['eventId'] + '｜' + proof['original'])
+        facts.append(daily_stop_fact(proof))
     return facts
 
 
@@ -11386,7 +11448,7 @@ def write_daily_report(a, sess, rt, display):
             note = previous.strip('\n')
             if sess.get('中停凭据'):
                 proof = sess['中停凭据']
-                old_stop = '- 中停依据：' + proof['kind'] + '｜' + proof['eventId'] + '｜' + proof['original']
+                old_stop = daily_stop_fact(proof)
                 note = note.removesuffix(old_stop).rstrip('\n')
     lines += [heading, '', note or '（待写）', '']
     out.parent.mkdir(parents=True, exist_ok=True)

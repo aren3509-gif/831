@@ -1123,11 +1123,35 @@ class Service:
             expected = source.get('kind')
         if expected == '用户停课':
             with closing(connection(self.db, True)) as con:
-                row = con.execute('SELECT at, body FROM student WHERE id=?', (source['eventId'],)).fetchone()
+                con.execute('BEGIN')
+                row = con.execute('SELECT student.at, student.body, student_context.binding, student_context.media '
+                                  'FROM student LEFT JOIN student_context ON student.id=student_context.id WHERE student.id=?',
+                                  (source['eventId'],)).fetchone()
+                if operation == 'resolve-stop-event':
+                    latest = con.execute('SELECT id FROM student ORDER BY rowid DESC LIMIT 1').fetchone()
+                    need(latest == (source['eventId'],), '停课原话不是收件端最新一条用户消息')
             need(row and datetime.fromisoformat(row[0]) >= began and row[1].decode() == source['original'],
                  '当前段 SQLite 没有同号、同文的停课输入')
             if operation == 'resolve-stop-event':
                 need(source['original'] == payload['words'], '停课请求原话与入库原文不同')
+            try:
+                control = self.e.student_stop_control(source, self.side, day, segment,
+                                                      starting=operation == 'resolve-stop-event')
+            except self.e.EvidenceError as exc:
+                raise ValueError(str(exc)) from exc
+            media = json.loads(row[3]) if row[3] is not None else []
+            combined = control is not None and control['prerequisite'] == 'same-message-final-receipt'
+            if not combined:
+                need(not media, '本次停课原消息有答卷附件，须按同事件核独立停课和收稿')
+            if control is not None:
+                need(proof.get('control') == control and proof.get('eventId') == source['eventId'] and
+                     control['attachmentRefsSHA256'] == self.e.digest(media) and control['observedAtUTC'] == row[0],
+                     '独立停课判读未绑定实际入库的活动、尝试、时点和原附件')
+                if combined:
+                    need(row[2] is not None and control['submissionBinding'] == json.loads(row[2]),
+                         '独立停课判读的尝试、时点和原附件不是实际同条收稿归属')
+                else:
+                    need(proof.get('hasSubmission') is False, '原端未核回单独停课的无终稿结论')
         else:
             need(expected == '断线接管', '停课凭据无受支持的类别')
             commit = source.get('takeoverCommit', source.get('eventId', ''))

@@ -123,12 +123,14 @@ class Provider:
             if words:
                 row = self.latest_student()
                 need(row and row[2].decode() == words, '停课原话不是收件端最新一条用户消息')
-                return dict(verified=True, hostKind=HOST_KIND, kind='用户停课', eventId=row[0], original=words)
+                self.check_direct_student_stop(evidence, row)
+                return dict(verified=True, hostKind=HOST_KIND, kind='用户停课', eventId=row[0], original=words, hasSubmission=False)
         else:
             kind = p.get('kind')
             if kind == '用户停课':
                 row = self.student(p.get('eventId'))
                 need(row and row[2].decode() == p.get('original'), '停课凭据与收件库不符')
+                self.check_direct_student_stop(evidence, row)
                 return dict(verified=True, hostKind=HOST_KIND)
             need(kind == '断线接管', '停课凭据无受支持的类别')
             commit = p.get('takeoverCommit', p.get('eventId'))
@@ -143,6 +145,15 @@ class Provider:
                         original=reason, takeoverCommit=commit)
         need(reason == p.get('original'), '接管原理由与本次停课凭据不同')
         return dict(verified=True, hostKind=HOST_KIND)
+
+    def check_direct_student_stop(self, evidence, row):
+        need(evidence.direct_stop_command(row[2].decode()), '停课原话须是明确的单独指令；合并交卷须有实际平台独立判读')
+        with closing(connection(self.run / '收件.sqlite3', True)) as con:
+            context = con.execute('SELECT media FROM student_context WHERE id=?', (row[0],)).fetchone()
+        with closing(sqlite3.connect(self.db)) as con:
+            intent = con.execute('SELECT intent FROM intent WHERE id=?', (row[0],)).fetchone()
+        need((context is None or json.loads(context[0]) == []) and intent != ('final',),
+             '附稿或终稿与停课是同一学生消息，须独立判读后先完成真实收稿')
 
     # ───── 学生作答意图 ─────
     def read_student_submission(self, p):

@@ -1,5 +1,6 @@
 """831 放行日志与宿主接入。仓库只存授权；实际投递和呈现由宿主提供。"""
 import contextlib
+from datetime import datetime, timedelta
 import hashlib
 import importlib.util
 import json
@@ -358,6 +359,118 @@ def lock_transition(previous,current):
         return False
     return (set(current)=={'holder','history','since','sessionHash'} and current_holder==actor and current.get('since')==at
             and bool(re.fullmatch('[0-9a-f]{64}',str(current.get('sessionHash','')))) and current.get('sessionHash')!=previous.get('sessionHash'))
+
+
+_STOP_ACTION = r'(?:停(?:一下)?课|下课)'
+_HERE = r'这[里儿]'
+DIRECT_STOP = re.compile(
+    r'(?:请\s*)?'
+    rf'(?:(?:我们)?今天(?:的课)?(?:就|先)?(?:{_STOP_ACTION}|学到{_HERE}|到{_HERE}|学完了)'
+    rf'|(?:我们\s*)?(?:先|就|暂时)?{_STOP_ACTION}'
+    r'|(?:先|暂时)?暂停(?:(?:本|这)[节堂]课|上课)'
+    r'|(?:结束|停止)(?:本[节堂]课|这[节堂]课|今天的课)'
+    rf'|(?:本[节堂]课|这[节堂]课)(?:到{_HERE}就停课|先到{_HERE}|就到{_HERE}))'
+    r'(?:吧)?')
+_STOP_PREFIX = re.compile(r'^(?:(?:好(?:的)?|老师(?:您好)?)[，,：:]\s*){1,2}')
+_STOP_SUFFIX = re.compile(r'[，,]\s*(?:谢谢(?:老师)?|老师)$')
+_TERMINAL_STOP_MARK = re.compile(r'[。.!！]$')
+_CLAUSE_END = '。.!！?？;；\r\n'
+_CLAUSE_BOUNDARY = _CLAUSE_END + '，,：:'
+_QUOTE_END = {'“': '”', '‘': '’', '「': '」', '『': '』', '"': '"'}
+_STOP_REPORTED = re.compile(r'(?:转述|复述|(?:他|她|老师)说|不要说|别说)[^。.!！?？;；]*$')
+_STOP_QUESTION = re.compile(r'[？?]|(?:吗|么)[。.!！\s]*$|(?:能不能|可不可以|要不要|是否|如何|怎么)|(行|好)不\1')
+_STOP_NEGATED = re.compile(r'(?:别|不(?:要|用|必|想|该|能|准备|打算)|无需|暂不)[^，,。.!！?？;；\n]{0,12}'
+                           r'(?:停|下课|结束|收尾|到这[里儿])')
+_CONTINUE_COMMAND = re.compile(r'(?:^|[。.!！?？;；：:,，\r\n])\s*(?:请|先|我们)?\s*(?:继续|接着)'
+                                r'(?:讲(?:课|下一[题段])?|上课|讲解|做题|下一[题段])(?:吧)?\s*(?=$|[。.!！?？;；,，\r\n])')
+
+
+def direct_stop_command(words):
+    if not isinstance(words, str):
+        return False
+    command = _TERMINAL_STOP_MARK.sub('', words.strip())
+    command = _STOP_PREFIX.sub('', command)
+    command = _STOP_SUFFIX.sub('', command).strip()
+    return bool(DIRECT_STOP.fullmatch(command))
+
+
+def checked_stop_span(raw, span, excluded, combined):
+    left, selected, right = (part.decode('utf-8') for part in (raw[:span[0]], raw[span[0]:span[1]], raw[span[1]:]))
+    claim = selected.strip()
+    require(any(c.isalnum() for c in claim), '独立判读未选定停课原句')
+    prefix, suffix = left.rstrip(' \t'), right.lstrip(' \t')
+    adjacent_submission = combined and re.search(r'(?:^|[。；，,\r\n])\s*(?:请)?(?:交卷|收卷)(?:并|同时)$', prefix)
+    require((not prefix or prefix[-1] in _CLAUSE_BOUNDARY or adjacent_submission) and
+            (not suffix or claim[-1] in _CLAUSE_END or suffix[0] in _CLAUSE_BOUNDARY),
+            '停课判读须指向完整原句，不能截去语气、否定或引述')
+    open_quotes = []
+    for char in left:
+        if open_quotes and char == open_quotes[-1]:
+            open_quotes.pop()
+        elif char in _QUOTE_END:
+            open_quotes.append(_QUOTE_END[char])
+    require(not open_quotes and not any(char in _QUOTE_END for char in claim) and not _STOP_REPORTED.search(prefix)
+            and not _STOP_REPORTED.search(claim), '停课原句属于引述或转述')
+    question_tail = re.split(r'[。.!！;；,，\r\n]', suffix[1:], maxsplit=1)[0] if suffix.startswith(('，', ',')) else ''
+    require(not (_STOP_QUESTION.search(claim) or _STOP_NEGATED.search(claim)
+                 or suffix.startswith(('？', '?')) or _STOP_QUESTION.search(question_tail)), '停课原句有否定或疑问')
+    visible = bytearray(raw)
+    for spans in excluded:
+        for start, end in spans:
+            visible[start:end] = b' ' * (end - start)
+    require(not _CONTINUE_COMMAND.search(visible.decode('utf-8')), '同一消息另有明确继续课堂的相冲突指令')
+
+
+def student_stop_control(proof, side, day, segment, *, starting=False):
+    """验证原端的明确停课，或核复杂同条控制的原事实绑定。"""
+    original = proof.get('original')
+    require(isinstance(original, str) and original, '停课缺原学生消息文字')
+    if 'control' not in proof:
+        require(direct_stop_command(original), '停课原话不是明确的单独停课指令；合并交卷须有原端独立控制判读')
+        if starting or 'hasSubmission' in proof:
+            require(proof.get('hasSubmission') is False, '原端未确认单独停课消息没有同条终稿或附件')
+        return None
+    control = proof['control']
+    require(isinstance(proof.get('hostKind'), str) and proof['hostKind'].strip()
+            and proof['hostKind'] != 'local-teacher-host' and proof.get('scope') != 'local-checkout'
+            and isinstance(control, dict) and control.get('policy') == '831-stop-control-1'
+            and control.get('decision') == 'affirmative' and control.get('otherControls') == []
+            and control.get('prerequisite') in ('none', 'same-message-final-receipt')
+            and isinstance(control.get('attestationId'), str) and control['attestationId'].strip(),
+            '停课缺原端独立判读、指令有冲突或条件尚待核实')
+    event = segment.get('宿主开课事件')
+    require(event and control.get('segment') == dict(eventId=event, startedAt=segment.get('at'))
+            and control.get('side') == side and control.get('day') == day and control.get('eventId') == proof.get('eventId'),
+            '独立停课判读与当天、授课端、原消息或当前续段不同')
+    combined = control['prerequisite'] == 'same-message-final-receipt'
+    binding = control.get('submissionBinding')
+    if combined:
+        require(isinstance(binding, dict) and binding.get('studentMessageId') == proof.get('eventId')
+                and binding.get('day') == day and all(binding.get(k) for k in ('stage', 'activityId', 'attemptId', 'question')),
+                '独立停课判读未绑定同条最终稿的题面、活动及尝试')
+    else:
+        require(proof.get('hasSubmission') is False and binding is None and control.get('answerSpans') == []
+                and control.get('attachmentRefsSHA256') == digest([]), '单独停课判读须证明本条没有终稿或附件')
+    when = datetime.fromisoformat(control.get('observedAtUTC', ''))
+    began = datetime.fromisoformat(segment['at'])
+    require(when.utcoffset() == timedelta(0) and began.utcoffset() is not None and began <= when,
+            '停课的原消息时间未绑定本续段')
+    raw = original.encode('utf-8')
+    require(hashlib.sha256(raw).hexdigest() == control.get('originalSHA256') and
+            isinstance(control.get('attachmentRefsSHA256'), str) and
+            re.fullmatch(r'[0-9a-f]{64}', control['attachmentRefsSHA256']), '独立判读未绑定完整原文和原附件')
+    excluded = [control.get(key) for key in ('answerSpans', 'quotationSpans')]
+    require(all(isinstance(spans, list) for spans in excluded), '停课须区分答卷及转述区间')
+    stop = control.get('stopSpan')
+    spans = [stop, *(span for group in excluded for span in group)]
+    require(all(isinstance(span, list) and len(span) == 2 and all(type(i) is int for i in span)
+                and 0 <= span[0] < span[1] <= len(raw) for span in spans), '停课、答卷或转述的字节区间不符')
+    ordered = sorted(spans)
+    require(all(first[1] <= second[0] for first, second in zip(ordered, ordered[1:])), '停课控制与答卷或转述区间重叠')
+    for start, end in ordered:
+        raw[start:end].decode('utf-8')
+    checked_stop_span(raw, stop, excluded, combined)
+    return control
 
 
 def stop_takeover_event(root, commit, side):
