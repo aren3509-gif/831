@@ -4833,7 +4833,7 @@ def approved_answer_for_feedback(reg, rt, sess, ident, *, live=True):
         full_answers.append(full)
     body = '\n\n'.join(full_answers)
     sources = [x['来源'] for x in items]
-    result = dict(body=body, source=sources, items=items, projection={})
+    result = dict(body=body, source=sources, items=items, projection={}, requiredFrozenVersions=required_versions)
     if live:
         versions = {p['rulesVersion'] for p in proofs}
         need(len(versions)==1 and files.get(RUNTIME)==sha_file(ROOT/RUNTIME)
@@ -9936,6 +9936,52 @@ def write_save_receipt(path, rows, parent, files):
     save_json(path, rows)
 
 
+def stage_feedback_answer_sources(row, body, reg, rt, session):
+    """从本条核答的逐稿原许可核回规范答卷，供阶段完成对账。"""
+    typ = row.get('类型')
+    if typ not in ('核答反馈', '核答材料') or row.get('正文SHA256') != sha_text(body):
+        return ()
+    parts = split_feedback_answer(body)
+    entries = row.get('分稿核答') if typ == '核答材料' else [row]
+    if not parts or not isinstance(entries, list) or not entries:
+        return ()
+    index = submission_index(rt, include_history=False)
+    idents = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return ()
+        ident = bind_submission(dict(entry, 阶段=row['阶段']), index, False)
+        if ident is None or entry.get('作答绑定') != binding_fields(ident):
+            return ()
+        idents.append(ident)
+    if len(set(idents)) != len(idents) or len({ident[1:3] for ident in idents}) != 1:
+        return ()
+    answer = row['规范答卷绑定']
+    try:
+        projections = feedback_answer_projections(answer)
+        assessed = [binding_fields(ident) for ident in idents]
+        if [p.get('作答绑定') for p in projections] != assessed:
+            return ()
+        assessed_versions = {binding['冻结键']: binding for binding in assessed}
+        sources = None
+        for ident, projection in zip(idents, projections):
+            original = approved_answer_for_feedback(reg, rt, session, ident, live=False)
+            required = original['requiredFrozenVersions']
+            # 现场反馈只核本稿，联合封存核答须逐稿覆盖登记的完整集合。
+            if typ == '核答材料' and assessed_versions != required:
+                return ()
+            if '所需冻结版本' in projection and projection['所需冻结版本'] != required:
+                return ()
+            if (answer['items'] != original['items'] or parts[1] != original['body']
+                    or projection.get('bodySHA256') != sha_text(original['body'])
+                    or (sources is not None and sources != original['source'])):
+                return ()
+            sources = original['source']
+    except (GateError, TypeError):
+        return ()
+    return sources
+
+
 def stage_completion_problems(reg,rt,session,stage):
     """完成阶段时对比源文件的所有应发字段块；已开始的条件性材料也须发完整。"""
     required=set()
@@ -9952,23 +9998,20 @@ def stage_completion_problems(reg,rt,session,stage):
             if h.get('阶段')!=row.get('阶段') or (row.get('草稿SHA256') and row['草稿SHA256']!=sha_text(raw)):
                 continue
             source=h.get('来源','')
-            if row.get('来源') and source!=row['来源']:
+            recorded_source = source or ('当场' if row.get('类型') == '核答反馈' else '')
+            if row.get('来源') and recorded_source != row['来源']:
                 continue
-            answer = row.get('规范答卷绑定')
-            if answer:
-                ident = bind_submission(row,submission_index(rt,include_history=False),False)
-                if ident is None or row.get('类型') not in CHECK_TYPES or row.get('正文SHA256') != sha_text(body):
+            if row.get('规范答卷绑定'):
+                if row['阶段'] != stage or h.get('类型') != row.get('类型') or row.get('草稿SHA256') != sha_text(raw):
                     continue
-                original_answer = approved_answer_for_feedback(reg,rt,session,ident,live=False)
-                projection = answer.get('projection') or {}
-                if (answer.get('items') != original_answer['items'] or projection.get('作答绑定') != binding_fields(ident)
-                        or projection.get('bodySHA256') != sha_text(original_answer['body'])
-                        or not body.endswith('\n【规范答卷】\n'+original_answer['body'])):
+                answer_sources = stage_feedback_answer_sources(row, body, reg, rt, session)
+                if not answer_sources:
                     continue
-                for part in original_answer['source']:
+                for part in answer_sources:
                     _, _, units, material = project_source(part,reg,session['day'])
-                    activated.add(material['materialId'])
-                    delivered.update(units)
+                    if material['stageId'] == stage:
+                        activated.add(material['materialId'])
+                        delivered.update(unit for unit in units if unit[0] == material['materialId'])
             if not source.startswith('材料 '):
                 continue
             try:
