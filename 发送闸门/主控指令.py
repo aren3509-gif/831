@@ -181,7 +181,7 @@ def show(gate, args):
         use_formal_packet = args.question or (args.role not in ('冷读', '作者')
                                               and (args.role == '独审' or header['类型'] not in gate.NO_REVIEW))
         if fixed and not use_formal_packet:
-            gate.confirm_prepared(path, header, body, gate.prepared_plan(day))
+            gate.confirm_prepared(path, header, body, gate.prepared_plan(day), raw=raw)
         packet = gate.make_packet(path, args.number) if use_formal_packet else None
         if args.question:
             packet = gate.packet_with_supplement(packet, args.question)

@@ -5328,11 +5328,28 @@ def lesson_metadata(sess, typ, stage, source, body, rules, *, replay=False, orig
     return current, hits
 
 
-def confirm_prepared(path, header, body, plan):
+def confirm_prepared(path, header, body, plan, *, raw=None):
     row = plan.get(path.name)
     need(row and (row['kind'], row['stage'], row['source'], row['body']) == (
         header.get('类型'), header.get('阶段'), header.get('来源'), body),
         path.name + '：日内编号、阶段、来源区间、类型或正文与独立重建计划不一致')
+    if raw is None:
+        return
+    day = int(path.parent.name[1:-1])
+    label = f'第{day}天 {path.name}：'
+    need(not header.get('天') or (header['天'].isdigit() and int(header['天']) == day),
+         label + '稿头课次与备课目录不一致')
+    source = path.with_name('备课来源.json')
+    need(source.is_file() and not source.is_symlink(), label + '缺本日备课来源.json，请走正常备课入口')
+    manifest = load_json(source)
+    need(isinstance(manifest, dict) and manifest.get('schema') == 1 and manifest.get('day') == day
+         and isinstance(manifest.get('items'), list) and all(isinstance(item, dict) for item in manifest['items']),
+         label + '备课来源清单课次或结构不符，请走正常备课入口')
+    matches = [item for item in manifest['items'] if item.get('file') == path.name]
+    binding = {'material': row['material_id'], 'stage': row['stage'], 'source': row['source'],
+               'fields': row['fields'], 'draft': sha_text(raw)}
+    need(len(matches) == 1 and all(matches[0].get(key) == val for key, val in binding.items()),
+         label + '备课来源、字段或草稿指纹与现行登记及原稿不符，请走正常备课入口')
 
 
 def review_unit(path, header, body):
@@ -5485,7 +5502,7 @@ def summary_review_scope(path, header, plan):
     return scope
 
 
-def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
+def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None, *, historical=False):
     need(n_review in (1, 2), '审查序号必须为1或2')
     p, raw, h, body = read_draft(draft_path)
     R = rules()
@@ -5499,7 +5516,7 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
         need(day_match, '备课对象须属于实际课程日')
         if plan is None:
             plan = prepared_plan(int(day_match[1]))
-        confirm_prepared(p, h, body, plan)
+        confirm_prepared(p, h, body, plan, raw=None if historical else raw)
     unit = review_unit(p, h, body)
     scope = unit['本字段全文'] if unit else body
     qs = []
@@ -6545,6 +6562,9 @@ def cold_read_check(p, raw, body, head, good, *, capture=None):
 def cmd_cold_packet(a):
     p, raw, h, body = read_draft(a.draft)
     need(h.get('类型') in cold.COLD_TYPES, '该类型不做冷读：' + h.get('类型', ''))
+    if p.parent.parent == PREP:
+        need(review_folder(p.parent), '备课冷读对象须属于实际课程日')
+        confirm_prepared(p, h, body, prepared_plan(int(p.parent.name[1:-1])), raw=raw)
     pk = cold_packet_for(p, raw, body, h)
     pk = dict(pk, 冷读包SHA256=cold.digest(pk))
     teacher_package(p, cold_packet=pk, role_archive=getattr(a, 'role_archive', None))
@@ -6580,7 +6600,7 @@ def recover_original_packets(it, plan=None):
         f = ROOT / row['file']
         need(f.is_file() and sha_file(f) == row['sha256'], '旧封存审单缺失或改过')
         rv = load_json(f)
-        packet = make_packet(ROOT / it['草稿'], rv['审查序号'], rv['考核池长度'], plan)
+        packet = make_packet(ROOT / it['草稿'], rv['审查序号'], rv['考核池长度'], plan, historical=True)
         packet.pop('规则版本', None)
         packet.pop('原材料字段指纹', None)
         # 旧签完整保留当时已有的有序附件，只移除当时未纳入签名的阅图要求。
@@ -7944,6 +7964,9 @@ def cold_round_regression(sample):
     pilot_packet = load_json(pilot_dir / '002-讲解.冷读包.json')
     with tempfile.TemporaryDirectory(prefix='831-cold-round-') as directory:
         root = Path(directory)
+        (root / '发送闸门').mkdir()
+        for module_name in ('分角色派工.py', '主控指令.py'):
+            shutil.copyfile(G / module_name, root / '发送闸门' / module_name)
         folder, archive = root / '备课/第01天', root / '交接/Claude施工'
         folder.mkdir(parents=True)
         archive.mkdir(parents=True)
