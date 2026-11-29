@@ -9373,8 +9373,7 @@ def display_records(day):
 
 
 def cmd_display_check(a):
-    """数学二教训 D7：手机上实际显示是否完整，平台读不回时不拦保存，只记“平台显示待核”；
-    学生或用户发来截图时用本命令登记，绑定截图字节和所核放行号；结论只记看到的事实。"""
+    """保真登记已有截图中的观察，放行结案由日报按当前独立核回计算。"""
     sess = current_session() if a.day is None else load_session(a.day)
     day = sess['day']
     numbers = {r['M'] for r in sess['releases']}
@@ -9386,35 +9385,212 @@ def cmd_display_check(a):
     data = display_records(day)
     entry = dict(M=a.number, 截图=rel(shot), 截图SHA256=sha_file(shot), 结论=a.result, 说明=a.detail or '', 登记=now())
     dup = [x for x in data['items'] if x['M'] == a.number and x['截图SHA256'] == entry['截图SHA256']]
-    need(not dup or (dup[0]['结论'], dup[0]['说明']) == (entry['结论'], entry['说明']), '同一截图已登记了不同结论')
+    need(all((x['结论'], x['说明']) == (entry['结论'], entry['说明']) for x in dup), '同一截图已登记了不同结论')
     if not dup:
         data['items'].append(entry)
         save_json(display_path(day), data)
-    print('已登记第%d天第%d条手机显示：%s' % (day, a.number, a.result))
+    print('已登记第%d天第%d条手机显示观察：%s。结案以当前独立核回为准。' % (day, a.number, a.result))
     return 0
 
 
-def display_pending_lines(sess):
+DISPLAY_EVIDENCE = ('平台消息', '原图字节', '版面')
+DISPLAY_UNAVAILABLE = (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError)
+
+
+def display_release_evidence(event, commit, saved_message_ids):
+    """独立平台的 lookup-release 返回当前可核的部分；本机回执仅用于区分来源。"""
+    record = event['record']
+    side = record['端']
+    identity = dict(side=side, key=event['key'], reservation=record['宿主预留'],
+                    eventSHA256=evidence.digest(event), payloadSHA256=record['投递SHA256'],
+                    releaseCommit=commit, remoteRef=evidence.BRANCH)
+    if '小结继续凭据' in record:
+        identity['summaryContinuationSHA256'] = evidence.digest(check_summary_continuation_record(record))
+    # 即便使用本机预约，手机平台三证也只走独立端点。
+    reply = native_ok(side, 'lookup-release', identity)
+    need(reply.get('readOnly') is True and reply.get('identity') == identity, '独立平台尚未核回同一放行')
+    if reply.get('status') == 'missing':
+        return set(), None, None, ['独立平台核回整条未收']
+    receipt = reply.get('receipt')
+    need(reply.get('status') == 'delivered' and isinstance(receipt, dict)
+         and receipt.get('scope') != 'local-checkout' and receipt.get('hostKind') != 'local-teacher-host',
+         '独立平台尚未核回同一放行')
+    mid = receipt.get('messageId')
+    need(type(mid) in (int, str) and mid and receipt.get('delivered') is True
+         and receipt.get('noUnapprovedEvents') is True and receipt.get('payloadSHA256') == identity['payloadSHA256'],
+         '独立平台回执与原消息或信封不符')
+    manifest = receipt.get('displayedAttachments')
+    verified_previous_images(event, identity, dict(readOnly=True, identity=identity, displayedAttachments=manifest))
+    if saved_message_ids and saved_message_ids != {mid}:
+        return set(), mid, None, ['独立平台消息号与原投递回执不符']
+    verified = {'平台消息'}
+    readback = reply.get('readback')
+    # 当前只读观察的图字节与版面分别回连同一消息和原信封，不把旧投递清单当作现收字节。
+    if not manifest:
+        verified.add('原图字节')
+    if not isinstance(readback, dict) or readback.get('messageId') != mid or readback.get('wireSHA256') != identity['payloadSHA256']:
+        return verified, mid, None, []
+    original = [row['sha256'] for row in manifest]
+    observed = readback.get('attachmentSHA256')
+    details = []
+    if observed == original:
+        verified.add('原图字节')
+    elif isinstance(observed, list) and len(observed) == len(original):
+        for index, (want, got) in enumerate(zip(original, observed, strict=True), 1):
+            if got is None:
+                details.append(f'第{index}张图缺失')
+            elif isinstance(got, str) and re.fullmatch(r'[0-9a-f]{64}', got) and got != want:
+                details.append(f'第{index}张图位或字节不符')
+    layout = readback.get('layout')
+    if (isinstance(layout, dict) and layout.get('complete') is True
+            and type(layout.get('confirmedImages')) is int and layout['confirmedImages'] == len(manifest)):
+        screenshot = layout.get('screenshotSHA256')
+        if isinstance(screenshot, str) and re.fullmatch(r'[0-9a-f]{64}', screenshot):
+            verified.add('版面')
+            return verified, mid, screenshot, details
+    return verified, mid, None, details
+
+
+def display_saved_message_ids(sess, records):
+    """完整回执按放行位置核，混合旧档只用可唯一绑定的确切回执约束平台读回。"""
+    def independent_id(proof):
+        mid = proof.get('messageId') if isinstance(proof, dict) else None
+        if (type(mid) in (int, str) and mid and proof.get('delivered') is True
+                and proof.get('noUnapprovedEvents') is True and proof.get('scope') != 'local-checkout'
+                and proof.get('hostKind') != 'local-teacher-host'):
+            return mid
+        return None
+
+    try:
+        ordered = existing_delivery_receipts(sess)
+    except (*DISPLAY_UNAVAILABLE, AttributeError, IndexError):
+        pass
+    else:
+        return {number: {mid} for number in records
+                if (mid := independent_id(ordered[number - 1])) is not None}
+
+    payload_counts = Counter(payload for record in sess['releases']
+                             if isinstance(payload := record.get('投递SHA256'), str))
+    direct, recovered = {}, {}
+    direct_rows, recovered_rows = sess.get('投递回执'), sess.get('接管回执')
+    for proof in direct_rows if isinstance(direct_rows, list) else []:
+        if (mid := independent_id(proof)) is not None and isinstance(payload := proof.get('payloadSHA256'), str):
+            direct.setdefault(payload, set()).add(mid)
+    for row in recovered_rows if isinstance(recovered_rows, list) else []:
+        if not isinstance(row, dict) or type(row.get('record')) is not int:
+            continue
+        proof = row.get('宿主回执')
+        if ((mid := independent_id(proof)) is not None and proof.get('recoveredAt')
+                and isinstance(payload := proof.get('payloadSHA256'), str)):
+            recovered.setdefault((row['record'], payload), set()).add(mid)
+    saved = {}
+    for number, record in records.items():
+        payload = record['投递SHA256']
+        by_number = recovered.get((number, payload), set())
+        by_unique_payload = direct.get(payload, set()) if payload_counts[payload] == 1 else set()
+        saved[number] = by_number | by_unique_payload
+    return saved
+
+
+def current_display_evidence(sess):
+    """逐条锚到仓外原授权，单条证据缺失不影响同日其他条。"""
+    day = sess['day']
+    records = {rec['M']: rec for rec in sess['releases']
+               if rec.get('day') == day and rec.get('端') in ('GPT', 'Claude')
+               and isinstance(rec.get('投递SHA256'), str) and rec['投递SHA256']}
+    if not any(record.get('宿主预留') for record in records.values()):
+        return {}
+    try:
+        head, events = evidence.Ledger(ROOT).read(remember=False)
+        if not head:
+            return {}
+        commits = git('rev-list', '--reverse', '--first-parent', head).split()
+        need(len(commits) == len(events), '显示核对找不到原放行提交')
+    except DISPLAY_UNAVAILABLE:
+        return {}
+    saved = display_saved_message_ids(sess, records)
+    results, messages, screenshots = {}, {}, {}
+    for event, commit in zip(events, commits, strict=True):
+        record = event.get('record', {})
+        number = record.get('M')
+        if number not in records or record != records[number]:
+            continue
+        # 原端套接字是当前协议可核的来源范围，协议没有可信线程字段。
+        side = record['端']
+        saved_ids = saved.get(number, set())
+        for mid in saved_ids:
+            messages.setdefault((side, str(mid)), set()).add(number)
+        if not record.get('宿主预留'):
+            continue
+        try:
+            verified, mid, screenshot, details = display_release_evidence(event, commit, saved_ids)
+        except DISPLAY_UNAVAILABLE:
+            continue
+        results[number] = verified, details
+        if mid is not None:
+            messages.setdefault((side, str(mid)), set()).add(number)
+        if screenshot:
+            screenshots.setdefault(screenshot, []).append(number)
+    for numbers in messages.values():
+        if len(numbers) > 1:
+            for number in numbers:
+                verified, details = results.setdefault(number, (set(), []))
+                verified.clear()
+                details[:] = ['同一原端平台消息号与其他放行共用']
+    for numbers in screenshots.values():
+        if len(numbers) > 1:
+            for number in numbers:
+                verified, details = results[number]
+                verified.discard('版面')
+                details.append('版面截图与其他放行共用')
+    return results
+
+
+def display_pending_lines(sess, current):
     seen = {}
-    for x in display_records(sess['day'])['items']:
-        seen.setdefault(x['M'], []).append(x)
+    for row in display_records(sess['day'])['items']:
+        if row['结论'] == '有缺':
+            seen.setdefault(row['M'], []).append(row['说明'])
+    pending = {}
     out = []
-    for r in sess['releases']:
-        rows = seen.get(r['M'], [])
-        if any(x['结论'] == '有缺' for x in rows):
-            out.append('- 第%d条手机显示有缺：%s' % (r['M'], '；'.join(x['说明'] for x in rows if x['结论'] == '有缺')))
-    pending = [str(r['M']) for r in sess['releases'] if r['M'] not in seen]
-    if pending:
-        out.append('- 平台显示待核（不拦保存，收到截图后用“显示核对”登记）：第' + '、'.join(pending) + '条')
+    for record in sess['releases']:
+        number = record['M']
+        verified, details = current.get(number, (set(), []))
+        missing = tuple(part for part in DISPLAY_EVIDENCE if part not in verified)
+        if not missing:
+            continue
+        if details:
+            out.append('- 第%d条核回：%s' % (number, '；'.join(details)))
+        if number in seen:
+            out.append('- 第%d条手机显示有缺：%s（既往观察，待当前证据核回）' % (number, '；'.join(seen[number])))
+        pending.setdefault(missing, []).append(str(number))
+    for missing, numbers in pending.items():
+        scope = '、'.join(missing) + '待核，不拦保存'
+        out.append('- 平台显示待核（' + scope + '）：第' + '、'.join(numbers) + '条')
     return out or ['- 本日放行的手机显示均已核']
 
 
 def cmd_daily(a):
     """生成日报：放行、审查、漏网问题、交接节（事实自动生成）。"""
-    sess = current_session() if a.day is None else load_session(a.day)
-    rt, reg = runtime(), registry()
-    need(sess.get('day') == rt.get('day') and sess.get('segments'),
-         '日报须取同一课程日的实际会话与运行账，不能以当前事实重写历史日报')
+    def active_daily_session():
+        sess = current_session() if a.day is None else load_session(a.day)
+        rt = runtime()
+        need(sess.get('day') == rt.get('day') and sess.get('segments'),
+             '日报须取同一课程日的实际会话与运行账，不能以当前事实重写历史日报')
+        return sess, rt
+
+    snapshot, _ = active_daily_session()
+    display = current_display_evidence(snapshot)
+    # 平台及远端读回在锁外。先核最新放行与回执仍匹配，再串行读旧分析并写日报。
+    with evidence.checkout_lock(ROOT):
+        sess, rt = active_daily_session()
+        if any(sess.get(key) != snapshot.get(key) for key in ('day', 'releases', '投递回执', '接管回执')):
+            display = {}
+        return write_daily_report(a, sess, rt, display)
+
+
+def write_daily_report(a, sess, rt, display):
+    reg = registry()
     rec = receipt_now()
     names = stage_names(reg)
     lines = ['# 第%d天发送闸门日报' % sess['day'], '', '## 放行', '']
@@ -9425,7 +9601,7 @@ def cmd_daily(a):
         if r.get('学生上条'):
             lines.append('  学生上条：' + r['学生上条'][:120])
     lines += ['', '## 手机显示', '']
-    lines += display_pending_lines(sess)
+    lines += display_pending_lines(sess, display)
     lines += ['', '## 漏网问题', '']
     lines += daily_miss_lines(sess['day'])
     wait = waiting_submissions(sess,rt)
@@ -9878,7 +10054,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     previous_practice_cache, _PRACTICE_CACHE = _PRACTICE_CACHE, {}
     try:
-        lock_commands = {'备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点'}
+        lock_commands = {'备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点','显示核对'}
         if a.cmd in lock_commands:
             with evidence.checkout_lock(ROOT):
                 return a.fn(a)

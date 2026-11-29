@@ -8,12 +8,15 @@
 真实检出不动；克隆里的改动不提交。
 """
 import argparse
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import runpy
 import shutil
 import subprocess
 import sys
+from types import SimpleNamespace
 
 R12 = '方案/系统维护/20261112-第12轮方法主干/工具/R12装入.py'
 
@@ -25,8 +28,7 @@ def run(cwd, *args):
     return out.stdout
 
 
-def drafts_for_stages(clone, folder, stages):
-    gate = runpy.run_path(str(clone / '发送闸门.py'))
+def drafts_for_stages(gate, clone, folder, stages):
     found = set()
     selected = []
     for path in sorted((clone / folder).glob('*.md')):
@@ -41,11 +43,43 @@ def drafts_for_stages(clone, folder, stages):
     return selected
 
 
+def make_packets(gate, clone, draft_names, destination):
+    made = []
+    for name in draft_names:
+        draft = clone / name
+        _, _, header, _ = gate['read_draft'](draft)
+        if header.get('类型') not in gate['cold'].COLD_TYPES:
+            continue
+        output = StringIO()
+        with redirect_stdout(output):
+            gate['cmd_cold_packet'](SimpleNamespace(draft=draft))
+        stem = draft.stem
+        (destination / (stem + '.冷读包.json')).write_text(output.getvalue(), encoding='utf-8')
+        made.append(stem)
+    return made
+
+
+def restore_receipts(archive, clone):
+    destination = clone / '交接/Claude施工/返工/历史冷读原件'
+    files = sorted(archive.rglob('*.冷读-*.json'))
+    if not files:
+        raise SystemExit('提供的历史目录里没有冷读回执：' + str(archive))
+    destination.mkdir(exist_ok=True)
+    for file in files:
+        target = destination / file.name
+        if target.exists():
+            if target.read_bytes() != file.read_bytes():
+                raise SystemExit('历史回执同名异文：' + file.name)
+        else:
+            shutil.copyfile(file, target)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--天', type=int, required=True)
     p.add_argument('--出', required=True)
     p.add_argument('--阶段', action='append', help='可重复，按阶段为所有需冷读的稿出包')
+    p.add_argument('--历史', type=Path, help='在首次出包前恢复此前各轮冷读原件')
     p.add_argument('patches', nargs='+')
     a = p.parse_args()
     root = Path.cwd()
@@ -55,7 +89,7 @@ def main():
     out.mkdir(parents=True)
     clone = out / '检出'
     branch = run(root, 'git', 'rev-parse', '--abbrev-ref', 'HEAD').strip()
-    run(out, 'git', 'clone', '-q', '--no-local', str(root), str(clone))
+    run(out, 'git', 'clone', '-q', '--no-checkout', str(root), str(clone))
     run(clone, 'git', 'checkout', '-q', branch)
     staged = out / '补丁'
     staged.mkdir()
@@ -69,16 +103,12 @@ def main():
     changed = [line[3:].strip().strip('"') for line in run(clone, 'git', '-c', 'core.quotepath=false', 'status', '--porcelain',
                                                             '--', folder).splitlines()]
     drafts = sorted(c for c in changed if c.endswith('.md'))
-    packet_drafts = drafts_for_stages(clone, folder, set(a.阶段)) if a.阶段 else drafts
+    if a.历史:
+        restore_receipts(a.历史, clone)
+    gate = runpy.run_path(str(clone / '发送闸门.py'))
+    packet_drafts = drafts_for_stages(gate, clone, folder, set(a.阶段)) if a.阶段 else drafts
     (out / '冷读包').mkdir()
-    made = []
-    for d in packet_drafts:
-        r = subprocess.run([sys.executable, '-B', '发送闸门.py', '冷读包', d], cwd=clone, capture_output=True, text=True)
-        if r.returncode == 0:
-            (out / '冷读包' / (Path(d).stem + '.冷读包.json')).write_text(r.stdout, encoding='utf-8')
-            made.append(Path(d).stem)
-        elif a.阶段:
-            raise SystemExit('生成冷读包失败：' + d + '\n' + r.stdout[-2000:] + r.stderr[-2000:])
+    made = make_packets(gate, clone, packet_drafts, out / '冷读包')
     (out / '改动稿.json').write_text(json.dumps(dict(改动稿=drafts, 冷读包=made), ensure_ascii=False, indent=1), encoding='utf-8')
     print(json.dumps(dict(改动稿=drafts, 冷读包=made), ensure_ascii=False))
 
