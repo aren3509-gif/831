@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS intent(id TEXT PRIMARY KEY, intent TEXT NOT NULL, pur
 CREATE TABLE IF NOT EXISTS requirement(id TEXT PRIMARY KEY, payload TEXT NOT NULL, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS attestation(id TEXT PRIMARY KEY, operation TEXT NOT NULL, payload TEXT NOT NULL, at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS opening(id TEXT PRIMARY KEY, preflight TEXT NOT NULL, at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS release_request(requestSHA256 TEXT PRIMARY KEY, reservationId TEXT NOT NULL UNIQUE);
 """
 
 
@@ -160,7 +161,13 @@ class Provider:
 
     # ───── 预约投递：数值和状态由收件端与闸门已核，本处核载荷摘要并登记 ─────
     def reserve_release(self, p):
-        result = dict(verified=True, hostKind=HOST_KIND, reservationId='local-res-' + uuid.uuid4().hex,
+        request_digest = sha(encoded(p))
+        with closing(sqlite3.connect(self.db)) as con, con:
+            con.execute('INSERT INTO release_request VALUES (?,?) ON CONFLICT(requestSHA256) DO NOTHING',
+                        (request_digest, 'local-res-' + uuid.uuid4().hex))
+            reservation_id, = con.execute('SELECT reservationId FROM release_request WHERE requestSHA256=?',
+                                          (request_digest,)).fetchone()
+        result = dict(verified=True, hostKind=HOST_KIND, reservationId=reservation_id,
                       payloadSHA256=sha(encoded(p['wire'])), noUnapprovedEvents=True, studentContextVerified=True,
                       previousImagesVerified=True, currentStageVerified=True, clockVerified=True,
                       requirementsVerified=True)
