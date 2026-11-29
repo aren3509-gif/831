@@ -59,6 +59,14 @@ def connection(db,read_only=False):
     return sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) if read_only else sqlite3.connect(db)
 
 
+def sync_path(path):
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def read_received_receipt(raw, key):
     message = f'受控收件回执格式不符：{key}'
     need(type(raw) is bytes, message)
@@ -431,6 +439,7 @@ def prepare(db):
         con.executescript("""
         CREATE TABLE IF NOT EXISTS reservation(key TEXT PRIMARY KEY, reservation TEXT NOT NULL, wire BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS delivery(key TEXT PRIMARY KEY, identity BLOB NOT NULL, wire BLOB NOT NULL, at TEXT NOT NULL, receipt BLOB);
+        CREATE TABLE IF NOT EXISTS delivery_presentation_guard(key TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS reservation_clock(key TEXT PRIMARY KEY, deadlineUTC TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS reservation_reissue(key TEXT PRIMARY KEY, bindingSHA256 TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS media(key TEXT NOT NULL, indexInMessage INTEGER NOT NULL, content BLOB NOT NULL,
@@ -710,7 +719,8 @@ class Service:
         attachments = receipt.get('displayedAttachments')
         need(isinstance(attachments, list) and attachments, '上一条原端回执没有实际显示的附件')
         record = event['record']
-        wire = dict(text=event['body'] + release_footer(record['day'], record['M']), attachments=attachments)
+        wire = dict(text=event['body'] + release_footer(record['day'], release_classroom_number(record, record['M'])),
+                    attachments=attachments)
         need(sha(encoded(wire)) == identity['payloadSHA256'], '原端读回的正文或有序附件与原信封不符')
         verify_received_presentation(identity['key'], receipt, identity['payloadSHA256'], attachments)
         return dict(identity=expected, readOnly=True, displayedAttachments=attachments)
@@ -764,55 +774,85 @@ class Service:
                 need(len(received) == 1 and received[0].ok and sha(received[0].body()) == item['sha256'],
                      '上一条默认页取到的图片与原件不同')
 
-    def verify_numbered_reissue(self, con, key, document, wire, event_rows=None):
+    def reissue_original_receipt(self, event, commit, *, reread_images=False):
+        record = event['record']
+        side = record.get('端')
+        reservation = record.get('宿主预留')
+        need(side in ('GPT', 'Claude') and isinstance(reservation, str) and reservation, '原号重发缺原端或原预约身份')
+        continuation = sha(encoded(record['小结继续凭据'])) if '小结继续凭据' in record else None
+        identity = release_identity(event, commit, side, continuation)
+        local = re.fullmatch(r'local-res-[0-9a-f]{64}', reservation) is not None
+        if local and side == self.side:
+            reply = self.read_local_release_figures(identity) if reread_images else self.lookup(identity)
+        else:
+            operation = ('read-local-release-figures' if reread_images else 'lookup-local-release') if local else 'lookup-release'
+            reply = self.e.host_request(side, operation, identity)
+        receipt = reply.get('receipt')
+        need(reply.get('verified') is True and reply.get('readOnly') is True
+             and reply.get('status') == 'delivered' and reply.get('identity') == identity and isinstance(receipt, dict),
+             '原号重发的原讲解或登记截点尚无准确的原端实收回执')
+        if local:
+            need(receipt.get('scope') == 'local-checkout' and receipt.get('hostKind') == 'local-teacher-host'
+                 and receipt.get('messageId') == 'local-receiver-' + identity['key'], '原号重发原收件端身份不符')
+        attachments = receipt.get('displayedAttachments')
+        need(isinstance(attachments, list), '原号重发缺原端实际附件清单')
+        original_wire = dict(text=event['body'] + release_footer(record['day'], release_classroom_number(record, record['M'])),
+                             attachments=attachments)
+        need(sha(encoded(original_wire)) == identity['payloadSHA256'], '原号重发与原信封的正文、课堂号或有序图片不同')
+        verify_received_presentation(identity['key'], receipt, identity['payloadSHA256'], attachments)
+        accepted_stamp = reply.get('acceptedAtUTC', receipt.get('acceptedAtUTC'))
+        need(isinstance(accepted_stamp, str) and receipt.get('acceptedAtUTC', accepted_stamp) == accepted_stamp,
+             '原号重发原端缺一致的入库时刻')
+        presented_stamp = receipt.get('presentedAtUTC')
+        need(isinstance(presented_stamp, str), '原号重发原端缺首次实际呈现时刻，须补核可信原件')
+        accepted, presented = map(datetime.fromisoformat, (accepted_stamp, presented_stamp))
+        need(accepted.utcoffset() is not None and presented.utcoffset() is not None and presented >= accepted,
+             '原号重发原端的入库或首次实际呈现时刻无效')
+        return original_wire, presented
+
+    def verify_numbered_reissue(self, con, key, document, wire, history=None):
         binding = document.get('原号重发')
         if binding is None:
             need('课堂条号' not in document and '重发原条' not in document, '课堂原号缺受控重发绑定')
             return None
         need(self.layout_gate is not None, '本端缺原号重发校验程序')
-        if event_rows is None:
-            _, event_rows = self.ledger.read(remember=False)
+        if history is None:
+            head, event_rows = self.ledger.read(remember=False)
+            order = git(self.ledger.root, 'rev-list', '--reverse', '--first-parent', head).splitlines() if head else []
+        else:
+            event_rows, order = history
         _, day, number = key.split(':')
         day, number = int(day), int(number)
         releases = [r['record'] for r in event_rows if r.get('kind') == 'release'
                     and r['record']['day'] == day and r['record']['M'] < number]
         try:
             original_number = self.layout_gate.reissue_release_number(
-                dict(day=day, releases=releases), self.layout_gate.runtime(), self.layout_gate.registry(),
+                dict(day=day, side=self.side, releases=releases), self.layout_gate.runtime(), self.layout_gate.registry(),
                 document['类型'], document['阶段'], wire['text'].removesuffix(
                     release_footer(day, document['课堂条号'])), document)
         except self.layout_gate.GateError as exc:
             raise ValueError(str(exc)) from exc
         need(original_number == document['课堂条号'], '原号重发缺对应当日开放登记')
         source = binding['原稿']
-        source_event = next((r for r in event_rows if r.get('key') == source['key']), None)
-        row = con.execute('SELECT identity,at,wire,receipt FROM delivery WHERE key=?', (source['key'],)).fetchone()
-        need(source_event and row and row[3] and sha(encoded(source_event['record'])) == source['releaseSHA256'],
-             '受控端无本次原讲解的原日志或实际呈现回执')
-        identity, accepted, original_wire, receipt = row
-        receipt = read_received_receipt(receipt, source['key'])
-        identity = json.loads(identity)
-        need(identity.get('eventSHA256') == sha(encoded(source_event))
-             and identity.get('payloadSHA256') == source['payloadSHA256'] == sha(original_wire)
-             and encoded(wire) == original_wire
-             and wire['text'] == source_event['body'] + release_footer(day, original_number),
-             '原号重发与原放行的正文、课堂号或有序图片信封不同')
-        verify_received_presentation(source['key'], receipt, source['payloadSHA256'], wire['attachments'])
-        verify_received_media(con, source['key'], wire['attachments'])
+        original_events = {evt['key']: (evt, commit) for evt, commit in zip(event_rows, order, strict=True)
+                           if evt.get('kind') == 'release'}
+        original = original_events.get(source['key'])
+        need(original and sha(encoded(original[0]['record'])) == source['releaseSHA256'],
+             '受控端无本次原讲解的原日志')
+        original_wire, presented = self.reissue_original_receipt(*original, reread_images=bool(wire['attachments']))
+        need(encoded(wire) == encoded(original_wire), '原号重发与原放行的正文、课堂号或有序图片信封不同')
         student = binding['学生消息']
         seen = con.execute('SELECT at,body FROM student WHERE id=?', (student['id'],)).fetchone()
         need(seen and seen[1] == student['text'].encode()
-             and datetime.fromisoformat(seen[0]) > datetime.fromisoformat(accepted),
+             and datetime.fromisoformat(seen[0]) > presented,
              '重发原话须是原放行实际呈现后真实收到的当次学生消息')
         cutoff_key = f"release:{day}:{binding['登记']['afterRelease']}"
-        cutoff_event = next((r for r in event_rows if r.get('key') == cutoff_key), None)
-        cutoff_row = con.execute('SELECT identity,at,receipt FROM delivery WHERE key=?', (cutoff_key,)).fetchone()
-        need(cutoff_event and cutoff_row and cutoff_row[2]
-             and json.loads(cutoff_row[0]).get('eventSHA256') == sha(encoded(cutoff_event))
-             and read_received_receipt(cutoff_row[2], cutoff_key).get('payloadSHA256') == cutoff_event['record']['投递SHA256'],
-             '本次登记截点缺独立原放行和实收回执')
-        need(datetime.fromisoformat(seen[0]) > datetime.fromisoformat(cutoff_row[1]),
-             '重发原话必须是本次登记截点对应放行之后新收到的学生消息')
+        need(cutoff_key in original_events, '本次登记截点缺独立原放行')
+        cutoff_presented = presented
+        if cutoff_key != source['key']:
+            _, cutoff_presented = self.reissue_original_receipt(*original_events[cutoff_key])
+        need(datetime.fromisoformat(seen[0]) > cutoff_presented,
+             '重发原话必须是本次登记截点对应放行之后新收到的学生消息（以首次实际呈现为准）')
         context = con.execute('SELECT media FROM student_context WHERE id=?', (student['id'],)).fetchone()
         need(context is None or json.loads(context[0]) == [], '原号重发须使用单独的编号指令')
         latest = con.execute('SELECT id FROM student ORDER BY rowid DESC LIMIT 1').fetchone()
@@ -918,7 +958,7 @@ class Service:
             need(saved_reissue == ((sha(encoded(binding)),) if binding is not None else None),
                  '原号重发与原预约的依据不同')
             if prior is None:
-                self.verify_numbered_reissue(con, key, record, wire, rows)
+                self.verify_numbered_reissue(con, key, record, wire, (rows, order))
             continuation_sha=受控小结许可.deliver(con,self,record,p,already_accepted=prior is not None)
             if continuation_sha is not None:
                 identity['summaryContinuationSHA256']=continuation_sha
@@ -926,6 +966,8 @@ class Service:
                 need(prior[0]==encoded(identity),'同一编号已有其他实际投递')
                 if prior[1]:
                     return json.loads(prior[1])
+                need(con.execute('SELECT 1 FROM delivery_presentation_guard WHERE key=?', (key,)).fetchone(),
+                     '本号是缺可信呈现状态的旧入库，保留待核，不可自动重投')
                 accepted = prior[2]
             else:
                 if self.layout_gate:
@@ -946,24 +988,72 @@ class Service:
                 accepted = now()
                 need(cutoff is None or datetime.fromisoformat(accepted) < cutoff, '教学截止已到，未写入收件')
                 con.execute('INSERT INTO delivery VALUES (?,?,?,?,NULL)',(key,encoded(identity),raw,accepted))
+                con.execute('INSERT INTO delivery_presentation_guard VALUES (?)', (key,))
                 con.executemany('INSERT INTO media VALUES(?,?,?,?)',media)
                 if cutoff is not None:
                     accepted = now()
                     need(datetime.fromisoformat(accepted) < cutoff, '教学截止已到，收件事务回滚')
                     con.execute('UPDATE delivery SET at=? WHERE key=?',(accepted,key))
-        screen=self.render(key,wire)
-        receipt=dict(delivered=True,messageId='test-receiver-'+key,payloadSHA256=sha(raw),noUnapprovedEvents=True,
-                     displayedAttachments=wire['attachments'],readbackScreenshotSHA256=sha_file(screen),
-                     environment='受控Chromium')
+        receipt = self.delivery_presentation(identity, wire, accepted, deadline, continuation_sha)
+        with closing(connection(self.db)) as con,con:
+            con.execute('UPDATE delivery SET receipt=? WHERE key=? AND receipt IS NULL', (encoded(receipt), key))
+        return receipt
+
+    def delivery_presentation(self, identity, wire, accepted, deadline, continuation_sha):
+        key = identity['key']
+        screen = self.screens / (key.replace(':', '-') + '.png')
+        report = screen.with_suffix('.显示读回.json')
+        journal = screen.with_suffix('.呈现事务')
+        completion = journal / '完成.json'
+        pending = '本号呈现已开始但缺可信完成件，保留待核，不可自动重投'
+
+        if os.path.lexists(journal):
+            need(journal.is_dir() and not journal.is_symlink()
+                 and completion.is_file() and not completion.is_symlink(), pending)
+            saved = read(completion)
+            need(saved.get('identity') == identity and saved.get('acceptedAtUTC') == accepted,
+                 '本号呈现完成件不属于原持久授权，保留待核')
+            receipt = saved['receipt']
+            verify_received_presentation(key, receipt, identity['payloadSHA256'], wire['attachments'])
+            need(receipt.get('teachingDeadlineUTC') == deadline
+                 and receipt.get('acceptedAtUTC') == (accepted if deadline is not None else None)
+                 and receipt.get('summaryContinuationSHA256') == continuation_sha
+                 and teaching_deadline(receipt.get('presentedAtUTC')) >= teaching_deadline(accepted),
+                 '本号呈现完成件的时钟或继续凭据不同，保留待核')
+            need(screen.is_file() and not screen.is_symlink()
+                 and sha_file(screen) == receipt.get('readbackScreenshotSHA256'), '本号呈现截图不同，保留待核')
+            if self.layout_gate:
+                need(report.is_file() and not report.is_symlink()
+                     and sha_file(report) == saved.get('displaySHA256'), '本号呈现排版原件不同，保留待核')
+            return receipt
+
+        def mark_presenting():
+            try:
+                journal.mkdir(mode=0o700)
+            except FileExistsError:
+                raise ValueError(pending) from None
+            sync_path(self.screens)
+
+        self.render(key, wire, mark_presenting=mark_presenting)
+        presented = now()
+        sync_path(screen)
+        receipt = dict(delivered=True,messageId='test-receiver-'+key,payloadSHA256=identity['payloadSHA256'],
+                       noUnapprovedEvents=True,displayedAttachments=wire['attachments'],
+                       readbackScreenshotSHA256=sha_file(screen),presentedAtUTC=presented,environment='受控Chromium')
         if getattr(self, 'formal', False):
             receipt.update(hostKind='local-teacher-host', scope='local-checkout',
                            messageId='local-receiver-'+key, environment='本机受控 Chromium')
-        if cutoff is not None:
+        if deadline is not None:
             receipt.update(teachingDeadlineUTC=deadline,acceptedAtUTC=accepted)
         if continuation_sha is not None:
             receipt['summaryContinuationSHA256']=continuation_sha
-        with closing(connection(self.db)) as con,con:
-            con.execute('UPDATE delivery SET receipt=? WHERE key=?',(encoded(receipt),key))
+        saved = dict(identity=identity, acceptedAtUTC=accepted, receipt=receipt)
+        if self.layout_gate:
+            sync_path(report)
+            saved['displaySHA256'] = sha_file(report)
+        sync_path(self.screens)
+        store(completion, saved)
+        sync_path(journal)
         return receipt
 
     def lookup(self,p):
@@ -971,10 +1061,10 @@ class Service:
         with closing(connection(self.db,True)) as con, con:
             # 入库行与附件同事务写入，呈现回执随后写入。查回用同一读快照。
             con.execute('BEGIN')
-            row = con.execute('SELECT identity,wire,receipt FROM delivery WHERE key=?',(key,)).fetchone()
+            row = con.execute('SELECT identity,wire,receipt,at FROM delivery WHERE key=?',(key,)).fetchone()
             if row is None:
                 return dict(verified=True,readOnly=True,status='unknown')
-            identity_bytes, wire, receipt = row
+            identity_bytes, wire, receipt, accepted = row
             identity = json.loads(identity_bytes)
             need(identity == p,'查回请求不等于原持久授权身份')
             need(sha(wire) == identity['payloadSHA256'],f'受控收件信封字节与原持久授权不同：{key}')
@@ -991,7 +1081,7 @@ class Service:
                 need(not screen.is_symlink() and screen.is_file()
                      and receipt.get('readbackScreenshotSHA256') == sha_file(screen),
                      '本地呈现回执缺对应的截图原件')
-            return dict(verified=True,readOnly=True,status='delivered',identity=identity,receipt=receipt)
+            return dict(verified=True,readOnly=True,status='delivered',identity=identity,receipt=receipt,acceptedAtUTC=accepted)
 
     def find_student(self,p):
         with closing(connection(self.db,True)) as con:
@@ -1178,7 +1268,7 @@ class Service:
                 '<style>article{white-space:pre-wrap;font:16px sans-serif}img{max-width:100%;height:auto}</style>'
                 '<article>'+''.join(parts)+'</article>').encode()
 
-    def render(self,key,wire):
+    def render(self,key,wire,*,mark_presenting):
         from playwright.sync_api import sync_playwright
         chrome=shutil.which('chromium')
         need(chrome,'收件端缺实际Chromium')
@@ -1188,6 +1278,8 @@ class Service:
             page=browser.new_page(viewport=dict(width=390,height=740))
             self.authorize_renderer(page)
             view='original' if self.layout_gate else 'lesson'
+            # 首次导航可能已经实际呈现。开始标记须早于访问任何课堂正文。
+            mark_presenting()
             page.goto(self.origin+'/'+view+'/'+key,wait_until='networkidle')
             rendered=page.locator('article').evaluate('''a => [...a.childNodes].map(n => n.nodeType===3
                 ? n.textContent : [n.tagName,n.complete,n.naturalWidth,n.naturalHeight])''')
@@ -1300,7 +1392,8 @@ def serve(run,checkout,bare,a):
                 need(q.get('version')==1 and q.get('side')==side and isinstance(q.get('payload'),dict),'收件端输入版本、端别或结构不符')
                 need(isinstance(q.get('nonce'),str) and q['nonce'], '收件请求缺随机数')
                 if formal:
-                    lane = self.server.figure_queries if operation == 'read-local-release-figures' else self.server.operations
+                    lookup = operation in ('read-local-release-figures', 'lookup-local-release')
+                    lane = self.server.figure_queries if lookup else self.server.operations
                     need(lane.acquire(blocking=False), '本端同类收件事务正在处理，请重试原请求')
                     try:
                         result = receiver.handle_local(operation, q['payload'])

@@ -1401,9 +1401,10 @@ def reissue_position(row, stages):
     return (event, segment)
 
 
-def reissue_scope(sess, rt, reg):
+def reissue_scope(sess, rt, reg, registered=None):
     """从已登记的流水截点定位原讲解，并按新放行绑定判定是否完成。"""
-    registered = rt.get('pendingClassroomReissue')
+    if registered is None:
+        registered = rt.get('pendingClassroomReissue')
     if registered is None:
         return None
     need(isinstance(registered, dict) and all(key in registered for key in REISSUE_REGISTRATION),
@@ -1441,21 +1442,53 @@ def reissue_scope(sess, rt, reg):
     return request, origin, None
 
 
+def current_reissue_registration(sess, rt, reg, number, stage):
+    """从受控预约前的原放行前缀确定本次登记，无需改运行账。"""
+    day = sess['day']
+    stages = {row['stageId']: row['activityId'] for row in day_stages(reg, day)}
+    event = stages.get(stage)
+    need(day == rt.get('day') and event and event == stages.get(rt.get('currentStageId')),
+         '须先在本段原号重发：原讲解阶段不属于当前活动')
+    releases = sess['releases']
+    originals = [row for row in releases if row.get('类型') == '讲解' and row.get('阶段') == stage
+                 and row.get('day') == day and classroom_number(row) == number]
+    need(len(originals) == 1, '本段找不到唯一的原号讲解')
+    position = reissue_position(originals[0], stages)
+    need(position and type(position[1]) is int and position[1] > 0, '原号讲解缺明确的课段身份')
+    return dict(day=day, event=event, segment=position[1], number=number, afterRelease=len(releases))
+
+
+def unused_reissue_student(sess, student_id):
+    for row in sess['releases']:
+        old = (row.get('原号重发') or {}).get('学生消息') or {}
+        if old.get('id') == student_id and old.get('side', row.get('端')) == sess['side']:
+            raise GateError('这条学生原话已用于一次原号重发；仅可核回原投递')
+
+
 def reissue_next_step(sess, rt):
     """报告与放行入口共用同一原号重发判断。"""
     try:
-        scope = reissue_scope(sess, rt, registry())
-    except (GateError, KeyError, TypeError) as exc:
+        reg = registry()
+        registered = rt.get('pendingClassroomReissue')
+        if registered is None:
+            last = next((row for row in reversed(sess['releases'])
+                         if row.get('类型') not in ('事务', '接手报告')), {})
+            registered = (last.get('原号重发') or {}).get('登记')
+            if not registered:
+                return ''
+        scope = reissue_scope(sess, rt, reg, registered)
+        if scope is None:
+            return ''
+        request, _, delivered = scope
+        number = request['number']
+        if delivered is None:
+            return f'下一步：等学生明确要求重发第{number}条，再从该条开头原号重发'
+        if not any(r.get('类型') not in ('事务', '接手报告')
+                   for r in sess['releases'][delivered['M']:]) and not waiting_submissions(sess, rt):
+            need(delivered['M'] <= len(delivered_session_receipts(sess)), '原号重发缺实际收件回执')
+            return f'下一步：第{number}条已原号重发，等学生作答'
+    except (GateError, ValueError, KeyError, TypeError) as exc:
         return '下一步：核回原号重发登记和原放行（' + str(exc) + '）'
-    if scope is None:
-        return ''
-    request, _, delivered = scope
-    number = request['number']
-    if delivered is None:
-        return f'下一步：等学生明确要求重发第{number}条，再从该条开头原号重发'
-    if not any(r.get('类型') not in ('事务', '接手报告')
-               for r in sess['releases'][delivered['M']:]) and not waiting_submissions(sess, rt):
-        return f'下一步：第{number}条已原号重发，等学生作答'
     return ''
 
 
@@ -1465,9 +1498,15 @@ def reissue_intent(sess, rt, reg, header, student_prev, body):
     raw_number = header.get('重发原条', '')
     scope = reissue_scope(sess, rt, reg)
     if not raw_number and (scope is None or scope[2] is not None or typ in ('事务', '接手报告')):
-        need(typ != '重讲' or not (reissue_request_number(text) or reissue_request_number(student_prev)),
+        need(typ in ('事务', '接手报告') or not (reissue_request_number(text) or reissue_request_number(student_prev)),
              '编号重发须使用已登记的原号重发，并填写“重发原条”')
         return None
+    if scope is None and raw_number:
+        number = reissue_request_number(text)
+        need(typ == '重讲' and number and raw_number == str(number),
+             '原号重发须使用明确的同号原话及对应稿头')
+        registered = current_reissue_registration(sess, rt, reg, number, stage)
+        scope = reissue_scope(sess, rt, reg, registered)
     need(scope is not None and scope[2] is None, '当前没有待办理的同段原号重发登记')
     request, origin, _ = scope
     need(typ == '重讲' and stage == origin['stage'] and raw_number == str(request['number']),
@@ -1477,7 +1516,8 @@ def reissue_intent(sess, rt, reg, header, student_prev, body):
          and re.fullmatch(r'[^\s]{1,200}', student_event),
          '原号重发须逐字引用用户当次明确指明同一条号的原话，并填写其学生事件号')
     need(sha_text(body) == origin['bodySHA256'], '原号重发须逐字使用原放行正文')
-    return {'登记': request, '原稿': origin, '学生消息': {'id': student_event, 'text': text}}
+    unused_reissue_student(sess, student_event)
+    return {'登记': request, '原稿': origin, '学生消息': {'side': sess['side'], 'id': student_event, 'text': text}}
 
 
 def reissue_release_number(sess, rt, reg, typ, stage, body, extra):
@@ -1485,6 +1525,11 @@ def reissue_release_number(sess, rt, reg, typ, stage, body, extra):
     scope = reissue_scope(sess, rt, reg)
     binding = extra.get('原号重发')
     need(binding is None or isinstance(binding, dict), '原号重发绑定格式不符')
+    if scope is None and binding is not None:
+        number = extra.get('重发原条')
+        need(type(number) is int and number > 0 and typ == '重讲', '原号重发缺合法课堂条号')
+        registration = current_reissue_registration(sess, rt, reg, number, stage)
+        scope = reissue_scope(sess, rt, reg, registration)
     if scope is None or scope[2] is not None or typ in ('事务', '接手报告'):
         need(binding is None and '重发原条' not in extra and '课堂条号' not in extra,
              '当前没有待办理的同段原号重发登记')
@@ -1495,9 +1540,11 @@ def reissue_release_number(sess, rt, reg, typ, stage, body, extra):
          and binding.get('登记') == request and binding.get('原稿') == origin
          and extra.get('重发原条') == request['number'] == extra.get('课堂条号')
          and reissue_request_number(student.get('text')) == request['number']
+         and student.get('side') == sess['side']
          and type(student.get('id')) is str and bool(student['id'])
          and sha_text(body) == origin['bodySHA256'],
          f"须先按用户明确原话重发本段第{request['number']}条，再核答或继续")
+    unused_reissue_student(sess, student['id'])
     return request['number']
 
 
@@ -3454,6 +3501,7 @@ def cmd_take(a):
     verify_capability(sess['side'])
     remote_session(sess, allow_pending=True)
     need(sess['state'] == 'open', '只有上课中（会话打开、未日结、不待换日）才能取封存成品')
+    need(reissue_request_number(a.student_prev) is None, '编号重发须用“核”提交当前同号原话及原放行正文')
     need(not head_rules_differ(), '核心规则或程序与 HEAD 不同：规则改动先保存再放行')
     day = sess['day']
     seal_rel = '发送闸门/备课/第%02d天/封存清单.json' % day
