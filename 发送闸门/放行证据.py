@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import socket
@@ -351,3 +352,20 @@ def lock_transition(previous,current):
         return False
     return (set(current)=={'holder','history','since','sessionHash'} and current_holder==actor and current.get('since')==at
             and bool(re.fullmatch('[0-9a-f]{64}',str(current.get('sessionHash','')))) and current.get('sessionHash')!=previous.get('sessionHash'))
+
+
+def stop_takeover_event(root, commit, side):
+    """从单父接管提交取实际交割原因，禁止把提交号当作原话。"""
+    require(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', commit),
+            '须有可查回的接管提交')
+    lineage = _git(root, '--no-replace-objects', 'rev-list', '--parents', '-n', '1', commit).decode().split()
+    require(len(lineage) == 2 and lineage[0] == commit, '须为单父接管提交')
+    def teaching_lock_at(oid):
+        return parse_teaching_lock(_git(root, '--no-replace-objects', 'show', oid + ':授课权.json'),
+                                   f'提交 {oid[:8]} 的授课权.json')
+
+    previous, current = teaching_lock_at(lineage[1]), teaching_lock_at(commit)
+    require(lock_transition(previous, current), '接管与当前段原授课权交割记录不同')
+    event = current['history'][-1]
+    require(event['event'] == 'takeover' and event['actor'] == side, '接管与当前段原授课权交割记录不同')
+    return event

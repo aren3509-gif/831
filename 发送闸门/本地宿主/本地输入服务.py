@@ -115,15 +115,32 @@ class Provider:
                     boundPayloadSHA256=sha(encoded(p['event'])))
 
     def stop_event(self, operation, p):
+        evidence = self.gate_module().evidence
         if operation == 'resolve-stop-event':
-            if p.get('words'):
+            words, commit = p.get('words'), p.get('takeover')
+            need(bool(words) != bool(commit), '须有唯一的停课原话或接管提交')
+            if words:
                 row = self.latest_student()
-                need(row and row[2].decode() == p['words'], '停课原话不是收件端最新一条用户消息')
-                return dict(verified=True, hostKind=HOST_KIND, kind='用户停课', eventId=row[0], original=p['words'])
-            return dict(verified=True, hostKind=HOST_KIND, kind='断线接管', eventId=p['takeover'],
-                        original=p['takeover'], takeoverCommit=p['takeover'])
-        row = self.student(p.get('eventId')) if p.get('kind') == '用户停课' else None
-        need(p.get('kind') != '用户停课' or (row and row[2].decode() == p.get('original')), '停课凭据与收件库不符')
+                need(row and row[2].decode() == words, '停课原话不是收件端最新一条用户消息')
+                return dict(verified=True, hostKind=HOST_KIND, kind='用户停课', eventId=row[0], original=words)
+        else:
+            kind = p.get('kind')
+            if kind == '用户停课':
+                row = self.student(p.get('eventId'))
+                need(row and row[2].decode() == p.get('original'), '停课凭据与收件库不符')
+                return dict(verified=True, hostKind=HOST_KIND)
+            need(kind == '断线接管', '停课凭据无受支持的类别')
+            commit = p.get('takeoverCommit', p.get('eventId'))
+            need(commit == p.get('eventId'), '接管事件号与提交不符')
+        try:
+            event = evidence.stop_takeover_event(self.root, commit, self.side)
+        except evidence.EvidenceError as exc:
+            raise ValueError(str(exc)) from exc
+        reason = event['reason']
+        if operation == 'resolve-stop-event':
+            return dict(verified=True, hostKind=HOST_KIND, kind='断线接管', eventId=commit,
+                        original=reason, takeoverCommit=commit)
+        need(reason == p.get('original'), '接管原理由与本次停课凭据不同')
         return dict(verified=True, hostKind=HOST_KIND)
 
     # ───── 学生作答意图 ─────

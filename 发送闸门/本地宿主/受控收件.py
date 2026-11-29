@@ -1043,20 +1043,21 @@ class Service:
             commit = source.get('takeoverCommit', source.get('eventId', ''))
             need(isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', commit),
                  '须有可查回的接管提交')
+            need(source.get('eventId') == commit, '接管事件号与提交不符')
+            snapshot = 'refs/831-takeover-witness/' + uuid.uuid4().hex
             try:
-                git(self.witness, 'fetch', '--quiet', 'origin')
-                git(self.witness, 'merge-base', '--is-ancestor', commit, 'refs/remotes/origin/main')
-                parent = git(self.witness, 'rev-parse', commit + '^')
-                current = self.e.parse_teaching_lock(git(self.witness, 'show', commit + ':授课权.json', bytes_out=True),
-                                                     f'提交 {commit[:8]} 的授课权.json')
-                previous = self.e.parse_teaching_lock(git(self.witness, 'show', parent + ':授课权.json', bytes_out=True),
-                                                      f'提交 {parent[:8]} 的授课权.json')
-            except subprocess.CalledProcessError as exc:
-                raise ValueError('私有远端查不到本次接管提交或其父像') from exc
-            need(self.e.lock_transition(previous, current), '接管与当前段原授课权交割记录不同')
-            event = current['history'][-1]
-            need(event['event'] == 'takeover'
-                 and event['actor'] == self.side and event['reason'] == source['original']
+                # 此次请求独占引用。并发 fetch 即使改写 origin/main 和 FETCH_HEAD，
+                # 也不会改变本次实际取得的远端 main 提交。
+                git(self.witness, 'fetch', '--quiet', '--atomic', '--no-write-fetch-head',
+                    '--no-tags', '--no-prune', '--refmap=', 'origin', 'refs/heads/main:' + snapshot)
+                tip = git(self.witness, 'rev-parse', '--verify', snapshot + '^{commit}')
+                git(self.witness, '--no-replace-objects', 'merge-base', '--is-ancestor', commit, tip)
+                event = self.e.stop_takeover_event(self.witness, commit, self.side)
+            except (subprocess.CalledProcessError, self.e.EvidenceError) as exc:
+                raise ValueError('私有远端查不到相符的单父接管提交及原理由') from exc
+            finally:
+                git(self.witness, 'update-ref', '-d', snapshot, check=False)
+            need(event['reason'] == source['original']
                  and datetime.fromisoformat(event['at']) >= began, '接管与当前段原授课权交割记录不同')
             if operation == 'resolve-stop-event':
                 need(source['eventId'] == payload['takeover'], '接管事件号与请求不同')
