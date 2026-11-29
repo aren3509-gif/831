@@ -32,11 +32,12 @@ def now():
 
 
 CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
-RELEASE_FOOTER_LINE = re.compile(r'\n\n✅ 第[^\r\n]*\Z')
+RELEASE_SEPARATOR = '\n\n'
+RELEASE_NUMBER_LINE = re.compile(r'✅ 第[^\r\n]*|[^ \t\r\n]*[ \t]*第[0-9]+天·第[0-9]+条')
 
 
 def release_footer(day, number):
-    return f'\n\n✅ 第{day}天·第{number}条'
+    return f'{RELEASE_SEPARATOR}✅ 第{day}天·第{number}条'
 
 
 def teaching_deadline(value):
@@ -257,21 +258,60 @@ def add_missing(missing, key, reason):
     missing[key] = missing[key] + '、' + reason if key in missing else reason
 
 
-def received_body_problem(key, body, text):
-    """按发送信封拆出末尾编号。诊断只输出位置，不输出任一原文。"""
-    if text == body:
-        return f'受控收件缺正文末尾放行编号：{key}'
-    footer = RELEASE_FOOTER_LINE.search(text)
-    if footer is None:
-        return f'受控收件正文无法单独核对，末尾放行编号边界不清：{key}'
-    actual = text[:footer.start()]
-    if actual == body:
+def first_difference(expected, actual):
+    return next((i for i, (left, right) in enumerate(zip(expected, actual)) if left != right),
+                min(len(expected), len(actual)))
+
+
+def text_position(text, offset):
+    line = text.count('\n', 0, offset) + 1
+    column = offset - text.rfind('\n', 0, offset)
+    return f'第{line}行第{column}字符'
+
+
+def release_separator_position(text, original_body=None):
+    """原正文完好时以正文终点定界，否则找末尾分隔及可识别的编号行。"""
+    if original_body is not None and text.startswith(original_body):
+        rest = text[len(original_body):]
+        if rest.startswith(('\n', '\r')) and RELEASE_NUMBER_LINE.fullmatch(rest.lstrip('\r\n')):
+            return len(original_body)
+    offset = text.rfind(RELEASE_SEPARATOR)
+    if offset < 0 or not RELEASE_NUMBER_LINE.fullmatch(text[offset + len(RELEASE_SEPARATOR):]):
         return None
-    offset = next((i for i, (expected, received) in enumerate(zip(body, actual)) if expected != received),
-                  min(len(body), len(actual)))
-    line = body.count('\n', 0, offset) + 1
-    column = offset - body.rfind('\n', 0, offset)
-    return f'受控收件正文与独立原放行不同：{key}（首个差异在第{line}行第{column}字符）'
+    return offset
+
+
+def received_text_problems(key, body, text):
+    """正文和尾标分别核对。位置按 Unicode 字符计，报告中不保留原文。"""
+    _, day, number = key.split(':')
+    footer = release_footer(day, number)
+    expected_text = body + footer
+    if text == expected_text:
+        return []
+    if text == body:
+        return [f'受控收件缺正文末尾放行编号：{key}（从{text_position(text, len(text))}起缺失）']
+
+    boundary = release_separator_position(text, body)
+    literal = release_separator_position(body)
+    # 原稿自身的最后一段也可能形似尾标。收到的候选仍落在正文范围内，
+    # 又无法在候选前找到原稿的这段文字时，保留归属不确定。
+    if literal is not None and boundary is not None and boundary < len(body):
+        if boundary <= literal or not text[:boundary].endswith(body[literal:]):
+            boundary = None
+    if boundary is None:
+        position = text_position(text, first_difference(expected_text, text))
+        return [f'受控收件正文无法单独核对，末尾放行编号边界不清：{key}'
+                f'（实收全文首个差异在{position}；从此处至末尾的正文、编号归属待核）']
+
+    problems = []
+    received_body, received_footer = text[:boundary], text[boundary:]
+    if received_body != body:
+        offset = first_difference(body, received_body)
+        problems.append(f'受控收件正文与独立原放行不同：{key}（首个差异在{text_position(received_body, offset)}）')
+    if received_footer != footer:
+        offset = boundary + first_difference(footer, received_footer)
+        problems.append(f'受控收件末尾放行编号与独立原放行不同：{key}（首个差异在{text_position(text, offset)}）')
+    return problems
 
 
 def confirmed_range(con, root, sess, first, proofs, read_origins):
@@ -295,9 +335,9 @@ def confirmed_range(con, root, sess, first, proofs, read_origins):
                 if record != sess['releases'][num - 1]:
                     errors.setdefault(key, []).append(f'独立日志的原放行记录与会话不符：{key}')
                 if key in texts:
-                    body_problem = received_body_problem(key, event['body'], texts[key])
-                    if body_problem:
-                        errors.setdefault(key, []).append(body_problem)
+                    text_problems = received_text_problems(key, event['body'], texts[key])
+                    if text_problems:
+                        errors.setdefault(key, []).extend(text_problems)
                 conflicts = release_identity_conflicts(identity, event, commit)
                 if conflicts:
                     errors.setdefault(key, []).append(f'受控收件持久授权身份与独立原放行冲突：{key}（{conflicts}）')

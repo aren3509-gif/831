@@ -49,6 +49,23 @@ BJ = _dt.timezone(_dt.timedelta(hours=8))
 APPEND_FILES = ['回归样例.json', '审查项细化.json', '机械规则.json', '考核池.json', '对照确认.json',
                 '课中新要求.json', '已验证有效做法.json', '对账回执.json', '补核回执.json', '规则版本链.json']
 LEDGER_FILES = {'对账回执.json', '规则版本链.json', '课中新要求.json','补核回执.json'}  # 不进规则版本
+REGRESSION_BASE = '29799d8d66a3320211e3ca5e14eefe2f7d86cbce'
+REGRESSION_STUDENT_FILES = (
+    '手机课堂记录/D1-A1最终稿原文.txt', '手机课堂记录/D1-A2跟写原文.txt', '手机课堂记录/D1-T08跟写原文.txt',
+)
+REGRESSION_RETAINED_QUOTES = (83, 84, 85)  # 固定基线的条目位置，从 1 起算
+REGRESSION_TEXT_KEYS = {'文件', '提交', '字段', '起', '止', '字段SHA256', '片段SHA256'}
+REGRESSION_IMAGE_KEYS = {'文件', '图片SHA256'}
+REGRESSION_PAYLOAD_KEYS = {'id', '草稿', '期望', '审查落点', '七项指令', '原题句', '宽度缓存',
+                           '允许审查', '同段冷读草稿', '忘词自述'}
+REGRESSION_FIXED_FIELDS = {
+    (): REGRESSION_PAYLOAD_KEYS | {'日', '来源', '合成依据'},
+    ('来源',): REGRESSION_TEXT_KEYS | REGRESSION_IMAGE_KEYS,
+    ('合成依据',): {'模板', '序号', '构造', '类型', '正文', '检验', '独立发行', '生成输入', '当时提交', '签名'},
+    ('合成依据', '正文', None): {'前项正文'},
+    ('合成依据', '检验'): {'机械', '通过', '必问', '待程序化'},
+    ('合成依据', '生成输入'): {'规则', '序号'},
+}
 
 
 class GateError(Exception):
@@ -3614,7 +3631,7 @@ def submission_timeline(sess):
             yield (day['day'],previous),record,valid,day
 
 
-def received_frozen_identity(proof,head,record,drafts,questions):
+def received_student_binding(proof,head,record,questions):
     binding=proof.get('binding') or {}
     question=binding.get('question') or {}
     event_id=binding.get('studentMessageId')
@@ -3632,6 +3649,12 @@ def received_frozen_identity(proof,head,record,drafts,questions):
              '所收照片不是学生原事件的已核原件')
     else:
         need(proof.get('textSHA256')==head[3],'所收文字与原学生消息指纹不相符')
+    return binding, sources
+
+
+def received_frozen_identity(proof,head,record,drafts,questions):
+    binding, sources = received_student_binding(proof, head, record, questions)
+    event_id = binding['studentMessageId']
     found=[(ident,fd) for ident,fd in drafts.items() if (fd.get('studentMessage') or {}).get('messageId')==event_id]
     if not found:
         return None
@@ -6432,50 +6455,561 @@ def cmd_confirm(a):
     return 0
 
 
+def regression_source_path(name):
+    return (isinstance(name, str) and bool(name) and not Path(name).is_absolute()
+            and name not in (RUNTIME, CLASS_GATE) and '\0' not in name
+            and all(part not in ('', '.', '..', '.git') for part in name.split('/')))
+
+
+def regression_blob(commit, name):
+    entry = git('--literal-pathspecs', 'ls-tree', '-z', commit, '--', name, binary=True)
+    if entry.startswith((b'100644 blob ', b'100755 blob ')) and entry.count(b'\0') == 1:
+        return git('show', commit + ':' + name, binary=True)
+    return None
+
+
+def regression_text_source(source, head='HEAD'):
+    """逐字核回提交中定位的字段及片段，结果只用于内存核验。"""
+    name = source.get('文件')
+    commit, pointer = source.get('提交'), source.get('字段')
+    start, end = source.get('起'), source.get('止')
+    if (not regression_source_path(name) or not isinstance(commit, str)
+            or not re.fullmatch(r'[a-f0-9]{40}', commit) or not isinstance(pointer, str)
+            or pointer and (not pointer.startswith('/') or re.search(r'~(?:[^01]|$)', pointer))
+            or type(start) is not int or type(end) is not int):
+        return None
+    try:
+        if git('cat-file', '-t', commit, check=False).strip() != 'commit':
+            return None
+        git('merge-base', '--is-ancestor', commit, head)
+        raw = regression_blob(commit, name)
+        if raw is None:
+            return None
+        value = raw.decode('utf-8-sig')
+        if pointer:
+            value = json.loads(value, object_pairs_hook=regression_json_object)
+            for token in pointer[1:].split('/'):
+                key = token.replace('~1', '/').replace('~0', '~')
+                if isinstance(value, list):
+                    if not re.fullmatch(r'0|[1-9][0-9]*', key):
+                        return None
+                    value = value[int(key)]
+                else:
+                    value = value[key]
+        if not isinstance(value, str) or not 0 <= start < end <= len(value):
+            return None
+        fragment = value[start:end]
+        if sha_text(value) == source.get('字段SHA256') and sha_text(fragment) == source.get('片段SHA256'):
+            return value, fragment
+    except (GateError, ValueError, KeyError, IndexError, TypeError):
+        pass
+    return None
+
+
 def sample_source_matches(source, body, student_answer=""):
-    """既有文字出处可沿用；带定位的原件须从原版本逐字核回。"""
+    """保留既有出处的文字一致性及登记图文核验。"""
     if isinstance(source, str):
         return bool(source.strip())
-    if not isinstance(source, dict):
+    if not isinstance(source, dict) or not regression_source_path(source.get('文件')):
         return False
-    name = source.get('文件')
-    if not isinstance(name, str) or not name or Path(name).is_absolute() or any(
-            part in ('', '.', '..', '.git') for part in name.split('/')):
-        return False
+    name = source['文件']
     if '图片SHA256' in source:
         path = ROOT / name
         committed = head_bytes(name)
         return (name in [ref for _, ref, _ in images(body)] and figure_registry(registry()).get(name) == source['图片SHA256']
                 and committed is not None and sha_bytes(committed) == source['图片SHA256'] and path.is_file()
                 and not path.is_symlink() and path.resolve().is_relative_to(ROOT) and sha_file(path) == source['图片SHA256'])
-    commit, pointer = source.get('提交'), source.get('字段')
-    start, end = source.get('起'), source.get('止')
-    if (not isinstance(commit, str) or not re.fullmatch(r'[a-f0-9]{40}', commit) or not isinstance(pointer, str)
-            or pointer and (not pointer.startswith('/') or re.search(r'~(?:[^01]|$)', pointer))
-            or type(start) is not int or type(end) is not int):
+    located = regression_text_source(source)
+    return bool(located and (located[1] in body or located[1] in student_answer))
+
+
+def regression_located_source(source, head='HEAD'):
+    return (regression_text_source(source, head)
+            if isinstance(source, dict) and source.keys() == REGRESSION_TEXT_KEYS else None)
+
+
+def regression_strings(value, path=()):
+    """扫描全部字符串值以及不在闸门固定位置的字典键。"""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        fixed = REGRESSION_FIXED_FIELDS.get(path, ())
+        for key, item in value.items():
+            if key not in fixed:
+                yield key
+            yield from regression_strings(item, (*path, key))
+    elif isinstance(value, list):
+        for item in value:
+            yield from regression_strings(item, (*path, None))
+
+
+def regression_json_object(pairs):
+    obj = dict(pairs)
+    need(len(obj) == len(pairs), '回归样例含重复字段')
+    return obj
+
+
+def regression_saved_sessions(head):
+    """沿原保存对账读各日已提交会话。只在内存保留原件。"""
+    folder = rel(SESS)
+    receipt = rel(ADD / '对账回执.json')
+    names = git_paths('ls-tree', '-r', '--name-only', '-z', head, '--', folder)
+    for path in sorted(names):
+        match = re.fullmatch(re.escape(folder) + r'/第([0-9]+)天\.json', path)
+        if not match or int(match[1]) < 1 or rel(session_path(int(match[1]))) != path:
+            continue
+        raw = regression_blob(head, path)
+        commit = git('log', '-1', '--first-parent', '--format=%H', head, '--', path).strip()
+        parents = git('rev-list', '--parents', '-n', '1', commit).split()
+        need(raw is not None and len(parents) == 2, '学生会话缺原保存提交')
+        previous = regression_blob(parents[1], receipt)
+        current = regression_blob(commit, receipt)
+        need(current, '学生会话缺原保存对账')
+        old = json.loads(previous or b'{"items":[]}', object_pairs_hook=regression_json_object)['items']
+        new = json.loads(current, object_pairs_hook=regression_json_object)['items']
+        added = new[len(old):]
+        need(new[:len(old)] == old and len(added) == 1 and added[0].get('父提交') == parents[1]
+             and added[0].get('文件', {}).get(path) == sha_bytes(raw), '学生会话与原保存对账不符')
+        day = int(match[1])
+        session = checked_session_day(json.loads(raw, object_pairs_hook=regression_json_object), day)
+        before = regression_blob(parents[1], path)
+        if before is not None:
+            older = checked_session_day(json.loads(before, object_pairs_hook=regression_json_object), day)
+            for key in ('过程记录', 'releases', '投递回执', '接管回执'):
+                original = older.get(key, [])
+                need(isinstance(original, list) and session.get(key, [])[:len(original)] == original,
+                     '原保存会话中的学生记录、放行或投递证据已改变')
+        yield path, session
+
+
+def regression_student_scope(binding, day, questions):
+    keys = ('studentMessageId', 'activityId', 'stage', 'attemptId')
+    need(binding.get('day') == day and type(binding['day']) is int
+         and all(isinstance(binding.get(k), str) and binding[k].strip() for k in keys), '学生事件归属不完整')
+    question = binding['question']
+    stages, payload, message_id = questions.get(question.get('key'), ((), None, None))
+    need(binding['stage'] in stages and message_id is not None and question.get('messageId') == message_id
+         and payload is not None and question.get('payloadSHA256') == payload, '学生事件与原投递题不符')
+    return (day, *(binding[k] for k in keys))
+
+
+def regression_student_texts(head):
+    """从原过程记录和原收稿获取可核学生文字、身份与明确定位。"""
+    sessions = sorted(regression_saved_sessions(head), key=lambda row: row[1]['day'])
+    texts, locations, questions, drafts = {}, {}, {}, None
+
+    def remember(scope, text, path, pointer):
+        if not text.strip():
+            return
+        digest = sha_text(text)
+        need(texts.setdefault(scope, text) == text, '同一学生事件的已存原文字节不一致')
+        if path:
+            key = (path, pointer, digest)
+            locations.setdefault(key, set()).add(scope)
+
+    for path, sess in sessions:
+        day = sess['day']
+        releases = sess['releases']
+        processes = progress_rows(sess, sess)
+        if not processes and not any(r.get('收稿凭据') for r in releases):
+            # 仍保留可供后续日期的原放行。
+            if not any(r.get('类型') in ('净题', '接手题') or r.get('接手题绑定') for r in releases):
+                continue
+        for record, ack in zip(releases, existing_delivery_receipts(sess)):
+            stages = question_release_stages(record)
+            if stages:
+                questions['release:%d:%d' % (day, record['M'])] = (stages, record['投递SHA256'], ack['messageId'])
+            proof = record.get('收稿凭据')
+            if proof is None:
+                continue
+            original = RECEIPT_PATTERN.fullmatch(record.get('收稿', ''))
+            need(original and record.get('类型') == '事务' and record.get('day') == day, '学生收稿缺原放行身份')
+            binding, attachments = received_student_binding(proof, original, record, questions)
+            scope = regression_student_scope(binding, day, questions)
+            name = original[2]
+            if original[1] == '文字' and name:
+                need(regression_source_path(name) and name.startswith('手机课堂记录/'), '学生文字原件路径不符')
+                data = regression_blob(head, name)
+                need(data is not None and sha_bytes(data) == original[3], '学生文字原件字节无法核回')
+                message = student_message_bytes(dict(messageId=binding['studentMessageId'],
+                                                     text=data.decode('utf-8'), attachmentRefs=attachments))
+                need(evidence.digest(message) == proof.get('messageSHA256'), '学生文字与实际事件指纹不符')
+                remember(scope, message['text'], name, '')
+                continue
+            if drafts is None:
+                drafts = {}
+                data = regression_blob(head, RUNTIME)
+                submission_index(json.loads(data, object_pairs_hook=regression_json_object) if data else {}, drafts=drafts)
+            identity = received_frozen_identity(proof, original, record, drafts, questions)
+            if identity is not None:
+                remember(scope, student_message_bytes(drafts[identity]['studentMessage'])['text'], None, '')
+        for index, row in enumerate(processes):
+            binding, request = row['binding'], row['request']
+            scope = regression_student_scope(binding, day, questions)
+            message, intent = request['studentMessage'], request['intentReview']
+            text = message['text']
+            observed = _dt.datetime.fromisoformat(row['观察UTC'])
+            need(request.get('action') == 'recordProgress' and request.get('activityId') == binding['activityId']
+                 and request.get('stageId') == binding['stage'] and row.get('登记端') in ('GPT', 'Claude')
+                 and observed.utcoffset() == _dt.timedelta(0)
+                 and re.fullmatch(r'[0-9a-f]{64}', row.get('本端核验', ''))
+                 and message.get('role', 'student') == 'student' and isinstance(text, str)
+                 and message.get('messageId') == intent.get('sourceMessageId') == binding['studentMessageId']
+                 and intent.get('intent') in ('draft', 'help', 'critique') and intent.get('purpose') != 'reading-check'
+                 and request['progress'].get('actualSnapshot') == (text or message.get('attachmentRefs'))
+                 and request['progress'].get('draftVersionId') == evidence.digest(binding), '学生过程原件与保存身份不符')
+            remember(scope, text, path, '/过程记录/%d/request/studentMessage/text' % index)
+    return set(texts.values()), locations
+
+
+SYNTHETIC_VERDICTS = ('F20-命中-v1', 'F20-错引-v1')
+
+
+def synthetic_regression(recipe):
+    """由既有规则程序和有界整数独立生成整条样例；不读作者文本或课堂流水。"""
+    if not isinstance(recipe, dict) or recipe.keys() != {'模板', '序号'}:
+        return None
+    model, serial = recipe['模板'], recipe['序号']
+    if model not in SYNTHETIC_VERDICTS or type(serial) is not int or not 1 <= serial <= 9999:
+        return None
+    token = ('青筹', '橙筹', '紫筹', '灰筹')[(serial - 1) % 4]
+    statement = '%s置入甲盒' % token
+    quote = statement if model == SYNTHETIC_VERDICTS[0] else '%s置入乙盒' % token
+    draft = '---\n类型：纯判定\n学生原答文字：虚拟记录%d。先将%s。\n---\n【核答】\n①〈%s〉：对' % (serial, statement, quote)
+    return {'id': '%s-%04d' % (model, serial), '草稿': draft,
+            '期望': '过' if model == SYNTHETIC_VERDICTS[0] else '拦 F20', '合成依据': recipe}
+
+
+# 这些是本程序自带的合成素材。只接受完整语句，申请人不能逐字拼写新的正文。
+# 后续样例也可取任意一个已经沿本链验过的合成样例的整段正文。
+SYNTHETIC_SENTENCES = (
+    '请读题并圈出给定的条件。',
+    '先标出横轴和纵轴各自表示的量。',
+    '另设甲店库存为{n}盒，每盒装三枚蓝筹。请写出蓝筹的总数。',
+    '乙店每增加一盒，记录表上就多记三枚。请用这个关系核对结果。',
+    r'把每盒的份额记成 $\frac1{d}$，再核对分母。',
+    '先分别记下期初库存和期末库存，再从后者减去前者。',
+)
+T6_SYNTHETIC = dict(id='T6-冷读词仅取此前真实自述',
+                    草稿='---\n类型：讲解\n天：1\n阶段：模拟冷读阶段\n---\n请读题并圈出给定的条件。',
+                    忘词自述='我忘了预算线的意思', 期望='重启前自述按时间入包，未知与其他路线私注不作遗忘')
+
+
+def composed_regression(recipe, admitted):
+    """用整段素材、整数以及既有规则编号复算。前项引用只指已验的合成项。"""
+    if recipe.keys() != {'构造', '类型', '序号', '正文', '检验'} or recipe['构造'] != '整段组合-v1':
+        return None
+    kind, serial = recipe['类型'], recipe['序号']
+    if kind not in SEALED_TYPES + ONSPOT_TYPES or type(serial) is not int or not 1 <= serial <= 9999:
+        return None
+    parts, check = recipe['正文'], recipe['检验']
+    if not isinstance(parts, list) or not 1 <= len(parts) <= 24 or not isinstance(check, dict) or len(check) != 1:
+        return None
+    lines = []
+    for part in parts:
+        if type(part) is int and 1 <= part <= len(SYNTHETIC_SENTENCES):
+            lines.append(SYNTHETIC_SENTENCES[part - 1].replace('{n}', str(serial)).replace('{d}', '{%d}' % (serial + 1)))
+        elif isinstance(part, dict) and part.keys() == {'前项正文'} and isinstance(part['前项正文'], str):
+            earlier = admitted.get(part['前项正文'])
+            if not earlier:
+                return None
+            lines.append(parse_draft(earlier['草稿'])[1])
+        else:
+            return None
+    if sum(map(len, lines)) > 60000:
+        return None
+    mode, ref = next(iter(check.items()))
+    extras = {}
+    if mode == '机械' and isinstance(ref, str) and re.fullmatch(r'F[0-9]{2,3}', ref):
+        expected = '拦 ' + ref
+    elif mode == '通过' and ref is True:
+        expected = '过'
+    elif mode in ('必问', '待程序化') and isinstance(ref, str) and re.fullmatch(r'Q-[A-Za-z0-9][A-Za-z0-9_-]{0,63}', ref):
+        expected = '审查必问 ' + ref if mode == '必问' else '待程序化'
+        extras['审查落点'] = ref
+        if mode == '待程序化':
+            extras['七项指令'] = 'R-' + str(serial)
+    else:
+        return None
+    raw = '---\n类型：%s\n天：1\n---\n%s' % (kind, '\n'.join(lines))
+    return dict(id='合成-' + evidence.digest(recipe)[:24], 草稿=raw, 期望=expected, **extras)
+
+
+REGRESSION_SIGNATURE_DOMAIN = '831-independent-synthesis-v1'
+
+
+def regression_issued_original(sample, at, installation=None):
+    """授课者只能提交公开原件。发行权只由既有受保护装入树中的明确授权给出。"""
+    proof = sample.get('合成依据')
+    if (not isinstance(proof, dict) or proof.keys() != {'独立发行', '生成输入', '当时提交', '签名'} or
+            not isinstance(proof['独立发行'], str) or not re.fullmatch(r'[a-z][a-z0-9-]{0,47}', proof['独立发行']) or
+            not isinstance(proof['当时提交'], str) or not re.fullmatch(r'[0-9a-f]{40}', proof['当时提交']) or
+            not isinstance(proof['签名'], str) or len(proof['签名']) > 4096):
+        return False
+    spec = proof['生成输入']
+    if (not isinstance(spec, dict) or spec.keys() != {'规则', '序号'}
+            or not isinstance(spec['规则'], str) or not re.fullmatch(r'(?:[FT][0-9]{1,3}|Q-[A-Za-z0-9][A-Za-z0-9_-]{0,63})', spec['规则'])
+            or type(spec['序号']) is not int or not 1 <= spec['序号'] <= 9999):
+        return False
+    payload = {k: v for k, v in sample.items() if k not in {'合成依据', '日', '来源'}}
+    if not {'id', '草稿', '期望'} <= payload.keys() or payload.keys() - REGRESSION_PAYLOAD_KEYS:
         return False
     try:
-        if git('cat-file', '-t', commit, check=False).strip() != 'commit':
+        install = (installation or checked_installation)()
+        git('merge-base', '--is-ancestor', install, proof['当时提交'])
+        git('merge-base', '--is-ancestor', proof['当时提交'], at)
+        raw = regression_blob(install, '发送闸门/规则.json')
+        authorized = json.loads(raw, object_pairs_hook=regression_json_object).get('独立合成发行', {})
+        entry = authorized.get(proof['独立发行'])
+        if (not isinstance(entry, dict) or entry.keys() != {'职责', '公钥'}
+                or entry['职责'] != REGRESSION_SIGNATURE_DOMAIN or not isinstance(entry['公钥'], str)
+                or not re.fullmatch(r'ssh-ed25519 [A-Za-z0-9+/]{68}', entry['公钥'])):
             return False
-        git('merge-base', '--is-ancestor', commit, 'HEAD')
-        value = git('show', commit + ':' + name, binary=True).decode('utf-8-sig')
-        if pointer:
-            value = json.loads(value)
-            for token in pointer[1:].split('/'):
-                key = token.replace('~1', '/').replace('~0', '~')
-                if isinstance(value, list):
-                    if not re.fullmatch(r'0|[1-9][0-9]*', key):
-                        return False
-                    value = value[int(key)]
-                else:
-                    value = value[key]
-        if not isinstance(value, str) or not 0 <= start < end <= len(value):
-            return False
-        fragment = value[start:end]
-        return (sha_text(value) == source.get('字段SHA256') and sha_text(fragment) == source.get('片段SHA256')
-                and (fragment in body or fragment in student_answer))
-    except (GateError, ValueError, KeyError, IndexError, TypeError):
+        # 命名空间、课程、原装入、独立发行者、输入和所有执行字段均由原作者的独立发行凭证绑定。
+        message = dict(用途=REGRESSION_SIGNATURE_DOMAIN, 仓库='aren3509-gif/831', 装入=install,
+                       独立发行=proof['独立发行'], 当时提交=proof['当时提交'], 生成输入=spec, 样例=payload)
+        signature = base64.b64decode(proof['签名'], validate=True)
+        with tempfile.TemporaryDirectory(prefix='831-verify-synthetic-') as directory:
+            allowed, sig = Path(directory)/'authorized', Path(directory)/'signature'
+            allowed.write_text(proof['独立发行'] + ' ' + entry['公钥'] + '\n', encoding='ascii')
+            sig.write_bytes(signature)
+            result = subprocess.run(['/usr/bin/ssh-keygen', '-Y', 'verify', '-f', str(allowed),
+                                     '-I', proof['独立发行'], '-n', REGRESSION_SIGNATURE_DOMAIN, '-s', str(sig)],
+                                    input=evidence.encoded(message), capture_output=True, timeout=5)
+        return result.returncode == 0
+    except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.TimeoutExpired):
         return False
+
+
+def generated_payload(recipe, admitted):
+    if not isinstance(recipe, dict):
+        return None
+    if '模板' in recipe:
+        row = synthetic_regression(recipe)
+        return {k: v for k, v in row.items() if k != '合成依据'} if row else None
+    if recipe == {'构造': '冷读忘词原夹具-v1'}:
+        return T6_SYNTHETIC.copy()
+    return composed_regression(recipe, admitted)
+
+
+def regression_is_generated(sample, admitted=None, at='HEAD', installation=None):
+    proof = sample.get('合成依据')
+    if not isinstance(proof, dict):
+        return False
+    metadata = {'日', '来源', '合成依据'}
+    if '日' in sample:
+        day, target = sample['日'], sample.get('审查落点')
+        if (type(day) is not int or day < 1 or '来源' not in sample or not isinstance(target, str)
+                or not re.fullmatch(r'Q-[A-Za-z0-9][A-Za-z0-9_-]{0,63}', target)):
+            return False
+    if '独立发行' in proof:
+        return regression_issued_original(sample, at, installation)
+    generated = generated_payload(proof, admitted or {})
+    if generated is None:
+        return False
+    if '日' in sample and '审查落点' not in generated:
+        metadata.add('审查落点')
+    return evidence.encoded({k: v for k, v in sample.items() if k not in metadata}) == evidence.encoded(generated)
+
+
+SYNTHETIC_HELP = """配方示例
+  {"构造":"整段组合-v1","类型":"讲解","序号":7,"正文":[2,3],"检验":{"必问":"Q-B-B"}}
+  正文可取完整素材编号，或 {"前项正文":"已验合成样例编号"}。
+  检验可用 {"机械":"F29"}、{"通过":true}、{"必问":"Q-..."} 或 {"待程序化":"Q-..."}。
+  待程序化另在日报中按生成的 R-序号 绑定七项指令。
+  日结在追加数据中补日、当日具体审查项与原件定位，沿自检、日结、保存入口核回。
+可选签发原件
+  只接受原受保护装入的规则.json 中明确授权的独立发行者。现场公钥及私签日期无授时权。
+  来源缺少时仍可使用可复算配方。签名格式见 regression_issued_original。"""
+
+
+def cmd_synthetic_sample(a):
+    if a.issued:
+        need(a.recipe is None and a.template is None and a.serial is None, '一次只核一种来源')
+        item = json.loads(Path(a.issued).read_bytes(), object_pairs_hook=regression_json_object)
+        need(isinstance(item, dict) and regression_issued_original(item, 'HEAD'), '独立合成发行原件未获原装入授权或签名不符')
+    elif a.recipe:
+        need(a.template is None and a.serial is None, '配方和模板序号须选一种')
+        recipe = json.loads(Path(a.recipe).read_bytes(), object_pairs_hook=regression_json_object)
+        admitted = {row['id']: row for _, row, _, issue in checked_regression_samples()
+                    if not issue and '合成依据' in row}
+        payload = generated_payload(recipe, admitted)
+        need(payload, '合成配方或已验前项无效')
+        item = dict(payload, 合成依据=recipe)
+    else:
+        item = synthetic_regression({'模板': a.template, '序号': a.serial})
+        need(item is not None, '合成模板或序号无效，序号范围为 1 至 9999')
+    checked = checked_regression_samples(candidate=item)
+    need(any(not issue and evidence.encoded(row) == evidence.encoded(item) for _, row, _, issue in checked),
+         '该样例未通过原件与原话核验')
+    print(json.dumps(item, ensure_ascii=False, indent=2))
+    return 0
+
+
+def regression_pending_words():
+    """同次保存的新原话也先拦。只从原过程准入或原宿主收稿读文字，不用其作已提交定位。"""
+    words = set()
+    folder = rel(SESS)
+    for name in changed_vs_head([folder]):
+        day = re.fullmatch(re.escape(folder) + r'/第([0-9]+)天\.json', name)
+        if not day or rel(session_path(int(day[1]))) != name or not (ROOT / name).is_file():
+            continue
+        pending = checked_session_day(load_json(ROOT / name), int(day[1]))
+        saved = head_json(name, default={'releases': [], '过程记录': []})
+        for row in progress_rows(pending, saved)[len(saved.get('过程记录', [])):]:
+            words.add(row['request']['studentMessage']['text'].rstrip('\r\n'))
+        releases = pending.get('releases', [])
+        old = saved.get('releases', [])
+        need(releases[:len(old)] == old, '同批收稿放行与保存历史不符')
+        for record in releases[len(old):]:
+            proof = record.get('收稿凭据')
+            if proof is None:
+                continue
+            binding = proof['binding']
+            replay = native_ok(record['端'], 'read-student-submission', binding)
+            message = student_message_bytes(replay.get('studentMessage'))
+            review = replay.get('intentReview')
+            need(replay.get('readOnly') is True and replay.get('binding') == binding
+                 and binding.get('day') == pending['day'] and message['messageId'] == binding['studentMessageId']
+                 and evidence.digest(message) == proof['messageSHA256'] and isinstance(review, dict)
+                 and review.get('intent') == proof['intent'] == 'final' and evidence.digest(review) == proof['intentReviewSHA256'],
+                 '同批收稿与原宿主事件不符')
+            words.add(message['text'].rstrip('\r\n'))
+    return words - {''}
+
+
+def regression_admissions(head, name, history, suite):
+    """以 Git 第一父链上的首次纳入确定顺序。自填日号、提交日期没有授时权。"""
+    saved = history
+    groups = []
+    changes = git('log', '--first-parent', '--reverse', '--format=%H',
+                  REGRESSION_BASE + '..' + head, '--', name).splitlines()
+    for commit in changes:
+        data = regression_blob(commit, name)
+        need(data is not None, '回归样例历史中缺文件')
+        rows = json.loads(data, object_pairs_hook=regression_json_object)['items']
+        need(isinstance(rows, list) and evidence.encoded(rows[:len(saved)]) == evidence.encoded(saved),
+             '固定基线回归样例只许按原顺序保留并继续追加')
+        if len(rows) > len(saved):
+            groups.append((len(saved), len(rows), commit, False))
+        saved = rows
+    need(evidence.encoded(suite[:len(saved)]) == evidence.encoded(saved),
+         '固定基线回归样例只许按原顺序保留并继续追加')
+    if len(suite) > len(saved):
+        groups.append((len(saved), len(suite), head, True))
+    return groups
+
+
+def regression_quote_context(head, rows, originals, baseline_words):
+    words = set(baseline_words)
+    try:
+        recorded, locations = regression_student_texts(head)
+    except (GateError, evidence.EvidenceError, OSError, ValueError, TypeError, KeyError, AttributeError):
+        raise GateError('学生原流水的保存、事件身份或文字无法核回') from None
+    words.update(word.rstrip('\r\n') for word in recorded if word.rstrip('\r\n'))
+    source_rows = []
+    for sample in rows:
+        source = sample.get('来源') if isinstance(sample, dict) else None
+        identity = ()
+        if isinstance(source, dict) and source.keys() == REGRESSION_TEXT_KEYS:
+            identity = tuple(source[k] for k in ('文件', '字段', '字段SHA256'))
+            if not all(isinstance(part, str) for part in identity):
+                identity = ()
+        scopes = locations.get(identity, ())
+        historical = bool(identity and identity[0] in REGRESSION_STUDENT_FILES and not identity[1])
+        located = regression_located_source(source, head) if historical or scopes else None
+        historical = bool(historical and located and located[0] in originals)
+        if located and (historical or scopes):
+            words.add(located[1])
+        day = sample.get('日') if isinstance(sample, dict) else None
+        valid_day = day is None or type(day) is int and day >= 1
+        source_rows.append(bool(located and valid_day and
+                                (historical and day in (None, 1)
+                                 or any(day is None or scope[0] == day for scope in scopes))))
+    return words, source_rows
+
+
+def checked_regression_samples(candidate=None):
+    """新例按首次纳入的同批全部定位与当时保存的课堂核验。"""
+    name = '发送闸门/追加/回归样例.json'
+    try:
+        head = git('rev-parse', 'HEAD').strip()
+        git('merge-base', '--is-ancestor', REGRESSION_BASE, head)
+        history = json.loads(git('show', REGRESSION_BASE + ':' + name, binary=True).decode('utf-8-sig'))['items']
+        raw = (ADD / '回归样例.json').read_text(encoding='utf-8-sig')
+        document = json.loads(raw, object_pairs_hook=regression_json_object)
+        need(isinstance(document, dict) and document.keys() == {'items'}, '回归样例仅接受条目列表')
+        suite = document['items']
+        originals = {git('show', REGRESSION_BASE + ':' + path, binary=True).decode('utf-8-sig')
+                     for path in REGRESSION_STUDENT_FILES}
+    except (GateError, OSError, ValueError, TypeError, KeyError):
+        raise GateError('回归样例或固定原流水基线无法核回') from None
+    need(isinstance(suite, list), '固定基线回归样例只许按原顺序保留并继续追加')
+    if candidate is not None and not any(evidence.encoded(row) == evidence.encoded(candidate) for row in suite):
+        suite = [*suite, candidate]
+    baseline_words = {text.rstrip('\r\n') for text in originals}
+    need(all(baseline_words), '固定学生原流水缺文字')
+    for number in REGRESSION_RETAINED_QUOTES:
+        located = regression_located_source(history[number - 1]['来源'], head)
+        need(located and located[0] in originals, '固定旧回归的学生原流水定位无法核回')
+        baseline_words.add(located[1])
+    groups = regression_admissions(head, name, history, suite)
+    contexts = {}
+    # 即使没有追加也验当前会话保存链。当前的后发文字不回灌更早批次。
+    current = regression_quote_context(head, suite[len(history):], originals, baseline_words)
+    for start, end, commit, pending in groups:
+        context = (current if commit == head and end == len(suite) else
+                   regression_quote_context(commit, suite[len(history):end], originals, baseline_words))
+        words, locations = context
+        if pending:
+            try:
+                words = words | regression_pending_words()
+            except (GateError, evidence.EvidenceError, OSError, ValueError, TypeError, KeyError, AttributeError):
+                raise GateError('同次保存的学生原事件无法核回') from None
+        for index in range(start, end):
+            contexts[index] = words, locations[index - len(history)], commit
+    checked = []
+    from functools import cache
+    installation = cache(checked_installation)
+    seen_ids = {row['id'] for row in history}
+    admitted = {}
+    for index, sample in enumerate(suite):
+        old = index < len(history)
+        if index + 1 in REGRESSION_RETAINED_QUOTES:
+            # 固定基线已逐项验过相同位置和内容。旧项只保历史，不进排版、审查或规则判断。
+            continue
+        number = index + 1
+        if any(words in value for value in regression_strings(sample)
+               for words in (baseline_words if old else contexts[index][0])):
+            checked.append((number, sample, None, '含已核实的学生原话或定位片段'))
+            continue
+        if (not isinstance(sample, dict)
+                or any(not isinstance(sample.get(key), str) or not sample[key].strip()
+                       for key in ('id', '期望', '草稿'))):
+            checked.append((number, sample, None, '缺有效回归编号、期望或草稿'))
+            continue
+        try:
+            header, body = parse_draft(sample['草稿'])
+        except GateError:
+            checked.append((number, sample, None, '教师头或正文结构无效'))
+            continue
+        problem = ''
+        if not old:
+            source = sample.get('来源')
+            located = contexts[index][1]
+            image_ok = (isinstance(source, dict) and source.keys() == REGRESSION_IMAGE_KEYS
+                        and sample_source_matches(source, body, header.get('学生原答文字', '')))
+            if ('来源' in sample or '日' in sample) and not (located or image_ok):
+                problem = '课堂原件的提交、位置或指纹无法核回'
+            elif not regression_is_generated(sample, admitted, contexts[index][2], installation):
+                problem = '新增回归缺覆盖整条样例的独立合成依据，暂不执行'
+            elif sample['id'] in seen_ids:
+                problem = '新增回归编号重复'
+            if not problem:
+                admitted[sample['id']] = sample
+            seen_ids.add(sample['id'])
+        checked.append((number, sample, (header, body), problem))
+    return checked
 
 
 def cold_round_regression(sample):
@@ -6732,29 +7266,75 @@ def cold_round_regression(sample):
     return ''
 
 
+def cold_forgotten_regression(sample):
+    # 用真实史料的同结构夹具，不把模拟学生记录写入运行账。
+    if not hasattr(cold, 'forgotten_terms'):
+        return 'T6 冷读规则未装入'
+    statement = sample['忘词自述']
+    journal = cold.JOURNALS + '/第01天-2026-11-11.md'
+    later = cold.JOURNALS + '/第02天-2026-12-02.md'
+    report = dict(id='R98', barrier=statement, evidenceStatus='用户2026-11-11 20:00自述，待任务验证',
+                  response='教师私注，切勿回传')
+    future = dict(report, id='R99', barrier='我忘了效用', evidenceStatus='用户2026-12-02 10:00自述，待任务验证')
+    profile = dict(selfReported=[report, future], possibleNotDiagnosed=[dict(report, barrier='我忘了上界')])
+    history = {cold.PROFILE: json.dumps(profile).encode(), journal: ('20:00 学生自述“' + statement + '”').encode(),
+               later: '10:00 学生自述“我忘了效用”'.encode()}
+    def words(day):
+        return cold.forgotten_terms(day, history.get, (journal, later), ('预算线', '效用', '上界'))
+
+    if words(1) or words(2) != ['预算线'] or words(3) != ['效用', '预算线']:
+        return '忘词行越过课程日、使用了待查假设或漏了可信自述'
+    history[cold.COURSE_RULES] = json.dumps(dict(currentUserDayAndDailyImprovement20261116={
+        'day1Restart20261118': cold.RESTART})).encode()
+    if words(1) != ['预算线']:
+        return '重启时没有承接此前真实自述'
+    history[journal] = '20:00 教师认为学生可能忘了预算线'.encode()
+    if words(1) or words(2):
+        return '没有学生原话佐证仍把教师推测列为忘词'
+    return None
+
+
 def regression_results():
     """回归样例：期望“拦 Fxx”的须拦到该项；期望“过”的不许有问题；“审查必问 Q”须在审查包里；“待程序化”只报告。"""
     R = rules()
     reg = registry()
     res = []
-    suite = load_json(ADD / '回归样例.json', default={'items': []})['items']
+    suite = checked_regression_samples()
     refinements = {q['id']: q for q in load_json(ADD / '审查项细化.json', default={'items': []})['items']}
-    premeasure(parse_draft(s['草稿'])[1] for s in suite)
-    for s in suite:
-        h, body = parse_draft(s['草稿'])
+    premeasure(draft[1] for _, _, draft, problem in suite if not problem)
+
+    def record(number, sample, got, ok):
+        identity = (sample['id'], sample['期望']) if ok else ('第%d条' % number, '可执行合成回归')
+        res.append((*identity, got, ok))
+
+    for number, s, draft, problem in suite:
+        if problem:
+            record(number, s, problem, False)
+            continue
+        h, body = draft
         typ = h.get('类型', '讲解')
         exp = s['期望']
         if s.get('日') is not None:
             target = exp.split()[-1] if exp.startswith('审查必问 ') else s.get('审查落点')
             question = refinements.get(target, {})
             types = question.get('types', question.get('类型', []))
-            if not (sample_source_matches(s.get('来源'), body, h.get('学生原答文字','')) and body.strip() and question.get('q', '').strip()
+            if not (body.strip() and question.get('q', '').strip()
                     and any(kind in SEALED_TYPES + ONSPOT_TYPES and kind not in NO_REVIEW for kind in types) and (typ in NO_REVIEW or typ in types)):
-                res.append((s['id'], exp, '当日漏网样例须绑定原文、来源及适用的具体审查项细化', False))
+                record(number, s, '当日漏网样例须有非空合成正文及适用的具体审查项细化', False)
                 continue
+        if '忘词自述' in s:
+            try:
+                problem = cold_forgotten_regression(s)
+            except (GateError, ValueError, TypeError, KeyError):
+                problem = '冷读忘词回归未完成'
+            record(number, s, problem or exp, not problem)
+            continue
         if '同段冷读草稿' in s:
-            problem = cold_round_regression(s)
-            res.append((s['id'], exp, problem or exp, not problem))
+            try:
+                problem = cold_round_regression(s)
+            except (GateError, ValueError, TypeError, KeyError):
+                problem = '同段冷读回归未完成'
+            record(number, s, problem or exp, not problem)
             continue
         if exp.startswith(('审查必问','待程序化')):
             pending = exp.startswith('待程序化')
@@ -6762,7 +7342,7 @@ def regression_results():
             ok = typ not in NO_REVIEW and any(x['id'] == q and x.get('q','').strip() for x in questions_for(typ, R))
             if pending:
                 ok = ok and bool(s.get('七项指令'))
-            res.append((s['id'], exp, '在审查包' if ok else '不在审查包', ok))
+            record(number, s, '在审查包' if ok else '不在审查包', ok)
             continue
         try:
             originals = set(s.get('原题句', []))
@@ -6776,9 +7356,9 @@ def regression_results():
             else:
                 code = exp.split()[-1]
                 ok = any(x['code'] == code for x in hits)
-            res.append((s['id'], exp, ','.join(sorted({x['code'] for x in hits})) or '无问题', ok))
-        except GateError as e:
-            res.append((s['id'], exp, '出错：' + str(e), False))
+            record(number, s, ','.join(sorted({x['code'] for x in hits})) or '无问题', ok)
+        except (GateError, ValueError, TypeError, KeyError):
+            record(number, s, '样例的规则检查未完成', False)
     return res
 
 
@@ -7573,6 +8153,11 @@ def checked_takeover_receipts(sess, saved, log_head, events, logged, planned):
 
 def reconcile(write_receipt, planned_files):
     """6.1 保存对账。planned_files：协作同步本次要保存的文件。返回问题列表。"""
+    if rel(ADD / '回归样例.json') in planned_files:
+        rejected = ['回归样例第%d条：%s' % (number, problem)
+                    for number, _, _, problem in checked_regression_samples() if problem]
+        if rejected:
+            return rejected
     probs = []
     try:
         append_requirements()
@@ -8418,8 +9003,8 @@ def daily_instruction_issues(instructions, sess, rt):
     records = daily_instruction_records(instructions)
     issues = []
     samples = load_json(ADD / '回归样例.json', default={'items': []})['items']
-    for sample in samples:
-        if sample.get('日') != sess['day'] or not sample['期望'].startswith('待程序化'):
+    for number, sample in enumerate(samples, 1):
+        if not isinstance(sample, dict) or sample.get('日') != sess['day'] or not str(sample.get('期望', '')).startswith('待程序化'):
             continue
         binding = sample.get('七项指令')
         if isinstance(binding, str):
@@ -8430,7 +9015,7 @@ def daily_instruction_issues(instructions, sess, rt):
         else:
             linked = [r for r in records if r == binding]
         if len(linked) != 1:
-            issues.append('待程序化漏网问题没有对应的七项指令：' + sample['id'])
+            issues.append('待程序化漏网问题没有对应的七项指令：回归样例第%d条' % number)
     if not records and not no_changes:
         issues.append('缺七项改进指令，须逐条列编号和七项内容，或明确写无待改项')
     for record in records:
@@ -8583,9 +9168,17 @@ def daily_facts(sess, rt, reg, rec, wait):
 
 
 def daily_miss_lines(day):
-    samples = load_json(ADD / '回归样例.json', default={'items': []})['items']
-    return ['- %s｜%s｜%s' % (m['id'], m['期望'], m.get('来源', ''))
-            for m in samples if m.get('日') == day] or ['- 无']
+    lines = []
+    for number, sample, draft, problem in checked_regression_samples():
+        if not isinstance(sample, dict) or sample.get('日') != day:
+            continue
+        need(not problem, '回归样例第%d条：%s' % (number, problem))
+        need(draft[1].strip(), '回归样例第%d条缺非空合成正文' % number)
+        if sample['期望'].startswith('待程序化'):
+            need(sample.get('七项指令') and sample.get('审查落点'),
+                 '待程序化的回归样例第%d条须有当天必审问题及七项指令' % number)
+        lines.append('- %s｜%s｜%s' % (sample['id'], sample['期望'], sample.get('来源', '')))
+    return lines or ['- 无']
 
 
 def display_path(day):
@@ -8696,8 +9289,11 @@ def dayend_check(stop, planned):
         analysis = DAILY_ANALYSIS_HEADING
         parts = re.split(r'^' + re.escape(marker) + r'$', t, flags=re.MULTILINE)
         miss_section = re.split(r'^## 漏网问题$', parts[0], flags=re.MULTILINE)
-        if len(miss_section) != 2 or miss_section[-1].strip('\n').splitlines() != daily_miss_lines(day):
-            probs.append('日报漏网问题与当天回归原件不一致，请用“日报”更新后再保存')
+        try:
+            if len(miss_section) != 2 or miss_section[-1].strip('\n').splitlines() != daily_miss_lines(day):
+                probs.append('日报漏网问题与当天核回的回归出处不一致，请用“日报”更新后再保存')
+        except GateError as exc:
+            probs.append(str(exc))
         tail = parts[-1].partition('\n' + analysis + '\n')
         expected = daily_facts(sess, rt, registry(), receipt_now(), wait + issues)
         if len(parts) != 2 or not tail[1] or tail[0].strip('\n').splitlines() != expected:
@@ -8728,15 +9324,8 @@ def dayend_check(stop, planned):
         for rv in r.get('审查', []):
             if changed_vs_head([rv['file']]) and rv['file'] not in planned:
                 probs.append('审查记录未列入保存：' + rv['file'])
-    miss = [m for m in load_json(ADD / '回归样例.json', default={'items': []})['items'] if m.get('日') == day]
     for rid in pending_requirement_confirmations(day):
         probs.append('日结须确认本日课堂要求的原话、取代关系及执行落点：' + rid)
-    for m in miss:
-        header, body = parse_draft(m.get('草稿',''))
-        if not (body.strip() and sample_source_matches(m.get('来源'), body, header.get('学生原答文字',''))):
-            probs.append('当日漏网回归缺原文或来源：'+m['id'])
-        if m['期望'].startswith('待程序化') and not (m.get('七项指令') and m.get('审查落点')):
-            probs.append('待程序化的漏网问题须有当天的必审问题及七项指令：' + m['id'])
     probs += self_test()
     return probs
 
@@ -8954,7 +9543,8 @@ def cmd_selftest(a):
             print('  ……共 %d 条' % len(probs))
         return 1
     res = regression_results()
-    print('自检通过：条目 %d 条全部已确认；回归样例 %d 条全部达到预期。' % (len(current_items()), len(res)))
+    print('自检通过：条目 %d 条全部已确认；执行回归 %d 条全部达到预期；保留 %d 条历史记录。'
+          % (len(current_items()), len(res), len(REGRESSION_RETAINED_QUOTES)))
     return 0
 
 
@@ -9074,6 +9664,14 @@ def main(argv=None):
     p.set_defaults(fn=cmd_practice)
     p = sub.add_parser('接管补记'); p.add_argument('--截图', dest='shots', action='append'); p.add_argument('--编号', dest='numbers', action='append')
     p.add_argument('--时间', dest='at'); p.set_defaults(fn=cmd_takeover)
+    p = sub.add_parser('合成回归', help='按已登记模板生成一条回归样例，只打印 JSON',
+                       description='可从冻结素材及已验前项组合新例，也可核原装入授权的签发原件。只打印 JSON。',
+                       epilog=SYNTHETIC_HELP, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--配方', dest='recipe', help='整段组合或已验前项的 JSON 配方文件')
+    p.add_argument('--签发原件', dest='issued', help='核回受保护装入所授权的独立发行原件，只打印已验原件')
+    p.add_argument('template', nargs='?', choices=SYNTHETIC_VERDICTS, metavar='{' + ','.join(SYNTHETIC_VERDICTS) + '}')
+    p.add_argument('serial', nargs='?', type=int, metavar='序号', help='1 至 9999')
+    p.set_defaults(fn=cmd_synthetic_sample)
     p = sub.add_parser('自检'); p.add_argument('--含封存', dest='seal', action='store_true'); p.set_defaults(fn=cmd_selftest)
     p = sub.add_parser('对照表'); p.add_argument('--未确认', dest='unconfirmed', action='store_true'); p.set_defaults(fn=cmd_table)
     p = sub.add_parser('确认对照'); p.add_argument('id'); p.add_argument('--检查', dest='checks'); p.add_argument('--理由', dest='reason')
