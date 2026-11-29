@@ -11,6 +11,7 @@ from collections import Counter
 from contextlib import contextmanager
 import datetime as _dt
 from functools import lru_cache
+from fractions import Fraction
 import hashlib
 import hmac
 import importlib.util
@@ -5606,7 +5607,70 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
     return packet
 
 
-def checkpoint_basis_matches(point, basis):
+_SUM_TERM = r'(?:[A-Za-zΑ-Ωα-ω]+|(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+))'
+_SUM_SIDE = rf'[+-]?{_SUM_TERM}(?:[+-]{_SUM_TERM})*'
+_SHORT_SUM = re.compile(rf'{_SUM_SIDE}={_SUM_SIDE}')
+_EQUATION_CHARS = re.compile(r'[A-Za-zΑ-Ωα-ω0-9₀-₉⁰-⁹²³_{}()\[\]\\<>=≤≥≠+×*/^|.!-]+')
+_QUOTED_BASIS = re.compile(r'“[^”]*”|「[^」]*」|『[^』]*』|〈[^〉]*〉|"[^"]*"')
+_QUOTE_INTRO = re.compile(r'(?:原式|原文|引用)(?:为|是|写作)?[：:]?$')
+_DERIVATION_INTRO = re.compile(r'(?:另算|复算|移项)(?:得(?:到)?)?[：:]?$')
+
+
+def short_sum_balance(equation):
+    terms = Counter()
+    for side, direction in zip(equation.split('='), (1, -1)):
+        for sign, term in re.findall(rf'([+-]?)({_SUM_TERM})', side):
+            factor = -direction if sign == '-' else direction
+            if term[0].isdigit() or term[0] == '.':
+                terms[''] += factor * Fraction(term)
+            else:
+                terms[term] += factor
+    return terms
+
+
+def short_equation_basis(source, basis):
+    """按整条短等式核引用，并允许等价的加减复算。其他依据交原语义核验。"""
+    source = canon(source)
+    if len(source) > 24 or not _SHORT_SUM.fullmatch(source):
+        return None
+    variables = set(re.findall(r'[A-Za-zΑ-Ωα-ω]+', source))
+    if not variables:
+        return None
+    text = canon(basis.replace('。', '；'))
+    quoted = [match.span() for match in _QUOTED_BASIS.finditer(text)]
+    related = []
+    source_left = source.partition('=')[0]
+    for match in _EQUATION_CHARS.finditer(text):
+        formula = match[0].rstrip('.')
+        if formula.startswith('(') and formula.endswith(')'):
+            formula = formula[1:-1]
+        left, equal, _ = formula.partition('=')
+        if not equal:
+            continue
+        quote = next((start for start, end in quoted if start < match.start() < end), None)
+        prefix = text[:quote if quote is not None else match.start()]
+        claims_quote = _QUOTE_INTRO.search(prefix) or (quote is not None and not _DERIVATION_INTRO.search(prefix))
+        mentioned = set(re.findall(r'[A-Za-zΑ-Ωα-ω]+', formula))
+        omitted = claims_quote and (left == source_left or len(variables & mentioned) >= 2)
+        if not (source in formula or variables <= mentioned or omitted):
+            continue
+        if claims_quote and formula != source:
+            return False
+        related.append(formula)
+    if source in related:
+        return True
+    if related:
+        balance = short_sum_balance(source)
+        opposite = Counter({term: -value for term, value in balance.items()})
+        return all(_SHORT_SUM.fullmatch(formula) and short_sum_balance(formula) in (balance, opposite) for formula in related)
+    return None
+
+
+def checkpoint_basis_matches(point, basis, *, current=True):
+    if current and point.get('kind') == '式子':
+        short = short_equation_basis(point['text'], basis)
+        if short is not None:
+            return short
     if any(token in basis for token in point['tokens']):
         return True
     if point.get('kind') != '式子' or '=' not in point['text']:
@@ -5620,7 +5684,7 @@ def checkpoint_basis_matches(point, basis):
     return bool(symbols(point['text']) & symbols(basis))
 
 
-def validate_review(rv, packet, side_expected):
+def validate_review(rv, packet, side_expected, *, current=True):
     p = []
     w, r = rv.get('写稿人', ''), rv.get('审查者', '')
     if not w or not r or norm_space(w) == norm_space(r) or any(x in r for x in FORBID_ID):
@@ -5686,7 +5750,7 @@ def validate_review(rv, packet, side_expected):
             p.append(pid + '：判须为过或不过')
             continue
         basis = a.get('依据', '')
-        if not checkpoint_basis_matches(x, basis):
+        if not checkpoint_basis_matches(x, basis, current=current):
             p.append(pid + '：依据须含这一处原文的具体内容')
         nb = norm_space(basis)
         distinct_basis = nb.rstrip(terminal_punctuation)
@@ -6046,7 +6110,7 @@ def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
     except (GateError, OSError, ValueError, KeyError) as exc:
         return None, [hit('F26', f.name + '：' + str(exc))]
     try:
-        errors = validate_review(rv, packet, side)
+        errors = validate_review(rv, packet, side, current=current)
     except (TypeError, AttributeError, KeyError, ValueError, IndexError):
         errors = ['审单字段类型、键或结构不符']
     if rv.get('审查端') not in ('GPT', 'Claude'):
