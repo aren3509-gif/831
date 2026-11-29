@@ -2,7 +2,7 @@
 import importlib.util
 import sys
 
-from 隔离 import need, read, sandbox
+from 隔离 import need, rehearsal_side_state, sandbox
 
 
 def module(path, name):
@@ -21,11 +21,13 @@ def main():
         args = args[1:]
 
     def sandbox_request(side, operation, payload):
-        from 受控收件 import ipc_call
-        need(not missing and (run/'受控进程.json').is_file(), '缺少本演练收件端')
-        config=read(run/'受控进程.json')
-        need(config['side'] == side, '演练端别不符')
-        return ipc_call(run/'ipc'/'client'/(side+'.sock'),config['pid'],side,operation,payload)
+        from 受控收件 import rehearsal_receiver_request
+        need(not missing, '缺少本演练收件端')
+        state = run
+        if not (run/'受控进程.json').is_file() and (run/'分端').is_dir():
+            state = rehearsal_side_state(run, side)
+        need((state/'受控进程.json').is_file(), '缺少本演练收件端')
+        return rehearsal_receiver_request(state, side, operation, payload)
 
     gate.evidence.host_request = sandbox_request
     return gate.main(args)

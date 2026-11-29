@@ -558,6 +558,8 @@ class Verification(unittest.TestCase):
         for name, value in dict(ROOT=self.root, PREP=self.root / verifier.PREP, SESS=self.root / verifier.SESSIONS,
                                 RULES=self.root / '发送闸门/规则.json').items():
             self.enterContext(patch.object(self.gate, name, value))
+        for name in ('发送闸门/分角色派工.py', '发送闸门/主控指令.py'):
+            self.store(name, (ROOT / name).read_bytes())
         self.store('发送闸门/规则.json', {'术语表': ['先修概念']})
         folder = verifier.draft_folder(1, sealed)
         self.a, self.b = [folder + f'/{i:03d}-测试.md' for i in (1, 2)]

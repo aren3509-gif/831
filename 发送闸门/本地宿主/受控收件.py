@@ -21,7 +21,7 @@ import subprocess
 import threading
 import uuid
 
-from 隔离 import socket_address,same_user,BRANCH,RUNTIME,encoded,git,need,read,rel,sandbox,sha,sha_file,store
+from 隔离 import socket_address,same_user,BRANCH,RUNTIME,encoded,git,need,read,rel,rehearsal_side_state,sandbox,sha,sha_file,store
 from 闸门启动 import module
 import 可见排版
 import 受控小结许可
@@ -425,7 +425,8 @@ def release_identity_conflicts(raw_identity, event, commit):
         actual = json.loads(raw_identity)
         if not isinstance(actual, dict):
             return '身份格式'
-        continuation = sha(encoded(record['小结继续凭据'])) if '小结继续凭据' in record else None
+        proof = 受控小结许可.continuation_proof(record)
+        continuation = sha(encoded(proof)) if proof is not None else None
         expected = release_identity(event, commit, record['端'], continuation)
     except (TypeError, ValueError, KeyError, RecursionError):
         return '原放行或实收身份字段格式'
@@ -451,7 +452,7 @@ def prepare(db):
         受控小结许可.prepare(con)
 
 
-def student(run,body,key=None,question=None,attachments=(),reading=False,label=None,formal_root=None,ledger=None):
+def student(run,body,key=None,question=None,attachments=(),reading=False,label=None,formal_root=None,ledger=None,*,checkout=None):
     """登记一条学生/用户消息。演练须标[测试]；正式模式（formal_root）登记真实原话，原样入库。"""
     if formal_root is not None:
         need(body.strip() or attachments,'消息须有实际内容')
@@ -468,7 +469,7 @@ def student(run,body,key=None,question=None,attachments=(),reading=False,label=N
     id=('student-' if formal_root is not None else 'test-student-')+(key or uuid.uuid4().hex)
     context, media = None, []
     if question:
-        root=formal_root or run/'checkout'
+        root=formal_root or checkout or run/'checkout'
         if ledger is None:
             witness=run/'收件独立检出'
             need(witness.is_dir(),'尚未启动受控收件端')
@@ -499,8 +500,11 @@ def student(run,body,key=None,question=None,attachments=(),reading=False,label=N
         else:
             need(record['类型'] in (('接手题',) if reading else ('净题','接手题')),
                  '须回复实际授权的同类题面或甲型讲解')
-        attempt=runtime.get('activeAttempts',{}).get(stage,{})
         reg=read(root/'方案/课堂执行/已审课堂活动登记R5.json')
+        attempt=runtime.get('activeAttempts',{}).get(stage,{})
+        if (record.get('准入取文') or {}).get('R11有价动作') and record['类型']=='净题':
+            gate=module(root/'发送闸门.py','student_continuation_question')
+            attempt=gate.depth_question_attempt(reg,runtime,record,before_write_end=True)
         activities=[a['activityId'] for a in reg['activities'] if a['day']==day and stage in {s['stageId'] for s in a['stages']}]
         open_attempt=attempt.get('attemptId') and attempt.get('writeClosed') is not True
         pre_attempt=reading and record['类型']=='讲解' and not attempt
@@ -567,10 +571,14 @@ def ipc_call(p,expected_pid,side,operation,payload):
     return reply['result']
 
 
+def rehearsal_receiver_request(state, side, operation, payload):
+    config=read(state/'受控进程.json')
+    need(config['side']==side and 'hasIndependentInputService' in config, '本次演练收件进程端别或类型不符')
+    return ipc_call(state/'ipc'/'client'/(side+'.sock'),config['pid'],side,operation,payload)
+
+
 def receiver_clock_input(run,side,request):
-    config=read(run/'受控进程.json')
-    need(config['side']==side,'本次受控进程端别与观察请求不同')
-    return ipc_call(run/'ipc'/'client'/(side+'.sock'),config['pid'],side,'observe-rehearsal-clock',request)
+    return rehearsal_receiver_request(run, side, 'observe-rehearsal-clock', request)
 
 
 def formal_witness(run, checkout, side, bare):
@@ -611,10 +619,11 @@ def formal_witness(run, checkout, side, bare):
 
 
 class Service:
-    def __init__(self,run,checkout,bare,side,provider,provider_pid,*,formal=False):
+    def __init__(self,run,checkout,bare,side,provider,provider_pid,*,formal=False,rehearsal_run=None):
         self.run,self.root,self.side=run,checkout,side
         self.bare=bare
         self.formal = formal
+        self.rehearsal_run = rehearsal_run
         self.http_token = secrets.token_hex(32) if self.formal else None
         self.db=run/'收件.sqlite3'
         self.screens=run/'显图'
@@ -660,6 +669,11 @@ class Service:
                 AttributeError, ValueError, KeyError, TypeError, RecursionError) as exc:
             raise ValueError(f'独立放行日志不可用（{exc}）') from exc
 
+    def rehearsal_peer_readback(self, side, identity, *, figures=False):
+        state = rehearsal_side_state(self.rehearsal_run, side)
+        operation = 'read-rehearsal-release-figures' if figures else 'lookup-release'
+        return rehearsal_receiver_request(state, side, operation, identity)
+
     def previous_image_readback(self, request):
         """从上一条实际收件的默认页回读图片，原收件和回执只读。"""
         expected = request.get('previousImageExpectation')
@@ -682,7 +696,8 @@ class Service:
         if side is not None and side != self.side:
             need(side in ('GPT', 'Claude'), '有图的上一条缺原授课端')
             commit = git(self.ledger.root, 'rev-parse', f'{head}~{len(events) - previous_index - 1}')
-            continuation = sha(encoded(record['小结继续凭据'])) if '小结继续凭据' in record else None
+            proof = 受控小结许可.continuation_proof(record)
+            continuation = sha(encoded(proof)) if proof is not None else None
             identity = release_identity(previous, commit, side, continuation)
             return self.cross_end_figures(previous, identity, expected)
         key = previous['key']
@@ -703,7 +718,10 @@ class Service:
         need(isinstance(reservation, str) and reservation, '上一条缺原预约身份')
         local = re.fullmatch(r'local-res-[0-9a-f]{64}', reservation) is not None
         operation = 'read-local-release-figures' if local else 'lookup-release'
-        reply = self.e.host_request(identity['side'], operation, identity)
+        if not self.formal and getattr(self, 'rehearsal_run', None) is not None:
+            reply = self.rehearsal_peer_readback(identity['side'], identity, figures=True)
+        else:
+            reply = self.e.host_request(identity['side'], operation, identity)
         need(reply.get('verified') is True and reply.get('readOnly') is True,
              '原端未提供只读收件查询结果')
         need(reply.get('status') == 'delivered',
@@ -774,41 +792,61 @@ class Service:
                 need(len(received) == 1 and received[0].ok and sha(received[0].body()) == item['sha256'],
                      '上一条默认页取到的图片与原件不同')
 
-    def reissue_original_receipt(self, event, commit, *, reread_images=False):
+    def original_delivery_receipt(self, event, commit, *, reread_images=False, rehearsal=False):
         record = event['record']
         side = record.get('端')
         reservation = record.get('宿主预留')
-        need(side in ('GPT', 'Claude') and isinstance(reservation, str) and reservation, '原号重发缺原端或原预约身份')
-        continuation = sha(encoded(record['小结继续凭据'])) if '小结继续凭据' in record else None
+        need(side in ('GPT', 'Claude') and isinstance(reservation, str) and reservation, '原放行缺原端或原预约身份')
+        proof = 受控小结许可.continuation_proof(record)
+        continuation = sha(encoded(proof)) if proof is not None else None
         identity = release_identity(event, commit, side, continuation)
         local = re.fullmatch(r'local-res-[0-9a-f]{64}', reservation) is not None
-        if local and side == self.side:
+        if side == self.side and (local or rehearsal and not self.formal):
             reply = self.read_local_release_figures(identity) if reread_images else self.lookup(identity)
+        elif rehearsal and not self.formal and getattr(self, 'rehearsal_run', None) is not None:
+            reply = self.rehearsal_peer_readback(side, identity, figures=reread_images)
         else:
             operation = ('read-local-release-figures' if reread_images else 'lookup-local-release') if local else 'lookup-release'
             reply = self.e.host_request(side, operation, identity)
         receipt = reply.get('receipt')
         need(reply.get('verified') is True and reply.get('readOnly') is True
              and reply.get('status') == 'delivered' and reply.get('identity') == identity and isinstance(receipt, dict),
-             '原号重发的原讲解或登记截点尚无准确的原端实收回执')
+             '原放行尚无准确的原端实收回执')
         if local:
             need(receipt.get('scope') == 'local-checkout' and receipt.get('hostKind') == 'local-teacher-host'
-                 and receipt.get('messageId') == 'local-receiver-' + identity['key'], '原号重发原收件端身份不符')
+                 and receipt.get('messageId') == 'local-receiver-' + identity['key'], '原放行的收件端身份不符')
         attachments = receipt.get('displayedAttachments')
-        need(isinstance(attachments, list), '原号重发缺原端实际附件清单')
+        need(isinstance(attachments, list), '原放行缺原端实际附件清单')
         original_wire = dict(text=event['body'] + release_footer(record['day'], release_classroom_number(record, record['M'])),
                              attachments=attachments)
-        need(sha(encoded(original_wire)) == identity['payloadSHA256'], '原号重发与原信封的正文、课堂号或有序图片不同')
+        need(sha(encoded(original_wire)) == identity['payloadSHA256'], '原端读回的正文、课堂号或有序图片与原信封不同')
         verify_received_presentation(identity['key'], receipt, identity['payloadSHA256'], attachments)
         accepted_stamp = reply.get('acceptedAtUTC', receipt.get('acceptedAtUTC'))
         need(isinstance(accepted_stamp, str) and receipt.get('acceptedAtUTC', accepted_stamp) == accepted_stamp,
-             '原号重发原端缺一致的入库时刻')
+             '原端缺一致的入库时刻')
         presented_stamp = receipt.get('presentedAtUTC')
-        need(isinstance(presented_stamp, str), '原号重发原端缺首次实际呈现时刻，须补核可信原件')
+        need(isinstance(presented_stamp, str), '原端缺首次实际呈现时刻，须补核可信原件')
         accepted, presented = map(datetime.fromisoformat, (accepted_stamp, presented_stamp))
         need(accepted.utcoffset() is not None and presented.utcoffset() is not None and presented >= accepted,
-             '原号重发原端的入库或首次实际呈现时刻无效')
-        return original_wire, presented
+             '原端的入库或首次实际呈现时刻无效')
+        return receipt, original_wire, accepted, presented
+
+    def reissue_original_receipt(self, event, commit, *, reread_images=False):
+        _, wire, _, presented = self.original_delivery_receipt(event, commit, reread_images=reread_images)
+        return wire, presented
+
+    def continuation_original_receipt(self, event, commit, reference):
+        record = event['record']
+        need(record.get('端') in ('GPT', 'Claude') and event['key'] == reference['key']
+             and self.e.digest(record) == reference['releaseSHA256'],
+             '继续许可缺原端、原编号与原放行日志')
+        receipt, _, accepted, _ = self.original_delivery_receipt(event, commit, rehearsal=True)
+        need(receipt.get('messageId') == reference['messageId']
+             and receipt.get('payloadSHA256') == reference['payloadSHA256']
+             and ('acceptedAtUTC' not in reference or datetime.fromisoformat(reference['acceptedAtUTC']) == accepted)
+             and ('side' not in reference or reference['side'] == record['端']),
+             '继续许可的原端实收编号、时间或信封不同')
+        return record, receipt
 
     def verify_numbered_reissue(self, con, key, document, wire, history=None):
         binding = document.get('原号重发')
@@ -1074,7 +1112,7 @@ class Service:
                 return dict(verified=True,readOnly=True,status='unknown')
             receipt = read_received_receipt(receipt, key)
             verify_received_presentation(key, receipt, identity['payloadSHA256'], attachments)
-            if getattr(self, 'formal', False):
+            if getattr(self, 'formal', False) or getattr(self, 'rehearsal_run', None) is not None:
                 reserved = con.execute('SELECT reservation,wire FROM reservation WHERE key=?', (key,)).fetchone()
                 need(reserved == (p['reservation'], wire), '本地原预约与收件记录不符')
                 screen = self.screens / (key.replace(':', '-') + '.png')
@@ -1178,6 +1216,11 @@ class Service:
         return proof
 
     def handle(self,operation,payload):
+        if operation=='capture-rehearsal-continuation':
+            need(not self.formal and re.fullmatch(r'release:[1-9][0-9]*:[1-9][0-9]*', payload['bodyKey']),
+                 '继续录入只接受仓外演练的原放行编号')
+            return 受控小结许可.capture(self.db,payload['bodyKey'],None,payload['text'],now,
+                                          key=payload.get('key'),receiver=self)
         if operation=='read-summary-continuation':
             return 受控小结许可.read(self,payload)
         if operation=='replay-summary-continuation':
@@ -1200,6 +1243,9 @@ class Service:
             return self.deliver(payload)
         if operation=='lookup-release':
             return self.lookup(payload)
+        if operation=='read-rehearsal-release-figures':
+            need(not self.formal and self.rehearsal_run is not None, '仅限同一分库演练读回原图')
+            return self.read_local_release_figures(payload)
         if operation=='read-student-submission':
             return self.read_student_submission(payload)
         if operation in ('preflight-open','verify-user-requirement'):
@@ -1364,7 +1410,7 @@ class BoundedLocalReceiver(socketserver.ThreadingMixIn, socketserver.UnixStreamS
             self.connections.release()
 
 
-def serve(run,checkout,bare,a):
+def serve(run,checkout,bare,a,*,rehearsal_run=None):
     from contextlib import ExitStack
     from tempfile import TemporaryDirectory
 
@@ -1395,7 +1441,7 @@ def serve(run,checkout,bare,a):
     path=folder/(side+'.sock')
     need(not os.path.lexists(path),'仍有同端地址，先核实既往收件进程')
     formal = a.command == '服务-正式'
-    receiver=Service(run,checkout,bare,side,p,a.输入进程,formal=formal)
+    receiver=Service(run,checkout,bare,side,p,a.输入进程,formal=formal,rehearsal_run=rehearsal_run)
     audit=run/'收件操作.jsonl'
     audit_lock = threading.Lock()
     class Request(socketserver.StreamRequestHandler):
@@ -1415,16 +1461,18 @@ def serve(run,checkout,bare,a):
             try:
                 need(q.get('version')==1 and q.get('side')==side and isinstance(q.get('payload'),dict),'收件端输入版本、端别或结构不符')
                 need(isinstance(q.get('nonce'),str) and q['nonce'], '收件请求缺随机数')
-                if formal:
-                    lookup = operation in ('read-local-release-figures', 'lookup-local-release')
+                handler = receiver.handle_local if formal else receiver.handle
+                if formal or rehearsal_run is not None:
+                    lookup = operation in ('lookup-release', 'read-rehearsal-release-figures',
+                                           'read-local-release-figures', 'lookup-local-release')
                     lane = self.server.figure_queries if lookup else self.server.operations
                     need(lane.acquire(blocking=False), '本端同类收件事务正在处理，请重试原请求')
                     try:
-                        result = receiver.handle_local(operation, q['payload'])
+                        result = handler(operation, q['payload'])
                     finally:
                         lane.release()
                 else:
-                    result = receiver.handle(operation, q['payload'])
+                    result = handler(operation, q['payload'])
                 ok=True
             except (ValueError,OSError,KeyError,TypeError,ImportError,sqlite3.Error,receiver.e.EvidenceError) as exc:
                 ok=False
@@ -1472,7 +1520,7 @@ def serve(run,checkout,bare,a):
             fd=os.open(socket_stage,os.O_DIRECTORY|os.O_NOFOLLOW)
             resources.callback(os.close,fd)
             address=f'/proc/self/fd/{fd}/{path.name}'
-            listener = BoundedLocalReceiver if formal else socketserver.UnixStreamServer
+            listener = BoundedLocalReceiver if formal or rehearsal_run is not None else socketserver.UnixStreamServer
             server=resources.enter_context(listener(address,Request,bind_and_activate=False))
             bound=config_file=None
             try:
@@ -1516,11 +1564,12 @@ def main():
     s=p.add_subparsers(dest='command',required=True)
     server=s.add_parser('服务'); server.add_argument('run'); server.add_argument('--端',choices=('GPT','Claude'),default='GPT')
     server.add_argument('--输入服务',type=Path); server.add_argument('--输入进程',type=int)
+    server.add_argument('--分库',action='store_true')
     e=s.add_parser('学生事件'); e.add_argument('run'); e.add_argument('--文本',required=True); e.add_argument('--键'); e.add_argument('--答复'); e.add_argument('--附件',action='append',default=[]); e.add_argument('--读题',action='store_true')
-    e.add_argument('--口令标注',choices=['[测试]'])
+    e.add_argument('--口令标注',choices=['[测试]']); e.add_argument('--端',choices=('GPT','Claude'))
     e=s.add_parser('小结继续事件'); e.add_argument('run'); e.add_argument('--文本',required=True); e.add_argument('--键')
-    e.add_argument('--正文记录',required=True)
-    s.add_parser('收件表').add_argument('run')
+    e.add_argument('--正文记录',required=True); e.add_argument('--端',choices=('GPT','Claude'))
+    listing=s.add_parser('收件表'); listing.add_argument('run'); listing.add_argument('--端',choices=('GPT','Claude'))
     reg=s.add_parser('登记消息'); reg.add_argument('run'); reg.add_argument('--检出',required=True); reg.add_argument('--文本',required=True)
     reg.add_argument('--键'); reg.add_argument('--答复'); reg.add_argument('--附件',action='append',default=[]); reg.add_argument('--读题',action='store_true')
     formal=s.add_parser('服务-正式'); formal.add_argument('run'); formal.add_argument('--端',choices=('GPT','Claude'),required=True)
@@ -1536,17 +1585,21 @@ def main():
         return
     run,checkout,bare=sandbox(a.run)
     if a.command=='服务':
-        serve(run,checkout,bare,a)
-    elif a.command=='学生事件':
-        print(json.dumps(student(run,a.文本,a.键,a.答复,a.附件,a.读题,a.口令标注),ensure_ascii=False))
+        if a.分库:
+            serve(rehearsal_side_state(run,a.端,create=True),checkout,bare,a,rehearsal_run=run)
+        else:
+            serve(run,checkout,bare,a)
+        return
+    state=rehearsal_side_state(run,a.端) if a.端 else run
+    if a.command=='学生事件':
+        print(json.dumps(student(state,a.文本,a.键,a.答复,a.附件,a.读题,a.口令标注,checkout=checkout),ensure_ascii=False))
     elif a.command=='小结继续事件':
-        db=run/'收件.sqlite3'
-        with closing(connection(db,True)) as con:
-            row=con.execute('SELECT receipt FROM delivery WHERE key=?',(a.正文记录,)).fetchone()
-        need(row and row[0], '所引正文尚未实际收件')
-        print(json.dumps(受控小结许可.capture(db,a.正文记录,json.loads(row[0])['messageId'],a.文本,now,key=a.键),ensure_ascii=False))
+        config=read(state/'受控进程.json')
+        receipt=rehearsal_receiver_request(state,a.端 or config['side'],'capture-rehearsal-continuation',
+                                           dict(bodyKey=a.正文记录,text=a.文本,key=a.键))
+        print(json.dumps(receipt,ensure_ascii=False))
     else:
-        db=run/'收件.sqlite3'
+        db=state/'收件.sqlite3'
         with closing(connection(db,True)) as con:
             for key,identity,wire,at,receipt in con.execute('SELECT key,identity,wire,at,receipt FROM delivery ORDER BY rowid'):
                 print(json.dumps(dict(key=key,identity=json.loads(identity),wireSHA256=sha(wire),at=at,

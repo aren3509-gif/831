@@ -192,7 +192,7 @@ def teacher_instruction():
 def teacher_package(draft, packet=None, *, cold_packet=None, out=None, number=1, role_archive=None):
     try:
         instruction, gate = teacher_instruction()
-        role = '冷读' if cold_packet is not None else '独审'
+        role = '冷读' if cold_packet is not None else '主控'
         tasks = instruction.package_handoffs(gate, draft, packet, cold_packet=cold_packet,
                                               packet_source=out, number=number, output=role_archive, role=role)
         instruction.print_handoffs(tasks, ('冷读',) if cold_packet is not None else tasks)
@@ -2132,7 +2132,7 @@ def rule_files():
     files = set(monitored['markdown']) | set(monitored['节选']) | set(monitored['json']) | set(monitored['三表'])
     files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/图片边距.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
     files.add(D1_FEEDBACK)
-    files.update(('发送闸门/主控指令.py', '发送闸门/分角色派工.py'))
+    files.update(('发送闸门/主控指令.py', '发送闸门/分角色派工.py', '发送闸门/独审派工.py', '发送闸门/双审返修.py'))
     files.update(rel(ADD / n) for n in APPEND_FILES if n not in LEDGER_FILES)
     return sorted(files)
 
@@ -2516,6 +2516,8 @@ def verify_ordinary_overtime(rt, side, recovery):
 
 SUMMARY_CONTINUATION_SCHEMA = 'summary-continuation-v1'
 SUMMARY_HANDOFF_CONTINUATION_SCHEMA = 'summary-continuation-v2'
+FRAMEWORK_CONTINUATION_SCHEMA = 'framework-continuation-v1'
+CONTINUATION_FIELDS = ('小结继续凭据', '同型框架继续凭据', '净题继续凭据', '学生上条凭据')
 
 
 def summary_continuation_time(value):
@@ -2784,6 +2786,205 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
                 studentMessageId=event_id, bodyRelease=body_release, closing=closing)
 
 
+def registered_feedback_activity(reg, ident, draft):
+    """原题作答与核答可分属两个登记活动，按准确任务路由核对。"""
+    _, owner, _, write, check = ident[:5]
+    task_id = (draft.get('taskBinding') or {}).get('learningTaskId')
+    if task_id != 'ORIGINAL-WRITE:' + write:
+        return owner
+    task = class_gate().resolve_original_submission_event(reg, write)
+    need((task['costOwner'], task['freezeMilestoneId'], task['checkStageId']) == (owner, ident[0], check),
+         '原问的作答活动、冻结键或核答阶段与登记不符')
+    check_owners = [a['activityId'] for a in reg['activities']
+                    if any(s['stageId'] == check for s in a['stages'])]
+    need(len(check_owners) == 1, '原问缺唯一登记的核答活动')
+    return check_owners[0]
+
+
+def framework_material(reg, day, stage, source, body):
+    projected, _, units, material = project_source(source, reg, day)
+    need(material is not None, '同型框架缺核后登记材料')
+    fields, issues = material_fields(material)
+    need(material.get('contentType') == 'answer' and material.get('stageId') == stage and not issues and projected == body
+         and all(fields[field - 1]['channel'] == 'after-feedback' for _, field, _ in units)
+         and any(row['kind'] == '同型框架' and row['source'] == source and row['body_sha256'] == sha_text(body)
+                 for row in prepared_plan(day).values()),
+         '同型框架须取本日已审登记的核后字段')
+    return material
+
+
+def framework_segment(sess, receipts, anchor):
+    segments = sess.get('segments') or []
+    current = segments[-1] if segments else {}
+    start, opened = current.get('开始前放行数'), current.get('宿主开课事件')
+    need(type(start) is int and 0 <= start < len(receipts) and opened,
+         '同型框架缺当前真实续段和接手报告实收')
+    segment = dict(index=len(segments), startReleaseCount=start, openEvent=opened)
+    if anchor <= start:
+        report = sess['releases'][start]
+        need(report.get('类型') == '接手报告' and report.get('端') == current.get('端')
+             and report.get('宿主开课事件') == opened and report.get('day') == sess['day'],
+             '跨续段框架缺当前真实开课与接手报告实收')
+        segment['openRelease'] = dict(summary_release_identity(report, receipts[start]), side=report['端'])
+    return segment
+
+
+def framework_release_number(reference, day):
+    match = re.fullmatch(r'release:(\d+):([1-9]\d*)', reference.get('key', ''))
+    need(match and int(match[1]) == day, '同型框架的原件缺同日放行号')
+    return int(match[2])
+
+
+def framework_anchor_releases(binding, original_release):
+    """从原放行和实际回执核题面、收稿及同条合并反馈。供保存与独立宿主复核。"""
+    anchor = binding['bodyRelease']
+    question, question_receipt = original_release(anchor)
+    need(question.get('端') in ('GPT', 'Claude') and question['端'] == binding['originalSide']
+         and anchor['acceptedAtUTC'] == question_receipt.get('acceptedAtUTC'),
+         '同型框架所引题面原端或实际收件时间不同')
+    question_stage, material = anchor['questionStage'], anchor['questionMaterial']
+    if question.get('类型') in ('净题', '接手题'):
+        need(question['阶段'] == question_stage
+             and question['来源'].startswith('材料 ' + material + '｜'), '同型框架引用了另一份题面')
+    else:
+        need(question.get('类型') == '讲解' and any(
+            h.get('阶段') == question_stage and h.get('材料') == material for h in question.get('接手题绑定', [])),
+            '同型框架缺原讲解中实际合发的接手题')
+    combined = anchor['combinedAssessment']
+    check, ack = original_release(combined)
+    need(summary_combined_assessment_identity(check, ack) == combined and len(check.get('审查', [])) == 2,
+         '同型框架所引合并核答或原实收不同')
+    _, raw, _, merged = read_draft(check['草稿'])
+    parts = split_feedback_answer(merged)
+    need(parts and sha_text(raw) == check['草稿SHA256'] and sha_text(merged) == check['正文SHA256'],
+         '同型框架所引合并核答缺原稿的两栏')
+    answer = check['规范答卷绑定']
+    entries = check.get('分稿核答', [check])
+    frozen = [item['frozen'] for item in anchor['submissions']]
+    needed_check_stage = {item['核答阶段'] for item in frozen}
+    need(frozen and needed_check_stage == {check['阶段']}
+         and all(item['作答阶段'] == question_stage for item in frozen)
+         and all(item['阶段'] == check['阶段'] for item in answer['items'])
+         and [entry.get('作答绑定') for entry in entries] == frozen
+         and [p.get('作答绑定') for p in feedback_answer_projections(answer)] == frozen
+         and all(p.get('bodySHA256') == sha_text(parts[1]) and p.get('attachments') == attachment_manifest(parts[1])
+                 for p in feedback_answer_projections(answer)), '原合并核答不对应本次框架的全部冻结稿及答卷')
+    question_id = {key: anchor[key] for key in ('key', 'messageId', 'payloadSHA256')}
+    for item in anchor['submissions']:
+        ident = item['frozen']
+        need(item['receipts'], '同型框架缺该冻结稿的实际收稿')
+        for reference in item['receipts']:
+            receipt, _ = original_release(reference)
+            proof = receipt.get('收稿凭据') or {}
+            origin = proof.get('binding') or {}
+            need(question['M'] < receipt['M'] < check['M'] and receipt['类型'] == '事务'
+                 and proof.get('intent') == 'final' and origin.get('question') == question_id
+                 and origin.get('day') == binding['day'] and origin.get('stage') == question_stage
+                 and origin.get('activityId') == ident['活动'] and origin.get('attemptId') == ident['尝试']
+                 and origin.get('studentMessageId') == item['studentMessageId'],
+                 '同型框架所引实际收稿属于另一题、稿或尝试')
+
+
+def framework_session_releases(sess, receipts, binding):
+    day = sess['day']
+    def original(reference):
+        number = framework_release_number(reference, day)
+        need(0 < number <= len(receipts), '原放行不在框架前的已实收记录内')
+        row, ack = sess['releases'][number - 1], receipts[number - 1]
+        identity = summary_release_identity(row, ack)
+        need(all(reference.get(k) == v for k, v in identity.items()), '原放行及实收身份无法核回')
+        return row, ack
+
+    framework_anchor_releases(binding, original)
+    combined = binding['bodyRelease']['combinedAssessment']
+    number = framework_release_number(combined, day)
+    need(binding['segment'] == framework_segment(sess, receipts, number), '框架继续原话的续段身份不同')
+    reports = {s['开始前放行数'] + 1: s['宿主开课事件'] for s in sess['segments']
+               if type(s.get('开始前放行数')) is int and s.get('宿主开课事件')}
+    for row in sess['releases'][number:]:
+        need(row.get('类型') == '事务' or (row.get('类型') == '接手报告'
+             and row['M'] in reports and row.get('宿主开课事件') == reports[row['M']]),
+             '同项合并核答后已有其他教学放行，不能借其继续发本框架')
+
+
+def framework_continuation_binding(sess, side, stage, source, body, draft_sha, wire_sha, event_id, reg, rt):
+    need(isinstance(event_id, str) and event_id and event_id == event_id.strip(),
+         '同型框架须用“--继续事件”给出同项合并核答实收之后的学生原消息号')
+    day = sess['day']
+    material = framework_material(reg, day, stage, source, body)
+    keys = stage_frozen_keys(reg, stage, material)
+    drafts = {}
+    submission_index(rt, include_history=False, drafts=drafts)
+    current = {ident: fd for ident, fd in drafts.items() if ident[0] in keys}
+    need(keys and len(current) == len(keys) and {i[0] for i in current} == keys,
+         '同型框架缺该登记题目或局部复作的当前实际冻结与核答身份')
+    receipts = existing_delivery_receipts(sess)
+    # 取该冻结身份最后一次有效核答，且这次就是同条答卷；同序号的跨日记录不能代替。
+    checks = {}
+    _, received, _, issues = submission_events(sess, rt, reg, check_events=checks)
+    need(not issues, '同型框架前的原收稿和核答未核清：' + '；'.join(issues))
+    need(all(i in checks and checks[i][0] == day for i in current)
+         and len({checks[i] for i in current}) == 1, '同型框架前须有本日全部同项冻结稿的合并核答实收')
+    _, number = checks[next(iter(current))]
+    check, ack = sess['releases'][number - 1], receipts[number - 1]
+    combined = summary_combined_assessment_identity(check, ack)
+    materials = [material_by_id(reg, p['材料']) for p in check['规范答卷绑定']['items']]
+    for ident, draft in current.items():
+        owner = registered_feedback_activity(reg, ident, draft)
+        need(material.get('activityId') == owner and any(
+            item.get('stageId') == ident[4] and item.get('activityId') == owner
+            and ident[0] in stage_frozen_keys(reg, ident[4], item) for item in materials),
+            '同型框架所引规范答卷未登记给同一作答的准确核答活动及冻结键')
+    submissions, questions = [], set()
+    for entry in check.get('分稿核答', [check]):
+        frozen = entry.get('作答绑定')
+        matched = [i for i in current if binding_fields(i) == frozen]
+        need(len(matched) == 1, '同型框架之前缺当前冻结稿的原核答绑定')
+        ident, = matched
+        student = (current[ident].get('studentMessage') or {}).get('messageId')
+        originals = []
+        for (receipt_day, ordinal), *_ in received.get(ident, []):
+            need(receipt_day == day and 0 < ordinal < number, '同型框架须核回本日原收稿的实际放行')
+            row = sess['releases'][ordinal - 1]
+            origin = (row.get('收稿凭据') or {}).get('binding') or {}
+            need(student and origin.get('studentMessageId') == student and origin.get('question'),
+                 '同型框架须核回冻结稿对应的学生原事件与实际发题')
+            questions.add(origin['question']['key'])
+            originals.append(summary_release_identity(row, receipts[ordinal - 1]))
+        submissions.append(dict(frozen=frozen, studentMessageId=student, receipts=originals))
+    need(len(questions) == 1, '同型框架所需稿件未对应同一题面实收')
+    question_number = framework_release_number(dict(key=questions.pop()), day)
+    need(question_number < number, '框架所引题面须先于本项合并核答')
+    question = sess['releases'][question_number - 1]
+    question_receipt = receipts[question_number - 1]
+    write_stages = {i[3] for i in current}
+    need(len(write_stages) == 1, '同型框架不能跨作答阶段借题面')
+    question_stage, = write_stages
+    need(question_stage in question_release_stages(question, reg), '框架对应作答阶段缺实际题面')
+    question_source = question['来源'].split(HANDOFF_JOIN)[-1]
+    question_text, _, _, qmat = project_source(question_source, reg, day)
+    need(qmat and qmat.get('contentType') == 'netQuestion' and qmat.get('stageId') == question_stage
+         and all(qmat['activityId'] == ident[1] for ident in current), '框架缺同项冻结稿的原登记题面')
+    if material.get('conditionalRecoveryOnly'):
+        need((material.get('requiredContinuationDraftBinding') or {}).get('studentMaterialId') == qmat['materialId'],
+             '框架所引题面不属于原局部复作')
+    if not question.get('接手题绑定'):
+        _, raw, _, sent_question = read_draft(question['草稿'])
+        need(sent_question == question_text and sha_text(raw) == question['草稿SHA256']
+             and sha_text(sent_question) == question['正文SHA256'], '框架所引净题与实际放行原文不同')
+    anchor = dict(summary_release_identity(question, question_receipt), acceptedAtUTC=question_receipt['acceptedAtUTC'],
+                  questionStage=question_stage, questionMaterial=qmat['materialId'],
+                  combinedAssessment=combined, submissions=submissions)
+    target = dict(key='release:%d:%d' % (day, len(receipts) + 1), side=side, stage=stage,
+                  draftSHA256=draft_sha, bodySHA256=sha_text(body), payloadSHA256=wire_sha)
+    binding = dict(schema=FRAMEWORK_CONTINUATION_SCHEMA, day=day, originalSide=question['端'],
+                   segment=framework_segment(sess, receipts, number), studentMessageId=event_id,
+                   framework=dict(source=source, material=material['materialId'], activity=material['activityId']),
+                   bodyRelease=anchor, closing=target)
+    framework_session_releases(sess, receipts, binding)
+    return binding
+
+
 def summary_continuation_trigger(binding):
     body = binding['bodyRelease']
     candidates = [dict(body, side=binding['originalSide']), *body.get('followingBacktracks', [])]
@@ -2801,12 +3002,16 @@ def summary_continuation_side(binding):
 
 
 def summary_continuation_message(binding, message, opening=None):
+    lecture = binding['schema'] == LECTURE_REPLY_SCHEMA
     need(isinstance(message, dict) and message.get('role') == 'student'
          and message.keys() == {'role', 'messageId', 'text', 'attachmentRefs', 'acceptedAtUTC'}
          and message.get('messageId') == binding['studentMessageId']
          and message['messageId'] != binding['bodyRelease']['messageId']
-         and isinstance(message.get('text'), str) and re.fullmatch(r'继续[。！.!]?', message['text'].strip())
-         and message.get('attachmentRefs') == [], '须核回用户单独明确说“继续”的原消息')
+         and isinstance(message.get('text'), str) and (
+             message['text'] == binding.get('studentText') and message['text'].strip() if lecture
+             else re.fullmatch(r'继续[。！.!]?', message['text'].strip()))
+         and (isinstance(message.get('attachmentRefs'), list) if lecture else message.get('attachmentRefs') == []),
+         '[F24] 填写的学生上条与真实最新原消息不同' if lecture else '须核回用户单独明确说“继续”的原消息')
     asked = summary_continuation_time(message.get('acceptedAtUTC'))
     body_received = summary_continuation_time(binding['bodyRelease']['acceptedAtUTC'])
     need(asked > body_received, '继续必须发生在本段正文实际收件之后')
@@ -2814,8 +3019,12 @@ def summary_continuation_message(binding, message, opening=None):
         need(asked > summary_continuation_time(replay.get('acceptedAtUTC'))
              and message['messageId'] != replay['messageId'], '继续须是实际回段收件之后的新原话')
     combined = binding['bodyRelease'].get('combinedAssessment')
-    need((binding['schema'] == SUMMARY_HANDOFF_CONTINUATION_SCHEMA) == (combined is not None),
+    assessment_schemas = (SUMMARY_HANDOFF_CONTINUATION_SCHEMA, FRAMEWORK_CONTINUATION_SCHEMA)
+    need((binding['schema'] in assessment_schemas) == (combined is not None),
          '小结继续凭据的原版本或合并核答边界不符')
+    if binding['schema'] == FRAMEWORK_CONTINUATION_SCHEMA:
+        need(all(message['messageId'] != item['studentMessageId'] for item in binding['bodyRelease']['submissions']),
+             '同型框架须使用核答后另发的继续，不能沿用学生交稿原话')
     if combined is not None:
         delivered = summary_continuation_time(combined.get('acceptedAtUTC'))
         need(body_received < delivered < asked and message['messageId'] != combined['messageId'],
@@ -2854,6 +3063,191 @@ def check_summary_continuation_record(record, receipt=None):
     return proof
 
 
+NEXT_QUESTION_CONTINUATION_SCHEMA = 'next-question-continuation-v1'
+LECTURE_REPLY_SCHEMA = 'lecture-reply-v1'
+NEXT_QUESTION_CLOSINGS = ('小结', '同型框架')
+
+
+def next_question_boundary(sess, typ, stage, source=None):
+    if typ != '净题' or any(row.get('类型') == typ and row.get('阶段') == stage
+                            and (source is None or row.get('来源') == source) for row in sess['releases']):
+        return None
+    last = next((row for row in reversed(sess['releases'])
+                 if row.get('类型') not in ('事务', '接手报告', '续段开场', '昨日改进')
+                 and not sealed_lesson_backtrack(row)), None)
+    return last if last and last.get('类型') in NEXT_QUESTION_CLOSINGS else None
+
+
+def next_question_wait_problems(reg, rt, sess, stage):
+    if any(sid != stage and row.get('writeClosed') is not True
+           for sid, row in (rt.get('activeAttempts') or {}).items()):
+        return [hit('F27', '已有另一题正在等独立作答，不能发下一道净题')]
+    return independent_question_problems(reg, rt, sess, '净题', stage) + pending_feedback_problems(reg, rt, sess, '净题')
+
+
+def lecture_reply_boundary(sess, typ, extra):
+    if typ in LECTURE_TYPES and not extra.get('原号重发') and sess['releases']:
+        last = sess['releases'][-1]
+        if last.get('类型') in LECTURE_TYPES:
+            return last
+    return None
+
+
+def transition_continuation_binding(sess, typ, stage, source, draft_sha, body_sha, wire_sha, event_id,
+                                    *, lecture_words=None):
+    lecture = lecture_words is not None
+    need(isinstance(event_id, str) and event_id and event_id == event_id.strip(),
+         '[F24] 相邻讲解须用“--学生上条事件”提供学生实际回复号' if lecture else
+         '段尾后取下一道净题须用“--继续事件”提供本段尾实收后的新继续原消息号')
+    if lecture:
+        need(lecture_words.strip(), '[F24] 缺学生上条实际回复的完整原话')
+    anchor = lecture_reply_boundary(sess, typ, {}) if lecture else next_question_boundary(sess, typ, stage, source)
+    need(anchor is not None, '当前发出项缺对应的上一条实际放行')
+    day = sess['day']
+    number = anchor['M']
+    receipts = existing_delivery_receipts(sess)
+    need(0 < number <= len(receipts) and anchor['day'] == day and anchor['端'] in ('GPT', 'Claude'),
+         '下一题缺当日实际送达的原段尾')
+    ack = receipts[number - 1]
+    summary_continuation_time(ack.get('acceptedAtUTC'))
+    segments = sess.get('segments') or []
+    segment = segments[-1] if segments else {}
+    start = segment.get('开始前放行数')
+    need(type(start) is int and 0 <= start < len(receipts) and segment.get('宿主开课事件')
+         and segment.get('端') == sess['side'], '下一题缺本次真实课堂续段')
+    scope = dict(index=len(segments), startReleaseCount=start, openEvent=segment['宿主开课事件'])
+    if number <= start:
+        opening = sess['releases'][start]
+        need(opening.get('类型') == '接手报告' and opening.get('端') == sess['side'] and opening.get('day') == day
+             and opening.get('宿主开课事件') == segment['宿主开课事件'], '跨续段下一题缺本次接手报告实收')
+        scope['openRelease'] = dict(summary_release_identity(opening, receipts[start]), side=opening['端'])
+    else:
+        need(anchor['端'] == sess['side'], '当前段尾与授课端不同，缺真实续段接手')
+    tail = dict(summary_release_identity(anchor, ack), acceptedAtUTC=ack['acceptedAtUTC'], kind=anchor['类型'])
+    schema = LECTURE_REPLY_SCHEMA if lecture else NEXT_QUESTION_CONTINUATION_SCHEMA
+    return dict(schema=schema, day=day, originalSide=anchor['端'],
+                segment=scope, studentMessageId=event_id, bodyRelease=tail, nextSource=source,
+                closing=dict(key=f'release:{day}:{len(receipts) + 1}', side=sess['side'], stage=stage,
+                             draftSHA256=draft_sha, bodySHA256=body_sha, payloadSHA256=wire_sha),
+                **({'studentText': lecture_words} if lecture else {}))
+
+
+def transition_proof_field(record):
+    return '学生上条凭据' if '学生上条凭据' in record else '净题继续凭据' if '净题继续凭据' in record else None
+
+
+def check_transition_continuation_record(record, receipt=None):
+    name = transition_proof_field(record)
+    lecture = name == '学生上条凭据'
+    proof = record.get(name)
+    need(record.get('类型') in (LECTURE_TYPES if lecture else ('净题',))
+         and isinstance(proof, dict), '学生触发凭据缺对应原放行')
+    binding = proof.get('binding')
+    need(isinstance(binding, dict) and binding.get('schema') == (LECTURE_REPLY_SCHEMA if lecture else NEXT_QUESTION_CONTINUATION_SCHEMA)
+         and binding.get('day') == record['day'] and binding.get('nextSource') == record['来源']
+         and (not lecture or binding.get('studentText') == record.get('学生上条'))
+         and isinstance(proof.get('evidenceId'), str) and proof['evidenceId'], '净题继续凭据结构有误')
+    wanted = dict(key=f"release:{record['day']}:{record['M']}", side=record['端'], stage=record['阶段'],
+                  draftSHA256=record['草稿SHA256'], bodySHA256=record['正文SHA256'], payloadSHA256=record['投递SHA256'])
+    need(binding.get('closing') == wanted, '净题继续凭据未绑定本条原号、稿件和信封')
+    summary_continuation_message(binding, proof.get('studentMessage'), proof.get('openingEvent'))
+    if receipt is not None:
+        need(receipt.get('summaryContinuationSHA256') == evidence.digest(proof)
+             and summary_continuation_time(receipt.get('acceptedAtUTC')) >
+                 summary_continuation_time(proof['studentMessage']['acceptedAtUTC']), '净题实收未绑定原继续凭据或晚于原话')
+    return proof
+
+
+def replay_transition_continuation(sess, record, receipts):
+    number = record['M']
+    proof = check_transition_continuation_record(record, receipts[number - 1])
+    prefix = dict(sess, side=record['端'], releases=sess['releases'][:number - 1], 投递回执=receipts[:number - 1],
+                  接管回执=[], segments=[row for row in sess['segments'] if row['开始前放行数'] < number])
+    binding = transition_continuation_binding(prefix, record['类型'], record['阶段'], record['来源'],
+                                              record['草稿SHA256'], record['正文SHA256'], record['投递SHA256'],
+                                              proof['binding']['studentMessageId'],
+                                              lecture_words=proof['binding'].get('studentText'))
+    need(binding == proof['binding'], '历史净题继续凭据不属于该次原段尾、续段或题面')
+    payload = dict(proof=proof, releaseSHA256=evidence.digest(record), receiptMessageId=receipts[number - 1]['messageId'])
+    reply = native_ok(summary_continuation_side(binding), 'replay-summary-continuation', payload)
+    need(reply.get('readOnly') is True and reply.get('sameOriginalMessage') is True
+         and reply.get('boundPayloadSHA256') == evidence.digest(payload), '原生宿主未核回原净题继续的单次消费')
+
+
+def has_continuation_proof(record):
+    return any(field in record for field in CONTINUATION_FIELDS)
+
+
+def check_framework_continuation_record(record, receipt=None):
+    proof = record.get('同型框架继续凭据')
+    need(record.get('类型') == '同型框架' and '小结继续凭据' not in record and isinstance(proof, dict),
+         '同型框架缺独立的核后继续凭据')
+    binding = proof.get('binding')
+    need(isinstance(binding, dict) and binding.get('schema') == FRAMEWORK_CONTINUATION_SCHEMA
+         and isinstance(proof.get('evidenceId'), str) and proof['evidenceId'], '同型框架继续凭据结构有误')
+    target = dict(key='release:%d:%d' % (record['day'], record['M']), side=record['端'], stage=record['阶段'],
+                  draftSHA256=record['草稿SHA256'], bodySHA256=record['正文SHA256'], payloadSHA256=record['投递SHA256'])
+    framework, anchor = binding['framework'], binding['bodyRelease']
+    need(binding.get('day') == record['day'] and binding.get('closing') == target
+         and framework['source'] == record['来源'] and framework['activity']
+         and record['来源'].startswith('材料 ' + framework['material'] + '｜')
+         and 0 < framework_release_number(anchor, record['day'])
+         < framework_release_number(anchor['combinedAssessment'], record['day']) < record['M'],
+         '同型框架继续凭据与当天的原题、合并核答、来源或最终投递信封不符')
+    summary_continuation_message(binding, proof.get('studentMessage'), proof.get('openingEvent'))
+    if receipt is not None:
+        need(receipt.get('summaryContinuationSHA256') == evidence.digest(proof)
+             and summary_continuation_time(receipt.get('acceptedAtUTC')) >
+                 summary_continuation_time(proof['studentMessage']['acceptedAtUTC']),
+             '框架实收回执缺原继续凭据或未晚于继续原话')
+    return proof
+
+
+def check_continuation_record(record, receipt=None):
+    if transition_proof_field(record):
+        return check_transition_continuation_record(record, receipt)
+    if record.get('类型') == '同型框架' or '同型框架继续凭据' in record:
+        return check_framework_continuation_record(record, receipt)
+    return check_summary_continuation_record(record, receipt)
+
+
+def framework_continuation_replay_binding(sess, record, receipts):
+    index = record['M'] - 1
+    proof = check_framework_continuation_record(record, receipts[index])
+    earlier = sess['releases'][:index]
+    segments = [row for row in sess['segments'] if row['开始前放行数'] < record['M']]
+    framework_session_releases(dict(sess, releases=earlier, segments=segments), receipts[:index], proof['binding'])
+    return proof
+
+
+def continuation_policy(record, current_version, revisions, version_rows):
+    if record.get('类型') != '同型框架':
+        return summary_continuation_policy(record, current_version, revisions, version_rows)
+    version = record.get('规则版本')
+    key = ('同型框架', version)
+    if version and key not in revisions:
+        current = version == current_version
+        if not current:
+            original = next((row for row in version_rows if row['版本'] == version), None)
+            need(original, '同型框架历史规则版本缺原始字节')
+            core = version_bytes(verify_rule_package(original), '发送闸门.py')
+            need(core is not None, '同型框架历史规则版本缺原程序')
+            marker = ("FRAMEWORK_CONTINUATION_SCHEMA = %r" % FRAMEWORK_CONTINUATION_SCHEMA).encode('ascii')
+            current = marker in core
+        revisions[key] = current
+    return has_continuation_proof(record) or revisions.get(key, False), False
+
+
+def framework_proof_required(record):
+    if record.get('类型') != '同型框架' or not record.get('规则版本'):
+        return False
+    version_rows = load_json(ADD/'规则版本链.json', default={'items': []})['items']
+    needed, _ = continuation_policy(record, rules_version(), {}, version_rows)
+    return needed
+
+
+
+
 def read_summary_continuation(binding):
     reply = native_ok(summary_continuation_side(binding), 'read-summary-continuation', binding)
     need(reply.get('readOnly') is True and reply.get('boundPayloadSHA256') == evidence.digest(binding)
@@ -2861,8 +3255,10 @@ def read_summary_continuation(binding):
          and reply.get('afterBodyCompleted') is True and reply.get('currentStudentMessage') is True
          and isinstance(reply.get('evidenceId'), str)
          and reply['evidenceId'], '原生宿主未核回本段正文后当次用户继续原话')
-    if binding['schema'] == SUMMARY_HANDOFF_CONTINUATION_SCHEMA:
+    if binding['schema'] in (SUMMARY_HANDOFF_CONTINUATION_SCHEMA, FRAMEWORK_CONTINUATION_SCHEMA):
         need(reply.get('afterCombinedAssessment') is True, '原生宿主未核回合并核答送达后的新继续')
+    if binding['schema'] == FRAMEWORK_CONTINUATION_SCHEMA:
+        need(reply.get('frameworkAnchorVerified') is True, '原生宿主未核回本框架所对应的实际题面、收稿及同项合并核答')
     message = reply.get('studentMessage')
     opening = reply.get('openingEvent')
     summary_continuation_message(binding, message, opening)
@@ -2908,8 +3304,11 @@ def summary_continuation_policy(record, current_version, revisions, version_rows
 
 
 def replay_summary_continuation(sess, record, receipts, *, require_handoff_boundary=False):
-    proof = summary_continuation_replay_binding(sess, record, receipts,
-                                               require_handoff_boundary=require_handoff_boundary)
+    if record.get('类型') == '同型框架' or '同型框架继续凭据' in record:
+        proof = framework_continuation_replay_binding(sess, record, receipts)
+    else:
+        proof = summary_continuation_replay_binding(sess, record, receipts,
+                                                   require_handoff_boundary=require_handoff_boundary)
     payload = dict(proof=proof, releaseSHA256=evidence.digest(record), receiptMessageId=receipts[record['M'] - 1]['messageId'])
     reply = native_ok(summary_continuation_side(proof['binding']), 'replay-summary-continuation', payload)
     need(reply.get('readOnly') is True and reply.get('sameOriginalMessage') is True
@@ -3057,7 +3456,7 @@ def confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, eve
     return number, original
 
 
-def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra, *, summary_event=None):
+def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R, extra, *, summary_event=None, student_reply_event=None):
     side = sess['side']
     earlier_receipts = existing_delivery_receipts(sess)
     verify_capability(side)
@@ -3077,8 +3476,10 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         need(typ != '纯判定' and answer_parts and len(reviews) == 2, '核答和完整规范答卷须同条双审，不能单发纯判定')
         answer_submissions = [row.get('作答绑定') for row in extra.get('分稿核答', [extra])]
         check_feedback_projection(extra.get('规范答卷绑定'), answer_parts[1], answer_submissions)
-    need('小结继续凭据' not in extra, '小结继续凭据只能从原生宿主取得')
+    need(not has_continuation_proof(extra), '继续凭据只能从原生宿主取得')
     summary_proof = None
+    lecture_boundary = lecture_reply_boundary(sess, typ, extra)
+    need(student_reply_event is None or lecture_boundary is not None, '“--学生上条事件”只用于已有学生回复要求的相邻讲解')
     if typ == '小结':
         wire = dict(text=printable(body, sess['day'], len(sess['releases']) + 1), attachments=attachment_manifest(body))
         binding = summary_continuation_binding(sess, side, stage, source, draft_sha, sha_text(body),
@@ -3094,8 +3495,44 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
         else:
             summary_proof = read_summary_continuation(binding)
         extra = dict(extra, 小结继续凭据=summary_proof)
+    elif typ == '同型框架':
+        need(extra.get('封存序号') and extra.get('准入取文') and extra.get('核答依据运行账摘要'),
+             '同型框架须按已封存登记和本次准确冻结稿取用')
+        wire = dict(text=printable(body, sess['day'], len(sess['releases']) + 1), attachments=attachment_manifest(body))
+        binding = framework_continuation_binding(sess, side, stage, source, body, draft_sha,
+                                                 evidence.digest(wire), summary_event, registry(), runtime())
+        if pending is not None:
+            summary_proof = check_framework_continuation_record(pending['event']['record'])
+            need(summary_proof['binding'] == binding, '待核回的原框架所用继续、核答或续段不同')
+        else:
+            summary_proof = read_summary_continuation(binding)
+        extra = dict(extra, 同型框架继续凭据=summary_proof)
+    elif next_question_boundary(sess, typ, stage, source) is not None:
+        issues = next_question_wait_problems(registry(), runtime(), sess, stage)
+        need(not issues, '；'.join(h['msg'] for h in issues))
+        wire = dict(text=printable(body, sess['day'], len(sess['releases']) + 1), attachments=attachment_manifest(body))
+        binding = transition_continuation_binding(sess, typ, stage, source, draft_sha, sha_text(body),
+                                                   evidence.digest(wire), summary_event)
+        if pending is not None:
+            summary_proof = check_transition_continuation_record(pending['event']['record'])
+            need(summary_proof['binding'] == binding, '待核回的原净题所用段尾、用户事件或题面不同')
+        else:
+            summary_proof = read_summary_continuation(binding)
+        extra = dict(extra, 净题继续凭据=summary_proof)
+    elif lecture_boundary is not None:
+        need(summary_event is None, '相邻讲解不使用段尾净题的“--继续事件”')
+        wire = dict(text=printable(body, sess['day'], len(sess['releases']) + 1), attachments=attachment_manifest(body))
+        binding = transition_continuation_binding(sess, typ, stage, source, draft_sha, sha_text(body),
+                                                   evidence.digest(wire), student_reply_event,
+                                                   lecture_words=extra.get('学生上条', ''))
+        if pending is not None:
+            summary_proof = check_transition_continuation_record(pending['event']['record'])
+            need(summary_proof['binding'] == binding, '待核回的原讲解使用不同学生回复')
+        else:
+            summary_proof = read_summary_continuation(binding)
+        extra = dict(extra, 学生上条凭据=summary_proof)
     else:
-        need(summary_event is None, '“--继续事件”仅用于正文结束后的合并小结')
+        need(summary_event is None, '“--继续事件”仅用于合并小结、同型框架或段尾后的新净题')
     intent = dict(day=sess['day'], side=side, draft=draft_rel, draftSHA256=draft_sha, bodySHA256=sha_text(body),
                   stage=stage, type=typ, source=source, extra=extra)
     reg, rt = registry(), runtime()
@@ -3160,7 +3597,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
                  '原号重发的正文、原号或有序图片字节与原投递不同')
         if summary_proof is not None:
             need(summary_proof['binding']['closing']['payloadSHA256'] == evidence.digest(wire),
-                 '原继续许可与当前小结的投递信封已不同')
+                 '原继续许可与当前投递信封已不同')
         display_hits, _ = check_width(wire['text'])
         if typ == '接手报告' and source == '原简报':
             display_hits += check_formula_language(wire['text'], R)
@@ -3189,7 +3626,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             image_readback = verified_previous_images(previous_image, image_identity, reservation.get('previousImageReadback'))
         if summary_proof is not None:
             need(reservation.get('boundSummaryContinuationSHA256') == evidence.digest(summary_proof),
-                 '原生宿主未独占预约本条小结使用的当次继续凭据')
+                 '原生宿主未独占预约本条使用的当次继续凭据')
         if scope_proof is not None:
             scope_sha = evidence.digest(scope_proof)
             need(reservation.get('boundRequirementScopeSHA256') == scope_sha,
@@ -3223,6 +3660,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
             record['上一条图片读回'] = image_readback
         if deadline is not None:
             record['teachingDeadlineUTC'] = deadline
+            record['teachingObservedAtUTC'] = json.loads(rt_bytes)['occupiedClock']['lastObservedAtUTC']
         record['放行后摘要'] = sha_text(json.dumps(record, ensure_ascii=False, sort_keys=True))
         record['hmac'] = sign(record)
         event = dict(schema=1, kind='release', key=key, record=record, body=body)
@@ -3269,18 +3707,49 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
     return record['M'], record
 
 
+def teaching_delivery_observation(record, utc):
+    observed = record.get('teachingObservedAtUTC')
+    snapshot = record.get('运行账快照')
+    if snapshot is not None:
+        digest = (record.get('放行前') or {}).get('runtimeSHA256')
+        day = record['day']
+        need(isinstance(digest, str) and re.fullmatch(r'[a-f0-9]{64}', digest),
+             '教学放行缺运行账快照摘要')
+        expected = SESS / '运行账快照' / ('第%02d天' % day) / (digest + '.json')
+        need(snapshot == rel(expected) and not expected.is_symlink(), '教学放行运行账快照路径不符')
+        if expected.is_file():
+            raw = expected.read_bytes()
+            need(sha_bytes(raw) == digest, '教学放行运行账快照字节不符')
+            runtime_snapshot = json.loads(raw)
+            clock = runtime_snapshot['occupiedClock']
+            last = clock['lastObservedAtUTC']
+            need(runtime_snapshot['day'] == clock['day'] == day
+                 and utc(clock['startedAtUTC']) <= utc(last), '教学放行时钟快照日号或观察顺序不符')
+            need('teachingObservedAtUTC' not in record or observed == last,
+                 '教学放行观察与原快照不符')
+            observed = last
+    # 对端尚未保存时，本端可能只有原独立放行事件。旧事件没有单列观察时仍用其原 at。
+    return utc(observed) if observed is not None or 'teachingObservedAtUTC' in record else None
+
+
 def check_delivery_deadline(record, proof):
     if 'teachingDeadlineUTC' not in record:
         return
     deadline = record['teachingDeadlineUTC']
-    recovery = class_gate().recovery
+    utc = class_gate().recovery._utc
     try:
-        accepted = recovery._utc(proof.get('acceptedAtUTC'))
-        cutoff = recovery._utc(deadline)
-    except (TypeError, ValueError) as exc:
-        raise GateError('宿主教学回执缺实际入库UTC或有效截止') from exc
+        accepted = utc(proof.get('acceptedAtUTC'))
+        cutoff = utc(deadline)
+        released = _dt.datetime.fromisoformat(record.get('放行时间') or record.get('at'))
+        need(released.utcoffset() is not None, '教学放行时间缺明确时区')
+        observed = teaching_delivery_observation(record, utc)
+    except (OSError, TypeError, ValueError, KeyError) as exc:
+        raise GateError('宿主教学回执缺实际入库UTC、原放行时间或可信时钟证据') from exc
     need(proof.get('teachingDeadlineUTC') == deadline and accepted < cutoff,
          '宿主教学回执未绑定原截止，或实际入库不早于截止')
+    # 放行时间只记秒，同秒先后仍由原授权提交与实收身份链核实。
+    need(accepted >= released, '宿主教学实际入库早于原放行时间')
+    need(observed is None or accepted >= observed, '宿主教学实际入库早于原时钟观察')
 
 
 def existing_delivery_receipts(sess):
@@ -3315,8 +3784,8 @@ def existing_delivery_receipts(sess):
                  and all(rec.get(field) == original.get(field) for field in
                          ('day', '类型', '阶段', '来源', '封存序号', '草稿SHA256', '正文SHA256')),
                  '封存回段回执未绑定同一原封存正文与实收')
-        if '小结继续凭据' in rec or 'summaryContinuationSHA256' in proof:
-            check_summary_continuation_record(rec, proof)
+        if has_continuation_proof(rec) or 'summaryContinuationSHA256' in proof:
+            check_continuation_record(rec, proof)
         ids.add(mid)
         ordered.append(proof)
     return ordered
@@ -3329,8 +3798,8 @@ def complete_delivery(sess, record, wire, ack, journal):
          ack.get('noUnapprovedEvents') is True and ack.get('displayedAttachments') == wire['attachments'],
          '宿主缺少对应正文或有序图片的显示回执')
     check_delivery_deadline(record, ack)
-    if '小结继续凭据' in record or 'summaryContinuationSHA256' in ack:
-        check_summary_continuation_record(record, ack)
+    if has_continuation_proof(record) or 'summaryContinuationSHA256' in ack or framework_proof_required(record):
+        check_continuation_record(record, ack)
     number = record['M']
     receipts = existing_delivery_receipts(sess)
     released = sess['releases']
@@ -3373,8 +3842,8 @@ def cmd_recover_delivery(a):
     release_commit = ledger.event_commit(head, rows, event, pending['expectedHead'])
     identity = dict(side=side, key=key, reservation=record['宿主预留'], eventSHA256=evidence.digest(event),
                     payloadSHA256=record['投递SHA256'], releaseCommit=release_commit, remoteRef=evidence.BRANCH)
-    if '小结继续凭据' in record:
-        identity['summaryContinuationSHA256'] = evidence.digest(check_summary_continuation_record(record))
+    if has_continuation_proof(record) or framework_proof_required(record):
+        identity['summaryContinuationSHA256'] = evidence.digest(check_continuation_record(record))
     result = lookup_release_receipt(side, identity)
     need(result.get('readOnly') is True and result.get('status') == 'delivered',
          '宿主只读查询未证实已经投递，保留原日志及待处理记录')
@@ -3519,7 +3988,8 @@ def cmd_check(a):
                        正文SHA256=sha_text(body),M=len(sess['releases'])+1)
         _,_,checked,issues=submission_events(dict(sess,releases=sess['releases']+[candidate]),rt,reg)
         need(not issues and ident in checked,'；'.join(issues) or '核答前须收齐同一冻结版本的原件并核清全部输出')
-    continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
+    continuation = {key: value for key in ('summary_event', 'student_reply_event')
+                    if (value := getattr(a, key, None)) is not None}
     _, rec_ = do_release(sess,typ,stage,body,rel(p),sha_text(raw),source or '当场',revs,R,extra_fields, **continuation)
     print_delivery(body, sess['day'], classroom_number(rec_))
     return 0
@@ -3561,13 +4031,23 @@ def sealed_item_filename(item):
 
 
 def next_sealed_item(items, reg, rt, rec, sess, *, continuation=None):
+    sent = {r.get('封存序号') for r in sess['releases']}
+    last = next((r for r in reversed(sess['releases']) if r['类型'] not in ('事务', '接手报告')), {})
+    if last.get('类型') in ('核答反馈', '核答材料') and last.get('规范答卷绑定'):
+        frozen = {(r.get('作答绑定') or {}).get('冻结键') for r in last.get('分稿核答', [last])}
+        for item in items:
+            if (item['类型'] != '同型框架' or item['序号'] in sent or item['阶段'] != last.get('阶段')
+                    or not item.get('材料')):
+                continue
+            material = material_by_id(reg, item['材料'])
+            if stage_frozen_keys(reg, item['阶段'], material) == frozen:
+                return item
     if continuation is not None:
         item = next((row for row in items if sealed_item_filename(row) == continuation['filename']), None)
         need(item and (item['类型'], item['阶段']) == (continuation['kind'], continuation['stage'])
              and item.get('来源', continuation['source']) == continuation['source'],
              '封存清单缺本课段应接续的原分块或小结')
         return item
-    sent = {r.get('封存序号') for r in sess['releases']}
     restart_a1 = sess['day'] == 1 and a1_restart_teaching(reg, rt)
     return next((item for item in items if item['类型'] != '规范答卷' and item['序号'] not in sent
                  and item.get('来源') != A1_RESTART_SOURCE
@@ -3605,7 +4085,14 @@ def cmd_take(a):
     else:
         it = next_sealed_item(items, reg, rt, rec, sess, continuation=continuation)
         need(it is not None, '没有当前可放行的封存成品')
-    need(getattr(a, 'summary_event', None) is None or it['类型'] == '小结', '“--继续事件”仅用于正文结束后的合并小结')
+    next_question = next_question_boundary(sess, it['类型'], it['阶段'], it['来源'])
+    event = getattr(a, 'summary_event', None)
+    if next_question is not None:
+        waits = next_question_wait_problems(reg, rt, sess, it['阶段'])
+        need(not waits, '；'.join(h['msg'] for h in waits))
+        need(event, '段尾后取下一道净题须用“--继续事件”提供本段尾实收后的新继续原消息号')
+    need(event is None or it['类型'] in ('小结', '同型框架') or next_question is not None,
+         '“--继续事件”仅用于合并小结、同型框架或段尾后的新净题')
     print(f"【教师侧·取·所选封存项】第{day}天，序号 {it['序号']}，{it['阶段']}，{it['草稿']}。", file=sys.stderr)
     back_binding, hits = backtrack_for_entry(reg, sess, it['阶段'], a.back_words, a.student_prev, sealed=it)
     if it['类型'] == '规范答卷':
@@ -3640,7 +4127,8 @@ def cmd_take(a):
              (continuation['kind'], continuation['stage'], continuation['source'], continuation['body_sha256']),
              '本课段续发的封存项与原分块或小结不同')
         restart_ok = True
-    hits += progress_check(reg, rt, rec, sess, it['阶段'], it['类型'], a.back_words or '', a.resend_reason or '', restart_ok)
+    if it['类型'] != '同型框架':
+        hits += progress_check(reg, rt, rec, sess, it['阶段'], it['类型'], a.back_words or '', a.resend_reason or '', restart_ok)
     if it['类型'] == '规范答卷':
         hits += score_rate_before_answer(sess, it['阶段'], reg)
     hits += rhythm_check(sess, it['类型'], a.student_prev)
@@ -3708,7 +4196,8 @@ def cmd_take(a):
                        正文SHA256=sha_text(body),M=len(sess['releases'])+1)
         _,_,checked,issues=submission_events(dict(sess,releases=sess['releases']+[candidate]),rt,reg)
         need(not issues and bound_drafts.keys()<=checked.keys(),'；'.join(issues) or '封存核答材料未逐稿核清')
-    continuation = {'summary_event': a.summary_event} if getattr(a, 'summary_event', None) is not None else {}
+    continuation = {key: value for key in ('summary_event', 'student_reply_event')
+                    if (value := getattr(a, key, None)) is not None}
     mm, _ = do_release(sess, it['类型'], it['阶段'], body, it['草稿'], it['草稿SHA256'], h.get('来源', ''), it['审查'], R,
                        extra_fields, **continuation)
     print_delivery(body, day, mm)
@@ -4839,7 +5328,8 @@ def approved_answer_for_feedback(reg, rt, sess, ident, *, live=True):
     need(ident in drafts and rt.get('day') == day, '核答须绑定本日同一活动、尝试及当前冻结版本')
     issues = class_gate().check_final_frozen_submission(drafts[ident])
     need(not issues, '规范答卷前须核清真实最终提交：'+'；'.join(issues))
-    freeze, activity, _, _, stage = ident[:5]
+    freeze, _, _, _, stage = ident[:5]
+    activity = registered_feedback_activity(reg, ident, drafts[ident])
     candidates, required_keys = {}, {}
     for mat in reg['materials']:
         if mat['activityId'] != activity or mat['stageId'] != stage or mat['contentType'] != 'answer':
@@ -5836,7 +6326,7 @@ def decode_review_packet(encoded):
         raise GateError('原签审查包不能读回') from exc
 
 
-def review_semantic_problems(rv, packet, request, original):
+def review_semantic_problems(rv, packet, request, original, *, defer_negative=False):
     policy = '831-review-semantics-1'
     scopes, units = {}, []
     for question in packet['逐项']:
@@ -5849,8 +6339,13 @@ def review_semantic_problems(rv, packet, request, original):
                           anchor=question['锚节'], anchorTextKey=anchor, answer=rv['逐项'][qid]))
     units.extend(dict(id='检查点:' + point['id'], checkpoint=point, answer=rv['逐处'][point['id']])
                  for point in packet['逐处'])
-    if packet.get('分条独审依据'):
+    if packet.get('分条独审依据') and not defer_negative:
         units.append(dict(id='本条核查', question=packet['本条作答要求'], answer=rv['本条核查']))
+    if defer_negative:
+        # 退稿原判由主控看原位置裁定。宿主仍核回同一原卷与其余逐项依据。
+        units = [unit for unit in units if (unit['answer'] or {}).get('判') != '不过']
+        if not units:
+            return []
     if not units:
         return ['审查包没有可独立核对的证据项']
     case = dict(body=packet['正文'], scopeTexts=scopes, units=units)
@@ -6118,7 +6613,7 @@ def freeze_review_bytes(path, raw):
             os.close(fd)
 
 
-def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
+def verify_review_file(f, rv, packet, side, numbered=True, *, current=False, allow_body_failure=False):
     try:
         first, rejection = checked_first_review(f)
         need(rejection is None, '审单已归档为退件')
@@ -6138,7 +6633,9 @@ def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
             errors.append('现行考核已更正原包所抽片段，须按现行包重新审查')
         if images(packet['正文']) and '正文阅图要求' not in packet:
             errors.append('现行有图审查须按现行包逐图重新审查')
-    if rv.get('结论') != '通过':
+    body_failure = allow_body_failure and rv.get('结论') == '不通过' and not errors and any(
+        value.get('判') == '不过' for key in ('逐项', '逐处') for value in rv[key].values())
+    if rv.get('结论') != '通过' and not body_failure and not (allow_body_failure and errors):
         errors.append('审查结论为不通过')
     slot = rv.get('审查序号')
     if (numbered or slot is not None) and (type(slot) is not int or slot not in (1, 2)):
@@ -6202,7 +6699,8 @@ def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
         if not photo_inspection_matches(inspection,photo_request,row['runId'],row['principal']):
             return None,[hit('F26','独立审查缺同一运行逐件查看原照片及核实每处原答引文的记录')]
         row['作答阅图']=inspection
-    semantic = review_semantic_problems(rv, packet, request, host)
+    semantic = (review_semantic_problems(rv, packet, request, host, defer_negative=True) if body_failure else
+                review_semantic_problems(rv, packet, request, host))
     if semantic:
         return None, [hit('F26', why) for why in semantic[:6]]
     return row,[]
@@ -8758,7 +9256,7 @@ def question_was_opened_after(question, fact, field):
 
 def verify_opening_summaries(sess):
     summaries = [(number, row) for number, row in enumerate(sess['releases'], 1)
-                 if row.get('类型') == '小结' or '小结继续凭据' in row]
+                 if row.get('类型') in ('小结', '同型框架') or '小结继续凭据' in row or '同型框架继续凭据' in row]
     if not summaries:
         return
     current_version, version_rows = None, []
@@ -8772,11 +9270,13 @@ def verify_opening_summaries(sess):
             if receipts is None:
                 receipts = delivered_session_receipts(sess)
             need(number <= len(receipts), '未核回小结的实际投递回执')
-            needed, merged = summary_continuation_policy(row, current_version, revisions, version_rows)
-            if needed:
+            needed, merged = continuation_policy(row, current_version, revisions, version_rows)
+            if needed and row.get('类型') == '同型框架':
+                framework_continuation_replay_binding(sess, row, receipts)
+            elif needed:
                 summary_continuation_replay_binding(sess, row, receipts, require_handoff_boundary=merged)
         except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
-            raise GateError(f'第{number}条小结实收或继续凭据未核回：{exc}') from exc
+            raise GateError(f'第{number}条小结或同型框架的实收继续凭据未核回：{exc}') from exc
 
 
 def current_opening_close(sess, last):
@@ -10557,15 +11057,21 @@ def replay_new_releases(new_rel, hs, recovered=(), *, session=None):
         version = r['规则版本']
         pre = r.get('放行前') or {}
         nreq = pre.get('requirementsCount',0)
-        if r.get('类型') == '小结' or '小结继续凭据' in r:
+        if transition_proof_field(r):
             try:
-                needs_continuation, needs_merged_boundary = summary_continuation_policy(r, cur, summary_revisions, rows)
+                need(session is not None, '净题继续回放缺原会话上下文')
+                replay_transition_continuation(session, r, existing_delivery_receipts(session))
+            except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
+                probs.append('历史净题继续凭据未核回：' + str(exc))
+        elif r.get('类型') in ('小结', '同型框架') or has_continuation_proof(r):
+            try:
+                needs_continuation, needs_merged_boundary = continuation_policy(r, cur, summary_revisions, rows)
                 if needs_continuation:
                     need(session is not None, '小结重放缺原会话上下文')
                     replay_summary_continuation(session, r, existing_delivery_receipts(session),
                                                 require_handoff_boundary=needs_merged_boundary)
             except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, TypeError) as exc:
-                probs.append('历史小结继续凭据未核回：' + str(exc))
+                probs.append('历史小结或同型框架继续凭据未核回：' + str(exc))
         if r['M'] in recovered:
             # 原版本由受信宿主读取，后续本端放行仍须承接已核的前像。
             prev_post = r['放行后摘要']
@@ -11244,8 +11750,8 @@ def display_release_evidence(event, commit, saved_message_ids):
     identity = dict(side=side, key=event['key'], reservation=record['宿主预留'],
                     eventSHA256=evidence.digest(event), payloadSHA256=record['投递SHA256'],
                     releaseCommit=commit, remoteRef=evidence.BRANCH)
-    if '小结继续凭据' in record:
-        identity['summaryContinuationSHA256'] = evidence.digest(check_summary_continuation_record(record))
+    if has_continuation_proof(record) or framework_proof_required(record):
+        identity['summaryContinuationSHA256'] = evidence.digest(check_continuation_record(record))
     # 即便使用本机预约，手机平台三证也只走独立端点。
     reply = native_ok(side, 'lookup-release', identity)
     need(reply.get('readOnly') is True and reply.get('identity') == identity, '独立平台尚未核回同一放行')
@@ -11706,8 +12212,10 @@ def cmd_takeover(a):
             need(result.get('messageId') and result.get('payloadSHA256') == rec['投递SHA256'] and result.get('recoveredAt'),
                  '截图与实际学生消息或时间核不回')
             check_delivery_deadline(rec, result)
-            if '小结继续凭据' in rec or (rec.get('类型') == '小结' and rec.get('课段')):
-                check_summary_continuation_record(rec, result)
+            if has_continuation_proof(rec) or (rec.get('类型') == '小结' and rec.get('课段')):
+                check_continuation_record(rec, result)
+            elif framework_proof_required(rec):
+                check_framework_continuation_record(rec, result)
             recovered.append(rec)
             receipts.append(dict(截图=rel(path), sha256=shot_sha, record=rec['M'], 宿主回执=result))
 
@@ -11793,7 +12301,7 @@ def cmd_first_review(a):
     return 0
 
 
-def adjudicate_first_review(draft, target, supplement, raw):
+def adjudicate_first_review(draft, target, supplement, raw, *, allow_body_failure=False, packet_out=None):
     try:
         rv = json.loads(raw.decode('utf-8-sig'))
     except (UnicodeDecodeError, json.JSONDecodeError):
@@ -11831,8 +12339,11 @@ def adjudicate_first_review(draft, target, supplement, raw):
         if rv['补审依据'] != packet['补审依据']:
             return None, ['F26 补审单的稿件、版本或问题指纹不符']
     side = ('GPT' if day > 1 else None) if prepared else load_session(day).get('side')
+    if packet_out is not None:
+        packet_out.update(packet)
     try:
-        row, issues = verify_review_file(target, rv, packet, side, numbered=numbered, current=True)
+        row, issues = verify_review_file(target, rv, packet, side, numbered=numbered, current=True,
+                                         allow_body_failure=allow_body_failure)
     except evidence.EvidenceError as exc:
         # 通用宿主拒绝也可能来自暂时故障。只归档签发服务明确识别的审单错误。
         if str(exc).removeprefix('宿主拒绝该操作：') in (
@@ -11884,7 +12395,8 @@ def review_conflict_reasons(draft, target, supplement, first, row, bound):
                 continue
             if not isinstance(rv, dict) or rv.get('补审依据') != binding:
                 continue
-        other, _ = adjudicate_first_review(draft, peer, supplement, review_file_bytes(peer))
+        other, _ = adjudicate_first_review(draft, peer, supplement, review_file_bytes(peer),
+                                          allow_body_failure=not supplement)
         if other:
             shared = [k for k in ('principal', 'runId', 'challengeId', '审查序号') if other[k] == row[k]]
             if shared:
@@ -11907,10 +12419,10 @@ def cmd_first_decline(a):
         bound = bound_review_paths(draft)
         need(rel(target) not in bound, '原签已用于放行或封存，请按历史原包核回')
         raw = review_file_bytes(target)
-        row, reasons = adjudicate_first_review(draft, target, a.supplement, raw)
+        row, reasons = adjudicate_first_review(draft, target, a.supplement, raw, allow_body_failure=not a.supplement)
         if row:
             reasons = review_conflict_reasons(draft, target, a.supplement, first, row, bound)
-        need(reasons, '正常闸门未判退，不能归档为无效原件')
+        need(reasons, '正常闸门未判退，不能归档为无效原件。正文不通过时用“双审返修”核同版两份原件')
         event = append_review_event(target, 'rejected', raw, {'收件提交': first['仓外提交'], '拒因': reasons})
     receipt, raw = event
     need(raw == review_file_bytes(target), '退件原字节与门边审单不符')
@@ -11947,6 +12459,13 @@ def cmd_first_read(a):
             stream.write(raw)
     print(review_record_bytes(dict(来源=storage, 首收=receipt, 退件=rejection,
                                    仓外已核回=review_event(target, 'received') is not None)).decode('utf-8'), end='')
+    return 0
+
+
+def cmd_revision_batch(a):
+    _, gate = teacher_instruction()
+    revision = load_module('发送闸门/双审返修.py', 'gate831_revision_batch')
+    print(json.dumps(revision.collect(gate, a), ensure_ascii=False, indent=2))
     return 0
 
 
@@ -12065,14 +12584,16 @@ def main(argv=None):
     global _PRACTICE_CACHE
     ap = argparse.ArgumentParser(prog='发送闸门.py', description='831 发送闸门')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('主控指令', help='在教师侧查看当前环节、同版派工和验收条件')
+    p = sub.add_parser('主控指令', help='在教师侧查看当前环节、同版派工和验收条件',
+                       epilog='独审默认派发学生正文与图。按返回的绑定由本人顺读后，加 --顺读件 用同一代号、会话及序号领后卷。')
     p.add_argument('--天', dest='day', type=int)
     p.add_argument('--稿', dest='draft', type=Path)
     p.add_argument('--环节', dest='stage', choices=('接手', '备课', '冷读', '独审', '取稿', '课堂', '保存', '验收'))
     p.add_argument('--派发', dest='role', choices=('主控', '作者', '冷读', '独审'), help='先核角色、可见材料和适用回执，再给该角色教师卡')
     p.add_argument('--代号', dest='reviewer', help='本次接收人的经核身份')
     p.add_argument('--会话', dest='session', help='本次接收人的经核独立会话标识')
-    p.add_argument('--输出', dest='out', type=Path, help='将已核本次角色材料导出至仓外新 ZIP')
+    p.add_argument('--输出', dest='out', type=Path, help='将已核本次角色材料导出至仓外 ZIP')
+    p.add_argument('--顺读件', dest='first_read', type=Path, help='本人顺读原件返回后，用同一代号、会话及审查序号领取后卷')
     p.add_argument('--序号', dest='number', choices=(1, 2), type=int, default=1, help='正式审查包序号')
     p.add_argument('--补审', dest='question', metavar='问题编号', help='查看或派发该问题的现行正式补审包')
     p.add_argument('--json', action='store_true', help='教师侧以 JSON 输出')
@@ -12085,22 +12606,24 @@ def main(argv=None):
     p.set_defaults(fn=cmd_recover_delivery)
     p = sub.add_parser('取'); p.add_argument('--序号', dest='index', type=int); p.add_argument('--学生上条', dest='student_prev', default='')
     p.add_argument('--倒退原话', dest='back_words', default=''); p.add_argument('--重发原因', dest='resend_reason', default='')
-    p.add_argument('--继续事件', dest='summary_event', help='本段正文实收后用户说“继续”的原消息号，仅用于小结')
+    p.add_argument('--继续事件', dest='summary_event', help='实收后用户新发“继续”的原消息号，适用于合并小结、同型框架及段尾后的新净题')
+    p.add_argument('--学生上条事件', dest='student_reply_event', help='相邻讲解间学生真实回复的原消息号')
     p.set_defaults(fn=cmd_take)
     p = sub.add_parser('核'); p.add_argument('draft'); p.add_argument('--学生上条', dest='student_prev', default='')
     p.add_argument('--继续事件', dest='summary_event', help='本段正文实收后用户说“继续”的原消息号，仅用于小结')
+    p.add_argument('--学生上条事件', dest='student_reply_event', help='相邻讲解间学生真实回复的原消息号')
     p.set_defaults(fn=cmd_check)
     p = sub.add_parser('记录过程'); p.add_argument('--阶段', dest='stage',required=True)
     p.add_argument('--学生事件',dest='event',required=True); p.add_argument('--附记',dest='details'); p.set_defaults(fn=cmd_progress)
     p = sub.add_parser('核回过程'); p.add_argument('--天',dest='day',type=int)
     p.add_argument('--学生事件',dest='event',required=True); p.set_defaults(fn=cmd_progress_readback)
-    p = sub.add_parser('审查包', epilog='审查者原件返回后走首次收件。备课用备课/第NN天，'
+    p = sub.add_parser('审查包', epilog='仅供主控核准备材料。独审从主控指令 --派发 独审 分阶段领取。审查者原件返回后走首次收件。备课用备课/第NN天，'
                                        '当场稿用会话/草稿/第NN天；均在发送闸门目录下。')
     p.add_argument('draft'); p.add_argument('--序号', dest='n', type=int, default=1)
     p.add_argument('--补审', dest='question', metavar='问题编号',
                    help='变化问题分别用序号 1 和 2 交两位独立审查者，再走首次收件 --补审')
     p.add_argument('--输出', dest='out')
-    p.add_argument('--派工包', dest='role_archive', type=Path, help='另准备仓外新 ZIP，派发前仍核角色及适用回执')
+    p.add_argument('--派工包', dest='role_archive', type=Path, help='另准备仓外主控教师 ZIP')
     p.set_defaults(fn=cmd_packet)
     for command, function, help_text in (
             ('首次收件', cmd_first_review, '在仓外保全审查者原件并建立待核工作副本'),
@@ -12115,6 +12638,11 @@ def main(argv=None):
         elif command == '首次原件':
             p.add_argument('--输出', dest='out', help='导出未改动的原字节到仓外新文件')
         p.set_defaults(fn=function)
+    p = sub.add_parser('双审返修', help='对照同版两份正式首收；主控确认后固定作者合单')
+    p.add_argument('draft', metavar='草稿')
+    p.add_argument('--代号', dest='reviewers', action='append', default=[], help='正式首次收件代号；每份指定一次')
+    p.add_argument('--确认', dest='confirm', metavar='合单SHA256', help='主控亲核全部原判及分歧后填预览摘要')
+    p.set_defaults(fn=cmd_revision_batch)
     p = sub.add_parser('冷读包'); p.add_argument('draft')
     p.add_argument('--派工包', dest='role_archive', type=Path, help='另准备仅含本轮学生材料的仓外新 ZIP')
     p.set_defaults(fn=cmd_cold_packet)
@@ -12189,7 +12717,7 @@ def main(argv=None):
                 print(f'教师指令校验失败，继续只读诊断：{exc}', file=sys.stderr)
             return a.fn(a)
 
-        lock_commands = {'首次收件','首次退件','首次原件','备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点','显示核对'}
+        lock_commands = {'首次收件','首次退件','首次原件','双审返修','备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点','显示核对'}
         if a.cmd in lock_commands:
             with evidence.checkout_lock(ROOT):
                 return dispatch()

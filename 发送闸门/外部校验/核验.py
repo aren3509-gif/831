@@ -39,6 +39,9 @@ LEGACY_CHECK = ('20c2cb22153113b6a5257ac323598bfa836b53a8e9449ca11d8564b04d2563d
 # 34b2b65 上已上线的核验按 attempt 归档并核全历史父边及服务器时间。
 PRE_T6_CHECK = ('0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
                 '257548477cc9cd5a545de353f417f117607a016f4e103dfdd10a9b9eb15f2703')
+# 沿用已上线的上一版核验原件。旧成功运行继续承接，当前回执重新检查实际入库下界。
+PRE_DELIVERY_CLOCK_CHECK = ('0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
+                            'd304d10f66e046181d886783a397f7a5310b92d182fe96049140db14b253ff61')
 OID = re.compile(r'[0-9a-f]{40}')
 ZERO = '0' * 40
 SESSIONS = '发送闸门/会话/'
@@ -316,7 +319,7 @@ def previous_result(root, repo, rev, ref, before, current_id, current_number, cu
             require(ancestor(root, oid, boundary), '当前分支移除了前次成功核验的 Git 历史')
             files = [show(root, oid, name) for name in (WORKFLOW, VERIFIER)]
             fingerprint = tuple(sha(data) if data is not None else None for data in files)
-            require(fingerprint in (LEGACY_CHECK, PRE_T6_CHECK, current), '前次 GitHub 核验程序或工作流版本无法确认')
+            require(fingerprint in (LEGACY_CHECK, PRE_T6_CHECK, PRE_DELIVERY_CLOCK_CHECK, current), '前次 GitHub 核验程序或工作流版本无法确认')
             legacy = fingerprint == LEGACY_CHECK
             require(not legacy or attempt == 1, '旧核验结果无法绑定重试尝试')
             last = prior_artifact(repo, completed, legacy)
@@ -1177,7 +1180,35 @@ def saved_receipts(session):
     return result
 
 
-def verify_delivery(side, db, entry, oid, event, saved):
+def utc_stamp(text):
+    require(isinstance(text, str), '教学时间缺可信UTC')
+    value = stamp(text)
+    require(value.utcoffset() == timezone.utc.utcoffset(value), '教学时间须明确为UTC')
+    return value
+
+
+def delivery_observation(record, read_snapshot):
+    observed = record.get('teachingObservedAtUTC')
+    snapshot = record.get('运行账快照')
+    if snapshot is not None:
+        digest = (record.get('放行前') or {}).get('runtimeSHA256')
+        day = record['day']
+        require(isinstance(digest, str) and HEX.fullmatch(digest), '教学放行缺运行账快照摘要')
+        require(snapshot == SESSIONS + f'运行账快照/第{day:02d}天/{digest}.json', '教学放行运行账快照路径不符')
+        raw = read_snapshot(snapshot) if read_snapshot is not None else None
+        if raw is not None:
+            require(sha(raw) == digest, '教学放行运行账快照字节不符')
+            runtime_snapshot = json.loads(raw)
+            clock = runtime_snapshot['occupiedClock']
+            last = clock['lastObservedAtUTC']
+            require(runtime_snapshot['day'] == clock['day'] == day
+                    and utc_stamp(clock['startedAtUTC']) <= utc_stamp(last), '教学放行时钟快照日号或观察顺序不符')
+            require('teachingObservedAtUTC' not in record or observed == last, '教学放行观察与原快照不符')
+            observed = last
+    return utc_stamp(observed) if observed is not None or 'teachingObservedAtUTC' in record else None
+
+
+def verify_delivery(side, db, entry, oid, event, saved, *, read_snapshot=None):
     record, k = event['record'], event['key']
     reservation = db['reservation'].get((k,))
     require(reservation and record['端'] == side and reservation['reservation'] == record['宿主预留']
@@ -1187,21 +1218,40 @@ def verify_delivery(side, db, entry, oid, event, saved):
     require(wire['text'] == event['body'] + f'\n\n✅ 第{record["day"]}天·第{record["M"]}条', '原文与投递编号不同')
     identity = dict(side=side, key=k, reservation=record['宿主预留'], eventSHA256=sha(encoded(event)),
                     payloadSHA256=record['投递SHA256'], releaseCommit=oid, remoteRef='refs/heads/' + LOG)
-    if '小结继续凭据' in record:
-        proof = record['小结继续凭据']
+    if '同型框架继续凭据' in record:
+        require(record['类型'] == '同型框架' and '小结继续凭据' not in record
+                and record['同型框架继续凭据']['binding']['schema'] == 'framework-continuation-v1',
+                '框架继续凭据与原放行类型不符')
+    if '净题继续凭据' in record:
+        require(record['类型'] == '净题' and '小结继续凭据' not in record
+                and record['净题继续凭据']['binding']['schema'] == 'next-question-continuation-v1',
+                '净题继续凭据与原放行类型不符')
+    if '学生上条凭据' in record:
+        require('小结继续凭据' not in record and '净题继续凭据' not in record
+                and record['学生上条凭据']['binding']['schema'] == 'lecture-reply-v1',
+                '相邻讲解学生上条凭据类型不符')
+    for field in ('小结继续凭据', '同型框架继续凭据', '净题继续凭据', '学生上条凭据'):
+        if field not in record:
+            continue
+        proof = record[field]
         identity['summaryContinuationSHA256'] = sha(encoded(proof))
         claim = db['summary_continuation_reservation'].get((proof['binding']['studentMessageId'],))
-        require(claim and claim['closing_key'] == k and claim['proof'] == encoded(proof), '缺小结原继续预约')
+        require(claim and claim['closing_key'] == k and claim['proof'] == encoded(proof), '缺原继续预约')
     require(entry['identity'] == encoded(identity), '投递未绑定原日志提交与端别')
     attachments = wire['attachments']
     require(isinstance(attachments, list), '信封附件无效')
     stored = sorted((index, sha(row['content'])) for (message, index), row in db['media'].items() if message == k)
     require(stored == [(i, a['sha256']) for i, a in enumerate(attachments)], '入库附件与信封不符')
-    at = stamp(entry['at'])
     deadline = record.get('teachingDeadlineUTC')
     clock = db['reservation_clock'].get((k,))
-    require((clock['deadlineUTC'] if clock else None) == deadline and (deadline is None or at < stamp(deadline)),
-            '预约时限或实际入库时间不符')
+    require((clock['deadlineUTC'] if clock else None) == deadline, '预约时限与原放行不符')
+    at = stamp(entry['at']) if deadline is None else utc_stamp(entry['at'])
+    if deadline is not None:
+        released = stamp(record.get('放行时间') or record['at'])
+        observed = delivery_observation(record, read_snapshot)
+        require(at < utc_stamp(deadline), '实际入库不早于教学截止')
+        require(at >= released, '实际入库早于原放行时间')
+        require(observed is None or at >= observed, '实际入库早于原时钟观察')
     if entry['receipt'] is None:
         require(saved is None, '已保存放行缺最终投递回执')
         return
@@ -1212,7 +1262,7 @@ def verify_delivery(side, db, entry, oid, event, saved):
     require(proof.get('delivered') is True and proof.get('noUnapprovedEvents') is True and proof.get('messageId')
             and proof.get('payloadSHA256') == record['投递SHA256'] and proof.get('displayedAttachments') == attachments
             and proof.get('summaryContinuationSHA256') == identity.get('summaryContinuationSHA256')
-            and proof.get('teachingDeadlineUTC') == deadline and (deadline is None or stamp(proof['acceptedAtUTC']) == at),
+            and proof.get('teachingDeadlineUTC') == deadline and (deadline is None or utc_stamp(proof['acceptedAtUTC']) == at),
             '最终回执与原信封、显示或时限不符')
     if saved is not None:
         receipt, recovered = saved
@@ -1225,7 +1275,7 @@ def verify_delivery(side, db, entry, oid, event, saved):
             require(raw_receipt == encoded(receipt), '已存会话回执与实际收件不符')
 
 
-def check_hosts(hosts, events, saved):
+def check_hosts(hosts, events, saved, *, read_snapshot=None):
     delivered = set()
     for side in SIDES:
         db = hosts.get((side, '收件.sqlite3'), {})
@@ -1251,7 +1301,7 @@ def check_hosts(hosts, events, saved):
             require(k not in delivered, '同一放行在两端入库：' + k)
             delivered.add(k)
             oid, event = events[k]
-            verify_delivery(side, db, row, oid, event, saved.get(k))
+            verify_delivery(side, db, row, oid, event, saved.get(k), read_snapshot=read_snapshot)
         require(all((k,) in db['delivery'] for k, _ in db.get('media', {})), '附件缺原投递')
     for k in saved:
         rec = events[k][1]['record']
@@ -1328,7 +1378,10 @@ def verify(root, repo, config, last, rev, *, before=None, ref=None, attempt=None
                 taken = checked_reviews(root, rev, record, hosts)
                 release_cold(root, rev, record, taken, cold_history, cold_bases)
             saved.update(saved_receipts(session))
-        check_hosts(hosts, events, saved)
+        @lru_cache(maxsize=32)
+        def read_snapshot(path):
+            return show(root, rev, path)
+        check_hosts(hosts, events, saved, read_snapshot=read_snapshot)
         checks['已核正式宿主数据库'] = len(hosts)
         checks['已核保存放行'] = len(saved)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError, AttributeError, subprocess.CalledProcessError) as exc:

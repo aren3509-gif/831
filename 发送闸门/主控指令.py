@@ -26,8 +26,8 @@ STAGES = {
            '绑定草稿和冷读轮的首次逐句原件',
            '该稿图文绑定、首件和新读者身份可核，必须改的问题清零。',
            '保留首件，必改交作者；改稿后交未读过该段的合格新读者。'),
-    '独审': ('独立审查者', '按正式审查包判定本稿全部适用项', '本次正式包、本稿空白回执和适用的同版冷读证据',
-           '先独立复算，逐项、逐处引原句，逐张查看正式出站图，分别答考核并提交首次原件。',
+    '独审': ('独立审查者', '按正式审查包判定本稿全部适用项', '先收学生正文和图片，交本人顺读原件后收正式包及适用的同版冷读证据',
+           '先按学生顺序读正文和每张图，记顺序及首个障碍。取得后卷后独立复算，逐项、逐处引原句，分别答考核并提交首次原件。',
            '同端独立、互盲；不得由作者或本版冷读者代审。首次回执原样保全。',
            '带身份、逐项、逐处和考核的首次原件',
            '原闸门核版本、图文、题源、身份和考核；备课稿两份有效独审，现场按原类型和情形定额。',
@@ -142,11 +142,11 @@ def draft_context(gate, draft):
 
 
 def package_handoffs(gate, draft_path, packet=None, *, cold_packet=None, packet_source=None, number=1,
-                     output=None, role=None, identities=(), dispatch=False):
+                     output=None, role=None, identities=(), dispatch=False, first_read=None):
     roles = gate.load_module('发送闸门/分角色派工.py', 'gate831_role_dispatch')
     return roles.handoffs(gate, draft_path, packet, cold_packet=cold_packet, packet_source=packet_source,
                           packet_number=number, output=output, role=role, identities=identities,
-                          dispatch=dispatch, prepared=True)
+                          dispatch=dispatch, prepared=True, first_read=first_read)
 
 
 def print_handoffs(tasks, roles):
@@ -158,6 +158,9 @@ def show(gate, args):
     gate.need(not args.role or draft, '核验派发须给出本次草稿')
     gate.need(args.role or not (args.reviewer or args.session or args.out), '代号、会话和输出仅用于本次派发')
     gate.need(not args.session or args.reviewer, '会话须绑定接收人代号')
+    first_read = getattr(args, 'first_read', None)
+    gate.need(first_read is None or args.role == '独审', '顺读件仅用于本人领取独审后卷')
+    gate.need(args.role != '独审' or (args.reviewer and args.session), '独审须登记本人稳定号和独立会话')
     gate.need(not args.question or (draft and args.role in (None, '独审') and args.stage in (None, '独审')),
               '补审须给出本稿，并在审查环节查看或派发')
     day = args.day
@@ -195,7 +198,8 @@ def show(gate, args):
         identities = (({'稳定号': args.reviewer, '会话': args.session},) if args.session else
                       (args.reviewer,) if args.reviewer else ())
         tasks = package_handoffs(gate, path, packet, cold_packet=cold_packet, number=args.number,
-                                 output=args.out, role=args.role, identities=identities, dispatch=bool(args.role))
+                                 output=args.out, role=args.role, identities=identities, dispatch=bool(args.role),
+                                 first_read=first_read)
         if args.role:
             result = {'教师专用': True, '派发': tasks[args.role]}
         else:

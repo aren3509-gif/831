@@ -5,16 +5,19 @@
 检出凭据（另一检出不能冒用；每个聊天会话须使用自己的检出）、提交前失败回滚锁。"""
 import argparse
 import contextlib
+import importlib.util
 import os
 import re
 import tempfile
 import hashlib
 import json
 import secrets
+import stat
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 LOCK = '授课权.json'
@@ -64,7 +67,16 @@ def token_hash(token):
 
 
 def my_token():
-    return SESSION_FILE.read_text(encoding='utf-8').strip() if SESSION_FILE.is_file() else None
+    try:
+        original = SESSION_FILE.lstat()
+    except FileNotFoundError:
+        return None
+    demand(stat.S_ISREG(original.st_mode) and original.st_nlink == 1, '授课令牌须为本检出的独立普通文件。')
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    with os.fdopen(os.open(SESSION_FILE, flags), encoding='utf-8') as handle:
+        current = os.fstat(handle.fileno())
+        demand(os.path.samestat(original, current) and current.st_nlink == 1, '核验期间授课令牌文件改变。')
+        return handle.read().strip()
 
 
 def mine(lock, actor):
@@ -90,9 +102,19 @@ def restore_lock(base):
             (ROOT / name).unlink(missing_ok=True)
 
 
-def push_and_readback(commit):
-    git('push', 'origin', commit + ':refs/heads/main')
-    demand(git('ls-remote', 'origin', 'refs/heads/main').split()[0] == commit,
+def pinned_transport(operation, endpoint, refspec, *options):
+    # 一次性完整别名使 Git 在本次传输中只展开到已核地址，避免二次命中普通 URL 改写。
+    alias = '831-destination-' + secrets.token_hex(16)
+    return git('-c', f'url.{endpoint}.insteadOf={alias}', '-c', f'url.{endpoint}.pushInsteadOf={alias}',
+               operation, *options, '--', alias, refspec)
+
+
+def push_and_readback(commit, remote):
+    demand(configured_remote() == remote, '本次核验后 Git 远端已改变，先核对实际推送目的地。')
+    endpoint = remote['push']
+    pinned_transport('push', endpoint, commit + ':refs/heads/main')
+    reply = pinned_transport('ls-remote', endpoint, 'refs/heads/main').split()
+    demand(reply == [commit, 'refs/heads/main'],
            '推送后远端已变化；本地提交保留，须重新核对远端，不能宣称完成。')
     return commit
 
@@ -129,9 +151,77 @@ def clean():
     demand(not git('status', '--porcelain'), '工作区有未保存内容；先核对并保存，禁止覆盖或重置。')
 
 
-def remote_head():
-    git('fetch', '--quiet', 'origin', 'refs/heads/main:refs/remotes/origin/main')
+def remote_address(url):
+    # HTTPS、GitHub 普通 SSH 和 GitHub 的 SSH 443 入口可对应同一仓库。
+    scp = re.fullmatch(r'git@github\.com:(.+)', url, flags=re.I)
+    if scp:
+        project = scp[1]
+    else:
+        location = urlsplit(url)
+        if location.scheme in ('https', 'ssh'):
+            allowed = (location.scheme == 'https' and location.hostname == 'github.com' and location.port in (None, 443)
+                       or location.scheme == 'ssh' and location.username == 'git' and
+                       ((location.hostname == 'github.com' and location.port in (None, 22))
+                        or (location.hostname == 'ssh.github.com' and location.port == 443)))
+            demand(allowed and not location.query and not location.fragment, '远端须使用 831 的 GitHub HTTPS 或 SSH 地址。')
+            project = location.path.removeprefix('/')
+        else:
+            demand((location.scheme == 'file' and location.netloc in ('', 'localhost') and not location.query and not location.fragment)
+                   or (not location.scheme and ':' not in url and not url.startswith('//')),
+                   '远端须使用 831 的 GitHub 地址或隔离的本地裸仓。')
+            path = (ROOT / (unquote(location.path) if location.scheme else url)).resolve()
+            demand(path.is_dir() and not overlap(path, ROOT) and not overlap(path, git_dir().resolve())
+                   and run('git', '-C', str(path), 'rev-parse', '--is-bare-repository') == 'true'
+                   and Path(run('git', '-C', str(path), 'rev-parse', '--absolute-git-dir')).resolve() == path,
+                   '本地远端必须是独立裸仓。')
+            return 'file:' + str(path)
+    demand(project.rstrip('/').removesuffix('.git').lower() == 'aren3509-gif/831', '远端不是正式 831 GitHub 仓库。')
+    return 'github.com/aren3509-gif/831'
+
+
+def configured_remote(*, allow_disabled=False, read_only=False):
+    fetch = git('remote', 'get-url', '--all', 'origin').splitlines()
+    demand(len(fetch) == 1, 'origin 须有唯一读地址。')
+    identity = remote_address(fetch[0])
+    fetch_url = identity[5:] if identity.startswith('file:') else fetch[0]
+    rehearsal = (ROOT.parent / '隔离副本.json').is_file()
+    if read_only and not rehearsal:
+        return dict(fetch=fetch_url, push=None, repository=identity)
+    push = git('remote', 'get-url', '--push', '--all', 'origin').splitlines()
+    demand(len(push) == 1, 'origin 须有唯一推送地址。')
+    if rehearsal:
+        expected = str((ROOT.parent / 'origin.git').resolve())
+        demand(identity == 'file:' + expected and remote_address(push[0]) == identity,
+               '演练的实际 Git 读写目的地必须是本次隔离裸仓。')
+        spec = importlib.util.spec_from_file_location('gate831_save_isolation', ROOT / '发送闸门/本地宿主/隔离.py')
+        isolation = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(isolation)
+        try:
+            _, checkout, bare = isolation.sandbox(ROOT.parent, checking_save=True)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError('演练 Git 对象或已保存备课来源无法核回。') from exc
+        demand(checkout == ROOT and str(bare) == expected, '保存使用的检出与演练标记不同。')
+    if allow_disabled and push[0] == '/dev/null':
+        return dict(fetch=fetch_url, push=push[0], repository=identity)
+    demand(remote_address(push[0]) == identity, 'origin 的实际读取和推送指向不同仓库；未执行推送。')
+    if identity.startswith('file:'):
+        return dict(fetch=identity[5:], push=identity[5:], repository=identity)
+    return dict(fetch=fetch[0], push=push[0], repository=identity)
+
+
+def remote_head(remote):
+    pinned_transport('fetch', remote['fetch'], 'refs/heads/main:refs/remotes/origin/main', '--quiet')
     return git('rev-parse', 'refs/remotes/origin/main')
+
+
+def overlap(first, second):
+    return first.is_relative_to(second) or second.is_relative_to(first)
+
+
+def check_git_environment():
+    overrides = ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_COMMON_DIR', 'GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY',
+                 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_CONFIG', 'GIT_CONFIG_COUNT', 'GIT_CONFIG_PARAMETERS')
+    demand(not any(name in os.environ for name in overrides), 'Git 环境变量覆盖本检出或实际配置，先清除覆盖。')
 
 
 def check():
@@ -153,7 +243,7 @@ def check():
     return len(commands)
 
 
-SESSION_FILE = git_dir() / '831-teaching-session'
+SESSION_FILE = None if __name__ == '__main__' else git_dir() / '831-teaching-session'
 
 
 def print_brief():
@@ -294,12 +384,22 @@ def save_request(args):
                 stop=getattr(args, 'stop', False), files=sorted(set(getattr(args, 'files', ()))))
 
 
+def store_local_bytes(path, data):
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            temp = Path(stream.name)
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+    finally:
+        if temp is not None:
+            temp.unlink(missing_ok=True)
+
+
 def store_save(path, record):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
-        stream.write(json.dumps(record, ensure_ascii=False).encode('utf-8'))
-        stream.flush()
-        os.fsync(stream.fileno())
-    os.replace(stream.name, path)
+    store_local_bytes(path, json.dumps(record, ensure_ascii=False).encode('utf-8'))
 
 
 def save_result(record):
@@ -317,8 +417,9 @@ def delivered_at(commit, remote):
                           cwd=ROOT, check=False).returncode == 0
 
 
-def publish_save(record, pending, remote=None):
+def publish_save(record, pending, destination, remote=None):
     req = record['request']
+    check_saved_destination(record, destination)
     commit = git('rev-parse', 'HEAD')
     demand(git('show', '-s', '--format=%P', commit) == req['base']
            and git('rev-parse', commit + '^{tree}') == record['tree']
@@ -327,7 +428,7 @@ def publish_save(record, pending, remote=None):
     if remote is None or not delivered_at(commit, remote):
         demand(remote is None or remote == req['base'], '远端已另有提交，保留本地保存现场。')
         demand(mine(lock_at(req['base']), req['actor']), '重试推送须有原持权检出的凭据。')
-        demand(push_and_readback(commit) == commit, '远端读回与原保存提交不符。')
+        demand(push_and_readback(commit, destination) == commit, '远端读回与原保存提交不符。')
         remote = commit
     record['remoteHead'] = remote
     record['commit'] = commit
@@ -344,14 +445,20 @@ def recheck_save(head, tree):
            and not changed_paths(), '重验期间保存现场变化。')
 
 
-def retry_save(args, pending):
+def check_saved_destination(record, destination):
+    demand(record.get('remoteRepository') is not None, '旧保存凭据缺原目标绑定，保留原提交及凭据待核。')
+    demand(record['remoteRepository'] == destination['repository'], '保存重试目标与原目的仓不同，已保留原提交及凭据。')
+
+
+def retry_save(args, pending, destination):
     request = save_request(args)
     if not pending.exists():
         last = pending.with_name('831-last-save.json')
         if not args.dry_run and last.is_file():
             record = json.loads(last.read_bytes())
             if record['request'] == request and git('rev-parse', 'HEAD') == record['commit']:
-                remote = remote_head()
+                check_saved_destination(record, destination)
+                remote = remote_head(destination)
                 demand(delivered_at(record['commit'], remote), '原保存提交与当前远端历史不符。')
                 record['remoteHead'] = remote
                 if request['release'] and mine(lock_at(args.base), args.actor):
@@ -362,19 +469,23 @@ def retry_save(args, pending):
     record = json.loads(pending.read_bytes())
     demand(not args.dry_run and record['request'] == request,
            '有未核回的保存，请以原保存参数重试。')
-    remote = remote_head()
+    check_saved_destination(record, destination)
+    remote = remote_head(destination)
     head = git('rev-parse', 'HEAD')
     if head == args.base:
         demand(remote == head, '远端已另有提交，保留本地保存现场。')
         demand(mine(lock_at(head), args.actor) and git('write-tree') == record['tree'] and not changed_paths(),
                '暂存或工作副本与已核保存现场不符。')
         recheck_save(head, record['tree'])
+        demand(configured_remote() == destination and mine(lock_at(head), args.actor),
+               '重验期间实际远端或本检出的授课令牌已改变。')
         git('commit', '--cleanup=verbatim', '-m', record['commitMessage'])
-    publish_save(record, pending, remote)
+    publish_save(record, pending, destination, remote)
     return True
 
 
 def main():
+    global SESSION_FILE
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
     start = sub.add_parser('start')
@@ -390,6 +501,8 @@ def main():
     save.add_argument('--stop', action='store_true', help='仅限用户明确停课或断线接管，须有对应证据')
     save.add_argument('files', nargs='*', help='明确列出的仓库相对文件路径；禁止目录和通配符')
     args = parser.parse_args()
+    check_git_environment()
+    SESSION_FILE = git_dir() / '831-teaching-session'
     with save_mutex():
         return dispatch(args)
 
@@ -401,10 +514,12 @@ def dispatch(args):
         gate_call('对账', [], changed_paths())
         print(json.dumps(dict(passed=True, checks=count + 1), ensure_ascii=False))
         return
+    destination = configured_remote(read_only=args.action == 'start' and not args.actor,
+                                    allow_disabled=args.action == 'save' and args.dry_run)
     if args.action == 'start':
         demand(not pending.exists(), '有未核回的保存，请先以原参数重试保存。')
         clean()
-        remote = remote_head()
+        remote = remote_head(destination)
         git('merge-base', '--is-ancestor', 'HEAD', remote)
         git('merge', '--ff-only', remote)
         count = check()
@@ -427,6 +542,7 @@ def dispatch(args):
                      previousHolder=holder, reason=args.takeover.strip() or None)
         new = dict(holder=args.actor, since=event['at'], sessionHash=token_hash(token),
                    history=lock.get('history', []) + [event])
+        demand(configured_remote() == destination, '领取授课权前 Git 远端已改变。')
         try:
             write_lock(new)
             git('add', '--', LOCK)
@@ -436,17 +552,17 @@ def dispatch(args):
         except Exception:
             restore_lock(base)
             raise
-        SESSION_FILE.write_text(token, encoding='utf-8')
-        commit = push_and_readback(git('rev-parse', 'HEAD'))
+        store_local_bytes(SESSION_FILE, token.encode('utf-8'))
+        commit = push_and_readback(git('rev-parse', 'HEAD'), destination)
         print(json.dumps(dict(passed=True, base=commit, nextBase=commit, checks=count, lock=public(new),
                               heldByThisSession=True), ensure_ascii=False))
         print_brief()
         return
     # save
-    if retry_save(args, pending):
+    if retry_save(args, pending, destination):
         return
     demand(git('rev-parse', 'HEAD') == args.base, '本地提交与 --base 不同；保留修改并重新核对。')
-    demand(remote_head() == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
+    demand(remote_head(destination) == args.base, '另一端已更新 main；保留本地修改，合并并核对真实学习事实后重新核验，禁止强推。')
     demand(not git('diff', '--no-renames', '--cached', '--name-only'), '暂存区已有内容；先人工核对，禁止混入别的提交。')
     lock = lock_at(args.base)
     demand(mine(lock, args.actor),
@@ -456,10 +572,10 @@ def dispatch(args):
     # 先验已装基线，再调用闸门；同一检出的两个保存不得同时写会话和回执。
     check()
     with reconcile_for_save(files, args.dry_run, args.release, args.stop) as planned_files:
-        commit_save(args, lock, planned_files)
+        commit_save(args, lock, planned_files, destination)
 
 
-def commit_save(args, lock, files):
+def commit_save(args, lock, files, destination=None):
     def snapshot():
         return (git_z('status', '--porcelain', '--no-renames', '-z', '--untracked-files=all'), {
             name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
@@ -474,6 +590,8 @@ def commit_save(args, lock, files):
         print(json.dumps(dict(passed=True, dryRun=True, checks=count, files=planned, release=args.release),
                          ensure_ascii=False))
         return
+    demand(destination is not None and configured_remote() == destination, '保存核验期间 Git 远端已改变。')
+    demand(mine(lock, args.actor), '保存核验期间本检出的授课令牌已改变。')
     try:
         if args.release:
             at = now()
@@ -490,7 +608,7 @@ def commit_save(args, lock, files):
         commit_message = subprocess.run(['git', 'stripspace'], cwd=ROOT, input=message, text=True,
                                         check=True, capture_output=True).stdout.strip()
         record = dict(request=save_request(args), tree=git('write-tree'), checks=count,
-                      commitMessage=commit_message)
+                      commitMessage=commit_message, remoteRepository=destination['repository'])
         pending = SESSION_FILE.with_name('831-pending-save.json')
         store_save(pending, record)
         git('commit', '--cleanup=verbatim', '-m', commit_message)
@@ -500,7 +618,7 @@ def commit_save(args, lock, files):
             restore_lock(args.base)
             SESSION_FILE.with_name('831-pending-save.json').unlink(missing_ok=True)
         raise
-    publish_save(record, pending)
+    publish_save(record, pending, destination)
 
 
 if __name__ == '__main__':

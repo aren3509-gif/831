@@ -19,7 +19,7 @@ import sqlite3
 import sys
 import uuid
 
-from 隔离 import same_user, socket_address, encoded, need, read, sandbox, sha, store
+from 隔离 import same_user, socket_address, encoded, need, read, rehearsal_side_state, sandbox, sha, store
 from 受控收件 import connection
 from 闸门启动 import module
 
@@ -49,9 +49,9 @@ def key(value):
 
 
 class Provider:
-    def __init__(self, run, side, root=None):
+    def __init__(self, run, side, root=None, *, rehearsal_checkout=None):
         self.run, self.side = run, side
-        self.root = root or run / 'checkout'
+        self.root = root or rehearsal_checkout or run / 'checkout'
         self.db = run / '本地输入服务.sqlite3'
         with closing(sqlite3.connect(self.db)) as con, con:
             con.executescript(SCHEMA)
@@ -343,8 +343,8 @@ def record_intent(run, message_id, intent, purpose):
             con.execute('INSERT INTO intent VALUES(?,?,?,?)', (message_id, intent, purpose, now()))
 
 
-def serve(run, side, root=None):
-    provider = Provider(run, side, root)
+def serve(run, side, root=None, *, rehearsal_checkout=None):
+    provider = Provider(run, side, root, rehearsal_checkout=rehearsal_checkout)
     folder = run / 'ipc' / 'provider'
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     path = folder / (side + '.sock')
@@ -403,10 +403,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     s = p.add_subparsers(dest='command', required=True)
     x = s.add_parser('服务'); x.add_argument('run'); x.add_argument('--端', choices=('GPT', 'Claude'), default='Claude')
+    x.add_argument('--分库', action='store_true')
     x = s.add_parser('审查号'); x.add_argument('run'); x.add_argument('--包', required=True)
     x.add_argument('--审查者', required=True); x.add_argument('--模型', required=True); x.add_argument('--强度', required=True)
     x = s.add_parser('意图'); x.add_argument('run'); x.add_argument('--消息', required=True)
     x.add_argument('--意图', required=True); x.add_argument('--用途', default='submission')
+    x.add_argument('--端', choices=('GPT', 'Claude'))
     x = s.add_parser('服务-正式'); x.add_argument('run'); x.add_argument('--端', choices=('GPT', 'Claude'), required=True)
     x.add_argument('--检出', required=True)
     a = p.parse_args()
@@ -414,13 +416,17 @@ def main():
         run = Path(a.run).resolve()
         run.mkdir(parents=True, exist_ok=True)
         return serve(run, a.端, Path(a.检出).resolve())
-    run, _, _ = sandbox(a.run)
+    run, checkout, _ = sandbox(a.run)
     if a.command == '服务':
-        serve(run, a.端)
+        if a.分库:
+            serve(rehearsal_side_state(run, a.端, create=True), a.端, rehearsal_checkout=checkout)
+        else:
+            serve(run, a.端)
     elif a.command == '审查号':
         print(issue_review_number(run, a.包, a.审查者, a.模型, a.强度))
     else:
-        record_intent(run, a.消息, a.意图, a.用途)
+        state = rehearsal_side_state(run, a.端) if a.端 else run
+        record_intent(state, a.消息, a.意图, a.用途)
         print('已登记')
 
 

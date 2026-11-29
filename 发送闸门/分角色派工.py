@@ -1,11 +1,13 @@
-"""数学二 e995076 主控指令的 handoffs / validate_handoffs 在 831 的适配。"""
+"""数学二 e995076 分角色派工及 fa2c86f 投放范围在 831 的适配。"""
 
+from contextlib import nullcontext
 from copy import deepcopy
 import json
 import os
 import re
 from pathlib import Path
 import shlex
+from subprocess import CalledProcessError
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
@@ -92,6 +94,162 @@ def 审查序号(gate, 包, 指定序号):
         if 包.get('考核') == [dict(id=编号, 片段=片段[编号]) for 编号 in 抽取]:
             return 序号
     raise gate.GateError('派工的正式审查包考核片段与本稿或本次审查序号不同')
+
+
+def 当前投放状态(gate, 本次, 登记, 计划):
+    """读取原停点和取稿选择器，返回教师侧状态，不生成学生触发或放行。"""
+    日, 稿头, 正文, 路径 = (本次[键] for 键 in ('日', '稿头', '正文', '路径'))
+    类型, 阶段, 来源 = 稿头['类型'], 稿头.get('阶段'), 稿头.get('来源', '')
+    固定 = 计划 is not None
+    try:
+        运行 = gate.runtime()
+        if 运行.get('formalStarted') is not True or 运行.get('day') != 日:
+            return '条件备课', '本稿所在日未到正式课堂停点，须按届时实况重新核取。'
+        会话 = gate.load_session(日)
+        已放行 = next((行 for 行 in reversed(会话['releases']) if 行.get('草稿') == 本次['稿名']
+                     and 行.get('草稿SHA256') == 本次['绑定']['草稿哈希']
+                     and 行.get('正文SHA256') == gate.sha_text(正文)), None)
+        if 已放行 is not None:
+            return '已有同稿放行记录', '核对实际实收；如学生要求重发，按当次原话走原重发入口。'
+        开放状态 = ('open',) if 固定 or 类型 not in ('收口', '事务') else ('open', '日结中', '待换日')
+        if 会话.get('state') not in 开放状态 or (会话.get('state') == '待换日' and 类型 != '事务'):
+            return '条件备课', '本日没有打开的课堂发送会话，须按正常开课或续段办理。'
+        提交 = gate.git('rev-parse', 'HEAD').strip()
+        if 固定:
+            封存路径 = gate.rel(路径.with_name('封存清单.json'))
+            封存 = gate.head_bytes(封存路径)
+            if 封存 is None or (gate.ROOT / 封存路径).read_bytes() != 封存:
+                return '条件备课', '本日缺与工作区相符的已提交封存，须按正常封存和取稿入口办理。'
+        回执 = gate.receipt_now()
+        停点 = gate.read_opening_plan(运行, 回执, 日)
+        原号下一步 = gate.reissue_next_step(会话, 运行)
+        if 原号下一步 and not 稿头.get('重发原条'):
+            return '等待前序', '原号重发路线仍处于当前停点，须按对应原消息核清。'
+        if 类型 not in ('事务', '答疑', '读题核对', '收口'):
+            if 停点['next'].startswith('下一步：等学生作答，不发新内容'):
+                return '等待学生作答', '实际停点须先等学生本次作答。'
+            if 停点['next'].startswith('下一步：先冻结已提交的最终稿'):
+                return '等待实际冻结稿', '实际停点须先冻结本次已提交的最终稿。'
+        if 停点['next'].startswith('下一步：先单发已冻结原稿的核答') and 类型 not in (*gate.CHECK_TYPES, '事务', '收口'):
+            return '等待实际核答', '实际停点须先核清已经冻结的原稿。'
+        if 固定:
+            续段 = None
+            if 日 == 1 and gate.restart_active(运行):
+                续段 = gate.restart_lesson_item(会话, 计划, gate.reviewed_restart_releases(运行, 会话, 登记),
+                                            restart_a1=gate.a1_restart_teaching(登记, 运行))
+            选稿 = gate.next_sealed_item(json.loads(封存)['items'], 登记, 运行, 回执, 会话, continuation=续段)
+            if not 选稿 or any(选稿.get(键) != 值 for 键, 值 in {
+                '草稿': 本次['稿名'], '草稿SHA256': 本次['绑定']['草稿哈希'], '类型': 类型,
+                '阶段': 阶段, '来源': 来源,
+            }.items()):
+                return '等待前序', '正常取稿选择器当前未选中这份同版稿，按实际停点完成前序后再查。'
+            分段, 退因 = gate.lesson_metadata(会话, 类型, 阶段, 来源, 正文, gate.rules(), plan=计划)
+            材料 = gate.material_by_id(登记, 计划[路径.name]['material_id'])
+            讲解小结 = 类型 == '小结' and 分段 and (材料 or {}).get('contentType') == 'teaching'
+            if 类型 in ('核答材料', '小结', '同型框架') and not 讲解小结:
+                键组 = gate.stage_frozen_keys(登记, 阶段, 材料)
+                实际稿 = {}
+                gate.submission_index(运行, include_history=False, drafts=实际稿)
+                原稿 = {标识: 稿 for 标识, 稿 in 实际稿.items() if 标识[0] in 键组}
+                if not 键组 or {标识[0] for 标识 in 原稿} != 键组:
+                    return '等待实际冻结稿', '未核得本材料要求的实际冻结和作答绑定。'
+                if 类型 != '核答材料':
+                    退因 += gate.answer_release_problems(会话, 登记, 运行, 原稿)
+        else:
+            if 阶段 and 阶段 != 停点.get('stop'):
+                return '等待前序', '本稿阶段与实际停点不同，按当次课堂路径核清后再查。'
+            if 稿头.get('重发原条'):
+                return '待核原号', '须用学生当次明确的同号原话和原消息号，经“核”对齐原放行。'
+            if 类型 == '核答反馈' and not any(标识[4] == 阶段 for 标识 in gate.submission_index(运行, include_history=False)):
+                return '等待实际冻结稿', '运行账尚未核得本稿阶段对应的实际冻结稿。'
+            退因 = gate.progress_check(登记, 运行, 回执, 会话, 阶段, 类型, '', '', False)
+            _, 段内退因 = gate.onsite_lesson_metadata(会话, 类型, 阶段, 正文, 本次['绑定']['草稿哈希'], gate.rules())
+            退因 += 段内退因
+        退因 += gate.pending_feedback_problems(登记, 运行, 会话, 类型)
+        退因 += gate.independent_question_problems(登记, 运行, 会话, 类型, 阶段)
+        if 退因:
+            return '等待前序', '原闸门的阶段、作答或段内前置仍待办，按实际停点核清。'
+        if (gate.runtime() != 运行 or gate.load_session(日) != 会话 or gate.git('rev-parse', 'HEAD').strip() != 提交
+                or 固定 and (gate.ROOT / 封存路径).read_bytes() != 封存):
+            return '停点待核', '核读期间运行账、会话或封存有变化，须重新核取。'
+        if 类型 == '小结':
+            return '待继续凭据', '须由正常闸门读取本段实收后学生另说“继续”的原消息号。'
+        if gate.rhythm_check(会话, 类型, ''):
+            return '待学生上条', '等学生实际回复，并在正常入口核对当次原消息。'
+        return '停点相符，待正常闸门', '本次只读核对命中。取得当次课堂触发、有效回执并通过正常闸门后方可投放。'
+    except (gate.GateError, gate.evidence.EvidenceError, OSError, ValueError, KeyError, TypeError, CalledProcessError):
+        return '停点待核', '正常只读停点或选稿凭据暂不能核实，请按原入口重核。'
+
+
+def delivery_scope(gate, 本次):
+    """从 831 的本稿登记投影教师侧投放范围，隐藏题文、答案和学生原话。"""
+    日, 稿头, 正文, 路径 = (本次[键] for 键 in ('日', '稿头', '正文', '路径'))
+    类型, 阶段, 来源 = 稿头['类型'], 稿头.get('阶段'), 稿头.get('来源', '')
+    固定 = 路径.parent.parent == gate.PREP
+    登记 = gate.registry()
+    计划 = gate.prepared_plan(日) if 固定 else None
+    计划项 = 计划.get(路径.name) if 固定 else None
+    依据 = ['本稿稿头、图文和本日登记阶段', '原只读停点与原闸门']
+    前序 = '按本段当前课堂停点及学生当次真实原话核对前序。'
+    本稿发送 = '正常闸门通过后，按放行正文和原位图片作为同条交付。'
+    继续 = '照本条放行后的实际停点核接下一步。'
+    范围 = {'课程日': 日, '阶段': 阶段, '入口': '取' if 固定 else '核', '依据': 依据}
+    if 固定:
+        依据.append('重建备课计划、已提交封存清单和 next_sealed_item')
+        if not 计划项 or (计划项['stage'], 计划项['kind'], 计划项['source'], 计划项['body']) != (阶段, 类型, 来源, 正文):
+            return dict(范围, 本稿前='核对当前备课计划内的同版稿件。', 本稿发送='仅作备课核对。',
+                        继续时机='从现行备课和取稿入口重新定位。', 当前状态='计划范围待核',
+                        当前依据='本稿与现行备课位置未建立同版绑定。')
+        范围['日内稿序'] = int(路径.name.split('-', 1)[0])
+        前序 = '按日内稿序和当次实际停点由正常取稿选择器核对本稿。'
+    if 类型 == '规范答卷':
+        return dict(范围, 入口='核答合并', 本稿前='取得同活动实际冻结稿并逐项核对原答。',
+                    本稿发送='本规范答卷不单发。按原闸门将实际核答与对应规范答卷合为同一条并双审。',
+                    继续时机='实际合并核答发完，再按停点等学生说“继续”，办理对应小结和段尾。',
+                    当前状态='教师备课参考，禁止单发', 当前依据='正常“取”拒绝单独取规范答卷。')
+    if 类型 == '纯判定' or (固定 and 类型 == '接手题') or (not 固定 and 类型 not in gate.ONSPOT_TYPES):
+        return dict(范围, 本稿前='按原闸门核本稿所属的合并或正常入口。', 本稿发送='本稿不单独投放。',
+                    继续时机='以原闸门放行的对应正文为准。', 当前状态='本稿无单独投放路径',
+                    当前依据='按原闸门的消息类型和正式释放入口核对。')
+    if 类型 == '净题':
+        题源 = gate.material_by_id(登记, 计划项['material_id'])
+        if 题源 and 题源.get('contentType') == 'neutralTimerAdministration':
+            本稿发送 = '仅交付登记的中性计时准备指令。'
+            继续 = '按实际停点取完整题面，之后按该题的真实作答流程办理。'
+        else:
+            本稿发送 = '只发本题完整题面、原位图片及作答要求。'
+            继续 = '发题后等实际提交；核实最终稿、冻结相应版本，再针对原答核答。'
+    elif 类型 == '讲解' and 固定:
+        分块 = gate.planned_body_segment(日, 阶段, 来源, gate.sha_text(正文), 计划)
+        if 分块:
+            范围['正文块序'] = {'本块': 分块['index'], '共': 分块['total']}
+            if 分块.get('companionFigure'):
+                前序 += ' 配图须接同目标已经放行的讲解正文。'
+            elif 分块['index'] > 1:
+                前序 += ' 同段先按登记发齐此前的正文块。'
+            if not 分块['complete'] and not 分块.get('companionFigure'):
+                继续 = '等学生实际回复，再按原顺序核取本段下一正文块。'
+            if 分块['complete'] or 分块.get('companionFigure'):
+                if any(项['kind'] == '小结' and 项['material_id'] == 分块['material'] for 项 in 计划.values()):
+                    继续 = '正文实收后按原闸门核本段起用条件；分发小结和段尾须核学生当次“继续”。'
+        if 计划项.get('接手题绑定'):
+            本稿发送 = '本次登记的讲解正文与完整接手题同条交付，原位图随本条。'
+            继续 = '等本次真实接手作答，冻结后单独核答；核答实收后再等当次“继续”办理小结和段尾。'
+    elif 类型 in gate.CHECK_TYPES:
+        前序 = '先核同阶段实际提交的最终稿、冻结版本和全部对应输出。'
+        本稿发送 = '针对实际原答的核答与对应完整规范答卷同条，经正常闸门双审后交付。'
+        继续 = '核答实收后，按实际停点等学生说“继续”，另发对应小结和段尾。'
+    elif 类型 == '小结':
+        前序 = '同段完整正文先实收；需要接手的，实际核答也须实收。此后核学生当次“继续”原消息号。'
+        继续 = '本条小结和段尾实收后，按原闸门实际停点接后续。'
+    elif 类型 == '同型框架':
+        前序 = '须核本材料所需的冻结版本和作答绑定，并确认相应原答已核清。'
+    elif 类型 == '重讲' and 稿头.get('重发原条'):
+        前序 = '按学生当次明确的同号原话及原消息号核原放行。'
+        本稿发送 = '逐字重用原放行正文，按同一课堂原条号重发。'
+        继续 = '按正常同号重发后的停点，等学生实际作答。'
+    状态, 当前依据 = 当前投放状态(gate, 本次, 登记, 计划)
+    return dict(范围, 本稿前=前序, 本稿发送=本稿发送, 继续时机=继续, 当前状态=状态, 当前依据=当前依据)
 
 
 def 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_source, packet_number, *, prepared=False):
@@ -232,16 +390,23 @@ def 按角色组卡(本次):
         任务['独审'].update(适用审查项=审查项, 审查序号=正式输入['审查序号'], 正式审查包SHA256=正式输入['包SHA256'])
     for 卡 in 任务.values():
         卡['本次绑定'] = 本次['绑定']
+    if '课堂投放' in 本次:
+        for 角色, 卡 in 任务.items():
+            if 角色 != '冷读':
+                卡['课堂投放'] = 本次['课堂投放']
     return {角色: deepcopy(卡) for 角色, 卡 in 任务.items()}
 
 
 def handoffs(gate, draft_path, packet=None, *, cold_packet=None, packet_source=None, cold_source=None,
-             packet_number=None, output=None, role=None, identities=(), dispatch=False, prepared=False):
+             packet_number=None, output=None, role=None, identities=(), dispatch=False, prepared=False, first_read=None):
     """正常出包先组装角色卡，回执由进入下一环节的入口校验。"""
     本次 = 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_source, packet_number, prepared=prepared)
+    本次['课堂投放'] = delivery_scope(gate, 本次)
     任务 = 按角色组卡(deepcopy(本次))
     校验角色卡(gate, 任务, 本次)
-    if output is not None:
+    if dispatch and role == '独审':
+        任务[role] = 分段独审(gate, 本次, 任务, packet, identities, output, first_read)
+    elif output is not None:
         任务[role] = 写角色包(gate, 本次, 任务, output, packet, role, identities, dispatch, prepared)
     elif dispatch:
         任务[role] = 核验接收者(gate, 任务, 本次, packet, role, identities, prepared)
@@ -277,18 +442,18 @@ def 校验角色卡(gate, tasks, 本次):
     gate.need(isinstance(tasks, dict) and set(tasks) == set(允许), '派工角色与本稿的正式输入不一致')
     for 角色, 卡 in tasks.items():
         字段 = set(必填项) | {'本次绑定'}
-        标记 = {}
+        标记 = {'课堂投放': 本次['课堂投放']} if 角色 != '冷读' else {}
         if 角色 == '冷读':
             标记 = {'冷读包SHA256': 本次['冷读输入']['包SHA256'], '交付JSON': 本次['冷读首件']}
         elif 角色 == '独审':
-            标记 = {'适用审查项': 本次['审查项'], '审查序号': 本次['正式输入']['审查序号'],
-                  '正式审查包SHA256': 本次['正式输入']['包SHA256']}
+            标记.update(适用审查项=本次['审查项'], 审查序号=本次['正式输入']['审查序号'],
+                      正式审查包SHA256=本次['正式输入']['包SHA256'])
         elif 角色 == '主控' and 本次['冷读输入']:
-            标记 = {'冷读交前核对': 交前核对指令(本次['稿名'])}
+            标记['冷读交前核对'] = 交前核对指令(本次['稿名'])
         gate.need(isinstance(卡, dict) and set(卡) == 字段 | set(标记), 角色 + '派工有缺失或越权字段')
         gate.need(卡['责任人'] == 责任人[角色], 角色 + '派工责任人与角色不同')
         gate.need(卡['本次绑定'] == 本次['绑定'] and all(卡[键] == 值 for 键, 值 in 标记.items()),
-                  角色 + '派工绑定的草稿、规则版本、图文指纹或审查包不同')
+                  角色 + '派工绑定的草稿、规则版本、图文指纹、审查包或投放范围不同')
         gate.need(卡['可见输入'] == 允许[角色], 角色 + '派工的可见材料与本次授权范围或顺序不同')
         for 键 in ('目标', '执行动作', '权限边界', '交付物', '通过条件', '退回处理'):
             值 = 卡[键] if 键 == '执行动作' else [卡[键]]
@@ -300,6 +465,7 @@ def validate_handoffs(tasks, *, gate, draft_path, packet=None, cold_packet=None,
                       packet_source=None, cold_source=None, packet_number=None):
     """按当前实际材料核对每张派工卡的必填项、同版绑定和可见权限。"""
     本次 = 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_source, packet_number)
+    本次['课堂投放'] = delivery_scope(gate, 本次)
     校验角色卡(gate, tasks, 本次)
 
 
@@ -327,15 +493,19 @@ def 核对当前正式包(gate, 本次, packet):
     gate.need(packet == 当前包, '派工的正式包内容或权限与当前正常入口不同')
 
 
-def 登记独审派发(gate, 本次, packet, 卡):
+def 独审派发组(本次, packet):
+    return dict(稿件=本次['稿名'], 草稿SHA256=本次['绑定']['草稿哈希'],
+                规则版本=本次['绑定']['版本'], 补审依据=packet.get('补审依据'))
+
+
+def 登记独审派发(gate, 本次, packet, 卡, *, locked=False):
     """共用首次审单的仓外留痕和检出锁，另一卷在发出之前已能读到本组保留。"""
-    组 = dict(稿件=本次['稿名'], 草稿SHA256=本次['绑定']['草稿哈希'],
-             规则版本=本次['绑定']['版本'], 补审依据=packet.get('补审依据'))
+    组 = 独审派发组(本次, packet)
     组号 = gate.evidence.digest(组)
     序号 = 卡['审查序号']
     别名 = {gate.cold.name_key(值) for 值 in 卡['接收者'].values()}
     保留 = []
-    with gate.evidence.checkout_lock(gate.ROOT):
+    with nullcontext() if locked else gate.evidence.checkout_lock(gate.ROOT):
         gate.need(本次['路径'].read_bytes() == 本次['原稿'].encode('utf-8')
                   and gate.rules_version() == 本次['绑定']['版本'], '登记派发前稿件或规则版本已变')
         已审者 = 正式审者别名(gate, 本次['路径'], 组['草稿SHA256'], '独审', 组['补审依据'], 序号)
@@ -378,6 +548,10 @@ def 登记冷读派发(gate, 本次, 卡):
     with gate.evidence.checkout_lock(gate.ROOT):
         gate.need(稿.read_bytes() == 本次['原稿'].encode('utf-8') and gate.rules_version() == 本次['绑定']['版本'],
                   '登记冷读派发前稿件或规则版本已变')
+        独审组 = gate.evidence.digest(独审派发组(本次, {}))
+        for 名 in set(登记['接收者'].values()):
+            索引 = 稿.with_name(f'.教师派发-{独审组}-{gate.sha_text(名)}.json')
+            gate.need(gate.review_event(索引, 'assigned') is None, '冷读接收者已登记本稿正式独审')
         已登记 = 冷读派发登记(gate, 稿, 包)
         gate.need(已登记 is None or 已登记 == 登记, '本稿本轮已派给其他冷读身份或绑定其他学生材料')
         if 已登记 is None:
@@ -393,16 +567,24 @@ def 登记角色派发(gate, 本次, packet, role, 卡):
 
 
 def 核验派发(gate, draft_path, tasks, *, packet=None, cold_packet=None, packet_source=None,
-           cold_source=None, packet_number=None, role, identities=()):
-    """仅返回当前接收者的卡；需冷读的稿先核本版冷读首件，再开放独审派发。"""
+           cold_source=None, packet_number=None, role, identities=(), output=None, first_read=None):
+    """仅返回当前接收者和阶段的材料。"""
     本次 = 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_source, packet_number)
+    本次['课堂投放'] = delivery_scope(gate, 本次)
     校验角色卡(gate, tasks, 本次)
+    if role == '独审':
+        return 分段独审(gate, 本次, tasks, packet, identities, output, first_read)
     卡 = 核验接收者(gate, tasks, 本次, packet, role, identities)
     登记角色派发(gate, 本次, packet, role, 卡)
     return 卡
 
 
-def 核验接收者(gate, tasks, 本次, packet, role, identities, prepared=False):
+def 分段独审(gate, 本次, tasks, packet, identities, output, first_read):
+    模块 = gate.load_module('发送闸门/独审派工.py', 'gate831_blind_review')
+    return 模块.dispatch(gate, 本次, tasks, packet, identities, output, first_read)
+
+
+def 核验接收者(gate, tasks, 本次, packet, role, identities, prepared=False, *, 首读=False):
     gate.need(role in tasks, '此稿无该角色的派工材料')
     卡 = deepcopy(tasks[role])
     if role not in ('冷读', '独审'):
@@ -430,7 +612,7 @@ def 核验接收者(gate, tasks, 本次, packet, role, identities, prepared=Fals
             gate.need(isinstance(回执, dict), '冷读回执须为对象：' + 文件.name)
             gate.need(回执.get('草稿SHA256') != 稿哈希 or gate.cold.round_key(回执) != gate.cold.round_key(当前冷读包),
                       '本稿当前轮已有首次冷读回执，请按原件判定或改稿后换人重读')
-    if role == '独审' and 本次['冷读输入']:
+    if role == '独审' and 本次['冷读输入'] and not 首读:
         冷读证据 = {}
         问题 = gate.cold_read_check(路径, 本次['原稿'], 本次['正文'], 稿头, [], capture=冷读证据)
         gate.need(not 问题 and '冷读证据' in 冷读证据, '独审派发前须通过本轮冷读：' + '、'.join(问题))
@@ -580,21 +762,26 @@ def 包内材料(gate, 本次, 卡, packet, role):
 
 
 def 导出角色包(gate, draft_path, tasks, output, *, packet=None, cold_packet=None,
-              packet_source=None, cold_source=None, packet_number=None, role, identities=(), dispatch=False):
+              packet_source=None, cold_source=None, packet_number=None, role, identities=(), dispatch=False,
+              first_read=None):
     """在仓外独占落盘一个角色的卡、正本和附件。已有输出原样保留。"""
     本次 = 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_source, packet_number)
+    本次['课堂投放'] = delivery_scope(gate, 本次)
     校验角色卡(gate, tasks, 本次)
+    if role == '独审' and dispatch:
+        return 分段独审(gate, 本次, tasks, packet, identities, output, first_read)
     return 写角色包(gate, 本次, tasks, output, packet, role, identities, dispatch, prepared=False)
 
 
 def 写角色包(gate, 本次, tasks, output, packet, role, identities, dispatch, prepared):
+    gate.need(role != '独审', '本人独审材料须从主控指令分阶段派发')
     目标 = Path(output).resolve()
     gate.need(目标.suffix.lower() == '.zip' and not 目标.is_relative_to(gate.ROOT)
               and not 目标.is_relative_to(gate.review_ledger_path()), '角色包须输出为仓外的新 ZIP')
     gate.need(not 目标.exists() and not Path(output).is_symlink(), '角色包输出已存在：' + str(目标))
     gate.need(role in tasks, '此稿无该角色的派工材料')
     卡 = 核验接收者(gate, tasks, 本次, packet, role, identities, prepared) if dispatch else deepcopy(tasks[role])
-    if not prepared and packet is not None and (role == '主控' or role == '独审' and not dispatch):
+    if not prepared and packet is not None and role == '主控':
         核对当前正式包(gate, 本次, packet)
     内容 = 包内材料(gate, 本次, 卡, packet, role)
     gate.need(本次['路径'].read_bytes() == 本次['原稿'].encode('utf-8') and gate.rules_version() == 本次['绑定']['版本'],
