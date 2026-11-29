@@ -42,6 +42,9 @@ PRE_T6_CHECK = ('0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8
 # 沿用已上线的上一版核验原件。旧成功运行继续承接，当前回执重新检查实际入库下界。
 PRE_DELIVERY_CLOCK_CHECK = ('0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
                             'd304d10f66e046181d886783a397f7a5310b92d182fe96049140db14b253ff61')
+# 7446d89 在施工分支经 GitHub 成功核验，供分路核验更新后的历史承接。
+PRE_COLD_ROUTE_CHECK = ('0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
+                        'c1d2fbbbe02b4634c729da92f7fdefbeb97062dd08242dcb7b4600f04db81d8f')
 OID = re.compile(r'[0-9a-f]{40}')
 ZERO = '0' * 40
 SESSIONS = '发送闸门/会话/'
@@ -329,7 +332,8 @@ def previous_result(root, repo, rev, ref, before, current_id, current_number, cu
             require(ancestor(root, oid, boundary), '当前分支移除了前次成功核验的 Git 历史')
             files = [show(root, oid, name) for name in (WORKFLOW, VERIFIER)]
             fingerprint = tuple(sha(data) if data is not None else None for data in files)
-            require(fingerprint in (LEGACY_CHECK, PRE_T6_CHECK, PRE_DELIVERY_CLOCK_CHECK, current), '前次 GitHub 核验程序或工作流版本无法确认')
+            require(fingerprint in (LEGACY_CHECK, PRE_T6_CHECK, PRE_DELIVERY_CLOCK_CHECK, PRE_COLD_ROUTE_CHECK, current),
+                    '前次 GitHub 核验程序或工作流版本无法确认')
             legacy = fingerprint == LEGACY_CHECK
             require(not legacy or attempt == 1, '旧核验结果无法绑定重试尝试')
             last = prior_artifact(repo, completed, legacy)

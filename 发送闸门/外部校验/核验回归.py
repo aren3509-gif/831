@@ -28,6 +28,7 @@ QUOTES = ['第一句确定性测试。', '第二句确定性测试。', '第三�
 REPO, BRANCH = 'fixture/831', 'candidate/verify'
 REF = 'refs/heads/' + BRANCH
 PUBLISHED = 'c282103fad9673d5ff29f99681dc77cad24c9d45'
+BEFORE_COLD_ROUTE = '7446d892b5e3f72f334fee0d85eb0fd6b7ca0a0f'
 
 
 class GitHubReply(io.BytesIO):
@@ -433,6 +434,28 @@ class Verification(unittest.TestCase):
                  patch.object(verifier, 'github_response', side_effect=response):
                 status = verifier.main()
             return status, json.loads((output / '最新.json').read_bytes()), requested
+
+    def test_actions_carry_forward_published_delivery_trigger_verifier(self):
+        historical = {}
+        for name in (verifier.WORKFLOW, verifier.VERIFIER):
+            historical[name] = verifier.git(ROOT, 'show', f'{BEFORE_COLD_ROUTE}:{name}', binary=True)
+            self.store(name, historical[name])
+        prior = self.tree(self.base)
+        target = self.action_tree(prior, '冷读分路更新')
+        first, current = self.action_run(1, prior), self.action_run(2, target)
+        artifact = dict(目标提交=prior, 运行='101', 核验运行尝试=1, 核验分支=REF, 通过=True, 问题=[],
+                        历史边已核=True, 日志头=None, 日志推送时间={}, 已承接成功运行=[],
+                        日志活动前像={'活动锚': None, '首推边': {}})
+        status, result, requested = self.action(current, prior, ([first],), archives={(101, 1): artifact})
+        self.assertEqual((status, result['通过'], result['已承接成功运行'], requested), (0, True, [[101, 1]], [(101, 1)]))
+
+        self.store(verifier.VERIFIER, historical[verifier.VERIFIER] + b'\n# unknown version\n')
+        modified = self.tree(self.base)
+        target = self.action_tree(modified, '未确认前版')
+        current, first = self.action_run(2, target), self.action_run(1, modified)
+        status, result, requested = self.action(current, modified, ([first],))
+        self.assertEqual((status, requested), (1, []))
+        self.assertIn('前次 GitHub 核验程序或工作流版本无法确认', str(result['问题']))
 
     def test_actions_cli_carries_forward_verified_independent_log(self):
         empty = self.action_tree(self.base, 'empty')
