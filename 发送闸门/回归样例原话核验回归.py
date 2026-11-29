@@ -16,6 +16,7 @@ SPEC = importlib.util.spec_from_file_location('gate_r6', ROOT / '发送闸门.py
 gate = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gate)
 REAL_DAILY_ANALYSIS = gate.daily_analysis_issues
+REAL_BODY_CHECKS = gate.body_checks
 OPENING_PATTERNS = gate.load_json(ROOT / '发送闸门/规则.json')['开课口令']
 
 SAMPLES = '发送闸门/追加/回归样例.json'
@@ -219,6 +220,59 @@ class RegressionOriginTests(unittest.TestCase):
             results = {sid: (got, ok) for sid, _, got, ok in gate.regression_results()}
             self.assertEqual(results[positive['id']], ('无问题', True))
             self.assertEqual(results[negative['id']], ('F20', True))
+
+    def test_f22_regression_uses_verified_admission_and_course_day(self):
+        actual_rules = gate.load_json(ROOT / '发送闸门/规则.json')
+        self.put_json(gate.FIGURES, {'items': []})
+        self.put_json('发送闸门/追加/审查项细化.json', {'items': [
+            {'id': QUESTION, 'q': '合成审题', 'types': ['答疑']},
+        ]})
+        located = self.location(SESSION_SOURCE, PROGRESS_FIELD, ADDED, ADDED_SPAN, self.save_student_progress())
+
+        def sample(serial, check, sentence=1, **scope):
+            recipe = dict(构造='整段组合-v1', 类型='答疑', 序号=serial, 正文=[sentence], 检验=check)
+            return dict(gate.generated_payload(recipe, {}), 合成依据=recipe, **scope)
+
+        def requirement(rid, day, required, prior):
+            return dict(id=rid, 天=day, 起始编号=2, 必含=[required], 类型=['答疑'], 登记端='GPT',
+                        宿主登记号=rid, 前缀SHA256=gate.evidence.digest(prior))
+
+        before = sample(701, {'通过': True})
+        self.use(before)
+        self.snapshot()
+        reqs = [requirement('REQ-同日', 1, '横轴', [])]
+        self.put_json('发送闸门/追加/课中新要求.json', {'items': reqs})
+        failed_same_day = sample(702, {'机械': 'F22'})
+        self.use(before, failed_same_day)
+        self.snapshot()
+        reqs.append(requirement('REQ-次日', 2, '次日要求', reqs))
+        self.put_json('发送闸门/追加/课中新要求.json', {'items': reqs})
+        day_two = sample(703, {'机械': 'F22'}, sentence=2, 日=2, 来源=located, 审查落点=QUESTION)
+        day_one = sample(704, {'通过': True}, sentence=2, 日=1, 来源=self.original(NEW_SPAN), 审查落点=QUESTION)
+        unlabeled = sample(705, {'机械': 'F22'}, sentence=2)
+        wrongly_expected_to_pass = sample(706, {'通过': True}, sentence=2)
+        self.use(before, failed_same_day, day_two, day_one, unlabeled, wrongly_expected_to_pass)
+
+        def read_event(side, operation, payload):
+            self.assertEqual((side, operation), ('GPT', 'read-requirement-event'))
+            return dict(readOnly=True, eventId=payload['eventId'], boundPayloadSHA256=gate.evidence.digest(payload['event']))
+
+        # 只隔离无关的渲染和经济学，断言走实际 F22 及核回要求前缀。
+        with (patch.object(gate, 'native_ok', side_effect=read_event),
+              patch.object(gate, 'rules', return_value=actual_rules),
+              patch.object(gate, 'economics_local', return_value={'失败': []}),
+              patch.object(gate, 'check_width', return_value=([], {})),
+              patch.object(gate, 'body_checks', side_effect=REAL_BODY_CHECKS)):
+            for saved in (False, True):
+                if saved:
+                    self.snapshot()
+                results = {sid: (got, ok) for sid, _, got, ok in gate.regression_results()}
+                self.assertEqual(results[before['id']], ('无问题', True))
+                self.assertEqual(results[day_one['id']], ('无问题', True))
+                for row in (failed_same_day, day_two, unlabeled):
+                    self.assertEqual(results[row['id']], ('F22', True))
+                failure = f'第{len(self.legacy) + 6}条'
+                self.assertEqual(results[failure], ('F22', False))
 
     def test_cli_reconstruction_with_independent_incident_location(self):
         output = io.StringIO()

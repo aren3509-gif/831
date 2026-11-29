@@ -649,9 +649,10 @@ class Service:
         if not self.layout_gate:
             need(expected is None, '旧受控收件没有可核的共用排版')
             return None
-        _, events = self.ledger.read(remember=False)
-        previous = next((row for row in reversed(events)
-                         if row.get('kind') == 'release' and row['key'] != request['key']), None)
+        head, events = self.ledger.read(remember=False)
+        current = next((i for i, event in enumerate(events) if event['key'] == request['key']), len(events))
+        previous_index = next((i for i in reversed(range(current)) if events[i].get('kind') == 'release'), None)
+        previous = events[previous_index] if previous_index is not None else None
         if previous is None or not self.layout_gate.images(previous['body']):
             need(expected is None, '请求的上一条图片与实际放行不同')
             return None
@@ -659,6 +660,14 @@ class Service:
              and expected.get('eventSHA256') == sha(encoded(previous))
              and expected.get('payloadSHA256') == previous['record']['投递SHA256'],
              '有图的上一条缺准确的本次实际读回要求')
+        record = previous['record']
+        side = record.get('端')
+        if side is not None and side != self.side:
+            need(side in ('GPT', 'Claude'), '有图的上一条缺原授课端')
+            commit = git(self.ledger.root, 'rev-parse', f'{head}~{len(events) - previous_index - 1}')
+            continuation = sha(encoded(record['小结继续凭据'])) if '小结继续凭据' in record else None
+            identity = release_identity(previous, commit, side, continuation)
+            return self.cross_end_figures(previous, identity, expected)
         key = previous['key']
         with closing(connection(self.db, True)) as con:
             row = con.execute('SELECT identity,wire,receipt FROM delivery WHERE key=?', (key,)).fetchone()
@@ -671,6 +680,41 @@ class Service:
              and receipt.get('displayedAttachments') == wire['attachments'], '上一条收件字节或原回执不相符')
         self.readback_previous_figures(key, wire['attachments'])
         return dict(identity=expected, readOnly=True, displayedAttachments=wire['attachments'])
+
+    def cross_end_figures(self, event, identity, expected):
+        reservation = identity['reservation']
+        need(isinstance(reservation, str) and reservation, '上一条缺原预约身份')
+        local = re.fullmatch(r'local-res-[0-9a-f]{64}', reservation) is not None
+        operation = 'read-local-release-figures' if local else 'lookup-release'
+        reply = self.e.host_request(identity['side'], operation, identity)
+        need(reply.get('verified') is True and reply.get('readOnly') is True,
+             '原端未提供只读收件查询结果')
+        need(reply.get('status') == 'delivered',
+             '有图的上一条在原端尚未核实送达，保留原编号等待查回')
+        receipt = reply.get('receipt')
+        need(reply.get('identity') == identity and isinstance(receipt, dict)
+             and receipt.get('messageId') == expected.get('messageId'),
+             '上一条跨端收件与原投递身份或消息号不符')
+        if local:
+            need(receipt.get('hostKind') == 'local-teacher-host' and receipt.get('scope') == 'local-checkout'
+                 and receipt['messageId'] == 'local-receiver-' + identity['key'],
+                 '跨端本机收件回执的原来源或原消息号不符')
+        attachments = receipt.get('displayedAttachments')
+        need(isinstance(attachments, list) and attachments, '上一条原端回执没有实际显示的附件')
+        record = event['record']
+        wire = dict(text=event['body'] + release_footer(record['day'], record['M']), attachments=attachments)
+        need(sha(encoded(wire)) == identity['payloadSHA256'], '原端读回的正文或有序附件与原信封不符')
+        verify_received_presentation(identity['key'], receipt, identity['payloadSHA256'], attachments)
+        return dict(identity=expected, readOnly=True, displayedAttachments=attachments)
+
+    def read_local_release_figures(self, identity):
+        need(identity.get('side') == self.side, '只读图片查询须发往原收件端')
+        result = self.lookup(identity)
+        if result.get('status') == 'delivered':
+            attachments = result['receipt'].get('displayedAttachments')
+            need(isinstance(attachments, list) and attachments, '原收件没有可读回的图片')
+            self.readback_previous_figures(identity['key'], attachments)
+        return result
 
     def readback_previous_figures(self, key, attachments):
         from playwright.sync_api import sync_playwright
@@ -993,12 +1037,14 @@ class Service:
                              bool(p.get('reading')), formal_root=self.root, ledger=self.ledger)
         elif op in ('read-local-message', 'record-local-intent'):
             result = self.provider_call(op, p)
-        elif op in ('reserve-local-release', 'deliver-local-release', 'lookup-local-release'):
+        elif op in ('reserve-local-release', 'deliver-local-release', 'lookup-local-release', 'read-local-release-figures'):
             need(re.fullmatch(r'release:[1-9][0-9]*:[1-9][0-9]*', p.get('key','')), '本地投递编号无效')
             if op == 'reserve-local-release':
                 result = self.reserve(p)
             elif op == 'deliver-local-release':
                 result = self.deliver(p)
+            elif op == 'read-local-release-figures':
+                result = self.read_local_release_figures(p)
             else:
                 result = self.lookup(p)
         else:
@@ -1094,6 +1140,36 @@ class Service:
         return path
 
 
+class BoundedLocalReceiver(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
+    """在预约等待原端时仍能接只读图查询，其他操作继续逐条执行。"""
+
+    daemon_threads = True
+    block_on_close = False
+    request_queue_size = 8
+
+    def __init__(self, *args, **kwargs):
+        self.connections = threading.BoundedSemaphore(self.request_queue_size)
+        self.operations = threading.Lock()
+        self.figure_queries = threading.Lock()
+        super().__init__(*args, **kwargs)
+
+    def process_request(self, request, client_address):
+        if not self.connections.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self.connections.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.connections.release()
+
+
 def serve(run,checkout,bare,a):
     from contextlib import ExitStack
     from tempfile import TemporaryDirectory
@@ -1124,13 +1200,20 @@ def serve(run,checkout,bare,a):
              '隔离收件端点目录须由本次演练独占')
     path=folder/(side+'.sock')
     need(not os.path.lexists(path),'仍有同端地址，先核实既往收件进程')
-    receiver=Service(run,checkout,bare,side,p,a.输入进程,formal=a.command=="服务-正式")
+    formal = a.command == '服务-正式'
+    receiver=Service(run,checkout,bare,side,p,a.输入进程,formal=formal)
     audit=run/'收件操作.jsonl'
+    audit_lock = threading.Lock()
     class Request(socketserver.StreamRequestHandler):
         def handle(self):
             if not same_user(self.request):
                 return
-            line=self.rfile.readline(2**20)
+            if formal:
+                self.request.settimeout(5)
+            try:
+                line=self.rfile.readline(2**20)
+            except TimeoutError:
+                return
             if not line:
                 return
             q=json.loads(line)
@@ -1138,7 +1221,15 @@ def serve(run,checkout,bare,a):
             try:
                 need(q.get('version')==1 and q.get('side')==side and isinstance(q.get('payload'),dict),'收件端输入版本、端别或结构不符')
                 need(isinstance(q.get('nonce'),str) and q['nonce'], '收件请求缺随机数')
-                result=(receiver.handle_local if a.command=='服务-正式' else receiver.handle)(operation,q['payload'])
+                if formal:
+                    lane = self.server.figure_queries if operation == 'read-local-release-figures' else self.server.operations
+                    need(lane.acquire(blocking=False), '本端同类收件事务正在处理，请重试原请求')
+                    try:
+                        result = receiver.handle_local(operation, q['payload'])
+                    finally:
+                        lane.release()
+                else:
+                    result = receiver.handle(operation, q['payload'])
                 ok=True
             except (ValueError,OSError,KeyError,TypeError,ImportError,sqlite3.Error,receiver.e.EvidenceError) as exc:
                 ok=False
@@ -1147,10 +1238,10 @@ def serve(run,checkout,bare,a):
             if ok and result.get('verified') is True and operation in ('preflight-open','verify-user-requirement','register-requirement-event'):
                 entry.update(payloadSHA256=sha(encoded(q['payload'])),
                              sourceId=result.get('eventId' if operation=='register-requirement-event' else 'userMessageId'))
-            if a.command == '服务-正式':
+            if formal:
                 entry.update(hostKind='local-teacher-host', scope='local-checkout', requestSHA256=sha(encoded(q)),
                              resultSHA256=sha(encoded(result)))
-            with audit.open('ab') as f:
+            with audit_lock, audit.open('ab') as f:
                 f.write(encoded(entry)+b'\n')
                 f.flush()
                 os.fsync(f.fileno())
@@ -1186,7 +1277,8 @@ def serve(run,checkout,bare,a):
             fd=os.open(socket_stage,os.O_DIRECTORY|os.O_NOFOLLOW)
             resources.callback(os.close,fd)
             address=f'/proc/self/fd/{fd}/{path.name}'
-            server=resources.enter_context(socketserver.UnixStreamServer(address,Request,bind_and_activate=False))
+            listener = BoundedLocalReceiver if formal else socketserver.UnixStreamServer
+            server=resources.enter_context(listener(address,Request,bind_and_activate=False))
             bound=config_file=None
             try:
                 server.server_bind()

@@ -2003,7 +2003,7 @@ def feedback_structure_problems(body, typ):
     return []
 
 
-def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False, originals=(), width_cache=None, first_block=True, stage='', source='', closing_instructions='', draft_header=None):
+def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False, originals=(), width_cache=None, first_block=True, stage='', source='', closing_instructions='', draft_header=None, *, requirement_events=None):
     """全部程序检查（F01—F20、F22）。返回 (问题, 须审份数下限调整, 实测宽度记录)。"""
     local=economics_local(body,typ,stage or (m or {}).get('stageId',''),source)
     hits = [hit('F26',x) for x in local['失败']]
@@ -2018,7 +2018,8 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
         prompt, _, _, question = project_source(source.split(HANDOFF_JOIN)[1],reg,day)
         q_figures = question_figures(question)
         separate, _, _ = body_checks(prompt,'接手题',day,R,reg,question,answering=answering,
-                                     stage=question['stageId'],source=source.split(HANDOFF_JOIN)[1])
+                                     stage=question['stageId'],source=source.split(HANDOFF_JOIN)[1],
+                                     requirement_events=requirement_events)
         hits += separate
         figs = {**figs, **q_figures}
     hits += check_images(body, figs, typ)
@@ -2039,7 +2040,7 @@ def body_checks(body, typ, day, R, reg, m=None, answer_text='', answering=False,
     elif answering and typ not in ('读题核对', '核答反馈', '纯判定', '核答材料', '答疑', '收口', '接手报告'):
         if typ not in ('净题', '接手题'):
             hits.append(hit('F19', '学生作答期间只许发事务、读题核对、答疑或交卷后的核答'))
-    for r in active_requirements(typ=typ):
+    for r in active_requirements(requirement_events, typ=typ):
         for pat in r.get('禁用', []):
             if re.search(pat, body):
                 hits.append(hit('F22', '课中新要求禁用：' + r['原话'][:20]))
@@ -6929,8 +6930,8 @@ def regression_quote_context(head, rows, originals, baseline_words):
     return words, source_rows
 
 
-def checked_regression_samples(candidate=None):
-    """新例按首次纳入的同批全部定位与当时保存的课堂核验。"""
+def regression_suite(candidate=None):
+    """核原件和合成出处，并保留首次纳入的规则时点供执行使用。"""
     name = '发送闸门/追加/回归样例.json'
     try:
         head = git('rev-parse', 'HEAD').strip()
@@ -6967,49 +6968,58 @@ def checked_regression_samples(candidate=None):
             except (GateError, evidence.EvidenceError, OSError, ValueError, TypeError, KeyError, AttributeError):
                 raise GateError('同次保存的学生原事件无法核回') from None
         for index in range(start, end):
-            contexts[index] = words, locations[index - len(history)], commit
+            contexts[index] = words, locations[index - len(history)], commit, pending
     checked = []
     from functools import cache
     installation = cache(checked_installation)
     seen_ids = {row['id'] for row in history}
     admitted = {}
     for index, sample in enumerate(suite):
-        old = index < len(history)
         if index + 1 in REGRESSION_RETAINED_QUOTES:
             # 固定基线已逐项验过相同位置和内容。旧项只保历史，不进排版、审查或规则判断。
             continue
+        old = index < len(history)
+        if old:
+            words, revision = baseline_words, REGRESSION_BASE
+            located = False
+        else:
+            words, located, commit, pending = contexts[index]
+            revision = None if pending else commit
+        rule_scope = revision, sample.get('日') if located else None
         number = index + 1
-        if any(words in value for value in regression_strings(sample)
-               for words in (baseline_words if old else contexts[index][0])):
-            checked.append((number, sample, None, '含已核实的学生原话或定位片段'))
+        if any(word in value for value in regression_strings(sample) for word in words):
+            checked.append((number, sample, None, '含已核实的学生原话或定位片段', rule_scope))
             continue
         if (not isinstance(sample, dict)
                 or any(not isinstance(sample.get(key), str) or not sample[key].strip()
                        for key in ('id', '期望', '草稿'))):
-            checked.append((number, sample, None, '缺有效回归编号、期望或草稿'))
+            checked.append((number, sample, None, '缺有效回归编号、期望或草稿', rule_scope))
             continue
         try:
             header, body = parse_draft(sample['草稿'])
         except GateError:
-            checked.append((number, sample, None, '教师头或正文结构无效'))
+            checked.append((number, sample, None, '教师头或正文结构无效', rule_scope))
             continue
         problem = ''
         if not old:
             source = sample.get('来源')
-            located = contexts[index][1]
             image_ok = (isinstance(source, dict) and source.keys() == REGRESSION_IMAGE_KEYS
                         and sample_source_matches(source, body, header.get('学生原答文字', '')))
             if ('来源' in sample or '日' in sample) and not (located or image_ok):
                 problem = '课堂原件的提交、位置或指纹无法核回'
-            elif not regression_is_generated(sample, admitted, contexts[index][2], installation):
+            elif not regression_is_generated(sample, admitted, commit, installation):
                 problem = '新增回归缺覆盖整条样例的独立合成依据，暂不执行'
             elif sample['id'] in seen_ids:
                 problem = '新增回归编号重复'
             if not problem:
                 admitted[sample['id']] = sample
             seen_ids.add(sample['id'])
-        checked.append((number, sample, (header, body), problem))
+        checked.append((number, sample, (header, body), problem, rule_scope))
     return checked
+
+
+def checked_regression_samples(candidate=None):
+    return [row[:4] for row in regression_suite(candidate)]
 
 
 def cold_round_regression(sample):
@@ -7299,15 +7309,28 @@ def regression_results():
     R = rules()
     reg = registry()
     res = []
-    suite = checked_regression_samples()
+    suite = regression_suite()
     refinements = {q['id']: q for q in load_json(ADD / '审查项细化.json', default={'items': []})['items']}
-    premeasure(draft[1] for _, _, draft, problem in suite if not problem)
+    premeasure(draft[1] for _, _, draft, problem, _ in suite if not problem)
+    requirements = append_requirements()
+    requirement_snapshots = {None: requirements}
+
+    def requirements_at(revision, day):
+        # 合成样例没有真实发送编号；保存项只取首次纳入时已保存的要求，待保存项取当前已核要求。
+        if revision not in requirement_snapshots:
+            raw = revision_blob(revision, rel(ADD / '课中新要求.json'))
+            saved = json.loads(raw.decode('utf-8-sig'))['items'] if raw is not None else []
+            need(isinstance(saved, list) and saved == requirements[:len(saved)], '回归样例的原要求前缀无法核回')
+            requirement_snapshots[revision] = saved
+        events = requirement_snapshots[revision]
+        # 课日只从已核出的课堂原件落点得知。合成教师头的“天”仅用于正文样例构造。
+        return events if day is None else [event for event in events if event['天'] <= day]
 
     def record(number, sample, got, ok):
         identity = (sample['id'], sample['期望']) if ok else ('第%d条' % number, '可执行合成回归')
         res.append((*identity, got, ok))
 
-    for number, s, draft, problem in suite:
+    for number, s, draft, problem, rule_scope in suite:
         if problem:
             record(number, s, problem, False)
             continue
@@ -7346,9 +7369,11 @@ def regression_results():
             continue
         try:
             originals = set(s.get('原题句', []))
-            hits, extra, _ = body_checks(body, typ, int(h.get('天', '1')), R, reg, None, h.get('学生原答文字', ''),
+            day = int(h.get('天', '1'))
+            events = requirements_at(*rule_scope)
+            hits, extra, _ = body_checks(body, typ, day, R, reg, None, h.get('学生原答文字', ''),
                                          h.get('作答期间') == '是', {canon(x) for x in originals}, s.get('宽度缓存'),
-                                         stage=h.get('阶段', ''), source=h.get('来源', ''))
+                                         stage=h.get('阶段', ''), source=h.get('来源', ''), requirement_events=events)
             if typ == '净题' and exp == '须审两份':
                 ok = extra == 2
             elif exp == '过':

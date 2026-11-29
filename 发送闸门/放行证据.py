@@ -14,7 +14,8 @@ import tempfile
 
 BRANCH = 'refs/heads/发送闸门放行日志'
 LOCAL_OPERATIONS = frozenset({'local-availability', 'record-local-message', 'read-local-message', 'record-local-intent',
-                              'reserve-local-release', 'deliver-local-release', 'lookup-local-release'})
+                              'reserve-local-release', 'deliver-local-release', 'lookup-local-release',
+                              'read-local-release-figures'})
 
 
 class EvidenceError(RuntimeError):
