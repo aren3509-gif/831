@@ -33,7 +33,9 @@ def now():
 
 CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
 RELEASE_SEPARATOR = '\n\n'
-RELEASE_NUMBER_LINE = re.compile(r'✅ 第[^\r\n]*|[^ \t\r\n]*[ \t]*第[0-9]+天·第[0-9]+条')
+RELEASE_NUMBER = r'第[0-9]+天·第[0-9]+条'
+RELEASE_NUMBER_LINE = re.compile(rf'✅ 第[^\r\n]*|[^ \t\r\n]*[ \t]*{RELEASE_NUMBER}')
+COMPLETE_RELEASE_NUMBER_LINE = re.compile(rf'(?:[^ \t\r\n][\ufe0e\ufe0f]?[ \t]+)?[ \t]*{RELEASE_NUMBER}')
 
 
 def release_footer(day, number):
@@ -269,16 +271,40 @@ def text_position(text, offset):
     return f'第{line}行第{column}字符'
 
 
-def release_separator_position(text, original_body=None):
-    """原正文完好时以正文终点定界，否则找末尾分隔及可识别的编号行。"""
-    if original_body is not None and text.startswith(original_body):
-        rest = text[len(original_body):]
-        if rest.startswith(('\n', '\r')) and RELEASE_NUMBER_LINE.fullmatch(rest.lstrip('\r\n')):
-            return len(original_body)
-    offset = text.rfind(RELEASE_SEPARATOR)
-    if offset < 0 or not RELEASE_NUMBER_LINE.fullmatch(text[offset + len(RELEASE_SEPARATOR):]):
-        return None
-    return offset
+def line_break_boundaries(text, end):
+    """从末端往前，每计入一处换行就保留一个原始字符位置。"""
+    boundaries = [end]
+    while end and text[end - 1] in '\r\n':
+        end -= 1
+        if text[end] == '\n' and end and text[end - 1] == '\r':
+            end -= 1
+        boundaries.append(end)
+    return boundaries
+
+
+def terminal_number_boundaries(text, body=None):
+    start = max(text.rfind('\n'), text.rfind('\r')) + 1
+    if not start:
+        return []
+    boundaries = line_break_boundaries(text, start)
+    line = text[start:]
+    known_body = body is not None and len(body) in boundaries[1:] and text.startswith(body)
+    if COMPLETE_RELEASE_NUMBER_LINE.fullmatch(line):
+        return boundaries
+    if (len(boundaries) > 2 or known_body) and RELEASE_NUMBER_LINE.fullmatch(line):
+        return boundaries
+    return []
+
+
+def body_difference_problem(key, body, text, boundary, *, certain_boundary):
+    common_body = text[:boundary]
+    if common_body == body:
+        return []
+    offset = first_difference(body, common_body)
+    if not certain_boundary and offset == boundary:
+        return []
+    return [f'受控收件正文与独立原放行不同：{key}'
+            f'（首个差异在{text_position(text, offset)}）']
 
 
 def received_text_problems(key, body, text):
@@ -291,25 +317,49 @@ def received_text_problems(key, body, text):
     if text == body:
         return [f'受控收件缺正文末尾放行编号：{key}（从{text_position(text, len(text))}起缺失）']
 
-    boundary = release_separator_position(text, body)
-    literal = release_separator_position(body)
-    # 原稿自身的最后一段也可能形似尾标。收到的候选仍落在正文范围内，
-    # 又无法在候选前找到原稿的这段文字时，保留归属不确定。
-    if literal is not None and boundary is not None and boundary < len(body):
-        if boundary <= literal or not text[:boundary].endswith(body[literal:]):
-            boundary = None
-    if boundary is None:
+    boundaries = terminal_number_boundaries(text, body)
+    if not boundaries:
         position = text_position(text, first_difference(expected_text, text))
         return [f'受控收件正文无法单独核对，末尾放行编号边界不清：{key}'
                 f'（实收全文首个差异在{position}；从此处至末尾的正文、编号归属待核）']
 
-    problems = []
-    received_body, received_footer = text[:boundary], text[boundary:]
-    if received_body != body:
-        offset = first_difference(body, received_body)
-        problems.append(f'受控收件正文与独立原放行不同：{key}（首个差异在{text_position(received_body, offset)}）')
-    if received_footer != footer:
-        offset = boundary + first_difference(footer, received_footer)
+    source_breaks = len(line_break_boundaries(body, len(body))) - 1
+    received_breaks = len(boundaries) - 1
+    expected_separator = len(RELEASE_SEPARATOR)
+    # 候选只移动编号行前的换行。用总增删最少的全部分法保留相同成本的归属。
+    # 对分隔中的 k 个换行，成本为 |实收换行-原正文换行-k| + |k-原分隔换行|。
+    balance = received_breaks - source_breaks
+    fewest = max(1, min(expected_separator, balance))
+    most = min(received_breaks, max(expected_separator, balance))
+    left, right = boundaries[most], boundaries[fewest]
+    number_start = boundaries[0]
+
+    # 末行也可能只是原正文中的类尾标。只对所有分法都包含的正文作确定诊断。
+    literal = terminal_number_boundaries(body.rstrip('\r\n'))
+    if literal and right < len(body) and not text[:right].rstrip('\r\n').endswith(body[literal[-1]:].rstrip('\r\n')):
+        problems = body_difference_problem(key, body, text, left, certain_boundary=False)
+        position = text_position(text, first_difference(expected_text, text))
+        problems.append(f'受控收件末尾放行编号边界不清：{key}（实收全文首个差异在{position}；'
+                        f'从{text_position(text, left)}至末尾的正文、编号归属待核）')
+        return problems
+
+    problems = body_difference_problem(key, body, text, left, certain_boundary=left == right)
+    if left != right:
+        latest_body = text_position(text, right)
+        missing_body_breaks = source_breaks - (received_breaks - fewest)
+        if missing_body_breaks > 0:
+            problems.append(f'受控收件正文末尾至少缺{missing_body_breaks}个换行：{key}（最晚正文边界为{latest_body}）')
+        problems.append(f'受控收件编号前换行归属待核：{key}（从{text_position(text, left)}起至'
+                        f'{latest_body}前的换行可属于正文或分隔）')
+
+    number, received_number = footer[expected_separator:], text[number_start:]
+    separator = text[left:number_start]
+    if left == right and separator != RELEASE_SEPARATOR:
+        offset = left + first_difference(RELEASE_SEPARATOR, separator)
+        label = '末尾放行编号' if number == received_number else '末尾放行编号前分隔'
+        problems.append(f'受控收件{label}与独立原放行不同：{key}（首个差异在{text_position(text, offset)}）')
+    if received_number != number:
+        offset = number_start + first_difference(number, received_number)
         problems.append(f'受控收件末尾放行编号与独立原放行不同：{key}（首个差异在{text_position(text, offset)}）')
     return problems
 
