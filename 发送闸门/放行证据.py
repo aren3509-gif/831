@@ -1,6 +1,7 @@
 """831 放行日志与宿主接入。仓库只存授权；实际投递和呈现由宿主提供。"""
 import contextlib
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,8 @@ import subprocess
 import tempfile
 
 BRANCH = 'refs/heads/发送闸门放行日志'
-NATIVE_DIR = Path('/run/831-native')
+LOCAL_OPERATIONS = frozenset({'local-availability', 'record-local-message', 'read-local-message', 'record-local-intent',
+                              'reserve-local-release', 'deliver-local-release', 'lookup-local-release'})
 
 
 class EvidenceError(RuntimeError):
@@ -78,13 +80,18 @@ def _git(root, *args, data=None):
 class Ledger:
     """分支中每一提交仅存一个事件，并以前一提交为父。不同检出依靠非强推解决竞争。"""
 
-    def __init__(self, root):
+    def __init__(self, root, *, read_remote=None):
         self.root = Path(root)
+        self.read_remote = read_remote
         self.git_dir = Path(_git(root, 'rev-parse', '--absolute-git-dir').decode().strip())
         self.anchor = self.git_dir / '831-gate-remote-head.json'
 
     def read(self, *, check_events=None, remember=True):
-        response = _git(self.root, 'ls-remote', '--refs', 'origin', BRANCH).decode().splitlines()
+        remote = self.read_remote or 'origin'
+        if self.read_remote:
+            require(_git(self.root, 'ls-remote', '--get-url', remote).decode().strip() == remote,
+                    '收件见证读授权的实际远端已被重定向')
+        response = _git(self.root, 'ls-remote', '--refs', remote, BRANCH).decode().splitlines()
         require(len(response) <= 1, '放行日志分支应只有一个头')
         expected = json.loads(self.anchor.read_bytes()) if self.anchor.exists() else None
         if not response:
@@ -94,7 +101,7 @@ class Ledger:
             return None, []
         head, reference = response[0].split('\t')
         require(reference == BRANCH, '远端放行日志名称不符')
-        _git(self.root, 'fetch', '--quiet', '--no-tags', 'origin', head)
+        _git(self.root, 'fetch', '--quiet', '--no-tags', remote, head)
         if expected:
             _git(self.root, 'merge-base', '--is-ancestor', expected, head)
         commits = _git(self.root, 'rev-list', '--reverse', '--parents', head).decode().splitlines()
@@ -168,38 +175,62 @@ class Ledger:
         return commit
 
 
-def host_request(side, operation, payload):
-    """访问本机服务管理者部署的可信原生适配器。学生端证据、审查身份均须由它查证。
-
-    请求为单个 JSON 行。响应必须回显本次请求随机数、动作和输入摘要。
-    教师工作区的脚本、环境变量、JSON 审单和命令行身份声明不提供此权限。
-    """
-    require(side in ('GPT', 'Claude'), '端名无效')
-    endpoint = NATIVE_DIR / (side + '.sock')
-    require(hasattr(socket, 'SO_PEERCRED') and endpoint.exists(),
-            '缺少本端可信原生课堂适配器：' + str(endpoint))
-    for directory in (NATIVE_DIR.parent, NATIVE_DIR):
-        st = directory.lstat()
-        require(stat.S_ISDIR(st.st_mode) and st.st_uid == 0 and not (st.st_mode & 0o022),
-                '原生适配器目录须由系统服务管理且授课进程不可写')
+def platform_connection(conn, side, operation):
+    # 兼容此前由系统服务管理者独立部署的原生适配器。授课端的旧 root 模拟收件进程不具该身份。
+    directory = Path('/run/831-native')
+    endpoint = directory / (side + '.sock')
+    require(os.geteuid() != 0 and endpoint.exists(),
+            '待核独立来源：' + operation + ' 需要本端平台原件或独立签认；普通用户宿主只能证明本地收件')
+    for parent in (directory.parent, directory):
+        st = parent.lstat()
+        require(stat.S_ISDIR(st.st_mode) and st.st_uid == 0 and not st.st_mode & 0o022,
+                '平台适配器目录的系统属主或权限不符')
     st = endpoint.lstat()
-    require(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0, '原生适配器端点的属主或类型不符')
+    require(stat.S_ISSOCK(st.st_mode) and st.st_uid == 0, '平台适配器端点属主或类型不符')
+    conn.connect(str(endpoint))
+    pid, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+    require(uid == 0, '平台适配器的实际对端身份不符')
+    args = (Path('/proc') / str(pid) / 'cmdline').read_bytes().split(b'\0')
+    require(args and not any(os.fsdecode(arg).endswith('/受控收件.py') or arg == '服务-正式'.encode()
+                             for arg in args), '旧授课端收件服务不能签发独立平台证明')
+
+
+def host_request(side, operation, payload):
+    """本地收件和独立来源分别验证，复用相同的 nonce、端别和逐请求载荷绑定。"""
+    require(side in ('GPT', 'Claude'), '端名无效')
+    local = operation in LOCAL_OPERATIONS
+    if local:
+        launcher = Path(__file__).resolve().parent / '本地宿主' / '启动.py'
+        spec = importlib.util.spec_from_file_location('gate831_local_host', launcher)
+        host = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(host)
     nonce = secrets.token_hex(24)
     request = dict(version=1, operation=operation, side=side, nonce=nonce, payload=payload)
     with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
         conn.settimeout(145 if operation == 'verify-review-semantics' else 30)
-        conn.connect(str(endpoint))
-        _, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
-        require(uid == 0, '原生适配器进程身份验证未通过')
+        if local:
+            try:
+                host.connect_receiver(side, conn)
+            except (ValueError, OSError) as exc:
+                raise EvidenceError('本检出宿主未就绪：' + str(exc)) from exc
+        else:
+            platform_connection(conn, side, operation)
         conn.sendall(encoded(request) + b'\n')
         with conn.makefile('rb') as stream:
             raw = stream.readline(1024 * 1024 + 1)
     require(raw.endswith(b'\n') and len(raw) <= 1024 * 1024, '原生适配器回执不完整或过大')
     reply = json.loads(raw)
-    require(isinstance(reply, dict) and reply.get('ok') is True and reply.get('nonce') == nonce
+    require(isinstance(reply, dict) and reply.get('nonce') == nonce
             and reply.get('operation') == operation and reply.get('side') == side
             and reply.get('requestSHA256') == digest(request) and isinstance(reply.get('result'), dict),
             '原生适配器拒绝或回执未绑定本次输入')
+    require(reply.get('ok') is True, '宿主拒绝该操作：' + str(reply['result'].get('error', operation)))
+    if local:
+        require(reply['result'].get('hostKind') == host.HOST_KIND and reply['result'].get('scope') == 'local-checkout',
+                '宿主回执的来源范围不符')
+    else:
+        require(reply['result'].get('hostKind') != 'local-teacher-host'
+                and reply['result'].get('scope') != 'local-checkout', '本机登记不能充当独立平台证明')
     return reply['result']
 
 

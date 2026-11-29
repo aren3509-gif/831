@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """831 本地输入服务（受控收件端的 provider）。
 
-用户 2026-11-28 07:06 同意的“两层”方案第一层：手机和云端都没有系统管理员部署的原生宿主，
-本服务在授课端本机运行，替原设计里的“独立输入服务”回答收件端转来的核实请求。
-它不是独立第三方：凡是只能由授课端登记的事实（学生原话的意图、审查号、考核作答），
-都按登记原样回答并标 hostKind=local-teacher-host；能确定性重算的（经济学数值、摘要绑定、
-次序和唯一性）当场重算。第二层由用户持有、授课会话改不了的 GitHub 校验仓库在保存时重核。
+普通用户正式入口只按本检出和消息号读回授课端登记的原件及意图。
+仓外演练使用独立的演练入口。正式入口不签发独审号、端能力或平台证明。
 
 请求和回执沿用 受控收件.ipc_call 的 JSON 行协议：side、operation、payload、nonce、version。
 """
@@ -22,7 +19,7 @@ import sqlite3
 import sys
 import uuid
 
-from 隔离 import encoded, need, read, sandbox, sha, store
+from 隔离 import same_user, socket_address, encoded, need, read, sandbox, sha, store
 from 受控收件 import connection
 from 闸门启动 import module
 
@@ -304,7 +301,11 @@ def record_intent(run, message_id, intent, purpose):
     db = run / '本地输入服务.sqlite3'
     with closing(sqlite3.connect(db)) as con, con:
         con.executescript(SCHEMA)
-        con.execute('INSERT INTO intent VALUES(?,?,?,?)', (message_id, intent, purpose, now()))
+        con.execute('BEGIN IMMEDIATE')
+        prior = con.execute('SELECT intent,purpose FROM intent WHERE id=?', (message_id,)).fetchone()
+        need(prior is None or prior == (intent, purpose), '同一登记已有不同意图或用途')
+        if prior is None:
+            con.execute('INSERT INTO intent VALUES(?,?,?,?)', (message_id, intent, purpose, now()))
 
 
 def serve(run, side, root=None):
@@ -317,6 +318,8 @@ def serve(run, side, root=None):
 
     class Request(socketserver.StreamRequestHandler):
         def handle(self):
+            if not same_user(self.request):
+                return
             line = self.rfile.readline(2 ** 20)
             if not line:
                 return
@@ -325,7 +328,23 @@ def serve(run, side, root=None):
             try:
                 need(q.get('version') == 1 and q.get('side') == side and isinstance(q.get('payload'), dict),
                      '输入服务请求版本、端别或结构不符')
-                result, ok = provider.handle(operation, q['payload']), True
+                need(isinstance(q.get('nonce'), str) and q['nonce'], '输入服务请求缺随机数')
+                if root is not None:
+                    p = q['payload']
+                    if operation == 'read-local-message':
+                        row = provider.student(p['messageId'])
+                        need(row is not None, '本检出没有该登记')
+                        result = dict(id=row[0], atUTC=row[1], text=row[2].decode(), sha256=sha(row[2]))
+                    elif operation == 'record-local-intent':
+                        need(provider.student(p['messageId']), '本检出没有该登记')
+                        record_intent(run, p['messageId'], p['intent'], p['purpose'])
+                        result = dict(id=p['messageId'], intent=p['intent'], purpose=p['purpose'])
+                    else:
+                        raise ValueError('本地输入服务无此独立证明权限：' + str(operation))
+                    result.update(hostKind=HOST_KIND, scope='local-checkout')
+                else:
+                    result = provider.handle(operation, q['payload'])
+                ok = True
             except (ValueError, OSError, KeyError, TypeError, sqlite3.Error) as exc:
                 result, ok = dict(error=str(exc)), False
             with audit.open('ab') as f:
@@ -333,9 +352,10 @@ def serve(run, side, root=None):
             self.wfile.write(encoded(dict(ok=ok, operation=operation, side=side, nonce=q.get('nonce'),
                                           requestSHA256=sha(encoded(q)), result=result)) + b'\n')
 
-    with socketserver.UnixStreamServer(str(path), Request) as server:
+    with socket_address(path) as address, socketserver.UnixStreamServer(address, Request) as server:
         path.chmod(0o600)
-        store(run / '输入服务进程.json', dict(pid=os.getpid(), side=side, socket=str(path), hostKind=HOST_KIND))
+        if root is None:
+            store(run / '输入服务进程.json', dict(pid=os.getpid(), side=side, socket=str(path), hostKind=HOST_KIND))
         print(str(path), flush=True)
         signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit(0)))
         try:
@@ -359,10 +379,7 @@ def main():
         run = Path(a.run).resolve()
         run.mkdir(parents=True, exist_ok=True)
         return serve(run, a.端, Path(a.检出).resolve())
-    if a.command in ('审查号', '意图') and (Path(a.run) / '本地输入服务.sqlite3').exists() and not (Path(a.run) / '隔离副本.json').exists():
-        run = Path(a.run).resolve()
-    else:
-        run, _, _ = sandbox(a.run)
+    run, _, _ = sandbox(a.run)
     if a.command == '服务':
         serve(run, a.端)
     elif a.command == '审查号':

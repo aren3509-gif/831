@@ -49,7 +49,7 @@ with socket.socket(socket.AF_UNIX) as srv, socket.socket(socket.AF_INET) as http
             pending = config.with_suffix('.tmp')
             pending.write_text(json.dumps(dict(pid=os.getpid(), side=side,
                                                http=f'http://127.0.0.1:{http.getsockname()[1]}',
-                                               hasIndependentInputService=True)))
+                                               hasLocalInputService=True)))
             os.replace(pending, config)
             saved = True
         while True:
@@ -74,6 +74,10 @@ class HostTest(unittest.TestCase):
         self.shared.chmod(0o755)
         self.checkout = self.base / 'co'
         self.checkout.mkdir()
+        (self.checkout / '发送闸门').mkdir()
+        for source in ('发送闸门.py', '发送闸门/放行证据.py', '发送闸门/完整正文排版.py',
+                       '发送闸门/katex.json', '发送闸门/图片边距.py'):
+            (self.checkout / source).write_bytes(b'fixture')
         scripts = self.base / 'scripts'
         scripts.mkdir()
         stack.enter_context(patch.multiple(host, HOST_UID=os.geteuid(), ROOT=self.checkout,
@@ -134,6 +138,7 @@ class HostTest(unittest.TestCase):
         self.assertEqual(host.inspect(side)[0], host.READY)
         marker = host.runtime_dir(side) / '进程.json'
         record = host.info(side)
+        (self.base / 'other').mkdir()
         with patch.object(host, 'ROOT', self.base / 'other'):
             self.assertIn('其他检出', host.inspect(side)[1])
         with subprocess.Popen(['sleep', '60']) as external:
@@ -289,7 +294,7 @@ class HostTest(unittest.TestCase):
         original = json.loads(config.read_text())
         for reason, bad in (('缺失', None), ('损坏', '{'), ('进程号', original | {'pid': original['pid'] + 1}),
                             ('端别', original | {'side': 'Claude'}),
-                            ('输入服务', original | {'hasIndependentInputService': False}),
+                            ('输入服务', original | {'hasLocalInputService': False}),
                             ('HTTP 地址', original | {'http': 'http://127.0.0.1:0'})):
             with self.subTest(reason=reason):
                 if bad is None:
@@ -307,7 +312,7 @@ class HostTest(unittest.TestCase):
         with redirect_stdout(StringIO()):
             self.assertEqual(host.stop(side), 0)
 
-        script.write_text(FAKE_SERVICE.replace('hasIndependentInputService=True', 'hasIndependentInputService=False'))
+        script.write_text(FAKE_SERVICE.replace('hasLocalInputService=True', 'hasLocalInputService=False'))
         wait_ready = host.wait_ready
 
         def short_wait(side, role, path, child, log, seconds):
@@ -364,7 +369,7 @@ class HostTest(unittest.TestCase):
             host.start(side)
         self.assertEqual(self.children, [])
         self.assertEqual(stat.S_IMODE(state.stat().st_mode), 0o777)
-        state.chmod(0o755)
+        state.chmod(0o700)
         self.assertEqual(host.inspect(side)[0], host.ABSENT)
 
     def test_receiver_interruption_or_replacement_during_initialization(self):

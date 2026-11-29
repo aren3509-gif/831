@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import secrets
 import signal
 import socket
 import socketserver
@@ -20,7 +21,7 @@ import subprocess
 import threading
 import uuid
 
-from 隔离 import BRANCH,RUNTIME,encoded,git,need,read,rel,sandbox,sha,sha_file,store
+from 隔离 import socket_address,same_user,BRANCH,RUNTIME,encoded,git,need,read,rel,sandbox,sha,sha_file,store
 from 闸门启动 import module
 import 可见排版
 import 受控小结许可
@@ -165,7 +166,7 @@ def prepare(db):
         受控小结许可.prepare(con)
 
 
-def student(run,body,key=None,question=None,attachments=(),reading=False,label=None,formal_root=None):
+def student(run,body,key=None,question=None,attachments=(),reading=False,label=None,formal_root=None,ledger=None):
     """登记一条学生/用户消息。演练须标[测试]；正式模式（formal_root）登记真实原话，原样入库。"""
     if formal_root is not None:
         need(body.strip() or attachments,'消息须有实际内容')
@@ -183,10 +184,12 @@ def student(run,body,key=None,question=None,attachments=(),reading=False,label=N
     context, media = None, []
     if question:
         root=formal_root or run/'checkout'
-        witness=run/'收件独立检出'
-        need(witness.is_dir(),'尚未启动受控收件端')
-        e=module(root/'发送闸门/放行证据.py','student_delivery_evidence')
-        _,events=e.Ledger(witness).read()
+        if ledger is None:
+            witness=run/'收件独立检出'
+            need(witness.is_dir(),'尚未启动受控收件端')
+            e=module(root/'发送闸门/放行证据.py','student_delivery_evidence')
+            ledger=e.Ledger(witness)
+        _,events=ledger.read()
         event=next((e for e in events if e.get('key')==question and e.get('kind')=='release'),None)
         need(event,'须回复实际授权的题面或带接手题的讲解')
         record=event['record']
@@ -263,7 +266,8 @@ def ipc_call(p,expected_pid,side,operation,payload):
     request=dict(side=side,operation=operation,payload=payload,nonce=uuid.uuid4().hex,version=1)
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as c:
         c.settimeout(20)
-        c.connect(str(p))
+        with socket_address(p) as address:
+            c.connect(address)
         pid,uid,_=struct.unpack('3i',c.getsockopt(socket.SOL_SOCKET,socket.SO_PEERCRED,12))
         need(pid==expected_pid and uid==os.getuid(),'独立输入服务身份不匹配')
         c.sendall(encoded(request)+b'\n')
@@ -284,21 +288,67 @@ def receiver_clock_input(run,side,request):
     return ipc_call(run/'ipc'/'client'/(side+'.sock'),config['pid'],side,'observe-rehearsal-clock',request)
 
 
+def formal_witness(run, checkout, side, bare):
+    # 私有 Git 缓存还保存上次读回的日志头，迁移时保留整个独立检出及其锚。
+    directory = Path(git(checkout, 'rev-parse', '--absolute-git-dir')) / ('831-receiver-' + str(os.geteuid()))
+    for folder in (directory, directory / side):
+        folder.mkdir(mode=0o700, exist_ok=True)
+        st = folder.lstat()
+        need(stat.S_ISDIR(st.st_mode) and st.st_uid == os.geteuid() and not st.st_mode & 0o077,
+             '收件见证缓存目录的类型、属主或权限不符')
+    witness = directory / side / '收件独立检出'
+    old_pid = run / '输入服务进程.json'
+    if os.path.lexists(old_pid):
+        need(not old_pid.is_symlink() and old_pid.is_file() and old_pid.stat().st_uid == os.geteuid()
+             and not git(checkout, 'ls-files', '-z', '--', str(old_pid.relative_to(checkout)), bytes_out=True),
+             '旧输入服务进程记录类型或归属不符')
+        info = read(old_pid)
+        need(set(info) == {'pid','side','socket','hostKind'} and type(info['pid']) is int
+             and info['side'] == side and info['hostKind'] == 'local-teacher-host'
+             and info['socket'] == str(run / 'ipc/provider' / (side + '.sock')), '旧输入进程记录不符')
+        saved = directory / side / ('旧输入进程-' + sha_file(old_pid) + '.json')
+        need(not os.path.lexists(saved), '旧输入进程记录已另存，保留现场待核')
+        old_pid.rename(saved)
+    legacy = run / '收件独立检出'
+    if os.path.lexists(legacy):
+        need(not os.path.lexists(witness) and not legacy.is_symlink() and legacy.is_dir()
+             and not (legacy / '.git').is_symlink() and (legacy / '.git').is_dir()
+             and Path(git(legacy, 'rev-parse', '--show-toplevel')).resolve() == legacy.resolve()
+             and git(legacy, 'remote', 'get-url', 'origin') == str(bare)
+             and not git(legacy, 'ls-files', '--others', '-z', bytes_out=True)
+             and not git(checkout, 'ls-files', '-z', '--', str(legacy.relative_to(checkout)), bytes_out=True),
+             '旧收件独立检出与现有缓存、跟踪路径或远端不一致，已保留原件')
+        legacy.rename(witness)
+    if os.path.lexists(witness):
+        need(not witness.is_symlink() and witness.is_dir() and not (witness / '.git').is_symlink()
+             and (witness / '.git').is_dir(), '独立收件检出类型不符')
+    return witness
+
+
 class Service:
-    def __init__(self,run,checkout,bare,side,provider,provider_pid):
+    def __init__(self,run,checkout,bare,side,provider,provider_pid,*,formal=False):
         self.run,self.root,self.side=run,checkout,side
         self.bare=bare
+        self.formal = formal
+        self.http_token = secrets.token_hex(32) if self.formal else None
         self.db=run/'收件.sqlite3'
         self.screens=run/'显图'
         self.screens.mkdir(exist_ok=True)
         prepare(self.db)
-        witness=run/'收件独立检出'
+        witness=formal_witness(run, checkout, side, bare) if formal else run/'收件独立检出'
         if not witness.is_dir():
-            git(run,'clone','--quiet','--no-local',str(bare),str(witness))
+            if self.formal:
+                # 独立收件检出按需从 origin 取日志；启动本地服务不要求先下载全部课件。
+                git(run, 'init', '--quiet', str(witness))
+                git(witness, 'remote', 'add', 'origin', str(bare))
+            else:
+                git(run,'clone','--quiet','--no-local',str(bare),str(witness))
         need(git(witness,'remote','get-url','origin')==str(bare),'独立收件检出远端不正确')
         self.witness=witness
         self.e=module(checkout/'发送闸门/放行证据.py','test_receiver_evidence')
-        self.ledger=self.e.Ledger(witness)
+        self.ledger=self.e.Ledger(witness, read_remote=str(bare)) if formal else self.e.Ledger(witness)
+        if formal:
+            need((checkout/'发送闸门/完整正文排版.py').is_file(), '普通用户宿主缺正式四宽排版实现')
         self.layout_gate=(module(checkout/'发送闸门.py','receiver_layout_gate')
                           if (checkout/'发送闸门/完整正文排版.py').is_file() else None)
         self.provider,self.provider_pid=provider,provider_pid
@@ -349,6 +399,7 @@ class Service:
             browser = p.chromium.launch(executable_path=chrome, headless=True,
                                          args=['--no-sandbox', '--disable-dev-shm-usage'])
             page = browser.new_page(viewport=dict(width=390, height=740))
+            self.authorize_renderer(page)
             media_urls = [f'/media/{key}/{i}' for i in range(len(attachments))]
             wanted_urls = {self.origin + url for url in media_urls}
             responses = {}
@@ -399,7 +450,15 @@ class Service:
         if self.layout_gate:
             need(p['approvedHead']==git(self.root,'rev-parse','HEAD') and
                  p['state']['runtimeSHA256']==sha_file(self.root/RUNTIME),'四宽排版或上一条图片读回期间实际Git或运行账已改变')
-        proof=self.provider_call('reserve-release',p)
+        if getattr(self, 'formal', False):
+            need('requirementScopeProof' not in p and 'summaryContinuationProof' not in p,
+                 '该预约需要独立要求或继续许可原件')
+            proof = dict(verified=True, payloadSHA256=sha(encoded(p['wire'])),
+                         reservationId='local-res-' + sha(encoded(p)))
+            if deadline is not None:
+                proof['teachingDeadlineUTC'] = deadline
+        else:
+            proof=self.provider_call('reserve-release',p)
         if 'requirementScopeProof' in p:
             need(proof.get('boundRequirementScopeSHA256') == sha(encoded(p['requirementScopeProof'])),
                  '独立输入服务未核准本稿的要求范围')
@@ -455,6 +514,9 @@ class Service:
             order=git(self.ledger.root,'rev-list','--reverse',head).splitlines()
             identity=dict(side=self.side,key=key,reservation=p['reservation'],eventSHA256=p['eventSHA256'],
                           payloadSHA256=record['投递SHA256'],releaseCommit=order[rows.index(event)],remoteRef=BRANCH)
+            if getattr(self, 'formal', False):
+                need(p.get('releaseCommit') == identity['releaseCommit'], '请求提交与远端原事件不符')
+                need(record.get('端') == self.side, '原授权属于另一端')
             prior=con.execute('SELECT identity,receipt,at FROM delivery WHERE key=?',(key,)).fetchone()
             continuation_sha=受控小结许可.deliver(con,self,record,p,already_accepted=prior is not None)
             if continuation_sha is not None:
@@ -492,6 +554,9 @@ class Service:
         receipt=dict(delivered=True,messageId='test-receiver-'+key,payloadSHA256=sha(raw),noUnapprovedEvents=True,
                      displayedAttachments=wire['attachments'],readbackScreenshotSHA256=sha_file(screen),
                      environment='受控Chromium')
+        if getattr(self, 'formal', False):
+            receipt.update(hostKind='local-teacher-host', scope='local-checkout',
+                           messageId='local-receiver-'+key, environment='本机受控 Chromium')
         if cutoff is not None:
             receipt.update(teachingDeadlineUTC=deadline,acceptedAtUTC=accepted)
         if continuation_sha is not None:
@@ -518,6 +583,13 @@ class Service:
                 return dict(verified=True,readOnly=True,status='unknown')
             receipt = read_received_receipt(receipt, key)
             verify_received_presentation(key, receipt, identity['payloadSHA256'], attachments)
+            if getattr(self, 'formal', False):
+                reserved = con.execute('SELECT reservation,wire FROM reservation WHERE key=?', (key,)).fetchone()
+                need(reserved == (p['reservation'], wire), '本地原预约与收件记录不符')
+                screen = self.screens / (key.replace(':', '-') + '.png')
+                need(not screen.is_symlink() and screen.is_file()
+                     and receipt.get('readbackScreenshotSHA256') == sha_file(screen),
+                     '本地呈现回执缺对应的截图原件')
             return dict(verified=True,readOnly=True,status='delivered',identity=identity,receipt=receipt)
 
     def find_student(self,p):
@@ -626,12 +698,42 @@ class Service:
             return proof
         return self.provider_call(operation,payload)
 
+    def authorize_renderer(self, page):
+        token = getattr(self, 'http_token', None)
+        if token:
+            # 仅把凭据交给本进程监听的回环 HTTP 服务。
+            page.route('**/*', lambda route: route.continue_(headers={**route.request.headers, 'X-831-Renderer':token})
+                       if route.request.url.startswith(self.origin + '/') else route.abort())
+
+    def handle_local(self, op, p):
+        if op == 'local-availability':
+            result = dict(verified=True)
+        elif op == 'record-local-message':
+            result = student(self.run, p['text'], p.get('key'), p.get('question'), p.get('attachments', []),
+                             bool(p.get('reading')), formal_root=self.root, ledger=self.ledger)
+        elif op in ('read-local-message', 'record-local-intent'):
+            result = self.provider_call(op, p)
+        elif op in ('reserve-local-release', 'deliver-local-release', 'lookup-local-release'):
+            need(re.fullmatch(r'release:[1-9][0-9]*:[1-9][0-9]*', p.get('key','')), '本地投递编号无效')
+            if op == 'reserve-local-release':
+                result = self.reserve(p)
+            elif op == 'deliver-local-release':
+                result = self.deliver(p)
+            else:
+                result = self.lookup(p)
+        else:
+            raise ValueError('本地宿主无此独立证明权限：' + str(op))
+        return dict(result, hostKind='local-teacher-host', scope='local-checkout')
+
     def handler(self):
         service=self
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):
                 return
             def do_GET(self):
+                if getattr(service, 'http_token', None) and not secrets.compare_digest(self.headers.get('X-831-Renderer',''), service.http_token):
+                    self.send_error(403)
+                    return
                 parts=self.path.strip('/').split('/')
                 with closing(connection(service.db,True)) as con:
                     if len(parts)==3 and parts[0]=='media' and parts[2].isdigit():
@@ -680,6 +782,7 @@ class Service:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=chrome,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
             page=browser.new_page(viewport=dict(width=390,height=740))
+            self.authorize_renderer(page)
             view='original' if self.layout_gate else 'lesson'
             page.goto(self.origin+'/'+view+'/'+key,wait_until='networkidle')
             rendered=page.locator('article').evaluate('''a => [...a.childNodes].map(n => n.nodeType===3
@@ -699,7 +802,8 @@ class Service:
                 for actual,target in zip(rendered,expected,strict=True)),
                 '实际Chromium正文、图序、图位或图解码不同')
             for i,item in enumerate(wire['attachments']):
-                actual=page.request.get(self.origin+f'/media/{key}/{i}')
+                actual=page.request.get(self.origin+f'/media/{key}/{i}',
+                                        headers={'X-831-Renderer':self.http_token} if getattr(self, 'http_token', None) else {})
                 need(actual.ok and sha(actual.body())==item['sha256'],'实际浏览器所取附件与原样不同')
             if self.layout_gate:
                 display=可见排版.verify(self.layout_gate,page,self.origin,key,wire,path)
@@ -740,10 +844,12 @@ def serve(run,checkout,bare,a):
              '隔离收件端点目录须由本次演练独占')
     path=folder/(side+'.sock')
     need(not os.path.lexists(path),'仍有同端地址，先核实既往收件进程')
-    receiver=Service(run,checkout,bare,side,p,a.输入进程)
+    receiver=Service(run,checkout,bare,side,p,a.输入进程,formal=a.command=="服务-正式")
     audit=run/'收件操作.jsonl'
     class Request(socketserver.StreamRequestHandler):
         def handle(self):
+            if not same_user(self.request):
+                return
             line=self.rfile.readline(2**20)
             if not line:
                 return
@@ -751,7 +857,8 @@ def serve(run,checkout,bare,a):
             operation=q.get('operation')
             try:
                 need(q.get('version')==1 and q.get('side')==side and isinstance(q.get('payload'),dict),'收件端输入版本、端别或结构不符')
-                result=receiver.handle(operation,q['payload'])
+                need(isinstance(q.get('nonce'),str) and q['nonce'], '收件请求缺随机数')
+                result=(receiver.handle_local if a.command=='服务-正式' else receiver.handle)(operation,q['payload'])
                 ok=True
             except (ValueError,OSError,KeyError,TypeError,ImportError,sqlite3.Error,receiver.e.EvidenceError) as exc:
                 ok=False
@@ -760,6 +867,9 @@ def serve(run,checkout,bare,a):
             if ok and result.get('verified') is True and operation in ('preflight-open','verify-user-requirement','register-requirement-event'):
                 entry.update(payloadSHA256=sha(encoded(q['payload'])),
                              sourceId=result.get('eventId' if operation=='register-requirement-event' else 'userMessageId'))
+            if a.command == '服务-正式':
+                entry.update(hostKind='local-teacher-host', scope='local-checkout', requestSHA256=sha(encoded(q)),
+                             resultSHA256=sha(encoded(result)))
             with audit.open('ab') as f:
                 f.write(encoded(entry)+b'\n')
                 f.flush()
@@ -808,8 +918,9 @@ def serve(run,checkout,bare,a):
                 # 私有路径保留到退出，使最终路径被替换时原 inode 不会被复用。
                 os.link(staged_socket,path)
                 server.server_address=str(path)
-                store(staged_config,dict(pid=os.getpid(),side=side,http=receiver.origin,
-                                         hasIndependentInputService=p is not None))
+                input_field = 'hasLocalInputService' if a.command=='服务-正式' else 'hasIndependentInputService'
+                store(staged_config,dict(pid=os.getpid(), side=side, http=receiver.origin,
+                                         **{input_field:p is not None}))
                 config_file=staged_config.lstat()
                 os.link(staged_config,config)
                 need(os.path.samestat(bound,path.lstat()),'收件套接字在启动期间已被替换')
@@ -850,8 +961,7 @@ def main():
     formal.add_argument('--输入服务',type=Path,required=True); formal.add_argument('--输入进程',type=int,required=True)
     a=p.parse_args()
     if a.command=='登记消息':
-        print(json.dumps(student(Path(a.run).resolve(),a.文本,a.键,a.答复,a.附件,a.读题,formal_root=Path(a.检出).resolve()),ensure_ascii=False))
-        return
+        p.error('请用本地宿主/启动.py 登记消息，经本次已核监听进程收件')
     if a.command=='服务-正式':
         run=Path(a.run).resolve()
         run.mkdir(parents=True,exist_ok=True)

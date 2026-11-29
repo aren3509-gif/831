@@ -2673,6 +2673,21 @@ def verified_previous_images(event, identity, readback):
     return dict(identity=identity, readOnly=True, displayedAttachments=manifest)
 
 
+def lookup_release_receipt(side, identity):
+    # 正式普通账户受控端以整个预约请求的 SHA256 为编号。旧独立适配器继续读其原来源。
+    token = identity['reservation']
+    local = isinstance(token, str) and re.fullmatch(r'local-res-[0-9a-f]{64}', token)
+    operation = 'lookup-local-release' if local else 'lookup-release'
+    result = native_ok(side, operation, identity)
+    if local and result.get('status') == 'delivered':
+        receipt = result.get('receipt')
+        need(isinstance(receipt, dict) and receipt.get('hostKind') == 'local-teacher-host'
+             and receipt.get('scope') == 'local-checkout'
+             and receipt.get('messageId') == 'local-receiver-' + identity['key'],
+             '本地收件回执的来源或原消息号不符')
+    return result
+
+
 def confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, events, earlier_receipts):
     if typ not in CHECK_TYPES:
         return None
@@ -2694,7 +2709,7 @@ def confirmed_feedback_retry(sess, typ, stage, body, draft_sha, extra, head, eve
     side = original['端']
     identity = dict(side=side, key=key, reservation=original['宿主预留'], eventSHA256=evidence.digest(event),
                     payloadSHA256=original['投递SHA256'], releaseCommit=commit, remoteRef=evidence.BRANCH)
-    result = native_ok(side, 'lookup-release', identity)
+    result = lookup_release_receipt(side, identity)
     expected = earlier_receipts[number - 1]
     receipt = result.get('receipt')
     need(isinstance(receipt, dict), '原核答投递查询缺少原回执')
@@ -2994,13 +3009,16 @@ def cmd_recover_delivery(a):
                     payloadSHA256=record['投递SHA256'], releaseCommit=release_commit, remoteRef=evidence.BRANCH)
     if '小结继续凭据' in record:
         identity['summaryContinuationSHA256'] = evidence.digest(check_summary_continuation_record(record))
-    result = native_ok(side, 'lookup-release', identity)
+    result = lookup_release_receipt(side, identity)
     need(result.get('readOnly') is True and result.get('status') == 'delivered',
          '宿主只读查询未证实已经投递，保留原日志及待处理记录')
     need(result.get('identity') == identity and isinstance(result.get('receipt'), dict),
          '宿主原回执与待查询的授课端、原授权提交、预留或信封不符')
     complete_delivery(sess, record, wire, result['receipt'], journal)
-    print('已核回第%d天第%d条的原投递回执。' % (day, number))
+    if result['receipt'].get('scope') == 'local-checkout':
+        print('已核回第%d天第%d条的本地受控收件回执。平台显示另按原入口核对。' % (day, number))
+    else:
+        print('已核回第%d天第%d条的原投递回执。' % (day, number))
     return 0
 
 def cmd_check(a):
@@ -6966,20 +6984,31 @@ def checked_brief_code(brief, runtime_state, receipt, expected):
 EXTERNAL_CHECK = '核验831'
 EXTERNAL_FILES = {'.github/workflows/verify-831.yml': '0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
                   '发送闸门/外部校验/核验.py': 'd304d10f66e046181d886783a397f7a5310b92d182fe96049140db14b253ff61'}
-EXTERNAL_REMOTES = ('github.com/aren3509-gif/831', 'github.com:aren3509-gif/831')
+EXTERNAL_REMOTES = frozenset(base + suffix for base in (
+    'https://github.com/aren3509-gif/831', 'git@github.com:aren3509-gif/831',
+    'ssh://git@github.com/aren3509-gif/831') for suffix in ('', '.git'))
 
 
 def github_json(path):
-    out = subprocess.run(['gh', 'api', path], capture_output=True, text=True, timeout=60)
+    out = subprocess.run(['gh', 'api', '--hostname', 'github.com', path], capture_output=True, text=True, timeout=60)
     need(out.returncode == 0, 'GitHub 接口不可达：' + (out.stderr or '').strip()[:200])
     return json.loads(out.stdout)
 
 
-def external_check_problems(commit):
-    """返回空列表表示该提交已由 GitHub 服务器上的外部核验通过；非正式远端（隔离演练）不适用。"""
+def external_check_problems(commit, *, classroom=False):
+    """返回空列表表示该提交已由 GitHub 服务器上的外部核验通过；非指定仓库不能出具此项证明。"""
     url = git('remote', 'get-url', 'origin').strip()
-    if not any(r in url for r in EXTERNAL_REMOTES):
-        return []
+    if url not in EXTERNAL_REMOTES:
+        if classroom:
+            common = load_module('发送闸门/本地宿主/隔离.py', 'gate831_isolation')
+            try:
+                _, checkout, _ = common.sandbox(ROOT.parent)
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
+            else:
+                if checkout == ROOT:
+                    return []  # 已隔离的演练开课；不得据此签发 GitHub 外部核验结果。
+        return ['外部核验须连接指定的 GitHub 仓库 aren3509-gif/831']
     probs = []
     for name, expected in EXTERNAL_FILES.items():
         blob = git('show', commit + ':' + name, check=False, binary=True)
@@ -6989,7 +7018,7 @@ def external_check_problems(commit):
         runs = github_json('repos/aren3509-gif/831/commits/' + commit + '/check-runs?check_name=' + urllib.parse.quote(EXTERNAL_CHECK))
     except (GateError, ValueError, OSError, subprocess.SubprocessError) as exc:
         return probs + ['查不到外部核验结果：' + str(exc)]
-    good = [r for r in runs.get('check_runs', []) if r.get('app', {}).get('slug') == 'github-actions'
+    good = [r for r in runs.get('check_runs', []) if r.get('name') == EXTERNAL_CHECK and r.get('app', {}).get('slug') == 'github-actions'
             and r.get('head_sha') == commit and r.get('status') == 'completed']
     if not good:
         probs.append('提交 ' + commit[:8] + ' 尚无 GitHub 服务器上的外部核验结果（推送后约两分钟出结果）')
@@ -7109,7 +7138,7 @@ def cmd_open(a):
     remote_session(load_session(day))
     probs = self_test(day, committed=True)
     probs += backtrace_problems()
-    probs += external_check_problems(git('rev-parse', 'HEAD').strip())
+    probs += external_check_problems(git('rev-parse', 'HEAD').strip(), classroom=True)
     tok = token()
     if not tok:
         probs.append('本检出没有授课权会话令牌：先运行 协作同步.py start')

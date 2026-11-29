@@ -1,5 +1,6 @@
 """本地宿主公用函数（由第7.2项仓外演练的 隔离.py 复制而来）。正式模式由 启动.py 设 LOCAL_HOST_FORMAL=1，允许 https 远端；演练仍只许本地 file 远端。"""
 """第7.2项仅限仓外的共享执行边界。"""
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -25,6 +26,27 @@ def prepare_runs():
     info=RUNS.lstat()
     need(RUNS.is_dir() and not RUNS.is_symlink() and info.st_uid==os.getuid() and not (info.st_mode & 0o077),
          '仓外演练目录必须为当前用户私有的普通目录')
+
+
+@contextmanager
+def socket_address(path):
+    # AF_UNIX 路径长度固定，中文或深层检出借父目录 fd 缩短地址。
+    fd = os.open(path.parent, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        yield f'/proc/self/fd/{fd}/{path.name}'
+    finally:
+        os.close(fd)
+
+
+def same_user(conn):
+    import socket
+    import struct
+    _, uid, _ = struct.unpack('3i', conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+    return uid == os.geteuid()
+
+
+def is_project_origin(remote):
+    return remote in {'https://github.com/aren3509-gif/831', 'https://github.com/aren3509-gif/831.git'}
 
 
 def safe_env():
