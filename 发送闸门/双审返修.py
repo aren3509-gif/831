@@ -109,8 +109,10 @@ def collect(gate, args):
     gate.need(a['SHA256'] != b['SHA256'] and a['审查端'] == b['审查端']
               and all(sig_a[key] != sig_b[key] for key in ('principal', 'runId', 'challengeId', '审查序号')),
               '两份原卷须为同端不同序号的独立审查，不能重复原件、审者、运行或挑战')
-    common = {key: value for key, value in packet_a.items() if key != '考核'}
-    gate.need(common == {key: value for key, value in packet_b.items() if key != '考核'},
+    # 每卷依其实际抽题独立核过引文口径。比较同稿时保留共同的考核池和规则版本。
+    per_reviewer = {'考核', '考核引文口径'}
+    common = {key: value for key, value in packet_a.items() if key not in per_reviewer}
+    gate.need(common == {key: value for key, value in packet_b.items() if key not in per_reviewer},
               '两份原卷未绑定同一规则、正文和有序附件')
     result['共同审查内容SHA256'] = gate.evidence.digest(common)
     result['规则版本'] = common['规则版本']
