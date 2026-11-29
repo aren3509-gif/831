@@ -72,6 +72,10 @@ class GateError(Exception):
     pass
 
 
+class TeacherInstructionError(GateError):
+    pass
+
+
 def need(ok, msg):
     if not ok:
         raise GateError(msg)
@@ -175,6 +179,24 @@ def load_module(relpath, name):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def teacher_instruction():
+    from types import SimpleNamespace
+
+    return (load_module('发送闸门/主控指令.py', 'gate831_teacher_instruction'),
+            sys.modules.get(__name__) or SimpleNamespace(**globals()))
+
+
+def teacher_package(draft, packet=None, *, cold_packet=None, out=None, number=1, role_archive=None):
+    try:
+        instruction, gate = teacher_instruction()
+        role = '冷读' if cold_packet is not None else '独审'
+        tasks = instruction.package_handoffs(gate, draft, packet, cold_packet=cold_packet,
+                                              packet_source=out, number=number, output=role_archive, role=role)
+        instruction.print_handoffs(tasks, ('冷读',) if cold_packet is not None else tasks)
+    except Exception as exc:
+        raise TeacherInstructionError(f'本稿派工校验失败，已在出包前中止：{exc}') from exc
 
 
 _GATE_MOD = None
@@ -2103,6 +2125,7 @@ def rule_files():
     files = set(monitored['markdown']) | set(monitored['节选']) | set(monitored['json']) | set(monitored['三表'])
     files.update((rel(RULES), rel(KATEX), rel(EXPLAIN), rel(Path(__file__)), '发送闸门/放行证据.py','发送闸门/历史纠正.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/图片边距.py','发送闸门/完整正文排版.py',ECON_RULES,'发送闸门/日计划组装.py','发送闸门/逐日备课.py','发送闸门/普通日续时宿主接线.py', SYNC, CLASS_GATE, EXTRACTOR))
     files.add(D1_FEEDBACK)
+    files.update(('发送闸门/主控指令.py', '发送闸门/分角色派工.py'))
     files.update(rel(ADD / n) for n in APPEND_FILES if n not in LEDGER_FILES)
     return sorted(files)
 
@@ -3310,10 +3333,11 @@ def cmd_recover_delivery(a):
          '宿主只读查询未证实已经投递，保留原日志及待处理记录')
     need(result.get('identity') == identity and isinstance(result.get('receipt'), dict),
          '宿主原回执与待查询的授课端、原授权提交、预留或信封不符')
-    complete_delivery(sess, record, wire, result['receipt'], journal)
     visible = classroom_number(record)
     identifier = (f'第{day}天第{number}条' if visible == number else
                   f'第{day}天流水{number}（课堂第{visible}条）')
+    print(f'【教师侧·核回投递·原放行】{identifier}，原登记端 {side}。', file=sys.stderr)
+    complete_delivery(sess, record, wire, result['receipt'], journal)
     if result['receipt'].get('scope') == 'local-checkout':
         print(f'已核回{identifier}的本地受控收件回执。平台显示另按原入口核对。')
     else:
@@ -3532,6 +3556,7 @@ def cmd_take(a):
         it = next_sealed_item(items, reg, rt, rec, sess, continuation=continuation)
         need(it is not None, '没有当前可放行的封存成品')
     need(getattr(a, 'summary_event', None) is None or it['类型'] == '小结', '“--继续事件”仅用于正文结束后的合并小结')
+    print(f"【教师侧·取·所选封存项】第{day}天，序号 {it['序号']}，{it['阶段']}，{it['草稿']}。", file=sys.stderr)
     hits = []
     if it['类型'] == '规范答卷':
         print('规范答卷随这份冻结稿的核答合并送达，只占一个放行号。')
@@ -4292,6 +4317,7 @@ def cmd_progress_readback(a):
     message, intent, observed = read_progress_event(row['登记端'],row['binding'])
     need(message == row['request']['studentMessage'] and intent == row['request']['intentReview'] and
          observed == row['观察UTC'], '原学生过程事件读回不一致')
+    print(f"【教师侧·核回过程·原记录】第{sess['day']}天，阶段 {row['binding']['stage']}。", file=sys.stderr)
     statuses = [{'outputKey': item['outputKey'], 'status': item['status']}
                 for item in row['request']['progress'].get('outputObservations',[])]
     print(json.dumps(dict(事件=a.event,意图=intent['intent'],观察UTC=observed,输出状态=statuses,
@@ -6382,7 +6408,9 @@ def cmd_cold_packet(a):
     p, raw, h, body = read_draft(a.draft)
     need(h.get('类型') in cold.COLD_TYPES, '该类型不做冷读：' + h.get('类型', ''))
     pk = cold_packet_for(p, raw, body, h)
-    print(json.dumps(dict(pk, 冷读包SHA256=cold.digest(pk)), ensure_ascii=False, indent=1))
+    pk = dict(pk, 冷读包SHA256=cold.digest(pk))
+    teacher_package(p, cold_packet=pk, role_archive=getattr(a, 'role_archive', None))
+    print(json.dumps(pk, ensure_ascii=False, indent=1))
     return 0
 
 
@@ -9340,6 +9368,7 @@ def cmd_open(a):
     code, position = checked_brief_code(brief, rt, receipt, s)
     need(runtime_sha == sha_file(ROOT / RUNTIME) and version == rules_version() and s == load_session(day),
          '核对简报期间运行账、会话或规则发生变化，须重读')
+    print(f"【教师侧·开课·只读停点】第{day}天，简报 {code}，{position['stop'] or '开场'}。{position['next']}", file=sys.stderr)
     gate_file = git_dir() / '831-gate-open.json'
     request = dict(day=day, words=a.words, side=a.side, briefCode=code,
                    runtimeSHA256=runtime_sha, rulesVersion=version)
@@ -11597,19 +11626,53 @@ def cmd_packet(a):
     if getattr(a, 'question', None):
         pk = packet_with_supplement(pk, a.question)
     out = Path(a.out) if a.out else None
+    role_archive = getattr(a, 'role_archive', None)
     text = json.dumps(pk, ensure_ascii=False, indent=1)
     if out:
         # 审查包导出只新建文件；教学资产、运行账及任何已存在档案不能覆盖。
         target = out.resolve()
         if target.is_relative_to(ROOT):
             need(target.is_relative_to(G / '审查包') and target.suffix == '.json','仓库内只许输出新建的发送闸门/审查包/*.json')
-        target.parent.mkdir(parents=True,exist_ok=True)
-        with target.open('x',encoding='utf-8') as file:
-            file.write(text)
+        if role_archive:
+            write_packet_and_role_archive(a, pk, text, out, target, role_archive)
+        else:
+            teacher_package(a.draft, pk, out=out, number=a.n)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('x', encoding='utf-8') as file:
+                file.write(text)
         print('审查包：' + str(out))
     else:
+        teacher_package(a.draft, pk, number=a.n, role_archive=role_archive)
         print(text)
     return 0
+
+
+def write_packet_and_role_archive(a, packet, text, out, target, role_archive):
+    archive = Path(role_archive).resolve()
+    need(target != archive and not target.exists(), '正式审查包和派工包须各自指向不同的新文件')
+    need(archive.suffix.lower() == '.zip' and not archive.is_relative_to(ROOT)
+         and not archive.is_relative_to(review_ledger_path()), '角色包须输出为仓外的新 ZIP')
+    need(not archive.exists() and not Path(role_archive).is_symlink(), '角色包输出已存在：' + str(archive))
+    target.parent.mkdir(parents=True, exist_ok=True)
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    data = text.encode('utf-8')
+    with (tempfile.TemporaryDirectory(prefix='.审查包-', dir=target.parent) as packet_dir,
+          tempfile.TemporaryDirectory(prefix='.角色包-', dir=archive.parent) as archive_dir):
+        staged_packet = Path(packet_dir) / '审查.json'
+        staged_archive = Path(archive_dir) / '角色.zip'
+        staged_packet.write_bytes(data)
+        teacher_package(a.draft, packet, out=out, number=a.n, role_archive=staged_archive)
+        os.link(staged_packet, target)
+        try:
+            os.link(staged_archive, archive)
+        except OSError:
+            # 保留本次并发期间由其他进程创建、替换或编辑的文件。
+            try:
+                if os.path.samestat(staged_packet.stat(), target.lstat()) and target.read_bytes() == data:
+                    target.unlink()
+            except FileNotFoundError:
+                pass
+            raise
 
 
 def cmd_status(a):
@@ -11662,6 +11725,17 @@ def main(argv=None):
     global _PRACTICE_CACHE
     ap = argparse.ArgumentParser(prog='发送闸门.py', description='831 发送闸门')
     sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('主控指令', help='在教师侧查看当前环节、同版派工和验收条件')
+    p.add_argument('--天', dest='day', type=int)
+    p.add_argument('--稿', dest='draft', type=Path)
+    p.add_argument('--环节', dest='stage', choices=('接手', '备课', '冷读', '独审', '取稿', '课堂', '保存', '验收'))
+    p.add_argument('--派发', dest='role', choices=('主控', '作者', '冷读', '独审'), help='先核角色、可见材料和适用回执，再给该角色教师卡')
+    p.add_argument('--代号', dest='reviewer', help='本次接收人的经核身份')
+    p.add_argument('--会话', dest='session', help='本次接收人的经核独立会话标识')
+    p.add_argument('--输出', dest='out', type=Path, help='将已核本次角色材料导出至仓外新 ZIP')
+    p.add_argument('--序号', dest='number', choices=(1, 2), type=int, default=1, help='正式审查包序号')
+    p.add_argument('--补审', dest='question', metavar='问题编号', help='查看或派发该问题的现行正式补审包')
+    p.add_argument('--json', action='store_true', help='教师侧以 JSON 输出')
     p = sub.add_parser('开课'); p.add_argument('--原话', dest='words', required=True); p.add_argument('--端', dest='side', required=True)
     p.add_argument('--确认原事务', dest='confirm', action='store_true')
     p.set_defaults(fn=cmd_open)
@@ -11685,7 +11759,9 @@ def main(argv=None):
     p.add_argument('draft'); p.add_argument('--序号', dest='n', type=int, default=1)
     p.add_argument('--补审', dest='question', metavar='问题编号',
                    help='变化问题分别用序号 1 和 2 交两位独立审查者，再走首次收件 --补审')
-    p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
+    p.add_argument('--输出', dest='out')
+    p.add_argument('--派工包', dest='role_archive', type=Path, help='另准备仓外新 ZIP，派发前仍核角色及适用回执')
+    p.set_defaults(fn=cmd_packet)
     for command, function, help_text in (
             ('首次收件', cmd_first_review, '在仓外保全审查者原件并建立待核工作副本'),
             ('首次退件', cmd_first_decline, '用原闸门核退并保留原件、拒因及原校验'),
@@ -11699,7 +11775,9 @@ def main(argv=None):
         elif command == '首次原件':
             p.add_argument('--输出', dest='out', help='导出未改动的原字节到仓外新文件')
         p.set_defaults(fn=function)
-    p = sub.add_parser('冷读包'); p.add_argument('draft'); p.set_defaults(fn=cmd_cold_packet)
+    p = sub.add_parser('冷读包'); p.add_argument('draft')
+    p.add_argument('--派工包', dest='role_archive', type=Path, help='另准备仅含本轮学生材料的仓外新 ZIP')
+    p.set_defaults(fn=cmd_cold_packet)
     p = sub.add_parser('环境自检'); p.set_defaults(fn=cmd_environment)
     p = sub.add_parser('显示核对'); p.add_argument('--天', dest='day', type=int); p.add_argument('--条', dest='number', type=int, required=True)
     p.add_argument('--截图', dest='shot', required=True); p.add_argument('--结论', dest='result', required=True); p.add_argument('--说明', dest='detail', default='')
@@ -11749,11 +11827,31 @@ def main(argv=None):
     a = ap.parse_args(argv)
     previous_practice_cache, _PRACTICE_CACHE = _PRACTICE_CACHE, {}
     try:
+        def dispatch():
+            if a.cmd in ('指纹', '合成回归'):
+                return a.fn(a)
+            try:
+                instruction, gate = teacher_instruction()
+                if a.cmd == '主控指令':
+                    return instruction.show(gate, a)
+                instruction.notify(gate, a)
+            except Exception as exc:
+                diagnostic = (a.cmd in ('状态', '环境自检', '自检', '外部核验', '放行日志核验', '对照表', '核回过程')
+                              or a.cmd == '对账' and not (a.write or a.repair)
+                              or a.cmd == '日结检查' and not a.write)
+                if not diagnostic:
+                    raise TeacherInstructionError(f'教师指令校验失败，已在执行{a.cmd}前中止：{exc}') from exc
+                print(f'教师指令校验失败，继续只读诊断：{exc}', file=sys.stderr)
+            return a.fn(a)
+
         lock_commands = {'首次收件','首次退件','首次原件','备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点','显示核对'}
         if a.cmd in lock_commands:
             with evidence.checkout_lock(ROOT):
-                return a.fn(a)
-        return a.fn(a)
+                return dispatch()
+        return dispatch()
+    except TeacherInstructionError as e:
+        print('闸门拒绝：' + str(e), file=sys.stderr)
+        return 1
     except (GateError, evidence.EvidenceError, OSError, ValueError, KeyError, subprocess.CalledProcessError) as e:
         print('闸门拒绝：' + str(e))
         return 1

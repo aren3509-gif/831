@@ -165,7 +165,9 @@ def print_brief():
     if GATE.is_file():
         # 只打印闸门状态，不阻断领取授课权；开课前必须另跑“发送闸门.py 开课”。
         p = subprocess.run([sys.executable, '-B', str(GATE), '状态'], cwd=ROOT, capture_output=True, text=True)
-        print('## 发送闸门状态（上课前先运行：python3 -B 发送闸门.py 开课 --原话 … --端 …）\n' + p.stdout + p.stderr[-500:])
+        print('## 发送闸门状态（上课前先运行：python3 -B 发送闸门.py 开课 --原话 … --端 …）\n' + p.stdout)
+        if p.stderr:
+            sys.stderr.write(p.stderr)
 
 
 GATE = ROOT / '发送闸门.py'
@@ -194,7 +196,9 @@ def gate_call(action, options, paths):
     for path in sorted(paths):
         args.extend(['--文件', path])
     proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
-    demand(proc.returncode == 0, '闸门' + action + '未通过：\n' + (proc.stdout + proc.stderr)[-3000:])
+    if proc.stderr:
+        sys.stderr.write(proc.stderr)
+    demand(proc.returncode == 0, '闸门' + action + '未通过：\n' + proc.stdout[-3000:])
 
 
 def eligible_output(name):

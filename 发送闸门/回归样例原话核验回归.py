@@ -17,7 +17,8 @@ gate = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(gate)
 REAL_DAILY_ANALYSIS = gate.daily_analysis_issues
 REAL_BODY_CHECKS = gate.body_checks
-OPENING_PATTERNS = gate.load_json(ROOT / '发送闸门/规则.json')['开课口令']
+BASE_RULES = gate.load_json(ROOT / '发送闸门/规则.json')
+OPENING_PATTERNS = BASE_RULES['开课口令']
 
 SAMPLES = '发送闸门/追加/回归样例.json'
 STUDENT_SOURCE = '手机课堂记录/合成学员事件.txt'
@@ -59,6 +60,8 @@ class RegressionOriginTests(unittest.TestCase):
         self.git('config', 'user.name', 'R6 synthetic')
         self.git('config', 'user.email', 'r6@example.invalid')
         self.put('.git/831-teaching-session', '仓外合成凭据')
+        self.put('发送闸门/主控指令.py', (ROOT / '发送闸门/主控指令.py').read_text(encoding='utf-8'))
+        self.put_json(gate.RUNTIME, {'day': 1})
         self.put(STUDENT_SOURCE, FULL)
         self.put_json(SYNTHETIC_SOURCE, {'cases': DRAFTS})
         self.put(FIGURE, '合成图片字节')
@@ -84,10 +87,10 @@ class RegressionOriginTests(unittest.TestCase):
         }
         for key, value in replacements.items():
             self.enterContext(patch.object(gate, key, value, create=True))
-        session = {'day': 1, 'segments': [{}], 'releases': [{'类型': '收口'}], 'state': '日结中'}
+        session = {'day': 1, 'segments': [{}], 'releases': [{'M': 1, '类型': '收口'}], 'state': '日结中'}
         isolated = {
             'runtime': {'day': 1}, 'expected_day': (1, False), 'registry': {},
-            'rules': {'开课口令': OPENING_PATTERNS, '审查项': [], '协作同步SHA256': gate.sha_file(self.root / gate.SYNC)},
+            'rules': {**BASE_RULES, '审查项': [], '协作同步SHA256': gate.sha_file(self.root / gate.SYNC)},
             'mapping_problems': [], 'current_items': [], 'figure_registry': {FIGURE: self.image_source['图片SHA256']},
             'pending_submissions': ([], []), 'load_session': session, 'receipt_now': {},
             'daily_facts': [], 'daily_analysis_issues': ([], ''), 'daily_product_paths': [],
@@ -98,7 +101,7 @@ class RegressionOriginTests(unittest.TestCase):
         self.measured = []
         self.enterContext(patch.object(gate, 'premeasure', side_effect=self.measured.extend))
         self.enterContext(patch.object(gate, 'body_checks', return_value=([], 0, {})))
-        self.put_json('发送闸门/追加/考核池.json', {'items': [{'坏': True}] * 20 + [{'坏': False}] * 4})
+        self.put_json('发送闸门/追加/考核池.json', {'items': [{'id': f'合成考核{i}', '坏': i < 20} for i in range(24)]})
 
     def git(self, *args):
         result = subprocess.run(['git', *args], cwd=self.root, capture_output=True, check=True)
@@ -550,7 +553,7 @@ class RegressionOriginTests(unittest.TestCase):
             row = issue(payload, key)
             self.use(dict(row, 日=1, 来源=self.original(NEW_SPAN)))
             self.report()
-            valid = dict(开课口令=OPENING_PATTERNS, 审查项=[], 协作同步SHA256=gate.sha_file(self.root / gate.SYNC))
+            valid = dict(BASE_RULES, 审查项=[], 协作同步SHA256=gate.sha_file(self.root / gate.SYNC))
             with patch.object(gate, 'rules', return_value=valid):
                 for command in ('自检', '日结检查'):
                     code, result = self.run_gate(command)
@@ -621,7 +624,7 @@ class RegressionOriginTests(unittest.TestCase):
             payload = self.composed({'必问': QUESTION})
             self.use(payload)
             session = dict(side='GPT', day=1, releases=[{'规则版本':first}])
-            rules = dict(开课口令=OPENING_PATTERNS, 审查项=[], 协作同步SHA256=gate.sha_file(self.root / gate.SYNC))
+            rules = dict(BASE_RULES, 审查项=[], 协作同步SHA256=gate.sha_file(self.root / gate.SYNC))
             with patch.object(gate, 'rules', return_value=rules):
                 approval = gate.certify_dayend_append(session, '收口')
                 self.assertEqual(approval['previousVersion'], first)

@@ -238,9 +238,10 @@ def host_request(side, operation, payload):
 
 LAYOUT_MODULE = '发送闸门/完整正文排版.py'
 OVERTIME_MODULE = '发送闸门/普通日续时宿主接线.py'
+TEACHER_MODULES = ('发送闸门/主控指令.py', '发送闸门/分角色派工.py')
 INSTALL_CORE = ('发送闸门.py','发送闸门/规则.json','发送闸门/说明.md','发送闸门/katex.json',
                 '发送闸门/放行证据.py','发送闸门/经济学核验.py','发送闸门/冷读.py','发送闸门/图片边距.py','发送闸门/经济学题簇.json','发送闸门/历史纠正.py',
-                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py','发送闸门/完整正文排版.py','发送闸门/普通日续时宿主接线.py')
+                '发送闸门/日计划组装.py','发送闸门/逐日备课.py','协作同步.py','发送闸门/完整正文排版.py','发送闸门/普通日续时宿主接线.py', *TEACHER_MODULES)
 MANIFEST='831-base-manifest.json'
 ADMISSION='方案/课堂执行/R5当前升级准入.json'
 
@@ -278,7 +279,12 @@ def locate_installation(root,pin=''):
     includes_layout = (LAYOUT_MODULE.encode() in blob(INSTALL_CORE[0])
                        or bool(_git(root,'ls-tree','-z',oid,'--',LAYOUT_MODULE)))
     includes_overtime = OVERTIME_MODULE.encode() in blob(INSTALL_CORE[0])
+    entry = blob(INSTALL_CORE[0])
+    includes_teacher = (any(name.encode() in entry for name in TEACHER_MODULES)
+                        or bool(_git(root, 'ls-tree', '-z', oid, '--', *TEACHER_MODULES)))
     for name in INSTALL_CORE:
+        if name in TEACHER_MODULES and not includes_teacher:
+            continue
         if name == OVERTIME_MODULE and not includes_overtime:
             continue
         if name == LAYOUT_MODULE and not includes_layout:
