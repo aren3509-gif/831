@@ -601,6 +601,20 @@ def main(root):
                         save_release_snapshot(row, dict(state, occupiedClock=historic_clock))
                     verify('重启前题面与读题的原时钟相符，保留历史', historic, selected=opening,
                            stop=opening, locator=('S6-A1', 1), action='按封存清单')
+                    # 旧回执可能缺题面实收时间；原时钟观察仍给出前序放行的下界。
+                    source_floor = copy.deepcopy(historic)
+                    source_row, reading_row = source_floor['releases'][3:5]
+                    reading_row['at'] = source_row['at']
+                    del source_floor['投递回执'][3]['acceptedAtUTC']
+                    save_release_snapshot(source_row, dict(state, occupiedClock=dict(
+                        historic_clock, lastObservedAtUTC='2099-01-01T00:50:00.500000Z')))
+                    reading_receipt = source_floor['投递回执'][4]
+                    reading_receipt['acceptedAtUTC'] = '2099-01-01T00:50:00.400000Z'
+                    verify('旧前序缺实收时间，读题早于原观察下界', source_floor,
+                           error='读题放行或实收早于所引前序讲解或题面的实际送达')
+                    reading_receipt['acceptedAtUTC'] = '2099-01-01T00:50:00.850000Z'
+                    verify('旧前序缺实收时间，读题晚于同秒原观察下界', source_floor,
+                           selected=opening, stop=opening, locator=('S6-A1', 1), action='按封存清单')
                     same_second_history = copy.deepcopy(historic)
                     for number, minute in ((4, '50'), (5, '51')):
                         original = dict(historic_clock, lastObservedAtUTC=f'2099-01-01T00:{minute}:00.100000Z')
