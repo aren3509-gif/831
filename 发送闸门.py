@@ -1899,12 +1899,18 @@ def stage_has_message(reg, st):
     return False
 
 
-def question_release_stages(record, reg=None):
+def sealed_lesson_backtrack(record):
+    return record.get('类型') == '讲解' and bool(record.get('封存序号')) and '倒退依据' in record
+
+
+def question_release_stages(record, reg=None, *, replay=False):
     """旧独发题面继续使用原阶段；内嵌接手题从实际讲解原正文核回。"""
     if record.get('类型') in ('净题', '接手题'):
         stage = record.get('阶段')
         need(isinstance(stage, str) and stage.strip(), '独发题放行缺作答阶段')
         return (stage,)
+    if sealed_lesson_backtrack(record) and not replay:
+        return ()
     bindings = record.get('接手题绑定') or []
     if record.get('类型') != '讲解':
         need(not bindings, '内嵌接手题须绑定原讲解放行')
@@ -2730,13 +2736,18 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
              and opening.get('宿主开课事件') == segment['宿主开课事件'] and opening.get('day') == day,
              '跨续段小结缺当前真实开课与接手报告的实收原件')
         segment_scope['openRelease'] = dict(summary_release_identity(opening, receipts[start]), side=opening['端'])
-    figures = []
+    figures, replays = [], []
     for row in sess['releases'][body_num:]:
         number = row['M']
         if row.get('类型') == '事务' or (row.get('类型') == '接手报告'
                 and open_reports.get(number) == row.get('宿主开课事件') and number in open_reports):
             continue
         identity = summary_release_identity(row, receipts[number - 1])
+        if sealed_lesson_backtrack(row):
+            receipt = receipts[number-1]
+            summary_continuation_time(receipt.get('acceptedAtUTC'))
+            replays.append(dict(identity, side=row['端'], acceptedAtUTC=receipt['acceptedAtUTC']))
+            continue
         if row.get('类型') == '接手题' and identity == legacy_question:
             body_release['legacyQuestion'] = identity
             continue
@@ -2749,6 +2760,8 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
         figures.append(identity)
     if figures:
         body_release['followingFigures'] = figures
+    if replays:
+        body_release['followingBacktracks'] = replays
     need(body_release.get('legacyQuestion') == legacy_question, '旧接手题并非本段后继原实收')
     if assessments:
         need(not assessed, '原小结列入的核答或规范答卷并非本段后继实收')
@@ -2770,11 +2783,19 @@ def summary_continuation_binding(sess, side, stage, source, draft_sha, body_sha,
                 studentMessageId=event_id, bodyRelease=body_release, closing=closing)
 
 
+def summary_continuation_trigger(binding):
+    body = binding['bodyRelease']
+    candidates = [dict(body, side=binding['originalSide']), *body.get('followingBacktracks', [])]
+    if body.get('combinedAssessment'):
+        candidates.append(body['combinedAssessment'])
+    return max(candidates, key=lambda item: int(item['key'].rsplit(':', 1)[1]))
+
+
 def summary_continuation_side(binding):
     opening = binding['segment'].get('openRelease') or {}
-    combined = binding['bodyRelease'].get('combinedAssessment')
-    if combined and (not opening or int(combined['key'].rsplit(':', 1)[1]) > binding['segment']['startReleaseCount']):
-        return combined['side']
+    trigger = summary_continuation_trigger(binding)
+    if int(trigger['key'].rsplit(':', 1)[1]) > binding['segment']['startReleaseCount']:
+        return trigger['side']
     return opening.get('side') or binding['originalSide']
 
 
@@ -2788,6 +2809,9 @@ def summary_continuation_message(binding, message, opening=None):
     asked = summary_continuation_time(message.get('acceptedAtUTC'))
     body_received = summary_continuation_time(binding['bodyRelease']['acceptedAtUTC'])
     need(asked > body_received, '继续必须发生在本段正文实际收件之后')
+    for replay in binding['bodyRelease'].get('followingBacktracks', []):
+        need(asked > summary_continuation_time(replay.get('acceptedAtUTC'))
+             and message['messageId'] != replay['messageId'], '继续须是实际回段收件之后的新原话')
     combined = binding['bodyRelease'].get('combinedAssessment')
     need((binding['schema'] == SUMMARY_HANDOFF_CONTINUATION_SCHEMA) == (combined is not None),
          '小结继续凭据的原版本或合并核答边界不符')
@@ -3075,6 +3099,17 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
                   stage=stage, type=typ, source=source, extra=extra)
     reg, rt = registry(), runtime()
     reissue_no = reissue_release_number(sess, rt, reg, typ, stage, body, extra)
+    if extra.get('倒退原话') or '倒退依据' in extra:
+        original, expected_backtrack = backtrack_origin(reg, sess, stage, extra.get('倒退原话'), extra.get('学生上条'))
+        need(original is not None and extra.get('倒退依据') == expected_backtrack,
+             '放行的倒退依据或原实收与本次请求不同')
+        if '封存序号' in extra:
+            need(original.get('封存序号') == extra['封存序号'] and original.get('来源') == source
+                 and original.get('草稿SHA256') == draft_sha and original.get('正文SHA256') == sha_text(body),
+                 '倒退指向的原放行与本次封存稿件不同')
+        else:
+            need(reviews and all(row.get('倒退依据SHA256') == evidence.digest(expected_backtrack) for row in reviews),
+                 '当场倒退须有与该原放行绑定的独立审查')
     deadline = teaching_deadline(rt, sess['day'], typ, side)
     issues = independent_question_problems(reg, rt, sess, typ, stage)
     if pending is None:
@@ -3104,7 +3139,7 @@ def do_release(sess, typ, stage, body, draft_rel, draft_sha, source, reviews, R,
                  '本接手题已随同一讲解正文投递，不再另发同题')
         if extra.get('接手题绑定'):
             question_release_stages(dict(extra, 类型=typ, 阶段=stage, day=sess['day'], 草稿=draft_rel,
-                                         草稿SHA256=draft_sha, 正文SHA256=sha_text(body)), reg)
+                                         草稿SHA256=draft_sha, 正文SHA256=sha_text(body)), reg, replay=True)
         rec = receipt_now()
         approval = None
         if head_rules_differ():
@@ -3268,6 +3303,17 @@ def existing_delivery_receipts(sess):
              mid not in ids and rec.get('投递SHA256') and proof.get('payloadSHA256') == rec['投递SHA256'],
              '既往回执与原放行的序号、信封或唯一宿主消息号不符')
         check_delivery_deadline(rec, proof)
+        if sealed_lesson_backtrack(rec):
+            backtrack = rec['倒退依据']
+            key = backtrack.get('key') if isinstance(backtrack, dict) else None
+            target = re.fullmatch(r'release:%d:([1-9][0-9]*)' % rec['day'], key or '')
+            origin = int(target[1]) if target else 0
+            need(0 < origin < number, '封存回段回执缺本日更早的原正文流水')
+            original = released[origin - 1]
+            need(not sealed_lesson_backtrack(original) and backtrack == summary_release_identity(original, ordered[origin-1])
+                 and all(rec.get(field) == original.get(field) for field in
+                         ('day', '类型', '阶段', '来源', '封存序号', '草稿SHA256', '正文SHA256')),
+                 '封存回段回执未绑定同一原封存正文与实收')
         if '小结继续凭据' in rec or 'summaryContinuationSHA256' in proof:
             check_summary_continuation_record(rec, proof)
         ids.add(mid)
@@ -3388,10 +3434,11 @@ def cmd_check(a):
     receipt_proof={}
     if typ == '事务' and h.get('收稿'):
         hits += check_receipt_header(h['收稿'],sess,rt,h.get('学生事件'),receipt_proof)
+    back_words = h.get('倒退原话', '')
+    back_binding, back_hits = backtrack_for_entry(reg, sess, stage, back_words, a.student_prev)
+    hits += back_hits
     if reissue is None and (typ != '小结' or not lesson):
-        hits += progress_check(reg, rt, rec, sess, stage, typ, h.get('倒退原话', ''), '', False)
-    if h.get('倒退原话') and h.get('倒退原话') not in (a.student_prev or ''):
-        hits.append(hit('F21', '倒退原话须是学生上条消息的原话'))
+        hits += progress_check(reg, rt, rec, sess, stage, typ, '' if back_hits else back_words, '', False)
     hits += rhythm_check(sess, typ, a.student_prev)
     source = h.get('来源', '')
     if reissue is not None:
@@ -3430,7 +3477,7 @@ def cmd_check(a):
     hits += bh
     if typ == '纯判定' and answer_text == '':
         hits.append(hit('F20', '照片原答不许纯判定'))
-    nrev = required_reviews(typ, extra, False)
+    nrev = max(required_reviews(typ, extra, False), int(back_binding is not None))
     revs, cold_capture = [], {}
     if nrev and not hits:
         revs, rh = reviews_for(p, raw, body, typ, nrev, sess.get('side'), False, cold_capture=cold_capture)
@@ -3441,6 +3488,8 @@ def cmd_check(a):
         print_hits(hits)
         return 1
     extra_fields=dict(学生上条=a.student_prev or '',倒退原话=h.get('倒退原话',''),学生原答=h.get('学生原答',''),收稿=h.get('收稿',''), **cold_capture)
+    if back_binding is not None:
+        extra_fields['倒退依据'] = back_binding
     if lesson:
         extra_fields['课段'] = lesson
     if reissue is not None:
@@ -3557,7 +3606,7 @@ def cmd_take(a):
         need(it is not None, '没有当前可放行的封存成品')
     need(getattr(a, 'summary_event', None) is None or it['类型'] == '小结', '“--继续事件”仅用于正文结束后的合并小结')
     print(f"【教师侧·取·所选封存项】第{day}天，序号 {it['序号']}，{it['阶段']}，{it['草稿']}。", file=sys.stderr)
-    hits = []
+    back_binding, hits = backtrack_for_entry(reg, sess, it['阶段'], a.back_words, a.student_prev, sealed=it)
     if it['类型'] == '规范答卷':
         print('规范答卷随这份冻结稿的核答合并送达，只占一个放行号。')
         return 1
@@ -3591,16 +3640,13 @@ def cmd_take(a):
              '本课段续发的封存项与原分块或小结不同')
         restart_ok = True
     hits += progress_check(reg, rt, rec, sess, it['阶段'], it['类型'], a.back_words or '', a.resend_reason or '', restart_ok)
-    if a.back_words:
-        hits.extend(hit('F21', x) for x in command_problems(a.back_words, '倒退原话'))
-    if a.back_words and a.back_words not in (a.student_prev or ''):
-        hits.append(hit('F21', '倒退原话须是学生上条消息的原话'))
     if it['类型'] == '规范答卷':
         hits += score_rate_before_answer(sess, it['阶段'], reg)
     hits += rhythm_check(sess, it['类型'], a.student_prev)
     m = material_by_id(reg, it['材料']) if it.get('材料') else None
     section, section_hits = lesson_metadata(sess, it['类型'], it['阶段'], h.get('来源', ''), body, R,
-                                           replay=bool(a.back_words or a.resend_reason))
+                                           replay=bool(a.back_words or a.resend_reason),
+                                           original_replay=back_binding is not None)
     hits += section_hits
     bound_drafts={}
     teaching_summary = it['类型'] == '小结' and section and (m or {}).get('contentType') == 'teaching'
@@ -3636,6 +3682,8 @@ def cmd_take(a):
         return 1
     extra_fields=dict(封存序号=it['序号'],经济学核验=it['经济学核验'],学生上条=a.student_prev or '',
                       倒退原话=a.back_words or '',重发原因=a.resend_reason or '', **cold_capture)
+    if back_binding is not None:
+        extra_fields['倒退依据'] = back_binding
     if section:
         extra_fields['课段'] = section
     extra_fields['封存清单SHA256'] = sha_bytes(hb)
@@ -4327,7 +4375,7 @@ def cmd_progress_readback(a):
 
 def guided_reading_source(sess, reg, stage):
     previous = next((r for r in reversed(sess['releases'])
-                     if r.get('类型') not in ('事务','读题核对')), {})
+                     if r.get('类型') not in ('事务','读题核对') and not sealed_lesson_backtrack(r)), {})
     if previous.get('接手题绑定'):
         need(stage in question_release_stages(previous, reg), '读题原话须绑定讲解中该接手题的实际阶段')
         material = material_by_id(reg, next(row['材料'] for row in previous['接手题绑定'] if row['阶段'] == stage))
@@ -5140,6 +5188,8 @@ def planned_body_segment(day, stage, source, body_sha, plan):
 
 def lesson_body_records(sess, plan):
     for row in sess['releases']:
+        if sealed_lesson_backtrack(row):
+            continue
         meta = row.get('课段')
         if meta is None and (row.get('来源') or '').startswith('材料 '):
             meta = planned_body_segment(sess['day'], row.get('阶段'), row['来源'], row.get('正文SHA256'), plan)
@@ -5189,8 +5239,8 @@ def summary_body_record(sess, stage, source, plan=None):
     if not sess.get('releases'):
         return None
     if source == '当场':
-        rows = [(r, r['课段']) for r in sess['releases'] if r.get('课段', {}).get('role') == 'body'
-                and r['课段'].get('kind') in ('讲解', '重讲', '补救')]
+        rows = [(r, meta) for r, meta in lesson_body_records(sess, {})
+                if meta.get('kind') in ('讲解', '重讲', '补救')]
         last = complete_body_record(rows)
         if not last or last.get('阶段') != stage:
             return None
@@ -5229,7 +5279,7 @@ def onsite_lesson_metadata(sess, typ, stage, body, draft_sha, rules):
     return {}, []
 
 
-def lesson_metadata(sess, typ, stage, source, body, rules, *, replay=False, plan=None):
+def lesson_metadata(sess, typ, stage, source, body, rules, *, replay=False, original_replay=False, plan=None):
     if typ not in ('讲解', '规范答卷', '核答材料', '小结'):
         return {}, []
     plan = prepared_plan(sess['day']) if plan is None else plan
@@ -5248,6 +5298,10 @@ def lesson_metadata(sess, typ, stage, source, body, rules, *, replay=False, plan
     current = planned_body_segment(sess['day'], stage, source, sha_text(body), plan)
     if current is None:
         return {}, [hit('F23', '正文不对应当前登记材料的原分段计划')]
+    if typ == '讲解' and original_replay:
+        # The original section has already been delivered and the caller bound its exact sealed draft.
+        head_hits = check_lecture_head(body, rules) if current['index'] == 1 else []
+        return current, head_hits
     previous = list(lesson_body_records(sess, plan))
     same = [(row, meta) for row, meta in previous if meta['id'] == current['id']]
     index = current['index']
@@ -5391,8 +5445,8 @@ def summary_review_scope(path, header, plan):
         row = summary_body_record(session, stage, '当场')
         need(row, '当场小结须核到同一阶段完整的实际实收正文，并且没有已备小结')
         group = row['课段']
-        records = [entry for entry in session['releases'] if entry.get('课段', {}).get('id') == group['id']
-                   and entry['课段'].get('role') == 'body'][-group['total']:]
+        records = [entry for entry, meta in lesson_body_records(session, {})
+                   if meta['id'] == group['id']][-group['total']:]
         bodies = []
         for released in records:
             _, raw, _, text = read_draft(released['草稿'])
@@ -5499,6 +5553,17 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
                   学生原答=h.get('学生原答', ''), 逐项=qs, 逐处=checkpoints(body, R),
                   考核=[dict(id=c, 片段=pool[c]['片段']) for c in canaries], 考核池长度=pool_len, 考核池前缀SHA256=evidence.digest(list(pool.values())[:pool_len]),
                   公共条文目录=public_rule_catalog(R),作答要求=R['审查作答要求'], 规则版本=rules_version(R))
+    if h.get('倒退原话') and p.parent.parent != PREP:
+        words = h['倒退原话']
+        original, binding = backtrack_origin(registry(), current_session(), h.get('阶段', ''), words, words)
+        _, original_raw, _, original_body = read_draft(original['草稿'])
+        need(sha_text(original_raw) == original.get('草稿SHA256')
+             and sha_text(original_body) == original.get('正文SHA256'), '倒退所指的已实收原稿字节缺失或改变')
+        packet['倒退原放行'] = dict(原话=words, 依据=binding, 课堂条号=classroom_number(original), 正文=original_body)
+        packet['逐项'].append(dict(id='Q-BACKTRACK', 锚节='全文', 可不适用=False, 条文=[], 问题=
+            '对照审查包中“倒退原放行”的学生原话、原课堂号及原正文，确认新稿实际重讲同一分块和最早断点。'
+            '允许用不同解释，若误讲同阶段其他分块、跳过学生指定的原分块或加入未获准后续内容，应判不通过。'
+            '引用新稿的实际内容，说明它与所指原分块的对应。'))
     if typ == '开场':
         packet_day = int(day_match[1]) if p.parent.parent == PREP else int(h.get('天', '1'))
         packet['开场预告与独写边界'] = opening_question_scope(registry(), packet_day)
@@ -5708,7 +5773,7 @@ def review_semantic_problems(rv, packet, request, original):
     if not units:
         return ['审查包没有可独立核对的证据项']
     case = dict(body=packet['正文'], scopeTexts=scopes, units=units)
-    context = {key: packet[key] for key in ('既有课堂观察', '分条独审依据', '读题三行', '正文有序附件', '段落衔接依据')
+    context = {key: packet[key] for key in ('既有课堂观察', '分条独审依据', '读题三行', '正文有序附件', '段落衔接依据', '倒退原放行')
                if key in packet}
     if context:
         # Use the original signed packet for oral supplements, excerpt scope and attachment order.
@@ -6029,6 +6094,8 @@ def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
     if (host.get('model'), host.get('effort')) != (rv['模型'], rv['强度']):
         return None, [hit('F26','签发端实得型号和强度与审单不符')]
     row=dict(file=rel(f),sha256=sha_file(f),principal=host['reviewerPrincipal'],runId=host['runId'],challengeId=host['challengeId'],审查序号=slot)
+    if '倒退原放行' in packet:
+        row['倒退依据SHA256'] = evidence.digest(packet['倒退原放行']['依据'])
     if '读题依据' in packet:
         row['读题依据SHA256'] = evidence.digest(packet['读题依据'])
     if 'figureReview' in request:
@@ -8701,6 +8768,7 @@ def reviewed_restart_releases(rt, sess, reg):
     relevant = [row for row in reviews if row.get('continuationSession') in clocks]
     stage_index = {row['stageId']: row for row in day_stages(reg, day)}
     sealed_teaching = [row for row in sess['releases'] if row.get('封存序号') and row.get('类型') == '讲解'
+                       and not sealed_lesson_backtrack(row)
                        and stage_index.get(row.get('阶段'), {}).get('kind') == 'teach-demonstrate'
                        and rt.get('completedStages', {}).get(row.get('阶段'), {}).get('complete') is True
                        and (rt['completedStages'][row['阶段']].get('actualEvidence') or {}).get('wiring')
@@ -8728,7 +8796,7 @@ def reviewed_restart_releases(rt, sess, reg):
 
 def restart_lesson_item(sess, plan, paired, *, restart_a1=False):
     """按已实收重讲正文的原分块接续，完整后处理同段小结。"""
-    teaching = [row for row in paired if row.get('类型') == '讲解']
+    teaching = [row for row in paired if row.get('类型') == '讲解' and not sealed_lesson_backtrack(row)]
     if not teaching:
         return None
     latest = teaching[-1]
@@ -9253,6 +9321,101 @@ def command_problems(words, label):
     if len(set(re.findall(r'第\s*(\d+)\s*[天条段]', text))) > 1:
         probs.append(label + '同时出现多个课次或条号')
     return probs
+
+
+def backtrack_ordinal(text):
+    """读课堂实际使用的阿拉伯数字、全角数字及中文序数。"""
+    digits = unicodedata.normalize('NFKC', text)
+    if re.fullmatch(r'[1-9][0-9]{0,8}', digits):
+        return int(digits)
+    chinese = '零一二三四五六七八九'
+    if digits in chinese[1:] or digits == '两':
+        return chinese.index(digits) if digits != '两' else 2
+    units = re.fullmatch(r'([一二两三四五六七八九]百)?([一二三四五六七八九]?十)?'
+                         r'(零?[一二三四五六七八九])?', digits)
+    if not units or not any(units.groups()):
+        return None
+    hundreds, tens, ones = units.groups()
+    if not (hundreds or tens):
+        return None
+    if (tens or '').startswith('十') and hundreds:
+        return None
+    if ones and ones.startswith('零') != bool(hundreds and not tens):
+        return None
+    return ((200 if hundreds[0] == '两' else chinese.index(hundreds[0]) * 100) if hundreds else 0) + (
+        (chinese.index(tens[0]) if len(tens) == 2 else 1) * 10 if tens else 0) + (
+        chinese.index(ones[-1]) if ones else 0)
+
+
+def backtrack_origin(reg, sess, stage, words, student_previous):
+    """把本次原话解析为唯一的当日原放行及其实际投递身份。"""
+    words = (words or '').strip(' \t')
+    if not words:
+        return None, None
+    need(isinstance(student_previous, str) and words == student_previous.strip(' \t'),
+         '倒退原话须逐字使用学生上条完整消息')
+    command = re.fullmatch(r'(?:请(?:你)?[ \t]*)?(?:我们[ \t]*)?(?:先[ \t]*)?(?:把课[ \t]*)?'
+                           r'(?P<verb>倒退到?|退回到?|倒回到?|回到|返回到?|回去看|重发|重讲|重新讲|再讲|重新发)'
+                           r'[ \t]*'
+                           r'([^。！!？?，,；;\r\n\v\f\u0085\u2028\u2029]+?)(?:吧)?[。！!]?', words)
+    need(command, '倒退须是单句明确指令，请指明当日原课堂条号、课段或登记目标')
+    target = command.group(2).strip()
+    ordinal = re.fullmatch(r'(?:(?:第[ \t]*([0-9０-９一二两三四五六七八九十百零]+)[ \t]*天)[ \t·]*)?'
+                           r'第[ \t]*([0-9０-９一二两三四五六七八九十百零]+)[ \t]*([条段块])'
+                           r'(?:[ \t]*(?:讲解|正文))?', target)
+    if command['verb'] in ('重发', '重讲', '重新讲', '再讲', '重新发'):
+        need(ordinal and ordinal[3] in ('段', '块'), '请用原号重发入口办理课堂条号，或指明本日原课段')
+    day = sess['day']
+    originals = [row for row in sess['releases'] if row.get('day') == day and row.get('阶段')
+                 and row.get('类型') not in ('事务', '接手报告', '开场', '续段开场', '收口')
+                 and not row.get('重发原条') and not sealed_lesson_backtrack(row)]
+    sections = {}
+    if not ordinal or ordinal[3] != '条':
+        legacy = any(row.get('课段') is None and (row.get('来源') or '').startswith('材料 ') for row in originals)
+        plan = prepared_plan(day) if legacy else {}
+        sections = {row['M']: meta for row, meta in lesson_body_records(dict(sess, releases=originals), plan)
+                    if not meta.get('companionFigure')}
+    if ordinal:
+        need(not ordinal[1] or backtrack_ordinal(ordinal[1]) == day, '倒退原话所指课程日与本次会话不同')
+        number = backtrack_ordinal(ordinal[2])
+        if ordinal[3] == '条':
+            candidates = [row for row in originals if classroom_number(row) == number]
+        else:
+            candidates = [row for row in originals if
+                          number is not None and sections.get(row['M'], {}).get('index') == number]
+        need(len(candidates) == 1, '倒退原话没有指明唯一的当日原课堂条号或课段')
+    else:
+        names = stage_names(reg)
+        stages = {row['stageId'] for row in day_stages(reg, day)
+                  if target in (row.get('title'), row.get('activityTitle'), names.get(row['stageId']))}
+        matches = [row for row in originals if row['阶段'] in stages]
+        need({row['阶段'] for row in matches} == {stage}, '倒退原话未指向唯一的当日已发登记目标')
+        # 回到目标从该目标正文开头接起。多套正文都可能是开头时，须指明原课堂条号。
+        candidates = [row for row in matches if sections.get(row['M'], {}).get('index') == 1]
+        if not candidates and len(matches) == 1 and matches[0]['M'] not in sections:
+            candidates = matches
+        need(len(candidates) == 1, '倒退原话未指明唯一的登记目标正文开头，请指明当日原课堂条号')
+    original = candidates[0]
+    need(original['阶段'] == stage, '倒退原话指向的原放行与本次草稿或封存成品不同')
+    try:
+        receipts = existing_delivery_receipts(sess)
+    except (GateError, TypeError, KeyError, ValueError) as exc:
+        raise GateError('倒退原话所指的原放行缺实际投递回执：' + str(exc)) from exc
+    position = original['M'] - 1
+    need(0 <= position < len(receipts), '倒退原话所指的原放行缺实际投递回执')
+    return original, summary_release_identity(original, receipts[position])
+
+
+def backtrack_for_entry(reg, sess, stage, words, student_previous, *, sealed=None):
+    try:
+        original, binding = backtrack_origin(reg, sess, stage, words, student_previous)
+        if original is not None and sealed is not None:
+            need(original.get('封存序号') == sealed['序号']
+                 and all(original.get(key) == sealed[key] for key in ('来源', '草稿SHA256', '正文SHA256')),
+                 '倒退原话指向的原放行与本次草稿或封存成品不同')
+        return binding, []
+    except GateError as exc:
+        return None, [hit('F21', str(exc))]
 
 
 def opening_command_problems(words, patterns):

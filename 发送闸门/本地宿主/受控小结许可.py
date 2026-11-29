@@ -50,7 +50,7 @@ def capture(db, body_key, body_id, text, now, *, key=None):
 def original(con, binding, receiver, *, require_current):
     body = binding['bodyRelease']
     combined = body.get('combinedAssessment')
-    trigger = combined or body
+    trigger = receiver.layout_gate.summary_continuation_trigger(binding)
     claim = con.execute('SELECT student.at,student.body,summary_continuation_input.body_key, '
                         'summary_continuation_input.body_id FROM student JOIN summary_continuation_input '
                         'ON student.id=summary_continuation_input.student_id WHERE student.id=?',
@@ -88,6 +88,12 @@ def original(con, binding, receiver, *, require_current):
         following, _ = original_release(con, receiver, checked['release'], events)
         need(checked.get('frozen') and following['类型'] in (*receiver.layout_gate.CHECK_TYPES, '规范答卷'),
              '中间核答未绑定原接手题的已实收冻结稿')
+    for replay in body.get('followingBacktracks', []):
+        following, ack = original_release(con, receiver, replay, events)
+        need(receiver.layout_gate.sealed_lesson_backtrack(following) and following.get('端') == replay['side']
+             and ack.get('acceptedAtUTC') == replay['acceptedAtUTC']
+             and datetime.fromisoformat(claim[0]) > datetime.fromisoformat(replay['acceptedAtUTC']),
+             '中间回段没有实际实收，或继续早于回段实收')
     if 'legacyQuestion' in body:
         question, _ = original_release(con, receiver, body['legacyQuestion'], events)
         need(question['类型'] == '接手题', '旧独立接手原题没有对应实收')
