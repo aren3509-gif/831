@@ -250,6 +250,8 @@ def notify(gate, args):
         card = stage_card(current_stage)
         command = shlex.join(['python3', '-B', '发送闸门.py', '主控指令', '--环节', current_stage, *detail])
         fields = ' '.join(f'{field}：{card[field]}' for field in FIELDS[1:])
+        if args.cmd in ('日报', '显示核对'):
+            fields += ' 教师先读原号已登记的显示观察与截图，再用原号核回平台；已有材料由教师取用，缺证记待核。'
         verify = context.get('停点核验')
         if verify and verify.startswith('待核'):
             fields += f' 停点核验：{verify}'

@@ -11388,9 +11388,12 @@ def current_display_evidence(sess):
 
 def display_pending_lines(sess, current):
     seen = {}
+    complete = {}
     for row in display_records(sess['day'])['items']:
         if row['结论'] == '有缺':
             seen.setdefault(row['M'], []).append(row['说明'])
+        elif row['结论'] == '完整':
+            complete.setdefault(row['M'], []).append(row.get('说明') or '完整')
     pending = {}
     out = []
     for record in sess['releases']:
@@ -11401,6 +11404,8 @@ def display_pending_lines(sess, current):
             continue
         if details:
             out.append('- 第%d条核回：%s' % (number, '；'.join(details)))
+        if number in complete:
+            out.append('- 第%d条已登记显示完整（既往观察）：%s' % (number, '；'.join(complete[number])))
         if number in seen:
             out.append('- 第%d条手机显示有缺：%s（既往观察，待当前证据核回）' % (number, '；'.join(seen[number])))
         pending.setdefault(missing, []).append(str(number))

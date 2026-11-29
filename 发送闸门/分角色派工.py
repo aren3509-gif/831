@@ -3,10 +3,11 @@
 from copy import deepcopy
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 from tempfile import NamedTemporaryFile
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
 
@@ -15,6 +16,32 @@ from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 冷读包文件 = '学生冷读包.json'
 正式包文件 = '正式审查包.json'
 首件文件 = '冷读首件.json'
+
+# 数学二现行引用核对，按学生实际能看到的 Markdown 图序取路径。
+INLINE_LINK = re.compile(r'!?\[[^\]\n]*\]\(\s*(?:<([^>]+)>|([^()\s]+(?:\([^()]*\)[^()\s]*)*))\s*\)')
+INLINE_CODE = re.compile(r'(?P<ticks>`+).*?(?P=ticks)')
+
+
+def local_links(text):
+    fence = None
+    for number, line in enumerate(text.splitlines(), 1):
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
+        if marker:
+            prefix, rest = marker.groups()
+            if fence is None:
+                fence = prefix
+            elif prefix[0] == fence[0] and len(prefix) >= len(fence) and not rest.strip():
+                fence = None
+            continue
+        if fence:
+            continue
+        for match in INLINE_LINK.finditer(INLINE_CODE.sub('', line)):
+            url = match[1] or match[2]
+            if not url or url.startswith(('#', '/', '\\')):
+                continue
+            link = urlsplit(url)
+            if not link.scheme and link.path:
+                yield number, unquote(link.path), match[0].startswith('!')
 
 
 def 编码JSON(对象):
@@ -27,8 +54,10 @@ def 附件顺序(附件):
             for 序号, 项 in enumerate(附件, 1)]
 
 
-def 派工卡(角色, 目标, 输入, 动作, 边界, 产物, 通过, 退回):
-    return dict(zip(必填项, (责任人[角色], 目标, 输入, 动作, 边界, 产物, 通过, 退回), strict=True))
+# 来源：math2/main 37f482c，工具/主控指令.py。
+def card(role, target, inputs, actions, boundary, artifact, acceptance, retry):
+    return {'责任人': role, '目标': target, '可见输入': inputs, '执行动作': actions, '权限边界': boundary,
+            '交付物': artifact, '通过条件': acceptance, '退回处理': retry}
 
 
 def 出包命令(命令, 草稿, *参数):
@@ -162,7 +191,7 @@ def 按角色组卡(本次):
     主控冷读 = [{'获取': 出包命令('冷读包', 稿名), **冷读输入}] if 冷读输入 else []
     主控输入 = [稿, *([正式输入] if 正式输入 else []), *主控冷读, *附件, *照片]
     任务 = {
-        '主控': 派工卡('主控', 对象 + ' 教师侧核对', 主控输入,
+        '主控': card(责任人['主控'], 对象 + ' 教师侧核对', 主控输入,
                       ['核对现行稿、规则版本、图文顺序及审查包摘要。',
                        '先收本版冷读，再分别送审。' if 冷读输入 else '按当前稿的适用规则送审。',
                        f'按 831 正常闸门核回 {总审数} 份独审和本条适用证据。'],
@@ -170,7 +199,7 @@ def 按角色组卡(本次):
                       '首件原文、同版有效回执和正常入口的退出结果',
                       '同版稿件和各角色回执可核回；封存、取用和核发以原闸门判定为准。',
                       '按闸门原判回到作者、冷读或独审，保全首件后复验。'),
-        '作者': 派工卡('作者', 对象 + ' 对齐登记来源逐问成稿', [稿, *本次['作者来源'], *附件, *照片],
+        '作者': card(责任人['作者'], 对象 + ' 对齐登记来源逐问成稿', [稿, *本次['作者来源'], *附件, *照片],
                       ['按当前目标核齐题意、条件、各问所求及全部输出，独立复算经济含义、单位和边界。',
                        '照顺序核正文与图；准入净题只保完整题干、原图、选项和标准要求。'],
                       '按现行教学登记准备正文。保护题面、方法和答卷按原定时点释放。',
@@ -179,7 +208,7 @@ def 按角色组卡(本次):
                       '修复最早断点，按修后稿重新出包。'),
     }
     if 冷读输入:
-        任务['冷读'] = 派工卡('冷读', '按学生实际顺序首次读本条图文', [冷读输入, *附件],
+        任务['冷读'] = card(责任人['冷读'], '按学生实际顺序首次读本条图文', [冷读输入, *附件],
                             ['逐句说明此时学生理解的任务、首次遇到的术语和最早断点，逐张按顺序读图。',
                              '照抄包内的草稿指纹、冷读包指纹、天、阶段、冷读轮，写稳定号和会话。'],
                             '只访问学生冷读包及列出的当前图片；教师稿、母本、规则、考核、未到时点的答卷和以前的判词均无访问权。',
@@ -193,7 +222,7 @@ def 按角色组卡(本次):
         审者材料 = {键: 正式输入[键] for 键 in ('材料', '包SHA256', '审查序号', '包内文件')}
         if '文件' in 正式输入:
             审者材料['文件名'] = Path(正式输入['文件']).name
-        任务['独审'] = 派工卡('独审', 对象 + f' 第{正式输入["审查序号"]}份独立核验', [审者材料, *附件, *照片],
+        任务['独审'] = card(责任人['独审'], 对象 + f' 第{正式输入["审查序号"]}份独立核验', [审者材料, *附件, *照片],
                             ['仅用本次正式审查包，逐项、逐处核题意、经济逻辑、推导、边界和图义，独立完成抽取考核。',
                              '按本包作答要求填写真实审查端、型号、强度、读取范围和受信宿主签发标识。'],
                             '与作者、主控委托人、冷读者和其他审查运行分离；只读本包及获准的本条材料，保持互盲。',
@@ -428,6 +457,8 @@ def 冷读学生视图(gate, 原包, 图序):
     视图['正文'] = gate.IMAGE.sub(lambda 图: f'![{图[1]}]({quote(next(图路))})', 视图['正文'])
     视图['学生此前读过的本段各条'] = gate.IMAGE.sub(
         lambda 图: f'【此前配图：{图[1]}】' if 图[1] else '【此前配图】', 视图['学生此前读过的本段各条'])
+    实际图序 = [目标 for _, 目标, 是图 in local_links(视图['正文']) if 是图]
+    gate.need(实际图序 == [项['包内文件'] for 项 in 图序], '学生正文实际图序与出包附件不同，请核对图位后重新出包')
     视图['冷读包SHA256'] = gate.cold.digest(原包)
     return 视图
 
