@@ -1,0 +1,42 @@
+隔离基准 01250db7394dc07a1c813165491fd3c4f314f935；无远端
+=== D6 平台适配器现况及端别对照 ===
+原投递只读查询 GPT: 待核独立来源：lookup-release 需要本端平台原件或独立签认；普通用户宿主只能证明本地收件
+原投递只读查询 Claude: 待核独立来源：lookup-release 需要本端平台原件或独立签认；普通用户宿主只能证明本地收件
+GPT 独立锁校验：GPT
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 1 --截图 手机课堂记录/d6-synthetic.txt --结论 完整 [退出 0]
+已登记第1天第1条手机显示：完整
+Claude 独立锁校验：Claude
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 2 --截图 手机课堂记录/d6-synthetic.txt --结论 完整 [退出 0]
+已登记第1天第2条手机显示：完整
+缺 holder 独立锁校验：授课权.json：授课权缺少 holder 字段
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 3 --截图 手机课堂记录/d6-synthetic.txt --结论 完整 [退出 0]
+已登记第1天第3条手机显示：完整
+未知端 独立锁校验：授课权.json：授课权 holder 是未知端别
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 4 --截图 手机课堂记录/d6-synthetic.txt --结论 完整 [退出 0]
+已登记第1天第4条手机显示：完整
+非字典 独立锁校验：授课权.json：授课权必须是 JSON 对象
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 5 --截图 手机课堂记录/d6-synthetic.txt --结论 完整 [退出 0]
+已登记第1天第5条手机显示：完整
+同一个显示核对入口对五类输入一律登记；独立授课权校验仅接受 GPT、Claude。
+=== D8 本地整段收件实际校验器 ===
+全齐正确: [1, 2, 3]
+只错第三条图: 受控收件中实际附件数量、顺序或字节与信封不同：release:1:3
+第2条整缺，第3条图字节错: 受控收件入列顺序不同：应为 release:1:2，实为 release:1:3
+单条只读查回第1条: delivered
+单条只读查回第2条: unknown
+单条只读查回第3条: 受控收件中实际附件数量、顺序或字节与信封不同：release:1:3
+第2条整缺，第3条正文错: 受控收件入列顺序不同：应为 release:1:2，实为 release:1:3
+单条只读查回第1条: delivered
+单条只读查回第2条: unknown
+单条只读查回第3条: 受控收件信封字节与原持久授权不同：release:1:3
+第2条图错，第3条整缺: 受控收件中实际附件数量、顺序或字节与信封不同：release:1:2
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门/授课权结构回归.py -v [退出 0]
+test_direct_historical_repair_and_existing_exemption_never_use_malformed_lock (__main__.D10.test_direct_historical_repair_and_existing_exemption_never_use_malformed_lock) ... ok
+test_four_invalid_as_current_and_parent_in_history (__main__.D10.test_four_invalid_as_current_and_parent_in_history) ... ok
+test_legal_gpt_claude_explicit_release_and_first_no_file (__main__.D10.test_legal_gpt_claude_explicit_release_and_first_no_file) ... ok
+test_native_readback_matches_holders_and_rejects_malformed (__main__.D10.test_native_readback_matches_holders_and_rejects_malformed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.949s
+
+OK

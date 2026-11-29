@@ -1,0 +1,52 @@
+隔离基准 01250db7394dc07a1c813165491fd3c4f314f935；无远端
+=== D5 本地单条读回对照 ===
+原仓内受控授权身份: delivered
+同号重发的另一授权: 查回请求不等于原持久授权身份
+分叉缓存的另一放行提交及日志引用: 查回请求不等于原持久授权身份
+另一平台线程、平台分支、放行时间及首末范围: 查回请求不等于原持久授权身份
+同名错图（路径和图位保留，只换字节）: 受控收件中实际附件数量、顺序或字节与信封不同：release:1:1
+平台线程、分支等附加字段被本地精确身份比较一律拒绝；本地身份没有这些字段，也没有平台正例。
+=== D7 本地收件及实际显示核对、日报 CLI ===
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 日报 --天 1 [退出 0]
+日报：发送闸门/日报/第01天.md
+- 平台显示待核（不拦保存，收到截图后用“显示核对”登记）：第1、2条
+本地单条只读查回（整条不存在）: unknown
+本地单条只读查回（只缺第二张图）: 受控收件中实际附件数量、顺序或字节与信封不同：release:1:1
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 1 --截图 手机课堂记录/d7-测试-只见图一.png --结论 有缺 [退出 1]
+闸门拒绝：有缺时须写清缺在哪（哪张图、哪一边、哪段文字）
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 1 --截图 手机课堂记录/d7-测试-只见图一.png --结论 有缺 --说明 第2张图未显示 [退出 0]
+已登记第1天第1条手机显示：有缺
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 日报 --天 1 [退出 0]
+日报：发送闸门/日报/第01天.md
+- 第1条手机显示有缺：第2张图未显示
+- 平台显示待核（不拦保存，收到截图后用“显示核对”登记）：第2条
+在同一原图位补回精确字节后本地查回: delivered
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 日报 --天 1 [退出 0]
+日报：发送闸门/日报/第01天.md
+- 第1条手机显示有缺：第2张图未显示
+- 平台显示待核（不拦保存，收到截图后用“显示核对”登记）：第2条
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 1 --截图 手机课堂记录/d7-测试-只见图一.png --结论 完整 [退出 1]
+闸门拒绝：同一截图已登记了不同结论
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 1 --截图 手机课堂记录/d7-测试-原图二.png --结论 完整 [退出 0]
+已登记第1天第1条手机显示：完整
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 日报 --天 1 [退出 0]
+日报：发送闸门/日报/第01天.md
+- 第1条手机显示有缺：第2张图未显示
+- 平台显示待核（不拦保存，收到截图后用“显示核对”登记）：第2条
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 2 --截图 手机课堂记录/d7-测试-原图二.png --结论 完整 [退出 0]
+已登记第1天第2条手机显示：完整
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 日报 --天 1 [退出 0]
+日报：发送闸门/日报/第01天.md
+- 第1条手机显示有缺：第2张图未显示
+同一幅文件可以登记至另一条，且原缺项在补原图和另登完整之后均仍存在。
+=== D9 重复与历史原稿字节对照 ===
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 2 --截图 手机课堂记录/d7-测试-原图二.png --结论 完整 [退出 0]
+已登记第1天第2条手机显示：完整
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -B 发送闸门.py 显示核对 --天 1 --条 2 --截图 手机课堂记录/d7-测试-原图二.png --结论 完整 [退出 0]
+已登记第1天第2条手机显示：完整
+重复同一截图登记: 3→3 条，文件原字节不变
+重复本地只读核回两次：收件库原字节不变
+本地收件原正文变动: 受控收件信封字节与原持久授权不同：release:1:1
+固定 A1 历史附录及全部 2 项来源原字节：通过
+仅改一份原件字节: 第1天旧稿补核答：A1原始证据文件变化：手机课堂记录/D1-A1最终稿原文.txt
+恢复原字节后固定附录重新通过。此验的是 A1 旧核答，不涵盖平台导入或平台历史免核。
