@@ -1,0 +1,90 @@
+R6 独立复验｜仓外隔离检出
+下列输出由原进程捕获，保留退出码、标准诊断、场景摘要；课堂原话及覆盖不到的其他原输出不落日志。
+
+## 正反对照｜python3 -B 发送闸门.py 自检
+固定基线 29799d8d66a3320211e3ca5e14eefe2f7d86cbce 历史序号 84 原文件角色 已收最终稿 本批定位双指纹匹配 片段字符数 22 片段SHA256 7daa3629394cc142175b7b7272fdc0dbb0269a9704ef03d17cebe6f766998e38
+纯判定逐字重用，及与干净对照只相差一个附属字段的重用，均使用同一片段。
+current 20d0a47b8c5368d9b9fa2ba1485610b7fe554c97
+基线 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；回归样例 151 条全部达到预期。
+合成对照 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；回归样例 152 条全部达到预期。
+逐字复制 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；回归样例 152 条全部达到预期。
+附属字段复制 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；回归样例 152 条全部达到预期。
+恢复基线 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；回归样例 151 条全部达到预期。
+candidate b3ab1f4953471fc6c437a3d891300a17cad2edf0
+基线 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；执行回归 150 条全部达到预期；保留 3 条历史记录。
+合成对照 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；执行回归 151 条全部达到预期；保留 3 条历史记录。
+逐字复制 | 退出 | 1 | 未回显原话 | True | 原输出行数 | 2 | 自检不过：
+附属字段复制 | 退出 | 1 | 未回显原话 | True | 原输出行数 | 2 | 自检不过：
+恢复基线 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；执行回归 150 条全部达到预期；保留 3 条历史记录。
+merged debb4aabd9b6aa0af6f72493ad41a9b05a8921b3
+基线 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；执行回归 150 条全部达到预期；保留 3 条历史记录。
+合成对照 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；执行回归 151 条全部达到预期；保留 3 条历史记录。
+逐字复制 | 退出 | 1 | 未回显原话 | True | 原输出行数 | 2 | 自检不过：
+附属字段复制 | 退出 | 1 | 未回显原话 | True | 原输出行数 | 2 | 自检不过：
+恢复基线 | 退出 | 0 | 未回显原话 | True | 原输出行数 | 1 | 自检通过：条目 2814 条全部已确认；执行回归 150 条全部达到预期；保留 3 条历史记录。
+
+## 各复制样例的拒因｜自检一次追加两条
+固定基线 29799d8d66a3320211e3ca5e14eefe2f7d86cbce 历史序号 84 原文件角色 已收最终稿 本批定位双指纹匹配 片段字符数 22 片段SHA256 7daa3629394cc142175b7b7272fdc0dbb0269a9704ef03d17cebe6f766998e38
+纯判定逐字重用，及与干净对照只相差一个附属字段的重用，均使用同一片段。
+candidate
+自检不过：
+  回归样例未达预期：第154条 期望 可执行合成回归 实得 含已核实的学生原话或定位片段
+  回归样例未达预期：第155条 期望 可执行合成回归 实得 含已核实的学生原话或定位片段
+merged
+自检不过：
+  回归样例未达预期：第154条 期望 可执行合成回归 实得 含已核实的学生原话或定位片段
+  回归样例未达预期：第155条 期望 可执行合成回归 实得 含已核实的学生原话或定位片段
+
+## 无冲突试装
+临时合并提交 debb4aabd9b6aa0af6f72493ad41a9b05a8921b3；树 5f724eb3871d307f3f78eb1ba1ad779972c1269e
+git diff --check 20d0a47..HEAD：0
+git apply --check --3way 对 b3ab1f4：0
+
+## 真实规则分派｜试装树数据，临时追加元数据
+[["合成-6f184083b6b620e341b5a067", "审查必问 Q-R6-DYNAMIC", "在审查包", true], ["合成-1ccf2e10bee48b1f637dc952", "待程序化", "在审查包", true], ["合成-89179cc578f98f094623a896", "拦 F29", "F16,F29", true], ["T6-冷读词仅取此前真实自述", "重启前自述按时间入包，未知与其他路线私注不作遗忘", "重启前自述按时间入包，未知与其他路线私注不作遗忘", true]]
+失败项目 []
+原 150 条执行 + 新增 4 条执行，历史 3 条原话未执行。原 T6 样例与已核第一稿字节相符，首稿和第二稿专用规则均实测。
+
+## 候选专项｜b3ab1f4
+python3 -B 发送闸门/回归样例原话核验回归.py
+Ran 26 tests in 13.754s
+OK
+
+## 固定元数据键误拒｜试装树原程序与仓外合成会话
+已提交可信模拟学生短答；旧例字节原样、自检 0
+新配方证明校验通过；新例回归数据中的唯一命中为固定日号键；无日号来源的对照自检 0
+带合法日号及已核原件的新合成样例 自检 退出 1 命中原话分支
+带合法日号及已核原件的新合成样例 日结检查 退出 1 命中原话分支
+
+## 试装专项补齐开课口令测试依赖后
+test_a_located_fragment_applies_without_day_or_label_in_another_sample (__main__.RegressionOriginTests.test_a_located_fragment_applies_without_day_or_label_in_another_sample) ... ok
+test_append_preserves_previous_version_and_requires_order (__main__.RegressionOriginTests.test_append_preserves_previous_version_and_requires_order) ... ok
+test_arbitrary_role_file_does_not_grant_source_identity (__main__.RegressionOriginTests.test_arbitrary_role_file_does_not_grant_source_identity) ... ok
+test_bad_fingerprints_missing_synthesis_and_unrelated_commit (__main__.RegressionOriginTests.test_bad_fingerprints_missing_synthesis_and_unrelated_commit) ... ok
+test_clean_new_samples_still_require_independent_synthetic_evidence (__main__.RegressionOriginTests.test_clean_new_samples_still_require_independent_synthetic_evidence) ... ok
+test_cli_reconstruction_with_independent_incident_location (__main__.RegressionOriginTests.test_cli_reconstruction_with_independent_incident_location) ... ok
+test_committed_insertion_or_replacement_cannot_become_retained_history (__main__.RegressionOriginTests.test_committed_insertion_or_replacement_cannot_become_retained_history) ... ok
+test_duplicate_json_key_cannot_hide_the_original (__main__.RegressionOriginTests.test_duplicate_json_key_cannot_hide_the_original) ... ok
+test_final_receipt_points_to_student_original_file (__main__.RegressionOriginTests.test_final_receipt_points_to_student_original_file) ... ok
+test_header_source_labels_and_borrowed_old_number_do_not_bypass (__main__.RegressionOriginTests.test_header_source_labels_and_borrowed_old_number_do_not_bypass) ... ok
+test_known_words_at_first_admission_not_latest_day_or_commit_date (__main__.RegressionOriginTests.test_known_words_at_first_admission_not_latest_day_or_commit_date) ... ok
+test_new_free_text_signed_by_authority_in_original_install_tree (__main__.RegressionOriginTests.test_new_free_text_signed_by_authority_in_original_install_tree) ... ok
+test_new_process_and_sample_in_one_save_use_observed_student_words (__main__.RegressionOriginTests.test_new_process_and_sample_in_one_save_use_observed_student_words) ... ok
+test_no_day_full_body_is_blocked_before_measurement (__main__.RegressionOriginTests.test_no_day_full_body_is_blocked_before_measurement) ... ok
+test_old_clean_and_image_execute_while_verified_history_exits (__main__.RegressionOriginTests.test_old_clean_and_image_execute_while_verified_history_exits) ... ok
+test_optional_quotation_fields_and_malformed_header_are_private (__main__.RegressionOriginTests.test_optional_quotation_fields_and_malformed_header_are_private) ... ok
+test_ordinary_append_checks_future_q_and_instruction_binding (__main__.RegressionOriginTests.test_ordinary_append_checks_future_q_and_instruction_binding) ... ok
+test_retired_pure_verdict_shapes_use_actual_f20_on_synthetic_answers (__main__.RegressionOriginTests.test_retired_pure_verdict_shapes_use_actual_f20_on_synthetic_answers) ... ok
+test_reusable_verified_sources_and_full_field_binding (__main__.RegressionOriginTests.test_reusable_verified_sources_and_full_field_binding) ... ok
+test_rule_error_does_not_echo_sample_fields_or_exception_text (__main__.RegressionOriginTests.test_rule_error_does_not_echo_sample_fields_or_exception_text) ... ok
+test_save_preflight_and_receipt_admit_new_q_then_reject_changed_payload (__main__.RegressionOriginTests.test_save_preflight_and_receipt_admit_new_q_then_reject_changed_payload) ... ok
+test_save_preflight_refuses_copy_before_receipt_or_other_save_work (__main__.RegressionOriginTests.test_save_preflight_refuses_copy_before_receipt_or_other_save_work) ... ok
+test_saved_student_words_are_shared_across_both_entrypoints_and_fields (__main__.RegressionOriginTests.test_saved_student_words_are_shared_across_both_entrypoints_and_fields) ... ok
+test_sender_controls_neither_recipe_text_nor_auxiliary_fields (__main__.RegressionOriginTests.test_sender_controls_neither_recipe_text_nor_auxiliary_fields) ... ok
+test_subsequent_punctuation_does_not_disqualify_prior_generated_rows (__main__.RegressionOriginTests.test_subsequent_punctuation_does_not_disqualify_prior_generated_rows) ... ok
+test_unreconciled_or_wrong_student_identity_cannot_be_used (__main__.RegressionOriginTests.test_unreconciled_or_wrong_student_identity_cannot_be_used) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 7.363s
+
+OK
