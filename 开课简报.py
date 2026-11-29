@@ -171,27 +171,138 @@ def stage_seq(stages):
     return '→'.join(out)
 
 
-def completed_ids(state):
-    c = state.get('completedStages') or {}
-    if isinstance(c, dict):
-        return set(c)
-    return {x.get('stageId') if isinstance(x, dict) else x for x in c}
+def completed_ids(state, receipt=None):
+    """以实际完成证据为准；当前课程日采用可信回执的执行判定。"""
+    done = {sid for sid, fact in (state.get('completedStages') or {}).items()
+            if fact.get('formal') is True and fact.get('complete') is True and fact.get('actualEvidence')}
+    if receipt:
+        done.difference_update(row['reference'] for row in receipt['pendingCandidates']
+                               if row.get('kind') == 'unconfirmed-stage')
+    return done
 
 
-def day_steps(day, done, *, report_progress=True):
-    reg = load(REGISTRY)
-    acts = sorted((a for a in reg['activities'] if a['day'] == day), key=lambda a: a.get('order', 0))
-    return [(a, next((i for i, s in enumerate(a['stages'], 1) if s['stageId'] not in done), None)
-             if report_progress else None) for a in acts]
+def day_activities(reg, day):
+    return sorted((a for a in reg['activities'] if a['day'] == day), key=lambda a: a.get('order', 0))
 
 
-def plan_resume(steps):
-    return next(((a['activityId'], step, a['stages'][step - 1]) for a, step in steps if step is not None), None)
+def first_plan_step(activity, done):
+    return next((i for i, stage in enumerate(activity['stages'], 1) if stage['stageId'] not in done), None)
+
+
+def restart_active(state):
+    clock = state.get('occupiedClock') or {}
+    history = (state.get('occupiedContinuationHistory') or {}).get('1', [])
+    policy = clock.get('restartPolicy') or {}
+    return (state.get('day') == 1 and bool(history) and clock.get('continuationSession') == len(history)
+            and policy.get('choice') == '重启第1天' and history[-1].get('restartPolicy') == policy)
+
+
+def plan_focus(reg, state, receipt, day, done):
+    if not receipt or receipt.get('day') != day:
+        return None
+    stage = receipt.get('currentStageId')
+    attempts = state.get('activeAttempts') or {}
+    attempt = attempts.get(stage, {})
+    if any(row.get('kind') == 'actual-breakpoint' and row.get('reference') == stage
+           for row in receipt['pendingCandidates']):
+        return stage
+    if day == 1:
+        if restart_active(state):
+            if attempt and attempt.get('writeClosed') is not True:
+                return stage
+            if stage and stage not in done:
+                return restart_submission_focus(reg, state, day, stage, attempts)
+            return None
+        return stage if stage not in done else None
+    first = day_plan_selection(reg, day, done)
+    if first:
+        activity, _, previous = first
+        closed = attempts.get(previous['stageId'], {})
+        if closed.get('writeClosed') is True and closed.get('writeCloseEvidence') and any(
+                st['stageId'] == stage and st['kind'] == 'freeze-draft' for st in activity['stages']):
+            return stage
+    return None
+
+
+def registered_write_freezes(reg, day, activity_id):
+    for task in reg.get('learningTasks', []):
+        events = task.get('executionEvents')
+        if events:
+            # 按写作日和实际活动选择本次执行事件；同一任务可在数日各有一稿。
+            for event in events:
+                if (event.get('plannedDay') == day and event.get('activityId') == activity_id
+                        and event.get('writeStageId') and event.get('freezeStageId')):
+                    yield event['writeStageId'], event['freezeStageId']
+        elif (task.get('plannedDay') == day and task.get('costOwner') == activity_id
+              and task.get('writeStageId') and task.get('freezeStageId')):
+            yield task['writeStageId'], task['freezeStageId']
+
+
+def registered_freeze_writes(reg, day, activity_id, freeze_stage):
+    return {write for write, freeze in registered_write_freezes(reg, day, activity_id) if freeze == freeze_stage}
+
+
+def closed_write_attempt(attempt, activity_id):
+    return bool(attempt.get('activityId') == activity_id and attempt.get('attemptId')
+                and attempt.get('startedEvidence') and attempt.get('writeClosed') is True
+                and attempt.get('writeCloseEvidence'))
+
+
+def restart_submission_focus(reg, state, day, stage, attempts):
+    """重启续段已收稿时，按当前登记阶段定位，作答身份仍归原写作阶段。"""
+    selected = day_plan_selection(reg, day, set(), focus=stage)
+    if not selected or selected[2]['stageId'] != stage:
+        return None
+    activity, step, _ = selected
+    aid = activity['activityId']
+    freeze_writes = registered_freeze_writes(reg, day, aid, stage)
+    if any(row['stageId'] in freeze_writes and closed_write_attempt(attempts.get(row['stageId'], {}), aid)
+           for row in activity['stages'][:step]):
+        return stage
+    write_stages = {row['stageId'] for row in activity['stages'][:step - 1] if 'write' in row['kind']}
+    for draft in (state.get('frozenDrafts') or {}).values():
+        binding = draft.get('taskBinding') or {}
+        if (draft.get('frozen') is True and binding.get('activityId') == aid and binding.get('checkStageId') == stage
+                and binding.get('attemptId') and binding.get('writeStageId') in write_stages):
+            return stage
+    return None
+
+
+def day_plan_selection(reg, day, done, *, report_progress=True, focus=None):
+    activities = day_activities(reg, day)
+    if focus:
+        for activity in activities:
+            for step, stage in enumerate(activity['stages'], 1):
+                if stage['stageId'] == focus:
+                    return activity, step, stage
+    for activity in activities:
+        step = first_plan_step(activity, done) if report_progress else 1
+        if step:
+            return activity, step, activity['stages'][step - 1]
+    return None
+
+
+def opening_plan(reg, state, receipt, day, done):
+    """简报和闸门校验共用原日表选段及进度显示。"""
+    state = state or {}
+    focus = plan_focus(reg, state, receipt, day, done)
+    report_progress = day != 1 or state.get('formalStarted') is not True
+    if not report_progress and receipt and receipt.get('day') == day and not restart_active(state):
+        first = day_plan_selection(reg, day, done, report_progress=False)
+        report_progress = bool(receipt.get('recordedStages') or (first and focus and focus != first[2]['stageId']))
+    resume = day_plan_selection(reg, day, done, report_progress=report_progress, focus=focus)
+    return report_progress, focus, resume
+
+
+def plan_steps(reg, day, done, selection, *, report_progress, focus):
+    return [(a, selection[1] if focus and selection and a == selection[0] else
+             first_plan_step(a, done) if report_progress else None)
+            for a in day_activities(reg, day)]
 
 
 def plan_row(activity, step, *, report_progress):
     aid = activity['activityId']
-    status = ('原计划' if not report_progress else
+    status = ('原计划' if not report_progress and step is None else
               '已完成' if step is None else f'从第{step}段起')
     return (
         f"{activity['order']}. {aid}｜{activity['minutes']:g}分｜{status}｜{stage_seq(activity['stages'])}",
@@ -257,16 +368,16 @@ def verify_day_plan(content, day, steps, resume, state, pending, *, report_progr
         # 旧版仅在阶段序列前多写“阶段：”，活动的显示步号仍须相同。
         prefix, stage_sequence = row.rsplit('｜', 1)
         if line not in (row, f'{prefix}｜阶段：{stage_sequence}'):
-            raise ValueError(f'简报第{day}天活动 {aid} 的日表显示或选段不一致')
+            raise ValueError(f'简报缺原日表选段或选段不符：第{day}天活动 {aid} 的日表显示或选段不一致')
         line = next(rows, None)
         legacy_entry = None
         if line and line.startswith('   入口：'):
             legacy_entry = line.removeprefix('   入口：')
             line = next(rows, None)
         if line != locator:
-            raise ValueError(f'简报第{day}天活动 {aid} 的定位命令与第{step or 1}段不一致')
+            raise ValueError(f'简报缺原日表定位或定位不符：第{day}天活动 {aid} 的定位命令与第{step or 1}段不一致')
         line = next(rows, None)
-        selected = resume and aid == resume[0]
+        selected = resume and a == resume[0]
         if line and line.startswith('   （定位失败：') and line.endswith('；开讲前必须先解决）'):
             if selected:
                 raise ValueError(f'简报第{day}天恢复点标记定位失败：{aid}')
@@ -283,19 +394,17 @@ def verify_day_plan(content, day, steps, resume, state, pending, *, report_progr
         raise ValueError(f'简报第{day}天原日表含额外活动或定位内容')
 
 
-def day_plan(day, done, *, report_progress=True):
-    steps = day_steps(day, done, report_progress=report_progress)
+def day_plan(position):
     m = mobile()
     lines, total = [], 0
-    for a, step in steps:
+    for a, step in position['plan_steps']:
         total += a['minutes']
-        lines.extend(plan_row(a, step, report_progress=report_progress))
+        lines.extend(plan_row(a, step, report_progress=position['plan_progress']))
         try:
             checked_locator(m.index, a, step or 1)
         except Exception as exc:
             lines.append(f'   （定位失败：{exc}；开讲前必须先解决）')
-    return total, lines, plan_resume(steps)
-
+    return total, lines
 
 
 def pending_lines(label, pending):
@@ -429,22 +538,25 @@ def value_line(label, value, limit=400):
 
 
 def restart_point_lines(state, pending):
-    if state.get('day') != 1 or not pending:
+    clock = state.get('occupiedClock') or {}
+    if state.get('day') != 1 or not (pending or (clock.get('closeEvidence') or {}).get('pendingWork')):
         return []
-    if (state.get('occupiedClock') or {}).get('continuationSession'):
+    if restart_active(state):
         sent = dict.fromkeys(row['stageId'] for row in state.get('day1RestartReviewDeliveries', [])
                              if row.get('day') == 1 and row.get('stageId'))
         return ['- 下一起点：**第1天重启已开始**。按实际发送、各稿补核和当前只读回执核对下一段。',
                 f"- 已登记的第1天复习发送：{'、'.join(sent) or '无'}。"]
+    if clock.get('closed') is not True:
+        return []
     names = supplemental_check_names(pending)
-    return ['- 下一起点：**第1天重启：从开场白开始，按重启教稿完整重教**；' +
+    return ['- 下一起点：**第1天已封存有未完，须取得本次真实续课授权；重启从开场白开始，按重启教稿完整重教**；' +
             ('冻结原稿（' + '、'.join(names) + '）在各自讲解之后的核答位置补核答，只核原稿、不要求重抄；' if names else '') +
             '顺序与操作见《方案/带学规则.md》“第1天重启”一节及第三节第20条。']
 
 
 def plan_resume_line(day, resume):
     if resume:
-        return f"- 第{day}天计划恢复点：{resume[0]} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。"
+        return f"- 第{day}天计划恢复点：{resume[0]['activityId']} 第{resume[1]}段（{resume[2]['stageId']}，{resume[2]['kind']}）。"
     return f'- 第{day}天计划阶段均已完成；若上面无事务、欠时和未完，按日结处理。'
 
 
@@ -452,6 +564,16 @@ def report_footer(code, timestamp):
     return (f'简报标识：{code}（生成于 {timestamp} 北京时间；只标识本次简报内容，不证明已读或已获准入）\n'
             '向用户报告：版本、正式状态与日号、真实恢复点、需读的规则改动（如有）、简报标识。'
             '用户已下达开课口令时，按闸门前检、原可信事务和后检接续；全部通过才允许教学。\n')
+
+
+def opening_session_plan(state, receipt, day):
+    spec = importlib.util.spec_from_file_location('gate831_brief_opening', ROOT / '发送闸门.py')
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    try:
+        return gate.read_opening_plan(state, receipt, day)
+    except gate.GateError as exc:
+        raise ValueError(str(exc)) from exc
 
 
 def build():
@@ -462,7 +584,7 @@ def build():
     day = state.get('day') if formal else 1
     lock_path = ROOT / '授课权.json'
     lock = json.loads(lock_path.read_text(encoding='utf-8')) if lock_path.is_file() else {}
-    done = completed_ids(state)
+    done = completed_ids(state) if formal else set()
     plan_day = day
     pending = []
 
@@ -476,7 +598,7 @@ def build():
         out.append(f"- 正式课：已开始，开始日 {state.get('formalStartDate')}，当前第{day}天"
                    f"{'（本日已封存）' if sealed else ''}；正式结果 {len(state.get('formalResults', []))} 条")
         if day == 1:
-            out.append('- **处理顺序**：先核活跃事务、欠时和进行中的真实尝试，再按下列第1天重启起点、实际发送和未完回执推进。'
+            out.append('- **处理顺序**：先核活跃事务、欠时和进行中的真实尝试，再按实际发送、未完回执和下列恢复点推进。'
                        '本节任一项读取失败就停下诊断，不开讲。')
         else:
             out.append('- **处理顺序**：活跃事务 → 未结欠时 → 欠项与未完（含上日带入、条件深化待完成）→ 进行中尝试 → 计划恢复点。'
@@ -501,7 +623,7 @@ def build():
         show('  整卷欠时', state.get('paperTimeDebt'))
         carried = state.get('pendingWorkFromPreviousDay') or []
         out.append(f'- 上一时段带入的未完快照：{len(carried)}项；当前未完以下列回执/封存清单逐项为准，旧快照保留在运行账pendingWorkFromPreviousDay及occupiedContinuationHistory，不能靠删快照记完成。' if carried else '- 上一时段带入的未完：无')
-        historical_pending = []
+        historical_pending, rec = [], None
         current_verified = False
         if sealed:
             ok = gate is not None and clock.get('closedSHA256') == gate.recovery.object_sha(
@@ -520,6 +642,7 @@ def build():
                 if not isinstance(pending, list):
                     raise ValueError('当前回执未完清单结构异常')
                 current_verified = True
+                done = completed_ids(state, rec)
                 out.append(f"- 当前只读回执：状态 {rec.get('status')}｜当前阶段 {rec.get('currentStageId')}")
                 out += pending_lines('当前回执未完清单', pending)
                 show('条件深化待完成（回执）', rec.get('conditionalDepthPending'), 800)
@@ -534,13 +657,22 @@ def build():
         if (seal_verified and current_verified and not clock.get('openContinuation') and gate.recovery.day_number(day + 1)
                 and (day != 1 or not (pending or historical_pending))):
             plan_day = day + 1
-        total, plan_lines, resume = day_plan(plan_day, done, report_progress=plan_day != 1)
-        if plan_day != 1:
-            out.append(plan_resume_line(plan_day, resume))
+        try:
+            if not current_verified:
+                raise ValueError('缺经过核验的当前只读回执')
+            opening = opening_session_plan(state, rec, plan_day)
+        except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+            total = sum(a['minutes'] for a in day_activities(load(REGISTRY), plan_day))
+            plan_lines = ['- 停点待核，暂缓定位。']
+            out.append(f'- **第{day}天停点核对失败：{exc}。先诊断，再定位。**')
+        else:
+            total, plan_lines = day_plan(opening)
+            if opening['show_plan_resume']:
+                out.append(plan_resume_line(plan_day, opening['plan']))
         cp = json.dumps(state.get('checkpoint'), ensure_ascii=False)
         out.append(f"- 运行账 checkpoint 历史定位原文（不代替上述按真实阶段计算的恢复点）：{cp[:1200]}{'…（截断，需要时读运行账）' if len(cp) > 1200 else ''}")
     else:
-        total, plan_lines, resume = day_plan(day, done)
+        total, plan_lines = day_plan(opening_session_plan(state, {}, day))
         out.append('- 正式课：未开始（须用户明说“正式开课”）。今日恢复点：第1天第1项第1段。')
         ov = load('学习记录/个人档案/学习总览.json').get('currentCheckpoint', {})
         out.append(f"- 课前试课停点（仅用于用户说“恢复试课”）：{ov.get('case')}｜待答：{ov.get('pendingOutput')}｜已收作答：{ov.get('learnerResponseReceived')}")

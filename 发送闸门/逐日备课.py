@@ -125,6 +125,8 @@ def build_day(root, day, gate=None):
     materials = {m['materialId']: m for m in reg['materials']}
     by_id = {s['stageId']: s for s in stages}
     combined = []
+    restart_a1 = None
+    restart_a1_original = None
     for item in items:
         if item['kind'] == '接手题':
             question = materials[item['material_id']]
@@ -132,6 +134,9 @@ def build_day(root, day, gate=None):
                              and '接手题绑定' not in part and gate.handoff_pair(
                                  materials[part['material_id']], question, by_id[item['stage']], reg)), None)
             if previous:
+                if day == 1 and previous['source'] + gate.HANDOFF_JOIN + item['source'] == gate.A1_FIRST_HANDOFF:
+                    restart_a1 = dict(previous, fields=list(previous['fields']))
+                    restart_a1_original = previous
                 previous['source'] += gate.HANDOFF_JOIN + item['source']
                 previous['body'] = gate.handoff_body(previous['body'], item['body'])
                 previous['body_sha256'] = _sha(previous['body'])
@@ -142,5 +147,11 @@ def build_day(root, day, gate=None):
     items = combined
     for index, item in enumerate(items, 1):
         item['filename'] = f"{index:03d}-{item['kind']}.md"
+    if day == 1:
+        if restart_a1 is None:
+            raise ValueError('第1天缺可逐字复用的A1重启纯讲解原块')
+        restart_a1['restart_variant_of'] = restart_a1_original['filename']
+        restart_a1['filename'] = f"{len(items)+1:03d}-讲解.md"
+        items.append(restart_a1)
     return {'day':day, 'items':items, 'excluded':excluded, 'activity_count':len(activities),
             'stage_count':len(stages), 'material_count':n_materials}
