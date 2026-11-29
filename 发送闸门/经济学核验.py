@@ -81,8 +81,70 @@ def _poly_eval(a, x):
     return sum(Fraction(c) * Fraction(x) ** i for i, c in enumerate(a))
 
 
-# 符号恒等式在这些互不相同的一般有理点上逐点精确求值；涉及的式子都是低次有理式。
-_GENERIC = [Fraction(n, d) for n, d in ((2, 7), (3, 11), (5, 13), (7, 17), (11, 19), (13, 23), (17, 29), (19, 31))]
+class _LaurentPolynomial:
+    """有理系数的有限单项式和。负整数指数仅用于题设非零的变量。"""
+
+    def __init__(self, terms):
+        self.terms = {powers: Fraction(coef) for powers, coef in terms.items() if coef}
+
+    @classmethod
+    def variable(cls, name):
+        return cls({((name, 1),): 1})
+
+    @classmethod
+    def _coerce(cls, value):
+        if isinstance(value, cls):
+            return value
+        if type(value) is int or isinstance(value, Fraction):
+            return cls({(): value})
+        return NotImplemented
+
+    def __add__(self, other):
+        other = self._coerce(other)
+        if other is NotImplemented:
+            return NotImplemented
+        terms = self.terms.copy()
+        for powers, coef in other.terms.items():
+            terms[powers] = terms.get(powers, 0) + coef
+        return self.__class__(terms)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return self * -1
+
+    def __sub__(self, other):
+        return self + -other
+
+    def __rsub__(self, other):
+        return other + -self
+
+    def __mul__(self, other):
+        other = self._coerce(other)
+        if other is NotImplemented:
+            return NotImplemented
+        terms = {}
+        for left, left_coef in self.terms.items():
+            for right, right_coef in other.terms.items():
+                powers = dict(left)
+                for name, exponent in right:
+                    powers[name] = powers.get(name, 0) + exponent
+                key = tuple(sorted((name, exp) for name, exp in powers.items() if exp))
+                terms[key] = terms.get(key, 0) + left_coef * right_coef
+        return self.__class__(terms)
+
+    __rmul__ = __mul__
+
+    def reciprocal(self):
+        if len(self.terms) != 1:
+            raise ValueError('符号核验只对题设非零的单项式取倒数')
+        (powers, coef), = self.terms.items()
+        return self.__class__({tuple((name, -exp) for name, exp in powers): 1 / coef})
+
+    def constant(self, name):
+        if any(self.terms):
+            raise ValueError('核验器的符号恒等式不成立：' + name)
+        return self.terms.get((), Fraction(0))
 
 
 def _exact_reference_results():
@@ -94,11 +156,6 @@ def _exact_reference_results():
         if computed != [str(v) for v in expected]:
             raise ValueError('核验器的独立重算不一致：' + name)
         output[name] = computed
-    def identity(name, func, args_count):
-        for k in range(len(_GENERIC) - args_count + 1):
-            if not func(*_GENERIC[k:k + args_count]):
-                raise ValueError('核验器的符号恒等式不成立：' + name)
-        return True
     p_r, p_v = (2, 1)
     record('最低费用与可行域', [3 - 1, 3 * p_r + 4 * p_v, 5 * p_r + 4 * p_v, 12 - p_r], [2, 10, 14, 10])
     cube = next(r for r in range(0, 28) if r ** 3 == 27)
@@ -124,14 +181,20 @@ def _exact_reference_results():
     y_opt = slope * x_opt
     utility = _Radical.power(x_opt, u[1]) * _Radical.power(y_opt, u[2])
     record('两商品边际效用及最优', [gap, x_opt, y_opt, utility], [0, 4, 4, 4])
-    def general(beta, gamma, px, py, pz, m):
-        eta = 1 - beta - gamma
-        shares, prices = [beta, gamma, eta], [px, py, pz]
-        demands = [a * m / p for a, p in zip(shares, prices)]
-        ok = sum(v * p for v, p in zip(demands, prices)) - m == 0
-        return ok and all(a / (v * p) == 1 / m for a, v, p in zip(shares, demands, prices))
-    identity('三商品一般需求', lambda b, g, x, y, z: general(b / 3, g / 3, x, y, z, b + g + 1), 5)
-    record('三商品一般需求', [0, '1/m', '1/m', '1/m'], [0, '1/m', '1/m', '1/m'])
+    variable = _LaurentPolynomial.variable
+    beta, gamma, px, py, pz, m = map(variable, ('beta', 'gamma', 'px', 'py', 'pz', 'm'))
+    shares = [beta, gamma, 1 - beta - gamma]
+    prices = [px, py, pz]
+    # 一般需求题设中三项份额、价格、收入为正，故价格和最优支出均可作分母。
+    demands = [share * m * price.reciprocal() for share, price in zip(shares, prices)]
+    spending = [quantity * price for quantity, price in zip(demands, prices)]
+    name = '三商品一般需求'
+    budget_gap = (sum(spending) - m).constant(name)
+    # 份额/各项支出 = 1/m 等价于份额*m - 各项支出 = 0。
+    ratio_gaps = [(share * m - cost).constant(name) for share, cost in zip(shares, spending)]
+    if ratio_gaps != [0, 0, 0]:
+        raise ValueError('核验器的符号恒等式不成立：' + name)
+    record(name, [budget_gap, '1/m', '1/m', '1/m'], [0, '1/m', '1/m', '1/m'])
     q = [Q(1, 2), Q(1, 4), Q(1, 4)]
     p = [2, 1, 4]
     d = [16 * a / b for a, b in zip(q, p)]
@@ -139,16 +202,13 @@ def _exact_reference_results():
     for v, a in zip(d, q):
         total = total * _Radical.power(v, a)
     record('三商品数值例', [*d, total], [4, 4, 1, '2*sqrt(2)'])
-    def shifted(beta, gamma, px, py, pz, m, a, b, c):
-        eta = 1 - beta - gamma
-        rem = m - (px * a + py * b + pz * c)
-        tot = [lo + r * rem / pr for lo, r, pr in zip([a, b, c], [beta, gamma, eta], [px, py, pz])]
-        return sum(v * pr for v, pr in zip(tot, [px, py, pz])) - m == 0
-    for k in range(len(_GENERIC)):
-        pts = [_GENERIC[(k + j) % len(_GENERIC)] for j in range(9)]
-        if not shifted(pts[0] / 3, pts[1] / 3, *pts[2:]):
-            raise ValueError('核验器的符号恒等式不成立：2018原问最低消费平移')
-    record('2018原问最低消费平移', [0], [0])
+    minimums = list(map(variable, ('a', 'b', 'c')))
+    remaining = m - sum(price * floor for price, floor in zip(prices, minimums))
+    quantities = [floor + share * remaining * price.reciprocal()
+                  for floor, share, price in zip(minimums, shares, prices)]
+    name = '2018原问最低消费平移'
+    budget_gap = (sum(quantity * price for quantity, price in zip(quantities, prices)) - m).constant(name)
+    record(name, [budget_gap], [0])
     lo = [2, 1, 0]
     ps = [1, 2, 1]
     q = [Q(1, 4), Q(1, 2), Q(1, 4)]
@@ -170,10 +230,11 @@ def _exact_reference_results():
     pr = [Q('1.5'), Q('1.8'), Q('1.8')]
     real = [900 / v for v in pr]
     record('实际购买力与相邻涨幅', [*real, pr[1] / pr[0] - 1, pr[2] / pr[1] - 1], [600, 500, 500, Q(1, 5), 0])
-    cut = {30 + Q(4, 5) * (y - (t - 10)) - (30 + Q(4, 5) * (y - t)) for y, t in zip(_GENERIC, _GENERIC[1:])}
-    if len(cut) != 1:
-        raise ValueError('核验器的符号恒等式不成立：固定产出时的减税')
-    record('固定产出时的减税', [cut.pop()], [8])
+    income, tax = map(variable, ('Y', 'T'))
+    before = 30 + Q(4, 5) * (income - tax)
+    after = 30 + Q(4, 5) * (income - (tax - 10))
+    name = '固定产出时的减税'
+    record(name, [(after - before).constant(name)], [8])
     account = lambda alpha, ratio, basis: basis / (alpha + ratio * (1 - alpha))
     record('公开购债和两套加总', [20 + 80, 20 + 10, Q(20 + 80, 20 + 10)], [100, 30, Q(10, 3)])
     sign = lambda v: (v > 0) - (v < 0)
@@ -199,8 +260,10 @@ def reference_results():
     exact = _exact_reference_results()
     try:
         symbolic = _sympy_reference_results()
-    except ImportError:
-        return exact
+    except ModuleNotFoundError as exc:
+        if exc.name == 'sympy':
+            return exact
+        raise
     if symbolic != exact:
         raise ValueError('两套独立重算不一致：' + '、'.join(k for k in exact if exact.get(k) != symbolic.get(k)))
     return exact

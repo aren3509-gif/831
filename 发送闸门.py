@@ -378,11 +378,13 @@ def check_generic(text, R, originals=(), slots=(), answer_text=''):
     for s in slots:
         p = p.replace(s, ' ' * len(s))
     orig_spans = []
-    for sent in sentences(text):
-        if originals and in_original(sent, originals):
-            i = text.find(sent)
-            if i >= 0:
-                orig_spans.append((i, i + len(sent)))
+    if originals:
+        offset = 0
+        for sent in sentences(text):
+            start = text.index(sent, offset)
+            offset = start + len(sent)
+            if in_original(sent, originals):
+                orig_spans.append((start, offset))
 
     def exempt(i):
         return any(a <= i < b for a, b in orig_spans)
@@ -395,12 +397,16 @@ def check_generic(text, R, originals=(), slots=(), answer_text=''):
                 hits.append(hit('F02', '后台用语：' + w, excerpt(text, m.start())))
     for m in re.finditer(R['版本号正则'], p):
         hits.append(hit('F02', '版本号：' + m.group(), excerpt(text, m.start())))
+    fraction_glyph = r'[¼½¾⅐-⅞↉]'
     for k, c in maths(text):
-        if '/' in c and not (originals and in_original(c, originals)):
-            hits.append(hit('F03', '数学式内斜线', c[:50]))
+        if ('/' in c or re.search(fraction_glyph, c)) and not (originals and in_original(c, originals)):
+            hits.append(hit('F03', '数学式内斜线或单字斜排分数', c[:50]))
     for m in re.finditer('/', p):
         if not exempt(m.start()):
             hits.append(hit('F03', '正文斜线（分式、和或、单位都不许）', excerpt(text, m.start())))
+    for m in re.finditer(fraction_glyph, p):
+        if not exempt(m.start()):
+            hits.append(hit('F03', '单字斜排分数须写成横线分式', excerpt(text, m.start())))
     for m in re.finditer(R['上下标正则'], text):
         hits.append(hit('F04', 'Unicode上下标', excerpt(text, m.start())))
     for m in re.finditer(r'(?:' + R['裸公式正则'] + r')|' + BARE_ARITHMETIC, p):
@@ -8213,6 +8219,9 @@ def self_test(day_for_seal=None, verbose=True, *, committed=False):
     regression = regression_results()
     if not regression:
         probs.append('回归样例为空')
+    for fraction in '¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞↉':
+        if not any(h['code'] == 'F03' for h in check_generic('份额为' + fraction + '。', R)):
+            probs.append('单字斜排分数回归失败：' + fraction)
     for words, bad in (('开始第3天', False), ('开始今天的课', False), ('先别开始第3天', True),
                        ('如果要开始第3天应该怎么说？', True), ('他说“开始第3天”', True), ('开始第3天还是第4天', True),
                        ('等我说开始第1天再上课', True), ('开始第1天后再联系我', True), ('开始第\n1天', True), ('开始第1天\n。', True),
