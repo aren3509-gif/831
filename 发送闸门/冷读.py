@@ -285,7 +285,12 @@ def packet(draft, stage_packets, archive=None, prep=None, *, tracked=(), tracked
     return dict(content, 冷读轮=stamp, 前轮冷读者=prior)
 
 
-def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned):
+def assigned_reader_matches(receipt, recipient):
+    return all(name_key(receipt.get(字段)) == name_key(recipient[键])
+               for 键, 字段 in (('稳定号', '冷读者'), ('会话', '冷读会话')) if 键 in recipient)
+
+
+def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned, *, material_check=None, assignment=None):
     """返回冷读问题列表。formal_rows 为已核过的正式审查（含审查者、宿主审查号、写稿人）。"""
     if header.get('类型') not in COLD_TYPES:
         return []
@@ -306,13 +311,31 @@ def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned)
     if len(current) != 1:
         return ['冷读：当前稿和冷读轮须恰有一份冷读回执（现有 %d 份）；改稿后须换新冷读者重读整段' % len(current)]
     f, rv = current[0]
+    out = receipt_problems(rv, header, body, cold_packet, formal_rows, clause_aligned)
+    if assignment is not None:
+        if not assigned_reader_matches(rv, assignment['接收者']):
+            out.append('冷读首件与本稿本轮仓外派发登记的稳定号或会话不同')
+        if rv.get('学生材料SHA256') != assignment['学生材料SHA256']:
+            out.append('本稿本轮已派发，冷读首件须保留登记的逐件学生材料SHA256')
+    if not out and '学生材料SHA256' in rv and material_check is not None:
+        if rv['学生材料SHA256'] != material_check():
+            out.append('冷读回执的学生材料SHA256与当前正文、已学词、原话或配图不同')
+    return [f.name + '：' + x for x in out]
+
+
+def receipt_problems(rv, header, body, cold_packet, formal_rows, clause_aligned, *, allow_rejection=False):
+    """复用冷读首件原有正文、身份和当轮绑定，交前检查允许保留原判退件。"""
     out = []
+    strict = allow_rejection or '学生材料SHA256' in rv
+    if (rv.get('草稿SHA256') != cold_packet['草稿SHA256'] or round_key(rv) != round_key(cold_packet)
+            or strict and rv.get('冷读轮') != cold_packet['冷读轮']):
+        out.append('冷读首件的草稿SHA256或冷读轮与本稿不同')
     if rv.get('冷读包SHA256') != digest(cold_packet):
         out.append('冷读回执没有绑定闸门当前生成的冷读包')
     if rv.get('天') != cold_packet['天'] or rv.get('阶段') != cold_packet['阶段']:
         out.append('冷读回执的天或阶段与草稿不符')
     reader, session = name_key(rv.get('冷读者')), name_key(rv.get('冷读会话'))
-    if not reader or not session:
+    if not reader or not session or strict and not all(isinstance(rv.get(k), str) for k in ('冷读者', '冷读会话')):
         out.append('冷读回执须写冷读者稳定号和冷读会话')
     taken = {name_key(header.get('写稿人')), name_key(header.get('写稿会话'))}
     for row in formal_rows:
@@ -330,6 +353,8 @@ def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned)
             if not isinstance(item, dict):
                 continue
             quote, state = item.get('原句', ''), item.get('学生此时', '')
+            if not isinstance(quote, str) or not isinstance(state, str):
+                continue
             key = plain(quote)
             if len(key) >= 6 and key not in seen and clause_aligned(quote, body) and len(plain(state)) >= 6:
                 seen.add(key)
@@ -341,8 +366,19 @@ def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned)
         out.append('最早断点须写正文原句，没有则填空字符串')
     elif first and rv.get('必须改') == []:
         out.append('已指出最早断点，须列入必须改并重读')
-    if rv.get('必须改') != []:
+    if strict:
+        if not isinstance(lines, list) or not all(isinstance(项, dict) and all(
+                isinstance(项.get(键), str) and 项[键].strip() for 键 in ('原句', '学生此时')) for 项 in lines):
+            out.append('冷读逐句须为含原句、学生此时的文字对象列表')
+        for 键 in ('必须改', '可改'):
+            事项 = rv.get(键)
+            if not isinstance(事项, list) or any(not isinstance(项, str) or not 项.strip() for 项 in 事项):
+                out.append(f'冷读“{键}”须为文字列表，无则填 []')
+    if allow_rejection and (rv.get('结论') not in ('过', '不过') or rv.get('结论') == '过' and rv.get('必须改') != []
+                            or rv.get('结论') == '不过' and not rv.get('必须改')):
+        out.append('冷读结论只能为过或不过，过时必须改填 []，不过时须列出必须改')
+    if not allow_rejection and rv.get('必须改') != []:
         out.append('冷读“必须改”不为空，须改稿后换新冷读者重读')
-    if rv.get('结论') != '过':
+    if not allow_rejection and rv.get('结论') != '过':
         out.append('冷读结论须为过')
-    return [f.name + '：' + x for x in out]
+    return out

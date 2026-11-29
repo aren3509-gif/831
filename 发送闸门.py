@@ -6512,7 +6512,14 @@ def cold_read_check(p, raw, body, head, good, *, capture=None):
             if f.is_symlink():
                 return ['冷读回执须为仓库内的原件：' + f.name]
             observed[f] = f.read_bytes()
-    issues = cold.problems(p, head, body, draft_sha, packet, formal, clause_aligned)
+    roles = load_module('发送闸门/分角色派工.py', 'gate831_role_dispatch')
+    _, gate = teacher_instruction()
+    assignment = roles.冷读派发登记(gate, p, packet)
+
+    def current_student_materials():
+        return roles.冷读材料清单(gate, packet, roles.附件顺序(attachment_manifest(body)))
+    issues = cold.problems(p, head, body, draft_sha, packet, formal, clause_aligned,
+                           material_check=current_student_materials, assignment=assignment)
     if issues or capture is None:
         return issues
     if (p.read_bytes() != raw.encode() or cold.receipt_files(p) != list(observed)
@@ -6542,6 +6549,14 @@ def cmd_cold_packet(a):
     pk = dict(pk, 冷读包SHA256=cold.digest(pk))
     teacher_package(p, cold_packet=pk, role_archive=getattr(a, 'role_archive', None))
     print(json.dumps(pk, ensure_ascii=False, indent=1))
+    return 0
+
+
+def cmd_cold_receipt_precheck(a):
+    roles = load_module('发送闸门/分角色派工.py', 'gate831_role_dispatch')
+    _, gate = teacher_instruction()
+    result = roles.核对冷读首件(gate, a.draft, a.original, a.role_archive)
+    print(f'冷读首件格式和学生材料逐件绑定通过，首件保留原判“{result}”。')
     return 0
 
 
@@ -12005,6 +12020,11 @@ def main(argv=None):
     p = sub.add_parser('冷读包'); p.add_argument('draft')
     p.add_argument('--派工包', dest='role_archive', type=Path, help='另准备仅含本轮学生材料的仓外新 ZIP')
     p.set_defaults(fn=cmd_cold_packet)
+    p = sub.add_parser('冷读交前核对', help='只读核对冷读首件格式和本轮实际学生材料')
+    p.add_argument('draft', metavar='本稿')
+    p.add_argument('original', type=Path, metavar='首件原稿')
+    p.add_argument('--派工包', dest='role_archive', type=Path, required=True)
+    p.set_defaults(fn=cmd_cold_receipt_precheck)
     p = sub.add_parser('环境自检'); p.set_defaults(fn=cmd_environment)
     p = sub.add_parser('显示核对'); p.add_argument('--天', dest='day', type=int); p.add_argument('--条', dest='number', type=int, required=True)
     p.add_argument('--截图', dest='shot', required=True); p.add_argument('--结论', dest='result', required=True); p.add_argument('--说明', dest='detail', default='')

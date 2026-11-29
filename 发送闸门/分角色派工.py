@@ -7,7 +7,7 @@ from pathlib import Path
 import shlex
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 
 
 责任人 = {'主控': '主控', '作者': '作者', '冷读': '新冷读者', '独审': '独立审查者'}
@@ -15,6 +15,16 @@ from zipfile import ZIP_DEFLATED, ZipFile
 冷读包文件 = '学生冷读包.json'
 正式包文件 = '正式审查包.json'
 首件文件 = '冷读首件.json'
+
+
+def 编码JSON(对象):
+    return (json.dumps(对象, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
+
+
+def 附件顺序(附件):
+    return [{'附件序号': 序号, '文件名': Path(项['path']).name, 'SHA256': 项['sha256'],
+             '包内文件': f'附件/{序号:02d}-{Path(项["path"]).name}'}
+            for 序号, 项 in enumerate(附件, 1)]
 
 
 def 派工卡(角色, 目标, 输入, 动作, 边界, 产物, 通过, 退回):
@@ -127,9 +137,10 @@ def 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_s
             冷读输入['文件名'] = Path(cold_source).name
     else:
         gate.need(cold_packet is None and cold_source is None, '本稿类型不接收冷读材料')
-    图 = [{'附件序号': 序号, '文件名': Path(项['path']).name, 'SHA256': 项['sha256'],
-          '包内文件': f'附件/{序号:02d}-{Path(项["path"]).name}'}
-          for 序号, 项 in enumerate(附件, 1)]
+    图 = 附件顺序(附件)
+    冷读首件 = None
+    if 需要冷读:
+        冷读首件 = 冷读交付格式(当前冷读包, 冷读输入['包SHA256'], 冷读材料清单(gate, 当前冷读包, 图))
     原答照片 = [{'附件序号': 序号, '文件名': Path(项['path']).name, 'SHA256': 项['sha256'],
                '包内文件': f'作答原件/{序号:02d}-{Path(项["path"]).name}'}
               for 序号, 项 in enumerate(作答附件, 1)]
@@ -137,7 +148,7 @@ def 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_s
     gate.need(路径.read_bytes() == 原稿.encode('utf-8'), '派工期间草稿发生变化，请按当前稿重新出包')
     return dict(路径=路径, 日=日, 原稿=原稿, 稿头=稿头, 正文=正文, 稿名=稿名, 总审数=总审数, 绑定=绑定,
                 对象=f'第{日}天 {阶段} {类型}', 正式输入=正式输入, 审查项=审查项, 作者来源=作者来源,
-                冷读输入=冷读输入, 正文附件=附件, 附件顺序=图, 作答附件=作答附件, 原答照片=原答照片,
+                冷读输入=冷读输入, 冷读首件=冷读首件, 正文附件=附件, 附件顺序=图, 作答附件=作答附件, 原答照片=原答照片,
                 当前冷读包=当前冷读包 if 需要冷读 else None)
 
 
@@ -176,6 +187,8 @@ def 按角色组卡(本次):
                             '逐句援引不同原句，必须改清零，回执绑定当前冷读轮。',
                             '把最早断点和必改退给作者；修订稿由此前未读本段的新读者重读。')
         任务['冷读']['冷读包SHA256'] = 冷读输入['包SHA256']
+        任务['冷读']['交付JSON'] = 本次['冷读首件']
+        任务['主控']['冷读交前核对'] = 交前核对指令(稿名)
     if 正式输入 and 总审数:
         审者材料 = {键: 正式输入[键] for 键 in ('材料', '包SHA256', '审查序号', '包内文件')}
         if '文件' in 正式输入:
@@ -203,8 +216,7 @@ def handoffs(gate, draft_path, packet=None, *, cold_packet=None, packet_source=N
         任务[role] = 写角色包(gate, 本次, 任务, output, packet, role, identities, dispatch, prepared)
     elif dispatch:
         任务[role] = 核验接收者(gate, 任务, 本次, packet, role, identities, prepared)
-        if role == '独审':
-            登记独审派发(gate, 本次, packet, 任务[role])
+        登记角色派发(gate, 本次, packet, role, 任务[role])
     return 任务
 
 
@@ -238,10 +250,12 @@ def 校验角色卡(gate, tasks, 本次):
         字段 = set(必填项) | {'本次绑定'}
         标记 = {}
         if 角色 == '冷读':
-            标记 = {'冷读包SHA256': 本次['冷读输入']['包SHA256']}
+            标记 = {'冷读包SHA256': 本次['冷读输入']['包SHA256'], '交付JSON': 本次['冷读首件']}
         elif 角色 == '独审':
             标记 = {'适用审查项': 本次['审查项'], '审查序号': 本次['正式输入']['审查序号'],
                   '正式审查包SHA256': 本次['正式输入']['包SHA256']}
+        elif 角色 == '主控' and 本次['冷读输入']:
+            标记 = {'冷读交前核对': 交前核对指令(本次['稿名'])}
         gate.need(isinstance(卡, dict) and set(卡) == 字段 | set(标记), 角色 + '派工有缺失或越权字段')
         gate.need(卡['责任人'] == 责任人[角色], 角色 + '派工责任人与角色不同')
         gate.need(卡['本次绑定'] == 本次['绑定'] and all(卡[键] == 值 for 键, 值 in 标记.items()),
@@ -309,14 +323,53 @@ def 登记独审派发(gate, 本次, packet, 卡):
             gate.append_review_event(索引, 'assigned', 数据, {'草稿SHA256': 组['草稿SHA256']})
 
 
+def 冷读派发索引(draft, 摘要):
+    return draft.with_name(f'.教师冷读派发-{摘要}.json')
+
+
+def 冷读派发登记(gate, draft, cold_packet):
+    摘要 = gate.cold.digest(cold_packet)
+    事件 = gate.review_event(冷读派发索引(draft, 摘要), 'cold-assigned')
+    if 事件 is None:
+        return None
+    登记 = json.loads(事件[1])
+    gate.need(isinstance(登记, dict) and 登记.get('冷读包SHA256') == 摘要
+              and isinstance(登记.get('学生材料SHA256'), dict) and isinstance(登记.get('接收者'), dict)
+              and '稳定号' in 登记['接收者'] and set(登记['接收者']) <= {'稳定号', '会话'}
+              and all(isinstance(值, str) and 值 for 值 in 登记['接收者'].values()), '本轮仓外冷读派发登记不完整')
+    return 登记
+
+
+def 登记冷读派发(gate, 本次, 卡):
+    稿 = 本次['路径']
+    包 = 本次['当前冷读包']
+    摘要 = 本次['冷读首件']['冷读包SHA256']
+    登记 = {'冷读包SHA256': 摘要, '学生材料SHA256': 本次['冷读首件']['学生材料SHA256'],
+          '接收者': {键: gate.cold.name_key(值) for 键, 值 in 卡['接收者'].items()}}
+    with gate.evidence.checkout_lock(gate.ROOT):
+        gate.need(稿.read_bytes() == 本次['原稿'].encode('utf-8') and gate.rules_version() == 本次['绑定']['版本'],
+                  '登记冷读派发前稿件或规则版本已变')
+        已登记 = 冷读派发登记(gate, 稿, 包)
+        gate.need(已登记 is None or 已登记 == 登记, '本稿本轮已派给其他冷读身份或绑定其他学生材料')
+        if 已登记 is None:
+            gate.append_review_event(冷读派发索引(稿, 摘要), 'cold-assigned', gate.review_record_bytes(登记),
+                                     {'草稿SHA256': 包['草稿SHA256']})
+
+
+def 登记角色派发(gate, 本次, packet, role, 卡):
+    if role == '独审':
+        登记独审派发(gate, 本次, packet, 卡)
+    elif role == '冷读':
+        登记冷读派发(gate, 本次, 卡)
+
+
 def 核验派发(gate, draft_path, tasks, *, packet=None, cold_packet=None, packet_source=None,
            cold_source=None, packet_number=None, role, identities=()):
     """仅返回当前接收者的卡；需冷读的稿先核本版冷读首件，再开放独审派发。"""
     本次 = 派工上下文(gate, draft_path, packet, cold_packet, packet_source, cold_source, packet_number)
     校验角色卡(gate, tasks, 本次)
     卡 = 核验接收者(gate, tasks, 本次, packet, role, identities)
-    if role == '独审':
-        登记独审派发(gate, 本次, packet, 卡)
+    登记角色派发(gate, 本次, packet, role, 卡)
     return 卡
 
 
@@ -367,23 +420,86 @@ def 核验接收者(gate, tasks, 本次, packet, role, identities, prepared=Fals
     return 卡
 
 
-def 冷读学生视图(gate, 本次):
-    原包 = 本次['当前冷读包']
+def 冷读学生视图(gate, 原包, 图序):
     字段 = ('学生此前读过的本段各条', '发送时点', '草稿', '草稿SHA256', '类型', '天', '阶段', '正文',
           '学生已学', '忘过的词', '学生原话', '作答要求', '冷读轮')
     视图 = {键: 原包[键] for 键 in 字段}
-    图路 = iter(项['包内文件'] for 项 in 本次['附件顺序'])
+    图路 = iter(项['包内文件'] for 项 in 图序)
     视图['正文'] = gate.IMAGE.sub(lambda 图: f'![{图[1]}]({quote(next(图路))})', 视图['正文'])
     视图['学生此前读过的本段各条'] = gate.IMAGE.sub(
         lambda 图: f'【此前配图：{图[1]}】' if 图[1] else '【此前配图】', 视图['学生此前读过的本段各条'])
-    视图['冷读包SHA256'] = 本次['冷读输入']['包SHA256']
+    视图['冷读包SHA256'] = gate.cold.digest(原包)
     return 视图
 
 
-def 包内材料(gate, 本次, 卡, packet, role):
-    def 编码(对象):
-        return (json.dumps(对象, ensure_ascii=False, indent=1) + '\n').encode('utf-8')
+def 冷读材料清单(gate, 冷读包, 图序):
+    视图 = 编码JSON(冷读学生视图(gate, 冷读包, 图序))
+    return {冷读包文件: gate.sha_bytes(视图), **{项['包内文件']: 项['SHA256'] for 项 in 图序}}
 
+
+def 冷读交付格式(冷读包, 包摘要, 清单):
+    return {
+        '冷读包SHA256': 包摘要,
+        **{键: 冷读包[键] for 键 in ('草稿SHA256', '天', '阶段', '冷读轮')},
+        '冷读者': '本人稳定号',
+        '冷读会话': '本次真实独立会话标识',
+        '逐句': [{'原句': '按学生所见摘录至少三条不同的正文原句', '学生此时': '写读到该句时学生在做什么、能否看懂'}],
+        '最早断点': '正文原句，无则填空字符串',
+        '必须改': '非空文字列表，无则填 []',
+        '可改': '非空文字列表，无则填 []',
+        '结论': '过或不过。过时必须改为 []，不过时至少写一项必改',
+        '学生材料SHA256': 清单,
+    }
+
+
+def 交前核对指令(稿名):
+    return {'命令': 出包命令('冷读交前核对', 稿名, '首件.json', '--派工包', '冷读派工.zip'),
+            '使用': '替换成实际首件与本轮原冷读 ZIP。通过只确认格式及逐件输入，原判照原字节保留。'}
+
+
+def 核对冷读首件(gate, draft_path, source, archive):
+    本次 = 派工上下文(gate, draft_path, None, None, None, None, None)
+    gate.need(本次['冷读首件'] is not None, '该类型不做冷读')
+    清单 = 本次['冷读首件']['学生材料SHA256']
+    gate.need(Path(archive).is_file() and not Path(archive).is_symlink(), '冷读派工包须为普通 ZIP 文件')
+    try:
+        with ZipFile(archive) as 压缩:
+            成员 = 压缩.infolist()
+            名单 = {项.filename for 项 in 成员}
+            gate.need(名单 == {'派工.json', *清单} and len(成员) == len(名单)
+                      and all(not 项.is_dir() and (项.external_attr >> 16) & 0o170000 != 0o120000 for 项 in 成员),
+                      '学生冷读 ZIP 有缺失、重复或越权文件')
+            实物 = {名: gate.sha_bytes(压缩.read(名)) for 名 in 清单}
+            卡 = json.loads(压缩.read('派工.json'))
+    except (BadZipFile, RuntimeError) as 错误:
+        raise gate.GateError('学生冷读 ZIP 不是可核验的普通包') from 错误
+    gate.need(实物 == 清单, '学生冷读 ZIP 文件名或逐件 SHA256 与本稿实际学生材料不同')
+    gate.need(isinstance(卡, dict), '冷读 ZIP 缺有效角色卡')
+    接收者 = 卡.pop('接收者', None)
+    正式卡 = 按角色组卡(本次)['冷读']
+    正式卡['可见输入'][0]['文件SHA256'] = 清单[冷读包文件]
+    gate.need(卡 == 正式卡,
+              '学生冷读 ZIP 派工卡的稿件、版本或首件格式不同')
+    回执 = json.loads(Path(source).read_text(encoding='utf-8'))
+    gate.need(isinstance(回执, dict), '冷读首件须为 JSON 对象')
+    if 接收者 is not None:
+        gate.need(isinstance(接收者, dict) and '稳定号' in 接收者 and set(接收者) <= {'稳定号', '会话'} and all(
+            isinstance(值, str) and gate.cold.name_key(值) for 值 in 接收者.values()), '冷读 ZIP 接收者登记无效')
+        gate.need(all(gate.cold.name_key(接收者[键]) == gate.cold.name_key(回执.get(字段))
+                      for 键, 字段 in (('稳定号', '冷读者'), ('会话', '冷读会话')) if 键 in 接收者),
+                  '冷读首件的稳定号或会话与本次派发登记不符')
+    gate.need(回执.get('学生材料SHA256') == 实物, '冷读首件的学生材料SHA256与实际学生文件不一致')
+    登记 = 冷读派发登记(gate, 本次['路径'], 本次['当前冷读包'])
+    gate.need(登记 is None or 登记['学生材料SHA256'] == 实物, '冷读 ZIP 与本稿本轮已派发的学生材料不同')
+    if 登记 is not None:
+        gate.need(gate.cold.assigned_reader_matches(回执, 登记['接收者']), '冷读首件与本轮已登记的接收者不同')
+    问题 = gate.cold.receipt_problems(回执, 本次['稿头'], 本次['正文'], 本次['当前冷读包'], [],
+                                     gate.clause_aligned, allow_rejection=True)
+    gate.need(not 问题, '；'.join(问题))
+    return 回执['结论']
+
+
+def 包内材料(gate, 本次, 卡, packet, role):
     路径 = 本次['路径']
     内容 = {}
     if role in ('主控', '作者'):
@@ -401,11 +517,11 @@ def 包内材料(gate, 本次, 卡, packet, role):
             内容[名] = 原文.encode('utf-8')
             输入.update(包内文件=名, 登记来源SHA256=原指纹, SHA256=gate.sha_bytes(内容[名]))
     if role in ('主控', '独审') and packet is not None:
-        内容[正式包文件] = 编码(packet)
+        内容[正式包文件] = 编码JSON(packet)
     if role == '主控' and 本次['当前冷读包'] is not None:
-        内容[冷读包文件] = 编码(dict(本次['当前冷读包'], 冷读包SHA256=本次['冷读输入']['包SHA256']))
+        内容[冷读包文件] = 编码JSON(dict(本次['当前冷读包'], 冷读包SHA256=本次['冷读输入']['包SHA256']))
     if role == '冷读':
-        内容[冷读包文件] = 编码(冷读学生视图(gate, 本次))
+        内容[冷读包文件] = 编码JSON(冷读学生视图(gate, 本次['当前冷读包'], 本次['附件顺序']))
         卡['可见输入'][0]['文件SHA256'] = gate.sha_bytes(内容[冷读包文件])
     for 卡输入 in 卡['可见输入']:
         if 卡输入.get('包内文件') != 首件文件:
@@ -426,7 +542,10 @@ def 包内材料(gate, 本次, 卡, packet, role):
         图 = 实物.read_bytes()
         gate.need(gate.sha_bytes(图) == 可见['SHA256'], '导出期间图附件发生变化：' + 实物.name)
         内容[可见['包内文件']] = 图
-    return {'派工.json': 编码(卡), **内容}
+    if role == '冷读':
+        gate.need({名: gate.sha_bytes(数据) for 名, 数据 in 内容.items()} == 卡['交付JSON']['学生材料SHA256'],
+                  '学生冷读包逐件实物与首件格式中的清单不同')
+    return {'派工.json': 编码JSON(卡), **内容}
 
 
 def 导出角色包(gate, draft_path, tasks, output, *, packet=None, cold_packet=None,
@@ -456,8 +575,8 @@ def 写角色包(gate, 本次, tasks, output, packet, role, identities, dispatch
         with ZipFile(临时, 'w', ZIP_DEFLATED) as 压缩:
             for 名, 数据 in 内容.items():
                 压缩.writestr(名, 数据)
-        if dispatch and role == '独审':
-            登记独审派发(gate, 本次, packet, 卡)
+        if dispatch:
+            登记角色派发(gate, 本次, packet, role, 卡)
         try:
             os.link(临时, 目标)
         except FileExistsError as 错误:
