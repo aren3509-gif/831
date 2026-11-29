@@ -6878,8 +6878,10 @@ def self_test(day_for_seal=None, verbose=True, *, committed=False):
     if not regression:
         probs.append('回归样例为空')
     for words, bad in (('开始第3天', False), ('开始今天的课', False), ('先别开始第3天', True),
-                       ('如果要开始第3天应该怎么说？', True), ('他说“开始第3天”', True), ('开始第3天还是第4天', True)):
-        if bool(command_problems(words, '口令')) != bad:
+                       ('如果要开始第3天应该怎么说？', True), ('他说“开始第3天”', True), ('开始第3天还是第4天', True),
+                       ('等我说开始第1天再上课', True), ('开始第1天后再联系我', True), ('开始第\n1天', True), ('开始第1天\n。', True),
+                       ('继续第1天', False), ('重启第1天', False), ('开始第1天续', False), ('开始今天的课。', False)):
+        if bool(opening_command_problems(words, R['开课口令'])) != bad:
             probs.append('口令识别回归失败：' + words)
     for case, expected in ((('讲解', True, []), '等学生作答'), (('接手题', False, ['甲']), '先单发核答'),
                            (('核答反馈', False, []), '等学生说“继续”'), (('小结', False, []), '取下一份'),
@@ -7057,6 +7059,15 @@ def command_problems(words, label):
     return probs
 
 
+def opening_command_problems(words, patterns):
+    problems = command_problems(words, '开课原话')
+    text = (words or '').strip()
+    command = re.sub(r'[。！!]$', '', text).rstrip()
+    if not problems and (len(text.splitlines()) != 1 or not any(re.fullmatch(p, command) for p in patterns)):
+        problems.append('须使用当次完整开课口令，例如“开始第N天”或“开始今天的课”')
+    return problems
+
+
 def cmd_environment(a):
     """数学二教训 J3：新检出先实跑一条公式排版、一张图的留白检查和经济学双算，借用的依赖要报出版本。"""
     rows, bad = [], []
@@ -7116,8 +7127,7 @@ def cmd_environment(a):
 
 def cmd_open(a):
     R = rules()
-    need(a.words and any(re.search(p, a.words) for p in R['开课口令']), '开课原话须是用户当次说的开课口令原文（如“开始第N天”“开始今天的课”“继续第1天”）')
-    probs0 = command_problems(a.words, '开课原话')
+    probs0 = opening_command_problems(a.words, R['开课口令'])
     need(not probs0, '；'.join(probs0) + '。认不出时照实告诉用户该怎么说，不替用户改写。')
     need(a.side in ('Claude', 'GPT'), '端只能写 Claude 或 GPT')
     runtime_sha = sha_file(ROOT / RUNTIME)
