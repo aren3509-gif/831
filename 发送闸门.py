@@ -6295,6 +6295,14 @@ def cold_git_blob(root, obj):
     return git('--no-replace-objects', 'cat-file', 'blob', obj, binary=True)
 
 
+def cold_saved_source(root, revision, path, obj):
+    try:
+        return cold_git_blob(root, obj)
+    except GateError as exc:
+        origin = revision + ':' + path.relative_to(root).as_posix()
+        raise GateError(f'冷读缺已保存原件 {origin}（Git 对象 {obj}），请补齐该原对象后重新出包') from exc
+
+
 def cold_git_history(draft, stage, archive, revision):
     folder = draft.resolve().parent
     within = folder.parent if stage and folder.parent.is_relative_to(ROOT) else folder
@@ -6303,13 +6311,13 @@ def cold_git_history(draft, stage, archive, revision):
         for path, obj in cold_git_tree(ROOT, revision, scope):
             if path.match('*.冷读-*.json') and (stage or
                     path.parent == folder and path.name.startswith(draft.stem + '.冷读-')):
-                yield path, cold_git_blob(ROOT, obj)
+                yield path, cold_saved_source(ROOT, revision, path, obj)
 
 
 def cold_git_sources(revision):
     for path, obj in cold_git_tree(ROOT, revision, PREP):
         if path.parent.parent == PREP and path.name == '备课来源.json':
-            yield path, cold_git_blob(ROOT, obj)
+            yield path, cold_saved_source(ROOT, revision, path, obj)
 
 
 
@@ -6329,7 +6337,7 @@ def before_live_draft(root, rev, name):
 def saved_cold_blob(root, revision, name):
     for path, obj in cold_git_tree(root, revision, root / name):
         if path == root / name:
-            return cold_git_blob(root, obj)
+            return cold_saved_source(root, revision, path, obj)
     return None
 
 
@@ -6341,7 +6349,7 @@ def delivered_cold_context(root, prior, day):
         match = re.fullmatch(r'第(\d+)天\.json', path.name)
         if path.parent != SESS or not match or not 1 <= int(match[1]) <= day:
             continue
-        session = json.loads(cold_git_blob(root, obj))
+        session = json.loads(cold_saved_source(root, prior, path, obj))
         n = session['day']
         need(n == int(match[1]) and path.name == f'第{n:02d}天.json', '已存冷读前文会话日号不符')
         proofs = existing_delivery_receipts(session)

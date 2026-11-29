@@ -222,7 +222,6 @@ def notify(gate, args):
     stage = COMMAND_STAGES.get(args.cmd)
     if not stage:
         return
-    card = stage_card(stage)
     draft = locate(gate, args.draft) if getattr(args, 'draft', None) else None
     day = getattr(args, 'day', None)
     if draft:
@@ -246,10 +245,13 @@ def notify(gate, args):
         detail.extend(('--序号', str(args.n)))
         if args.question:
             detail.extend(('--补审', args.question))
-    command = shlex.join(['python3', '-B', '发送闸门.py', '主控指令', '--环节', stage, *detail])
-    fields = ' '.join(f'{field}：{card[field]}' for field in FIELDS[1:])
-    verify = context.get('停点核验')
-    if verify and verify.startswith('待核'):
-        fields += f' 停点核验：{verify}'
-    print(f"【教师侧·{args.cmd}·{card['责任人']}】{subject}，持权端 {context['持权端'] or '空闲'}。"
-          f"{fields} 详见 {command}", file=sys.stderr)
+    stages = (stage, '课堂') if args.cmd == '取' else (stage,)
+    for current_stage in stages:
+        card = stage_card(current_stage)
+        command = shlex.join(['python3', '-B', '发送闸门.py', '主控指令', '--环节', current_stage, *detail])
+        fields = ' '.join(f'{field}：{card[field]}' for field in FIELDS[1:])
+        verify = context.get('停点核验')
+        if verify and verify.startswith('待核'):
+            fields += f' 停点核验：{verify}'
+        print(f"【教师侧·{args.cmd}·{card['责任人']}】{subject}，持权端 {context['持权端'] or '空闲'}。"
+              f"{fields} 详见 {command}", file=sys.stderr)
