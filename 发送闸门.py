@@ -2346,7 +2346,7 @@ def verify_capability(side):
 
 
 def cmd_capability(a):
-    pool = load_json(ADD / '考核池.json', default={'items': []})['items']
+    pool = active_canaries(load_json(ADD / '考核池.json', default={'items': []})['items'])
     native_ok(a.side, 'availability', {'purpose':'发送闸门'})
     need(sum(r['坏'] is True for r in pool) >= 20 and sum(r['坏'] is False for r in pool) >= 4, '考核池数量不足')
     import secrets
@@ -3401,6 +3401,7 @@ def cmd_check(a):
 def sealed_review_readback(day,it,p,raw,h,body):
     hits = []
     it = recover_original_packets(it)
+    hits.extend(sealed_canary_retirement_hits(it))
     hits.extend(hit('F26', why) for why in seal_storage_problems(it))
     hits.extend(hit('F26', why) for why in retained_review_issues(it.get('历史审单', [])))
     actual_revs, errs = reviews_for(p, raw, body, it['类型'], 2, stored_review_side(it['审查']), True,
@@ -4910,18 +4911,42 @@ def checkpoints(body, R):
     return pts
 
 
+def active_canaries(rows):
+    """按原始池前缀投影仍有效的题；追加更正沿用原题位置。"""
+    active = []
+    positions = {}
+    seen = set()
+    for row in rows:
+        cid = row['id']
+        need(cid not in seen, '考核池片段编号须唯一')
+        seen.add(cid)
+        if '替代' in row:
+            prior = row['替代']
+            need(isinstance(prior, str) and prior in positions, '考核更正须替代前面仍有效的题')
+            position = positions.pop(prior)
+            need(active[position]['坏'] is row['坏'], '考核更正须保留原题好坏类别')
+            active[position] = row
+        else:
+            position = len(active)
+            active.append(row)
+        positions[cid] = position
+    return active
+
+
 def canary_pick(draft_sha, n_review, prefix=None):
     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
     if prefix is not None:
         need(type(prefix) is int and 0 < prefix <= len(pool),'审查所用考核池前缀无效')
         pool = pool[:prefix]
+    pool_len = len(pool)
+    pool = active_canaries(pool)
     good = [x for x in pool if not x['坏']]
     bad = [x for x in pool if x['坏']]
     need(len(bad) >= 20 and len(good) >= 4, '考核池不足：坏样例须不少于20段、好样例不少于4段')
     seed = int(sha_text(draft_sha + ':' + str(n_review))[:12], 16)
     pair_seed = int(sha_text(draft_sha)[:16], 16)
     pick = [good[(pair_seed + n_review - 1) % len(good)]['id'], bad[(pair_seed // 7 + n_review - 1) % len(bad)]['id']]
-    return (pick[::-1] if seed & 1 else pick), len(pool)
+    return (pick[::-1] if seed & 1 else pick), pool_len
 
 
 def item_texts(ids):
@@ -5641,8 +5666,29 @@ def review_semantic_problems(rv, packet, request, original):
             for row in checks if row['status'] != 'supported']
 
 
-def verify_review_file(f, rv, packet, side, numbered=True):
+def retired_canary_used(packet, rows):
+    if not any('替代' in row for row in rows[packet['考核池长度']:]):
+        return False
+    active = {row['id'] for row in active_canaries(rows)}
+    return any(case['id'] not in active for case in packet['考核'])
+
+
+def sealed_canary_retirement_hits(item):
+    """旧包按原样验签。验签成功仍须检查是否可以授权下一次取件。"""
+    rows = load_json(ADD / '考核池.json')['items']
+    if not any('替代' in row for row in rows):
+        return []
+    packets = item['原签审查包'] | {row['file']: row['审查包'] for row in item.get('补审', [])}
+    return [hit('F26', path + '：现行考核已更正原包所抽片段，须按现行包重新双审封存')
+            for path, encoded in packets.items() if retired_canary_used(decode_review_packet(encoded), rows)]
+
+
+def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
     errors = validate_review(rv, packet, side)
+    if current and not errors:
+        rows = load_json(ADD / '考核池.json')['items']
+        if retired_canary_used(packet, rows):
+            errors.append('现行考核已更正原包所抽片段，须按现行包重新审查')
     if rv.get('结论') != '通过':
         errors.append('审查结论为不通过')
     slot = rv.get('审查序号')
@@ -5723,7 +5769,7 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
                 continue
         else:
             packet = make_packet(p, rv.get('审查序号', 1), rv.get('考核池长度'), plan)
-        row, errors = verify_review_file(f, rv, packet, side, numbered=n > 1)
+        row, errors = verify_review_file(f, rv, packet, side, numbered=n > 1, current=archived is None)
         probs.extend(errors)
         if errors:
             continue
@@ -6199,7 +6245,7 @@ def supplementary_reviews(it, current, side, *, reseal=False, plan=None):
             full = make_packet(p, rv.get('审查序号'), rv.get('考核池长度'), plan)
             packet = supplement_packet(full, qid, changes, original_version, version)
             need(binding == packet['补审依据'], '补审单的稿件、版本或问题指纹不符')
-            row, issues = verify_review_file(path, rv, packet, side)
+            row, issues = verify_review_file(path, rv, packet, side, current=True)
             errors.extend(issues)
             if row:
                 valid.append(dict(row, **binding, 宿主审查号=rv['宿主审查号'], 审查包=encode_review_packet(packet)))
@@ -7853,8 +7899,12 @@ def self_test(day_for_seal=None, verbose=True, *, committed=False):
         if expected not in next_step_from(*case):
             probs.append('接手报告下一步回归失败：' + case[0])
     pool = load_json(ADD / '考核池.json', default={'items': []})['items']
-    if sum(x.get('坏') is True for x in pool) < 20 or sum(x.get('坏') is False for x in pool) < 4:
-        probs.append('考核池尚未达到20条坏例和4条好例')
+    try:
+        pool = active_canaries(pool)
+        if sum(x.get('坏') is True for x in pool) < 20 or sum(x.get('坏') is False for x in pool) < 4:
+            probs.append('考核池尚未达到20条坏例和4条好例')
+    except GateError as exc:
+        probs.append(str(exc))
     for sid, exp, got, ok in regression:
         if not ok:
             probs.append('回归样例未达预期：%s 期望 %s 实得 %s' % (sid, exp, got))
@@ -9102,6 +9152,7 @@ def cmd_seal(a):
                 packets = prior['原签审查包']
                 original_version = prior['原审规则版本']
                 revs, rh = reviews_for(p, raw, body, typ, n, 'GPT' if day>1 else None, True, plan, archived=packets)
+                rh += sealed_canary_retirement_hits(prior)
                 if not rh and review_rows_match(revs, prior['审查']):
                     supplements, rh = supplementary_reviews(prior, current, stored_review_side(revs), reseal=True, plan=plan)
                     if not rh:
@@ -10879,8 +10930,12 @@ def cmd_canary(a):
     if a.bad:
         need(i >= 0, '错处原文须在片段里')
     cid = 'K%03d' % (len(rows['items']) + 1)
-    rows['items'].append(dict(id=cid, 片段=a.snippet, 坏=bool(a.bad), 针对条文=a.target or '', 锚点长度=len(a.error or ''),
-                              锚点指纹=sha_text(a.error) if a.error else '', 来源=a.source or ''))
+    row = dict(id=cid, 片段=a.snippet, 坏=bool(a.bad), 针对条文=a.target or '', 锚点长度=len(a.error or ''),
+               锚点指纹=sha_text(a.error) if a.error else '', 来源=a.source or '')
+    if a.replaces is not None:
+        row['替代'] = a.replaces
+    rows['items'].append(row)
+    active_canaries(rows['items'])
     save_json(ADD / '考核池.json', rows)
     print('已追加考核样例 ' + cid)
     return 0
@@ -11035,6 +11090,7 @@ def main(argv=None):
     p.add_argument('--删除', dest='delete', action='store_true'); p.set_defaults(fn=cmd_confirm)
     p = sub.add_parser('考核锚点'); p.add_argument('--片段', dest='snippet', required=True); p.add_argument('--错处原文', dest='error', default='')
     p.add_argument('--坏', dest='bad', action='store_true'); p.add_argument('--针对条文', dest='target'); p.add_argument('--来源', dest='source')
+    p.add_argument('--替代', dest='replaces', help='更正仍有效的同类考核题，保留原题及历史回放')
     p.set_defaults(fn=cmd_canary)
     p = sub.add_parser('对账'); p.add_argument('--写回执', dest='write', action='store_true'); p.add_argument('--文件', dest='files', action='append')
     p.add_argument('--补核', dest='repair'); p.set_defaults(fn=cmd_reconcile)
