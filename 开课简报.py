@@ -178,36 +178,123 @@ def completed_ids(state):
     return {x.get('stageId') if isinstance(x, dict) else x for x in c}
 
 
-def day_plan(day, done, *, report_progress=True):
+def day_steps(day, done, *, report_progress=True):
     reg = load(REGISTRY)
     acts = sorted((a for a in reg['activities'] if a['day'] == day), key=lambda a: a.get('order', 0))
+    return [(a, next((i for i, s in enumerate(a['stages'], 1) if s['stageId'] not in done), None)
+             if report_progress else None) for a in acts]
+
+
+def plan_resume(steps):
+    return next(((a['activityId'], step, a['stages'][step - 1]) for a, step in steps if step is not None), None)
+
+
+def plan_row(activity, step, *, report_progress):
+    aid = activity['activityId']
+    status = ('原计划' if not report_progress else
+              '已完成' if step is None else f'从第{step}段起')
+    return (
+        f"{activity['order']}. {aid}｜{activity['minutes']:g}分｜{status}｜{stage_seq(activity['stages'])}",
+        f"   定位：python3 -B 831_mobile.py locate . '{aid}' {step or 1}",
+    )
+
+
+def checked_locator(index, activity, step):
+    aid = activity['activityId']
+    stage_id = activity['stages'][step - 1]['stageId']
+    loc = index(ROOT, aid, step)
+    if (loc['plannedDay'], loc['activityId'], loc['step'], loc['stage']['stageId']) != (
+            activity['day'], aid, step, stage_id):
+        raise ValueError(f'只读索引返回的日号、活动或阶段不符：第{activity["day"]}天 {aid} 第{step}段 {stage_id}')
+    return loc
+
+
+def legacy_material_entry(loc):
+    groups = {'讲稿': set(), '学生净题': set(), '核答': set(), '补救': set()}
+    for material in loc.get('activityRoleMap', []):
+        role = material.get('role', '')
+        key = ('补救' if role.startswith('recovery') else '学生净题' if material.get('audience') == 'student'
+               else '核答' if 'answer' in role else '讲稿')
+        groups[key].update(item['file'].removeprefix(str(ROOT) + '/')
+                           for item in material.get('sourceLocations', []))
+    entry = '；'.join(f"{key}：{'、'.join(sorted(paths))}"
+                    for key, paths in groups.items() if paths and key != '补救')
+    if groups['补救']:
+        entry += '；另备局部补救材料（用到时 locate）'
+    return entry
+
+
+def plan_table_intro(day, total, state, pending):
+    cfg = next((d for d in load('方案/30天任务配置.json')['days'] if d['day'] == day), {})
+    lines = [f"## 五、第{day}天原日表与时间（原计划合计 {cfg.get('capacityMinutes', 300):g} 分）"]
+    if (state.get('formalStarted') is True and state.get('day') == 1
+            and (pending or (state.get('occupiedClock') or {}).get('continuationSession'))):
+        lines.append('- 第1天重启会重讲已讲过的讲解阶段，重讲记复习，旧证据和已花时间不变；下列分钟是原日表设计值，不是重启已花分钟或保证可在300分钟内学完。每个续段到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。')
+    lines.append(f"- 固定活动 {cfg.get('fixedMinutes', total):g} 分｜开收 {cfg.get('openingMinutes', 0):g} 分｜必要短休 "
+                 f"{cfg.get('necessaryRestMinutes', 0):g} 分｜公共补救/等待池 {cfg.get('repairReserveMinutes', 0):g} 分"
+                 f"｜其他 {cfg.get('otherFlexMinutes', 0):g} 分。以上是计划点估，实际用时按真实时钟。")
+    if day == 1:
+        lines.append('- 首课教师稿：资料/教学备课/首段/首课教师执行稿-R5.md（开课前完整读）')
+        lines.append('- 第1天独立作答前只说明计时和交卷；题面随完整写阶段发出，冻结及核答后给规范答卷并展示最低费用图。')
+    lines.append('- 阶段按登记真实顺序列出（讲/跟写/反馈/完整写/冻结/核答 + 分钟），逐轮完成，不跳段：')
+    return lines
+
+
+def verify_day_plan(content, day, steps, resume, state, pending, *, report_progress):
+    """第五节逐组核对同一个活动行和定位行，其他各节不参与日表解析。"""
+    table = re.search(rf'^## 五、第{day}天原日表与时间（.*?(?=^## 六、)', content, re.M | re.S)
+    if table is None:
+        raise ValueError(f'简报缺少第{day}天原日表定位节')
+    lines = table[0].rstrip('\n').splitlines()
+    intro = plan_table_intro(day, sum(a['minutes'] for a, _ in steps), state, pending)
+    if lines[:len(intro)] != intro:
+        raise ValueError(f'简报第{day}天原日表开头不一致')
+    rows = iter(lines[len(intro):])
+    line = next(rows, None)
+    for a, step in steps:
+        aid = a['activityId']
+        row, locator = plan_row(a, step, report_progress=report_progress)
+        # 旧版仅在阶段序列前多写“阶段：”，活动的显示步号仍须相同。
+        prefix, stage_sequence = row.rsplit('｜', 1)
+        if line not in (row, f'{prefix}｜阶段：{stage_sequence}'):
+            raise ValueError(f'简报第{day}天活动 {aid} 的日表显示或选段不一致')
+        line = next(rows, None)
+        legacy_entry = None
+        if line and line.startswith('   入口：'):
+            legacy_entry = line.removeprefix('   入口：')
+            line = next(rows, None)
+        if line != locator:
+            raise ValueError(f'简报第{day}天活动 {aid} 的定位命令与第{step or 1}段不一致')
+        line = next(rows, None)
+        selected = resume and aid == resume[0]
+        if line and line.startswith('   （定位失败：') and line.endswith('；开讲前必须先解决）'):
+            if selected:
+                raise ValueError(f'简报第{day}天恢复点标记定位失败：{aid}')
+            line = next(rows, None)
+        check_entry = legacy_entry not in (None, '无单独材料文件（按登记阶段）')
+        if selected or check_entry:
+            try:
+                loc = checked_locator(mobile().index, a, step or 1)
+                if check_entry and legacy_entry != legacy_material_entry(loc):
+                    raise ValueError('旧版材料入口与登记来源不一致')
+            except Exception as exc:
+                raise ValueError(f'简报第{day}天活动 {aid} 无法实际定位：{exc}') from exc
+    if line is not None:
+        raise ValueError(f'简报第{day}天原日表含额外活动或定位内容')
+
+
+def day_plan(day, done, *, report_progress=True):
+    steps = day_steps(day, done, report_progress=report_progress)
     m = mobile()
-    lines, total, resume = [], 0, None
-    for a in acts:
+    lines, total = [], 0
+    for a, step in steps:
         total += a['minutes']
-        groups = {'讲稿': set(), '学生净题': set(), '核答': set(), '补救': set()}
-        step = (next((i for i, s in enumerate(a['stages'], 1) if s['stageId'] not in done), None)
-                if report_progress else None)
-        if step and resume is None:
-            resume = (a['activityId'], step, a['stages'][step - 1])
+        lines.extend(plan_row(a, step, report_progress=report_progress))
         try:
-            loc = m.index(ROOT, a['activityId'], step or 1)
-            for rm in loc.get('activityRoleMap', []):
-                role = rm.get('role', '')
-                key = ('补救' if role.startswith('recovery') else '学生净题' if rm.get('audience') == 'student'
-                       else '核答' if 'answer' in role else '讲稿')
-                groups[key].update(l['file'].replace(str(ROOT) + '/', '') for l in rm.get('sourceLocations', []))
-            entry = '；'.join(f"{k}：{'、'.join(sorted(v))}" for k, v in groups.items() if v and k != '补救')
-            if groups['补救']:
-                entry += '；另备局部补救材料（用到时 locate）'
+            checked_locator(m.index, a, step or 1)
         except Exception as exc:
-            entry = f'（定位失败：{exc}；开讲前必须先解决）'
-        state = ('原计划' if not report_progress else
-                 '已完成' if step is None else f'从第{step}段起')
-        lines.append(f"{a['order']}. {a['activityId']}｜{a['minutes']:g}分｜{state}｜{stage_seq(a['stages'])}\n"
-                     f"   定位：python3 -B 831_mobile.py locate . '{a['activityId']}' {step or 1}"
-                     + (f'\n   {entry}' if entry.startswith('（定位失败') else ''))
-    return total, lines, resume
+            lines.append(f'   （定位失败：{exc}；开讲前必须先解决）')
+    return total, lines, plan_resume(steps)
 
 
 
@@ -377,6 +464,7 @@ def build():
     lock = json.loads(lock_path.read_text(encoding='utf-8')) if lock_path.is_file() else {}
     done = completed_ids(state)
     plan_day = day
+    pending = []
 
     out.append('# 831开课简报（现场生成）')
     out.append('\n## 一、当前状态与真实停点（以运行账为准）')
@@ -413,7 +501,7 @@ def build():
         show('  整卷欠时', state.get('paperTimeDebt'))
         carried = state.get('pendingWorkFromPreviousDay') or []
         out.append(f'- 上一时段带入的未完快照：{len(carried)}项；当前未完以下列回执/封存清单逐项为准，旧快照保留在运行账pendingWorkFromPreviousDay及occupiedContinuationHistory，不能靠删快照记完成。' if carried else '- 上一时段带入的未完：无')
-        pending, historical_pending = [], []
+        historical_pending = []
         current_verified = False
         if sealed:
             ok = gate is not None and clock.get('closedSHA256') == gate.recovery.object_sha(
@@ -467,17 +555,8 @@ def build():
     out.append('\n## 四、用户约定（现行有效原文摘录，优先执行）\n')
     out.append(current_agreements())
 
-    cfg = next((d for d in load('方案/30天任务配置.json')['days'] if d['day'] == plan_day), {})
-    out.append(f"\n## 五、第{plan_day}天原日表与时间（原计划合计 {cfg.get('capacityMinutes', 300):g} 分）")
-    if formal and day == 1 and (pending or clock.get('continuationSession')):
-        out.append('- 第1天重启会重讲已讲过的讲解阶段，重讲记复习，旧证据和已花时间不变；下列分钟是原日表设计值，不是重启已花分钟或保证可在300分钟内学完。每个续段到300分钟停在完整目标处报告，用户当次明确继续才可信续时，超时照实记、不占后日300分钟。')
-    out.append(f"- 固定活动 {cfg.get('fixedMinutes', total):g} 分｜开收 {cfg.get('openingMinutes', 0):g} 分｜必要短休 "
-               f"{cfg.get('necessaryRestMinutes', 0):g} 分｜公共补救/等待池 {cfg.get('repairReserveMinutes', 0):g} 分"
-               f"｜其他 {cfg.get('otherFlexMinutes', 0):g} 分。以上是计划点估，实际用时按真实时钟。")
-    if plan_day == 1:
-        out.append('- 首课教师稿：资料/教学备课/首段/首课教师执行稿-R5.md（开课前完整读）')
-        out.append('- 第1天独立作答前只说明计时和交卷；题面随完整写阶段发出，冻结及核答后给规范答卷并展示最低费用图。')
-    out.append('- 阶段按登记真实顺序列出（讲/跟写/反馈/完整写/冻结/核答 + 分钟），逐轮完成，不跳段：')
+    out.append('')
+    out += plan_table_intro(plan_day, total, state, pending)
     out += plan_lines
 
     out.append('\n## 六、学习状态')

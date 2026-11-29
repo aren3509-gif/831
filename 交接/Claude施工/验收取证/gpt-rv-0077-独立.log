@@ -1,0 +1,28 @@
+第2稿 基线=edb9d00a330f37287f5a53f7c13cf5843b421f01 sha256=5967b5e50e17750631e29fb2fbe43dad420ad7d0acf38a7e9cf044973a307a77
+装入 发送闸门/本地宿主/受控收件.py 03bc1db0790d119b63fe033f2e84de7a797cc20c
+装入 发送闸门/本地宿主/观测输入.py 1f0d1178220e7759d83f374d990437c37e9dad5a
+多错 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+多错且正文有错字 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+原对照二稿：两份返回逐字相同
+第3稿 基线=edb9d00a330f37287f5a53f7c13cf5843b421f01 sha256=ea6050d4a1e4479d5433f2c3e85be57d1a015a7218bf97e290d93c4f96c74586
+装入 发送闸门/本地宿主/受控收件.py 57e087a8563841f96b84356487773680c15c4f46
+装入 发送闸门/本地宿主/观测输入.py 1f0d1178220e7759d83f374d990437c37e9dad5a
+多错 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+多错且正文有错字 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件正文与独立原放行不同：release:1:3（首个差异在第1行第9字符）；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+原对照三稿：仅新增正文准确位置，编号、两图和预约等原诊断保留
+编号标记错 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件正文无法单独核对，末尾放行编号边界不清：release:1:3；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+编号标记和正文错 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件正文无法单独核对，末尾放行编号边界不清：release:1:3；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+新增成对反例：只将尾行标记 ✅ 改为 ❎，保留双换行及编号；再另改正文第1行第9字符。两份回执逐字相同。
+无编号又正文错 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:2（整条未收）。错误：受控收件持久授权端别或预约与原放行不同：release:1:3；受控收件信封字节与原放行不同（正文、编号或有序附件）：release:1:3；受控收件正文末尾放行编号不同：release:1:3；受控收件信封附件项目、图位或顺序与原放行不同：release:1:3；受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第1张顺序或字节不同、第2张顺序或字节不同）；受控收件正文无法单独核对，末尾放行编号边界不清：release:1:3；受控收件持久授权身份与独立原放行冲突：release:1:3（reservation）
+编号整段遗失且正文改字同样不能单列正文，仍拒绝观察。
+缺第2条、第3条缺回执且换成第1条的事件散列与提交 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1。缺项：release:1:3（缺呈现回执）；release:1:2（整条未收）。错误：受控收件持久授权身份与独立原放行冲突：release:1:3（eventSHA256、releaseCommit）
+全齐观察第1条 | 成功 {"atUTC": "2026-11-28T09:01:00+00:00", "id": "test-receiver-release:1:1", "kind": "delivery", "messageType": "讲解", "release": 1, "sha256": "3e228d2fc60d425d56cf6a23951f313b7de08f17860c5336d48db89ae55564c7"}
+全齐观察第2条 | 成功 {"atUTC": "2026-11-28T09:01:00+00:00", "id": "test-receiver-release:1:2", "kind": "delivery", "messageType": "讲解", "release": 2, "sha256": "9c4988a1bd78feb96c52b82f6c3729751eaeef5da386f7dfbf14b3b20f056e23"}
+全齐观察第3条 | 成功 {"atUTC": "2026-11-28T09:01:00+00:00", "id": "test-receiver-release:1:3", "kind": "delivery", "messageType": "讲解", "release": 3, "sha256": "a3c7c74cb20b7eb0441a6e3e0b32f8da5d46961463d43eba9af676b69ef7a15d"}
+只缺中间条 | 独立输入服务未核准：本地受控收件核回未通过。已核：release:1:1、release:1:3。缺项：release:1:2（整条未收）。错误：无
+正式本地 CLI 启动 | 本地宿主已启动：GPT（输入服务 663210，收件端 663218，端点 /tmp/831-host-1000-e69b8b46ef9b18d5159ae909/recv/GPT.sock）
+正式本地 CLI 查回投递 | {"hostKind": "local-teacher-host", "identity": {"eventSHA256": "250b2fde5e409baf7d500d542cb0b460f98a777552c795c24af412e4faf7265d", "key": "release:1:1", "payloadSHA256": "3e228d2fc60d425d56cf6a23951f313b7de08f17860c5336d48db89ae55564c7", "releaseCommit": "98983e028d14f9e04c96a3efe38e52efeb8c1d5d", "remoteRef": "refs/heads/发送闸门放行日志", "reservation": "reservation-1", "side": "GPT"}, "readOnly": true, "receipt": {"acceptedAtUTC": "2026-11-28T09:01:00+00:00", "delivered": true, "displayedAttachments": [{"end": 14, "path": "核回样本/同名图.png", "sha256": "80e7ca3b69defe42f4339ffe035705e7f65ed8079c5158c618bc86cdd83ae1a5", "start": 10}, {"end": 19, "path": "核回样本/同名图.png", "sha256": "3ce98998e427af481181abb6bccdfd3822e1c194e6fc9899e3e1f8678d4965a6", "start": 15}], "messageId": "test-receiver-release:1:1", "noUnapprovedEvents": true, "payloadSHA256": "3e228d2fc60d425d56cf6a23951f313b7de08f17860c5336d48db89ae55564c7", "readbackScreenshotSHA256": "cf3b75724706b1765714168d48d1a984d8b9d97794425ff85a53e259543afa8d", "teachingDeadlineUTC": "2026-11-28T09:10:00+00:00"}, "scope": "local-checkout", "status": "delivered", "verified": true}
+正式本地 CLI 查回投递 | {"hostKind": "local-teacher-host", "readOnly": true, "scope": "local-checkout", "status": "unknown", "verified": true}
+正式本地 CLI 查回投递 | 宿主拒绝该操作：受控收件中实际附件数量、顺序或字节与信封不同：release:1:3（第2张顺序或字节不同）
+正式本地监听拒绝仓外演练观察操作 | 独立输入服务未核准：本地宿主无此独立证明权限：observe-rehearsal-clock
+正式本地 CLI 停止 | 本地宿主已停止：GPT

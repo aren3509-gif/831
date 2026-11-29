@@ -6945,7 +6945,13 @@ def checked_brief_code(brief, runtime_state, receipt, expected):
          '简报现行规则摘要或发送闸门用法不一致')
     expected_handover = '\n'.join(brief_program.gate_handover(ROOT))
     need(status.endswith('\n' + expected_handover + '\n'), '简报缺少当前闸门日报交接或有效做法')
-    if runtime_state.get('formalStarted') is True:
+    formal = runtime_state.get('formalStarted') is True
+    report_progress = expected != 1 or not formal
+    steps = brief_program.day_steps(expected, brief_program.completed_ids(runtime_state),
+                                   report_progress=report_progress)
+    resume = brief_program.plan_resume(steps)
+    pending = []
+    if formal:
         current_day = runtime_state.get('day')
         start_date = runtime_state.get('formalStartDate')
         closed = '（本日已封存）' if (runtime_state.get('occupiedClock') or {}).get('closed') is True else ''
@@ -6970,13 +6976,17 @@ def checked_brief_code(brief, runtime_state, receipt, expected):
              '简报重启起点与当前停点不一致')
         plan_lines = [line for line in status_lines if re.match(r'^- 第\d+天计划(?:恢复点|阶段均已完成)', line)]
         if expected != 1:
-            _, _, resume = brief_program.day_plan(expected, brief_program.completed_ids(runtime_state))
             need(plan_lines == [brief_program.plan_resume_line(expected, resume)], '简报计划恢复点与当前阶段不一致')
         else:
             need(not plan_lines, '简报含有不适用的计划恢复点')
     else:
         need('- 正式课：未开始（须用户明说“正式开课”）。今日恢复点：第1天第1项第1段。'
              in status.splitlines(), '简报停点与运行账未开课状态不一致')
+    try:
+        brief_program.verify_day_plan(content, expected, steps, resume, runtime_state, pending,
+                                      report_progress=report_progress)
+    except ValueError as exc:
+        raise GateError(str(exc)) from exc
     return code.group(1)
 
 

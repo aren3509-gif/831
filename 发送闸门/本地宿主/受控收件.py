@@ -32,6 +32,11 @@ def now():
 
 
 CLOCK_EXEMPT_TYPES = ('收口', '事务', '接手报告')
+RELEASE_FOOTER_LINE = re.compile(r'\n\n✅ 第[^\r\n]*\Z')
+
+
+def release_footer(day, number):
+    return f'\n\n✅ 第{day}天·第{number}条'
 
 
 def teaching_deadline(value):
@@ -68,87 +73,260 @@ def verify_received_presentation(key, receipt, payload_sha, attachments):
 
 
 def verify_received_media(con, key, attachments):
-    expected_media = [(i,item['sha256']) for i,item in enumerate(attachments)]
-    stored_media = con.execute('SELECT indexInMessage,content FROM media WHERE key=? ORDER BY indexInMessage',(key,))
-    need([(i,sha(content)) for i,content in stored_media] == expected_media,
-         f'受控收件中实际附件数量、顺序或字节与信封不同：{key}')
+    expected = {i: item['sha256'] for i, item in enumerate(attachments)}
+    stored = con.execute('SELECT indexInMessage,content FROM media WHERE key=? ORDER BY indexInMessage', (key,))
+    actual = {i: sha(content) if type(content) is bytes else None for i, content in stored}
+    details = [f'第{i + 1}张缺失' for i in expected if i not in actual]
+    details.extend(f'第{i + 1}张顺序或字节不同' for i in sorted(expected.keys() & actual.keys())
+                   if expected[i] != actual[i])
+    details.extend(f'多出图位 {i}' for i in actual if i not in expected)
+    need(not details, f'受控收件中实际附件数量、顺序或字节与信封不同：{key}（{"、".join(details)}）')
+
+
+class ReceivedRangeError(ValueError):
+    def __init__(self, day, rows, missing, errors, unavailable):
+        self.checked = tuple(f'release:{day}:{number}' for number, *_ in rows)
+        self.missing = dict(missing)
+        self.errors = {key: tuple(messages) for key, messages in errors.items()}
+        self.unavailable = dict(unavailable)
+        checked = '、'.join(self.checked) or '无'
+        absent = '；'.join(f'{key}（{reason}）' for key, reason in self.missing.items()) or '无'
+        faults = '；'.join(dict.fromkeys(message for messages in self.errors.values() for message in messages)) or '无'
+        pending = '；'.join(f'{key}（{reason}）' for key, reason in self.unavailable.items())
+        summary = f'本地受控收件核回未通过。已核：{checked}。缺项：{absent}。错误：{faults}'
+        super().__init__(summary + (f'。待核独立来源：{pending}' if pending else ''))
+
+
+def complete_received_range(day, rows, missing, errors, unavailable=None):
+    unavailable = unavailable or {}
+    blocked = set(missing) | set(errors) | set(unavailable)
+    checked = [row for row in rows if f'release:{day}:{row[0]}' not in blocked]
+    if blocked:
+        raise ReceivedRangeError(day, checked, missing, errors, unavailable)
+    return checked
+
+
+def collect_received_range(con, day, first, proofs, recovered, records=None):
+    """验一日实收，旧段可缺。当前段缺项和实存行错项分别记录。"""
+    need(type(first) is int and 0 <= first < len(proofs), '受控收件核回缺有效开课段')
+    rows, old_order, current_order = [], [], []
+    seen, missing, errors, texts = {}, {}, {}, {}
+    expected = {f'release:{day}:{n}': n for n in range(first + 1, len(proofs) + 1)}
+    query = 'SELECT key,at,receipt,identity,wire FROM delivery ORDER BY rowid'
+    for key, at, receipt, identity, wire in con.execute(query):
+        match = re.fullmatch(r'release:([1-9][0-9]*):([1-9][0-9]*)', key) if isinstance(key, str) else None
+        if match is None:
+            errors.setdefault(key, []).append(f'受控收件库有无法归属的投递行：{key!r}')
+            continue
+        try:
+            row_day, number = map(int, match.groups())
+        except ValueError:
+            errors.setdefault(key, []).append(f'受控收件库有无法归属的投递行：{key!r}')
+            continue
+        original = None
+        if receipt is not None:
+            try:
+                original = read_received_receipt(receipt, key)
+                mid = original.get('messageId')
+                if mid is not None:
+                    need(type(mid) in (int, str) and mid, f'受控收件号无效：{key}')
+                    prior = seen.setdefault(mid, key)
+                    if prior != key:
+                        conflict = f'受控收件号跨放行重复：{prior}、{key}'
+                        errors.setdefault(prior, []).append(conflict)
+                        errors.setdefault(key, []).append(conflict)
+            except ValueError as exc:
+                errors.setdefault(key, []).append(str(exc))
+        if row_day < day or (row_day == day and number <= first):
+            if current_order:
+                errors.setdefault(key, []).append(f'当前段开始后出现旧段收件：{key}')
+            if row_day < day:
+                continue
+            old_order.append(number)
+        elif key in expected:
+            current_order.append(number)
+        else:
+            errors.setdefault(key, []).append(f'受控收件比本段放行多或日号不同：{key}')
+            continue
+
+        proof = proofs[number - 1]
+        record = records[number - 1] if records is not None else None
+        if receipt is None:
+            missing[key] = '缺呈现回执'
+        problems, text = received_row_problems(con, key, at, original, identity, wire, proof, number in recovered, record)
+        if problems:
+            errors.setdefault(key, []).extend(problems)
+        if text is not None:
+            texts[key] = text
+        rows.append((number, at, original, identity))
+
+    present = set(current_order)
+    for key, number in expected.items():
+        if number not in present:
+            missing[key] = '整条未收'
+    for order in (old_order, current_order):
+        for number, ordered in zip(order, sorted(order), strict=True):
+            if number != ordered:
+                key = f'release:{day}:{number}'
+                errors.setdefault(key, []).append(f'受控收件入列顺序不同：应为 release:{day}:{ordered}，实为 {key}')
+    return rows, missing, errors, texts
+
+
+def received_row_problems(con, key, at, original, identity, wire, proof, recovered, record):
+    problems = []
+    text = None
+    payload_sha = proof.get('payloadSHA256')
+    attachments = proof.get('displayedAttachments')
+    valid_attachments = isinstance(attachments, list) and all(
+        isinstance(item, dict) and isinstance(item.get('sha256'), str) for item in attachments)
+    if not valid_attachments:
+        problems.append(f'原放行回执缺有效的有序附件清单：{key}')
+    try:
+        stored_identity = json.loads(identity)
+        need(isinstance(stored_identity, dict) and stored_identity.get('key') == key and
+             stored_identity.get('payloadSHA256') == payload_sha and stored_identity.get('remoteRef') == BRANCH and
+             stored_identity.get('summaryContinuationSHA256') == proof.get('summaryContinuationSHA256'),
+             '身份不符')
+        if record is not None and (stored_identity.get('side') != record.get('端') or
+                                   stored_identity.get('reservation') != record.get('宿主预留')):
+            problems.append(f'受控收件持久授权端别或预约与原放行不同：{key}')
+    except (TypeError, ValueError, RecursionError):
+        problems.append(f'受控收件持久授权身份与原放行编号、信封、日志分支或继续凭据冲突：{key}')
+    if type(wire) is not bytes or sha(wire) != payload_sha:
+        problems.append(f'受控收件信封字节与原放行不同（正文、编号或有序附件）：{key}')
+    try:
+        envelope = json.loads(wire)
+        _, row_day, number = key.split(':')
+        need(isinstance(envelope, dict) and isinstance(envelope.get('text'), str), '正文信封格式不符')
+        text = envelope['text']
+        if not text.endswith(release_footer(row_day, number)):
+            problems.append(f'受控收件正文末尾放行编号不同：{key}')
+        need(isinstance(envelope.get('attachments'), list), '附件信封格式不符')
+        if valid_attachments and envelope['attachments'] != attachments:
+            problems.append(f'受控收件信封附件项目、图位或顺序与原放行不同：{key}')
+    except (TypeError, ValueError, RecursionError):
+        problems.append(f'受控收件信封格式不符：{key}')
+    if valid_attachments:
+        try:
+            verify_received_media(con, key, attachments)
+        except ValueError as exc:
+            problems.append(str(exc))
+
+    if original is None:
+        return problems, text
+    if original.get('messageId') != proof.get('messageId'):
+        problems.append(f'受控收件号与原放行不同：{key}')
+    try:
+        verify_received_presentation(key, original, payload_sha, attachments)
+    except ValueError as exc:
+        problems.append(str(exc))
+    try:
+        need(all(original.get(field) == proof.get(field)
+                 for field in ('teachingDeadlineUTC', 'acceptedAtUTC', 'summaryContinuationSHA256')) and
+             ('acceptedAtUTC' not in original or datetime.fromisoformat(original['acceptedAtUTC']) == datetime.fromisoformat(at)),
+             '字段或时刻不同')
+    except (TypeError, ValueError):
+        problems.append(f'受控收件实际入库时刻、截止或核回凭据不符：{key}')
+    if recovered:
+        try:
+            need(datetime.fromisoformat(proof['recoveredAt']) >= datetime.fromisoformat(at), '核回早于入库')
+        except (KeyError, TypeError, ValueError):
+            problems.append(f'接管核回时间无效或早于实际入库：{key}')
+    elif original != proof:
+        problems.append(f'原放行的收件回执不同：{key}')
+    return problems, text
 
 
 def received_range(con, day, first, proofs, recovered=()):
-    """一份演练只运行一天。旧段可在源库，当前段按收件事务插入顺序整段核回。"""
-    need(type(first) is int and 0 <= first < len(proofs), '受控收件核回缺有效开课段')
-    selected = []
-    seen = set()
-    previous_old = 0
-    next_number = first + 1
-    query = 'SELECT key,at,receipt,identity,wire FROM delivery ORDER BY rowid'
-    for key, at, receipt, identity, wire in con.execute(query):
-        match = re.fullmatch(r'release:([1-9][0-9]*):([1-9][0-9]*)', key)
-        need(match, '受控收件库有无法归属的投递行')
-        row_day, number = map(int, match.groups())
-        original = read_received_receipt(receipt, key) if receipt is not None else {}
-        mid = original.get('messageId')
-        if mid is not None:
-            need(type(mid) in (int,str) and mid, f'受控收件号无效：{key}')
-            need(mid not in seen, f'受控收件号跨放行重复：{key}')
-            seen.add(mid)
-        if row_day < day:
-            need(next_number == first+1, f'当前段开始后出现旧段收件：{key}')
-            continue
-        if row_day == day and number <= first:
-            need(next_number == first+1, f'当前段开始后出现旧段收件：{key}')
-            need(number > previous_old, f'同日旧段收件入列顺序不同：{key}')
-            previous_old = number
-        else:
-            need(next_number <= len(proofs), f'受控收件比本段放行多：{key}')
-            expected = f'release:{day}:{next_number}'
-            need(key == expected, f'受控收件入列顺序不同：应为 {expected}，实为 {key}')
-            next_number += 1
-        proof = proofs[number-1]
-        need(receipt and mid == proof['messageId'] and
-             original.get('payloadSHA256') == proof['payloadSHA256'] == sha(wire),
-             f'受控收件未取得原消息号、原信封字节及回执：{key}')
-        need(all(original.get(field) == proof.get(field)
-                 for field in ('teachingDeadlineUTC','acceptedAtUTC','summaryContinuationSHA256')) and
-             ('acceptedAtUTC' not in original or datetime.fromisoformat(original['acceptedAtUTC']) == datetime.fromisoformat(at)),
-             f'受控收件实际入库时刻、截止或核回凭据不符：{key}')
-        if number in recovered:
-            need(datetime.fromisoformat(proof['recoveredAt']) >= datetime.fromisoformat(at),
-                 f'接管核回时间早于实际入库：{key}')
-        else:
-            need(original == proof, f'原放行的收件回执不同：{key}')
-        attachments = json.loads(wire)['attachments']
-        verify_received_presentation(key, original, proof['payloadSHA256'], attachments)
-        verify_received_media(con, key, attachments)
-        selected.append((number, at, original, identity))
-    need(next_number == len(proofs)+1,
-         f'受控收件比本段放行少：应有 {len(proofs)-first} 条，实有 {next_number-first-1} 条')
-    return selected
+    """只在整批核回通过后交出供后继使用的行。"""
+    rows, missing, errors, _ = collect_received_range(con, day, first, proofs, recovered)
+    return complete_received_range(day, rows, missing, errors)
 
 
-def confirmed_range(con, root, gate, sess, first, proofs):
-    day=sess['day']
-    recovered={r['record']:r for r in sess.get('接管回执',[])}
-    rows=received_range(con,day,first,proofs,recovered)
-    present=[(num,identity) for num,_,_,identity in rows if num in recovered]
-    if present:
-        head,events=gate.evidence.Ledger(root).read()
-        need(head and events,'接管原放行缺独立日志')
-        commits=git(root,'rev-list','--reverse',head).splitlines()
-        originals={e['key']:(e,c) for e,c in zip(events,commits,strict=True) if e.get('kind')=='release'}
-        for num,identity_bytes in present:
-            key=f'release:{day}:{num}'
-            need(key in originals, f'接管原放行缺独立日志：{key}')
-            event,commit=originals[key]
-            record=sess['releases'][num-1]
-            shot=recovered[num]
-            identity=dict(side=record['端'],key=key,reservation=record['宿主预留'],eventSHA256=sha(encoded(event)),
-                          payloadSHA256=record['投递SHA256'],releaseCommit=commit,remoteRef=BRANCH)
-            if '小结继续凭据' in record:
-                identity['summaryContinuationSHA256']=sha(encoded(record['小结继续凭据']))
-            need(event['record']==record and json.loads(identity_bytes)==identity and
-                 sha_file(rel(root,shot['截图']))==shot['sha256'],f'接管回执与原提交、截图或实际收件记录不符：{key}')
-    return rows
+def release_identity(event, commit, side, continuation_sha=None):
+    record = event['record']
+    identity = dict(side=side, key=event['key'], reservation=record['宿主预留'],
+                    eventSHA256=sha(encoded(event)), payloadSHA256=record['投递SHA256'],
+                    releaseCommit=commit, remoteRef=BRANCH)
+    if continuation_sha is not None:
+        identity['summaryContinuationSHA256'] = continuation_sha
+    return identity
+
+
+def add_missing(missing, key, reason):
+    missing[key] = missing[key] + '、' + reason if key in missing else reason
+
+
+def received_body_problem(key, body, text):
+    """按发送信封拆出末尾编号。诊断只输出位置，不输出任一原文。"""
+    if text == body:
+        return f'受控收件缺正文末尾放行编号：{key}'
+    footer = RELEASE_FOOTER_LINE.search(text)
+    if footer is None:
+        return f'受控收件正文无法单独核对，末尾放行编号边界不清：{key}'
+    actual = text[:footer.start()]
+    if actual == body:
+        return None
+    offset = next((i for i, (expected, received) in enumerate(zip(body, actual)) if expected != received),
+                  min(len(body), len(actual)))
+    line = body.count('\n', 0, offset) + 1
+    column = offset - body.rfind('\n', 0, offset)
+    return f'受控收件正文与独立原放行不同：{key}（首个差异在第{line}行第{column}字符）'
+
+
+def confirmed_range(con, root, sess, first, proofs, read_origins):
+    day = sess['day']
+    recovered = {r['record']: r for r in sess.get('接管回执', [])}
+    rows, missing, errors, texts = collect_received_range(con, day, first, proofs, recovered, sess['releases'])
+    unavailable = {}
+    if rows:
+        try:
+            originals = read_origins()
+        except ValueError as exc:
+            unavailable = {f'release:{day}:{num}': str(exc) for num, *_ in rows}
+        else:
+            for num, _, _, identity in rows:
+                key = f'release:{day}:{num}'
+                if key not in originals:
+                    add_missing(missing, key, '独立放行日志缺本条原事件')
+                    continue
+                event, commit = originals[key]
+                record = event['record']
+                if record != sess['releases'][num - 1]:
+                    errors.setdefault(key, []).append(f'独立日志的原放行记录与会话不符：{key}')
+                if key in texts:
+                    body_problem = received_body_problem(key, event['body'], texts[key])
+                    if body_problem:
+                        errors.setdefault(key, []).append(body_problem)
+                conflicts = release_identity_conflicts(identity, event, commit)
+                if conflicts:
+                    errors.setdefault(key, []).append(f'受控收件持久授权身份与独立原放行冲突：{key}（{conflicts}）')
+    for num, *_ in rows:
+        if num in recovered:
+            key, shot = f'release:{day}:{num}', recovered[num]
+            try:
+                if sha_file(rel(root, shot['截图'])) != shot['sha256']:
+                    errors.setdefault(key, []).append(f'接管截图与原记录字节不符：{key}')
+            except (OSError, KeyError):
+                add_missing(missing, key, '缺可读取的原接管截图或其散列')
+            except (TypeError, ValueError) as exc:
+                errors.setdefault(key, []).append(f'接管截图引用错误：{key}（{exc}）')
+    return complete_received_range(day, rows, missing, errors, unavailable)
+
+
+def release_identity_conflicts(raw_identity, event, commit):
+    record = event['record']
+    try:
+        actual = json.loads(raw_identity)
+        if not isinstance(actual, dict):
+            return '身份格式'
+        continuation = sha(encoded(record['小结继续凭据'])) if '小结继续凭据' in record else None
+        expected = release_identity(event, commit, record['端'], continuation)
+    except (TypeError, ValueError, KeyError, RecursionError):
+        return '原放行或实收身份字段格式'
+    absent = object()
+    return '、'.join(field for field in sorted(expected.keys() | actual.keys())
+                    if actual.get(field, absent) != expected.get(field, absent))
 
 
 def prepare(db):
@@ -346,7 +524,7 @@ class Service:
         need(git(witness,'remote','get-url','origin')==str(bare),'独立收件检出远端不正确')
         self.witness=witness
         self.e=module(checkout/'发送闸门/放行证据.py','test_receiver_evidence')
-        self.ledger=self.e.Ledger(witness, read_remote=str(bare)) if formal else self.e.Ledger(witness)
+        self.ledger=self.e.Ledger(witness, read_remote=str(bare))
         if formal:
             need((checkout/'发送闸门/完整正文排版.py').is_file(), '普通用户宿主缺正式四宽排版实现')
         self.layout_gate=(module(checkout/'发送闸门.py','receiver_layout_gate')
@@ -361,6 +539,19 @@ class Service:
         need(p is not None and self.provider_pid is not None,
              '当前无本演练的独立可信输入服务，缺动作：'+operation)
         return ipc_call(p,self.provider_pid,self.side,operation,payload)
+
+    def read_release_origins(self):
+        """同批使用既有独立收件见证，固定同一个日志头，逐行不重复远端读取。"""
+        try:
+            head, events = self.ledger.read(remember=False)
+            if head is None:
+                return {}
+            commits = git(self.ledger.root, 'rev-list', '--reverse', head).splitlines()
+            return {event['key']: (event, commit) for event, commit in zip(events, commits, strict=True)
+                    if event['kind'] == 'release'}
+        except (self.e.EvidenceError, OSError, subprocess.CalledProcessError,
+                AttributeError, ValueError, KeyError, TypeError, RecursionError) as exc:
+            raise ValueError(f'独立放行日志不可用（{exc}）') from exc
 
     def previous_image_readback(self, request):
         """从上一条实际收件的默认页回读图片，原收件和回执只读。"""
@@ -508,12 +699,11 @@ class Service:
                 cutoff = teaching_deadline(deadline)
                 need(saved == (deadline,) and record.get('teachingDeadlineUTC') == deadline,
                      '实际教学截止与独立预约或原日志不同')
-            suffix='\n\n✅ 第%d天·第%d条'%(record['day'],record['M'])
+            suffix = release_footer(record['day'], record['M'])
             need(wire['text']==event['body']+suffix and record['宿主预留']==p['reservation'] and
                  record['投递SHA256']==sha(raw),'正文、编号、预约或有序图载荷非原字节')
             order=git(self.ledger.root,'rev-list','--reverse',head).splitlines()
-            identity=dict(side=self.side,key=key,reservation=p['reservation'],eventSHA256=p['eventSHA256'],
-                          payloadSHA256=record['投递SHA256'],releaseCommit=order[rows.index(event)],remoteRef=BRANCH)
+            identity = release_identity(event, order[rows.index(event)], self.side)
             if getattr(self, 'formal', False):
                 need(p.get('releaseCommit') == identity['releaseCommit'], '请求提交与远端原事件不符')
                 need(record.get('端') == self.side, '原授权属于另一端')
@@ -675,7 +865,7 @@ class Service:
             return self.stop_event(operation,payload)
         if operation=='observe-rehearsal-clock':
             from 观测输入 import observe_input
-            return observe_input(self.run,self.root,payload,self.side)
+            return observe_input(self.run, self.root, payload, self.side, self.read_release_origins)
         if operation=='availability':
             return dict(verified=True,scope='仅本演练受控传输监听')
         if operation=='reserve-release':

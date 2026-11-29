@@ -22,7 +22,7 @@ def student_fact(con, event_id):
     return dict(kind='student',id=row[0],atUTC=row[1],text=row[2].decode(),sha256=sha(row[2]))
 
 
-def boundary(con, root, day, source):
+def boundary(con, root, day, source, read_origins):
     if set(source)=={'student'}:
         return student_fact(con,source['student'])
     need(set(source)=={'release'} and type(source['release']) is int and source['release']>0,'观察须指定实存学生号或放行号')
@@ -34,7 +34,7 @@ def boundary(con, root, day, source):
         proofs=gate.existing_delivery_receipts(sess)
         start=sess['segments'][-1]['开始前放行数']
         need(start<n<=len(proofs),'该条不属于本次开课段')
-        actual=confirmed_range(con,root,gate,sess,start,proofs)
+        actual=confirmed_range(con,root,sess,start,proofs,read_origins)
     except (gate.GateError,gate.evidence.EvidenceError) as exc:
         raise ValueError(str(exc)) from exc
     _,at,receipt,_=next(row for row in actual if row[0]==n)
@@ -133,7 +133,7 @@ def continuation(run,root,original,rt,rt_sha,side,require_preflight):
     return dict(observed_at_utc=at,review=review)
 
 
-def observe_input(run,root,request,side):
+def observe_input(run,root,request,side,read_origins):
     day,op,source=request['day'],request['operation'],request['source']
     need(type(day) is int and isinstance(source,dict) and op in
          ('clock-continue-day','clock-observe','clock-pause','clock-resume'),'不支持此演练时钟输入')
@@ -146,7 +146,7 @@ def observe_input(run,root,request,side):
     with closing(connection(run/'收件.sqlite3',not opening)) as con:
         # 取开场 UTC 前固定最新口令。另一个学生进程取得写锁后才会记录其入库时刻。
         con.execute('BEGIN IMMEDIATE' if opening else 'BEGIN')
-        fact=boundary(con,root,day,source)
+        fact=boundary(con,root,day,source,read_origins)
         if opening:
             latest=con.execute('SELECT id FROM student ORDER BY rowid DESC LIMIT 1').fetchone()
             need(latest and latest[0]==fact['id'],'续段口令已不是最新实收学生事件')
