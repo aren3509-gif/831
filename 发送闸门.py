@@ -2,8 +2,8 @@
 """831 发送闸门：每条课堂消息过三道关（程序检查、独立审查、照打印原样发送）。仅标准库；
 公式宽度实测使用 Playwright 和 Chromium，实际课堂须由本端受信宿主验证。
 
-用法见 发送闸门/说明.md。本程序只读运行账、登记、准入和学习记录，只写 发送闸门/ 下的文件
-和本检出 .git 里的本地放行日志；不开课、不写学习事实、不改准入。
+用法见 发送闸门/说明.md。本程序只读运行账、登记、准入和学习记录。输出包括 发送闸门/ 下的文件、
+本检出 .git 里的本地放行日志及同级裸仓中的首次审单；不开课、不写学习事实、不改准入。
 """
 import argparse
 import base64
@@ -3454,6 +3454,7 @@ def sealed_review_readback(day,it,p,raw,h,body):
     actual_revs, errs = reviews_for(p, raw, body, it['类型'], 2, stored_review_side(it['审查']), True,
                                    archived=it.get('原签审查包'))
     hits += errs
+    hits += current_figure_review_hits(body, actual_revs)
     if not errs:
         prep=preparation_attestation(day,raw,h,actual_revs)
         if day>1 and it.get('备课核验')!=prep:
@@ -5488,6 +5489,7 @@ def make_packet(draft_path, n_review=1, pool_prefix=None, plan=None):
     attachments = attachment_manifest(body)
     if attachments:
         packet['正文有序附件'] = attachments
+        packet['正文阅图要求'] = '逐图打开本次出站原件，在该图检查点依据中写明图内观察；签发端按同一审查运行核回打开记录和对应判读。'
     if p.parent.parent == PREP and h.get('来源', '').startswith('材料 '):
         field_hashes = [field['valueSHA256'] for field in plan[p.name]['fields']]
         fingerprint = field_hashes[0] if len(field_hashes) == 1 else evidence.digest(field_hashes)
@@ -5684,8 +5686,8 @@ def review_semantic_problems(rv, packet, request, original):
     try:
         reply = evidence.host_request(side, 'verify-review-semantics',
                                       dict(policy=policy, review=request, caseSHA256=case_sha, case=case))
-    except (evidence.EvidenceError, OSError, ValueError):
-        return ['未能从原审查端' + side + '核回逐项语义复核，请核对该端可信适配器与原逐项结果']
+    except (evidence.EvidenceError, OSError, ValueError) as exc:
+        raise GateError('未能从原审查端' + side + '核回逐项语义复核，请核对该端可信适配器与原逐项结果') from exc
     identity = dict(side=side, policy=policy, reviewId=request['reviewId'], originalRunId=original['runId'],
                     originalReviewer=original['reviewerPrincipal'], originalChallengeId=original['challengeId'],
                     packetSHA256=request['packetSHA256'],
@@ -5731,12 +5733,233 @@ def sealed_canary_retirement_hits(item):
             for path, encoded in packets.items() if retired_canary_used(decode_review_packet(encoded), rows)]
 
 
+def current_figure_review_hits(body, reviews):
+    if images(body) and any('正文阅图' not in row for row in reviews):
+        return [hit('F26', '现行有图成品须有两份原运行阅图记录，请重新双审封存')]
+    return []
+
+
+def figure_review_points(packet):
+    return [point for point in packet['逐处'] if point['kind'] == '图']
+
+
+REVIEW_ARTIFACT_PREFIXES = ('.首次原件-', '.首收凭单-', '.首次退件-')
+REVIEW_NAME = re.compile(r'[^/.][^/]*\.(?:审查|补审)-[^/]+\.json')
+REVIEW_DAY = re.compile(r'第(?:0[1-9]|[1-9][0-9]+)天')
+REVIEW_LEDGER_TIP = 'refs/831-review/last'
+# 本轮首收升级的历史截点。其后新入库的审单不能沿用旧审单兼容路径。
+REVIEW_LEGACY_BASE = '100a4f20fa5836e63beb50484cde154150895eea'
+
+
+def sibling_reviews(draft, supplement=False):
+    prefix = draft.stem + ('.补审-' if supplement else '.审查-')
+    return sorted(p for p in draft.parent.iterdir() if p.name.startswith(prefix) and p.suffix == '.json')
+
+
+def review_folder(folder):
+    return (bool(REVIEW_DAY.fullmatch(folder.name))
+            and folder.parent in (PREP, SESS / '草稿'))
+
+
+def review_slot(a):
+    draft = Path(a.draft)
+    if not draft.is_absolute():
+        draft = ROOT / draft
+    need(draft.resolve() == draft and review_folder(draft.parent)
+         and re.fullmatch(r'[^/.][^/]*\.md', draft.name),
+         '草稿须为发送闸门/备课/第NN天/稿.md或发送闸门/会话/草稿/第NN天/稿.md')
+    need(re.fullmatch(r'[A-Za-z0-9_-]{1,64}', a.reviewer), '审单代号须为1至64位英文字母、数字、下划线或短横线')
+    kind = '补审' if a.supplement else '审查'
+    return draft, draft.with_name(f'{draft.stem}.{kind}-{a.reviewer}.json')
+
+
+def review_artifacts(target):
+    return tuple(target.with_name(prefix + target.name) for prefix in REVIEW_ARTIFACT_PREFIXES)
+
+
+def review_file_bytes(path):
+    need(not path.is_symlink() and (not path.exists() or path.is_file()),
+         '审单或凭单须为普通文件：' + path.name)
+    return path.read_bytes() if path.exists() else None
+
+
+def review_record_bytes(record):
+    return json.dumps(record, ensure_ascii=False, sort_keys=True).encode('utf-8') + b'\n'
+
+
+def review_ledger_path():
+    # 各检出使用同级独立裸仓。提交、复制或暂存教学工作区不会改变本地收件记录。
+    return ROOT.parent / ('.831-首次审单-' + sha_text(str(ROOT)))
+
+
+def review_git(*args, data=None, absent=None):
+    ledger = review_ledger_path()
+    need(ledger.is_dir() and ledger.resolve() == ledger, '无法核回仓外首次审单记录')
+    result = subprocess.run(['git', '--no-replace-objects', '--git-dir', str(ledger),
+                            '-c', 'core.fsync=all', '-c', 'core.hooksPath=' + str(ledger / 'disabled-hooks'), *args],
+                            input=data, capture_output=True)
+    if result.returncode == absent:
+        return None
+    need(result.returncode == 0, '仓外首次审单 Git 操作失败：' + args[0])
+    return result.stdout
+
+
+def review_ref(target, kind):
+    return 'refs/831-review/' + kind + '/' + sha_text(target.relative_to(ROOT).as_posix())
+
+
+def review_event(target, kind):
+    ledger = review_ledger_path()
+    if not ledger.exists() and not ledger.is_symlink():
+        return None
+    ref = review_ref(target, kind)
+    found = review_git('show-ref', '--verify', '--hash', ref, absent=128)
+    if found is None:
+        return None
+    commit = found.decode('ascii').strip()
+    review_git('merge-base', '--is-ancestor', commit, REVIEW_LEDGER_TIP)
+    metadata = json.loads(review_git('show', commit + ':receipt.json'))
+    raw = review_git('show', commit + ':original')
+    need(metadata['文件'] == target.relative_to(ROOT).as_posix() and metadata['类型'] == kind
+         and metadata['原件SHA256'] == sha_bytes(raw), '仓外收件记录的路径、类型或原字节不符')
+    return dict(metadata, 仓外提交=commit), raw
+
+
+def append_review_event(target, kind, raw, fields):
+    ledger = review_ledger_path()
+    if not ledger.exists():
+        need(not ledger.is_symlink(), '仓外首次审单目录不得使用链接')
+        ledger.mkdir(mode=0o700)
+        result = subprocess.run(['git', 'init', '--quiet', '--bare', str(ledger)], capture_output=True)
+        need(result.returncode == 0, '仓外首次审单目录初始化失败')
+    parent = review_git('show-ref', '--verify', '--hash', REVIEW_LEDGER_TIP, absent=128)
+    metadata = dict(文件=target.relative_to(ROOT).as_posix(), 类型=kind, 原件SHA256=sha_bytes(raw),
+                    收录时教学提交=git('rev-parse', 'HEAD').strip(), 本地记录时间=now(), **fields)
+    blob = review_git('hash-object', '-w', '--stdin', data=raw).decode('ascii').strip()
+    receipt = review_git('hash-object', '-w', '--stdin',
+                         data=review_record_bytes(metadata)).decode('ascii').strip()
+    tree = review_git('mktree', data=f'100644 blob {blob}\toriginal\n100644 blob {receipt}\treceipt.json\n'.encode('ascii'))
+    commit_args = ['-p', parent.decode('ascii').strip()] if parent else []
+    commit = review_git('-c', 'user.name=831本地收件', '-c', 'user.email=review@localhost',
+                        '-c', 'commit.gpgSign=false', 'commit-tree', tree.decode('ascii').strip(),
+                        *commit_args, '-m', kind).decode('ascii').strip()
+    ref = review_ref(target, kind)
+    tip = (f'update {REVIEW_LEDGER_TIP} {commit} {commit_args[1]}' if parent else
+           f'create {REVIEW_LEDGER_TIP} {commit}')
+    review_git('update-ref', '--stdin',
+               data=f'start\ncreate {ref} {commit}\n{tip}\nprepare\ncommit\n'.encode('ascii'))
+    return review_event(target, kind)
+
+
+def checked_review_event(target, path, kind, raw, *, committed=False):
+    name = path.relative_to(ROOT).as_posix()
+    saved = head_bytes(name)
+    event = review_event(target, kind)
+    if committed:
+        content = saved if saved is not None or event is None else review_record_bytes(event[0])
+    else:
+        content = review_file_bytes(path)
+    need(saved is not None or event is not None, '须核回仓外首次审单及原件：' + name)
+    if saved is not None:
+        need(content == saved, '已入库审单凭单被覆盖或删除：' + name)
+    if event is not None:
+        need(content == review_record_bytes(event[0]) and raw == event[1],
+             '须核回仓外首次审单及原件：' + name)
+    record = json.loads(content)
+    need(record['文件'] == target.relative_to(ROOT).as_posix() and record['类型'] == kind
+         and record['原件SHA256'] == sha_bytes(raw), '审单凭单对应另一件原件：' + name)
+    return record
+
+
+def checked_first_review(target, *, committed=False):
+    """返回首收、退件凭据；已入库的旧审单沿用历史原字节。"""
+    name = target.relative_to(ROOT).as_posix()
+    original, receipt, rejected = review_artifacts(target)
+    saved = head_bytes(name)
+    raw = saved if committed else review_file_bytes(target)
+    need(raw is not None, '门边审单缺失')
+    if saved is not None:
+        need(raw == saved, '已入库门边审单被改写')
+        saved_original = head_bytes(original.relative_to(ROOT).as_posix())
+        saved_receipt = head_bytes(receipt.relative_to(ROOT).as_posix())
+        if saved_original is None and saved_receipt is None:
+            legacy = git('--no-replace-objects', 'show', REVIEW_LEGACY_BASE + ':' + name,
+                         check=False, binary=True)
+            companions = (original, receipt, rejected)
+            present = (head_bytes(p.relative_to(ROOT).as_posix()) if committed else review_file_bytes(p)
+                       for p in companions)
+            need(legacy == saved and all(data is None for data in present),
+                 '只有升级前已入库的同路径原字节可沿用旧审单')
+            return None, None
+        need(saved_original == saved and saved_receipt is not None, '已入库审单缺少原件或首收凭单')
+    need(review_folder(target.parent) and REVIEW_NAME.fullmatch(target.name),
+         '正式审单须对应备课或会话课程日草稿')
+    need((saved_original if committed else review_file_bytes(original)) == raw, '须有首收凭证且与首次正式提交的原件一致')
+    first = checked_review_event(target, receipt, 'received', raw, committed=committed)
+    rejection = None
+    if ((not committed and review_file_bytes(rejected) is not None)
+            or head_bytes(rejected.relative_to(ROOT).as_posix()) is not None
+            or review_event(target, 'rejected') is not None):
+        rejection = checked_review_event(target, rejected, 'rejected', raw, committed=committed)
+        need(rejection['收件提交'] == first['仓外提交'] and rejection['拒因'],
+             '退件凭单未绑定首收和原拒因')
+    return first, rejection
+
+
+def review_candidate(path, draft_sha):
+    first, rejection = checked_first_review(path)
+    if rejection is not None or (first is not None and first['草稿SHA256'] != draft_sha):
+        return None
+    try:
+        rv = load_json(path)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise GateError('F26 审单不是 UTF-8 JSON 对象，请先归档退件：' + path.name) from exc
+    need(isinstance(rv, dict), 'F26 审单须为 JSON 对象，请先归档退件：' + path.name)
+    return rv
+
+
+def freeze_review_bytes(path, raw):
+    """独占地交付完整字节；中断后同一件可以补齐。"""
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.审单收件-', delete=False) as handle:
+        temp = Path(handle.name)
+        try:
+            handle.write(raw)
+            handle.flush()
+            os.fsync(handle.fileno())
+            try:
+                os.link(temp, path)
+            except FileExistsError:
+                need(review_file_bytes(path) == raw, '同名审单或凭单已有异件，保留原件：' + path.name)
+        finally:
+            temp.unlink(missing_ok=True)
+    if os.name == 'posix':
+        fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
 def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
-    errors = validate_review(rv, packet, side)
+    try:
+        first, rejection = checked_first_review(f)
+        need(rejection is None, '审单已归档为退件')
+        need(first is None or first['草稿SHA256'] == packet['草稿SHA256'],
+             '首次收件绑定的草稿与核验稿不同')
+    except (GateError, OSError, ValueError, KeyError) as exc:
+        return None, [hit('F26', f.name + '：' + str(exc))]
+    try:
+        errors = validate_review(rv, packet, side)
+    except (TypeError, AttributeError, KeyError, ValueError, IndexError):
+        errors = ['审单字段类型、键或结构不符']
+    if rv.get('审查端') not in ('GPT', 'Claude'):
+        errors.append('审查端须为 GPT 或 Claude')
     if current and not errors:
         rows = load_json(ADD / '考核池.json')['items']
         if retired_canary_used(packet, rows):
             errors.append('现行考核已更正原包所抽片段，须按现行包重新审查')
+        if images(packet['正文']) and '正文阅图要求' not in packet:
+            errors.append('现行有图审查须按现行包逐图重新审查')
     if rv.get('结论') != '通过':
         errors.append('审查结论为不通过')
     slot = rv.get('审查序号')
@@ -5749,6 +5972,16 @@ def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
         'reportSHA256': evidence.digest(rv), 'author': packet['写稿人'],
         'model': rv['模型'], 'effort': rv['强度'], 'reviewer': rv.get('审查者'),
     }
+    # 历史包按原协议回放。新包的图位与判读均在原平台签认的范围内。
+    if '正文阅图要求' in packet:
+        figures = packet.get('正文有序附件')
+        points = figure_review_points(packet)
+        if not figures or len(figures) != len(points):
+            return None, [hit('F26', '图检查点与已签正文图位不符')]
+        request['figureReview'] = [
+            dict(attachment=figure, checkpoint=point['id'], observation=rv['逐处'][point['id']]['依据'])
+            for figure, point in zip(figures, points)
+        ]
     photo_request=packet.get('作答照片核查')
     if photo_request:
         request['studentPhotoReview']=photo_request
@@ -5766,6 +5999,24 @@ def verify_review_file(f, rv, packet, side, numbered=True, *, current=False):
     row=dict(file=rel(f),sha256=sha_file(f),principal=host['reviewerPrincipal'],runId=host['runId'],challengeId=host['challengeId'],审查序号=slot)
     if '读题依据' in packet:
         row['读题依据SHA256'] = evidence.digest(packet['读题依据'])
+    if 'figureReview' in request:
+        inspection = host.get('figureInspection')
+        if not isinstance(inspection, dict) or (
+            inspection.get('runId') != row['runId']
+            or inspection.get('reviewerPrincipal') != row['principal']
+            or inspection.get('packetSHA256') != request['packetSHA256']
+            or inspection.get('reportSHA256') != request['reportSHA256']
+        ):
+            return None, [hit('F26', '缺少原审查运行对本包、本审单的逐图打开与观察记录')]
+        views = inspection.get('views')
+        if not isinstance(views, list) or len(views) != len(request['figureReview']):
+            return None, [hit('F26', '原审查运行阅图数量与正文附件不符')]
+        for view, expected in zip(views, request['figureReview']):
+            if (not isinstance(view, dict) or view.get('viewed') != expected
+                    or not isinstance(view.get('platformEventId'), str)
+                    or not view['platformEventId'].strip() or view.get('observationVerified') is not True):
+                return None, [hit('F26', '原平台未核回同图位的打开事件及像素观察')]
+        row['正文阅图'] = inspection
     if photo_request:
         inspection=host.get('studentPhotoInspection')
         if not photo_inspection_matches(inspection,photo_request,row['runId'],row['principal']):
@@ -5794,22 +6045,32 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
     if archived is not None:
         files = [ROOT / name for name in sorted(archived)]
     elif files is None:
-        files = sorted(p.parent.glob(p.stem + '.审查-*.json'))
+        files = sibling_reviews(p)
     good, probs = [], []
     _,_,draft_head,_=read_draft(p)
+    draft_sha = sha_text(raw)
     local=economics_local(body,typ,draft_head.get('阶段',''),draft_head.get('来源',''))
     if local['失败']:
         return [],[hit('F26',e) for e in local['失败']]
     for f in files:
         need(f.parent == p.parent and f.name.startswith(p.stem + '.审查-') and f.suffix == '.json'
              and not f.is_symlink(), '审单须为同稿旁的普通文件')
-        rv = load_json(f)
-        if sealed and archived is None and rv.get('草稿SHA256') != sha_text(raw):
+        if archived is None:
+            try:
+                rv = review_candidate(f, draft_sha)
+            except (GateError, OSError, ValueError, KeyError) as exc:
+                probs.append(hit('F26', f.name + '：' + str(exc)))
+                continue
+            if rv is None:
+                continue
+        else:
+            rv = load_json(f)
+        if sealed and archived is None and rv.get('草稿SHA256') != draft_sha:
             continue
         if archived is not None:
             need(rel(f) in archived, '原封存没有绑定审单：' + f.name)
             packet = decode_review_packet(archived[rel(f)])
-            need(packet.get('草稿') == rel(p) and packet.get('草稿SHA256') == sha_text(raw)
+            need(packet.get('草稿') == rel(p) and packet.get('草稿SHA256') == draft_sha
                  and packet.get('正文') == body and packet.get('写稿人') == draft_head.get('写稿人'),
                  '原签审查包对应另一份稿：' + f.name)
             if packet.get('正文有序附件', []) != attachment_manifest(body):
@@ -6142,6 +6403,8 @@ def recover_original_packets(it, plan=None):
         packet = make_packet(ROOT / it['草稿'], rv['审查序号'], rv['考核池长度'], plan)
         packet.pop('规则版本', None)
         packet.pop('原材料字段指纹', None)
+        # 旧签完整保留当时已有的有序附件，只移除当时未纳入签名的阅图要求。
+        packet.pop('正文阅图要求', None)
         for q in packet['逐项']:
             q.pop('规则依据', None)
         try:
@@ -6203,6 +6466,12 @@ def original_review_packet(it, current):
     return packets[0]
 
 
+def supplement_context(current):
+    # 只重审改动的审题。有图时保留原图检查点，供新审查运行逐图查验。
+    points = figure_review_points(current) if '正文阅图要求' in current else []
+    return dict(current, 逐处=points)
+
+
 def supplement_packet(current, qid, changes, original_version, version):
     need(qid in changes and original_version and version and current.get('规则版本') == version,
          '该稿没有此项待补审问题或规则版本不符：' + qid)
@@ -6210,7 +6479,7 @@ def supplement_packet(current, qid, changes, original_version, version):
     question = next(q for q in current['逐项'] if q['id'] == qid)
     binding = dict(草稿=current['草稿'], 草稿SHA256=current['草稿SHA256'], 问题=qid,
                    原版本=original_version, 新版本=version, 原指纹=before, 新指纹=after)
-    return dict(current, 逐项=[question], 逐处=[], 补审依据=binding)
+    return dict(supplement_context(current), 逐项=[question], 补审依据=binding)
 
 
 def independent_pair(rows):
@@ -6260,7 +6529,7 @@ def prior_question_reviews(it, current, side):
             need(packet.get('规则版本') == target_version and target_version and row['宿主审查号'] == rv.get('宿主审查号')
                  and packet.get('补审依据') == rv.get('补审依据') == binding
                  and all(row.get(k) == v for k,v in binding.items())
-                 and row['新指纹'] == pair[0]['新指纹'] and review_context_matches(packet, dict(current, 逐处=[]), it),
+                 and row['新指纹'] == pair[0]['新指纹'] and review_context_matches(packet, supplement_context(current), it),
                  '已封补审包与本稿、上一次审核或问题指纹不符')
             actual, errors = verify_review_file(path, rv, packet, side)
             need(not errors and all(row.get(k) == v for k,v in actual.items() if k != 'challengeId' or k in row),
@@ -6280,7 +6549,16 @@ def supplementary_reviews(it, current, side, *, reseal=False, plan=None):
     used_runs = {r['runId'] for r in it['审查'] + it.get('历史审单', []) + accepted}
     p = ROOT / current['草稿']
     version = rules_version() if reseal and changes else None
-    candidates = [(f, load_json(f)) for f in sorted(p.parent.glob(p.stem + '.补审-*.json'))] if version else []
+    candidates = []
+    if version:
+        for f in sibling_reviews(p, True):
+            try:
+                rv = review_candidate(f, current['草稿SHA256'])
+            except (GateError, OSError, ValueError, KeyError) as exc:
+                errors.append(hit('F26', f.name + '：' + str(exc)))
+                continue
+            if rv is not None:
+                candidates.append((f, rv))
     for qid, (before, after) in changes.items():
         original_version = versions.get(qid, it['原审规则版本'])
         valid = []
@@ -9187,10 +9465,17 @@ def cmd_seal(a):
             prior_files = {r['file']:r['sha256'] for r in prior.get('审查', [])}
             same_draft = prior.get('草稿SHA256') == sha_text(raw) and prior.get('来源SHA256') == src_sha
             fresh = []
-            for f in sorted(p.parent.glob(p.stem + '.审查-*.json')):
+            for f in sibling_reviews(p):
+                try:
+                    rv = review_candidate(f, sha_text(raw))
+                except (GateError, OSError, ValueError, KeyError) as exc:
+                    hits.append(hit('F26', f.name + '：' + str(exc)))
+                    continue
+                if rv is None:
+                    continue
                 path, digest = rel(f), sha_file(f)
                 if ((path,digest) not in retired and digest != prior_files.get(path)
-                        and load_json(f).get('草稿SHA256') == sha_text(raw)):
+                        and rv.get('草稿SHA256') == sha_text(raw)):
                     fresh.append(f)
             reuse = same_draft and prior_files and not fresh
             if reuse:
@@ -9201,6 +9486,7 @@ def cmd_seal(a):
                 original_version = prior['原审规则版本']
                 revs, rh = reviews_for(p, raw, body, typ, n, 'GPT' if day>1 else None, True, plan, archived=packets)
                 rh += sealed_canary_retirement_hits(prior)
+                rh += current_figure_review_hits(body, revs)
                 if not rh and review_rows_match(revs, prior['审查']):
                     supplements, rh = supplementary_reviews(prior, current, stored_review_side(revs), reseal=True, plan=plan)
                     if not rh:
@@ -9427,6 +9713,39 @@ def checked_takeover_receipts(sess, saved, log_head, events, logged, planned):
     return {row['record'] for row in rows}, shots
 
 
+def review_save_problems(changed, planned_files):
+    groups, problems = set(), []
+    for name in changed:
+        target = ROOT / name
+        if not target.is_relative_to(PREP) and not target.is_relative_to(SESS):
+            continue
+        basename = target.name
+        for prefix in REVIEW_ARTIFACT_PREFIXES:
+            if basename.startswith(prefix):
+                basename = basename[len(prefix):]
+                if not REVIEW_NAME.fullmatch(basename):
+                    problems.append('首收凭单名称无效：' + name)
+                break
+        if REVIEW_NAME.fullmatch(basename):
+            groups.add(target.with_name(basename))
+    for target in sorted(groups):
+        try:
+            first, rejection = checked_first_review(target)
+            if first is None:
+                continue
+            original, receipt, rejected = review_artifacts(target)
+            required = (target, original, receipt)
+            if rejection is not None:
+                required += (rejected,)
+            for path in required:
+                name = path.relative_to(ROOT).as_posix()
+                if name not in planned_files and head_bytes(name) is None:
+                    problems.append('首次审单及其凭单须同次明确列入保存：' + name)
+        except (GateError, OSError, ValueError, KeyError) as exc:
+            problems.append(target.relative_to(ROOT).as_posix() + '：' + str(exc))
+    return problems
+
+
 def reconcile(write_receipt, planned_files):
     """6.1 保存对账。planned_files：协作同步本次要保存的文件。返回问题列表。"""
     if rel(ADD / '回归样例.json') in planned_files:
@@ -9458,6 +9777,7 @@ def reconcile(write_receipt, planned_files):
              '保存只接受仓库内的明确文件')
     all_changes = set(changed_vs_head())
     changed = sorted(set(planned_files) & all_changes)
+    probs.extend(review_save_problems(all_changes, planned_files))
     review_days = {m[1] for path in changed if (m := re.fullmatch(r'发送闸门/备课/(第\d+天)/[^/]+\.(?:审查|补审)-[^/]+\.json', path))}
     for folder in review_days:
         previous_seal = last_saved_seal(PREP / folder)
@@ -11007,17 +11327,215 @@ def cmd_selftest(a):
     return 0
 
 
+def cmd_first_review(a):
+    draft, target = review_slot(a)
+    _, raw_draft, _, _ = read_draft(draft)
+    original, receipt, rejected = review_artifacts(target)
+    need(not any(head_bytes(path.relative_to(ROOT).as_posix()) is not None
+                 for path in (target, original, receipt, rejected)),
+         '此代号已有入库记录；请读回原件，改稿或换人用新代号')
+    source = Path(a.original)
+    need(not source.resolve().is_relative_to(G) and not source.resolve().is_relative_to(review_ledger_path()),
+         '首交请直接交审查者原件，闸门目录内的工作副本不参与首次收件')
+    raw = review_file_bytes(source)
+    need(raw is not None, '缺审查者原件')
+    event = review_event(target, 'received')
+    draft_sha = sha_text(raw_draft)
+    if event is None:
+        need(all(review_file_bytes(p) is None for p in (target, original, receipt, rejected)),
+             '门边已有无首次来源的未入库审单或凭单；请原样另存仓外，另用新代号收正式原件')
+        # 记录收件当时已可核回的同组先件。两件同次入库后，其他检出也能辨别顺序。
+        preceding = []
+        for peer in sibling_reviews(draft, a.supplement):
+            local = review_event(peer, 'received')
+            prior = local[0] if local else head_json(rel(review_artifacts(peer)[1]))
+            if prior and prior['草稿SHA256'] == draft_sha:
+                preceding.append(prior['仓外提交'])
+        event = append_review_event(target, 'received', raw, {'草稿SHA256': draft_sha, '在前同组首收': preceding})
+    first, stored = event
+    need(raw == stored and first['草稿SHA256'] == draft_sha,
+         '该代号已收其他字节或其他稿版；原件保留，改稿或换人用新代号')
+    freeze_review_bytes(original, raw)
+    freeze_review_bytes(receipt, review_record_bytes(first))
+    freeze_review_bytes(target, raw)
+    print('首次正式审单原件：' + rel(original) + ' SHA256 ' + first['原件SHA256'])
+    print('仓外收件提交：' + first['仓外提交'])
+    print('待正常闸门判定：' + rel(target))
+    return 0
+
+
+def adjudicate_first_review(draft, target, supplement, raw):
+    try:
+        rv = json.loads(raw.decode('utf-8-sig'))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None, ['F26 审单须为 UTF-8 编码的 JSON 对象']
+    if not isinstance(rv, dict):
+        return None, ['F26 审单须为 JSON 对象']
+    slot = rv.get('审查序号', 1)
+    prefix = rv.get('考核池长度')
+    if type(slot) is not int or slot not in (1, 2):
+        return None, ['F26 审查序号须为1或2']
+    if type(prefix) is not int or not 0 < prefix <= len(load_json(ADD / '考核池.json')['items']):
+        return None, ['F26 考核池长度不符']
+    day = int(draft.parent.name[1:-1])
+    prepared = draft.parent.parent == PREP
+    _, _, header, _ = read_draft(draft)
+    numbered = supplement or required_reviews(header.get('类型'), False, prepared) > 1
+    try:
+        packet = make_packet(draft, slot, prefix)
+    except GateError as exc:
+        if not str(exc).startswith('考核池不足：'):
+            raise
+        # 当前池也不足时是教学输入未就绪；只有审单自报的前缀不足才是业务拒因。
+        canary_pick(sha_text(read_draft(draft)[1]), slot)
+        return None, ['F26 审单所报考核池前缀不足以签出有效审查包']
+    if supplement:
+        q = rv.get('补审依据')
+        if not isinstance(q, dict) or not isinstance(q.get('问题'), str):
+            return None, ['F26 补审单须保留问题和补审依据']
+        try:
+            packet = packet_with_supplement(packet, q['问题'])
+        except GateError as exc:
+            if str(exc).startswith('该稿没有此项待补审问题或规则版本不符：'):
+                return None, ['F26 ' + str(exc)]
+            raise
+        if rv['补审依据'] != packet['补审依据']:
+            return None, ['F26 补审单的稿件、版本或问题指纹不符']
+    side = ('GPT' if day > 1 else None) if prepared else load_session(day).get('side')
+    try:
+        row, issues = verify_review_file(target, rv, packet, side, numbered=numbered, current=True)
+    except evidence.EvidenceError as exc:
+        # 通用宿主拒绝也可能来自暂时故障。只归档签发服务明确识别的审单错误。
+        if str(exc).removeprefix('宿主拒绝该操作：') in (
+                '审查号不是本地输入服务签发的', '审查号签发时绑定的是另一个审查包',
+                '同一审查号已用于另一份审单', '审单的审查者、型号或强度与签发登记不同',
+                '审查者与写稿人相同'):
+            return None, ['F26 ' + str(exc)]
+        raise
+    return row, [issue['code'] + ' ' + issue['msg'] for issue in issues]
+
+
+def bound_review_paths(draft):
+    # 已有放行或封存引用的原签不参与新签之间的冲突判退。
+    if draft.parent.parent == PREP:
+        seal_path = draft.parent / '封存清单.json'
+        seals = [last_saved_seal(draft.parent), load_json(seal_path, default={})]
+        return {row['file'] for seal in seals for item in seal.get('items', [])
+                if item.get('草稿') == rel(draft) for row in review_files(item)}
+    day = int(draft.parent.name[1:-1])
+    sessions = [load_session(day), head_json(rel(session_path(day)), default={})]
+    return {row['file'] for sess in sessions for release in sess.get('releases', [])
+            for row in release.get('审查', [])}
+
+
+def earlier_first_review(peer, first, target, current):
+    # 同一收件仓依提交父链；跨检出已有入库的先件可由后件所见教学提交证明。
+    if first['仓外提交'] in current.get('在前同组首收', []):
+        return True
+    if review_event(target, 'received') and review_event(peer, 'received'):
+        return review_git('merge-base', '--is-ancestor', first['仓外提交'], current['仓外提交'], absent=1) is not None
+    receipt = review_artifacts(peer)[1]
+    return git('--no-replace-objects', 'show', current['收录时教学提交'] + ':' + rel(receipt),
+               check=False, binary=True) == review_record_bytes(first)
+
+
+def review_conflict_reasons(draft, target, supplement, first, row, bound):
+    binding = load_json(target).get('补审依据') if supplement else None
+    for peer in sibling_reviews(draft, supplement):
+        if peer == target or (draft.parent.parent == PREP and rel(peer) in bound):
+            continue
+        prior, rejection = checked_first_review(peer)
+        if (prior is None or rejection or prior['草稿SHA256'] != first['草稿SHA256']
+                or not earlier_first_review(peer, prior, target, first)):
+            continue
+        if supplement:
+            try:
+                rv = load_json(peer)
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                continue
+            if not isinstance(rv, dict) or rv.get('补审依据') != binding:
+                continue
+        other, _ = adjudicate_first_review(draft, peer, supplement, review_file_bytes(peer))
+        if other:
+            shared = [k for k in ('principal', 'runId', 'challengeId', '审查序号') if other[k] == row[k]]
+            if shared:
+                return ['F26 同组后到审单与先收件 ' + peer.name + '（' + prior['原件SHA256']
+                        + '）重复：' + '、'.join(shared)]
+    return []
+
+
+def cmd_first_decline(a):
+    draft, target = review_slot(a)
+    _, _, rejected = review_artifacts(target)
+    event = review_event(target, 'rejected')
+    if event is None:
+        first, saved_rejection = checked_first_review(target)
+        need(first is not None, '首次退件须有首收记录')
+        if saved_rejection:
+            print('已入库退件：' + '、'.join(saved_rejection['拒因']))
+            return 0
+        need(first['草稿SHA256'] == sha_text(read_draft(draft)[1]), '首收对应另一版草稿，保留原件')
+        bound = bound_review_paths(draft)
+        need(rel(target) not in bound, '原签已用于放行或封存，请按历史原包核回')
+        raw = review_file_bytes(target)
+        row, reasons = adjudicate_first_review(draft, target, a.supplement, raw)
+        if row:
+            reasons = review_conflict_reasons(draft, target, a.supplement, first, row, bound)
+        need(reasons, '正常闸门未判退，不能归档为无效原件')
+        event = append_review_event(target, 'rejected', raw, {'收件提交': first['仓外提交'], '拒因': reasons})
+    receipt, raw = event
+    need(raw == review_file_bytes(target), '退件原字节与门边审单不符')
+    freeze_review_bytes(rejected, review_record_bytes(receipt))
+    checked_first_review(target)
+    print('退件原件SHA256 ' + receipt['原件SHA256'])
+    print('\n'.join(receipt['拒因']))
+    print('退件凭单：' + rel(rejected))
+    return 0
+
+
+def cmd_first_read(a):
+    _, target = review_slot(a)
+    original, _, _ = review_artifacts(target)
+    if head_bytes(target.relative_to(ROOT).as_posix()) is None:
+        first = review_event(target, 'received')
+        need(first is not None, '该审单没有首次正式收件记录')
+        receipt, raw = first
+        retired = review_event(target, 'rejected')
+        rejection = retired[0] if retired is not None else None
+        need(retired is None or (retired[1] == raw and rejection['收件提交'] == receipt['仓外提交']),
+             '仓外退件未绑定同一首收原件')
+        storage = '仓外本地首收'
+    else:
+        receipt, rejection = checked_first_review(target, committed=True)
+        need(receipt is not None, '这是已经入库的旧审单，保留原历史字节；没有首次收件记录')
+        raw = head_bytes(original.relative_to(ROOT).as_posix())
+        storage = '已入库首收'
+    if a.out:
+        output = Path(a.out).resolve()
+        need(not output.is_relative_to(ROOT) and not output.is_relative_to(review_ledger_path()),
+             '只可将原字节导出至仓外新文件')
+        with open(output, 'xb') as stream:
+            stream.write(raw)
+    print(review_record_bytes(dict(来源=storage, 首收=receipt, 退件=rejection,
+                                   仓外已核回=review_event(target, 'received') is not None)).decode('utf-8'), end='')
+    return 0
+
+
+def packet_with_supplement(pk, question):
+    p = ROOT / pk['草稿']
+    prior = last_saved_seal(p.parent)
+    it = next((r for r in prior.get('items', []) if r['草稿'] == rel(p)), None)
+    need(it, '须先有已保存的原封存')
+    it = recover_original_packets(it)
+    original, versions, _ = prior_question_reviews(it, pk, stored_review_side(it['审查']))
+    changes = changed_questions_since(original, pk, sealed=it.get('封存适用审查项'))
+    return supplement_packet(pk, question, changes, versions.get(question, it['原审规则版本']), rules_version())
+
+
 def cmd_packet(a):
     pk = make_packet(a.draft, a.n)
     if getattr(a, 'question', None):
-        p = ROOT / pk['草稿']
-        prior = last_saved_seal(p.parent)
-        it = next((r for r in prior.get('items', []) if r['草稿'] == rel(p)), None)
-        need(it, '须先有已保存的原封存')
-        it = recover_original_packets(it)
-        original, versions, _ = prior_question_reviews(it, pk, stored_review_side(it['审查']))
-        changes = changed_questions_since(original, pk, sealed=it.get('封存适用审查项'))
-        pk = supplement_packet(pk, a.question, changes, versions.get(a.question, it['原审规则版本']), rules_version())
+        pk = packet_with_supplement(pk, a.question)
     out = Path(a.out) if a.out else None
     text = json.dumps(pk, ensure_ascii=False, indent=1)
     if out:
@@ -11102,9 +11620,25 @@ def main(argv=None):
     p.add_argument('--学生事件',dest='event',required=True); p.add_argument('--附记',dest='details'); p.set_defaults(fn=cmd_progress)
     p = sub.add_parser('核回过程'); p.add_argument('--天',dest='day',type=int)
     p.add_argument('--学生事件',dest='event',required=True); p.set_defaults(fn=cmd_progress_readback)
-    p = sub.add_parser('审查包'); p.add_argument('draft'); p.add_argument('--序号', dest='n', type=int, default=1)
-    p.add_argument('--补审', dest='question', metavar='问题编号', help='每个变化问题分别用 --序号 1 和 2 交两位审查者独立新开运行。答卷保留补审依据，另存 草稿名.补审-代号.json，再整日封存')
+    p = sub.add_parser('审查包', epilog='审查者原件返回后走首次收件。备课用备课/第NN天，'
+                                       '当场稿用会话/草稿/第NN天；均在发送闸门目录下。')
+    p.add_argument('draft'); p.add_argument('--序号', dest='n', type=int, default=1)
+    p.add_argument('--补审', dest='question', metavar='问题编号',
+                   help='变化问题分别用序号 1 和 2 交两位独立审查者，再走首次收件 --补审')
     p.add_argument('--输出', dest='out'); p.set_defaults(fn=cmd_packet)
+    for command, function, help_text in (
+            ('首次收件', cmd_first_review, '在仓外保全审查者原件并建立待核工作副本'),
+            ('首次退件', cmd_first_decline, '用原闸门核退并保留原件、拒因及原校验'),
+            ('首次原件', cmd_first_read, '按同一草稿和代号读回首次正式提交的原字节和凭单')):
+        p = sub.add_parser(command, help=help_text, description=help_text)
+        p.add_argument('draft', metavar='草稿', help='发送闸门/备课/第NN天/稿.md 或发送闸门/会话/草稿/第NN天/稿.md')
+        p.add_argument('--代号', dest='reviewer', required=True, help='改稿或换审查者用新代号')
+        p.add_argument('--补审', dest='supplement', action='store_true')
+        if command == '首次收件':
+            p.add_argument('original', metavar='审查者原件', help='审查者首次返回的文件，直接收件，先不写门边工作副本')
+        elif command == '首次原件':
+            p.add_argument('--输出', dest='out', help='导出未改动的原字节到仓外新文件')
+        p.set_defaults(fn=function)
     p = sub.add_parser('冷读包'); p.add_argument('draft'); p.set_defaults(fn=cmd_cold_packet)
     p = sub.add_parser('环境自检'); p.set_defaults(fn=cmd_environment)
     p = sub.add_parser('显示核对'); p.add_argument('--天', dest='day', type=int); p.add_argument('--条', dest='number', type=int, required=True)
@@ -11155,7 +11689,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     previous_practice_cache, _PRACTICE_CACHE = _PRACTICE_CACHE, {}
     try:
-        lock_commands = {'备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点','显示核对'}
+        lock_commands = {'首次收件','首次退件','首次原件','备课','开课','取','核','核回投递','记录过程','核回过程','封存','接管补记','对账','日结开始','日结检查','新要求','端能力验证','确认对照','有效做法','考核锚点','显示核对'}
         if a.cmd in lock_commands:
             with evidence.checkout_lock(ROOT):
                 return a.fn(a)
