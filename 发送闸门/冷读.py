@@ -20,12 +20,123 @@ SEND_TIME = {
 PUNCT = re.compile(r'[\s，。、；：！？,.;:!?（）()【】\[\]“”"‘’\'《》<>—\-…·]+')
 
 ANSWER_REQUIREMENT = (
-    '你只拿到这份冷读包，不读任何规则文件。按“学生已学”、“学生此前读过的本段各条”、“发送时点”和“学生原话”设想学生此刻的知识，'
+    '你只拿到这份冷读包，不读任何规则文件。按“学生已学”、“忘过的词”、“学生此前读过的本段各条”、“发送时点”和“学生原话”设想学生此刻的知识，'
     '从头逐句读正文：每读一句写下学生此时在做什么、能否看懂、卡在哪个没学过或没交代的词。'
-    '对照“学生原话”逐条判断学生说过的问题会不会再出现。'
+    '“忘过的词”列出学生此前自述有时想不起的内容。空表表示此前没有已核实可列的记录。'
+    '写出“最早断点”的正文原句；没有就填空字符串。对照“学生原话”逐条判断学生说过的问题会不会再出现。'
     '把会让学生看不懂或再犯原问题的地方列进“必须改”，可改可不改的列进“可改”。'
     '回执照抄冷读包SHA256、草稿SHA256、天、阶段和整个“冷读轮”对象，并写冷读者（稳定号）、冷读会话、逐句（至少3条，每条含原句和学生此时）、'
     '必须改（列表）、可改（列表）、结论（必须改为空才写过）。')
+
+
+# 原第1天的自述已进入个人卡点表；同日重启的顺序另据正式选择。
+PROFILE = '学习记录/个人档案/学习卡点与教学响应.json'
+JOURNALS = '学习记录/每日学习'
+COURSE_RULES = '方案/带学规则.json'
+RESTART = '第1天重启（用户原话：“我打算重启第一天，从开场白开始重新教我”，2026-11-18 05:27）'
+
+
+# 这份真实日结在 22:31 的叙述中记录了 22:33 的学生原话。
+R13_JOURNAL_SHA = '02b2c1082942a448878983dc379327854f4f8b693c24bd72f1b21278d7180e80'
+
+
+def journal_confirms(raw, quote, historic_r13, name):
+    if not raw:
+        return False
+    if historic_r13 and hashlib.sha256(raw).hexdigest() == R13_JOURNAL_SHA:
+        return True
+    # 历史简式原件整页只记学生事件；常规日结只从日标题下直属的“学生原话”栏取证。
+    event = re.compile(r'(?:[01]\d|2[0-3]):[0-5]\d 学生(?:同意；)?自述“[^“”\n]+”')
+    lines = raw.decode('utf-8-sig').splitlines()
+    def reports(rows):
+        words = [re.sub(r'^[-*+] ', '', line) for line in rows if line.strip()]
+        return quote in words and all(event.fullmatch(word) for word in words)
+
+    if reports(lines):
+        return True
+    section, in_day, entries = False, False, []
+    date = re.search(r'/第(\d+)天-(\d{4}-\d\d-\d\d)\.md$', name)
+    fence = ''
+    comment = False
+    for line in lines:
+        if comment:
+            comment = '-->' not in line
+            continue
+        if '<!--' in line:
+            comment = '-->' not in line.split('<!--', 1)[1]
+            continue
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+        if fence:
+            if re.fullmatch(r' {0,3}' + re.escape(fence[0]) + '{' + str(len(fence)) + r',}\s*', line):
+                fence = ''
+            continue
+        if marker:
+            fence = marker[1]
+            continue
+        # HTML 注释或原文区块可跨行覆盖标题，不能从中取证。
+        if re.match(r'^ {0,3}<(?:pre|script|style|textarea|blockquote)(?:\s|>)', line, re.I):
+            return False
+        heading = re.fullmatch(r'(#{1,6})\s+(.+?)\s*', line)
+        if heading:
+            if len(heading[1]) == 1:
+                title = re.fullmatch(r'第(\d+)天\s+(\d{4}-\d\d-\d\d)\s+学习情况(?:（日结分析(?:[，、](?:GPT|Claude)端)?）)?', heading[2])
+                in_day = bool(date and title and int(title[1]) == int(date[1]) and title[2] == date[2])
+            section = in_day and heading[1] == '##' and heading[2] == '学生原话'
+        elif section:
+            entries.append(line)
+    return reports(entries) and sum(quote in line for line in lines) == 1
+
+
+def forgotten_terms(day, read, journals, glossary, prior_read=None):
+    """只列有日期的学生自述；用对应课程日的日结原话核对。词名来自安全词表。"""
+    if day < 1:
+        return []
+    known = {}
+    for name in journals:
+        m = re.fullmatch(r'学习记录/每日学习/第(\d+)天-(\d{4}-\d\d-\d\d)\.md', name)
+        if m:
+            known.setdefault(m[2], []).append((int(m[1]), name))
+    allowed = set(glossary) | {'求导公式'}
+    prior_reports = json.loads((prior_read(PROFILE) if prior_read else None) or b'{}').get('selfReported', [])
+    source_fields = ('id', 'evidenceStatus', 'barrier')
+    prior_ids = {tuple(report.get(k) for k in source_fields) for report in prior_reports}
+    labels = set()
+    for row in json.loads(read(PROFILE) or b'{}').get('selfReported', []):
+        stamp = re.fullmatch(r'用户(\d{4}-\d\d-\d\d) ((?:[01]\d|2[0-3]):[0-5]\d)自述，待任务验证', row.get('evidenceStatus', ''))
+        if not stamp or not re.fullmatch(r'R\d+', row.get('id', '')):
+            continue
+        recorded = known.get(stamp[1], [])
+        if len(recorded) != 1:
+            continue
+        source_day, name = recorded[0]
+        if source_day < 1 or source_day > day:
+            continue
+        if source_day == day:
+            # 现场先修只认该稿首次出现以前就有的自述及日结。两份当前证据仍须有效。
+            before_draft = bool(prior_read and tuple(row.get(k) for k in source_fields) in prior_ids)
+            restarted = False
+            if day == 1 and stamp[1] + ' ' + stamp[2] < '2026-11-18 05:27':
+                policy = json.loads(read(COURSE_RULES) or b'{}').get('currentUserDayAndDailyImprovement20261116', {})
+                restarted = policy.get('day1Restart20261118', '').startswith(RESTART)
+            if not before_draft and not restarted:
+                continue
+        barrier = row.get('barrier', '')
+        direct = re.fullmatch(r'(?:我)?(?:有时|曾经)?(?:忘记了?|忘了|想不起)(.+?)(?:的意思)?', barrier)
+        if direct and direct[1] in allowed:
+            label = direct[1]
+            excerpt = stamp[2] + ' 学生自述“' + barrier + '”'
+        elif (row['id'], stamp[1], stamp[2], barrier) == (
+                'R13', '2026-11-11', '22:33', '会求导，但有时忘记求导公式或求错'):
+            # 日结原话把“求导公式”简称“公式”；只对这条已有档案作对应。
+            label = '求导公式'
+            excerpt = '22:33 学生同意；自述“会求导，有时忘记公式或求错”'
+        else:
+            continue
+        historic_r13 = row['id'] == 'R13' and label == '求导公式' and not direct
+        if (journal_confirms(read(name), excerpt, historic_r13, name)
+                and (source_day < day or restarted or journal_confirms(prior_read(name), excerpt, historic_r13, name))):
+            labels.add(label)
+    return sorted(labels)
 
 
 def digest(value):
@@ -141,14 +252,14 @@ def round_key(rv):
     return None
 
 
-def packet_content(draft, header, body, sha, terms, before):
+def packet_content(draft, header, body, sha, terms, before, forgotten):
     words = header.get('学生原话', [])
     return {
         '学生此前读过的本段各条': before,
         '发送时点': SEND_TIME.get(header.get('类型', ''), '按课堂顺序发送'),
         '草稿': draft.name, '草稿SHA256': sha, '类型': header.get('类型', ''),
         '天': header.get('天', ''), '阶段': header.get('阶段', ''), '正文': body,
-        '学生已学': sorted(terms), '学生原话': [words] if isinstance(words, str) else list(words),
+        '学生已学': sorted(terms), '忘过的词': forgotten, '学生原话': [words] if isinstance(words, str) else list(words),
         '作答要求': ANSWER_REQUIREMENT,
     }
 
@@ -225,6 +336,11 @@ def problems(draft, header, body, sha, cold_packet, formal_rows, clause_aligned)
                 good += 1
     if good < MIN_LINES:
         out.append('冷读逐句须至少%d条不同的正文原句，并写出学生此时在做什么' % MIN_LINES)
+    first = rv.get('最早断点')
+    if not isinstance(first, str) or first and (not first.strip() or first not in body):
+        out.append('最早断点须写正文原句，没有则填空字符串')
+    elif first and rv.get('必须改') == []:
+        out.append('已指出最早断点，须列入必须改并重读')
     if rv.get('必须改') != []:
         out.append('冷读“必须改”不为空，须改稿后换新冷读者重读')
     if rv.get('结论') != '过':

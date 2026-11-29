@@ -580,7 +580,7 @@ class Verification(unittest.TestCase):
         if legacy:
             receipt.pop('冷读轮')
         receipt.update(冷读包SHA256=self.gate.cold.digest(packet), 冷读者=reader, 冷读会话=reader + '-run',
-                       必须改=[], 结论='过', 逐句=[dict(原句=q, 学生此时='正在逐句检查记录') for q in QUOTES])
+                       最早断点='', 必须改=[], 结论='过', 逐句=[dict(原句=q, 学生此时='正在逐句检查记录') for q in QUOTES])
         path = name.removesuffix('.md') + f'.冷读-{reader}.json'
         self.store(path, receipt)
         return path, receipt
@@ -616,6 +616,249 @@ class Verification(unittest.TestCase):
             receipts.append(dict(self.receipt, messageId=k, payloadSHA256=record['投递SHA256']))
         self.store(SESSION, dict(day=1, releases=releases, 投递回执=receipts))
         return self.tree(parent or self.head)
+
+    def test_forgotten_report_time_route_and_source(self):
+        self.cold_fixture()
+        report = {'id': 'R98', 'barrier': '我忘了先修概念',
+                  'evidenceStatus': '用户2026-11-11 08:20自述，待任务验证', 'response': '教师私注'}
+        self.store(verifier.PROFILE, {'selfReported': [report], 'possibleNotDiagnosed': [dict(report, id='其他词')]})
+        self.store(verifier.JOURNALS + '/第01天-2026-11-11.md', '08:20 学生自述“我忘了先修概念”'.encode())
+
+        def advance():
+            self.head = self.tree(self.head)
+            self.git('update-ref', 'HEAD', self.head)
+
+        def both(name, day):
+            packet = self.packet(name)
+            tree = verifier.ColdTree(self.root, self.head, name, day, '阶段一')
+            rebuilt = verifier.cold_content(tree, verifier.cold_draft(tree, name))[Path(name).name]
+            self.assertEqual({k: packet[k] for k in rebuilt}, rebuilt)
+            self.assertNotIn('教师私注', str(packet))
+            return packet['忘过的词']
+
+        def day_two(name):
+            self.store(name, self.draft(self.a).read_bytes().replace('天：1'.encode(), '天：2'.encode()))
+
+        prep = verifier.draft_folder(2, True) + '/001-测试.md'
+        live = verifier.draft_folder(2, False) + '/001-测试.md'
+        day_two(prep)
+        day_two(live)
+        advance()
+        self.assertEqual(both(self.a, 1), [])  # 原第1天开场早于22:33
+        for route in (prep, live):
+            self.assertEqual(both(route, 2), ['先修概念'])
+        self.store(verifier.COURSE_RULES, (ROOT / verifier.COURSE_RULES).read_bytes())
+        self.assertEqual(both(self.a, 1), [])  # 工作树的未存文字不提供依据
+        advance()
+        self.assertEqual(both(self.a, 1), ['先修概念'])
+        receipt_name, rv = self.cold_receipt(self.a, 'reader')
+        first = self.cold_record(self.a)
+        self.verify(self.save_cold(first))
+        del rv['最早断点']
+        self.store(receipt_name, rv)
+        record = self.cold_record(self.a, capture=False)
+        record.update(冷读证据=self.binding(receipt_name, rv), 冷读前像=self.gate.cold_worktree_delta(
+            self.root / self.a, self.gate.read_draft(self.a)[2]))
+        self.verify(self.save_cold(record), bad='最早断点')
+        self.store(verifier.PROFILE, {'selfReported': [], 'possibleNotDiagnosed': [report]})
+        advance()
+        self.assertEqual(both(live, 2), [])
+        self.assertEqual(both(self.a, 1), [])
+
+    def test_actual_prior_event_and_delivered_context(self):
+        self.cold_fixture()
+        journal = verifier.JOURNALS + '/第01天-2026-11-29.md'
+        barrier = '我忘了先修概念'
+        event = f'08:20 学生自述“{barrier}”'
+        profile = {'selfReported': [dict(id='R98', barrier=barrier, evidenceStatus='用户2026-11-29 08:20自述，待任务验证')]}
+        self.store(verifier.PROFILE, profile)
+        self.store(journal, event.encode())
+        self.draft(self.a, '\n收到了才算读过先修概念。')
+        extra = verifier.draft_folder(1, True) + '/000-规范答卷.md'
+        self.draft(extra, '\n仅在教师备课里出现的规范答卷。')
+        self.head = self.tree(self.head)
+        self.git('update-ref', 'HEAD', self.head)
+        self.cold_receipt(self.a, 'before-reader')
+        self.head = self.save_cold(self.cold_record(self.a))
+        self.git('update-ref', 'HEAD', self.head)
+        previous = self.gate.read_draft(self.a)[3]
+        later = str(Path(self.a).with_name('045-换端.md'))
+        same_day = self.draft(later).read_bytes()
+
+        def advance():
+            self.head = self.tree(self.head)
+            self.git('update-ref', 'HEAD', self.head)
+
+        def both(path):
+            packet = self.packet(path)
+            tree = verifier.ColdTree(self.root, self.head, path, int(packet['天']), packet['阶段'])
+            rebuilt = verifier.cold_content(tree, verifier.cold_draft(tree, path))[Path(path).name]
+            self.assertEqual(rebuilt, {key: packet[key] for key in rebuilt})
+            return packet
+
+        # 尚未首存的磁盘稿没有可核的先后，不能从文件名、mtime 或正文里的时钟猜。
+        header = self.gate.read_draft(later)[2]
+        overlay = self.gate.cold_worktree_delta(self.root / later, header)
+        unsaved = verifier.ColdTree(self.root, self.head, later, 1, '阶段一', overlay)
+        unsaved_packet = self.packet(later)
+        rebuilt = verifier.cold_content(unsaved, verifier.cold_draft(unsaved, later))[Path(later).name]
+        self.assertEqual(rebuilt, {k: unsaved_packet[k] for k in rebuilt})
+        self.assertEqual(unsaved_packet['忘过的词'], [])
+        for side in ('GPT', 'Claude'):
+            self.store(later, same_day.replace(b'one', side.encode()))
+            advance()
+            actual = both(later)
+            self.assertEqual(actual['忘过的词'], ['先修概念'])
+            self.assertEqual(actual['学生此前读过的本段各条'], previous)
+            self.assertEqual(actual['学生已学'], ['先修概念'])
+        self.assertEqual(both(self.a)['忘过的词'], [])
+        other = str(Path(later).with_name('046-另一阶段.md'))
+        self.store(other, same_day.replace('阶段一'.encode(), '阶段二'.encode()))
+        advance()
+        self.assertEqual(both(other)['学生此前读过的本段各条'], '')
+        # 引用、被否定和未知来源均不能承接，换到后一天也不能。
+        next_day = verifier.draft_folder(2, False) + '/001-接续.md'
+        self.store(next_day, same_day.replace('天：1'.encode(), '天：2'.encode()))
+        for text in ('教师勘误：并没有发生“' + event + '”', '> ' + event, '演示材料\n' + event, '教师私注'):
+            self.store(journal, text.encode())
+            advance()
+            self.assertEqual(both(later)['忘过的词'], [])
+            self.assertEqual(both(next_day)['忘过的词'], [])
+
+    def test_packet_cutoff_uses_delivery_and_retains_historical_release(self):
+        self.cold_fixture()
+        self.draft(self.a, '\n这里出现了先修概念。')
+        self.head = self.tree(self.head)
+        self.git('update-ref', 'HEAD', self.head)
+        self.cold_receipt(self.a, 'first-a')
+        first = self.cold_record(self.a)
+        earlier = self.save_cold(first)
+        self.verify(earlier)
+        self.head = earlier
+        self.git('update-ref', 'HEAD', earlier)
+        text_a = self.gate.read_draft(self.a)[3]
+        c = str(Path(self.b).with_name('003-待存.md'))
+        self.draft(c)
+        def checked(name):
+            packet = self.packet(name)
+            header = self.gate.read_draft(name)[2]
+            delta = self.gate.cold_worktree_delta(self.root / name, header)
+            tree = verifier.ColdTree(self.root, self.head, name, 1, header['阶段'], delta)
+            rebuilt = verifier.cold_content(tree, verifier.cold_draft(tree, name))[Path(name).name]
+            self.assertEqual(rebuilt, {k: packet[k] for k in rebuilt})
+            return packet
+        self.assertEqual(checked(self.a)['学生此前读过的本段各条'], '')
+        for path in (self.b, c):
+            current = checked(path)
+            self.assertEqual(current['学生此前读过的本段各条'], text_a)
+            self.assertEqual(current['学生已学'], ['先修概念'])
+        self.cold_receipt(self.b, 'next-b')
+        second = self.cold_record(self.b, number=2)
+        later = self.save_cold(first, second)
+        self.verify(later)
+        self.head = later
+        self.git('update-ref', 'HEAD', later)
+        self.assertEqual(checked(self.b)['学生此前读过的本段各条'], text_a)
+        text_b = self.gate.read_draft(self.b)[3]
+        self.assertEqual(checked(c)['学生此前读过的本段各条'], text_a + '\n\n——（下一条）——\n\n' + text_b)
+        # 同名作者稿改写，或原文件已经移走，已收消息的原字节仍可独立复核。
+        self.draft(self.a, '\n这是后来写的其他原稿。')
+        self.head = self.tree(self.head)
+        self.git('update-ref', 'HEAD', self.head)
+        self.assertEqual(checked(self.b)['学生此前读过的本段各条'], text_a)
+        (self.root / self.a).unlink()
+        self.head = self.tree(self.head)
+        self.git('update-ref', 'HEAD', self.head)
+        self.assertEqual(checked(self.b)['学生此前读过的本段各条'], text_a)
+
+    def test_dated_journal_direct_student_section(self):
+        self.cold_fixture()
+        journal = verifier.JOURNALS + '/第01天-2026-11-29.md'
+        quote = '08:20 学生自述“我忘了先修概念”'
+        heading = '# 第01天 2026-11-29 学习情况\n'
+        section = '## 学生原话\n- ' + quote
+        for content, expected in [
+            (heading + '## 教学观察\n继续原题。\n' + section + '\n## 教师说明\n以后核实。', True),
+            (heading.replace('学习情况', '学习情况（日结分析，Claude端）') + section, True),
+            (heading + '## 教学示例\n- ' + quote, False),
+            (heading + '## 示例\n### 学生原话\n- ' + quote, False),
+            (heading + '## 学生原话\n> ' + quote, False),
+            (heading + '## 学生原话\n- 勘误：并没有发生“' + quote + '”', False),
+            (heading + '```markdown\n' + section + '\n```', False),
+            (heading + '<!--\n' + section + '\n-->', False),
+            (heading.replace('11-29', '11-30') + section, False),
+        ]:
+            for confirm in (self.gate.cold.journal_confirms, verifier.journal_confirms):
+                with self.subTest(content=content, entry=confirm.__module__):
+                    self.assertEqual(confirm(content.encode(), quote, False, journal), expected)
+
+    def test_previous_live_verifier_uses_bound_attempt_archive(self):
+        published = '34b2b65ee465725c00a0d3a2ccd1f0d00891ce56'
+        for name in (verifier.WORKFLOW, verifier.VERIFIER):
+            self.store(name, verifier.git(ROOT, 'show', published + ':' + name, binary=True))
+        observed = self.tree(self.base)
+        old = self.action_run(67, observed, run_attempt=2)
+        current = self.action_run(68, self.action_tree(observed, 'T6'))
+        observed_log = self.log(self.event)
+        archive = dict(目标提交=observed, 运行=str(old['id']), 日志头=observed_log, 通过=True, 问题=[],
+                       核验分支=REF, 历史边已核=True, 核验运行尝试=2, 已承接成功运行=[[old['id'], 1]],
+                       日志推送时间={observed_log: AT}, 日志活动前像={'活动锚': None, '首推边': {}})
+        status, result, requested = self.action(current, observed, ([old],), archives={(old['id'], 2): archive})
+        self.assertEqual((status, requested, result['日志推送时间']), (0, [(old['id'], 2)], {observed_log: AT}))
+        self.assertEqual(result['已承接成功运行'], [[old['id'], 1], [old['id'], 2]])
+        for field, value in [('核验运行尝试', 1), ('核验分支', 'refs/heads/other'), ('历史边已核', False)]:
+            status, result, _ = self.action(current, observed, ([old],), archives={(old['id'], 2): dict(archive, **{field: value})})
+            self.assertEqual(status, 1)
+            self.assertIn('前次成功核验结果缺', str(result['问题']))
+
+    def test_legacy_receipt_cannot_contradict_pass(self):
+        self.cold_fixture()
+        _, rv = self.cold_receipt(self.a, 'archive', legacy=True)
+        name = self.a.removesuffix('.md') + '.冷读-archive.json'
+        record = self.cold_record(self.a, capture=False)
+        for has_field in (False, True):
+            if has_field:
+                rv['最早断点'] = QUOTES[0]
+            else:
+                rv.pop('最早断点')
+            self.store(name, rv)
+            first = self.save_cold(record)
+            with patch.object(verifier, 'T9', self.tree(first)):
+                verifier.legacy_commit.cache_clear()
+                self.verify(first, bad='最早断点' if has_field else None)
+        verifier.legacy_commit.cache_clear()
+
+    def test_previous_packet_with_and_without_recorded_breakpoint(self):
+        import ast
+        import types
+
+        self.cold_fixture()
+        published = '34b2b65ee465725c00a0d3a2ccd1f0d00891ce56'
+        old_cold = types.ModuleType('archived_cold')
+        old_source = verifier.git(ROOT, 'show', published + ':发送闸门/冷读.py')
+        exec(compile(old_source, '已归档冷读程序', 'exec'), old_cold.__dict__)
+        # 旧现场的整段先修算法也参与摘要。用当时真实根入口及冷读模块生成原包。
+        old_root = ast.parse(verifier.git(ROOT, 'show', published + ':发送闸门.py'))
+        old_root.body = [node for node in old_root.body if isinstance(node, ast.FunctionDef)
+                         and node.name == 'cold_packet_for']
+        archived = dict(vars(self.gate), cold=old_cold)
+        exec(compile(old_root, '已归档根入口', 'exec'), archived)
+        with patch.object(self.gate, 'cold_packet_for', archived['cold_packet_for']):
+            packet = self.packet(self.a)
+            path, rv = self.cold_receipt(self.a, 'old-protocol', packet=packet)
+        with patch.object(verifier, 'PRE_T6', self.head):
+            verifier.pre_t6.cache_clear()
+            self.addCleanup(verifier.pre_t6.cache_clear)
+            for first in (None, QUOTES[0]):
+                if first is None:
+                    rv.pop('最早断点')
+                else:
+                    rv['最早断点'] = first
+                self.store(path, rv)
+                record = self.cold_record(self.a, capture=False)
+                record.update(冷读证据=self.binding(path, rv), 冷读前像=self.gate.cold_worktree_delta(
+                    self.root / self.a, self.gate.read_draft(self.a)[2]))
+                self.verify(self.save_cold(record), bad='最早断点' if first else None)
 
     def test_chinese_cold_history(self):
         self.cold_fixture()
@@ -673,7 +916,10 @@ class Verification(unittest.TestCase):
         prereq = verifier.draft_folder(1, True) + '/000-术语.md'
         self.draft(prereq, '\n该段已经介绍先修概念。')
         new_context = self.gate.cold_worktree_delta(self.root / self.a, header)
-        self.assertIn('先修概念', self.packet(self.a)['学生已学'])
+        self.assertNotIn('先修概念', self.packet(self.a)['学生已学'])
+        self.verify(self.save_cold(dict(first, 冷读前像=new_context)))
+        self.draft(self.b, '\n同段另稿已经修正。')
+        new_context = self.gate.cold_worktree_delta(self.root / self.a, header)
         self.verify(self.save_cold(dict(first, 冷读前像=new_context)), bad='先修或前轮名单')
         self.cold_receipt(self.a, 'second-a')
         second = self.cold_record(self.a)

@@ -36,6 +36,9 @@ VERIFIER = '发送闸门/外部校验/核验.py'
 # 旧线上版本只能提供已经观测到的日志头。它没有逐条保留 GitHub 推送时间，也没有核全父边。
 LEGACY_CHECK = ('20c2cb22153113b6a5257ac323598bfa836b53a8e9449ca11d8564b04d2563dd',
                 '16e9dbd5ef46f3bda33d7ab63dc80e212dd52ae8a94d22959b64e4265d188c7d')
+# 34b2b65 上已上线的核验按 attempt 归档并核全历史父边及服务器时间。
+PRE_T6_CHECK = ('0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
+                '257548477cc9cd5a545de353f417f117607a016f4e103dfdd10a9b9eb15f2703')
 OID = re.compile(r'[0-9a-f]{40}')
 ZERO = '0' * 40
 SESSIONS = '发送闸门/会话/'
@@ -62,6 +65,15 @@ COLD_REQUEST = (
     '把会让学生看不懂或再犯原问题的地方列进“必须改”，可改可不改的列进“可改”。'
     '回执照抄冷读包SHA256、草稿SHA256、天、阶段和整个“冷读轮”对象，并写冷读者（稳定号）、冷读会话、逐句（至少3条，每条含原句和学生此时）、'
     '必须改（列表）、可改（列表）、结论（必须改为空才写过）。')
+# 未改 T6 的已归档提交及其祖先按当时的包重建，旧稿上的自报版本不能降级协议。
+PRE_T6 = 'd9bea1913d41176c94dc217d6dd596b3b006b14c'
+REGISTRY = '方案/课堂执行/已审课堂活动登记R5.json'
+PROFILE = '学习记录/个人档案/学习卡点与教学响应.json'
+JOURNALS = '学习记录/每日学习'
+COURSE_RULES = '方案/带学规则.json'
+T6_REQUEST = COLD_REQUEST.replace('“学生已学”、', '“学生已学”、“忘过的词”、').replace(
+    '对照“学生原话”', '“忘过的词”列出学生此前自述有时想不起的内容。空表表示此前没有已核实可列的记录。'
+    '写出“最早断点”的正文原句；没有就填空字符串。对照“学生原话”')
 PILOT = ('R5-FIRST:A1#TEACH', '5bdf8b59575a1a74f0b8a673c2ff11261c001fbccf09f70dbf7c2366c3fcf4f7',
          '8d4e6a7a7ec19f5e8381f9a1373839fe8f54d2619bc40396b0713706013ce2aa')
 HOST = '手机课堂记录/本地宿主/'
@@ -304,7 +316,7 @@ def previous_result(root, repo, rev, ref, before, current_id, current_number, cu
             require(ancestor(root, oid, boundary), '当前分支移除了前次成功核验的 Git 历史')
             files = [show(root, oid, name) for name in (WORKFLOW, VERIFIER)]
             fingerprint = tuple(sha(data) if data is not None else None for data in files)
-            require(fingerprint in (LEGACY_CHECK, current), '前次 GitHub 核验程序或工作流版本无法确认')
+            require(fingerprint in (LEGACY_CHECK, PRE_T6_CHECK, current), '前次 GitHub 核验程序或工作流版本无法确认')
             legacy = fingerprint == LEGACY_CHECK
             require(not legacy or attempt == 1, '旧核验结果无法绑定重试尝试')
             last = prior_artifact(repo, completed, legacy)
@@ -349,7 +361,8 @@ def github_context(repo, rev):
 
 @lru_cache(maxsize=32)
 def cold_tree(root, rev, scope):
-    rows = git(root, 'ls-tree', '-rz', rev, '--', PREP, scope, ARCHIVE, '发送闸门/规则.json').split('\0')[:-1]
+    rows = git(root, 'ls-tree', '-rz', rev, '--', PREP, scope, ARCHIVE, '发送闸门/规则.json',
+               PROFILE, JOURNALS, COURSE_RULES).split('\0')[:-1]
     entries = {}
     for row in rows:
         entry, name = row.split('\t', 1)
@@ -514,6 +527,212 @@ def cold_draft(tree, name):
     return header, body, sha(raw)
 
 
+@lru_cache(maxsize=256)
+def pre_t6(root, rev):
+    return ancestor(root, rev, PRE_T6)
+
+
+# 这份真实日结在 22:31 的叙述中记录了 22:33 的学生原话。
+R13_JOURNAL_SHA = '02b2c1082942a448878983dc379327854f4f8b693c24bd72f1b21278d7180e80'
+
+
+def journal_confirms(raw, quote, historic_r13, name):
+    if not raw:
+        return False
+    if historic_r13 and hashlib.sha256(raw).hexdigest() == R13_JOURNAL_SHA:
+        return True
+    # 历史简式原件整页只记学生事件；常规日结只从日标题下直属的“学生原话”栏取证。
+    event = re.compile(r'(?:[01]\d|2[0-3]):[0-5]\d 学生(?:同意；)?自述“[^“”\n]+”')
+    lines = raw.decode('utf-8-sig').splitlines()
+    def reports(rows):
+        words = [re.sub(r'^[-*+] ', '', line) for line in rows if line.strip()]
+        return quote in words and all(event.fullmatch(word) for word in words)
+
+    if reports(lines):
+        return True
+    section, in_day, entries = False, False, []
+    date = re.search(r'/第(\d+)天-(\d{4}-\d\d-\d\d)\.md$', name)
+    fence = ''
+    comment = False
+    for line in lines:
+        if comment:
+            comment = '-->' not in line
+            continue
+        if '<!--' in line:
+            comment = '-->' not in line.split('<!--', 1)[1]
+            continue
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+        if fence:
+            if re.fullmatch(r' {0,3}' + re.escape(fence[0]) + '{' + str(len(fence)) + r',}\s*', line):
+                fence = ''
+            continue
+        if marker:
+            fence = marker[1]
+            continue
+        # HTML 注释或原文区块可跨行覆盖标题，不能从中取证。
+        if re.match(r'^ {0,3}<(?:pre|script|style|textarea|blockquote)(?:\s|>)', line, re.I):
+            return False
+        heading = re.fullmatch(r'(#{1,6})\s+(.+?)\s*', line)
+        if heading:
+            if len(heading[1]) == 1:
+                title = re.fullmatch(r'第(\d+)天\s+(\d{4}-\d\d-\d\d)\s+学习情况(?:（日结分析(?:[，、](?:GPT|Claude)端)?）)?', heading[2])
+                in_day = bool(date and title and int(title[1]) == int(date[1]) and title[2] == date[2])
+            section = in_day and heading[1] == '##' and heading[2] == '学生原话'
+        elif section:
+            entries.append(line)
+    return reports(entries) and sum(quote in line for line in lines) == 1
+
+
+def historical_forgotten_terms(tree, glossary, prior=None):
+    # 从原放行基准的 Git 普通文件复核；只接纳学生自述栏与当日日结共同支持的词名。
+    available = {}
+    for name in tree.names:
+        date = re.fullmatch(JOURNALS + r'/第(\d+)天-(\d{4}-\d\d-\d\d)\.md', name)
+        if date:
+            available.setdefault(date[2], []).append((int(date[1]), name))
+    profile = json.loads(tree.read(PROFILE) or b'{}')
+    prior_reports = json.loads((saved_cold_blob(tree.root, prior, PROFILE) if prior else None) or b'{}').get('selfReported', [])
+    source_fields = ('id', 'evidenceStatus', 'barrier')
+    prior_ids = {tuple(report.get(k) for k in source_fields) for report in prior_reports}
+    found = set()
+    for card in profile.get('selfReported', []):
+        when = re.fullmatch(r'用户(\d{4}-\d\d-\d\d) ((?:[01]\d|2[0-3]):[0-5]\d)自述，待任务验证', card.get('evidenceStatus', ''))
+        if not when or not re.fullmatch(r'R\d+', card.get('id', '')):
+            continue
+        candidates = available.get(when[1], [])
+        if len(candidates) != 1:
+            continue
+        source_day, name = candidates[0]
+        if not 1 <= source_day <= tree.day:
+            continue
+        if source_day == tree.day:
+            before_draft = prior and tuple(card.get(k) for k in source_fields) in prior_ids
+            restarted = False
+            if tree.day == 1 and (when[1], when[2]) < ('2026-11-18', '05:27'):
+                policy = json.loads(tree.read(COURSE_RULES) or b'{}').get('currentUserDayAndDailyImprovement20261116', {})
+                restarted = policy.get('day1Restart20261118', '').startswith(
+                    '第1天重启（用户原话：“我打算重启第一天，从开场白开始重新教我”，2026-11-18 05:27）')
+            if not before_draft and not restarted:
+                continue
+        statement = card.get('barrier', '')
+        direct = re.fullmatch(r'(?:我)?(?:有时|曾经)?(?:忘记了?|忘了|想不起)(.+?)(?:的意思)?', statement)
+        if direct and direct[1] in {*glossary, '求导公式'}:
+            label = direct[1]
+            quote = f'{when[2]} 学生自述“{statement}”'
+        elif (card['id'], when[1], when[2], statement) == (
+                'R13', '2026-11-11', '22:33', '会求导，但有时忘记求导公式或求错'):
+            label = '求导公式'
+            quote = '22:33 学生同意；自述“会求导，有时忘记公式或求错”'
+        else:
+            continue
+        historic_r13 = card['id'] == 'R13' and label == '求导公式' and not direct
+        if (journal_confirms(tree.read(name), quote, historic_r13, name)
+                and (source_day < tree.day or restarted or journal_confirms(saved_cold_blob(tree.root, prior, name), quote, historic_r13, name))):
+            found.add(label)
+    return sorted(found)
+
+
+
+@lru_cache(maxsize=512)
+def before_live_draft(root, rev, name):
+    """时间顺序取自 Git 父边。稿与证据一同首存、多处独立首存均不能证明证据更早。"""
+    born = git(root, '--literal-pathspecs', 'log', '--full-history', '--no-renames',
+               '--diff-filter=A', '--format=%H', rev, '--', name).splitlines()
+    if len(born) == 1:
+        edge = git(root, 'rev-list', '-1', '--parents', born[0]).split()
+        if len(edge) == 2:
+            return edge[1]
+    return None
+
+
+@lru_cache(maxsize=512)
+def saved_cold_blob(root, rev, name):
+    entry = git(root, '--literal-pathspecs', 'ls-tree', '-z', rev, '--', name)
+    metadata, _, found = entry.removesuffix('\0').partition('\t')
+    fields = metadata.split()
+    if found == name and len(fields) == 3 and fields[:2] in (['100644', 'blob'], ['100755', 'blob']):
+        return original_blob(root, fields[2])
+    return None
+
+
+@lru_cache(maxsize=128)
+def delivered_cold_context(root, prior, day):
+    confirmed = []
+    for n, session in saved_sessions(root, prior).items():
+        if n < 1 or n > day:
+            continue
+        receipts = saved_receipts(session)
+        for row in session['releases']:
+            number = row['M']
+            ack, _ = receipts[f'release:{n}:{number}']
+            path = row.get('草稿', '')
+            if (not path.startswith((draft_folder(n, True) + '/', draft_folder(n, False) + '/'))
+                    or not path.endswith('.md') or '..' in Path(path).parts or row.get('day') != n
+                    or ack.get('delivered') is not True or ack.get('noUnapprovedEvents') is not True):
+                continue
+            source = saved_cold_blob(root, prior, path)
+            version = prior
+            if source is None or sha(source) != row['草稿SHA256']:
+                for version in git(root, '--literal-pathspecs', 'log', '--full-history', '--format=%H',
+                                   prior, '--', path).splitlines():
+                    source = saved_cold_blob(root, version, path)
+                    if source is not None and sha(source) == row['草稿SHA256']:
+                        break
+            if source is None or sha(source) != row['草稿SHA256']:
+                continue
+            tree = ColdTree(root, version, path, n, row.get('阶段', ''))
+            header, body, _ = cold_draft(tree, path)
+            wire = dict(text=body + f'\n\n✅ 第{n}天·第{number}条', attachments=ack.get('displayedAttachments'))
+            if (header.get('阶段', '') == row.get('阶段', '') and sha(body.encode()) == row['正文SHA256']
+                    and isinstance(wire['attachments'], list) and sha(encoded(wire)) == ack['payloadSHA256']):
+                confirmed.append((n, number, path, row['草稿SHA256'], header.get('阶段', ''), body))
+    return sorted(confirmed)
+
+
+def prepared_context(tree):
+    # 从原规则树的阶段依赖独立追溯；工作树差异只能给出当次备课原件。
+    raw = saved_cold_blob(tree.root, tree.rev, REGISTRY)
+    register = json.loads(raw or b'{}')
+    edges = {s['stageId']: s.get('prerequisites', []) for activity in register.get('activities', [])
+             for s in activity['stages']}
+    todo, route = [tree.stage], set()
+    while todo:
+        sid = todo.pop()
+        if sid not in route:
+            route.add(sid)
+            todo.extend(p['stageId'] for p in edges.get(sid, []))
+    route.discard(tree.stage)
+    earlier, segment, result = [], [], {}
+    for n in range(1, tree.day + 1):
+        source = draft_folder(n, True) + '/备课来源.json'
+        data = tree.read(source)
+        if data is None:
+            continue
+        index = json.loads(data)
+        if index.get('day') != n:
+            continue
+        for item in index.get('items', []):
+            name = item['file']
+            if (item.get('stage') not in route and item.get('stage') not in (tree.stage, '开场')
+                    or Path(name).name != name or not name.endswith('.md')):
+                continue
+            path = str(Path(source).with_name(name))
+            data = tree.read(path)
+            if data is None or sha(data) != item.get('draft'):
+                continue
+            hdr, message, _ = cold_draft(tree, path)
+            sid = hdr.get('阶段', '')
+            if sid != item.get('stage') or int(hdr.get('天') or n) != n:
+                continue
+            if n == tree.day and sid == tree.stage:
+                result[name] = ('\n'.join(earlier + segment), '\n\n——（下一条）——\n\n'.join(segment))
+                segment.append(message)
+            elif (sid in route and hdr.get('类型') == '讲解'
+                  or n == tree.day and sid == hdr.get('类型') == '开场'):
+                earlier.append(message)
+    return result
+
+
 def cold_content(tree, target):
     draft = tree.draft.name
     cohort = {draft: target}
@@ -527,7 +746,9 @@ def cold_content(tree, target):
             cohort[p.name] = row
     earlier, same_day = [], []
     last = max(cohort)
-    for name in tree.names:
+    modern = not pre_t6(tree.root, tree.rev)
+    prepared = prep_day(str(tree.draft)) is not None
+    for name in tree.names if not modern else ():
         p = Path(name)
         day = prep_day(name)
         if day is not None and p.suffix == '.md' and (day < tree.day or day == tree.day and p.name < last):
@@ -537,17 +758,40 @@ def cold_content(tree, target):
             else:
                 same_day.append((p.name, text))
     terms = json.loads(tree.read('发送闸门/规则.json'))['术语表']
+    forgotten = historical_forgotten_terms(tree, terms) if modern else []
+    planned = prepared_context(tree) if prepared and modern else {}
     packets, preceding = {}, []
     for name, (header, body, digest) in sorted(cohort.items()):
         if tree.stage or name == draft:
             learned_from = earlier + [text for p, text in same_day if p < name]
-            seen = '\n'.join(learned_from)
-            previous = '\n\n——（下一条）——\n\n'.join(preceding) if preceding else (learned_from[-1] if learned_from else '')
+            known_forgotten = forgotten
+            if modern and prepared:
+                seen, previous = planned.get(name, ('', ''))
+            elif modern:
+                path = tree.folder + '/' + name
+                confirmed = delivered_cold_context(tree.root, tree.rev, tree.day)
+                earlier_live, same_stage = [], []
+                for n, number, sent, fingerprint, sid, message in confirmed:
+                    if n == tree.day and sent == path and fingerprint == digest:
+                        break
+                    earlier_live.append(message)
+                    if n == tree.day and tree.stage and sid == tree.stage:
+                        same_stage.append(message)
+                seen = '\n'.join(earlier_live)
+                previous = '\n\n——（下一条）——\n\n'.join(same_stage)
+                prior = before_live_draft(tree.root, tree.rev, path)
+                if prior:
+                    known_forgotten = historical_forgotten_terms(tree, terms, prior)
+            else:
+                seen = '\n'.join(learned_from)
+                previous = '\n\n——（下一条）——\n\n'.join(preceding) if preceding else (learned_from[-1] if learned_from else '')
             typ = header.get('类型', '')
             packets[name] = {'学生此前读过的本段各条': previous, '发送时点': SEND_TIME.get(typ, '按课堂顺序发送'),
                              '草稿': name, '草稿SHA256': digest, '类型': typ, '天': str(tree.day), '阶段': tree.stage,
                              '正文': body, '学生已学': sorted(t for t in terms if t in seen),
                              '学生原话': [header['学生原话']] if '学生原话' in header else [], '作答要求': COLD_REQUEST}
+            if modern:
+                packets[name].update(忘过的词=known_forgotten, 作答要求=T6_REQUEST)
         preceding.append(body)
     return packets
 
@@ -621,6 +865,8 @@ def checked_cold(tree, record, taken, binding, *, legacy=False):
             quotes.add(plain)
     require(len(quotes) >= 3, '冷读缺逐句正文原句：' + draft)
     taken = taken | {key(header.get(k)) for k in ('写稿人', '写稿会话')}
+    if '最早断点' in rv or packet and '忘过的词' in packet:
+        require(rv.get('最早断点') == '', '通过的冷读回执须明确最早断点为空：' + draft)
     if packet:
         taken.update(packet['前轮冷读者'])
     reader, run = key(rv.get('冷读者')), key(rv.get('冷读会话'))

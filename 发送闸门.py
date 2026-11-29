@@ -5342,7 +5342,7 @@ def reviews_for(draft_path, raw, body, typ, n, side, sealed, plan=None, archived
 @lru_cache(maxsize=64)
 def cold_git_tree(root, revision, folder):
     """仅列出冷读相关目录；同一提交的大批草稿共用不可变的 Git 树。"""
-    scope = [] if folder == root else [folder.relative_to(root).as_posix() + '/']
+    scope = [] if folder == root else [folder.relative_to(root).as_posix()]
     rows = []
     for entry in git('--no-replace-objects', '--literal-pathspecs', 'ls-tree', '-rz',
                      revision, '--', *scope, binary=True).split(b'\0'):
@@ -5376,8 +5376,113 @@ def cold_git_sources(revision):
             yield path, cold_git_blob(ROOT, obj)
 
 
+
+@lru_cache(maxsize=512)
+def before_live_draft(root, rev, name):
+    """时间顺序取自 Git 父边。稿与证据一同首存、多处独立首存均不能证明证据更早。"""
+    born = git('--literal-pathspecs', 'log', '--full-history', '--no-renames',
+               '--diff-filter=A', '--format=%H', rev, '--', name).splitlines()
+    if len(born) == 1:
+        edge = git('rev-list', '-1', '--parents', born[0]).split()
+        if len(edge) == 2:
+            return edge[1]
+    return None
+
+
+@lru_cache(maxsize=512)
+def saved_cold_blob(root, revision, name):
+    for path, obj in cold_git_tree(root, revision, root / name):
+        if path == root / name:
+            return cold_git_blob(root, obj)
+    return None
+
+
+@lru_cache(maxsize=128)
+def delivered_cold_context(root, prior, day):
+    """只收此前已保存的放行、对应投递回执及同一信封所绑定的正文。"""
+    history = []
+    for path, obj in cold_git_tree(root, prior, SESS):
+        match = re.fullmatch(r'第(\d+)天\.json', path.name)
+        if path.parent != SESS or not match or not 1 <= int(match[1]) <= day:
+            continue
+        session = json.loads(cold_git_blob(root, obj))
+        n = session['day']
+        need(n == int(match[1]) and path.name == f'第{n:02d}天.json', '已存冷读前文会话日号不符')
+        proofs = existing_delivery_receipts(session)
+        for row, proof in zip(session['releases'], proofs):
+            name = row.get('草稿', '')
+            allowed = (rel(PREP) + f'/第{n:02d}天/', rel(SESS) + f'/草稿/第{n:02d}天/')
+            if (not name.startswith(allowed) or not name.endswith('.md') or '..' in Path(name).parts
+                    or row.get('day') != n or proof.get('delivered') is not True
+                    or proof.get('noUnapprovedEvents') is not True):
+                continue
+            # 当前路径可能已重写或移走。按原放行指纹从可达历史取回当时同一路径的字节。
+            raw = saved_cold_blob(root, prior, name)
+            if raw is None or sha_bytes(raw) != row['草稿SHA256']:
+                for version in git('--literal-pathspecs', 'log', '--full-history', '--format=%H',
+                                   prior, '--', name).splitlines():
+                    raw = saved_cold_blob(root, version, name)
+                    if raw is not None and sha_bytes(raw) == row['草稿SHA256']:
+                        break
+            if raw is None or sha_bytes(raw) != row['草稿SHA256']:
+                continue
+            header, body = parse_draft(raw.decode())
+            wire = dict(text=printable(body, n, row['M']), attachments=proof.get('displayedAttachments'))
+            if (row.get('阶段', '') == header.get('阶段', '') and sha_text(body) == row['正文SHA256']
+                    and isinstance(wire['attachments'], list) and evidence.digest(wire) == proof['payloadSHA256']):
+                history.append((n, row['M'], name, row['草稿SHA256'], header.get('阶段', ''), body))
+    return sorted(history)
+
+
+def prerequisite_stages(register, stage):
+    parents = {s['stageId']: [p['stageId'] for p in s.get('prerequisites', [])]
+               for a in register.get('activities', []) for s in a['stages']}
+    pending = list(parents.get(stage, []))
+    allowed = set()
+    while pending:
+        ancestor = pending.pop()
+        if ancestor != stage and ancestor not in allowed:
+            allowed.add(ancestor)
+            pending.extend(parents.get(ancestor, []))
+    return allowed
+
+
+def planned_cold_context(folder, day, stage, register):
+    """按生成的日计划顺位及逐稿指纹取值，跨阶段只纳入登记依赖上的教学。"""
+    allowed = prerequisite_stages(register, stage)
+    plan = []
+    for n in range(1, day + 1):
+        source = folder / f'第{n:02d}天/备课来源.json'
+        if not source.is_file() or source.is_symlink():
+            continue
+        document = load_json(source)
+        if document.get('day') != n:
+            continue
+        for row in document.get('items', []):
+            name, sid = row['file'], row.get('stage')
+            if (sid not in allowed and sid not in (stage, '开场') or Path(name).name != name
+                    or not name.endswith('.md')):
+                continue
+            path = source.parent / name
+            if not path.is_file() or path.is_symlink() or sha_file(path) != row.get('draft'):
+                continue
+            _, _, hdr, message = read_draft(path)
+            if hdr.get('阶段', '') != sid or int(hdr.get('天') or n) != n:
+                continue
+            plan.append((n, name, sid, hdr.get('类型'), message))
+    contexts = {}
+    terms_from, before = [], []
+    for n, name, sid, kind, message in plan:
+        if n == day and sid == stage:
+            contexts[name] = ('\n'.join(terms_from + before), '\n\n——（下一条）——\n\n'.join(before))
+            before.append(message)
+        elif sid in allowed and kind == '讲解' or n == day and sid == kind == '开场':
+            terms_from.append(message)
+    return contexts
+
+
 def cold_packet_for(p, raw, body, head):
-    """学生已学只取此前实际出现过的术语：前几天的备课稿、当天排在本稿之前的稿件。不把全课程术语表当成已学。"""
+    """备课按已登记的先修和本段顺序取包；现场按本次基准已送达的原件取包。"""
     found = re.search(r'第(\d+)天', p.parent.name)
     folder_day = int(found.group(1)) if found else 0
     day = int(head.get('天') or folder_day)
@@ -5391,35 +5496,56 @@ def cold_packet_for(p, raw, body, head):
         if other.get('阶段', '') == stage and int(other.get('天') or folder_day) == day:
             cohort[q.name] = row
 
-    # 每份包的先修只取学生见过的材料。一次读取来源，再按各稿实际位置截取。
-    earlier_days, same_day = [], []
-    last_name = max(cohort)
-    for folder in sorted(PREP.glob('第*天')):
-        m = re.search(r'第(\d+)天', folder.name)
-        if not m or int(m.group(1)) > day:
-            continue
-        for q in sorted(folder.glob('*.md')):
-            if int(m.group(1)) < day:
-                earlier_days.append(read_draft(q)[3])
-            elif q.name < last_name:
-                same_day.append((q.name, read_draft(q)[3]))
+    prepared = p.parent.parent == PREP
+    # 已保存的学习史按同一 Git 提交取证；现场未保存的私注或另一条路线的草稿不供作学习事实。
+    revision = git('rev-parse', '--verify', 'HEAD').strip() if (ROOT / '.git').exists() else None
+    journal_dir = ROOT / cold.JOURNALS
+    if revision is None:
+        journals = []
+    else:
+        journals = [rel(path) for path, _ in cold_git_tree(ROOT, revision, journal_dir)]
+
+    def read_history(name):
+        if revision is None:
+            return None
+        return saved_cold_blob(ROOT, revision, name)
 
     terms = rules().get('术语表', [])
-    stage_packets, stage_before = {}, []
+    common_forgotten = cold.forgotten_terms(day, read_history, journals, terms)
+    planned = {}
+    if prepared:
+        register = read_history(REGISTRY) if revision else None
+        if not revision and (ROOT / REGISTRY).is_file():
+            register = (ROOT / REGISTRY).read_bytes()
+        planned = planned_cold_context(PREP, day, stage, json.loads(register or b'{}'))
+    stage_packets = {}
     for name, (q, text, header, message) in sorted(cohort.items()):
         if stage or q == p:
-            earlier = earlier_days + [b for n, b in same_day if n < name]
-            seen = '\n'.join(earlier)
+            forgotten = common_forgotten
+            if prepared:
+                seen, before = planned.get(name, ('', ''))
+            else:
+                live = revision and q.is_relative_to(SESS / '草稿')
+                delivered = delivered_cold_context(ROOT, revision, day) if live else []
+                prior_text, prior_stage = [], []
+                for n, number, sent_path, sent_sha, sent_stage, sent_text in delivered:
+                    if n == day and sent_path == rel(q) and sent_sha == sha_text(text):
+                        break
+                    prior_text.append(sent_text)
+                    if n == day and stage and sent_stage == stage:
+                        prior_stage.append(sent_text)
+                seen = '\n'.join(prior_text)
+                before = '\n\n——（下一条）——\n\n'.join(prior_stage)
+                prior = before_live_draft(ROOT, revision, rel(q)) if live else None
+                if prior:
+                    forgotten = cold.forgotten_terms(day, read_history, journals, terms,
+                                                     lambda path: saved_cold_blob(ROOT, prior, path))
             learned = [term for term in terms if term in seen]
-            before = '\n\n——（下一条）——\n\n'.join(stage_before) if stage_before else (
-                earlier[-1] if earlier and q.parent.name.startswith('第') else '')
             header = dict(header, 天=str(day) if day else header.get('天', ''))
-            stage_packets[name] = cold.packet_content(q, header, message, sha_text(text), learned, before)
-        stage_before.append(message)
+            stage_packets[name] = cold.packet_content(q, header, message, sha_text(text), learned, before, forgotten)
     archive = ROOT / '交接/Claude施工'
-    if not (ROOT / '.git').exists():
+    if revision is None:
         return cold.packet(p, stage_packets, archive=archive, prep=PREP)
-    revision = git('rev-parse', '--verify', 'HEAD').strip()
     return cold.packet(p, stage_packets, archive=archive, prep=PREP,
                        tracked=cold_git_history(p, stage, archive, revision),
                        tracked_sources=cold_git_sources(revision))
@@ -6366,7 +6492,7 @@ def cold_round_regression(sample):
             bindings = {key: packet[key] for key in ('天', '阶段', '草稿SHA256', '冷读轮')}
             return dict(bindings, 冷读包SHA256=cold.digest(packet), 冷读者=reader, 冷读会话=session or reader + '-run',
                         逐句=[dict(原句=line, 学生此时='我知道这句话要我留意什么') for line in packet['正文'].splitlines()],
-                        必须改=[], 可改=[], 结论='过')
+                        最早断点='', 必须改=[], 可改=[], 结论='过')
 
         def put(path, row):
             path.write_text(json.dumps(row, ensure_ascii=False), encoding='utf-8')
@@ -6527,9 +6653,22 @@ def cold_round_regression(sample):
         if '现有 2 份' not in issues(0):
             return '同一稿同一轮的重复回执未被拦截'
         # 稿件均不动，仅在更早的另一阶段引入术语（最邻近的先修正文也不动）。
+        stage = initial[0]['阶段']
+        register = root / REGISTRY
+        register.parent.mkdir(parents=True)
+        put(register, {'activities': [{'stages': [{'stageId': stage, 'prerequisites': [{'stageId': '另一阶段'}]}]}]})
+        def bind_plan():
+            rows = [dict(file=path.name, stage=parse_draft(path.read_text())[0]['阶段'], draft=sha_file(path))
+                    for path in [prerequisite, *drafts]]
+            put(folder / '备课来源.json', dict(day=1, items=rows))
+        bind_plan()
+        previous_plan = packets()
         prerequisite.write_text(different_stage + '效用', encoding='utf-8')
+        if any('效用' in pkt['学生已学'] for pkt in packets()):
+            return '指纹不符的备课稿被当成先修'
+        bind_plan()
         contextual = packets()
-        for index, (old, new) in enumerate(zip(reverted, contextual)):
+        for index, (old, new) in enumerate(zip(previous_plan, contextual)):
             if (old['草稿SHA256'] != new['草稿SHA256'] or old['学生此前读过的本段各条'] != new['学生此前读过的本段各条']
                     or '效用' in old['学生已学'] or '效用' not in new['学生已学'] or new['冷读轮'] == old['冷读轮']
                     or new['冷读轮'] != contextual[0]['冷读轮'] or '现有 0 份' not in issues(index)):
@@ -6826,7 +6965,7 @@ def checked_brief_code(brief, runtime_state, receipt, expected):
 # 核验程序与工作流的版本固定在此；改动它们会被外部核验列入“待另一端复核”。
 EXTERNAL_CHECK = '核验831'
 EXTERNAL_FILES = {'.github/workflows/verify-831.yml': '0fa61e5a2771731bbe56fd0f4434a2e51379c0d8aec81c75a78b09091fe8fc8e',
-                  '发送闸门/外部校验/核验.py': '257548477cc9cd5a545de353f417f117607a016f4e103dfdd10a9b9eb15f2703'}
+                  '发送闸门/外部校验/核验.py': 'd304d10f66e046181d886783a397f7a5310b92d182fe96049140db14b253ff61'}
 EXTERNAL_REMOTES = ('github.com/aren3509-gif/831', 'github.com:aren3509-gif/831')
 
 
