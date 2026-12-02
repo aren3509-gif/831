@@ -236,12 +236,12 @@
         "bridge": {
           "role": "teacher",
           "releaseAt": "bridge",
-          "payload": "这次换的是价格与权重，先分清数量与支出。我用另一题示范：价格3、2，收入12，效用V=s^(1/2)t^(1/2)。第一笔写a=3s、b=2t，因为预算管钱而效用管数量；于是V=√(ab/6)。由√((2a)(2b))≤a+b≤12，V≤12/(2√6)=√6。第一处等号要求2a=2b，第二处要求预算用尽，两者合得a=b=6，即s=2,t=3；代回确为√6。边界效用0也已覆盖。请用这组示范说明：只有预算等号而没有两输入相等，为什么还不能断言达到上界？真实回答后撤掉示范，再发本轮净题。正式题的两个权重不同，必须让加权平均仍恰好是总支出，不照抄示范的2a、2b。"
+          "payload": "要把预算变成效用的上限，先看一组不同权重的买法。两种商品每件分别花1元和3元，收入16元，效用是 \\(V=s^{1/4}t^{3/4}\\)。把两笔支出记为 \\(a=s\\)、\\(b=3t\\)，于是 \\(a+b\\le16\\)。\n\n四个非负数的几何平均不超过算术平均。取一个 \\(u\\)、三个 \\(v\\)，右边是 \\(u/4+3v/4\\)。要让它恰好等于预算里的 \\(a+b\\)，就让第一项等于 \\(a\\)，第二项等于 \\(b\\)：所以 \\(u=4a\\)，\\(v=4b/3\\)。换权重时，也照这个办法将每笔支出除以它对应的权重。\n\n左边是 \\((4a)^{1/4}(4b/3)^{3/4}=4V\\)，右边是 \\(a+b\\le16\\)，所以 \\(V\\le4\\)。达到上界要同时满足两处等号：平均不等式要求 \\(4a=4b/3\\)，预算要求 \\(a+b=16\\)。解出 \\(a=4,b=12\\)，还原为 \\(s=t=4\\)，代回效用恰为4。任一种数量为零时效用为零。若收入和两个价格全乘2，把新预算两边同除以2便还原旧预算，因此可选数量与最大原效用都不变。"
         },
         "student": {
           "role": "student",
           "releaseAt": "probe",
-          "payload": "教师自编。x,y≥0，价格分别为2、5，收入30，效用U=x^(1/3)y^(2/3)。提交同一份完整稿：①可行集及预算是否用尽的理由；②原效用刻度下的全域上界；③所有最优数量及等号核对；④仅把两价格和收入同时乘2，比较最优数量和最大原U。"
+          "payload": "先读下面的条件。这次先把两种商品各自的支出写出来，再用这两笔钱写预算。先写到这里就可以；已经会做整题也可以直接交完整稿。其余部分在讲过对应方法后再请你完整作答。\n\n教师自编。x,y≥0，价格分别为2、5，收入30，效用U=x^(1/3)y^(2/3)。完整稿应写：①可行集及预算是否用尽的理由；②原效用刻度下的全域上界；③所有最优数量及等号核对；④仅把两价格和收入同时乘2，比较最优数量和最大原U。"
         },
         "answer": {
           "role": "teacher",
@@ -253,7 +253,7 @@
         "entry": "prepare-conditional-depth-probe",
         "firstRound": true,
         "paid": true,
-        "preflight": "真实原点完整稿、全部输出、冻结、核答、帮助仍成立；锁本段全额才发净题。自己的attempt保存真实第一笔/求助，未答不记错。",
+        "preflight": "核对原必要任务同一份实际提交、冻结版本、逐项核答及帮助记录，按原规则预约计时。先查看此前实际发送的正文或学生原稿，确认不同权重下怎样构造预算上界是否已展示或由学生独立使用。无证据时，本次探查只收支出变量和预算式；不要求先尝试新方法，也不因停在此处判错。原必要能力仍成立且本轮确需新方法时，记录真实第一笔和“此前未教/新条件需示范”，在已预约的示范段先教另一题，然后收起示范，用原净题交完整稿。已有完整独立作答则按实际结果结束；若基础本身失效，回原任务补救。",
         "resume": null,
         "ifOriginalRelationFails": "拒本新增情景；走既有原task真实断点补救并重算剩余预约，不删除原必要前置。",
         "ifAlreadyCompletes": "逐输出真核清后按真实动作关闭，退本日未耗且未开始预约；不得为凑20强讲。"
@@ -277,13 +277,13 @@
           "originStageId": "R5-FIRST:B3#CHECK",
           "activityId": "TEACH:W-M01-L01",
           "plannedBaselineDay": 1,
-          "stageContractSHA256": "4dac24aed64ee716ac498ec1cf58ed99ee40a3e026f7b016aaebfd360e3d57c0",
+          "stageContractSHA256": "0050e64ae45c16ae6db550e42562d138d807f811113220d1d388d580c5f0757d",
           "stageRegistryPointer": "/activities/2/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
               "jsonPointer": "/rounds/5",
-              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70",
+              "sha256": "fc99a961ba2d12c9960c3db8d21b296d5ae77cda62ebd4d369c40befed247d20",
               "historicalGenerationPublication": {
                 "candidateFile": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                 "publicationRequired": true
@@ -305,13 +305,13 @@
               "writeStageId": "R5-FIRST:B3#WRITE",
               "freezeMilestoneId": "R5-FIRST:B3#WRITE#END-FROZEN",
               "checkStageId": "R5-FIRST:B3#CHECK",
-              "sourceTaskViewSHA256": "a1c3c80cf89c30e42aeb3d653200f2e7943cb8ec541bcd1597867fe7b4d07b47",
+              "sourceTaskViewSHA256": "60e3d3dcf0fbde1ef1738d55a50854580d7b68628198f1524ba9be5df5bad16c",
               "sourceRegistryPointer": "/learningTasks/102",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                   "jsonPointer": "/rounds/5",
-                  "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70",
+                  "sha256": "fc99a961ba2d12c9960c3db8d21b296d5ae77cda62ebd4d369c40befed247d20",
                   "historicalGenerationPublication": {
                     "candidateFile": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                     "publicationRequired": true
@@ -332,13 +332,13 @@
           "originStageId": "R5-FIRST:A1#CHECK",
           "activityId": "TOOL:T02.base:budget",
           "plannedBaselineDay": 1,
-          "stageContractSHA256": "a3c9eb46be38b2b8e61603bddcbf0f03acd720387835b3d16508ded59c078d20",
+          "stageContractSHA256": "2435038f0578d919bea9893356a6529a4c3c99ce694a7e9d244ff0fb163ed37e",
           "stageRegistryPointer": "/activities/0/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
               "jsonPointer": "/rounds/0",
-              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70",
+              "sha256": "fc99a961ba2d12c9960c3db8d21b296d5ae77cda62ebd4d369c40befed247d20",
               "historicalGenerationPublication": {
                 "candidateFile": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                 "publicationRequired": true
@@ -362,13 +362,13 @@
               "writeStageId": "R5-FIRST:A1#WRITE",
               "freezeMilestoneId": "R5-FIRST:A1#WRITE#END-FROZEN",
               "checkStageId": "R5-FIRST:A1#CHECK",
-              "sourceTaskViewSHA256": "1c7b314720e51fe78e6155b43cc064237eff2b2f1c03c80e2823543100a31363",
+              "sourceTaskViewSHA256": "c3c1ae8845fd0afd336c8ebe9ed38f9bcf3c193a6fa5d3540bb27ba7d3a506da",
               "sourceRegistryPointer": "/learningTasks/101",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                   "jsonPointer": "/rounds/0",
-                  "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70",
+                  "sha256": "fc99a961ba2d12c9960c3db8d21b296d5ae77cda62ebd4d369c40befed247d20",
                   "historicalGenerationPublication": {
                     "candidateFile": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                     "publicationRequired": true
@@ -389,14 +389,14 @@
           "originStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
           "activityId": "TOOL:T08.base:powers",
           "plannedBaselineDay": 1,
-          "stageContractSHA256": "ad9cbc6592d8ed0b3b18923d4bfffa08d41402ef840e8c48ef8da134511e3d84",
+          "stageContractSHA256": "b82236cddf548276c3a0ae9b75901ca80273cbe605ced2cc77cc469a6749169f",
           "stageRegistryPointer": "/activities/1/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/0/teacherAnswer",
               "valueSHA256": "deb8e08698c46a3a03df3a988ffec0fad0377364782b7c7f331280a8fddd8dc7",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -412,14 +412,14 @@
               "writeStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T08.base:powers#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "77690980e754038b13b5ac6bba0e5bff1aa2b72e7b9c0e86049db57730f216fc",
+              "sourceTaskViewSHA256": "088e6c0d4459e9c5deeb6e7d73e9dd735a445d817a1f8028eba3d508f337350c",
               "sourceRegistryPointer": "/learningTasks/109",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/0/studentPrompt",
                   "valueSHA256": "4a8fc2b346e02028f998628bf1150269a9fb5b8de0c0f1438dbc383c4a0849ef",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -427,7 +427,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/0/teacherAnswer",
                   "valueSHA256": "deb8e08698c46a3a03df3a988ffec0fad0377364782b7c7f331280a8fddd8dc7",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -598,13 +598,13 @@
           "originStageId": "R5-FIRST:A1#CHECK",
           "activityId": "TOOL:T02.base:budget",
           "plannedBaselineDay": 1,
-          "stageContractSHA256": "a3c9eb46be38b2b8e61603bddcbf0f03acd720387835b3d16508ded59c078d20",
+          "stageContractSHA256": "2435038f0578d919bea9893356a6529a4c3c99ce694a7e9d244ff0fb163ed37e",
           "stageRegistryPointer": "/activities/0/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
               "jsonPointer": "/rounds/0",
-              "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70",
+              "sha256": "fc99a961ba2d12c9960c3db8d21b296d5ae77cda62ebd4d369c40befed247d20",
               "historicalGenerationPublication": {
                 "candidateFile": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                 "publicationRequired": true
@@ -628,13 +628,13 @@
               "writeStageId": "R5-FIRST:A1#WRITE",
               "freezeMilestoneId": "R5-FIRST:A1#WRITE#END-FROZEN",
               "checkStageId": "R5-FIRST:A1#CHECK",
-              "sourceTaskViewSHA256": "1c7b314720e51fe78e6155b43cc064237eff2b2f1c03c80e2823543100a31363",
+              "sourceTaskViewSHA256": "c3c1ae8845fd0afd336c8ebe9ed38f9bcf3c193a6fa5d3540bb27ba7d3a506da",
               "sourceRegistryPointer": "/learningTasks/101",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                   "jsonPointer": "/rounds/0",
-                  "sha256": "73ed124cf01c53acb07cc18c003c69b7bced68a9e5a3b511ac8a1a6a9c1dcb70",
+                  "sha256": "fc99a961ba2d12c9960c3db8d21b296d5ae77cda62ebd4d369c40befed247d20",
                   "historicalGenerationPublication": {
                     "candidateFile": "方案/系统维护/20261107-复验整合R5/排程/排程安装候选树/资料/教学备课/R5完整复验/首课逐轮发送投影.json",
                     "publicationRequired": true
@@ -808,13 +808,13 @@
           "originStageId": "TEACH:W-A01-L04#R5-FULL-CHECK",
           "activityId": "TEACH:W-A01-L04",
           "plannedBaselineDay": 2,
-          "stageContractSHA256": "034d26a083b34c85de300c2f1d56cb9b10f50874bc9fd2c1aa795404bbf035b6",
+          "stageContractSHA256": "2998e71c78c56c600857df9084d429ded9a4186e738b003bc3f7def7220761ac",
           "stageRegistryPointer": "/activities/19/stages/12",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/29/formalCompleteBaseline",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "755ac05ac4936ab351b2f079d7b5dbfdb628ad237a8b88450be98a6c0585375e",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -829,13 +829,13 @@
               "writeStageId": "R5-W-A01-L04-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A01-L04-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A01-L04-TEACH-01",
-              "sourceTaskViewSHA256": "84234d22778c94b2bd43f40245a4a4854fe47372604569a2c59cd43f87524ff7",
+              "sourceTaskViewSHA256": "0efd0570b07d78acd569b5231b875b184ab110dd45135a2d1ac4ceb6cb301fd0",
               "sourceRegistryPointer": "/learningTasks/217",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/29/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "38934d3c1f6bd78fbc8ebfd4d1a6d28334fd038b3e50e7f384113a05b471437e",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -854,13 +854,13 @@
               "writeStageId": "R5-W-A01-L04-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A01-L04-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A01-L04-TEACH-02",
-              "sourceTaskViewSHA256": "45aba9cfcc844912a91300198cb6643f330a5e406436be5d0303bb0766b46f83",
+              "sourceTaskViewSHA256": "207d1343d03a3f495a6644554a1a0064f356578fb301ae50492091db135a94a8",
               "sourceRegistryPointer": "/learningTasks/218",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/29/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "cdfb81f54d2d42cb90f08dafdb2c0aedbeffad6aa0d70895610f75c72871b730",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -879,13 +879,13 @@
               "writeStageId": "R5-W-A01-L04-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A01-L04-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A01-L04-TEACH-03",
-              "sourceTaskViewSHA256": "4d75230c560bf25866bdef06156f67dce59f5f9c68014329958291bb28002051",
+              "sourceTaskViewSHA256": "9d72b6bb4ad79c4479814438d0536b234df4b03864fef8be75d398e912628051",
               "sourceRegistryPointer": "/learningTasks/219",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/29/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "56564efd468b70003a77849568e5141b01ae5dd2297c91feb1c8f720eb9b27b5",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -906,7 +906,7 @@
               "writeStageId": "TEACH:W-A01-L04#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A01-L04#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A01-L04#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "a20c667be65cda26fc33815c854764aa76df749ac362c661d504fab9498aaaec",
+              "sourceRouteViewSHA256": "51347eb0b992b4718b5dcd20e8ebdf5375531365a4248efb14905c3c556909ee",
               "sourceRegistryPointer": "/scopeRoutes/96",
               "sourceRefs": [
                 {
@@ -931,7 +931,7 @@
               "writeStageId": "TEACH:W-A01-L04#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A01-L04#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A01-L04#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "3c61e905dcc9141cefd8cdd2b1f5d5c5a9dce6483f35e5e3502e32f77ed60d93",
+              "sourceRouteViewSHA256": "9b513a581af9e493180498ff68662fc1d61fea7e8ee2813b0c218aca422523d0",
               "sourceRegistryPointer": "/scopeRoutes/97",
               "sourceRefs": [
                 {
@@ -1107,14 +1107,14 @@
           "originStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
           "activityId": "TOOL:T08.scaling",
           "plannedBaselineDay": 1,
-          "stageContractSHA256": "c4c54dc9d5c068baf3bec2171c1c95996848e0f7e1f09c5e2e0aac520de316ee",
+          "stageContractSHA256": "acf01af6fb50ca9ad4a03bd40c55edabceabac0cfb973c897e1d95f4943e44ed",
           "stageRegistryPointer": "/activities/10/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/15/teacherAnswer",
               "valueSHA256": "dfb397c4ae7f06c6ff4fadc9ceab18a7bdb747c31ff1a58af54c532ff83015a8",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -1132,14 +1132,14 @@
               "writeStageId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T08.scaling#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "d9035f28c385cf493ccb52251a533a769ec35cb3723efb674a18d720792aec4f",
+              "sourceTaskViewSHA256": "632a1b791afb5ce1362f312b58b5a9cf9f3d63d250ccd1dc26caf6a5ddfd8e9b",
               "sourceRegistryPointer": "/learningTasks/124",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/15/studentPrompt",
                   "valueSHA256": "a83bfceb9153afd92204ee45f6de0143572188d9ac5ba739aca3e22659d44e04",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -1147,7 +1147,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/15/teacherAnswer",
                   "valueSHA256": "dfb397c4ae7f06c6ff4fadc9ceab18a7bdb747c31ff1a58af54c532ff83015a8",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -1318,14 +1318,14 @@
           "originStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
           "activityId": "TOOL:T08.base:log-domain",
           "plannedBaselineDay": 2,
-          "stageContractSHA256": "7503545b23e4379d5bb55edf026b1677a54de638a4fd7eef7540cc206ba7baa0",
+          "stageContractSHA256": "47de3f415eb0176010ad00c27b0e0fec6e637b766ba386e2cf2c88939ebcefe6",
           "stageRegistryPointer": "/activities/12/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/7/teacherAnswer",
               "valueSHA256": "d102230d3466cffa6db238c4ab2bde506289a12e09374c22a4f13f3468dd5eb1",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -1342,14 +1342,14 @@
               "writeStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T08.base:log-domain#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "31f351441cad85307461a5c08ad7b5dc604b5ab98161bbbf93af3926aa1ddb9f",
+              "sourceTaskViewSHA256": "00f312f241720de4a33a3c2e884d8abe79ba9d86a28966d6348aa1c390249205",
               "sourceRegistryPointer": "/learningTasks/116",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/7/studentPrompt",
                   "valueSHA256": "6d25667890316b9610d3a55b6d1ee8aa5546e7e5c9ee63ea7c953ea062f6c152",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -1357,7 +1357,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/7/teacherAnswer",
                   "valueSHA256": "d102230d3466cffa6db238c4ab2bde506289a12e09374c22a4f13f3468dd5eb1",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -1528,14 +1528,14 @@
           "originStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
           "activityId": "TOOL:T03.base:rate-power-chain-second",
           "plannedBaselineDay": 2,
-          "stageContractSHA256": "4272ecff6248e260cced98177a226369ebd8f68cb441e503de2f3a61e9e6dd9a",
+          "stageContractSHA256": "68217c6934a156fc97476bc75e3e4552ce6f5cb5a5497250856455393e6f769c",
           "stageRegistryPointer": "/activities/13/stages/5",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/2/deliveryRounds/1/teacherAnswer",
               "valueSHA256": "02aeea65601045a1dc7c3c4159855ca18997525161732dd29654c6e4107f201c",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -1551,14 +1551,14 @@
               "writeStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-WRITE",
               "freezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
               "checkStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "e383c6e5f26e0bd387202f02210a18bbec491ba4d195e7560ee2a060b037c501",
+              "sourceTaskViewSHA256": "f3807293b1c821a7b02ccec3f055a75be285777e63b953593e3ab6d369a36036",
               "sourceRegistryPointer": "/learningTasks/111",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/2/deliveryRounds/1/studentPrompt",
                   "valueSHA256": "73e55bec67a0b8072e73b5bbc14a6f6dc58a79fa4c111558c1b7f05be14e151b",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -1566,7 +1566,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/2/deliveryRounds/1/teacherAnswer",
                   "valueSHA256": "02aeea65601045a1dc7c3c4159855ca18997525161732dd29654c6e4107f201c",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -1586,14 +1586,14 @@
               "writeStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-CHECKED",
-              "sourceTaskViewSHA256": "ce8835f82918fd599a474e2bdb19e6814fa427525144fed846c9a8af0c9c343b",
+              "sourceTaskViewSHA256": "a1f24ca905967c92cc8b49e08db62c70cdfb284658509cdd47785ba97c9c455c",
               "sourceRegistryPointer": "/learningTasks/389",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/2/deliveryRounds/0/studentPrompt",
                   "valueSHA256": "efcf80e1781630ced18c57cdbb3ecaebfb9497a913fd4740f61035413b8db4be",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -1601,7 +1601,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/2/deliveryRounds/0/teacherAnswer",
                   "valueSHA256": "24e3dbf77fdca2a22facb55caa67e0bbd7823a1c65ddbc896ce685a4f20d90ab",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -1772,14 +1772,14 @@
           "originStageId": "TOOL:T04.base#CURRENT-COMPLETE",
           "activityId": "TOOL:T04.base",
           "plannedBaselineDay": 2,
-          "stageContractSHA256": "64863b9cf7a9f046942518cc820564720dd81d011f3d70275b88b50956fe5476",
+          "stageContractSHA256": "4ea3878c6a92b4796e5c27b6ad1b6f928912f02159f62e3864b8621217eede06",
           "stageRegistryPointer": "/activities/14/stages/5",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/4/deliveryRounds/1/teacherAnswer",
               "valueSHA256": "b052330da46bc96e26d37ed1789198a406fcd8433dff83479d11678fec0d167f",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -1795,14 +1795,14 @@
               "writeStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-WRITE",
               "freezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-DRAFT-FROZEN",
               "checkStageId": "TOOL:T04.base#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "589f2a9916997c03c624a99f23135082fecbc1cc65b8a7516e978e691880b753",
+              "sourceTaskViewSHA256": "e8ae7d95c90df20b389bcd1daab2decdf89ed07ac07a077c736e4bfdee979d4b",
               "sourceRegistryPointer": "/learningTasks/113",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/4/deliveryRounds/1/studentPrompt",
                   "valueSHA256": "6b0bd30e51ecbbf9c32c8ab7989a5fc30623a38d5f6cd53afe0636b52addc9a8",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -1810,7 +1810,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/4/deliveryRounds/1/teacherAnswer",
                   "valueSHA256": "b052330da46bc96e26d37ed1789198a406fcd8433dff83479d11678fec0d167f",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -1829,14 +1829,14 @@
               "writeStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-CHECKED",
-              "sourceTaskViewSHA256": "3e6fd7b48eb64b9f7be3857d9b2f4921dd59a9e7016366ec05c9fd9dfd117d23",
+              "sourceTaskViewSHA256": "b2b22b464cb2d13498d14bb703332da1e58c0de0a0606b5d30b5222ad62ed101",
               "sourceRegistryPointer": "/learningTasks/390",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/4/deliveryRounds/0/studentPrompt",
                   "valueSHA256": "2c2f39fd5a54fa04fa0027e88da3463046e30015afeb39e7316a147265b587cf",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
@@ -1844,7 +1844,7 @@
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/4/deliveryRounds/0/teacherAnswer",
                   "valueSHA256": "7df63a92dca36a0f4311659b291b91f2a356d48ad839d0166299be125d48dacd",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -1974,11 +1974,11 @@
         "bridge": {
           "role": "teacher",
           "releaseAt": "bridge",
-          "payload": "先核住房原两图、租购对象和全输出都成立。现在实际展示教师示范图U05A-教师示范.svg：这是另一题D:Q=10−p、S0:Q=p、S1:Q=p+2。第一笔在同一p=5比供给5与7，所以供给线向右；再求交，旧10−p=p得E0(Q5,p5)，新10−p=p+2得E1(Q6,p4)。图上蓝D没变，红旧S和绿新S不同；箭头从E0沿蓝D向右下走，表示需求量变动。请对照图指出“哪条线移动、哪条线只是沿线走”。真实回答后撤下此示范；给学生新的12、2p、3净题，要求重新算并自己画新图，原示范不作学生附件。",
+          "payload": "看图，横轴是数量 \\(Q\\)，纵轴是价格 \\(p\\)。蓝线是需求 \\(Q=10-p\\)；红色虚线是原供给 \\(Q=p\\)，绿色实线是新供给 \\(Q=p+2\\)。\n\n先把价格固定在5，沿图中的水平虚线比较：原来供给5，新供给7。在同一价格能多供两单位，整条供给线就向右移。蓝色需求线仍在原处。\n\n原交点由 \\(10-p=p\\) 得 \\((Q,p)=(5,5)\\)；新交点由 \\(10-p=p+2\\) 得 \\((6,4)\\)。从旧点沿蓝箭头到新点，价格由5降到4，消费者沿原需求线把购买量由5增到6。这是需求量变化。接下来在另一组条件下自己画一张对照图，标出固定线、移动线和两个交点。",
           "figureDisplays": [
             {
               "file": "资料/教学备课/R11条件深化/U05A-教师示范.svg",
-              "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53",
+              "sha256": "9a6b074e43b1d9b228598c4f9b5437428352cc863e4265523c7e0271bddd37d0",
               "displayAt": "bridge-before-curve-movement-explanation",
               "role": "teacher",
               "studentAttachment": false
@@ -1988,7 +1988,7 @@
         "student": {
           "role": "student",
           "releaseAt": "probe",
-          "payload": "教师自编。需求Qd=12−p，原供给Qs=2p，后来供给变为Qs=2p+3，需求不变。交①旧新均衡；②横轴Q、纵轴p的一张完整对照图，标原供给、新供给、固定需求和两个交点；③在同一p=4比较供给量，解释“供给增加”与“需求量沿曲线变动”。请自己画本题图并提交真实附件，不使用教师示范图充当本题图。"
+          "payload": "先读下面的条件。这次先只写原来需求量等于供给量的式子。先写到这里就可以；已经会做整题也可以直接交完整稿。其余部分在讲过对应方法后再请你完整作答。\n\n教师自编。需求Qd=12−p，原供给Qs=2p，后来供给变为Qs=2p+3，需求不变。完整稿应写①旧新均衡；②横轴Q、纵轴p的一张完整对照图，标原供给、新供给、固定需求和两个交点；③在同一p=4比较供给量，解释“供给增加”与“需求量沿曲线变动”。请自己画本题图并提交真实附件，不使用教师示范图充当本题图。"
         },
         "answer": {
           "role": "teacher",
@@ -2000,7 +2000,7 @@
         "entry": "prepare-conditional-depth-probe",
         "firstRound": true,
         "paid": true,
-        "preflight": "真实原点完整稿、全部输出、冻结、核答、帮助仍成立；锁本段全额才发净题。自己的attempt保存真实第一笔/求助，未答不记错。",
+        "preflight": "核对原必要任务同一份实际提交、冻结版本、逐项核答及帮助记录，按原规则预约计时。先查看此前实际发送的正文或学生原稿，确认同价比较、求交点、区分整条线移动与沿线移动是否已展示或由学生独立使用。无证据时，本次探查只收原供求均衡式；不要求先尝试新方法，也不因停在此处判错。原必要能力仍成立且本轮确需新方法时，记录真实第一笔和“此前未教/新条件需示范”，在已预约的示范段先教另一题，然后收起示范，用原净题交完整稿。已有完整独立作答则按实际结果结束；若基础本身失效，回原任务补救。",
         "resume": null,
         "ifOriginalRelationFails": "拒本新增情景；走既有原task真实断点补救并重算剩余预约，不删除原必要前置。",
         "ifAlreadyCompletes": "逐输出真核清后按真实动作关闭，退本日未耗且未开始预约；不得为凑20强讲。"
@@ -2044,7 +2044,7 @@
           ]
         },
         "requiredActualDisplayEvidence": "运行bridge时记录实际显示的文件SHA及解释；静态材料不是已经展示的课堂事实。",
-        "sha256": "2a1865374e8a209f414d8d4b55e4c33d23e734abe2e65b1861430219cead3e53"
+        "sha256": "9a6b074e43b1d9b228598c4f9b5437428352cc863e4265523c7e0271bddd37d0"
       },
       "requiredStudentAttachments": [
         {
@@ -2070,13 +2070,13 @@
           "originStageId": "TEACH:W-M05-L06#R5-FULL-CHECK",
           "activityId": "TEACH:W-M05-L06",
           "plannedBaselineDay": 3,
-          "stageContractSHA256": "9edfb0fef03a459a56e38a756068b9b5f68fa7a49387992b357111edad43c014",
+          "stageContractSHA256": "f13091bc7fd0ed440e2720e475401bd0945a1199b15fe7adba1a8e438f6b6be1",
           "stageRegistryPointer": "/activities/28/stages/12",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/2/formalCompleteBaseline",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "e8c6a5acebb5667ba42a5a23ccfc9ba4ffb51df9bf8d7f661f3328525635c7f4",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -2091,13 +2091,13 @@
               "writeStageId": "R5-W-M05-L06-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M05-L06-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M05-L06-TEACH-01",
-              "sourceTaskViewSHA256": "d7ad57572e5313e5134ad1920af87e1cfd8c359539d7c300aa029fe7a28f69f0",
+              "sourceTaskViewSHA256": "13f84103e4b940e64cde86a8a9cb81af40506ab2184c164f9f30525286ccfc9b",
               "sourceRegistryPointer": "/learningTasks/145",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/2/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "dbde0e6e0e7e4c64de55496e7e06583f910f8916d5e40aa9a93201c91601bf43",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2116,13 +2116,13 @@
               "writeStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M05-L06-TEACH-02",
-              "sourceTaskViewSHA256": "e9f1d6ab963bf0e2711d490805fab765608ff3f6eeb5b25b274fa81a5162a34f",
+              "sourceTaskViewSHA256": "62a0fde6c375dca61a47969161d207e5a6ca4130700349c655451c3eb4db3077",
               "sourceRegistryPointer": "/learningTasks/146",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/2/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "37e65892aec1a8b780767b1b4eee7bb659a279e1e275d51bc91d7bedda512aa2",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2141,13 +2141,13 @@
               "writeStageId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M05-L06-TEACH-03",
-              "sourceTaskViewSHA256": "5d02cc04b521a91088ab28c7357ca5141fcb383ed72a4027c62ab0ee343eb61a",
+              "sourceTaskViewSHA256": "c4cbd53de36715d43aa19bf3398730b9517017509564d919101134d0b3866d5f",
               "sourceRegistryPointer": "/learningTasks/147",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/2/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "9716e1f0e5acf4c12d911f88ab6c9c59175b8ef3dc988bd2bb91d274bac445bb",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2168,7 +2168,7 @@
               "writeStageId": "TEACH:W-M05-L06#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-M05-L06#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-M05-L06#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "d0cc2a5648f31b0d85372e657efb8cba0bad8dd6a9e729b62d7bc13c7ad16b80",
+              "sourceRouteViewSHA256": "273a91daea512f372365a04392ae379936b54e1573e3be616483e2c1cb6375c6",
               "sourceRegistryPointer": "/scopeRoutes/15",
               "sourceRefs": [
                 {
@@ -2344,13 +2344,13 @@
           "originStageId": "TEACH:W-M05-L06#R5-FULL-CHECK",
           "activityId": "TEACH:W-M05-L06",
           "plannedBaselineDay": 3,
-          "stageContractSHA256": "9edfb0fef03a459a56e38a756068b9b5f68fa7a49387992b357111edad43c014",
+          "stageContractSHA256": "f13091bc7fd0ed440e2720e475401bd0945a1199b15fe7adba1a8e438f6b6be1",
           "stageRegistryPointer": "/activities/28/stages/12",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/2/formalCompleteBaseline",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "e8c6a5acebb5667ba42a5a23ccfc9ba4ffb51df9bf8d7f661f3328525635c7f4",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -2365,13 +2365,13 @@
               "writeStageId": "R5-W-M05-L06-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M05-L06-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M05-L06-TEACH-01",
-              "sourceTaskViewSHA256": "d7ad57572e5313e5134ad1920af87e1cfd8c359539d7c300aa029fe7a28f69f0",
+              "sourceTaskViewSHA256": "13f84103e4b940e64cde86a8a9cb81af40506ab2184c164f9f30525286ccfc9b",
               "sourceRegistryPointer": "/learningTasks/145",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/2/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "dbde0e6e0e7e4c64de55496e7e06583f910f8916d5e40aa9a93201c91601bf43",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2390,13 +2390,13 @@
               "writeStageId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M05-L06-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M05-L06-TEACH-02",
-              "sourceTaskViewSHA256": "e9f1d6ab963bf0e2711d490805fab765608ff3f6eeb5b25b274fa81a5162a34f",
+              "sourceTaskViewSHA256": "62a0fde6c375dca61a47969161d207e5a6ca4130700349c655451c3eb4db3077",
               "sourceRegistryPointer": "/learningTasks/146",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/2/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "37e65892aec1a8b780767b1b4eee7bb659a279e1e275d51bc91d7bedda512aa2",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2415,13 +2415,13 @@
               "writeStageId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M05-L06-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M05-L06-TEACH-03",
-              "sourceTaskViewSHA256": "5d02cc04b521a91088ab28c7357ca5141fcb383ed72a4027c62ab0ee343eb61a",
+              "sourceTaskViewSHA256": "c4cbd53de36715d43aa19bf3398730b9517017509564d919101134d0b3866d5f",
               "sourceRegistryPointer": "/learningTasks/147",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/2/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "9716e1f0e5acf4c12d911f88ab6c9c59175b8ef3dc988bd2bb91d274bac445bb",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2442,7 +2442,7 @@
               "writeStageId": "TEACH:W-M05-L06#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-M05-L06#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-M05-L06#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "d0cc2a5648f31b0d85372e657efb8cba0bad8dd6a9e729b62d7bc13c7ad16b80",
+              "sourceRouteViewSHA256": "273a91daea512f372365a04392ae379936b54e1573e3be616483e2c1cb6375c6",
               "sourceRegistryPointer": "/scopeRoutes/15",
               "sourceRefs": [
                 {
@@ -2619,13 +2619,13 @@
           "originStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
           "activityId": "TEACH:W-A02-L01",
           "plannedBaselineDay": 3,
-          "stageContractSHA256": "15b31f9acfde05e910db5b0d5547ec2471fda7c650f4822a397a9144f7124ea7",
+          "stageContractSHA256": "246bda6d0026ca662168b9c293954cb91c012df16fc8784837d537bce8eba7ed",
           "stageRegistryPointer": "/activities/24/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/32/formalCompleteBaseline/actualSequentialSubstages/4",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "48c1f65763fc32f7fecc65c5afe047d89242f4cd76145ef67133b013bbd3d2b2",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -2668,13 +2668,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-01",
-              "sourceTaskViewSHA256": "43b0d7f7e4661a8418739f573c3b3520af1ef7f481077a0eb43fcf4b65926eaa",
+              "sourceTaskViewSHA256": "9ea4479c022571f57caf9b75af0f1a4b62fdaaf5b9ebb3f8be9b0927e644c9cd",
               "sourceRegistryPointer": "/learningTasks/224",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "6fd6adb136faa30e9167c7b638886453eefebfc6bab255202de029f294962dfe",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2693,13 +2693,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-02",
-              "sourceTaskViewSHA256": "b6ec113eff755a04c5decacfb8a5f758e247a23c3b08f7ee125616787b5fd929",
+              "sourceTaskViewSHA256": "252b55703297aec564a1b075e3694dd3fafa4381c9d30c47709d367a1329f773",
               "sourceRegistryPointer": "/learningTasks/225",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "7702c9076dac9d3b61fd2c345e1917493e10f4b6bac49454fee6c2c59f791a34",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2718,13 +2718,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-03",
-              "sourceTaskViewSHA256": "e81c91f11be83dd1397116585eb1580d098027bd858f51061eec48654e7ef286",
+              "sourceTaskViewSHA256": "606b164b848bafa4cd2d17500316ebe84951048c65a433a3c7d09164627ec519",
               "sourceRegistryPointer": "/learningTasks/226",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "e88c48371c4eb57d4e2338833696d8e3ad6eef6ab85469e5eb41ada8cdcd5c46",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2794,7 +2794,7 @@
               "writeStageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P1",
               "freezeMilestoneId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P1",
               "checkStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "825e3f987c98a9298706342a8f581119fba90d1ef9a6b0d774a8f2c57b0630cd",
+              "sourceRouteViewSHA256": "01b3870ad69d509bcdd809badd3c88a49d99e0291e7c82816377b0452fd3179f",
               "sourceRegistryPointer": "/scopeRoutes/174",
               "sourceRefs": [
                 {
@@ -2817,13 +2817,13 @@
           "originStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
           "activityId": "TEACH:W-A02-L02",
           "plannedBaselineDay": 5,
-          "stageContractSHA256": "52b1633e16882a8443f5473c2d72e934e83dca0b9a437e0272ef000d63f05d16",
+          "stageContractSHA256": "0396931ec52b7417b4f69e54a00e698819a22f449843f3b04592111efbfc6c82",
           "stageRegistryPointer": "/activities/44/stages/15",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/48/formalCompleteBaseline",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "451d3ed39e198f25066eb54331da76e3736002a003a51f16853218f59513ac0c",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -2838,13 +2838,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-01",
-              "sourceTaskViewSHA256": "3d089a9d13c8cc52ab9e9e8a7266be1ee128305643aa86deeff624b082f1b57b",
+              "sourceTaskViewSHA256": "054c012576d67087fc874adc18745ae3a0fb3f54e04318263a76e98b80452cfe",
               "sourceRegistryPointer": "/learningTasks/266",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "641785087963a8e464ea202ba2ddd7be8bc4e210c58eb5a4566ba82bf9a25849",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2863,13 +2863,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-02",
-              "sourceTaskViewSHA256": "6d678fcd938778b76e189f0f0bb3b80d88732d66c130ef2cf5e2763d7f45e82e",
+              "sourceTaskViewSHA256": "917f53e2849bb7b35450fc3d7907e37dab210581fc8a299c5b9b8a2a180f3cc8",
               "sourceRegistryPointer": "/learningTasks/267",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "b3b365d32a0845a1ca43711ea5807f65f5fcdbb5360cdbf10bb0f99ffde9b9b4",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2888,13 +2888,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-03",
-              "sourceTaskViewSHA256": "c407bcce383933770a3cfb9e8d9d7b5e9ede57f90989ab1b5a7d47b10ecdb5f3",
+              "sourceTaskViewSHA256": "a43ff5dc2b46f096faa3d7eb14de2c0487258b2b0b83415483efe97cdd4ed69a",
               "sourceRegistryPointer": "/learningTasks/268",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "21077bf965dfea22cbf170e47b36ecebf2940c70da839d50d1918a6193789a65",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2913,13 +2913,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-05#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-05#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-05",
-              "sourceTaskViewSHA256": "51a29c7d132cc33596399b4adc5b397bb09d518edd7d80fbeae4ac2cb3aadcad",
+              "sourceTaskViewSHA256": "5ec736e7603f38233b0605314b775925492a919d112b3c5843e8ed3752e6b474",
               "sourceRegistryPointer": "/learningTasks/269",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/4",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "efd854103d4ef97b0c26704821b14b14c0ab59ffd39fa8d19dec9b13f6599d96",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -2939,7 +2939,7 @@
               "writeStageId": "TEACH:W-A02-L02#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A02-L02#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "134f120ae0f03a0a976c009af142f7da33fef8e48d87fa141ab06107746cd2e0",
+              "sourceRouteViewSHA256": "ec13e684f3cc3d1d656e3c98456d8d20abd5858d63c906671963dcdb018a2229",
               "sourceRegistryPointer": "/scopeRoutes/166",
               "sourceRefs": [
                 {
@@ -2964,7 +2964,7 @@
               "writeStageId": "TEACH:W-A02-L02#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A02-L02#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "61e94a612ea47b9e8d4d1c6f3969e5ee5bc60e38a3b38cd4022b807a47ef98be",
+              "sourceRouteViewSHA256": "bd5188be0271d702effb0af2098038a579bd0b06423646eff7299cdd44a404be",
               "sourceRegistryPointer": "/scopeRoutes/175",
               "sourceRefs": [
                 {
@@ -3141,13 +3141,13 @@
           "originStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
           "activityId": "TEACH:W-A02-L01",
           "plannedBaselineDay": 3,
-          "stageContractSHA256": "15b31f9acfde05e910db5b0d5547ec2471fda7c650f4822a397a9144f7124ea7",
+          "stageContractSHA256": "246bda6d0026ca662168b9c293954cb91c012df16fc8784837d537bce8eba7ed",
           "stageRegistryPointer": "/activities/24/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/32/formalCompleteBaseline/actualSequentialSubstages/4",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "48c1f65763fc32f7fecc65c5afe047d89242f4cd76145ef67133b013bbd3d2b2",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -3190,13 +3190,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-01",
-              "sourceTaskViewSHA256": "43b0d7f7e4661a8418739f573c3b3520af1ef7f481077a0eb43fcf4b65926eaa",
+              "sourceTaskViewSHA256": "9ea4479c022571f57caf9b75af0f1a4b62fdaaf5b9ebb3f8be9b0927e644c9cd",
               "sourceRegistryPointer": "/learningTasks/224",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "6fd6adb136faa30e9167c7b638886453eefebfc6bab255202de029f294962dfe",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3215,13 +3215,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-02",
-              "sourceTaskViewSHA256": "b6ec113eff755a04c5decacfb8a5f758e247a23c3b08f7ee125616787b5fd929",
+              "sourceTaskViewSHA256": "252b55703297aec564a1b075e3694dd3fafa4381c9d30c47709d367a1329f773",
               "sourceRegistryPointer": "/learningTasks/225",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "7702c9076dac9d3b61fd2c345e1917493e10f4b6bac49454fee6c2c59f791a34",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3240,13 +3240,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-03",
-              "sourceTaskViewSHA256": "e81c91f11be83dd1397116585eb1580d098027bd858f51061eec48654e7ef286",
+              "sourceTaskViewSHA256": "606b164b848bafa4cd2d17500316ebe84951048c65a433a3c7d09164627ec519",
               "sourceRegistryPointer": "/learningTasks/226",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "e88c48371c4eb57d4e2338833696d8e3ad6eef6ab85469e5eb41ada8cdcd5c46",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3316,7 +3316,7 @@
               "writeStageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P1",
               "freezeMilestoneId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P1",
               "checkStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "825e3f987c98a9298706342a8f581119fba90d1ef9a6b0d774a8f2c57b0630cd",
+              "sourceRouteViewSHA256": "01b3870ad69d509bcdd809badd3c88a49d99e0291e7c82816377b0452fd3179f",
               "sourceRegistryPointer": "/scopeRoutes/174",
               "sourceRefs": [
                 {
@@ -3339,13 +3339,13 @@
           "originStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
           "activityId": "TEACH:W-A02-L02",
           "plannedBaselineDay": 5,
-          "stageContractSHA256": "52b1633e16882a8443f5473c2d72e934e83dca0b9a437e0272ef000d63f05d16",
+          "stageContractSHA256": "0396931ec52b7417b4f69e54a00e698819a22f449843f3b04592111efbfc6c82",
           "stageRegistryPointer": "/activities/44/stages/15",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/48/formalCompleteBaseline",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "451d3ed39e198f25066eb54331da76e3736002a003a51f16853218f59513ac0c",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -3360,13 +3360,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-01",
-              "sourceTaskViewSHA256": "3d089a9d13c8cc52ab9e9e8a7266be1ee128305643aa86deeff624b082f1b57b",
+              "sourceTaskViewSHA256": "054c012576d67087fc874adc18745ae3a0fb3f54e04318263a76e98b80452cfe",
               "sourceRegistryPointer": "/learningTasks/266",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "641785087963a8e464ea202ba2ddd7be8bc4e210c58eb5a4566ba82bf9a25849",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3385,13 +3385,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-02",
-              "sourceTaskViewSHA256": "6d678fcd938778b76e189f0f0bb3b80d88732d66c130ef2cf5e2763d7f45e82e",
+              "sourceTaskViewSHA256": "917f53e2849bb7b35450fc3d7907e37dab210581fc8a299c5b9b8a2a180f3cc8",
               "sourceRegistryPointer": "/learningTasks/267",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "b3b365d32a0845a1ca43711ea5807f65f5fcdbb5360cdbf10bb0f99ffde9b9b4",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3410,13 +3410,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-03",
-              "sourceTaskViewSHA256": "c407bcce383933770a3cfb9e8d9d7b5e9ede57f90989ab1b5a7d47b10ecdb5f3",
+              "sourceTaskViewSHA256": "a43ff5dc2b46f096faa3d7eb14de2c0487258b2b0b83415483efe97cdd4ed69a",
               "sourceRegistryPointer": "/learningTasks/268",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "21077bf965dfea22cbf170e47b36ecebf2940c70da839d50d1918a6193789a65",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3435,13 +3435,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-05#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-05#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-05",
-              "sourceTaskViewSHA256": "51a29c7d132cc33596399b4adc5b397bb09d518edd7d80fbeae4ac2cb3aadcad",
+              "sourceTaskViewSHA256": "5ec736e7603f38233b0605314b775925492a919d112b3c5843e8ed3752e6b474",
               "sourceRegistryPointer": "/learningTasks/269",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/4",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "efd854103d4ef97b0c26704821b14b14c0ab59ffd39fa8d19dec9b13f6599d96",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3461,7 +3461,7 @@
               "writeStageId": "TEACH:W-A02-L02#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A02-L02#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "134f120ae0f03a0a976c009af142f7da33fef8e48d87fa141ab06107746cd2e0",
+              "sourceRouteViewSHA256": "ec13e684f3cc3d1d656e3c98456d8d20abd5858d63c906671963dcdb018a2229",
               "sourceRegistryPointer": "/scopeRoutes/166",
               "sourceRefs": [
                 {
@@ -3486,7 +3486,7 @@
               "writeStageId": "TEACH:W-A02-L02#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A02-L02#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "61e94a612ea47b9e8d4d1c6f3969e5ee5bc60e38a3b38cd4022b807a47ef98be",
+              "sourceRouteViewSHA256": "bd5188be0271d702effb0af2098038a579bd0b06423646eff7299cdd44a404be",
               "sourceRegistryPointer": "/scopeRoutes/175",
               "sourceRefs": [
                 {
@@ -3657,13 +3657,13 @@
           "originStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
           "activityId": "TEACH:W-A02-L01",
           "plannedBaselineDay": 3,
-          "stageContractSHA256": "15b31f9acfde05e910db5b0d5547ec2471fda7c650f4822a397a9144f7124ea7",
+          "stageContractSHA256": "246bda6d0026ca662168b9c293954cb91c012df16fc8784837d537bce8eba7ed",
           "stageRegistryPointer": "/activities/24/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/32/formalCompleteBaseline/actualSequentialSubstages/4",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "48c1f65763fc32f7fecc65c5afe047d89242f4cd76145ef67133b013bbd3d2b2",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -3706,13 +3706,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-01",
-              "sourceTaskViewSHA256": "43b0d7f7e4661a8418739f573c3b3520af1ef7f481077a0eb43fcf4b65926eaa",
+              "sourceTaskViewSHA256": "9ea4479c022571f57caf9b75af0f1a4b62fdaaf5b9ebb3f8be9b0927e644c9cd",
               "sourceRegistryPointer": "/learningTasks/224",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "6fd6adb136faa30e9167c7b638886453eefebfc6bab255202de029f294962dfe",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3731,13 +3731,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-02",
-              "sourceTaskViewSHA256": "b6ec113eff755a04c5decacfb8a5f758e247a23c3b08f7ee125616787b5fd929",
+              "sourceTaskViewSHA256": "252b55703297aec564a1b075e3694dd3fafa4381c9d30c47709d367a1329f773",
               "sourceRegistryPointer": "/learningTasks/225",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "7702c9076dac9d3b61fd2c345e1917493e10f4b6bac49454fee6c2c59f791a34",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3756,13 +3756,13 @@
               "writeStageId": "R5-W-A02-L01-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L01-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L01-TEACH-03",
-              "sourceTaskViewSHA256": "e81c91f11be83dd1397116585eb1580d098027bd858f51061eec48654e7ef286",
+              "sourceTaskViewSHA256": "606b164b848bafa4cd2d17500316ebe84951048c65a433a3c7d09164627ec519",
               "sourceRegistryPointer": "/learningTasks/226",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/32/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "e88c48371c4eb57d4e2338833696d8e3ad6eef6ab85469e5eb41ada8cdcd5c46",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3832,7 +3832,7 @@
               "writeStageId": "TEACH:W-A02-L01#R5-FULL-WRITE-P1",
               "freezeMilestoneId": "TEACH:W-A02-L01#R5-FULL-FREEZE-P1",
               "checkStageId": "TEACH:W-A02-L01#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "825e3f987c98a9298706342a8f581119fba90d1ef9a6b0d774a8f2c57b0630cd",
+              "sourceRouteViewSHA256": "01b3870ad69d509bcdd809badd3c88a49d99e0291e7c82816377b0452fd3179f",
               "sourceRegistryPointer": "/scopeRoutes/174",
               "sourceRefs": [
                 {
@@ -3855,13 +3855,13 @@
           "originStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
           "activityId": "TEACH:W-A02-L02",
           "plannedBaselineDay": 5,
-          "stageContractSHA256": "52b1633e16882a8443f5473c2d72e934e83dca0b9a437e0272ef000d63f05d16",
+          "stageContractSHA256": "0396931ec52b7417b4f69e54a00e698819a22f449843f3b04592111efbfc6c82",
           "stageRegistryPointer": "/activities/44/stages/15",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/48/formalCompleteBaseline",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "451d3ed39e198f25066eb54331da76e3736002a003a51f16853218f59513ac0c",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -3876,13 +3876,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-01",
-              "sourceTaskViewSHA256": "3d089a9d13c8cc52ab9e9e8a7266be1ee128305643aa86deeff624b082f1b57b",
+              "sourceTaskViewSHA256": "054c012576d67087fc874adc18745ae3a0fb3f54e04318263a76e98b80452cfe",
               "sourceRegistryPointer": "/learningTasks/266",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "641785087963a8e464ea202ba2ddd7be8bc4e210c58eb5a4566ba82bf9a25849",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3901,13 +3901,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-02",
-              "sourceTaskViewSHA256": "6d678fcd938778b76e189f0f0bb3b80d88732d66c130ef2cf5e2763d7f45e82e",
+              "sourceTaskViewSHA256": "917f53e2849bb7b35450fc3d7907e37dab210581fc8a299c5b9b8a2a180f3cc8",
               "sourceRegistryPointer": "/learningTasks/267",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/1",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "b3b365d32a0845a1ca43711ea5807f65f5fcdbb5360cdbf10bb0f99ffde9b9b4",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3926,13 +3926,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-03#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-03#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-03",
-              "sourceTaskViewSHA256": "c407bcce383933770a3cfb9e8d9d7b5e9ede57f90989ab1b5a7d47b10ecdb5f3",
+              "sourceTaskViewSHA256": "a43ff5dc2b46f096faa3d7eb14de2c0487258b2b0b83415483efe97cdd4ed69a",
               "sourceRegistryPointer": "/learningTasks/268",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/2",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "21077bf965dfea22cbf170e47b36ecebf2940c70da839d50d1918a6193789a65",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3951,13 +3951,13 @@
               "writeStageId": "R5-W-A02-L02-TEACH-05#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-A02-L02-TEACH-05#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-A02-L02-TEACH-05",
-              "sourceTaskViewSHA256": "51a29c7d132cc33596399b4adc5b397bb09d518edd7d80fbeae4ac2cb3aadcad",
+              "sourceTaskViewSHA256": "5ec736e7603f38233b0605314b775925492a919d112b3c5843e8ed3752e6b474",
               "sourceRegistryPointer": "/learningTasks/269",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/48/teachingRounds/4",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "efd854103d4ef97b0c26704821b14b14c0ab59ffd39fa8d19dec9b13f6599d96",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -3977,7 +3977,7 @@
               "writeStageId": "TEACH:W-A02-L02#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A02-L02#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "134f120ae0f03a0a976c009af142f7da33fef8e48d87fa141ab06107746cd2e0",
+              "sourceRouteViewSHA256": "ec13e684f3cc3d1d656e3c98456d8d20abd5858d63c906671963dcdb018a2229",
               "sourceRegistryPointer": "/scopeRoutes/166",
               "sourceRefs": [
                 {
@@ -4002,7 +4002,7 @@
               "writeStageId": "TEACH:W-A02-L02#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-A02-L02#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-A02-L02#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "61e94a612ea47b9e8d4d1c6f3969e5ee5bc60e38a3b38cd4022b807a47ef98be",
+              "sourceRouteViewSHA256": "bd5188be0271d702effb0af2098038a579bd0b06423646eff7299cdd44a404be",
               "sourceRegistryPointer": "/scopeRoutes/175",
               "sourceRefs": [
                 {
@@ -4178,13 +4178,13 @@
           "originStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
           "activityId": "TEACH:W-M02-L06",
           "plannedBaselineDay": 7,
-          "stageContractSHA256": "fd081f55283666c111c83cc4d080ae651546ca7c580688ba6605bf432d3dafe3",
+          "stageContractSHA256": "f12ec7636564a1e26dd00854056b103695aa624c0351f2607390e75221d2f5f8",
           "stageRegistryPointer": "/activities/68/stages/11",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
               "jsonPointer": "/goals/39/teacherAnswer",
-              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+              "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
               "valueSHA256": "cb9dcfc427ee4499ac9e3c17d5bc32a709b5855e2bd140d50d2e602fa91b0710",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4200,13 +4200,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#CHECK",
-              "sourceTaskViewSHA256": "b6ed7d3d922810e4f97a9b2865f92c9a6e92c199d5e3798acf6be3cfbd217a0a",
+              "sourceTaskViewSHA256": "595c1db50205b9c7441d062fa5a5e6461ac7d3110fabaf7c6e10f1784acfa8f7",
               "sourceRegistryPointer": "/learningTasks/342",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/36/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "419215943c0a94777c3d798d2ec550d0613e5da1735227035e525ffb90a26c0a",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4214,7 +4214,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/36/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "b79773688505a8105db102ddf634ac3168f0bcc1694adb9e549ab3622b1e7256",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4234,13 +4234,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#CHECK",
-              "sourceTaskViewSHA256": "a384437909167696d3cd61f29a29e09b3fe2ec7afe84010dee356022884b411d",
+              "sourceTaskViewSHA256": "dd193fc5ab2537322d7b490b0237c004fa2d4e0a5bc1adc2aa34c529ffc01927",
               "sourceRegistryPointer": "/learningTasks/343",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/37/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "a19a08fb76b220eb43b7c91fd8ea5dab3aa2daded7efda4ab1dcc9d5dbe3aeb5",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4248,7 +4248,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/37/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "82604a8d2fcc9e9ceed5392108550ea3dc90e739e7ee47d466f9cc42eb0a8063",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4268,13 +4268,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#CHECK",
-              "sourceTaskViewSHA256": "c44eb2ce8cdc3df78edf74ff4ac1d46142ab3158c13ca57a28867afc8ed38590",
+              "sourceTaskViewSHA256": "bd9c774b6f2cc47e5bac52dada01e5c93c97f9267c28b41a6b558febd4179290",
               "sourceRegistryPointer": "/learningTasks/344",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/38/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "58a67acb3f684288664fee593cd8d72a0f9237cec7b32a6b40fd6fd0421b2f48",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4282,7 +4282,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/38/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "0aef785a8b573b8fd39e94c25a9b507c25503dcd430fe2c2ee3cc80c3e18055f",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4302,13 +4302,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "599c1b27021694dfe86af9a7a8f1f1f5c69b4164272f229037b7434eeaf20fea",
+              "sourceTaskViewSHA256": "d28e150bf476af917fd64bd2bceb0f468ede4c61e124d17b622bfc8ee856a563",
               "sourceRegistryPointer": "/learningTasks/345",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/39/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "a61f60d8b4c4de952b69fdd0478c4ac5541d6b45f21024917ff210c41a1900be",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4316,7 +4316,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/39/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "cb9dcfc427ee4499ac9e3c17d5bc32a709b5855e2bd140d50d2e602fa91b0710",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4488,13 +4488,13 @@
           "originStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
           "activityId": "TEACH:W-M02-L06",
           "plannedBaselineDay": 7,
-          "stageContractSHA256": "fd081f55283666c111c83cc4d080ae651546ca7c580688ba6605bf432d3dafe3",
+          "stageContractSHA256": "f12ec7636564a1e26dd00854056b103695aa624c0351f2607390e75221d2f5f8",
           "stageRegistryPointer": "/activities/68/stages/11",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
               "jsonPointer": "/goals/39/teacherAnswer",
-              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+              "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
               "valueSHA256": "cb9dcfc427ee4499ac9e3c17d5bc32a709b5855e2bd140d50d2e602fa91b0710",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4510,13 +4510,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#CHECK",
-              "sourceTaskViewSHA256": "b6ed7d3d922810e4f97a9b2865f92c9a6e92c199d5e3798acf6be3cfbd217a0a",
+              "sourceTaskViewSHA256": "595c1db50205b9c7441d062fa5a5e6461ac7d3110fabaf7c6e10f1784acfa8f7",
               "sourceRegistryPointer": "/learningTasks/342",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/36/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "419215943c0a94777c3d798d2ec550d0613e5da1735227035e525ffb90a26c0a",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4524,7 +4524,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/36/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "b79773688505a8105db102ddf634ac3168f0bcc1694adb9e549ab3622b1e7256",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4544,13 +4544,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#CHECK",
-              "sourceTaskViewSHA256": "a384437909167696d3cd61f29a29e09b3fe2ec7afe84010dee356022884b411d",
+              "sourceTaskViewSHA256": "dd193fc5ab2537322d7b490b0237c004fa2d4e0a5bc1adc2aa34c529ffc01927",
               "sourceRegistryPointer": "/learningTasks/343",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/37/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "a19a08fb76b220eb43b7c91fd8ea5dab3aa2daded7efda4ab1dcc9d5dbe3aeb5",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4558,7 +4558,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/37/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "82604a8d2fcc9e9ceed5392108550ea3dc90e739e7ee47d466f9cc42eb0a8063",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4578,13 +4578,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#CHECK",
-              "sourceTaskViewSHA256": "c44eb2ce8cdc3df78edf74ff4ac1d46142ab3158c13ca57a28867afc8ed38590",
+              "sourceTaskViewSHA256": "bd9c774b6f2cc47e5bac52dada01e5c93c97f9267c28b41a6b558febd4179290",
               "sourceRegistryPointer": "/learningTasks/344",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/38/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "58a67acb3f684288664fee593cd8d72a0f9237cec7b32a6b40fd6fd0421b2f48",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4592,7 +4592,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/38/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "0aef785a8b573b8fd39e94c25a9b507c25503dcd430fe2c2ee3cc80c3e18055f",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4612,13 +4612,13 @@
               "writeStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M02-L06#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "599c1b27021694dfe86af9a7a8f1f1f5c69b4164272f229037b7434eeaf20fea",
+              "sourceTaskViewSHA256": "d28e150bf476af917fd64bd2bceb0f468ede4c61e124d17b622bfc8ee856a563",
               "sourceRegistryPointer": "/learningTasks/345",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/39/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "a61f60d8b4c4de952b69fdd0478c4ac5541d6b45f21024917ff210c41a1900be",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4626,7 +4626,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/39/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "cb9dcfc427ee4499ac9e3c17d5bc32a709b5855e2bd140d50d2e602fa91b0710",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -4798,14 +4798,14 @@
           "originStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
           "activityId": "TOOL:T07.conditional",
           "plannedBaselineDay": 8,
-          "stageContractSHA256": "48926db7825980c152a78d4af1fdd697d02c76c255cdefd8349fcdbb73884a6c",
+          "stageContractSHA256": "57f70ab720c7576bce5dfa469202b981e709c731a7d6978cf403482b5df3e84b",
           "stageRegistryPointer": "/activities/72/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/23/teacherAnswer",
-              "valueSHA256": "ff5fead711a586fa021827f7ab29cd0562168f765f1419d9f84e0ade8fadd960",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "valueSHA256": "de6b4d840bc0e114acf7c6ed261742ec5a48be3060c5370555a64ee0494b4d48",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -4823,22 +4823,22 @@
               "writeStageId": "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "811f70626752651e7ae506be7876ec3d47212560bd620b85af64e2702abd6396",
+              "sourceTaskViewSHA256": "e6cef343f66ab9a609fb5cb588b3209b25e6419eab2160037a3052f64912ba37",
               "sourceRegistryPointer": "/learningTasks/132",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/23/studentPrompt",
                   "valueSHA256": "366a0b5aeda12eabeacf703b8aa976833b0354dd3a03e2345c041bec5f9e8f19",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/23/teacherAnswer",
-                  "valueSHA256": "ff5fead711a586fa021827f7ab29cd0562168f765f1419d9f84e0ade8fadd960",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "valueSHA256": "de6b4d840bc0e114acf7c6ed261742ec5a48be3060c5370555a64ee0494b4d48",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -5009,14 +5009,14 @@
           "originStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
           "activityId": "TOOL:T07.conditional",
           "plannedBaselineDay": 8,
-          "stageContractSHA256": "48926db7825980c152a78d4af1fdd697d02c76c255cdefd8349fcdbb73884a6c",
+          "stageContractSHA256": "57f70ab720c7576bce5dfa469202b981e709c731a7d6978cf403482b5df3e84b",
           "stageRegistryPointer": "/activities/72/stages/2",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
               "jsonPointer": "/tasks/23/teacherAnswer",
-              "valueSHA256": "ff5fead711a586fa021827f7ab29cd0562168f765f1419d9f84e0ade8fadd960",
-              "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+              "valueSHA256": "de6b4d840bc0e114acf7c6ed261742ec5a48be3060c5370555a64ee0494b4d48",
+              "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
             }
@@ -5034,22 +5034,22 @@
               "writeStageId": "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-WRITE",
               "freezeMilestoneId": "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-DRAFT-FROZEN",
               "checkStageId": "TOOL:T07.conditional#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "811f70626752651e7ae506be7876ec3d47212560bd620b85af64e2702abd6396",
+              "sourceTaskViewSHA256": "e6cef343f66ab9a609fb5cb588b3209b25e6419eab2160037a3052f64912ba37",
               "sourceRegistryPointer": "/learningTasks/132",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/23/studentPrompt",
                   "valueSHA256": "366a0b5aeda12eabeacf703b8aa976833b0354dd3a03e2345c041bec5f9e8f19",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 },
                 {
                   "file": "资料/教学备课/R5完整复验/工具逐段发送投影.json",
                   "jsonPointer": "/tasks/23/teacherAnswer",
-                  "valueSHA256": "ff5fead711a586fa021827f7ab29cd0562168f765f1419d9f84e0ade8fadd960",
-                  "sha256": "d8c08caa5d057f3b96ed5216c7427861b46f55fb0275f1fd1cf78382e105b01d",
+                  "valueSHA256": "de6b4d840bc0e114acf7c6ed261742ec5a48be3060c5370555a64ee0494b4d48",
+                  "sha256": "43257e3dc3040514ba018970f9186b676ae7fedc338e8c9c9cfc0fb8f1b62263",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -5179,12 +5179,12 @@
         "bridge": {
           "role": "teacher",
           "releaseAt": "bridge",
-          "payload": "先核原2021及事故保险所有输出均成立，本新增题不改原logical owner。示范财富80、损失20、概率.5、所有状态保费3、事故赔10：第一笔分状态，未事故77，事故80−20−3+10=67；EW72，不保EW70。请指出未事故为何也要扣3：合同说所有状态收。不同状态只在损失和赔款上有别。撤示范后写正式题两态、均值与不能仅用均值判效用的边界。"
+          "payload": "看一份不同的合同。起初财富49，事故概率一半，出事故损失24。全险在两种状态都收12保费，只在事故时赔24。不保时财富分别是49和25，平均37；全保时分别是 \\(49-12=37\\) 和 \\(49-24-12+24=37\\)，平均也是37。\n\n同均值，风险却不同。举例取 \\(u(w)=\\sqrt{w}\\)：先把每种财富换成效用，再按概率加权。不保的期望效用是 \\((7+5)/2=6\\)，全保的是 \\(\\sqrt{37}>6\\)。只比较平均财富会漏掉波动。当一种方案平均财富较高而另一种更稳时，要看两组状态财富及其效用，单凭均值不能替这位风险厌恶者选方案。"
         },
         "student": {
           "role": "student",
           "releaseAt": "probe",
-          "payload": "教师自编。初始财富100，事故概率1/4，事故损失40。保险在所有状态收保费6，仅事故时赔20。交①两状态最终财富；②期望财富；③与不投保的期望财富比较，并说明能否仅据此判断风险厌恶者效用偏好。"
+          "payload": "先读下面的条件。这次先列无事故和有事故两种状态，按合同写清各扣什么、加什么。先写到这里就可以；已经会做整题也可以直接交完整稿。其余部分在讲过对应方法后再请你完整作答。\n\n教师自编。初始财富100，事故概率1/4，事故损失40。保险在所有状态收保费6，仅事故时赔20。完整稿应写①两状态最终财富；②期望财富；③与不投保的期望财富比较，并说明能否仅据此判断风险厌恶者效用偏好。"
         },
         "answer": {
           "role": "teacher",
@@ -5196,7 +5196,7 @@
         "entry": "prepare-conditional-depth-probe",
         "firstRound": true,
         "paid": true,
-        "preflight": "真实原点完整稿、全部输出、冻结、核答、帮助仍成立；锁本段全额才发净题。自己的attempt保存真实第一笔/求助，未答不记错。",
+        "preflight": "核对原必要任务同一份实际提交、冻结版本、逐项核答及帮助记录，按原规则预约计时。先查看此前实际发送的正文或学生原稿，确认逐状态取效用再按概率加权与单看平均财富的区别是否已展示或由学生独立使用。无证据时，本次探查只收是否事故两种状态的保费、赔款及最终财富；不要求先尝试新方法，也不因停在此处判错。原必要能力仍成立且本轮确需新方法时，记录真实第一笔和“此前未教/新条件需示范”，在已预约的示范段先教另一题，然后收起示范，用原净题交完整稿。已有完整独立作答则按实际结果结束；若基础本身失效，回原任务补救。",
         "resume": null,
         "ifOriginalRelationFails": "拒本新增情景；走既有原task真实断点补救并重算剩余预约，不删除原必要前置。",
         "ifAlreadyCompletes": "逐输出真核清后按真实动作关闭，退本日未耗且未开始预约；不得为凑20强讲。"
@@ -5220,13 +5220,13 @@
           "originStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
           "activityId": "TEACH:W-M03-L04",
           "plannedBaselineDay": 10,
-          "stageContractSHA256": "57368ac8971cffe4ad0b16aa352b462a96fbf228765d8256a8894b4885fdd742",
+          "stageContractSHA256": "92bba9929c9d693a4d5c755e60f3855afdd4cd21df12e786a41e3287f184a45c",
           "stageRegistryPointer": "/activities/95/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/9/uniqueOriginalDelivery/originalParts/1/teacherChecks",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "38cdf480acf83bc5584bca7d0c1312f3a25733583c363c6d9b5dc6ba22f0e037",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
             }
@@ -5241,13 +5241,13 @@
               "writeStageId": "R5-W-M03-L04-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M03-L04-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M03-L04-TEACH-01",
-              "sourceTaskViewSHA256": "8bd6a432b87f91e596e9b097417b8dbe65b95909ebd15e4ee0e653845ed466c0",
+              "sourceTaskViewSHA256": "936b2b753f089f20a7826956c34e7ac48bddd24ff83f487f32cd6144ede3c451",
               "sourceRegistryPointer": "/learningTasks/162",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/9/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "0a187a69b98d40e32c3ff599010bc301441eda898fedffd67f317ae6ad84fc49",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -5266,13 +5266,13 @@
               "writeStageId": "R5-W-M03-L04-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M03-L04-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M03-L04-TEACH-02",
-              "sourceTaskViewSHA256": "0b557e78d00b335c2e693f48a4a99551d7e28d31be29e807b34279ef2b89dc1c",
+              "sourceTaskViewSHA256": "609241110a1b842e541d7a5ba791009fd135ad48524102bb0f441b46e0b76420",
               "sourceRegistryPointer": "/learningTasks/163",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/9/uniqueOriginalDelivery/extraCleanTasks/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "5530e76777f7583becf9a03a94fcb0f0f0b43a9c5ce17a2a8a6a977c0e7e9578",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
                 }
@@ -5368,7 +5368,7 @@
               "writeStageId": "TEACH:W-M03-L04#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L04#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "3c9009071b370e686d728d24c1701a6b9c04419bbac5c12af2a402ade104b4be",
+              "sourceRouteViewSHA256": "26fe42ca3ab06cefd41bc2971fc069e64ef1a86609fc8032e86c408c0f71287a",
               "sourceRegistryPointer": "/scopeRoutes/68",
               "sourceRefs": [
                 {
@@ -5545,13 +5545,13 @@
           "originStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
           "activityId": "TEACH:W-M03-L04",
           "plannedBaselineDay": 10,
-          "stageContractSHA256": "57368ac8971cffe4ad0b16aa352b462a96fbf228765d8256a8894b4885fdd742",
+          "stageContractSHA256": "92bba9929c9d693a4d5c755e60f3855afdd4cd21df12e786a41e3287f184a45c",
           "stageRegistryPointer": "/activities/95/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/9/uniqueOriginalDelivery/originalParts/1/teacherChecks",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "38cdf480acf83bc5584bca7d0c1312f3a25733583c363c6d9b5dc6ba22f0e037",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
             }
@@ -5566,13 +5566,13 @@
               "writeStageId": "R5-W-M03-L04-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M03-L04-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M03-L04-TEACH-01",
-              "sourceTaskViewSHA256": "8bd6a432b87f91e596e9b097417b8dbe65b95909ebd15e4ee0e653845ed466c0",
+              "sourceTaskViewSHA256": "936b2b753f089f20a7826956c34e7ac48bddd24ff83f487f32cd6144ede3c451",
               "sourceRegistryPointer": "/learningTasks/162",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/9/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "0a187a69b98d40e32c3ff599010bc301441eda898fedffd67f317ae6ad84fc49",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -5591,13 +5591,13 @@
               "writeStageId": "R5-W-M03-L04-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M03-L04-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M03-L04-TEACH-02",
-              "sourceTaskViewSHA256": "0b557e78d00b335c2e693f48a4a99551d7e28d31be29e807b34279ef2b89dc1c",
+              "sourceTaskViewSHA256": "609241110a1b842e541d7a5ba791009fd135ad48524102bb0f441b46e0b76420",
               "sourceRegistryPointer": "/learningTasks/163",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/9/uniqueOriginalDelivery/extraCleanTasks/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "5530e76777f7583becf9a03a94fcb0f0f0b43a9c5ce17a2a8a6a977c0e7e9578",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
                 }
@@ -5693,7 +5693,7 @@
               "writeStageId": "TEACH:W-M03-L04#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L04#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "3c9009071b370e686d728d24c1701a6b9c04419bbac5c12af2a402ade104b4be",
+              "sourceRouteViewSHA256": "26fe42ca3ab06cefd41bc2971fc069e64ef1a86609fc8032e86c408c0f71287a",
               "sourceRegistryPointer": "/scopeRoutes/68",
               "sourceRefs": [
                 {
@@ -5716,13 +5716,13 @@
           "originStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE",
           "activityId": "TEACH:W-M03-L01",
           "plannedBaselineDay": 6,
-          "stageContractSHA256": "7f4151d662a9c901893f5f778d4b1723b828418566bb2c180c9e7091a17e4053",
+          "stageContractSHA256": "fb9b7e80bad65ce66bdf956cc3f466e3137528073f846fa9b6b7eeb446cf0fd3",
           "stageRegistryPointer": "/activities/59/stages/11",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
               "jsonPointer": "/goals/15/teacherAnswer",
-              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+              "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
               "valueSHA256": "5ae34fff815dda4c195a5ac741dbc14414cdac0d6199a6dc6660962ea4aac8c3",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5738,13 +5738,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#CHECK",
-              "sourceTaskViewSHA256": "9ee8cfb4ac3817adc1487e9362c57902bfe9dd987fd660a6d009e8a6b2cd4978",
+              "sourceTaskViewSHA256": "40b35e53945da6dbafecdac91d8e32eeff81c3e5f9f607dd8cd828c47467188c",
               "sourceRegistryPointer": "/learningTasks/346",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/12/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "23a90124ef974c79ccbe8f48737231b6a09a6e44f9eb74be5034de163e175472",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5752,7 +5752,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/12/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "9bac33f5e4293421c0d2910e4a1c224872e248c8008578ed22c25dd938abeea6",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5772,13 +5772,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#CHECK",
-              "sourceTaskViewSHA256": "06260ddd6271d46f775c9d07ae113638092638d588056682f63f5711eea8e4af",
+              "sourceTaskViewSHA256": "242d1f7a6e15d3b76a90805aaecd0e2e69abe8b23383f74976c152fdfea22a50",
               "sourceRegistryPointer": "/learningTasks/347",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/13/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "6809cfd75f8e9e21e4ad324f9e9565a38fe1c67bc3abef51bbd19d67122af444",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5786,7 +5786,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/13/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "b954f41d05c5c39a7f51a3ed7db46076d2dcdcfa94e68292079cfb30b3f76601",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5806,13 +5806,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#CHECK",
-              "sourceTaskViewSHA256": "13197cd4899ff06b7e35debb75b317e1cd5757e652c3bce3df3ae2921b3135d9",
+              "sourceTaskViewSHA256": "9322597a087cf845191d817414cfb7f19d4bebc7f41657043ce245605a963686",
               "sourceRegistryPointer": "/learningTasks/348",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/14/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "d28f0481c3d4ca8e053d0cd03f9edeaf48d626ae31ced3c751ced99d740f3510",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5820,7 +5820,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/14/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "5c7932782a3d9eef7637b10ab20ad576047cce1af09e487b67da0da31cda8a59",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5840,13 +5840,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G4#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G4#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "74495698b801dff88bfb953f91019cf487151255198dc1e39a8075783d90ab34",
+              "sourceTaskViewSHA256": "1235c5b7beff5ba1765ee8a2f2b1fa304083d022f56dd338a3c4b479510091ad",
               "sourceRegistryPointer": "/learningTasks/349",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/15/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "81ea30972901c3e81099dee1835da5acb53616001f0a36c072741c2638f902c6",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -5854,7 +5854,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/15/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "5ae34fff815dda4c195a5ac741dbc14414cdac0d6199a6dc6660962ea4aac8c3",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6021,13 +6021,13 @@
           "originStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
           "activityId": "TEACH:W-M03-L04",
           "plannedBaselineDay": 10,
-          "stageContractSHA256": "57368ac8971cffe4ad0b16aa352b462a96fbf228765d8256a8894b4885fdd742",
+          "stageContractSHA256": "92bba9929c9d693a4d5c755e60f3855afdd4cd21df12e786a41e3287f184a45c",
           "stageRegistryPointer": "/activities/95/stages/14",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
               "jsonPointer": "/plans/9/uniqueOriginalDelivery/originalParts/1/teacherChecks",
-              "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+              "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
               "valueSHA256": "38cdf480acf83bc5584bca7d0c1312f3a25733583c363c6d9b5dc6ba22f0e037",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
             }
@@ -6042,13 +6042,13 @@
               "writeStageId": "R5-W-M03-L04-TEACH-01#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M03-L04-TEACH-01#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M03-L04-TEACH-01",
-              "sourceTaskViewSHA256": "8bd6a432b87f91e596e9b097417b8dbe65b95909ebd15e4ee0e653845ed466c0",
+              "sourceTaskViewSHA256": "936b2b753f089f20a7826956c34e7ac48bddd24ff83f487f32cd6144ede3c451",
               "sourceRegistryPointer": "/learningTasks/162",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/9/teachingRounds/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "0a187a69b98d40e32c3ff599010bc301441eda898fedffd67f317ae6ad84fc49",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON"
                 }
@@ -6067,13 +6067,13 @@
               "writeStageId": "R5-W-M03-L04-TEACH-02#GUIDED-WRITE",
               "freezeMilestoneId": "R5-W-M03-L04-TEACH-02#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "R5-W-M03-L04-TEACH-02",
-              "sourceTaskViewSHA256": "0b557e78d00b335c2e693f48a4a99551d7e28d31be29e807b34279ef2b89dc1c",
+              "sourceTaskViewSHA256": "609241110a1b842e541d7a5ba791009fd135ad48524102bb0f441b46e0b76420",
               "sourceRegistryPointer": "/learningTasks/163",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/非保护完整基线.json",
                   "jsonPointer": "/plans/9/uniqueOriginalDelivery/extraCleanTasks/0",
-                  "sha256": "d3a39f48db4baa4046f5a6e28305ed7fc9404e4d7a3252b29f1d95c01e7230f8",
+                  "sha256": "34c8ff07de92e9a6274184b6e709811a404a97285b7b6f536dbc623a02b902a1",
                   "valueSHA256": "5530e76777f7583becf9a03a94fcb0f0f0b43a9c5ce17a2a8a6a977c0e7e9578",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
                 }
@@ -6169,7 +6169,7 @@
               "writeStageId": "TEACH:W-M03-L04#R5-FULL-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L04#R5-FULL-FREEZE",
               "checkStageId": "TEACH:W-M03-L04#R5-FULL-CHECK",
-              "sourceRouteViewSHA256": "3c9009071b370e686d728d24c1701a6b9c04419bbac5c12af2a402ade104b4be",
+              "sourceRouteViewSHA256": "26fe42ca3ab06cefd41bc2971fc069e64ef1a86609fc8032e86c408c0f71287a",
               "sourceRegistryPointer": "/scopeRoutes/68",
               "sourceRefs": [
                 {
@@ -6192,13 +6192,13 @@
           "originStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE",
           "activityId": "TEACH:W-M03-L01",
           "plannedBaselineDay": 6,
-          "stageContractSHA256": "7f4151d662a9c901893f5f778d4b1723b828418566bb2c180c9e7091a17e4053",
+          "stageContractSHA256": "fb9b7e80bad65ce66bdf956cc3f466e3137528073f846fa9b6b7eeb446cf0fd3",
           "stageRegistryPointer": "/activities/59/stages/11",
           "sourceRefs": [
             {
               "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
               "jsonPointer": "/goals/15/teacherAnswer",
-              "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+              "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
               "valueSHA256": "5ae34fff815dda4c195a5ac741dbc14414cdac0d6199a6dc6660962ea4aac8c3",
               "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
               "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6214,13 +6214,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#CHECK",
-              "sourceTaskViewSHA256": "9ee8cfb4ac3817adc1487e9362c57902bfe9dd987fd660a6d009e8a6b2cd4978",
+              "sourceTaskViewSHA256": "40b35e53945da6dbafecdac91d8e32eeff81c3e5f9f607dd8cd828c47467188c",
               "sourceRegistryPointer": "/learningTasks/346",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/12/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "23a90124ef974c79ccbe8f48737231b6a09a6e44f9eb74be5034de163e175472",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6228,7 +6228,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/12/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "9bac33f5e4293421c0d2910e4a1c224872e248c8008578ed22c25dd938abeea6",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6248,13 +6248,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#CHECK",
-              "sourceTaskViewSHA256": "06260ddd6271d46f775c9d07ae113638092638d588056682f63f5711eea8e4af",
+              "sourceTaskViewSHA256": "242d1f7a6e15d3b76a90805aaecd0e2e69abe8b23383f74976c152fdfea22a50",
               "sourceRegistryPointer": "/learningTasks/347",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/13/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "6809cfd75f8e9e21e4ad324f9e9565a38fe1c67bc3abef51bbd19d67122af444",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6262,7 +6262,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/13/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "b954f41d05c5c39a7f51a3ed7db46076d2dcdcfa94e68292079cfb30b3f76601",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6282,13 +6282,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#CHECK",
-              "sourceTaskViewSHA256": "13197cd4899ff06b7e35debb75b317e1cd5757e652c3bce3df3ae2921b3135d9",
+              "sourceTaskViewSHA256": "9322597a087cf845191d817414cfb7f19d4bebc7f41657043ce245605a963686",
               "sourceRegistryPointer": "/learningTasks/348",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/14/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "d28f0481c3d4ca8e053d0cd03f9edeaf48d626ae31ced3c751ced99d740f3510",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6296,7 +6296,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/14/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "5c7932782a3d9eef7637b10ab20ad576047cce1af09e487b67da0da31cda8a59",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6316,13 +6316,13 @@
               "writeStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G4#GUIDED-WRITE",
               "freezeMilestoneId": "TEACH:W-M03-L01#CURRENT-COMPLETE#G4#GUIDED-WRITE#END-FROZEN",
               "checkStageId": "TEACH:W-M03-L01#CURRENT-COMPLETE",
-              "sourceTaskViewSHA256": "74495698b801dff88bfb953f91019cf487151255198dc1e39a8075783d90ab34",
+              "sourceTaskViewSHA256": "1235c5b7beff5ba1765ee8a2f2b1fa304083d022f56dd338a3c4b479510091ad",
               "sourceRegistryPointer": "/learningTasks/349",
               "sourceRefs": [
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/15/guidedPrompt",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "81ea30972901c3e81099dee1835da5acb53616001f0a36c072741c2638f902c6",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
@@ -6330,7 +6330,7 @@
                 {
                   "file": "资料/教学备课/R5完整复验/既有主课与补桥逐段投影.json",
                   "jsonPointer": "/goals/15/teacherAnswer",
-                  "sha256": "f88637825dcca9fa5b1f2b38fb4ece3245c71651506162b3bbe4b9be8baa13ba",
+                  "sha256": "b038a9aaee7fb5e8e635196b91718f5f106ed4e39eb6524b2b806492b88e1cd7",
                   "valueSHA256": "5ae34fff815dda4c195a5ac741dbc14414cdac0d6199a6dc6660962ea4aac8c3",
                   "valueHashEncoding": "UTF8原字符串；对象为ensure_ascii=False/sort_keys/compact JSON",
                   "bindingState": "当前实物精确绑定；内容及整体准入另取独立实审与主控采纳"
