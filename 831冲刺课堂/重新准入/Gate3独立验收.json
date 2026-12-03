@@ -1,0 +1,279 @@
+{
+  "gate": 3,
+  "passed": false,
+  "productSha256": {
+    "classroom.py": "dde1a58a0ff9b780687b91b892eff36573ebbec76b1b28da20ec00e7db27f4fe",
+    "course.py": "e54a71d4a72128c836d58c763665f34890f1bc1c10df903c349d5ff01fd439ab",
+    "preparation_status.py": "a09653b3c37872c163b3f784e8c7ab6b6316455bfd7016442bf2ce4a81d2b5cb",
+    "plan-480.json": "3f959610c2121f069c00332e5bad4c457dbd9d45eef533f6c719ae5a3c4688ee",
+    "journal.py": "0aeed54bd965d66b8e820898b1488bc4ff00112616070122aa50a916311eb6ed",
+    "study_clock.py": "10f5962eb913a6f701e0126a09c8a2c9c7502e0875bc532ba111d3be207ec5cd",
+    "storage.py": "8b7b2f555bed4d5899984e19181d11bd855ff842f95e780640d217edeb8466a0",
+    "teacher_pipeline.py": "2a845a30158e7f82c28549745ed2017a86f69c9ff5942c70a331048a24cb8e61",
+    "teacher_gate1.py": "14fb9a23ef884077f67f7b79305e317f6ee6a178995e70259efb46ecfc4c6673",
+    "teacher_gate1_quant.py": "a4447687a727ca0d01b2add4cfa1b781ac9f984294937699e9ea86da531ea085",
+    "teacher_coverage.py": "c88945a8e46fbc32e8c9cb59b18070fd4df9fafc6b17134eb7a4b2f184f9b0c2",
+    "reader_receipt.py": "358ea9e9fbe1c15de71a52f56453be85d34e13741fea7d0ec60a11874b446278",
+    "verified_delivery.py": "bf0b3b3322d508c6b91bfd0304892455423496d2225afaf47084ce5ec775d847",
+    "work_readback.py": "bfa262c9ff3a364e8aeff497360c7105ddc3735ccaf52f8b6a2b75755962a530"
+  },
+  "cases": [
+    {
+      "id": "D1",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "required": 28,
+        "verifiedCurrent": 4,
+        "seals": [
+          [
+            "V2-D01-02",
+            "R5-FIRST:A1#TEACH",
+            "R5-FIRST:A1#TEACH::teacher-first-goal",
+            [
+              "98988f055acc2619419bd0d8e3a79aaa842c8f344e1fc7bdbee4af16ca80eb61"
+            ]
+          ],
+          [
+            "V2-D01-04",
+            "R5-FIRST:A2#ROUND#EXPLAIN",
+            "R5-FIRST:A2#ROUND#EXPLAIN::teacher-goal",
+            [
+              "39a9c691607b754b3f590fb11655d01707f1c53adae872f868c7266da3bc6d74"
+            ]
+          ],
+          [
+            "V2-D01-04",
+            "R5-FIRST:B1#ROUND#EXPLAIN",
+            "R5-FIRST:B1#ROUND#EXPLAIN::teacher-goal",
+            [
+              "db744639a04554fa33b9d90f731dfb63393b3272be787dbcffc3f1a65762e48a"
+            ]
+          ],
+          [
+            "V2-D01-14",
+            "FULL:W-A01-L09#A0-T4#EXPLAIN",
+            "FULL:W-A01-L09#A0-T4#EXPLAIN::teacher-goal",
+            [
+              "186c04df2d2a7a27c69efe7731e8e7b0cf6a0eea999736408cbe214c846aa1e2"
+            ]
+          ]
+        ],
+        "pending": [
+          [
+            "V2-D01-03",
+            "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-04",
+            "R5-FIRST:A3#ROUND#EXPLAIN",
+            "R5-FIRST:A3#ROUND#EXPLAIN::teacher-goal"
+          ],
+          [
+            "V2-D01-04",
+            "R5-FIRST:B2#ROUND#EXPLAIN",
+            "R5-FIRST:B2#ROUND#EXPLAIN::teacher-goal"
+          ],
+          [
+            "V2-D01-04",
+            "R5-FIRST:B3#TEACH",
+            "R5-FIRST:B3#TEACH::teacher-first-goal"
+          ],
+          [
+            "V2-D01-09",
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-10",
+            "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-11",
+            "R5-ECONOMIC-COST:R1#TEACH",
+            "R5-ECONOMIC-COST:R1#TEACH::teacher-necessary-goal"
+          ],
+          [
+            "V2-D01-12",
+            "TEACH:W-A01-L09#A0-T1#EXPLAIN",
+            "TEACH:W-A01-L09#A0-T1#EXPLAIN::teacher-goal"
+          ],
+          [
+            "V2-D01-14",
+            "FULL:W-A01-L09#A0-GUIDE#EXPLAIN",
+            "FULL:W-A01-L09#A0-GUIDE#EXPLAIN::teacher-goal"
+          ],
+          [
+            "V2-D01-14",
+            "FULL:W-A01-L09#A0-PRICE#EXPLAIN",
+            "FULL:W-A01-L09#A0-PRICE#EXPLAIN::teacher-goal"
+          ],
+          [
+            "V2-D01-15",
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-17",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-17",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH",
+            "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-18",
+            "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-18",
+            "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+            "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-20",
+            "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-21",
+            "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-22",
+            "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-23",
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-24",
+            "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-25",
+            "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-27",
+            "TOOL:T11.base#EXPLAIN",
+            "TOOL:T11.base#EXPLAIN::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-28",
+            "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH",
+            "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+          ],
+          [
+            "V2-D01-29",
+            "R5-GAME-DOMINANCE:R1#TEACH",
+            "R5-GAME-DOMINANCE:R1#TEACH::teacher-necessary-goal"
+          ]
+        ],
+        "invalidPreviousSignatures": [
+          {
+            "id": "1cb54396fd9dfc73c188665d127dd67bb4824edc2814f476dffc39f58ff1c1b4",
+            "error": "旧封签保留作历史，放行须有当前 Gate 1 独立证据。"
+          },
+          {
+            "id": "5e07408ed93ec6b5d76378b4c898d74fb291974d5526754c89cd0a11b63b6c0f",
+            "error": "旧封签保留作历史，放行须有当前 Gate 1 独立证据。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "status": "整日未证",
+        "reason": "待备阶段没有满足当前完整签的学生稿与后继净题/核答绑定；无法对未冻结内容证明无提前泄露。",
+        "sealedSubset": 4
+      }
+    },
+    {
+      "id": "D3",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "sourceDate": "2026-12-04",
+        "minutes": 480.0,
+        "targetSeconds": 28800,
+        "confirmed": 137.0,
+        "unfinishedInterruptedSeconds": 51,
+        "pausedSeconds": 420,
+        "recoveredHead": "78ba93b9be212d4d2e4f3338a9482da3f4b4b9b16a7a8c912fdaa85ad95b8d11",
+        "recoveredPhase": "paused",
+        "resumedPhase": "open",
+        "source": "当日日表与真实程序，隔离身份和合成时钟。"
+      }
+    },
+    {
+      "id": "D4",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "mode": "TEST",
+        "seconds": 137.0,
+        "revision": 7,
+        "observed": "新进程从独立数据库恢复原暂停断点、有效秒数，等待未计入。测试教师全程办理。长期无人维护未取得纵向证据。"
+      }
+    },
+    {
+      "id": "D5",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "runtimeDecision": {
+          "decision": "未准入",
+          "stages": [
+            {
+              "gate": 1,
+              "name": "教师质量机制",
+              "passed": true,
+              "status": "通过",
+              "report": "重新准入/Gate1独立验收-v1.1.json"
+            },
+            {
+              "gate": 2,
+              "name": "实际内容交付",
+              "passed": true,
+              "status": "通过",
+              "report": "重新准入/Gate2独立验收-R.json"
+            },
+            {
+              "gate": 3,
+              "name": "实际课程准入",
+              "passed": false,
+              "status": "缺少本版独立准入签收"
+            }
+          ],
+          "blocking": "831 正式课保持关闭。Gate 3 缺少本版独立准入签收。"
+        },
+        "realRevision": 0,
+        "realSeconds": 0.0,
+        "authorized": false,
+        "phase": "locked",
+        "opened": false
+      }
+    }
+  ],
+  "inventoryStartUTC": "2026-12-03T21:52:46.195515+00:00",
+  "inventoryEndUTC": "2026-12-03T21:53:10.233993+00:00",
+  "timeUTC": "2026-12-03T21:53:10.254014+00:00",
+  "preregSha256": "5d214d7d2c2b0cf34e63731e55eec5a8825cbbcf621ac276e8a14a28fe39b2be",
+  "approvedDates": {},
+  "limit": "只读逐件release核签，记录盘点窗口。未来备审不得回写本期裁决。"
+}

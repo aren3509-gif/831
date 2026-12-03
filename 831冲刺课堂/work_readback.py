@@ -7,7 +7,11 @@ from datetime import datetime
 from pathlib import Path
 
 
-def readback(body, expected_sha256, after, thread, cwd, *, user_message=None):
+def notice(url):
+    return "[打开本段讲解]("+url+")"
+
+
+def readback(body, expected_sha256, after, thread, cwd, *, user_message=None, exclusive_url=None):
     if str(uuid.UUID(thread)) != thread:
         raise ValueError("课堂会话标识有误")
     body_bytes = body.encode("utf-8")
@@ -40,13 +44,17 @@ def readback(body, expected_sha256, after, thread, cwd, *, user_message=None):
                       or msg.get("status")!="completed"):
                     continue
                 parts=msg.get("content",[])
+                stamp=record["timestamp"]
+                if datetime.fromisoformat(stamp.replace("Z","+00:00"))<start:
+                    continue
+                if exclusive_url and any(exclusive_url in part.get("text","") for part in parts):
+                    if len(parts)!=1 or parts[0].get("text")!=body or parts[0].get("annotations"):
+                        raise ValueError("此发送单已出现非标准消息，须由教师另行出票")
                 if (len(parts)!=1 or parts[0].get("type")!=("input_text" if user_message else "output_text")
                         or parts[0].get("text")!=body or parts[0].get("annotations")):
                     continue
-                stamp=record["timestamp"]
-                if datetime.fromisoformat(stamp.replace("Z","+00:00"))>=start:
-                    found[msg["id"]]={"message":msg["id"],"timestamp":stamp,"sha256":expected_sha256,
-                                      "thread":thread,"evidence":"Work 本机学生原话" if user_message else "Work 本机已发送文字记录","clientPixelsVerified":False}
+                found[msg["id"]]={"message":msg["id"],"timestamp":stamp,"sha256":expected_sha256,
+                                  "thread":thread,"evidence":"Work 本机学生原话" if user_message else "Work 本机已发送文字记录","clientPixelsVerified":False}
     if len(found)!=1:
         raise ValueError("封签后未找到唯一完全一致的已发送教师消息")
     return next(iter(found.values()))

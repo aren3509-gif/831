@@ -42,13 +42,15 @@ def math_tree(node):
             [[math_tree(child),child.tail or ""] for child in node]]
 
 
-def launch(folder, page, sha, body, figures, *, mode):
+def launch(folder, page, sha, body, figures, *, mode, delivery=None):
     import re
     if mode not in {"LIVE","TEST"}:
         raise ValueError("缺少课堂身份")
     if mode=="LIVE":
         from admission import require_live
         require_live()
+        if not delivery:
+            raise ValueError("正式阅读页须绑定本次 Work 通知")
     folder=Path(folder)
     folder.mkdir(parents=True,exist_ok=False)
     raw=Path(page).read_bytes()
@@ -56,7 +58,7 @@ def launch(folder, page, sha, body, figures, *, mode):
         raise ValueError("阅读页与封签字节不符")
     (folder/"frozen.html").write_bytes(raw)
     shapes=[math_tree(ElementTree.fromstring(xml)) for xml in re.findall(r"<math\b.*?</math>",raw.decode(),re.S)]
-    write_once(folder/"expected.json",{"mode":mode,"body_sha256":digest(body.encode()),"page_sha256":sha,
+    write_once(folder/"expected.json",{"mode":mode,"delivery":delivery,"body_sha256":digest(body.encode()),"page_sha256":sha,
                "figures":[{"sha256":f["sha256"],"alt":f["alt"]} for f in figures],"math_tree":shapes})
     proc=subprocess.Popen([sys.executable,"-B",str(Path(__file__).resolve()),str(folder)],
           stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
@@ -89,6 +91,22 @@ def serve(folder):
         raise ValueError("冻结页面已改变")
     token=secrets.token_urlsafe(32)
     route="/"+token
+    def delivered():
+        context=expected.get("delivery")
+        if not context:
+            return expected["mode"]=="TEST"
+        from work_readback import notice,readback
+        url="http://"+authority+route
+        message=notice(url)
+        try:
+            proof=readback(message,digest(message.encode()),context["after"],context["thread"],context["cwd"],exclusive_url=url)
+        except (OSError,ValueError,KeyError):
+            return False
+        witness=folder/"通知回读.json"
+        if witness.exists():
+            return read(witness)==proof
+        write_once(witness,proof)
+        return True
     script="""(async()=>{
       if(document.visibilityState!=='visible') await new Promise(ok=>document.addEventListener('visibilitychange',ok,{once:true}));
       function tree(n){let text='',children=[],last=null;
@@ -123,10 +141,14 @@ def serve(folder):
                     route+"/probe.js":(script.encode(),"application/javascript")}
             if self.path not in assets:
                 return self.reply(404)
+            if not delivered():
+                return self.reply(409,"此段尚未取得一致的课堂通知。教师核对后再打开。".encode(),"text/plain; charset=utf-8")
             self.reply(200,*assets[self.path])
         def do_POST(self):
             if self.path!=route+"/read" or self.headers.get("Origin")!="http://"+authority or self.headers.get("Host")!=authority:
                 return self.reply(403)
+            if not delivered():
+                return self.reply(409)
             try:
                 size=int(self.headers.get("Content-Length","0"))
                 if not 0<size<=2_000_000:

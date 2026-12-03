@@ -1,0 +1,2701 @@
+{
+  "measuredAt": "2026-12-04T06:02:57.971574+08:00",
+  "registered": 429,
+  "sealed": 5,
+  "pending": 424,
+  "invalidOrSupersededSealCount": 2,
+  "planSha256": "3f959610c2121f069c00332e5bad4c457dbd9d45eef533f6c719ae5a3c4688ee",
+  "exam": "2026-12-20",
+  "target": 140,
+  "gates": [
+    {
+      "gate": 1,
+      "name": "教师质量机制",
+      "passed": true,
+      "status": "通过",
+      "report": "重新准入/Gate1独立验收-v1.1.json"
+    },
+    {
+      "gate": 2,
+      "name": "实际内容交付",
+      "passed": true,
+      "status": "通过",
+      "report": "重新准入/Gate2独立验收-R.json"
+    },
+    {
+      "gate": 3,
+      "name": "实际课程准入",
+      "passed": false,
+      "status": "独立验收未通过",
+      "report": "重新准入/Gate3独立验收.json"
+    }
+  ],
+  "formerGate3Snapshot": {
+    "day1": 28,
+    "sealed": 4
+  },
+  "currentClass": {
+    "revision": 0,
+    "authorized": false,
+    "effectiveSeconds": 0.0
+  },
+  "days": [
+    {
+      "date": "2026-12-04",
+      "required": 28,
+      "ready": 5,
+      "seals": [
+        [
+          "V2-D01-02",
+          "R5-FIRST:A1#TEACH",
+          "R5-FIRST:A1#TEACH::teacher-first-goal",
+          [
+            "98988f055acc2619419bd0d8e3a79aaa842c8f344e1fc7bdbee4af16ca80eb61"
+          ]
+        ],
+        [
+          "V2-D01-04",
+          "R5-FIRST:A2#ROUND#EXPLAIN",
+          "R5-FIRST:A2#ROUND#EXPLAIN::teacher-goal",
+          [
+            "39a9c691607b754b3f590fb11655d01707f1c53adae872f868c7266da3bc6d74"
+          ]
+        ],
+        [
+          "V2-D01-04",
+          "R5-FIRST:B1#ROUND#EXPLAIN",
+          "R5-FIRST:B1#ROUND#EXPLAIN::teacher-goal",
+          [
+            "db744639a04554fa33b9d90f731dfb63393b3272be787dbcffc3f1a65762e48a"
+          ]
+        ],
+        [
+          "V2-D01-14",
+          "FULL:W-A01-L09#A0-T4#EXPLAIN",
+          "FULL:W-A01-L09#A0-T4#EXPLAIN::teacher-goal",
+          [
+            "186c04df2d2a7a27c69efe7731e8e7b0cf6a0eea999736408cbe214c846aa1e2"
+          ]
+        ],
+        [
+          "V2-D01-27",
+          "TOOL:T11.base#EXPLAIN",
+          "TOOL:T11.base#EXPLAIN::teacher-tool-goal",
+          [
+            "6f2c127ea94bbf34c14499c5ccee06163e65aa2727ea408fa59bfc1a8f232d18"
+          ]
+        ]
+      ],
+      "pending": [
+        [
+          "V2-D01-03",
+          "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T08.base:powers#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-04",
+          "R5-FIRST:A3#ROUND#EXPLAIN",
+          "R5-FIRST:A3#ROUND#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D01-04",
+          "R5-FIRST:B2#ROUND#EXPLAIN",
+          "R5-FIRST:B2#ROUND#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D01-04",
+          "R5-FIRST:B3#TEACH",
+          "R5-FIRST:B3#TEACH::teacher-first-goal"
+        ],
+        [
+          "V2-D01-09",
+          "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-10",
+          "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-11",
+          "R5-ECONOMIC-COST:R1#TEACH",
+          "R5-ECONOMIC-COST:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D01-12",
+          "TEACH:W-A01-L09#A0-T1#EXPLAIN",
+          "TEACH:W-A01-L09#A0-T1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D01-14",
+          "FULL:W-A01-L09#A0-GUIDE#EXPLAIN",
+          "FULL:W-A01-L09#A0-GUIDE#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D01-14",
+          "FULL:W-A01-L09#A0-PRICE#EXPLAIN",
+          "FULL:W-A01-L09#A0-PRICE#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D01-15",
+          "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-17",
+          "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-17",
+          "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH",
+          "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-18",
+          "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-18",
+          "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+          "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-20",
+          "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-21",
+          "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-22",
+          "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-23",
+          "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-24",
+          "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-25",
+          "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-28",
+          "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D01-29",
+          "R5-GAME-DOMINANCE:R1#TEACH",
+          "R5-GAME-DOMINANCE:R1#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "数学工具、消费者选择、宏观核算与货币",
+      "effectiveMinutes": 480,
+      "specStagesVerified": 28,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-05",
+      "required": 39,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D02-03",
+          "TOOL:T07.series#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T07.series#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D02-04",
+          "R5-TOOL:T05.multiplier:R1#TEACH",
+          "R5-TOOL:T05.multiplier:R1#TEACH::teacher-tool-goal:R1"
+        ],
+        [
+          "V2-D02-04",
+          "R5-TOOL:T05.multiplier:R2#TEACH",
+          "R5-TOOL:T05.multiplier:R2#TEACH::teacher-tool-goal:R2"
+        ],
+        [
+          "V2-D02-06",
+          "R5-W-A01-L05-TEACH-01#EXPLAIN",
+          "R5-W-A01-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-06",
+          "R5-W-A01-L05-TEACH-02#EXPLAIN",
+          "R5-W-A01-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-06",
+          "R5-W-A01-L05-TEACH-03#EXPLAIN",
+          "R5-W-A01-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-06",
+          "R5-W-A01-L05-TEACH-04#EXPLAIN",
+          "R5-W-A01-L05-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-07",
+          "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D02-07",
+          "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-TEACH",
+          "TOOL:T03.base:product-quotient#CURRENT-COMPLETE#GOAL-2-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D02-09",
+          "R5-W-A04-L07-TEACH-01#EXPLAIN",
+          "R5-W-A04-L07-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-09",
+          "R5-W-A04-L07-TEACH-02#EXPLAIN",
+          "R5-W-A04-L07-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-09",
+          "R5-W-A04-L07-TEACH-03#EXPLAIN",
+          "R5-W-A04-L07-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-09",
+          "R5-W-A04-L07-TEACH-04#EXPLAIN",
+          "R5-W-A04-L07-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D02-10",
+          "R5-PREFERENCE-CONDITIONS:R1#TEACH",
+          "R5-PREFERENCE-CONDITIONS:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D02-10",
+          "R5-PREFERENCE-CONDITIONS:R2#TEACH",
+          "R5-PREFERENCE-CONDITIONS:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D02-12",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-12",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-12",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-12",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M01-L02#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-13",
+          "TOOL:T07.normal#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T07.normal#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D02-14",
+          "R5-MRS-FIRST-USE:R1#TEACH",
+          "R5-MRS-FIRST-USE:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D02-15",
+          "R5-VNM-TRANSFORM:R1#TEACH",
+          "R5-VNM-TRANSFORM:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D02-17",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-17",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-17",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-17",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M03-L01#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-18",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-18",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-18",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-18",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M03-L07#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-20",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-20",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-20",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-20",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M02-L06#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-21",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-21",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-21",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-21",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M01-L03#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D02-22",
+          "TOOL:T06.improper#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T06.improper#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ]
+      ],
+      "theme": "数学工具、消费者选择、风险与跨期决策",
+      "effectiveMinutes": 480,
+      "specStagesVerified": 39,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-06",
+      "required": 38,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D03-05",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-05",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-05",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-05",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-A05-L01#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-07",
+          "R5-W-M02-L01-TEACH-01#EXPLAIN",
+          "R5-W-M02-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-07",
+          "R5-W-M02-L01-TEACH-02#EXPLAIN",
+          "R5-W-M02-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-07",
+          "R5-W-M02-L01-TEACH-03#EXPLAIN",
+          "R5-W-M02-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-07",
+          "R5-W-M02-L01-TEACH-04#EXPLAIN",
+          "R5-W-M02-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-10",
+          "R5-W-A05-L02-TEACH-01#EXPLAIN",
+          "R5-W-A05-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-10",
+          "R5-W-A05-L02-TEACH-02",
+          "R5-W-A05-L02-TEACH-02::teacher-goal"
+        ],
+        [
+          "V2-D03-10",
+          "R5-W-A05-L02-TEACH-03",
+          "R5-W-A05-L02-TEACH-03::teacher-goal"
+        ],
+        [
+          "V2-D03-10",
+          "R5-W-A05-L02-TEACH-04",
+          "R5-W-A05-L02-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D03-11",
+          "R5-W-M06-L01-TEACH-01#EXPLAIN",
+          "R5-W-M06-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-11",
+          "R5-W-M06-L01-TEACH-02#EXPLAIN",
+          "R5-W-M06-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-11",
+          "R5-W-M06-L01-TEACH-03#EXPLAIN",
+          "R5-W-M06-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-11",
+          "R5-W-M06-L01-TEACH-04#EXPLAIN",
+          "R5-W-M06-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-13",
+          "R5-W-M02-L05-TEACH-01#EXPLAIN",
+          "R5-W-M02-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-13",
+          "R5-W-M02-L05-TEACH-02#EXPLAIN",
+          "R5-W-M02-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-13",
+          "R5-W-M02-L05-TEACH-03#EXPLAIN",
+          "R5-W-M02-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-13",
+          "R5-W-M02-L05-TEACH-04",
+          "R5-W-M02-L05-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D03-14",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-14",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-14",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-14",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-A05-L05#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-16",
+          "R5-W-A05-L04-TEACH-01#EXPLAIN",
+          "R5-W-A05-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-16",
+          "R5-W-A05-L04-TEACH-02#EXPLAIN",
+          "R5-W-A05-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-16",
+          "R5-W-A05-L04-TEACH-03#EXPLAIN",
+          "R5-W-A05-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-16",
+          "R5-W-A05-L04-TEACH-04",
+          "R5-W-A05-L04-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D03-18",
+          "R5-W-M02-L03-TEACH-01#EXPLAIN",
+          "R5-W-M02-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-18",
+          "R5-W-M02-L03-TEACH-02#EXPLAIN",
+          "R5-W-M02-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-18",
+          "R5-W-M02-L03-TEACH-03#EXPLAIN",
+          "R5-W-M02-L03-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-18",
+          "R5-W-M02-L03-TEACH-04#EXPLAIN",
+          "R5-W-M02-L03-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D03-20",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-20",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-2#EXPLAIN",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-20",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-20",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-4#EXPLAIN",
+          "TEACH:W-A01-L06#R5-SAFE-TEACH-4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D03-21",
+          "R5-MAC-CORE-01:R1#TEACH",
+          "R5-MAC-CORE-01:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D03-21",
+          "R5-MAC-CORE-01:R2#TEACH",
+          "R5-MAC-CORE-01:R2#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "经济增长、需求与支出、宏观核算与货币",
+      "effectiveMinutes": 480,
+      "specStagesVerified": 38,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-07",
+      "required": 48,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D04-03",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-03",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-03",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-03",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-03",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G5#EXPLAIN",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G5#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-03",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G6#EXPLAIN",
+          "TEACH:W-M07-L03#CURRENT-COMPLETE#G6#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-07",
+          "R5-MAC-CORE-02:R1#TEACH",
+          "R5-MAC-CORE-02:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D04-07",
+          "R5-MAC-CORE-02:R2#TEACH",
+          "R5-MAC-CORE-02:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D04-07",
+          "R5-MAC-CORE-02:R3#TEACH",
+          "R5-MAC-CORE-02:R3#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D04-09",
+          "R5-W-A01-L01-TEACH-01#EXPLAIN",
+          "R5-W-A01-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-09",
+          "R5-W-A01-L01-TEACH-02#EXPLAIN",
+          "R5-W-A01-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-09",
+          "R5-W-A01-L01-TEACH-03#EXPLAIN",
+          "R5-W-A01-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-09",
+          "R5-W-A01-L01-TEACH-04#EXPLAIN",
+          "R5-W-A01-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-10",
+          "R5-W-A01-L04-TEACH-01#EXPLAIN",
+          "R5-W-A01-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-10",
+          "R5-W-A01-L04-TEACH-02#EXPLAIN",
+          "R5-W-A01-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-10",
+          "R5-W-A01-L04-TEACH-03#EXPLAIN",
+          "R5-W-A01-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-10",
+          "R5-W-A01-L04-TEACH-04#EXPLAIN",
+          "R5-W-A01-L04-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-11",
+          "R5-PLANNED-EXPENDITURE:R1#TEACH",
+          "R5-PLANNED-EXPENDITURE:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D04-13",
+          "R5-W-A02-L01-TEACH-01#EXPLAIN",
+          "R5-W-A02-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-13",
+          "R5-W-A02-L01-TEACH-02#EXPLAIN",
+          "R5-W-A02-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-13",
+          "R5-W-A02-L01-TEACH-03#EXPLAIN",
+          "R5-W-A02-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-13",
+          "R5-W-A02-L01-TEACH-04#EXPLAIN",
+          "R5-W-A02-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-14",
+          "R5-W-A02-L05-TEACH-01#EXPLAIN",
+          "R5-W-A02-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-14",
+          "R5-W-A02-L05-TEACH-02#EXPLAIN",
+          "R5-W-A02-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-14",
+          "R5-W-A02-L05-TEACH-03#EXPLAIN",
+          "R5-W-A02-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-14",
+          "R5-W-A02-L05-TEACH-04",
+          "R5-W-A02-L05-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D04-15",
+          "R5-W-A03-L02-TEACH-01#EXPLAIN",
+          "R5-W-A03-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-15",
+          "R5-W-A03-L02-TEACH-02#EXPLAIN",
+          "R5-W-A03-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-15",
+          "R5-W-A03-L02-TEACH-03#EXPLAIN",
+          "R5-W-A03-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-15",
+          "R5-W-A03-L02-TEACH-04#EXPLAIN",
+          "R5-W-A03-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-17",
+          "R5-AS-INFORMATION:R1#TEACH",
+          "R5-AS-INFORMATION:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D04-17",
+          "R5-W-A04-L01-TEACH-01",
+          "R5-W-A04-L01-TEACH-01::teacher-goal"
+        ],
+        [
+          "V2-D04-17",
+          "R5-W-A04-L01-TEACH-02",
+          "R5-W-A04-L01-TEACH-02::teacher-goal"
+        ],
+        [
+          "V2-D04-17",
+          "R5-W-A04-L01-TEACH-03#EXPLAIN",
+          "R5-W-A04-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-17",
+          "R5-W-A04-L01-TEACH-04",
+          "R5-W-A04-L01-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D04-18",
+          "R5-W-M05-L06-TEACH-01#EXPLAIN",
+          "R5-W-M05-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-18",
+          "R5-W-M05-L06-TEACH-02#EXPLAIN",
+          "R5-W-M05-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-18",
+          "R5-W-M05-L06-TEACH-03#EXPLAIN",
+          "R5-W-M05-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-18",
+          "R5-W-M05-L06-TEACH-04#EXPLAIN",
+          "R5-W-M05-L06-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-19",
+          "R5-W-A02-L04-TEACH-01#EXPLAIN",
+          "R5-W-A02-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-19",
+          "R5-W-A02-L04-TEACH-02#EXPLAIN",
+          "R5-W-A02-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-19",
+          "R5-W-A02-L04-TEACH-03#EXPLAIN",
+          "R5-W-A02-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-19",
+          "R5-W-A02-L04-TEACH-04#EXPLAIN",
+          "R5-W-A02-L04-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D04-21",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-21",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-2#EXPLAIN",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-21",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D04-21",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-4",
+          "TEACH:W-A01-L07#R5-SAFE-TEACH-4::teacher-goal"
+        ],
+        [
+          "V2-D04-22",
+          "R5-MAC-CORE-08:R1#TEACH",
+          "R5-MAC-CORE-08:R1#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "宏观核算与货币、信息与激励、均衡与政策",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-08",
+      "required": 25,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D05-10",
+          "R5-W-M04-L01-TEACH-01#EXPLAIN",
+          "R5-W-M04-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-10",
+          "R5-W-M04-L01-TEACH-02#EXPLAIN",
+          "R5-W-M04-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-10",
+          "R5-W-M04-L01-TEACH-03#EXPLAIN",
+          "R5-W-M04-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-10",
+          "R5-W-M04-L01-TEACH-04#EXPLAIN",
+          "R5-W-M04-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-12",
+          "R5-W-A02-L02-TEACH-01#EXPLAIN",
+          "R5-W-A02-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-12",
+          "R5-W-A02-L02-TEACH-02#EXPLAIN",
+          "R5-W-A02-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-12",
+          "R5-W-A02-L02-TEACH-03#EXPLAIN",
+          "R5-W-A02-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-12",
+          "R5-W-A02-L02-TEACH-04#EXPLAIN",
+          "R5-W-A02-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-12",
+          "R5-W-A02-L02-TEACH-05#EXPLAIN",
+          "R5-W-A02-L02-TEACH-05#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-13",
+          "R5-W-M01-L07-TEACH-01#EXPLAIN",
+          "R5-W-M01-L07-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-13",
+          "TEACH:W-M01-L07#UNIQUE-RECIPROCAL-OPTIMUM#EXPLAIN",
+          "TEACH:W-M01-L07#UNIQUE-RECIPROCAL-OPTIMUM#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-13",
+          "TEACH:W-M01-L07#UNIQUE-RECIPROCAL-WAGE#EXPLAIN",
+          "TEACH:W-M01-L07#UNIQUE-RECIPROCAL-WAGE#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-13",
+          "TEACH:W-M01-L07#UNIQUE-ROOT-UTILITY-OPTIMUM#EXPLAIN",
+          "TEACH:W-M01-L07#UNIQUE-ROOT-UTILITY-OPTIMUM#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-13",
+          "TEACH:W-M01-L07#UNIQUE-ROOT-UTILITY-WAGE#EXPLAIN",
+          "TEACH:W-M01-L07#UNIQUE-ROOT-UTILITY-WAGE#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-15",
+          "R5-W-A03-L03-TEACH-01#EXPLAIN",
+          "R5-W-A03-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-15",
+          "TEACH:W-A03-L03#UNIQUE-BOUNDARIES#EXPLAIN",
+          "TEACH:W-A03-L03#UNIQUE-BOUNDARIES#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-15",
+          "TEACH:W-A03-L03#UNIQUE-FIXED#EXPLAIN",
+          "TEACH:W-A03-L03#UNIQUE-FIXED#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-15",
+          "TEACH:W-A03-L03#UNIQUE-FLOAT#EXPLAIN",
+          "TEACH:W-A03-L03#UNIQUE-FLOAT#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D05-16",
+          "R5-W-A04-L02-TEACH-01#EXPLAIN",
+          "R5-W-A04-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-16",
+          "R5-W-A04-L02-TEACH-02#EXPLAIN",
+          "R5-W-A04-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-16",
+          "R5-W-A04-L02-TEACH-03#EXPLAIN",
+          "R5-W-A04-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-16",
+          "R5-W-A04-L02-TEACH-04#EXPLAIN",
+          "R5-W-A04-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D05-17",
+          "TOOL:T05.base:open-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T05.base:open-domain#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D05-19",
+          "TOOL:T10.ode#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T10.ode#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D05-22",
+          "TOOL:T02.base:root#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T02.base:root#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ]
+      ],
+      "theme": "数学工具、生产与成本、均衡与政策",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-09",
+      "required": 36,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D06-05",
+          "R5-W-A03-L06-TEACH-01#EXPLAIN",
+          "R5-W-A03-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-05",
+          "R5-W-A03-L06-TEACH-02#EXPLAIN",
+          "R5-W-A03-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-05",
+          "R5-W-A03-L06-TEACH-03#EXPLAIN",
+          "R5-W-A03-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-05",
+          "R5-W-A03-L06-TEACH-04#EXPLAIN",
+          "R5-W-A03-L06-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-07",
+          "R5-W-A03-L07-TEACH-01#EXPLAIN",
+          "R5-W-A03-L07-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-07",
+          "R5-W-A03-L07-TEACH-02#EXPLAIN",
+          "R5-W-A03-L07-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-07",
+          "R5-W-A03-L07-TEACH-03#EXPLAIN",
+          "R5-W-A03-L07-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-07",
+          "R5-W-A03-L07-TEACH-04",
+          "R5-W-A03-L07-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D06-08",
+          "TOOL:T09.history#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T09.history#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D06-09",
+          "R5-W-M01-L06-TEACH-01#EXPLAIN",
+          "R5-W-M01-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-09",
+          "R5-W-M01-L06-TEACH-02#EXPLAIN",
+          "R5-W-M01-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-09",
+          "R5-W-M01-L06-TEACH-03#EXPLAIN",
+          "R5-W-M01-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-09",
+          "R5-W-M01-L06-TEACH-04#EXPLAIN",
+          "R5-W-M01-L06-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-10",
+          "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T07.conditional#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D06-12",
+          "R5-W-A04-L03-TEACH-01#EXPLAIN",
+          "R5-W-A04-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-12",
+          "R5-W-A04-L03-TEACH-02#EXPLAIN",
+          "R5-W-A04-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-12",
+          "TEACH:W-A04-L03#UNIQUE-LONG-RUN#EXPLAIN",
+          "TEACH:W-A04-L03#UNIQUE-LONG-RUN#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D06-12",
+          "TEACH:W-A04-L03#UNIQUE-SACRIFICE#EXPLAIN",
+          "TEACH:W-A04-L03#UNIQUE-SACRIFICE#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D06-13",
+          "R5-EXPENDITURE-CONCAVITY:R1#TEACH",
+          "R5-EXPENDITURE-CONCAVITY:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D06-14",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-14",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-14",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-14",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M02-L02#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-21",
+          "R5-RISK-01#explainAndDemonstrate",
+          "R5-RISK-01#explainAndDemonstrate::teacher-goal"
+        ],
+        [
+          "V2-D06-21",
+          "R5-RISK-02#explainAndDemonstrate",
+          "R5-RISK-02#explainAndDemonstrate::teacher-goal"
+        ],
+        [
+          "V2-D06-21",
+          "R5-RISK-03#explainAndDemonstrate",
+          "R5-RISK-03#explainAndDemonstrate::teacher-goal"
+        ],
+        [
+          "V2-D06-21",
+          "R5-RISK-04-LOG#explainAndDemonstrate",
+          "R5-RISK-04-LOG#explainAndDemonstrate::teacher-goal"
+        ],
+        [
+          "V2-D06-21",
+          "R5-RISK-05-UNIFORM#explainAndDemonstrate",
+          "R5-RISK-05-UNIFORM#explainAndDemonstrate::teacher-goal"
+        ],
+        [
+          "V2-D06-22",
+          "R5-W-A03-L05-TEACH-01#EXPLAIN",
+          "R5-W-A03-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-22",
+          "R5-W-A03-L05-TEACH-02#EXPLAIN",
+          "R5-W-A03-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-22",
+          "R5-W-A03-L05-TEACH-03#EXPLAIN",
+          "R5-W-A03-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D06-22",
+          "R5-W-A03-L05-TEACH-04",
+          "R5-W-A03-L05-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D06-24",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-24",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-24",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D06-24",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M01-L05#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ]
+      ],
+      "theme": "开放经济、消费者选择、风险与跨期决策",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-10",
+      "required": 41,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D07-03",
+          "R5-W-M04-L02-TEACH-01#EXPLAIN",
+          "R5-W-M04-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-03",
+          "R5-W-M04-L02-TEACH-02#EXPLAIN",
+          "R5-W-M04-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-03",
+          "R5-W-M04-L02-TEACH-03#EXPLAIN",
+          "R5-W-M04-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-03",
+          "R5-W-M04-L02-TEACH-04#EXPLAIN",
+          "R5-W-M04-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-04",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-04",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-04",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-04",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-A02-L03#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-06",
+          "R5-W-M03-L04-TEACH-01#EXPLAIN",
+          "R5-W-M03-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-06",
+          "TEACH:W-M03-L04#UNIQUE-ACCIDENT-BOUNDARIES#EXPLAIN",
+          "TEACH:W-M03-L04#UNIQUE-ACCIDENT-BOUNDARIES#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D07-06",
+          "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN",
+          "TEACH:W-M03-L04#UNIQUE-ACCIDENT-INSURANCE#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D07-06",
+          "TEACH:W-M03-L04#UNIQUE-SOCIAL-BOUNDARIES#EXPLAIN",
+          "TEACH:W-M03-L04#UNIQUE-SOCIAL-BOUNDARIES#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D07-06",
+          "TEACH:W-M03-L04#UNIQUE-SOCIAL-INSURANCE#EXPLAIN",
+          "TEACH:W-M03-L04#UNIQUE-SOCIAL-INSURANCE#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D07-07",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-07",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-07",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-07",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M01-L04#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-09",
+          "R5-W-M04-L04-TEACH-01#EXPLAIN",
+          "R5-W-M04-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-09",
+          "R5-W-M04-L04-TEACH-02#EXPLAIN",
+          "R5-W-M04-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-09",
+          "R5-W-M04-L04-TEACH-03#EXPLAIN",
+          "R5-W-M04-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-10",
+          "TOOL:T12.bayes#CURRENT-COMPLETE#GOAL-1-TEACH",
+          "TOOL:T12.bayes#CURRENT-COMPLETE#GOAL-1-TEACH::teacher-tool-goal"
+        ],
+        [
+          "V2-D07-11",
+          "R5-W-A05-L07-TEACH-01",
+          "R5-W-A05-L07-TEACH-01::teacher-goal"
+        ],
+        [
+          "V2-D07-11",
+          "R5-W-A05-L07-TEACH-02",
+          "R5-W-A05-L07-TEACH-02::teacher-goal"
+        ],
+        [
+          "V2-D07-11",
+          "R5-W-A05-L07-TEACH-03",
+          "R5-W-A05-L07-TEACH-03::teacher-goal"
+        ],
+        [
+          "V2-D07-11",
+          "R5-W-A05-L07-TEACH-04",
+          "R5-W-A05-L07-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D07-13",
+          "R5-W-M07-L04-TEACH-01#EXPLAIN",
+          "R5-W-M07-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-13",
+          "R5-W-M07-L04-TEACH-02#EXPLAIN",
+          "R5-W-M07-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-13",
+          "R5-W-M07-L04-TEACH-03#EXPLAIN",
+          "R5-W-M07-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-13",
+          "R5-W-M07-L04-TEACH-04",
+          "R5-W-M07-L04-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D07-19",
+          "R5-W-A02-L06-TEACH-01#EXPLAIN",
+          "R5-W-A02-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-19",
+          "R5-W-A02-L06-TEACH-02#EXPLAIN",
+          "R5-W-A02-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-19",
+          "R5-W-A02-L06-TEACH-03#EXPLAIN",
+          "R5-W-A02-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-19",
+          "R5-W-A02-L06-TEACH-04",
+          "R5-W-A02-L06-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D07-21",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-21",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-2#EXPLAIN",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-21",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D07-21",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-4",
+          "TEACH:W-M07-L01#R5-SAFE-TEACH-4::teacher-goal"
+        ],
+        [
+          "V2-D07-22",
+          "R5-W-A01-L08-TEACH-01#EXPLAIN",
+          "R5-W-A01-L08-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-22",
+          "R5-W-A01-L08-TEACH-02#EXPLAIN",
+          "R5-W-A01-L08-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-22",
+          "R5-W-A01-L08-TEACH-03#EXPLAIN",
+          "R5-W-A01-L08-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D07-22",
+          "R5-W-A01-L08-TEACH-04#EXPLAIN",
+          "R5-W-A01-L08-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ]
+      ],
+      "theme": "信息与激励、生产与成本、均衡与政策",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-11",
+      "required": 25,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D08-05",
+          "R5-W-M03-L05-TEACH-01#EXPLAIN",
+          "R5-W-M03-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-05",
+          "R5-W-M03-L05-TEACH-02#EXPLAIN",
+          "R5-W-M03-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-05",
+          "R5-W-M03-L05-TEACH-03#EXPLAIN",
+          "R5-W-M03-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-05",
+          "R5-W-M03-L05-TEACH-04",
+          "R5-W-M03-L05-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D08-07",
+          "R5-W-A05-L08-TEACH-01#EXPLAIN",
+          "R5-W-A05-L08-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-07",
+          "R5-W-A05-L08-TEACH-02#EXPLAIN",
+          "R5-W-A05-L08-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-07",
+          "R5-W-A05-L08-TEACH-03",
+          "R5-W-A05-L08-TEACH-03::teacher-goal"
+        ],
+        [
+          "V2-D08-07",
+          "R5-W-A05-L08-TEACH-04#EXPLAIN",
+          "R5-W-A05-L08-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-07",
+          "R5-W-A05-L08-TEACH-05",
+          "R5-W-A05-L08-TEACH-05::teacher-goal"
+        ],
+        [
+          "V2-D08-09",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-09",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-2#EXPLAIN",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-09",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-09",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-4#EXPLAIN",
+          "TEACH:W-A04-L04#R5-SAFE-TEACH-4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-10",
+          "TEACH:W-A05-L03#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-A05-L03#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-10",
+          "TEACH:W-A05-L03#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-A05-L03#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-10",
+          "TEACH:W-A05-L03#R5-SAFE-TEACH-4#EXPLAIN",
+          "TEACH:W-A05-L03#R5-SAFE-TEACH-4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-17",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-17",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-17",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-17",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M06-L02#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D08-21",
+          "R5-W-M02-L04-TEACH-01#EXPLAIN",
+          "R5-W-M02-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-21",
+          "R5-W-M02-L04-TEACH-02#EXPLAIN",
+          "R5-W-M02-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-21",
+          "R5-W-M02-L04-TEACH-03#EXPLAIN",
+          "R5-W-M02-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D08-21",
+          "R5-W-M02-L04-TEACH-04",
+          "R5-W-M02-L04-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D08-22",
+          "R5-RISK-RELATIVE:R1#TEACH",
+          "R5-RISK-RELATIVE:R1#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "经济增长、博弈、总供给与波动",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-12",
+      "required": 32,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D09-06",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D09-06",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D09-06",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D09-06",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M05-L01#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D09-07",
+          "R5-W-A03-L04-TEACH-01#EXPLAIN",
+          "R5-W-A03-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-07",
+          "R5-W-A03-L04-TEACH-02#EXPLAIN",
+          "R5-W-A03-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-07",
+          "R5-W-A03-L04-TEACH-03#EXPLAIN",
+          "R5-W-A03-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-07",
+          "R5-W-A03-L04-TEACH-04",
+          "R5-W-A03-L04-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-CAPITAL-USER-COST:R1#TEACH",
+          "R5-CAPITAL-USER-COST:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-CAPITAL-USER-COST:R2#TEACH",
+          "R5-CAPITAL-USER-COST:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-CAPITAL-USER-COST:R3#TEACH",
+          "R5-CAPITAL-USER-COST:R3#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-CONSUMPTION-CONSTRAINT:R1#TEACH",
+          "R5-CONSUMPTION-CONSTRAINT:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-CONSUMPTION-CONSTRAINT:R2#TEACH",
+          "R5-CONSUMPTION-CONSTRAINT:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-W-A01-L02-TEACH-01#EXPLAIN",
+          "R5-W-A01-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-W-A01-L02-TEACH-02#EXPLAIN",
+          "R5-W-A01-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-W-A01-L02-TEACH-03#EXPLAIN",
+          "R5-W-A01-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-W-A01-L02-TEACH-04#EXPLAIN",
+          "R5-W-A01-L02-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-09",
+          "R5-W-A01-L02-TEACH-05#EXPLAIN",
+          "R5-W-A01-L02-TEACH-05#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-11",
+          "R5-CYCLE-EVIDENCE:R1#TEACH",
+          "R5-CYCLE-EVIDENCE:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-11",
+          "R5-W-A04-L06-TEACH-01#EXPLAIN",
+          "R5-W-A04-L06-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-11",
+          "R5-W-A04-L06-TEACH-02#EXPLAIN",
+          "R5-W-A04-L06-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-11",
+          "R5-W-A04-L06-TEACH-03#EXPLAIN",
+          "R5-W-A04-L06-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-11",
+          "R5-W-A04-L06-TEACH-04",
+          "R5-W-A04-L06-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-DAD-IMPULSES:R1#TEACH",
+          "R5-DAD-IMPULSES:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-DAD-IMPULSES:R2#TEACH",
+          "R5-DAD-IMPULSES:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-DAD-IMPULSES:R3#TEACH",
+          "R5-DAD-IMPULSES:R3#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-W-A04-L05-TEACH-01#EXPLAIN",
+          "R5-W-A04-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-W-A04-L05-TEACH-02#EXPLAIN",
+          "R5-W-A04-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-W-A04-L05-TEACH-03#EXPLAIN",
+          "R5-W-A04-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-13",
+          "R5-W-A04-L05-TEACH-04#EXPLAIN",
+          "R5-W-A04-L05-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D09-15",
+          "R5-MARKET-AGGREGATION:R1#TEACH",
+          "R5-MARKET-AGGREGATION:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D09-16",
+          "R5-PUBLIC-CLASSIFICATION:R1#TEACH",
+          "R5-PUBLIC-CLASSIFICATION:R1#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "总供给与波动、宏观核算与货币、市场结构",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-13",
+      "required": 21,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D10-03",
+          "R5-W-M05-L02-TEACH-01#EXPLAIN",
+          "R5-W-M05-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-03",
+          "R5-W-M05-L02-TEACH-02#EXPLAIN",
+          "R5-W-M05-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-03",
+          "R5-W-M05-L02-TEACH-03#EXPLAIN",
+          "R5-W-M05-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-03",
+          "R5-W-M05-L02-TEACH-04",
+          "R5-W-M05-L02-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D10-13",
+          "R5-W-M06-L03-TEACH-01#EXPLAIN",
+          "R5-W-M06-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-13",
+          "R5-W-M06-L03-TEACH-02#EXPLAIN",
+          "R5-W-M06-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-13",
+          "R5-W-M06-L03-TEACH-03#EXPLAIN",
+          "R5-W-M06-L03-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-13",
+          "R5-W-M06-L03-TEACH-04",
+          "R5-W-M06-L03-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D10-15",
+          "R5-W-M06-L04-TEACH-01#EXPLAIN",
+          "R5-W-M06-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-15",
+          "R5-W-M06-L04-TEACH-02#EXPLAIN",
+          "R5-W-M06-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-15",
+          "R5-W-M06-L04-TEACH-03#EXPLAIN",
+          "R5-W-M06-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-15",
+          "W-M06-L04-S04-R1#EXPLAIN",
+          "W-M06-L04-S04-R1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D10-15",
+          "W-M06-L04-S04-R2#EXPLAIN",
+          "W-M06-L04-S04-R2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D10-15",
+          "W-M06-L04-S04-R3#EXPLAIN",
+          "W-M06-L04-S04-R3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D10-15",
+          "W-M06-L04-S04-R4#EXPLAIN",
+          "W-M06-L04-S04-R4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D10-15",
+          "W-M06-L04-S04-R5#EXPLAIN",
+          "W-M06-L04-S04-R5#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D10-15",
+          "W-M06-L04-S04-R6#EXPLAIN",
+          "W-M06-L04-S04-R6#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D10-21",
+          "R5-W-A03-L01-TEACH-01#EXPLAIN",
+          "R5-W-A03-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-21",
+          "R5-W-A03-L01-TEACH-02#EXPLAIN",
+          "R5-W-A03-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-21",
+          "R5-W-A03-L01-TEACH-03#EXPLAIN",
+          "R5-W-A03-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D10-21",
+          "R5-W-A03-L01-TEACH-04#EXPLAIN",
+          "R5-W-A03-L01-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ]
+      ],
+      "theme": "博弈、市场结构、开放经济",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-14",
+      "required": 38,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D11-03",
+          "R5-W-M07-L02-TEACH-01#EXPLAIN",
+          "R5-W-M07-L02-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-03",
+          "R5-W-M07-L02-TEACH-02#EXPLAIN",
+          "R5-W-M07-L02-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-03",
+          "R5-W-M07-L02-TEACH-03#EXPLAIN",
+          "R5-W-M07-L02-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-03",
+          "TEACH:W-M07-L02#UNIQUE-ORIGINAL-MENU#EXPLAIN",
+          "TEACH:W-M07-L02#UNIQUE-ORIGINAL-MENU#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D11-05",
+          "R5-W-M05-L05-TEACH-01#EXPLAIN",
+          "R5-W-M05-L05-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-05",
+          "R5-W-M05-L05-TEACH-02#EXPLAIN",
+          "R5-W-M05-L05-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-05",
+          "R5-W-M05-L05-TEACH-03#EXPLAIN",
+          "R5-W-M05-L05-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-05",
+          "R5-W-M05-L05-TEACH-04#EXPLAIN",
+          "R5-W-M05-L05-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-06",
+          "R5-W-M04-L03-TEACH-01#EXPLAIN",
+          "R5-W-M04-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-06",
+          "R5-W-M04-L03-TEACH-02#EXPLAIN",
+          "R5-W-M04-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-06",
+          "R5-W-M04-L03-TEACH-04#EXPLAIN",
+          "R5-W-M04-L03-TEACH-04#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-06",
+          "TEACH:W-M04-L03#UNIQUE-ORIGINAL-TECHNOLOGY#EXPLAIN",
+          "TEACH:W-M04-L03#UNIQUE-ORIGINAL-TECHNOLOGY#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D11-08",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-08",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-08",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-08",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M05-L03#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-09",
+          "TEACH:W-A05-L06#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-A05-L06#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-09",
+          "TEACH:W-A05-L06#R5-SAFE-TEACH-2#EXPLAIN",
+          "TEACH:W-A05-L06#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-09",
+          "TEACH:W-A05-L06#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-A05-L06#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-11",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G1#EXPLAIN",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-11",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G2#EXPLAIN",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-11",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G3#EXPLAIN",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-11",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G4#EXPLAIN",
+          "TEACH:W-M03-L06#CURRENT-COMPLETE#G4#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D11-12",
+          "R5-W-M08-L04-TEACH-01#EXPLAIN",
+          "R5-W-M08-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-12",
+          "R5-W-M08-L04-TEACH-02#EXPLAIN",
+          "R5-W-M08-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-12",
+          "R5-W-M08-L04-TEACH-03#EXPLAIN",
+          "R5-W-M08-L04-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-12",
+          "R5-W-M08-L04-TEACH-04",
+          "R5-W-M08-L04-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D11-14",
+          "R5-W-M05-L04-TEACH-01#EXPLAIN",
+          "R5-W-M05-L04-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-14",
+          "R5-W-M05-L04-TEACH-02#EXPLAIN",
+          "R5-W-M05-L04-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-14",
+          "R5-W-M05-L04-TEACH-03",
+          "R5-W-M05-L04-TEACH-03::teacher-goal"
+        ],
+        [
+          "V2-D11-15",
+          "R5-W-M08-L01-TEACH-01#EXPLAIN",
+          "R5-W-M08-L01-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-15",
+          "R5-W-M08-L01-TEACH-02#EXPLAIN",
+          "R5-W-M08-L01-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-15",
+          "R5-W-M08-L01-TEACH-03#EXPLAIN",
+          "R5-W-M08-L01-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-15",
+          "R5-W-M08-L01-TEACH-04",
+          "R5-W-M08-L01-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D11-19",
+          "R5-W-A01-L03-TEACH-01#EXPLAIN",
+          "R5-W-A01-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-19",
+          "R5-W-A01-L03-TEACH-02#EXPLAIN",
+          "R5-W-A01-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-19",
+          "R5-W-A01-L03-TEACH-03#EXPLAIN",
+          "R5-W-A01-L03-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D11-19",
+          "R5-W-A01-L03-TEACH-04",
+          "R5-W-A01-L03-TEACH-04::teacher-goal"
+        ]
+      ],
+      "theme": "市场结构、公共经济、信息与激励",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-15",
+      "required": 29,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D12-03",
+          "R5-W-M08-L03-TEACH-01#EXPLAIN",
+          "R5-W-M08-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D12-03",
+          "R5-W-M08-L03-TEACH-02#EXPLAIN",
+          "R5-W-M08-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D12-03",
+          "R5-W-M08-L03-TEACH-03#EXPLAIN",
+          "R5-W-M08-L03-TEACH-03#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D12-03",
+          "R5-W-M08-L03-TEACH-04",
+          "R5-W-M08-L03-TEACH-04::teacher-goal"
+        ],
+        [
+          "V2-D12-05",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-1#EXPLAIN",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-1#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D12-05",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-2#EXPLAIN",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-2#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D12-05",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-3#EXPLAIN",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-3#EXPLAIN::teacher-goal"
+        ],
+        [
+          "V2-D12-05",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-4",
+          "TEACH:W-M08-L02#R5-SAFE-TEACH-4::teacher-goal"
+        ],
+        [
+          "V2-D12-11",
+          "R5-W-M03-L03-TEACH-01#EXPLAIN",
+          "R5-W-M03-L03-TEACH-01#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D12-11",
+          "R5-W-M03-L03-TEACH-02#EXPLAIN",
+          "R5-W-M03-L03-TEACH-02#EXPLAIN::teacher-guided-goal"
+        ],
+        [
+          "V2-D12-11",
+          "TEACH:W-M03-L03#UNIQUE-DOMAIN#EXPLAIN",
+          "TEACH:W-M03-L03#UNIQUE-DOMAIN#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D12-11",
+          "TEACH:W-M03-L03#UNIQUE-GENERAL#EXPLAIN",
+          "TEACH:W-M03-L03#UNIQUE-GENERAL#EXPLAIN::teacher"
+        ],
+        [
+          "V2-D12-12",
+          "R5-DEBT-ACCOUNTING:R1#TEACH",
+          "R5-DEBT-ACCOUNTING:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-13",
+          "BRIDGE:GAP-DEBT-18-R4R5#TEACH",
+          "BRIDGE:GAP-DEBT-18-R4R5#TEACH::teacherRounds:0"
+        ],
+        [
+          "V2-D12-13",
+          "BRIDGE:GAP-DEBT-18-R4R5#TEACH",
+          "BRIDGE:GAP-DEBT-18-R4R5#TEACH::teacherRounds:1"
+        ],
+        [
+          "V2-D12-15",
+          "BRIDGE:FIN-SYSTEM-2#TEACH",
+          "BRIDGE:FIN-SYSTEM-2#TEACH::teacherRounds:0"
+        ],
+        [
+          "V2-D12-15",
+          "BRIDGE:FIN-SYSTEM-2#TEACH",
+          "BRIDGE:FIN-SYSTEM-2#TEACH::teacherRounds:1"
+        ],
+        [
+          "V2-D12-15",
+          "BRIDGE:FIN-SYSTEM-2#TEACH",
+          "BRIDGE:FIN-SYSTEM-2#TEACH::teacherRounds:2"
+        ],
+        [
+          "V2-D12-17",
+          "R5-MAC-CORE-03:R1#TEACH",
+          "R5-MAC-CORE-03:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-17",
+          "R5-MAC-CORE-03:R2#TEACH",
+          "R5-MAC-CORE-03:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-18",
+          "R5-MIC-NGOODS:A1#TEACH",
+          "R5-MIC-NGOODS:A1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-18",
+          "R5-MIC-NGOODS:A2#TEACH",
+          "R5-MIC-NGOODS:A2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-18",
+          "R5-MIC-NGOODS:B#TEACH",
+          "R5-MIC-NGOODS:B#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-18",
+          "R5-MIC-NGOODS:C#TEACH",
+          "R5-MIC-NGOODS:C#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-20",
+          "R5-MAC-CORE-06:R1#TEACH",
+          "R5-MAC-CORE-06:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-20",
+          "R5-MAC-CORE-06:R2#TEACH",
+          "R5-MAC-CORE-06:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-20",
+          "R5-MAC-CORE-06:R3#TEACH",
+          "R5-MAC-CORE-06:R3#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D12-23",
+          "BRIDGE:GAP-COMPOSITE-N6Q3#TEACH",
+          "BRIDGE:GAP-COMPOSITE-N6Q3#TEACH::teacherRounds:0"
+        ],
+        [
+          "V2-D12-23",
+          "BRIDGE:GAP-COMPOSITE-N6Q3#TEACH",
+          "BRIDGE:GAP-COMPOSITE-N6Q3#TEACH::teacherRounds:1"
+        ]
+      ],
+      "theme": "公共经济、风险与跨期决策",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-16",
+      "required": 24,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D13-05",
+          "BRIDGE:FIN-SYSTEM-1#TEACH",
+          "BRIDGE:FIN-SYSTEM-1#TEACH::teacherRounds:0"
+        ],
+        [
+          "V2-D13-05",
+          "BRIDGE:FIN-SYSTEM-1#TEACH",
+          "BRIDGE:FIN-SYSTEM-1#TEACH::teacherRounds:1"
+        ],
+        [
+          "V2-D13-06",
+          "R5-MACRO-CLOSURES:R1#TEACH",
+          "R5-MACRO-CLOSURES:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-10",
+          "BRIDGE:GAP-GROWTH-M10Q2#TEACH",
+          "BRIDGE:GAP-GROWTH-M10Q2#TEACH::teacherRounds:0"
+        ],
+        [
+          "V2-D13-10",
+          "BRIDGE:GAP-GROWTH-M10Q2#TEACH",
+          "BRIDGE:GAP-GROWTH-M10Q2#TEACH::teacherRounds:1"
+        ],
+        [
+          "V2-D13-11",
+          "R5-INFORMATION-TIMING:R1#TEACH",
+          "R5-INFORMATION-TIMING:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-14",
+          "R5-OPEN-LONG-RUN:R1#TEACH",
+          "R5-OPEN-LONG-RUN:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-14",
+          "R5-OPEN-LONG-RUN:R2#TEACH",
+          "R5-OPEN-LONG-RUN:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-15",
+          "R5-MONEY-WELFARE:R1#TEACH",
+          "R5-MONEY-WELFARE:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-16",
+          "R5-MAC-CORE-10:R1#TEACH",
+          "R5-MAC-CORE-10:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-16",
+          "R5-MAC-CORE-10:R2#TEACH",
+          "R5-MAC-CORE-10:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-17",
+          "R5-POLICY-LAGS:R1#TEACH",
+          "R5-POLICY-LAGS:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-22",
+          "R5-DEPOSIT-INSURANCE:R1#TEACH",
+          "R5-DEPOSIT-INSURANCE:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-24",
+          "R5-LAB-R1#TEACH",
+          "R5-LAB-R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-24",
+          "R5-LAB-R2#TEACH",
+          "R5-LAB-R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-24",
+          "R5-LAB-R3#TEACH",
+          "R5-LAB-R3#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-25",
+          "R5-AUC-R1#TEACH",
+          "R5-AUC-R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-25",
+          "R5-AUC-R2#TEACH",
+          "R5-AUC-R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-26",
+          "R5-COURNOT-BOUNDARY:R1#TEACH",
+          "R5-COURNOT-BOUNDARY:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-28",
+          "R5-LUMP-SUM-OPPORTUNITY:R1#TEACH",
+          "R5-LUMP-SUM-OPPORTUNITY:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-29",
+          "R5-FINITE-MIX:R1#TEACH",
+          "R5-FINITE-MIX:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-31",
+          "R5-MAC-CORE-04:R1#TEACH",
+          "R5-MAC-CORE-04:R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-31",
+          "R5-MAC-CORE-04:R2#TEACH",
+          "R5-MAC-CORE-04:R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D13-33",
+          "R5-AGGREGATE-INCOME:R1#TEACH",
+          "R5-AGGREGATE-INCOME:R1#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "原题核答与条件复验",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    },
+    {
+      "date": "2026-12-17",
+      "required": 5,
+      "ready": 0,
+      "seals": [],
+      "pending": [
+        [
+          "V2-D14-18",
+          "R5-GE-R1#TEACH",
+          "R5-GE-R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D14-18",
+          "R5-GE-R2#TEACH",
+          "R5-GE-R2#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D14-18",
+          "R5-GE-R3#TEACH",
+          "R5-GE-R3#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D14-19",
+          "R5-REG-R1#TEACH",
+          "R5-REG-R1#TEACH::teacher-necessary-goal"
+        ],
+        [
+          "V2-D14-19",
+          "R5-REG-R2#TEACH",
+          "R5-REG-R2#TEACH::teacher-necessary-goal"
+        ]
+      ],
+      "theme": "2019年整卷独立作答与核分",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": [
+        [
+          2019,
+          180
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "required": 0,
+      "ready": 0,
+      "seals": [],
+      "pending": [],
+      "theme": "2023年整卷独立作答与核分",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": [
+        [
+          2023,
+          180
+        ]
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "required": 0,
+      "ready": 0,
+      "seals": [],
+      "pending": [],
+      "theme": "按两卷实际表现作针对性强化与考场收束",
+      "effectiveMinutes": 480,
+      "specStagesVerified": null,
+      "approved": false,
+      "mocks": []
+    }
+  ],
+  "day1Last21": [
+    {
+      "block": "V2-D01-18",
+      "stage": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "elapsed": 271.2,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "review",
+        "adversary",
+        "quantitative",
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-22416ac751e2.json",
+      "sha256": "22416ac751e26804f1cd14c0229a1a67af25639923201dab7dd746cebfbbc5af"
+    },
+    {
+      "block": "V2-D01-14",
+      "stage": "FULL:W-A01-L09#A0-GUIDE#EXPLAIN",
+      "elapsed": 218.2,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [],
+      "executionError": "ValueError",
+      "report": "生产备课/首日后半实际备审-22e9872a9d91.json",
+      "sha256": "22e9872a9d914b679609dbdb4e792274cfad0e9a930d0660fead8b80898b5c31"
+    },
+    {
+      "block": "V2-D01-14",
+      "stage": "FULL:W-A01-L09#A0-PRICE#EXPLAIN",
+      "elapsed": 199.6,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-466b52e54d92.json",
+      "sha256": "466b52e54d9228c15a4caff5b11de4bb3ce076c614535ada7a5e8af467b4d8be"
+    },
+    {
+      "block": "V2-D01-21",
+      "stage": "TOOL:T07.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 220.7,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "quantitative"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-4e00163999ea.json",
+      "sha256": "4e00163999ea8872f4d027fa63c92346ba2228d87de47c51d8c30c45ec1871de"
+    },
+    {
+      "block": "V2-D01-28",
+      "stage": "TOOL:T07.continuous#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 207.4,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "review",
+        "adversary",
+        "quantitative",
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-604fba82b4aa.json",
+      "sha256": "604fba82b4aab14a0ac1ddce3b9499c619704b6235c98c8e0b9022e8b63795f8"
+    },
+    {
+      "block": "V2-D01-23",
+      "stage": "TOOL:T05.base:closed-candidates#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 187.8,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "review",
+        "adversary",
+        "learner",
+        "quantitative",
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-764135bdb6fd.json",
+      "sha256": "764135bdb6fd7c5f0e0572f03a930871db6b401dfd5c8da2794004c3088e326e"
+    },
+    {
+      "block": "V2-D01-12",
+      "stage": "TEACH:W-A01-L09#A0-T1#EXPLAIN",
+      "elapsed": 188.1,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-86acecf829ef.json",
+      "sha256": "86acecf829eff5397eb9bb401c3cfe5dac5e5b71aee6c4ec4b6caa73ac8f7108"
+    },
+    {
+      "block": "V2-D01-15",
+      "stage": "TOOL:T08.base:log-domain#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 216.8,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-89ee9b575f67.json",
+      "sha256": "89ee9b575f672ad31a48ba6e2b4d5291324e5fd2bda2f0ca735794ba21b41f02"
+    },
+    {
+      "block": "V2-D01-09",
+      "stage": "TOOL:T02.base:parameter#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 188.6,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "adversary"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-8aff9ab75cb3.json",
+      "sha256": "8aff9ab75cb31b84b960ef9ad5885dfc62d9d280733f3794ff059855f9bd0d03"
+    },
+    {
+      "block": "V2-D01-14",
+      "stage": "FULL:W-A01-L09#A0-T4#EXPLAIN",
+      "elapsed": 211.0,
+      "attempts": 2,
+      "seal": "186c04df2d2a7a27c69efe7731e8e7b0cf6a0eea999736408cbe214c846aa1e2",
+      "reasonRoles": [],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-94f20abd54f8.json",
+      "sha256": "94f20abd54f8bd91ab958aa4e8c2df53ccb164cb0f7eeb36957cd0abae77e5db"
+    },
+    {
+      "block": "V2-D01-11",
+      "stage": "R5-ECONOMIC-COST:R1#TEACH",
+      "elapsed": 207.3,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "review",
+        "adversary"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-a37fa4a8d04f.json",
+      "sha256": "a37fa4a8d04fac8ccf2a790faa6bee5f97dbdf63acbfa9f4397c30a4cd2d5ab0"
+    },
+    {
+      "block": "V2-D01-29",
+      "stage": "R5-GAME-DOMINANCE:R1#TEACH",
+      "elapsed": 189.9,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-aa02a4bb3517.json",
+      "sha256": "aa02a4bb35171ab4137bdd7180f802686bca4d988030ba7157beab9d850f3298"
+    },
+    {
+      "block": "V2-D01-18",
+      "stage": "TOOL:T04.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 246.6,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "adversary"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-ae647e96f79e.json",
+      "sha256": "ae647e96f79e8f80b5b98e4966d01614ba333c0d32f389fd41f3e95874191b28"
+    },
+    {
+      "block": "V2-D01-24",
+      "stage": "TOOL:T08.growth#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 194.3,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-c751e0c2b874.json",
+      "sha256": "c751e0c2b8745e661529fb1edb027c7254f5f327ac852d5410f87f21f22e4c1a"
+    },
+    {
+      "block": "V2-D01-17",
+      "stage": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-2-TEACH",
+      "elapsed": 244.3,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "review",
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-cbc49055b927.json",
+      "sha256": "cbc49055b9271c30cca3956fa3f3760395ed28f6d96d566c8cb05af0011d5ca4"
+    },
+    {
+      "block": "V2-D01-27",
+      "stage": "TOOL:T11.base#EXPLAIN",
+      "elapsed": 108.3,
+      "attempts": 1,
+      "seal": "6f2c127ea94bbf34c14499c5ccee06163e65aa2727ea408fa59bfc1a8f232d18",
+      "reasonRoles": [],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-d716604a3fae.json",
+      "sha256": "d716604a3fae91167045ebc62086d0fe17f982498358442cc3de1b7ae7e43d46"
+    },
+    {
+      "block": "V2-D01-22",
+      "stage": "TOOL:T03.logexp#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 237.9,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [],
+      "executionError": "ValueError",
+      "report": "生产备课/首日后半实际备审-db9a7ff9dc30.json",
+      "sha256": "db9a7ff9dc30401e5605cdd7032f79b6d5f10958c9f824e977dac5845ccf42ca"
+    },
+    {
+      "block": "V2-D01-17",
+      "stage": "TOOL:T03.base:rate-power-chain-second#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 208.8,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "review",
+        "adversary"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-df51c5acffe9.json",
+      "sha256": "df51c5acffe903b1ad6ede0c556e0aff76b4ecdfca04a059f2eaa047ee6fe151"
+    },
+    {
+      "block": "V2-D01-25",
+      "stage": "TOOL:T12.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 209.1,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-ed7691850e8a.json",
+      "sha256": "ed7691850e8ab6cdf7d2fd7a4996e6c85c7285822ea30cbee5be4b2e440a1fc5"
+    },
+    {
+      "block": "V2-D01-10",
+      "stage": "TOOL:T08.scaling#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 214.6,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "coverage"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-efaeaa80f7d4.json",
+      "sha256": "efaeaa80f7d4ee56720bf8cc7debdcd6f68095bbede2687480b030704584e80d"
+    },
+    {
+      "block": "V2-D01-20",
+      "stage": "TOOL:T06.base#CURRENT-COMPLETE#GOAL-1-TEACH",
+      "elapsed": 256.4,
+      "attempts": 2,
+      "seal": null,
+      "reasonRoles": [
+        "quantitative"
+      ],
+      "executionError": null,
+      "report": "生产备课/首日后半实际备审-ffa272e1ee8a.json",
+      "sha256": "ffa272e1ee8ad83fc86a4326b8fcee8bc411a206e7122f5812c273c878fa0c09"
+    }
+  ]
+}

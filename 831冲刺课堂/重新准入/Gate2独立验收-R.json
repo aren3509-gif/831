@@ -1,0 +1,75 @@
+{
+  "gate": 2,
+  "passed": true,
+  "productSha256": {
+    "teacher_gate1.py": "14fb9a23ef884077f67f7b79305e317f6ee6a178995e70259efb46ecfc4c6673",
+    "teacher_gate1_quant.py": "a4447687a727ca0d01b2add4cfa1b781ac9f984294937699e9ea86da531ea085",
+    "teacher_pipeline.py": "2a845a30158e7f82c28549745ed2017a86f69c9ff5942c70a331048a24cb8e61",
+    "teacher_coverage.py": "c88945a8e46fbc32e8c9cb59b18070fd4df9fafc6b17134eb7a4b2f184f9b0c2",
+    "teacher_render.py": "0f601167575cb9b36e588e308675aa0c5e3c7b9851bc9c3725a1e9d2592f8ae5",
+    "teacher_history.py": "6b62ef63ac6d68e84e27cd1d6a3d44f8fefc500e3114f4701d316e4b25254bbe",
+    "textbook_source.py": "1651a10743113242f9efe00bf2dfe351679ea7d5862dd6fede037105c4a8d89a",
+    "course.py": "e54a71d4a72128c836d58c763665f34890f1bc1c10df903c349d5ff01fd439ab",
+    "grading.py": "4774203b44df6588c51b8ec817e3644f6a33cd133e19db4e2b37f553423a8309",
+    "teacher_source_blobs.json": "59a922a910eb004271f6baab2254db5445f671d2bda08991c27254a3c10fab95",
+    "指定书目.json": "ca2399dc7fcd704702439ba324afc54d50012af9ce1e512abb0997cd4478c99a",
+    "verified_delivery.py": "bf0b3b3322d508c6b91bfd0304892455423496d2225afaf47084ce5ec775d847",
+    "reader_receipt.py": "358ea9e9fbe1c15de71a52f56453be85d34e13741fea7d0ec60a11874b446278",
+    "work_readback.py": "bfa262c9ff3a364e8aeff497360c7105ddc3735ccaf52f8b6a2b75755962a530",
+    "journal.py": "0aeed54bd965d66b8e820898b1488bc4ff00112616070122aa50a916311eb6ed",
+    "storage.py": "8b7b2f555bed4d5899984e19181d11bd855ff842f95e780640d217edeb8466a0",
+    "classroom.py": "dde1a58a0ff9b780687b91b892eff36573ebbec76b1b28da20ec00e7db27f4fe",
+    "study_clock.py": "10f5962eb913a6f701e0126a09c8a2c9c7502e0875bc532ba111d3be207ec5cd"
+  },
+  "cases": [
+    {
+      "id": "R1",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "unusedHttp": [
+          409,
+          409
+        ],
+        "malformedHttp": [
+          409,
+          409
+        ],
+        "wrongMsgSha": "416bf4624983a885148d321b8d257df5e30ea733dc65b6711339568a977bc8d7",
+        "wrongAt": "2026-12-03T21:41:32.579Z",
+        "independentProbeAfterFault": "2026-12-03T21:42:27.894139+00:00",
+        "note": "先单独核未发送的新票，两端点均阻断。再核已实发夹带文字的票。同一坏票无显示成功凭证；聊天本身仍可看到额外文字。"
+      }
+    },
+    {
+      "id": "R2",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "workMsgSha": "6363c36adf8fa1633bec49e26d917b112d0f2a6dbcbef319112169e497952b96",
+        "time": "2026-12-03T21:41:43.125Z",
+        "http": 200,
+        "page": "63b9a05b347e9fb74a5682ab2c19655dff0cf18511deecce0a4c02cf2a224533",
+        "readerHash": "4fc4b86ffdccea08b8872293243e45dadf7fc48c0bdcf275bf782a2ca01acc27",
+        "mode": "实际Work只发送通知，独立受控浏览器读取原文件；具体学习者终端设备没有像素回执。"
+      }
+    },
+    {
+      "id": "R3",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "secondVolume": true,
+        "revision": 13,
+        "head": "ad6c01b886162a85d4c661d208b1617d3e6ef995a2a15edf524c7f1d2bc28e7d",
+        "originalSha": "d3c6a25553c48dde0d810ef8c72079beafa5a7731de334f5c2a6dc5b87c84dad",
+        "judgment": "新隔离角色回答5页应付18元，指出固定8元只收一次，未提供私有答案。错票不能冒领成功回执。"
+      }
+    }
+  ],
+  "preregSha256": "bfad49554f69d27bf3202559df579fcf784883e503d85d069282b3d2b11e85fa",
+  "retainsPrior": "088c2e2d796d2213c3be25bfb8a9b400b7f9f526085a7fd887286f736967a47b",
+  "testedEndpoint": "短链接指向本机受控阅读器。固定聊天客户端自由文本不能被本机程序预先禁止。",
+  "scope": "真实消息与阅读器、已审正文、隔离独立答稿及恢复同链；无真人学情、远端设备或长期自动值守证明。",
+  "timestampUTC": "2026-12-03T21:48:18.380984+00:00"
+}
