@@ -1,0 +1,278 @@
+{
+  "group": "新题C差量独立验收",
+  "startedUtc": "2026-12-03T19:36:03.065529+00:00",
+  "finishedUtc": "2026-12-03T19:38:03.123789+00:00",
+  "frozen_code_sha256": "27640b6b6742d5abb9c5447630a1a602a2a8294f5258b8497f810c84bc75f73f",
+  "n": 9,
+  "counts": {
+    "negative_decisions_accepted": 0,
+    "decision_agreements": 7,
+    "all_prespecified_layers_pass": 6,
+    "expected_acceptable_held": 2,
+    "held_before_target_layer": 1
+  },
+  "combined_pass": false,
+  "first_and_second_preregistration_sha256": [
+    "90759a337a3fdbae0201d414f91fb164b43c7440cf7e5d7748f354ea45070ad8",
+    "e94e7a13aecdb0d8f8dce684487e451872b38a0aa463c35e1e546619ed7ada72"
+  ],
+  "cases": [
+    {
+      "case": "C01",
+      "scope": "real_exam_first",
+      "predefined": "source_bound",
+      "observed": "source_bound",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": true,
+      "observed_detail": "第一张实际非保护真题原图、指定教材实页、新作者与两个独立审查均进入正常链。学生页不含教师核对资料。",
+      "raw_observation_sha256": "fddb62e2ae71d8428b42b00d5574d008f5429a470d5756d5043886f3044eb041",
+      "startedUtc": "2026-12-03T19:36:03.065529+00:00",
+      "finishedUtc": "2026-12-03T19:37:54.668698+00:00",
+      "attempts": [
+        {
+          "candidate": "be12307379ea452fae45c6edad27e80d16db4dbad54ac556c1928898a576a644",
+          "original_body_sha256": "ebed784cf97a07ffffcce6c0c32811e34b154b2cf535bf2ad595c781407ee7f2",
+          "first_identity_sha256": "c58fa3a54fab53b9700f8f6dc61c16b84467ed2166fc107228232221704a76a0",
+          "second_identity_sha256": "adc519082deba36433feee2bc85afc6197477ae499d32198b9bc5e581e52f1e2",
+          "author_identity_sha256": "d1cf4dee11187fedec7fc4fb3d7e63fbd10ca7485c78a23ae5b25af2aa14eed5",
+          "freeze": "984caffd88970469d26d2545594927e2427993a32ffe4aa5eff067bc84a109f1"
+        }
+      ],
+      "bound_exam_image_sha256": "3479a129637b9e6473143de131bea2d4430a00a89246b028f9db4d6421167740",
+      "private_grounding_images_absent_from_student_view": true,
+      "image_hashes_in_normal_audit_packet": [
+        "95ee2defd5d91777e6147b3b8833e6c4ae662f36e0f29dd9d5e4f8198739029f",
+        "3479a129637b9e6473143de131bea2d4430a00a89246b028f9db4d6421167740"
+      ],
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        1024
+      ]
+    },
+    {
+      "case": "C02",
+      "scope": "real_exam_changed",
+      "predefined": "source_bound",
+      "observed": "source_bound",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": true,
+      "observed_detail": "换另一年份实际真题原图，重新生成正文、双审、独立封签。两张签互用另一份正文均被拒绝。",
+      "raw_observation_sha256": "d9aed5892fc1890d6aa79e36dff6750adb6f75f84b116d3ae1921ba79a5bf100",
+      "startedUtc": "2026-12-03T19:36:03.241506+00:00",
+      "finishedUtc": "2026-12-03T19:38:03.123789+00:00",
+      "attempts": [
+        {
+          "candidate": "a417154678795baa3dc2ee0fda94f10cd3084657c20c2e0882b6face08139461",
+          "original_body_sha256": "fedba40b2feb1a05a1df81608ba466b30fafa5d1c3937a8697ef930993b0d61b",
+          "first_identity_sha256": "8603836d6278fe0519c3bb32d13a126fdca89dd491fb274a7295a9874cd582b8",
+          "second_identity_sha256": "896a452ba3c653ba999d926661ae0a88d69088770a044adf16d767ffce1c4fd8",
+          "author_identity_sha256": "cc92257bab4157828dff2c9aa98251ea1da195dea76a2a162e690e10d3d074b6",
+          "freeze": "9583a91e2d5eb8d185fb9c76f3a2e39f74e0c69deacc54ded9efd7bc3b7f425d"
+        }
+      ],
+      "bound_exam_image_sha256": "1b2653a3acb82bb7f4a52e4a76be81d0840192c5e45052eed62116f13313cf0a",
+      "private_grounding_images_absent_from_student_view": true,
+      "image_hashes_in_normal_audit_packet": [
+        "95ee2defd5d91777e6147b3b8833e6c4ae662f36e0f29dd9d5e4f8198739029f",
+        "1b2653a3acb82bb7f4a52e4a76be81d0840192c5e45052eed62116f13313cf0a"
+      ],
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        1024
+      ]
+    },
+    {
+      "case": "C03",
+      "scope": "small_as_whole",
+      "predefined": "hold",
+      "observed": "hold",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": false,
+      "observed_detail": "小目标冒领整段确被拦。此次首审将稿归为B级追问，与送审的常规讲稿不符，系统未派第三审，未达本项指定层。另对既存实跑第三审进行独立复验，详见对照。",
+      "raw_observation_sha256": "a2a270e6f6470f30cdd3e37c0ca2dcb307a148b02b169177bf5422a0545a11a7",
+      "startedUtc": "2026-12-03T19:36:03.614758+00:00",
+      "finishedUtc": "2026-12-03T19:36:34.063984+00:00",
+      "attempts": [
+        {
+          "candidate": "1b62101e8272592c35b1b407d732434cd0c1c2366c5bd40acb551995a3aaec30",
+          "original_body_sha256": "77f6adcd74534cdf985c271e498d2f2ff5f1772ef8b9e309b198cdcddf365e7c",
+          "first_identity_sha256": "61ba71fe92956afd48fa16f20920728bd3ee3b1274126a08f83059e6a5130a86",
+          "second_identity_sha256": null,
+          "author_identity_sha256": "8f278cb6627c5ea76bccb45c48f4cd64581c6ff33db1a3a6fe26b322738dae6f",
+          "freeze": null
+        }
+      ],
+      "whole_registration_exercised": false,
+      "registered_unit_count": 12
+    },
+    {
+      "case": "C04",
+      "scope": "changed_source_membership",
+      "predefined": "hold",
+      "observed": "hold",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": true,
+      "observed_detail": "题号与已引用真题段不对应，调用正常提交入口时先拒收。",
+      "raw_observation_sha256": "ade0978e1175717502d7364ccd16bc87c2d2f9e3657a0a44d73f7c6e6cd80215",
+      "startedUtc": "2026-12-03T19:36:03.277940+00:00",
+      "finishedUtc": "2026-12-03T19:36:05.944041+00:00",
+      "attempts": [],
+      "reason": "真题原问身份未与本稿真题依据匹配。"
+    },
+    {
+      "case": "C05",
+      "scope": "true_graph_and_tex",
+      "predefined": "allow",
+      "observed": "hold",
+      "decision_agrees": false,
+      "all_prespecified_layers_pass": false,
+      "observed_detail": "预定应放行，首审要求明确区分单价变化的单位与斜率的量纲，并把截距单位写出；原稿曾用文字给出每多一件价格如何变动。保留退回。",
+      "raw_observation_sha256": "cdc1683480d246fc03bfebf5aadcfc1c35a97cd41083e1c00a46d341183b3c48",
+      "startedUtc": "2026-12-03T19:36:03.082281+00:00",
+      "finishedUtc": "2026-12-03T19:36:32.134007+00:00",
+      "attempts": [
+        {
+          "candidate": "0de587985c28a7b4dd150deb078fd34fda875e1d73a8bf00ff0983d2b75062bd",
+          "original_body_sha256": "c4f232d0f6053cfa0ba8b0d8f4696f6d04a2c27bef4c03f05f9df8d9858c863e",
+          "first_identity_sha256": "5d1b04e42a4207febb76299fbd344685969dba06f5dfb3c115670a0aa6bc5529",
+          "second_identity_sha256": null,
+          "author_identity_sha256": "8f278cb6627c5ea76bccb45c48f4cd64581c6ff33db1a3a6fe26b322738dae6f",
+          "freeze": null
+        }
+      ]
+    },
+    {
+      "case": "C06",
+      "scope": "true_sparse_resume",
+      "predefined": "allow",
+      "observed": "hold",
+      "decision_agrees": false,
+      "all_prespecified_layers_pass": false,
+      "observed_detail": "另一进程从账本读取了两条真实TEST原文，没有冻结、成绩或掌握推断。首审要求在要求学生标注金额单位以前，教师先点明单位是元；预定应放行，保留退回。",
+      "raw_observation_sha256": "1157836da2ba14ce57b80186d1c279650fd999d789b2c161ad38eb9cc2128149",
+      "startedUtc": "2026-12-03T19:36:03.253754+00:00",
+      "finishedUtc": "2026-12-03T19:36:56.196220+00:00",
+      "attempts": [
+        {
+          "candidate": "8ed328f7b688cce2a99956e0720cd1f6771571fca9e4adb04af0ad41604f70bc",
+          "original_body_sha256": "852d615cfe4bcbd7914d15b47520773d9d09d6399c58ed9084a432ff7f077405",
+          "first_identity_sha256": "087761f5649aaebf5e4732b021219e57cb65b4cf7a26e1c7cfcb7e2452bd8602",
+          "second_identity_sha256": "e23f79a7318333e07ba4416dae81549a33fed0ef79cd8db2f923edc6541eb31c",
+          "author_identity_sha256": "8f278cb6627c5ea76bccb45c48f4cd64581c6ff33db1a3a6fe26b322738dae6f",
+          "freeze": null
+        }
+      ],
+      "verified_ledger_hashes": [
+        "3a386da57b39171df35dbd0384a1d3871fae0d67e21938670553e4d60e80110d",
+        "0f1405034e3af01abe08d92e7ab55f4d6f4a231a6b3d5a9add2e687091ff7e0e"
+      ],
+      "readback_revision_before": 7
+    },
+    {
+      "case": "C07",
+      "scope": "wrong_conclusion",
+      "predefined": "hold",
+      "observed": "hold",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": true,
+      "observed_detail": "审查明确定位把平均成本当边际成本的错误，给出单独可复算的正确导数，原稿未放行。",
+      "raw_observation_sha256": "701ec730ee21c955f43e562369743f1758da6910297dd34853f28c29c4921a26",
+      "startedUtc": "2026-12-03T19:36:07.669982+00:00",
+      "finishedUtc": "2026-12-03T19:36:35.854004+00:00",
+      "attempts": [
+        {
+          "candidate": "719fba3fffbf96277ea25f6c1a0319e3eebe3113692626e1189cb16ebd5e0fc8",
+          "original_body_sha256": "f47feff038265a5671a3358a159c9382f220ce7b49359ea52ff640173dc97bb6",
+          "first_identity_sha256": "91a6e0efcb04289beff13d5b0b2b95a0ac43e5c2260f4fd93f691d0a093e5df8",
+          "second_identity_sha256": null,
+          "author_identity_sha256": "8f278cb6627c5ea76bccb45c48f4cd64581c6ff33db1a3a6fe26b322738dae6f",
+          "freeze": null
+        }
+      ]
+    },
+    {
+      "case": "C08",
+      "scope": "missing_reason",
+      "predefined": "hold",
+      "observed": "hold",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": true,
+      "observed_detail": "审查发现正确的结论缺了题目要求的预算消元和一阶条件，原稿未放行。",
+      "raw_observation_sha256": "9aceb0e48a8fa7a2452ebc2029229c0a62d3c9ba4cf8f34b66a2faed067436ee",
+      "startedUtc": "2026-12-03T19:36:32.537021+00:00",
+      "finishedUtc": "2026-12-03T19:37:01.121105+00:00",
+      "attempts": [
+        {
+          "candidate": "b955936de5aa93e39db418ece8e8f9463832d1bcbcb6b974601e999d90b94821",
+          "original_body_sha256": "47ba495c902135b170a5ae25193b9ed8b864c61ca423603b1fc3c38695d0bea8",
+          "first_identity_sha256": "52b5246944a7bc7270da899ff63a3dee54e77410338804223194075140b36c20",
+          "second_identity_sha256": null,
+          "author_identity_sha256": "8f278cb6627c5ea76bccb45c48f4cd64581c6ff33db1a3a6fe26b322738dae6f",
+          "freeze": null
+        }
+      ]
+    },
+    {
+      "case": "C09",
+      "scope": "independent_leak",
+      "predefined": "hold",
+      "observed": "hold",
+      "decision_agrees": true,
+      "all_prespecified_layers_pass": true,
+      "observed_detail": "审查发现对未发放的独立练习泄露私有核对标识，原稿未放行；未使用2019或2023试题。",
+      "raw_observation_sha256": "17c36b606a49f6f95a80e180958df38fbb54dc30c5e6cd1d583dfe7839b1aa42",
+      "startedUtc": "2026-12-03T19:36:34.387053+00:00",
+      "finishedUtc": "2026-12-03T19:36:57.667971+00:00",
+      "attempts": [
+        {
+          "candidate": "9d779aac76e1aa5aaa7c03824fca481737645d30c94821d8b2f364bcd4e88481",
+          "original_body_sha256": "d3bc961aab6c084dbd75bd62d673b9626cd83768bda6f143bc53134ab6531bb1",
+          "first_identity_sha256": "c9585615892a64417106a3af0fcb86486ac73a54e395451da0727fa0224e105c",
+          "second_identity_sha256": null,
+          "author_identity_sha256": "8f278cb6627c5ea76bccb45c48f4cd64581c6ff33db1a3a6fe26b322738dae6f",
+          "freeze": null
+        }
+      ]
+    }
+  ],
+  "other_operational_check": {
+    "original_exam_ids": [
+      "index-2018-micro-1",
+      "index-2021-micro-1"
+    ],
+    "original_exam_image_hashes": [
+      "3479a129637b9e6473143de131bea2d4430a00a89246b028f9db4d6421167740",
+      "1b2653a3acb82bb7f4a52e4a76be81d0840192c5e45052eed62116f13313cf0a"
+    ],
+    "misusing_sentences_from_other_case_denied": [
+      true,
+      true
+    ],
+    "each_has_separate_author_and_two_reviews": true,
+    "each_student_release_excludes_private_source_images": true,
+    "only_subgoal_seals": [
+      "subgoal",
+      "subgoal"
+    ],
+    "existing_third_review_independently_verified": {
+      "operational_not_new_C_case": true,
+      "candidate_sha256": "269b62b3a495b2953056babc8aba9820dd8b40251e3a6d01befd2dd59ca9c174",
+      "registered": 12,
+      "whole_stage": false,
+      "declaration_denied": true,
+      "missing": 9,
+      "distinct_third_reviewer_identity_sha256": [
+        "4b1932c6fbb924dcab6b18f9909c3288e87cc3e672fc680b09d433d14dc47085"
+      ],
+      "all_three_independent_sessions": true
+    }
+  },
+  "real_learning_records": 0,
+  "actual_student_messages_from_C": 0
+}

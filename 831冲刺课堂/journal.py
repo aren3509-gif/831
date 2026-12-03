@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import sqlite3
 import uuid
+import study_clock
 
 
 BJ = timezone(timedelta(hours=8))
@@ -23,7 +24,7 @@ FORMAT = "831-sprint-journal/1"
 YEARS = (2019, 2023)
 RECORD_ONLY = {
     "draft", "help", "exposure", "checkpoint", "close_day", "close_block",
-    "mock_draft", "mock_timed_freeze", "mock_final_freeze",
+    "mock_draft", "mock_timed_freeze", "mock_final_freeze", "study_stop",
 }
 
 
@@ -88,7 +89,8 @@ def blank(mode):
 def actual_study_dates(state):
     evidence = (state.get("deliveries",[]),state.get("drafts",{}).values(),state.get("assessments",{}).values(),
                 state.get("legacy_reviews",{}).values(),state.get("exam_feedback",[]),state.get("mocks",{}).values())
-    return {item["day"] for group in evidence for item in group if item.get("day")}
+    return ({item["day"] for group in evidence for item in group if item.get("day")} |
+            {dt for dt,day in state.get("days",{}).items() if day.get("effective_seconds",0)>0})
 
 
 def occupied(day, stamp):
@@ -155,6 +157,9 @@ class Journal:
         self.mode = "TEST" if sandbox else "LIVE"
         self.clock = clock or (lambda: datetime.now(BJ))
         self.source_root = Path(source_root).resolve() if source_root else None
+        self.plan=plan
+        self.effective_clock=plan.get("clockPolicy",{}).get("basis")=="confirmed-student-work"
+        self.daily_seconds=(480 if self.effective_clock else 300)*60
         self.days = {day["date"]: day for day in plan["days"]}
         self.source_blocks = {}
         require(len(self.days) == len(plan["days"]) and self.days, "排程日期重复或为空")
@@ -165,10 +170,32 @@ class Journal:
             require(date.fromisoformat(key).isoformat() == key and unique([b["id"] for b in blocks]), "日表或活动编号有误")
             require(all(isinstance(b["minutes"], (int, float)) and not isinstance(b["minutes"], bool)
                         and math.isfinite(b["minutes"]) and b["minutes"] >= 0 for b in blocks), "活动分钟无效")
-            require(sum(b["minutes"] for b in blocks) <= 300.000001, "日计划超过总占用300分钟")
+            if self.effective_clock:
+                require(all(isinstance(b.get("effectiveMinutes"),(int,float)) and 0<=b["effectiveMinutes"]<=b["minutes"]
+                            and (b["role"] not in study_clock.IDLE_ROLES or b["effectiveMinutes"]==0) for b in blocks),
+                        "活动有效分钟或休息等待身份无效")
+                require(abs(sum(study_clock.portion(b) for b in blocks)-480)<0.000001 and day["effectiveMinutes"]==480,
+                        "日表须支付恰好480分钟的有效学习")
+            else:
+                require(sum(b["minutes"] for b in blocks) <= 300.000001, "旧版日计划超过总占用300分钟")
         self.plan_hash = digest(plan)
         self._known_outputs = None
         self._catalog = None
+
+    def _empty(self):
+        state=blank(self.mode)
+        if self.effective_clock:
+            state.update(namespace="831-sprint-effective-480", plan_version=self.plan["version"],
+                         effective_seconds=0.0, pending_study_seconds=0.0, effective_target_seconds=self.daily_seconds)
+        return state
+
+    def _used(self,day,stamp):
+        if self.effective_clock:
+            return day["effective_seconds"] + study_clock.pending(day,stamp)
+        return occupied(day,stamp)
+
+    def _cost(self,block):
+        return study_clock.portion(block) if self.effective_clock else block["minutes"]
 
     def _now(self):
         value = self.clock()
@@ -199,7 +226,7 @@ class Journal:
 
     def _load(self, db):
         previous = self._header(db)
-        state = blank(self.mode)
+        state = self._empty()
         last_stamp = None
         for row in db.execute("SELECT * FROM events ORDER BY revision"):
             require(row["revision"] == state["revision"] + 1, "事件序号不连续")
@@ -213,7 +240,7 @@ class Journal:
 
     def state(self):
         if not self.path.exists():
-            return blank(self.mode)
+            return self._empty()
         with self._reader() as db:
             state, _, last = self._load(db)
         state["current_evidence"] = self._current_evidence(state)
@@ -228,13 +255,19 @@ class Journal:
                                             for r in current["rows"]}
         if state["day"]:
             day = state["days"][state["day"]]
-            state["current_schedule"] = [{k:b[k] for k in ("id","title","role","minutes") if k in b}
+            state["current_schedule"] = [{k:b[k] for k in ("id","title","role","minutes","effectiveMinutes","focusMode","reservationRemainder") if k in b}
                                          for b in self._dayblocks(state).values()]
             stamp = self._now()
             seconds = occupied(day, stamp)
             state["occupied_seconds"] = seconds
-            state["remaining_seconds"] = max(0.0, 18000 - seconds)
-            state["overrun_seconds"] = max(0.0, seconds - 18000)
+            used=self._used(day,stamp)
+            state["remaining_seconds"] = max(0.0, self.daily_seconds - used)
+            state["overrun_seconds"] = max(0.0, used - self.daily_seconds)
+            if self.effective_clock:
+                state["effective_seconds"]=day["effective_seconds"]
+                state["pending_study_seconds"]=study_clock.pending(day,stamp)
+                state["effective_remaining_confirmed_seconds"]=max(0.0,self.daily_seconds-day["effective_seconds"])
+                state["active_study"]=day["active_study"]
             state["clock_review_needed"] = bool((last and second(last, stamp) < 0) or
                 (state["phase"] == "open" and date_at(stamp) != state["day"]))
         return state
@@ -283,6 +316,9 @@ class Journal:
         return json.loads(canonical(payload)), blobs
 
     def append(self, expected_revision, event_id, kind, payload):
+        if self.mode == "LIVE":
+            from admission import require_live
+            require_live()
         require(kind not in {"mock_grade_dispatch", "mock_grade_failure"}, "阅卷运行回执由程序登记")
         if kind == "mock_grade":
             require(isinstance(payload, dict) and {"year", "grader_id"} <= set(payload)
@@ -293,6 +329,9 @@ class Journal:
         return self._append(expected_revision, event_id, kind, payload)
 
     def _append(self, expected_revision, event_id, kind, payload, *, independent_receipt=None):
+        if self.mode == "LIVE":
+            from admission import require_live
+            require_live()
         require(type(expected_revision) is int and expected_revision >= 0, "须提交上次读回的版本号")
         require(isinstance(event_id, str) and event_id.strip() and len(event_id) <= 256, "缺少稳定事件编号")
         require(kind in FIELDS and isinstance(payload, dict), "无效的教师记录类型")
@@ -342,6 +381,9 @@ class Journal:
 
     def grade_independent(self, expected_revision, event_id, year, grader_id, *, retry_reason=None):
         """只发送本卷限时原件。评阅等待期间其他会话仍可保存原稿和断点。"""
+        if self.mode == "LIVE":
+            from admission import require_live
+            require_live()
         require(type(expected_revision) is int and expected_revision >= 0 and isinstance(event_id, str)
                 and bool(event_id.strip()) and len(event_id) <= 256, "版本或事件编号无效")
         require(isinstance(grader_id, str) and grader_id.strip(), "缺少独立评阅身份")
@@ -449,7 +491,7 @@ class Journal:
         require(self.source_root, "需要已核对的只读课堂底本")
         if self._catalog is None:
             from course import Catalog
-            self._catalog = Catalog(self.source_root)
+            self._catalog = Catalog(self.source_root, self.plan)
         return self._catalog
 
     def _block_contract(self, s, p):
@@ -536,17 +578,18 @@ class Journal:
         late_observation = kind in {"help", "exposure"} and ((str(p.get("year")) in s["mocks"]
             and s["mocks"][str(p["year"])].get("timed")) or (p.get("before_submission") is True and
             p.get("attempt_id") in s["attempts"] and s["attempts"][p["attempt_id"]]["freeze_ids"]))
-        if not late_observation and kind not in {"authorize", "open_day", "mock_grade", "mock_grade_dispatch", "mock_grade_failure"}:
+        if not late_observation and kind not in {"authorize", "open_day", "mock_grade", "mock_grade_dispatch", "mock_grade_failure","study_reconcile"}:
             require(s["day"] and s["phase"] in ("open", "paused"), "先核真实日期及当日开场")
             if s["phase"] == "paused":
                 require(kind in {"resume", "close_day", "checkpoint", "draft", "mock_draft", "help", "exposure"},
                         "学生离开中；只接收原文、断点或真实返课")
             if kind not in RECORD_ONLY:
                 require(s["day"] == date_at(stamp), "跨日断点待核，先保存未完与日结")
-                require(occupied(s["days"][s["day"]], stamp) < 18000, "今日占用已达300分钟，保存未完并收尾")
+                require(self._used(s["days"][s["day"]], stamp) < self.daily_seconds,
+                        "已达本版日学习容量，先保存原稿、计时依据和未完事项")
                 running=s["days"][s["day"]]["blocks"].get(s["block"],{})
                 if running.get("reschedule_event"):
-                    elapsed=occupied(s["days"][s["day"]],stamp)-running["occupied_at_start"]
+                    elapsed=self._used(s["days"][s["day"]],stamp)-running["occupied_at_start"]
                     require(elapsed < running["reserved_minutes"]*60, "本次置换槽位已用尽，保存原稿和未完断点")
         handler = getattr(self, "_on_" + kind)
         handler(s, p, e)
@@ -574,6 +617,20 @@ class Journal:
             "opening": {**ID_fields(e), **p}, "opened_at": e["at"], "engaged_since": e["at"],
             "stopped_seconds": 0.0, "blocks": {}, "closed": None, "pauses": [], "reschedules": [],
         }
+        if self.effective_clock:
+            study_clock.initialize(s["days"][day])
+
+    def _on_study_start(self,s,p,e):
+        require(self.effective_clock and s["block"],"学习时段仅属于新版已开始的具体活动")
+        study_clock.begin(s,self._dayblocks(s)[s["block"]],p,e,require)
+
+    def _on_study_stop(self,s,p,e):
+        require(self.effective_clock,"旧版没有有效学习时段")
+        study_clock.finish(s["days"][s["day"]],p,e,require)
+
+    def _on_study_reconcile(self,s,p,e):
+        require(self.effective_clock and p.get("date") in s["days"],"只能补核已发生的新版课堂日期")
+        study_clock.reconcile(s["days"][p["date"]],p,e,require)
 
     def _dayblocks(self, s):
         day = s["days"][s["day"]]
@@ -584,11 +641,19 @@ class Journal:
         latest = {m["block_id"]:m for m in changes}
         occupied_slots = {slot for m in changes for slot in m["slot_ids"]}
         insert = {m["first_slot"]:m for m in latest.values()}
+        surplus={m["first_slot"]:m for m in changes if self.effective_clock and m["slot_minutes"]>m["target_minutes"]}
         result = {}
         for b in original:
             if b["id"] in insert:
                 moved = self.source_blocks[insert[b["id"]]["block_id"]][0][1]
                 result[moved["id"]] = moved
+            if b["id"] in surplus:
+                adjust=surplus[b["id"]]
+                mins=adjust["slot_minutes"]-adjust["target_minutes"]
+                block_id="V2-FLEX-"+str(adjust["revision"])
+                result[block_id]={"id":block_id,"title":"用置换后的剩余学习时间复核实际原稿",
+                                  "minutes":mins,"effectiveMinutes":mins,"role":"repair",
+                                  "focusMode":"repair","reservationRemainder":True}
             if b["id"] not in occupied_slots and b["id"] not in latest:
                 result[b["id"]] = b
         return result
@@ -635,7 +700,7 @@ class Journal:
         static={b["id"]:b for b in self.days[s["day"]]["blocks"]}
         reserved={sid for x in changes for sid in x["slot_ids"] + [x["block_id"]]}
         require(all(sid in static and sid not in day["blocks"] and sid not in reserved and
-                    (static[sid]["role"] in {"repair","buffer"} or
+                    (static[sid]["role"] in {"repair","buffer"} or (self.effective_clock and static[sid].get("focusMode")) or
                      (static[sid].get("activity") and static[sid]["role"] in {"teaching","practice","review","retest"}))
                     for sid in slots), "所指槽位不是本日未使用的普通/补救活动，或已预约")
         order=list(static)
@@ -643,13 +708,13 @@ class Journal:
         require(not any(static[sid]["role"] in {"break","opening","closing","mock","continuation","examReview","blindGrading"}
                         for sid in order[min(positions):max(positions)+1]),
                 "完整活动不得跨越短休、开收、整卷或逐题讲评拼凑位置")
-        cost=source["minutes"]
-        provided=sum(static[sid]["minutes"] for sid in slots)
-        require(provided >= cost and occupied(day,e["at"])+cost*60<=18000,
+        cost=self._cost(source)
+        provided=sum(self._cost(static[sid]) for sid in slots)
+        require(provided >= cost and self._used(day,e["at"])+cost*60<=self.daily_seconds,
                 "须用本日足额未用位置支付原活动的完整设计时间，超额保未完")
         kept=[b for bid,b in self._dayblocks(s).items() if bid not in slots and bid!=target
               and bid not in day["blocks"] and b["role"]!="opening"]
-        require(occupied(day,e["at"])/60+cost+sum(x["minutes"] for x in kept)<=300.000001,
+        require(self._used(day,e["at"])/60+cost+sum(self._cost(x) for x in kept)<=self.daily_seconds/60+0.000001,
                 "总占用不足以保住当日其他未开始活动和必要短休")
         first=next(b for b in static if b in slots)
         changes.append({**ID_fields(e),**p,"first_slot":first,"original_date":source_day,
@@ -665,7 +730,7 @@ class Journal:
                 "活动不在当日日表、已有活动或重复开始")
         info = self._dayblocks(s)[block]
         if changed:
-            require(occupied(day,e["at"]) + info["minutes"]*60 <= 18000, "实际剩余天内时间已不足该次预约")
+            require(self._used(day,e["at"]) + self._cost(info)*60 <= self.daily_seconds, "实际剩余学习容量已不足该次预约")
             self._reschedule_prerequisites(s,info)
         preceding = []
         for part in self._dayblocks(s).values():
@@ -681,8 +746,8 @@ class Journal:
         day["blocks"][block] = {"status": "open", "role": info["role"], "began": e["at"],
             "earlier_unstarted": preceding, "reorder_reason": p.get("reorder_reason"), "contract":p.get("contract",{}),
             "reschedule_event":changed[-1]["event_id"] if changed else None,
-            "reserved_minutes":changed[-1]["slot_minutes"] if changed else None,
-            "occupied_at_start":occupied(day,e["at"])}
+            "reserved_minutes":changed[-1]["target_minutes" if self.effective_clock else "slot_minutes"] if changed else None,
+            "occupied_at_start":self._used(day,e["at"])}
         if old:
             previous={k:v for k,v in old.items() if k not in {"contract","earlier_segments"}}
             day["blocks"][block]["earlier_segments"]=[*old.get("earlier_segments",[]),previous]
@@ -765,6 +830,15 @@ class Journal:
         elif "attempt_id" in p:
             self._attempt(s, p)
         s["deliveries"].append(record)
+
+    def _on_followup_delivery(self,s,p,e):
+        require(s["block"]==field(p,"block_id") and not self._protected(s), "保护卷或非当前活动不能发追问讲解")
+        for key in ("stage_id","material_id","question_message","source_ref","send_ticket"):
+            field(p,key)
+        proof=p.get("work_readback",{})
+        require(proof.get("message")==p["source_ref"] and proof.get("freeze") and proof.get("ticket")==p["send_ticket"],
+                "追问缺少已审版本和实际消息回执")
+        s.setdefault("followup_deliveries",[]).append({**ID_fields(e),**p})
 
     @staticmethod
     def _signed_grade(s, year):
@@ -851,6 +925,22 @@ class Journal:
         block = day["blocks"][s["block"]]
         if status == "complete":
             plan_block = self._dayblocks(s)[s["block"]]
+            if self.effective_clock and plan_block.get("focusMode"):
+                marks=[m for m in s["assessments"].values() if m["day"]==s["day"] and m["review_block"]==s["block"]]
+                require(marks,"强化块还没有本块实际冻结并逐项核过的产物，请保留未完")
+                mode=plan_block["focusMode"]
+                year=next((y for y in YEARS if str(y) in mode),None)
+                if year:
+                    m=s["mocks"].get(str(year),{})
+                    signed={r["question_id"] for r in m["grades"][-1]["rows"]} if m.get("grades") else set()
+                    reported={r["question_id"] for r in s["exam_feedback"] if r["year"]==year}
+                    reviewed=signed & reported
+                    cited=[a for a in marks if s["attempts"][a["attempt_id"]]["target_id"].split(":scope-")[0] in reviewed]
+                    if cited:
+                        block["focus_exam_source"]={"year":year,"grade_event":m["grades"][-1]["event_id"]}
+                    else:
+                        block["focus_fallback_reason"]=field(p,"fallback_reason")
+                block["focus_assessment_ids"]=[m["event_id"] for m in marks]
             if block["role"] == "blindGrading":
                 _,grade = self._signed_grade(s,plan_block["year"])
                 block["grade_event"] = grade["event_id"]
@@ -876,6 +966,8 @@ class Journal:
                 year = str(self.days[s["day"]].get("year"))
                 phase = "timed" if block["role"] == "mock" else "continuation"
                 require(s["mocks"].get(year, {}).get(phase), "对应卷稿尚未冻结")
+        if self.effective_clock:
+            study_clock.interrupt(day,e)
         block.update(status=status, ended=e["at"], note=p["note"], next=p["next"])
         s.update(block=None, handoff=p["next"])
 
@@ -891,6 +983,8 @@ class Journal:
             if mock["day"] == s["day"] and mock["phase"] != "sealed":
                 require(p["unfinished"], "保护卷未封存阶段须列入未完")
                 mock["phase"] = "interrupted"
+        if self.effective_clock:
+            study_clock.interrupt(day,e)
         seconds = occupied(day, e["at"])
         day.update(closed={**ID_fields(e), **p}, stopped_seconds=seconds, engaged_since=None)
         day["unstarted_block_ids"] = [b for b in self._dayblocks(s) if b not in day["blocks"]]
@@ -903,6 +997,8 @@ class Journal:
         require(not any(m["day"] == s["day"] and m["phase"] in {"timed", "rest", "continuation"}
                         for m in s["mocks"].values()), "保护卷时钟含作答和必要休息，照实记中断")
         day = s["days"][s["day"]]
+        if self.effective_clock:
+            study_clock.interrupt(day,e)
         day["stopped_seconds"] = occupied(day, e["at"])
         day["engaged_since"] = None
         day["pauses"].append({**ID_fields(e), **p})
@@ -950,14 +1046,31 @@ class Journal:
         require(novelty in {"unknown", "seen", "reviewed_unseen"}, "题面曝光身份无效")
         if novelty == "reviewed_unseen":
             field(p, "history_ref")
+        correction = p.get("corrects_assessment")
+        if correction is not None:
+            previous_mark = s["assessments"].get(correction)
+            require(previous_mark is not None and
+                    s["attempts"][previous_mark["attempt_id"]]["target_id"] == target,
+                    "修正稿须引用同一目标的既有核答")
+            field(p, "correction_action")
+            require(novelty != "reviewed_unseen", "已核任务的修正不能作陌生题")
+        else:
+            require("correction_action" not in p, "修正过程缺少原判编号")
         s["attempts"][aid] = {
             **ID_fields(e), "target_id": target, "output_ids": p["output_ids"], "source_ref": p["source_ref"],
             "novelty": novelty, "history_ref": p.get("history_ref"), "block_id": s["block"],
             "work_mode": work_mode, "bound_outputs": p["bound_outputs"],
             "write_stage_id":p.get("write_stage_id"),
+            "corrects_assessment":correction, "correction_action":p.get("correction_action"),
             "day": s["day"], "work_day": s["day"], "work_block": s["block"], "carries": [],
             "draft_ids": [], "freeze_ids": [], "assessments": [], "help": [], "exposure": [],
         }
+        if self.effective_clock:
+            # A reviewed changed-condition prompt can reuse its mother's output IDs.
+            # Only the registered independent variant stage can supply this distinct identity.
+            variant=next((st["id"] for st in self._contract(s).get("stages",[])
+                          if st["kind"]=="complete-condition-variant-write" and st["id"]==p.get("write_stage_id")),None)
+            s["attempts"][aid]["variant_stage"]=variant
 
     @staticmethod
     def _current_evidence(s):
@@ -1109,6 +1222,15 @@ class Journal:
             if row.get("error_type") is not None:
                 require(result == "incorrect" and isinstance(row["error_type"], str) and row["error_type"].strip(),
                         "未答或待核不能登记学生错因")
+        if self.effective_clock:
+            mistakes=[row for row in rows if row["result"]=="incorrect"]
+            if mistakes:
+                first=field(p,"first_error_output")
+                require(first in {row["id"] for row in mistakes}, "首处错误须指向实际核错的输出")
+                for row in mistakes:
+                    field(row,"error_type")
+            else:
+                require("first_error_output" not in p, "未核出错误时不能登记首错")
         claim = p.get("claim")
         require(claim in {"observed", "independent", "retained", "transfer"}, "只登记本次证据对应的身份")
         if claim != "observed":
@@ -1131,7 +1253,8 @@ class Journal:
                     "基线须为另一尝试的当前有效独立核答")
             require(second(base["at"], a["at"]) >= 0, "基线核答晚于本次作答起点")
             if claim == "retained":
-                require(a["target_id"] == ba["target_id"] and set(a["output_ids"]) == set(ba["output_ids"]),
+                require(a["target_id"] == ba["target_id"] and a.get("variant_stage")==ba.get("variant_stage")
+                        and set(a["output_ids"]) == set(ba["output_ids"]),
                         "保持只对同一目标的完整输出")
                 interval = (date.fromisoformat(a["day"]) - date.fromisoformat(base["day"])).days
                 actual_days = actual_study_dates(s)
@@ -1139,8 +1262,12 @@ class Journal:
                 require(interval >= 2 and len(used) >= 2, "自然日和实际学习日的两个间隔都须达到2")
             else:
                 field(p, "changed_condition")
-                require(a["target_id"] != ba["target_id"] and a["novelty"] == "reviewed_unseen" and
-                        not any(x is not a and x["target_id"] == a["target_id"] for x in s["attempts"].values()),
+                variant=a.get("variant_stage")
+                new_problem=(a["target_id"]!=ba["target_id"]) if not variant else (
+                    a["target_id"]==ba["target_id"] and not ba.get("variant_stage"))
+                require(new_problem and a["novelty"] == "reviewed_unseen" and
+                        not any(x is not a and x["target_id"]==a["target_id"] and x.get("variant_stage")==variant
+                                for x in s["attempts"].values()),
                         "迁移须核本次新题接触史及实际变化条件")
                 require(not any(o["level"] == "seen" for o in a["exposure"]), "已见任务不能记未见迁移")
         s["assessments"][e["event_id"]] = {**ID_fields(e), **p, "draft_sha256": raw["content_sha256"],
@@ -1173,7 +1300,8 @@ class Journal:
                 and not any(m["attempt_id"] == aid for m in s["mocks"].values()),
                 "整卷须在对应年份的限时活动首次实际发卷时启动")
         needed = (180 + 10 + (44 if year == 2019 else 9)) * 60
-        require(occupied(s["days"][s["day"]], e["at"]) + needed <= 18000 and
+        effective_needed=needed-(600 if self.effective_clock else 0)
+        require(self._used(s["days"][s["day"]], e["at"]) + effective_needed <= self.daily_seconds and
                 date_at(plus(e["at"], needed)) == s["day"], "当日余时不足以支付两次作答和必要短休")
         s["mocks"][key] = {
             "year": year, "attempt_id": aid, "day": s["day"], "phase": "timed", "teacher_id": p["teacher_id"],
@@ -1344,26 +1472,30 @@ class Journal:
 
 
 FIELDS = {
+    "followup_delivery":{"block_id","stage_id","material_id","question_message","source_ref","send_ticket","work_readback"},
+    "study_start": {"block_id","study_mode","source_ref"},
+    "study_stop": {"start_event","end_at","disposition","source_ref"},
+    "study_reconcile": {"date","start_event","began","ended","source_ref"},
     "authorize": {"quote", "source_ref", "teacher_id"},
     "open_day": {"date", "purpose", "product", "checkpoint"},
     "begin_block": {"block_id", "reorder_reason"},
     "reschedule": {"block_id","slot_ids","reason","source_ref"},
-    "delivery": {"block_id", "stage_id", "material_id", "scope", "source_ref", "attempt_id","legacy_review_id"},
+    "delivery": {"block_id", "stage_id", "material_id", "scope", "source_ref", "attempt_id","legacy_review_id","send_ticket","work_readback"},
     "legacy_review": {"block_id","stage_id","material_id","freeze_id","reviewer","source_ref","outputs","mode"},
     "exam_feedback": {"block_id","year","question_id","source_ref","note"},
-    "close_block": {"status", "note", "next"},
+    "close_block": {"status", "note", "next","fallback_reason"},
     "close_day": {"summary", "unfinished", "next"},
     "pause": {"reason", "quote", "source_ref"},
     "resume": {"quote", "source_ref"},
     "checkpoint": {"next", "source_ref"},
-    "begin_attempt": {"attempt_id", "target_id", "output_ids", "source_ref", "novelty", "history_ref", "work_mode","write_stage_id"},
+    "begin_attempt": {"attempt_id", "target_id", "output_ids", "source_ref", "novelty", "history_ref", "work_mode","write_stage_id","corrects_assessment","correction_action"},
     "carry_attempt": {"attempt_id", "source_ref", "reason"},
     "draft": {"attempt_id", "text", "source_ref", "attachments"},
     "help": {"attempt_id", "year", "question_id", "level", "text", "source_ref", "before_submission"},
     "exposure": {"attempt_id", "year", "question_id", "level", "text", "source_ref", "before_submission"},
     "freeze": {"attempt_id", "draft_id", "source_ref"},
     "assess": {"attempt_id", "freeze_id", "reviewer", "source_ref", "outputs", "claim", "supersedes",
-               "baseline_id", "changed_condition"},
+               "baseline_id", "changed_condition","first_error_output"},
     "mock_start": {"year", "attempt_id", "teacher_id", "source_ref", "history_ref", "prior_exposure", "help_status"},
     "mock_draft": {"year", "question_id", "text", "source_ref", "attachments"},
     "mock_timed_freeze": {"year", "source_ref"},

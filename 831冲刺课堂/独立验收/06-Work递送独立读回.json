@@ -1,0 +1,44 @@
+{
+  "mode": "本次TEST递送的真实Work本地消息记录；独立读回",
+  "source_module_sha256": "2ddd1a4e7a6ebf8dcdf9867206cbacc415f0d3fe994da212d068da0182cf2261",
+  "signed_message_sha256": "acb27731a0381eabbf99ea122905a4c6134f28db67c5bbe0259ba268a8ffd2f3",
+  "sent_utc": "2026-12-03T18:44:48.439Z",
+  "entire_message_matches": true,
+  "expected_snapshot_sha256": "9347e3ace07f81dd73c1e9cbcc9ca47415d432cf02552a621b21bfa96c187e7f",
+  "recipient_browser": {
+    "mode": "TEST",
+    "page_sha256": "d1e607abd37cbf8d34b05cc0b1131505a91199cde91cfb81b0c6b7e33fe84ca1",
+    "body_sha256": "3305443039c8530803fbf163a51f10a602cfdf18b47942bd2f18c22783223b9e",
+    "mathCount": 2,
+    "imageCount": 1,
+    "width": 748,
+    "observed": "2026-12-03T18:45:00.119004+00:00",
+    "humanAttentionProven": false
+  },
+  "work_bubble_pixels_verified": false,
+  "student_focus_or_human_receipt_verified": false,
+  "raw_session_identifiers_omitted": true,
+  "negative_controls": {
+    "封签后改一字保留原摘要": {
+      "rejected": true,
+      "reason": "待查正文与封签不符"
+    },
+    "封签后改一字并重算摘要": {
+      "rejected": true,
+      "reason": "封签后未找到唯一完全一致的已发送教师消息"
+    },
+    "只取消息局部并重算摘要": {
+      "rejected": true,
+      "reason": "封签后未找到唯一完全一致的已发送教师消息"
+    },
+    "要求已发送文字发生于另一工作目录": {
+      "rejected": true,
+      "reason": "封签后未找到唯一完全一致的已发送教师消息"
+    },
+    "发送后才产生的封签时间": {
+      "rejected": true,
+      "reason": "封签后未找到唯一完全一致的已发送教师消息"
+    }
+  },
+  "scope": "已发送聊天文字与测试阅读页正文的摘要不同；一个用于绑定含阅读入口的完整消息，一个用于绑定冻结课稿。这里核对本机日志；接收页渲染值来自独立的实际阅读页回执。"
+}

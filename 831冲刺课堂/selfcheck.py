@@ -27,7 +27,7 @@ def main():
     start=datetime(2026,12,4,8,tzinfo=app.BJ)
     assert [d["date"] for d in days]==[(start+timedelta(days=i)).date().isoformat() for i in range(16)]
     assert all(sum(b["minutes"] for b in d["blocks"])==d["minutes"]<=300 for d in days)
-    cat=Catalog(source)
+    cat=Catalog(source,plan)
     stage_count=material_count=0
     for day in days:
         for block in day["blocks"]:

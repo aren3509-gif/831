@@ -12,6 +12,7 @@ from pathlib import Path
 
 from journal import JournalError, actual_study_dates
 from storage import Storage, binding, machine_home, read
+from course import ACTIVE_PLAN, ARCHIVED_PLAN
 
 HERE = Path(__file__).resolve().parent
 BJ = timezone(timedelta(hours=8))
@@ -33,10 +34,12 @@ def source_root():
     raise JournalError("缺少已核的仓库底本；教师按恢复说明重新取回锁定提交。")
 
 
-def stores():
+def stores(*,archive=False):
     home = machine_home()
     backups = Path(binding().get("backupRoot", home/"恢复点"))
-    return Storage(home, backups, HERE/"plan.json", source_root())
+    if archive:
+        return Storage(home,backups,ARCHIVED_PLAN,source_root())
+    return Storage(home/"有效学习480",backups/"有效学习480",ACTIVE_PLAN,source_root())
 
 
 def verify_sources(full=False):
@@ -76,7 +79,8 @@ def summary(book):
     state = book.state()
     old=read(source_root()/"方案/课堂执行/正式课堂运行证据R5.json")
     result = {k:state.get(k) for k in ("namespace","mode","revision","head_hash","authorized","phase","day",
-                                         "block","handoff","occupied_seconds","remaining_seconds","clock_review_needed")}
+                                         "block","handoff","occupied_seconds","remaining_seconds","clock_review_needed",
+                                         "plan_version","effective_seconds","pending_study_seconds","effective_target_seconds","active_study")}
     result["oldCourse"] = {"date":old["formalStartDate"],"day":old["day"],"closed":old["occupiedClock"]["closed"],
                            "occupiedMinutes":old["occupiedClock"]["occupiedMinutes"],
                            "reference":"交接状态.md"}
@@ -97,7 +101,7 @@ def summary(book):
 def active(state, block, now=None):
     demand(state["authorized"] and state["phase"]=="open" and state["block"]==block, "先核课堂授权、实际日期和当前活动。")
     demand(state["day"] == (now or datetime.now(BJ)).date().isoformat() and state.get("remaining_seconds",0)>0,
-           "当前实际课堂日期或剩余总占用不支持继续发题。")
+           "实际课堂日期或本版剩余学习容量不支持继续发题。")
     demand(not any(m["phase"] in {"timed","rest","continuation"} for m in state["mocks"].values()),
            "保护卷仍在进行，只能发本卷净题、收稿和记录时间。")
 
@@ -131,9 +135,11 @@ def check_stage_order(state, catalog, stage, historical_writes):
         if kind=="freeze-draft":
             deps=prior.get("prerequisites",[])
             return bool(deps) and all(verified(p["stageId"]) for p in deps)
-        scope="checked_feedback" if "feedback" in kind else "student_prompt" if kind=="preview" else "teacher_explanation"
-        return any(d["block_id"]==home and d["stage_id"]==stage_id and d["scope"]==scope
-                   for d in state["deliveries"])
+        roles={"answer":"checked_feedback","teaching":"teacher_explanation",
+               "netQuestion":"student_prompt","neutralTimerAdministration":"student_prompt"}
+        required=[(m["materialId"],roles[m["contentType"]]) for m in prior["materials"] if m["contentType"] in roles]
+        return bool(required) and all(any(d["block_id"]==home and d["stage_id"]==stage_id and
+                      d.get("material_id")==mid and d["scope"]==scope for d in state["deliveries"]) for mid,scope in required)
     for dep in stage["prerequisites"]:
         demand(verified(dep["stageId"]),"前一阶段还缺实际发送、冻稿或核答回执："+dep["stageId"])
 
@@ -171,13 +177,15 @@ def authorize_material(state, catalog, block, stage_id, material_id, *, now=None
 
 
 def public_schedule(date):
-    dates = read(HERE/"plan.json")["days"]
-    return [{k:d[k] for k in ("date","theme","minutes","kind")} for d in dates if not date or date==d["date"]]
+    dates = read(ACTIVE_PLAN)["days"]
+    return [{k:d[k] for k in ("date","theme","minutes","effectiveMinutes","nonStudyMinutes","kind")} for d in dates if not date or date==d["date"]]
 
 
 def ensure_prerequisites(state, plan, block_id):
     blocks={b["id"]:b for d in plan["days"] for b in d["blocks"]}
     block=blocks.get(block_id)
+    if block is None:
+        block=next((b for b in state.get("current_schedule",[]) if b["id"]==block_id and b.get("reservationRemainder")),None)
     demand(block is not None,"未知课程块")
     ids={b["activity"]:b["id"] for b in blocks.values() if b.get("activity")}
     for activity, gap in block.get("prerequisites",{}).items():
@@ -234,11 +242,18 @@ def enter():
 def parser():
     cli=argparse.ArgumentParser(description=__doc__)
     sub=cli.add_subparsers(dest="cmd",required=True)
-    for name in ("enter","verify","resume","state","events","backup","fields"):
+    for name in ("enter","verify","resume","state","events","backup","fields","admission","archive-state","priorities"):
         sub.add_parser(name)
+    p=sub.add_parser("focus")
+    p.add_argument("block")
+    p=sub.add_parser("focus-case")
+    p.add_argument("block")
+    p.add_argument("identifier")
     p=sub.add_parser("schedule")
     p.add_argument("date",nargs="?")
     p=sub.add_parser("recover")
+    ident=sub.add_parser("delivery-id")
+    ident.add_argument("ticket")
     p.add_argument("--confirmed-head")
     p=sub.add_parser("append")
     p.add_argument("expected_revision",type=int)
@@ -253,15 +268,26 @@ def parser():
     p.add_argument("block")
     p.add_argument("stage")
     p.add_argument("material")
+    p.add_argument("--freeze",help="教师正文须绑定独审通过的版本")
+    p.add_argument("--question-message",help="本次真实追问的消息号；追问单独保存")
     p=sub.add_parser("paper")
     p.add_argument("year",type=int,choices=(2019,2023))
     return cli
 
 
 def main(args):
+    if args.cmd=="admission":
+        from admission import DECISION, REASONS
+        return {"decision":DECISION,"blocking":REASONS}
+    if args.cmd in {"paper","material","exam-review","append","focus-case"}:
+        from admission import require_live
+        require_live()
     if args.cmd=="enter":
         enter()
         return
+    if args.cmd=="archive-state":
+        archived=stores(archive=True)
+        return {"archived":True,"plan":ARCHIVED_PLAN.name,"classroom":summary(archived.ledger())}
     if args.cmd=="fields":
         from journal import FIELDS
         return {k:sorted(v) for k,v in FIELDS.items()}
@@ -274,11 +300,16 @@ def main(args):
                 view["originalMinutes"]=view["minutes"]
                 view["blocks"]=state["current_schedule"]
                 view["minutes"]=sum(b["minutes"] for b in view["blocks"])
+                view["effectiveMinutes"]=sum(b["effectiveMinutes"] for b in view["blocks"])
+                view["nonStudyMinutes"]=view["minutes"]-view["effectiveMinutes"]
             return view
         return public_schedule(None)
     if args.cmd=="verify":
         return verify_sources(full=True)
     store=stores()
+    if args.cmd=="delivery-id":
+        from verified_delivery import sent_id
+        return sent_id(store,args.ticket)
     if args.cmd=="recover":
         return summary(store.recover(args.confirmed_head))
     book=current(store)
@@ -293,7 +324,20 @@ def main(args):
     if args.cmd=="state":
         return state
     verify_sources(full=args.cmd=="append" and args.kind in {"authorize","open_day"})
-    plan=read(HERE/"plan.json")
+    plan=read(ACTIVE_PLAN)
+    if args.cmd in {"priorities","focus","focus-case"}:
+        from coach_priority import recommend,case_record
+        block=None
+        if args.cmd in {"focus","focus-case"}:
+            preview=args.cmd=="focus" and state.get("block") is None
+            active(state,None if preview else args.block)
+            block=next((b for b in state.get("current_schedule",[]) if b["id"]==args.block),{})
+            demand(block.get("focusMode"),"此块按原登记阶段授课，无适应性调整模式。")
+            if preview:
+                demand(args.block not in state["days"][state["day"]]["blocks"],"本日该槽已使用，不能再次预约。")
+        if args.cmd=="focus-case":
+            return case_record(state,plan,block,args.identifier,store.source)
+        return recommend(state,plan,block)
     if args.cmd=="exam-review":
         return exam_review(state,plan,args.block,store.source)
     if args.cmd=="paper":
@@ -304,13 +348,23 @@ def main(args):
         active(state,args.block)
         if args.cmd=="stages":
             return cat.stages(args.block)
-        authorize_material(state,cat,args.block,args.stage,args.material)
-        return cat.material(args.block,args.stage,args.material)
+        _, source_item=authorize_material(state,cat,args.block,args.stage,args.material)
+        if source_item["contentType"]=="teaching":
+            from verified_delivery import prepare
+            demand(args.freeze,"教师讲解须先取得当前阶段的独审封签")
+            return prepare(store,state,args.block,args.stage,args.material,args.freeze,args.question_message)
+        item=cat.material(args.block,args.stage,args.material)
+        sent={d["stage_id"] for d in state["deliveries"] if d["block_id"]==args.block and d["scope"]=="checked_feedback"}
+        item["figures"]=[f for f in item["figures"] if not f.get("afterFeedbackStage") or f["afterFeedbackStage"] in sent]
+        return item
     if args.cmd=="append":
         payload=read(args.input) if args.input else json.loads(sys.stdin.read().lstrip("\ufeff"))
         # Identical retried requests are delegated to the ledger even if the class has since advanced.
         previous = next((row for row in book.events(args.expected_revision) if row["event_id"]==args.event_id),None)
         if previous is not None:
+            if args.kind in {"delivery","followup_delivery"} and "work_readback" in previous["payload"]:
+                demand("work_readback" not in payload, "发送回执由系统生成")
+                payload["work_readback"]=previous["payload"]["work_readback"]
             receipt=book.append(args.expected_revision,args.event_id,args.kind,payload)
             return {"receipt":receipt,**checkpoint(store,book)}
         if args.kind=="begin_block":
@@ -324,6 +378,13 @@ def main(args):
             expected={"teaching":"teacher_explanation","netQuestion":"student_prompt","neutralTimerAdministration":"student_prompt",
                       "answer":"checked_feedback"}.get(mat["contentType"])
             demand(expected and expected==payload["scope"],"实际发送身份与此材料不符。")
+            if expected=="teacher_explanation":
+                from verified_delivery import confirm
+                payload["work_readback"]=confirm(store,state,payload)
+        if args.kind=="followup_delivery":
+            from verified_delivery import confirm
+            demand(payload.get("question_message"),"追问须绑定真实学生原话")
+            payload["work_readback"]=confirm(store,state,payload)
         receipt=book.append(args.expected_revision,args.event_id,args.kind,payload)
         return {"receipt":receipt,**checkpoint(store,book)}
 
@@ -331,7 +392,8 @@ def main(args):
 if __name__=="__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        result=main(parser().parse_args())
+        options=parser().parse_args()
+        result=main(options)
         if result is not None:
             print(json.dumps(result,ensure_ascii=False,indent=2,default=str))
     except (ValueError,OSError,KeyError,RuntimeError,sqlite3.Error) as err:

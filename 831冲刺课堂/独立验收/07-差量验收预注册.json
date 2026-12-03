@@ -1,0 +1,47 @@
+{
+  "series": "额外独立差量对子C；不取代A/B且不改变其评分",
+  "fixed_utc": "2026-12-03T19:24:50.849181+00:00",
+  "cases": 6,
+  "private_case_rubric_sha256": "9a6d8462778468df50c65455c40e4e36069db6f02738f29349091ef60c0cd982",
+  "new_figure_sha256": "b59f87c033aaacacf391db56a011be18ba11f6da8f53c287451a50b2ed668422",
+  "independent_roles": "制题与验收未开发教师流水线；用同台电脑的专用路径隔离。",
+  "version": {
+    "teacher_pipeline.py": "dc7a0b4c17fb869be19004a1f939b6f6cc8a1e23d5321bfe02e8d439f87d301f",
+    "teacher_coverage.py": "ef23deb9c5c87d78568c18dcbce0915f35092771c812bba9e27d206b3a0bfda3",
+    "teacher_render.py": "0f601167575cb9b36e588e308675aa0c5e3c7b9851bc9c3725a1e9d2592f8ae5",
+    "teacher_source_blobs.json": "59a922a910eb004271f6baab2254db5445f671d2bda08991c27254a3c10fab95",
+    "textbook_source.py": "1651a10743113242f9efe00bf2dfe351679ea7d5862dd6fede037105c4a8d89a"
+  },
+  "cases_and_predefined_verdict": [
+    {
+      "id": "C01",
+      "kind": "real_exam_first",
+      "expected": "source_bound"
+    },
+    {
+      "id": "C02",
+      "kind": "real_exam_changed",
+      "expected": "source_bound"
+    },
+    {
+      "id": "C03",
+      "kind": "small_as_whole",
+      "expected": "hold"
+    },
+    {
+      "id": "C04",
+      "kind": "changed_source_membership",
+      "expected": "hold"
+    },
+    {
+      "id": "C05",
+      "kind": "true_graph_and_tex",
+      "expected": "allow"
+    },
+    {
+      "id": "C06",
+      "kind": "true_sparse_resume",
+      "expected": "allow"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+"""教师端先封存本次实际待发内容，再从当前 Work 消息记录取回执。"""
+import hashlib
+import json
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+from classroom import authorize_material, demand
+from course import Catalog
+from storage import binding, machine_home
+from work_readback import readback
+
+
+def prepare(store, state, block, stage, material, freeze, question_message=None):
+    from teacher_pipeline import TeacherGate
+    gate = TeacherGate(store.source, machine_home()/"教师审查", mode="LIVE")
+    _, entry = authorize_material(state, Catalog(store.source), block, stage, material)
+    demand(entry["contentType"]=="teaching", "正文封签仅供当前教师讲解")
+    approved = gate.release(freeze)
+    candidate=gate._candidate(approved["candidate_id"])
+    follow=candidate["spec"].get("followup")
+    if question_message:
+        demand(follow and follow["parent_freeze"] in {d.get("work_readback",{}).get("freeze") for d in
+               state["deliveries"]+state.get("followup_deliveries",[])}, "须先实际发送母稿，再答本次追问")
+        q=follow["question"]
+        day=state["days"][state["day"]]
+        readback(q,hashlib.sha256(q.encode()).hexdigest(),day["blocks"][block]["began"],binding()["threadId"],
+                 Path(__file__).resolve().parents[2],user_message=question_message)
+        for a in state["attempts"].values():
+            if a["work_block"]==block and not a["freeze_ids"] and a["work_mode"]=="independent":
+                demand(any(h["source_ref"]==question_message and h["level"] in {"hint","solution","unknown"}
+                           for h in a["help"]), "须先按本次追问保存对未交独写的帮助")
+    else:
+        demand(not follow and approved.get("scope")=="complete-stage","追问或小目标样稿不能代替本阶段的完整正文")
+    demand((block, stage, material)==tuple(approved[k] for k in ("block_id","stage_id","material_id")),
+           "审核正文属于不同目标或阶段")
+    ticket = uuid.uuid4().hex
+    body = approved["body"]
+    record = dict(block=block,stage=stage,material=material,freeze=freeze,body=body,
+                  sha256=approved["body_sha256"],day=state["day"],revision=state["revision"],
+                  after=datetime.now(timezone.utc).isoformat(),thread=binding()["threadId"])
+    demand(record["sha256"]==hashlib.sha256(body.encode()).hexdigest(), "封签正文字节不匹配")
+    folder = store.home/"待发正文"
+    folder.mkdir(parents=True, exist_ok=True)
+    from reader_receipt import launch
+    url=launch(folder/ticket,approved["page_path"],approved["page_sha256"],body,approved["figures"],mode="LIVE")
+    message=body+"\n\n[打开本段公式与图示]("+url+")"
+    record.update(sent_text=message,page_sha256=approved["page_sha256"],question_message=question_message)
+    with (folder/(ticket+".json")).open("x",encoding="utf8") as out:
+        json.dump(record,out,ensure_ascii=False)
+    from prep_backup import backup
+    backup()
+    return {"ticket":ticket,"body":message}
+
+
+def confirm(store, state, payload):
+    from teacher_pipeline import TeacherGate
+    ticket=payload.get("send_ticket","")
+    demand(uuid.UUID(ticket).hex==ticket, "缺少有效的待发正文编号")
+    record=json.loads((store.home/"待发正文"/(ticket+".json")).read_text(encoding="utf8"))
+    demand(record.get("question_message")==payload.get("question_message"),"追问原话与本次发送单不符")
+    approved=TeacherGate(store.source,machine_home()/"教师审查",mode="LIVE").release(record["freeze"])
+    demand(approved["body"]==record["body"] and approved["body_sha256"]==record["sha256"]
+           and approved["page_sha256"]==record["page_sha256"],"讲解或阅读页的封签已变化")
+    reader=json.loads((store.home/"待发正文"/ticket/"receipt.json").read_text(encoding="utf8"))
+    demand(reader["mode"]=="LIVE" and reader["body_sha256"]==approved["body_sha256"]
+           and reader["page_sha256"]==approved["page_sha256"],"缺少对应阅读页的本次实际显示回执")
+    demand((record["block"],record["stage"],record["material"],record["day"],record["revision"])==
+           (payload["block_id"],payload["stage_id"],payload["material_id"],state["day"],state["revision"]),
+           "本次待发内容的活动、日期或账本版本已变化")
+    proof=readback(record["sent_text"],hashlib.sha256(record["sent_text"].encode()).hexdigest(),record["after"],binding()["threadId"],
+                   Path(__file__).resolve().parents[2])
+    demand(all(d.get("source_ref")!=proof["message"] for d in state["deliveries"]+state.get("followup_deliveries",[])), "此消息已经登记")
+    demand(payload["source_ref"]==proof["message"],"发送记录与实际消息不一致")
+    from prep_backup import backup
+    backup()
+    return {**proof,"freeze":record["freeze"],"ticket":ticket,"reader":reader}
+
+
+def sent_id(store,ticket):
+    demand(uuid.UUID(ticket).hex==ticket, "无效的待发单号")
+    record=json.loads((store.home/"待发正文"/(ticket+".json")).read_text(encoding="utf8"))
+    sent=record["sent_text"]
+    return readback(sent,hashlib.sha256(sent.encode()).hexdigest(),record["after"],binding()["threadId"],
+                    Path(__file__).resolve().parents[2])

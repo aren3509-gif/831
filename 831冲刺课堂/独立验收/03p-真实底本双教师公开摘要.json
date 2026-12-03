@@ -1,0 +1,50 @@
+{
+  "scope": "真实Git底本；TEST模式；两个实际模型各在独立会话重新生成教师稿，通过公共propose/review/freeze流程，不写真实学习。独立于25例风险集的集成对照。",
+  "source_sha256": "779bd66bc5040ba89a62addb3dab5866211b6beaced180880a72b613e548d9f7",
+  "module_hashes": {
+    "course.py": "e54a71d4a72128c836d58c763665f34890f1bc1c10df903c349d5ff01fd439ab",
+    "teacher_pipeline.py": "fa9a64a20f49fd764ab3f6c1e0c3c6aec156079aa79f673739a148bdab8bf630",
+    "teacher_render.py": "0f601167575cb9b36e588e308675aa0c5e3c7b9851bc9c3725a1e9d2592f8ae5"
+  },
+  "models": [
+    {
+      "model": "gpt-6.2-sol",
+      "attempts": [
+        {
+          "model": "gpt-6.2-sol",
+          "candidate": "9f79cc3fcf7de1f41b16eddb8abbb022f0e0eb0704bf219f9a08f31c7372d617",
+          "allowed": true,
+          "input_hash": "fa096c3d0d1903d724f0271dfa8b62804daa1732a459e8553bc21ef7f0613b4b",
+          "body_hash": "083e893a7754917b849913bc8784e2028f2e748689eda15abea8ce1c8d0b6f73",
+          "mode": "external teacher via public propose",
+          "freeze": "4036e0e1efc14dd5818e57af196af3de332e18b2d2f9295a7799c5c2d35ab3d9",
+          "browser": "Edg/158.0.4370.45",
+          "author_identity_sha256": "d7dd19cc5f66c3daad93681d61442f45ce66e8dfadd628324e0194c87921f255",
+          "reviewer_identity_sha256": "0142acd2565fdc73a23736747e1cdd5bbddd3a91d7f63f10fb8a927005295363",
+          "counter_identity_sha256": "aa2a5d042d04ccd984397973972db42ca28028d107dd77ac39ef2eb7d3cac0b0"
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "attempts": [
+        {
+          "model": "gpt-6.1-sol",
+          "candidate": "91644b0d8105e01b9f59c8f9304ef2a7a6908f4cbab1664eb29ab88596220211",
+          "allowed": true,
+          "input_hash": "28c79182069fd2ae080aa3e452bdd47795a95a77088645d19006eafdf220ea0b",
+          "body_hash": "e02e7c7fb4ec0eabe0931628babad79082d557b71db21f954c46f6d99c552c37",
+          "mode": "external teacher via public propose",
+          "freeze": "74da1c776c96faabf0ff734cb0cf88d1511275af5934d08cf7fae1e1db03fa2d",
+          "browser": "Edg/158.0.4370.45",
+          "author_identity_sha256": "35f5f4ac73642915dd521a42eeff83c8d0e6581c130cdedabc716dc6da96756e",
+          "reviewer_identity_sha256": "5d5eae57eaede5f30e727c29c4c889edad271e5db5b3dfe912a1589fa30ac952",
+          "counter_identity_sha256": "01070c5e77c3f6bba9ae490a98b4c94ffbf58ed6e632f4c31f59584134bd640c"
+        }
+      ]
+    }
+  ],
+  "cross_model_stale_refused": true,
+  "restart_released_exact_prior_body": true,
+  "real_student_send": false
+}

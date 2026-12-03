@@ -14,6 +14,8 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
+ACTIVE_PLAN = HERE / "plan-480.json"
+ARCHIVED_PLAN = HERE / "plan.json"
 REG = "方案/课堂执行/已审课堂活动登记R5.json"
 RUN = "方案/课堂执行/正式课堂运行证据R5.json"
 CLEAN = "资料/教学备课/原题净题面/索引.json"
@@ -31,19 +33,21 @@ def _digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def _plan():
-    return json.loads((HERE / "plan.json").read_text(encoding="utf-8"))
+def _plan(plan=None):
+    if isinstance(plan,dict):
+        return plan
+    return json.loads(Path(plan or ACTIVE_PLAN).read_text(encoding="utf-8-sig"))
 
 
-def public_day(date):
+def public_day(date, plan=None):
     """Student-facing planned titles and times, including a neutral mock-day opening."""
-    item = next((d for d in _plan()["days"] if d["date"] == date), None)
+    item = next((d for d in _plan(plan)["days"] if d["date"] == date), None)
     if item is None:
         raise ValueError("本日期没有排课。")
-    fields = ("id", "title", "minutes", "role")
+    fields = ("id", "title", "minutes", "role","effectiveMinutes")
     return {
-        **{key: item[key] for key in ("day", "date", "theme", "kind", "minutes")},
-        "blocks": [{k: b[k] for k in fields} for b in item["blocks"]],
+        **{key: item[key] for key in ("day", "date", "theme", "kind", "minutes","effectiveMinutes","nonStudyMinutes") if key in item},
+        "blocks": [{k: b[k] for k in fields if k in b} for b in item["blocks"]],
     }
 
 
@@ -73,6 +77,10 @@ def _student_parts(value):
     for key in ("studentPromptForDelivery", "studentPrompt"):
         if key in value:
             return _student_parts(value[key])
+    if set(value)=={"blocks"}:
+        return _student_parts(value["blocks"])
+    if set(value)=={"originalTask","teacherAdoptedConditions"}:
+        return _student_parts(value["originalTask"])+_student_parts(value["teacherAdoptedConditions"])
     if "text" in value and set(value) <= {"type", "text", "sourceIdentity", "presentation", "alreadyPaidWithin"}:
         return _student_parts(value["text"])
     if "currentGuidedTask" in value:
@@ -115,9 +123,9 @@ def _teacher_parts(val, ref):
 class Catalog:
     """A private instructor lookup over verified source bytes for one process."""
 
-    def __init__(self, root=None):
+    def __init__(self, root=None, plan=None):
         self.root = Path(root or HERE.parent/"831只读底本").resolve(strict=True)
-        self.plan = _plan()
+        self.plan = _plan(plan)
         self._docs = {}
         self.blocks = {b["id"]: b for d in self.plan["days"] for b in d["blocks"]}
         self.activity_blocks = {b["activity"]: b["id"] for b in self.blocks.values() if "activity" in b}
@@ -339,11 +347,15 @@ class Catalog:
                     continue
                 if item.get("releaseStageId", stage_id) != stage_id:
                     raise ValueError("图的准入阶段不一致。")
+                delayed=self.plan.get("delayedFigures",{}).get(item["file"])
+                if delayed and delayed!=stage_id:
+                    continue
                 file = self._file(item["file"])
-                if _digest(file.read_bytes()) != item["sha256"]:
+                pin=item.get("sha256") or self.plan["sources"].get(item["file"])
+                if not pin or _digest(file.read_bytes()) != pin:
                     raise ValueError("本阶段图件已改变。")
-                figures.append({"file": str(file), "sha256": item["sha256"], "role": "instructor-display",
-                                "instruction": item.get("release", "")})
+                figures.append({"file": str(file), "sha256": pin, "role": "instructor-display",
+                                "instruction": item.get("release", ""),"afterFeedbackStage":delayed})
         if not body and not figures:
             raise ValueError("本阶段没有可取用的正文。")
         return {"activityId":activity,"stageId":stage_id,"materialId":material_id,"audience":m["audience"],
