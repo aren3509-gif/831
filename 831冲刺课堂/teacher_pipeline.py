@@ -223,7 +223,8 @@ def counter_evidence(c,result):
     for item in result["arithmetic"]:
         demand(isinstance(item,dict) and nonempty(item.get("quote")) and item["quote"] in c["body"]
                and item.get("op") in ("=","==","!=","<",">","<=",">="),"二审算例缺少正文或比较符。")
-        lhs,rhs=exact_expression(item.get("left")),exact_expression(item.get("right"))
+        from teacher_gate1_quant import expression
+        lhs,rhs=expression(item.get("left"),False),expression(item.get("right"),False)
         op=item["op"]
         true={"=":lhs==rhs,"==":lhs==rhs,"!=":lhs!=rhs,"<":lhs<rhs,">":lhs>rhs,"<=":lhs<=rhs,">=":lhs>=rhs}[op]
         values.append({"quote":item["quote"],"left_exact":str(lhs),"right_exact":str(rhs),"op":op,"holds":true})
@@ -467,7 +468,9 @@ class TeacherGate:
         from teacher_gate1 import proof
         identity(candidate_id)
         with exclusive(self.store/"locks"/(candidate_id+".lock")):
-            return proof(self,candidate_id,dispatch=True)
+            result=proof(self,candidate_id,dispatch=True)
+            self._content("gate1/decisions",result)
+            return result
 
     def freeze(self,candidate_id):
         identity(candidate_id)

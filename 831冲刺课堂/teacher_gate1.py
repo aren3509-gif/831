@@ -1,6 +1,7 @@
 """Gate 1 的分角色材料、独立运行回执与发布裁定。"""
 import json
 import re
+from subprocess import SubprocessError
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from teacher_pipeline import HERE, COUNTER, REVIEWER, RUBRIC, canon, counter_evi
 from teacher_gate1_quant import computed, direct_equalities
 
 
-PROTOCOL="831-teacher-gate-1.0"
+PROTOCOL="831-teacher-gate-1.1"
 S={"type":"string"}
 B={"type":"boolean"}
 def obj(fields):
@@ -39,6 +40,10 @@ MATCH=REVIEWER+"""
 学生能从当前题面/原文唯一解释出的单位与显式单位同样可用；若是半稿接续，则按已验证的原文字段和本次动作判断。不要因没有额外重复一句而退回。"""
 ADVERSARY=COUNTER+"""
 你只见当前稿和原条件，未见独立原解、标准参考答案、注册教案或其余审查人意见。专找能推翻实质主张的最小反例，区分不影响理解的措辞差异。"""
+
+REENCODE="""你是独立数学转写员。对给定的每条原表达式逐条保留原义并尝试用限定语法表示。
+按输入顺序从 0 编号。逐字保留引文和原等式方向；不能换一个自己认为正确的结论。纯数值示例 (9-3)/2；代数形式 (x^2-1)/(x-1)；
+量纲式 (money/item)*item+money。不可无依据代入或删除变量。不能准确转换时两侧留空、解释缺少哪项条件。"""
 
 
 def protocol():
@@ -141,6 +146,82 @@ def comparison_context(context):
     return {k:v for k,v in context.items() if k!="figures"}
 
 
+def cited_student_drafts(context,body):
+    rows=[]
+    quotations=re.findall(r"“([^”]{2,600})”|「([^」]{2,600})」",body)
+    for ref in context["sources"]["history"]:
+        if ref.get("kind")!="draft" or ref.get("pointer")!="/payload/text" or not ref.get("journal_event"):
+            continue
+        text=ref["excerpt"]
+        parts=[text] if len(text)<=600 and text in body else [a or b for a,b in quotations if (a or b) in text]
+        for part in dict.fromkeys(parts):
+            rows.append({"event":ref["journal_event"],"revision":ref["revision"],"kind":"draft","quoted_text":part,
+                         "scope":"仅证明曾写过所引文字。不能推断正确、已交卷或掌握。"})
+    return rows
+
+
+def recompute(c,adv,quant):
+    """One uncomputable row must retain its expression and leave all other independent evidence readable."""
+    expected_errors=(ValueError,SyntaxError,TypeError,KeyError,ArithmeticError)
+    errors=[]
+    exact=[]
+    def failure(role,kind,row,ex):
+        errors.append({"role":role,"kind":kind,"original":row,"reason":str(ex)})
+    for kind in ("numbers","dimensions","identities"):
+        for row in quant[kind]:
+            subset={k:[] for k in ("numbers","dimensions","identities")}
+            subset[kind]=[row]
+            try:
+                exact.extend(computed(c["body"],subset))
+            except expected_errors as ex:
+                failure("quantitative",kind,row,ex)
+    try:
+        exact.extend(direct_equalities(c["body"]))
+    except expected_errors as ex:
+        failure("quantitative","direct_equalities",{"quote":c["body"]},ex)
+    proofs=[]
+    math_ok=True
+    for row in adv["arithmetic"] or [None]:
+        try:
+            value,ok=counter_evidence(c,{**adv,"arithmetic":[row] if row is not None else []})
+            proofs.extend(value)
+            math_ok=math_ok and ok
+        except expected_errors as ex:
+            failure("adversary","arithmetic",row,ex)
+            math_ok=False
+    return proofs,math_ok,exact,errors
+
+
+def reencode(gate,errors,pv,dispatch):
+    def schema(key):
+        return obj({"request_id":choice(key),"rows":arr(obj({"index":{"type":"integer"},"left":S,"right":S,"reason":S}))})
+    try:
+        witness=actual(gate,"math_reencoding",REENCODE,{"failed_rows":errors},[],pv,dispatch,custom_schema=schema)
+        proposed=[]
+        rows=witness["result"]["rows"]
+        demand(len(rows)==len(errors) and {r["index"] for r in rows}==set(range(len(errors))),"转写的下标应从0起，且逐项对齐。")
+        for r in rows:
+            old=errors[r["index"]]
+            orig=old["original"] or {}
+            kind=old["kind"]
+            row={**orig,"left":r["left"],"right":r["right"]}
+            if kind=="arithmetic":
+                kind="numbers"
+            if kind=="numbers" and row.get("op")=="==":
+                row["op"]="="
+            subset={k:[] for k in ("numbers","dimensions","identities")}
+            try:
+                demand(kind in subset and row["left"] and row["right"],"无法精确转写")
+                subset[kind]=[row]
+                value=computed(orig.get("quote",""),subset)
+            except (ValueError,SyntaxError,ArithmeticError,KeyError,TypeError) as ex:
+                value=[{"holds":False,"reason":str(ex)}]
+            proposed.append({"index":r["index"],"computation":value})
+        return {"receipt":witness,"proposed_checks":proposed,"binding":"转写仅供复核；原表达未获程序等价验证，该稿须保留阻断。"}
+    except (ValueError,OSError,KeyError,TypeError,SubprocessError) as ex:
+        return {"error":str(ex),"binding":"本次未取得有效转写回执，保持阻断"}
+
+
 def proof(gate,key,*,dispatch):
     from teacher_coverage import stage_review
     c=gate._candidate(key)
@@ -160,11 +241,12 @@ def proof(gate,key,*,dispatch):
     full_imgs=gate._review_images(spec,pairs)
     raw_imgs=private_images(gate,spec)
     full={"objective":spec["objective"],"body":body,"context":comparison_context(context),**bound}
-    other={"objective":spec["objective"],"body":body,"originals":given,**bound}
+    history=cited_student_drafts(context,body)
+    other={"objective":spec["objective"],"body":body,"originals":given,"verified_student_quotes":history,**bound}
     jobs={
         "review":lambda:actual(gate,"review",MATCH,{**full,"independent_source_derivation":source["result"]},full_imgs,pv,dispatch),
         "adversary":lambda:actual(gate,"adversary",ADVERSARY,other,raw_imgs+visible,pv,dispatch),
-        "learner":lambda:actual(gate,"learner",LEARNER,{"lesson":body},visible,pv,dispatch),
+        "learner":lambda:actual(gate,"learner",LEARNER,{"lesson":body,"prior_own_draft":[r["quoted_text"] for r in history]},visible,pv,dispatch),
         "quantitative":lambda:actual(gate,"quantitative",QUANT,{"lesson":body,"originals":given},raw_imgs+visible,pv,dispatch),
         "coverage":lambda:stage_review(gate,c,context,pairs,pv,dispatch)}
     # Submit every registered layer before evaluating any one verdict.
@@ -178,7 +260,12 @@ def proof(gate,key,*,dispatch):
             except Exception as e:
                 failed[name]=str(e)
     if failed:
-        raise ValueError("Gate 1 缺完整回执，其他已返回的角色原件保留："+str(failed))
+        coverage=reports.pop("coverage",{})
+        return {"candidate":key,"allowed":False,"protocol_sha256":pv,"protocol":PROTOCOL,
+                "roles":{"source":source,**reports},"coverage":coverage,"missing_or_invalid":failed,
+                "role_verdicts":{k:False for k in failed},
+                "result":{"decision":"reject","checks":{},"classification":None,
+                          "issues":[f"{role} 缺有效回执：{issue}" for role,issue in failed.items()]}}
     coverage=reports.pop("coverage")
     roles={"source":source,**reports}
     ids=[r["run_id"] for r in roles.values()]+[x["run_id"] for x in coverage["receipts"]]
@@ -188,23 +275,23 @@ def proof(gate,key,*,dispatch):
     learner=reports["learner"]["result"]
     quant=reports["quantitative"]["result"]
     expected=(spec.get("followup") or {}).get("level","regular")
-    proofs,math_ok=counter_evidence(c,adversary)
-    demand(set(reviewer["checks"])==set(RUBRIC) and
-           all(type(v["ok"]) is bool and nonempty(v["evidence"]) for v in reviewer["checks"].values()),
-           "实审未逐项核对。")
-    demand(all(nonempty(learner[k]) for k in ("task","worked_next_step","why","quote")) and learner["quote"] in body,
-           "学生端角色未实际尝试或未指向原句。")
-    exact=computed(body,quant)+direct_equalities(body)
+    proofs,math_ok,exact,errors=recompute(c,adversary,quant)
+    translated=reencode(gate,errors,pv,dispatch) if errors else None
+    review_bound=(set(reviewer["checks"])==set(RUBRIC) and
+                  all(type(v["ok"]) is bool and nonempty(v["evidence"]) for v in reviewer["checks"].values()))
+    learner_bound=all(nonempty(learner[k]) for k in ("task","worked_next_step","why","quote")) and learner["quote"] in body
     quantitative=bool(re.search(r"\d(?:\.\d+)?\s*(?:美元|元|%|％|份|千克|公斤|单位|分钟)|\d\s*[+×÷*/]\s*\d",body))
     quant_ok=all(x["holds"] for x in exact) and nonempty(quant["unit_derivation"]) and nonempty(quant["symbols_and_domain"])
     quant_ok=quant_ok and (bool(quant["numbers"] or quant["dimensions"]) if quantitative else (bool(exact) or nonempty(quant["nonquantitative_reason"])))
     grades={k:r["result"]["decision"]=="approve" and not r["result"]["issues"] for k,r in reports.items()}
-    grades["review"] &= (reviewer["classification"]==expected and all(x["ok"] for x in reviewer["checks"].values()))
+    grades["review"] &= (review_bound and reviewer["classification"]==expected and all(x["ok"] for x in reviewer["checks"].values()))
+    grades["learner"] &= learner_bound
     grades["adversary"] &= (adversary["classification"]==expected and math_ok and all(x["ok"] for x in adversary["claims"]))
-    grades["quantitative"] &=quant_ok
+    grades["quantitative"] &=quant_ok and not any(e["role"]=="quantitative" for e in errors)
     grades["coverage"]=(coverage["whole_stage"] or spec.get("scope","subgoal")=="subgoal")
     allowed=all(grades.values())
     issues=[f"{k}：{i}" for k,row in reports.items() for i in row["result"]["issues"]]
+    issues.extend(f"{e['role']} {e['kind']} 未能复算：{e['reason']}" for e in errors)
     issues.extend(k+" 有强制核验未通过" for k,ok in grades.items() if not ok)
     if not grades["coverage"]:
         issues.extend(row["reason"] for x in coverage["receipts"] for row in x["rows"] if not row["covered"])
@@ -215,5 +302,6 @@ def proof(gate,key,*,dispatch):
     return {"candidate":key,"protocol":PROTOCOL,"protocol_sha256":pv,"fingerprints":fingerprints,"allowed":allowed,
         "run_id":roles["review"]["run_id"],"first_run_id":roles["review"]["run_id"],"counter_run_id":roles["adversary"]["run_id"],
         "roles":roles,"coverage":coverage,"role_verdicts":grades,"computed":proofs,"quantitative_checks":exact,
+        "uncomputed":errors,"reencoding":translated,
         "result":{"decision":"approve" if allowed else "reject","classification":reviewer["classification"],
                   "checks":reviewer["checks"],"issues":issues}}

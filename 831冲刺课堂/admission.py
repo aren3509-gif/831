@@ -8,7 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 # 每次独立正式裁决另存原报告，再在受版本控制的这里登记其完整字节指纹。
 # 空缺明确表示未签收。交接、目录里出现新报告或个人修改状态都不能开锁。
-RECEIPTS = {1: ("重新准入/Gate1独立验收.json", "95092ab378852a2368c8940743956e38fe0310ac01b6f8c4a73e79206bc00bf3")}
+RECEIPTS = {
+    1: ("重新准入/Gate1独立验收-v1.1.json", "ec641aaa36f6c103ec62d4437d0727ff0d84b4a54515bf4802ab96114bbf5b03"),
+    2: ("重新准入/Gate2独立验收.json", "088c2e2d796d2213c3be25bfb8a9b400b7f9f526085a7fd887286f736967a47b"),
+}
 NAMES = ("教师质量机制", "实际内容交付", "实际课程准入")
 DECISION = "未准入"
 

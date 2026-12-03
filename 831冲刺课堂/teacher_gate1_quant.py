@@ -12,6 +12,8 @@ def checked(ok,msg):
 
 
 def tree(expr):
+    if isinstance(expr,str):
+        expr=expr.translate(str.maketrans({"−":"-","×":"*","÷":"/","（":"(","）":")","·":"*"}))
     checked(isinstance(expr,str) and 0<len(expr)<=190 and
             re.fullmatch(r"[a-zA-Z0-9_ .()+*/^\-]+",expr),"复算输入须使用有限的变量、有理数及四则/整数次幂。")
     expr=expr.replace("^","**").strip()
@@ -51,13 +53,19 @@ def dimension(expr):
             return Counter({node.id:1})
         if isinstance(node,ast.Constant) and type(node.value) is int and node.value==1:
             return Counter()
-        checked(isinstance(node,ast.BinOp) and isinstance(node.op,(ast.Mult,ast.Div,ast.Pow)),"量纲只能使用乘除或整数幂。")
+        if isinstance(node,ast.UnaryOp) and isinstance(node.op,(ast.UAdd,ast.USub)):
+            return walk(node.operand)
+        checked(isinstance(node,ast.BinOp) and isinstance(node.op,(ast.Mult,ast.Div,ast.Pow,ast.Add,ast.Sub)),
+                "量纲只接受已定义单位的四则和整数幂。")
         left=walk(node.left)
         if isinstance(node.op,ast.Pow):
             power=expression(ast.get_source_segment(expr,node.right),False)
             checked(power.denominator==1 and abs(power)<=8,"量纲需小整数幂。")
             return Counter({k:v*int(power) for k,v in left.items()})
         right=walk(node.right)
+        if isinstance(node.op,(ast.Add,ast.Sub)):
+            checked(left==right,"加减项量纲不一致。")
+            return left
         for k,v in right.items(): left[k]+=v if isinstance(node.op,ast.Mult) else -v
         return left
     return {k:v for k,v in sorted(walk(n).items()) if v}
@@ -115,9 +123,12 @@ def direct_equalities(body):
         if kind!="math":
             continue
         expr=formula.replace(r"\times","*").replace(r"\cdot","*").replace(r"\div","/").replace("×","*").replace("÷","/")
-        if "=" not in expr or not re.fullmatch(r"[0-9\s.()+*/^=\-]+",expr):
+        if ("=" not in expr or not re.search(r"[0-9]",expr) or
+                not re.fullmatch(r"[0-9\s.()+*/^=\-]+",expr)):
             continue
         sides=expr.split("=")
+        if not all(s.strip() for s in sides):
+            continue
         values=[expression(side,False) for side in sides]
         negated=bool(re.match(r"\s*(?:这个等式|的等式|这一步)?(?:是错误的|不成立|是错的)",body[offset:]) or
                      re.search(r"(?:错误写法|误写为|错写为)[：:\s]*$",body[:start]))

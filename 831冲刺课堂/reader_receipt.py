@@ -136,7 +136,8 @@ def serve(folder):
                     return self.reply(422)
                 receipt={"mode":expected["mode"],"page_sha256":expected["page_sha256"],"body_sha256":expected["body_sha256"],
                          "mathCount":len(sample["trees"]),"imageCount":len(sample["images"]),"width":sample["width"],
-                         "observed":datetime.now(timezone.utc).isoformat(),"humanAttentionProven":False}
+                    "observed":datetime.now(timezone.utc).isoformat(),"humanAttentionProven":False,
+                    "ticket":folder.name,"route_sha256":digest(("http://"+authority+route).encode())}
                 if not (folder/"receipt.json").exists():
                     write_once(folder/"receipt.json",receipt)
                 self.reply(200)

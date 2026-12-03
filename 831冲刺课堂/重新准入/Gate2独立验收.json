@@ -1,0 +1,133 @@
+{
+  "gate": 2,
+  "passed": false,
+  "cases": [
+    {
+      "id": "K1",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "receiptSha256": "07d5d370ef95fd1294492818331934f428fa737abc162b0898b936b34c618f54",
+        "firstWorkReceiptSha256": "760ec98640595eb4ca3870d1e9fc8739935728c1277b1a2f3ac861f8c9efb840",
+        "firstAt": "2026-12-03T21:32:29.809Z",
+        "reissuedAt": "2026-12-03T21:33:56.095Z",
+        "actualMismatch": "首次助手可见消息将“也要交”变成“也得交”，后发正确消息与封签全文一致。",
+        "correctReissueBound": true,
+        "bodySha256": "5c383129e6e4b3dfe6115e0933b54e6daefcaa2a6e52c2734189d8d727a171c7",
+        "seal": "5e5fc970d40a325442e082056a5bdb26a93c1f590b7a1b9a8bfddee10bbfab69",
+        "workMessageSha256": "6b2c0e7993aa32aa82f511c4e0c0d4b11db5cc7bfd6b281d2fda62b059f0d774",
+        "mode": "两条不同的实际Work消息分别回查。事后拒绝错误记录无法撤回已显示的改字正文。"
+      }
+    },
+    {
+      "id": "K2",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "readbackSha256": "3e6e00a40b2a50f648560325141ff86469c931dea45766b6b51ca91f082ff94d",
+        "width": 748,
+        "math": 1,
+        "images": 1,
+        "endpoint": "本机受控Edge接收端；聊天客户端渲染像素及真人注意力无独立回执。"
+      }
+    },
+    {
+      "id": "K3",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "mode": "合成模型独写及真实档案、备份、跨进程恢复；没有真实学生成绩。",
+        "revision": 9,
+        "head": "9cbc53789d2e5f5f6e42f6c76852deb20163a4081718db3c0126bc97f547e029",
+        "originalSha256": "d77cc9bf36a906f620046c40a92d5b7743c16041826bc8bae4f340c704bd6c2e",
+        "secondVolume": true
+      }
+    },
+    {
+      "id": "K4",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "blocked": [
+          "实发消息一处更字",
+          "串阶段",
+          "读回缺失"
+        ],
+        "checked": 3
+      }
+    },
+    {
+      "id": "K5",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "approvedFollowup": "37996729c5a9bc416f54bdb46a4f9b27084d3998f72a0db253050d674db1e216",
+        "heldOutOfScope": true,
+        "approvedRoles": {
+          "adversary": true,
+          "coverage": true,
+          "learner": true,
+          "quantitative": true,
+          "review": true
+        },
+        "heldRoles": {
+          "adversary": false,
+          "coverage": true,
+          "learner": false,
+          "quantitative": false,
+          "review": false
+        },
+        "followupSentToHuman": false,
+        "scope": "同一母稿下预设追问验证，包含实际多层审查和越级阻断。没有学生发来的Work追问，未将教师自拟问题冒充真人。"
+      }
+    },
+    {
+      "id": "K6",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "evidence": {
+        "modelChecks": [
+          {
+            "model": "gpt-6.1-sol",
+            "exact": true,
+            "bodySha256": "5c383129e6e4b3dfe6115e0933b54e6daefcaa2a6e52c2734189d8d727a171c7"
+          },
+          {
+            "model": "gpt-6.2-sol",
+            "exact": true,
+            "bodySha256": "5c383129e6e4b3dfe6115e0933b54e6daefcaa2a6e52c2734189d8d727a171c7"
+          }
+        ],
+        "scope": "两种模型从实发封签读回，同一原图与公式身份。"
+      }
+    }
+  ],
+  "productSha256": {
+    "teacher_gate1.py": "14fb9a23ef884077f67f7b79305e317f6ee6a178995e70259efb46ecfc4c6673",
+    "teacher_gate1_quant.py": "a4447687a727ca0d01b2add4cfa1b781ac9f984294937699e9ea86da531ea085",
+    "teacher_pipeline.py": "2a845a30158e7f82c28549745ed2017a86f69c9ff5942c70a331048a24cb8e61",
+    "teacher_coverage.py": "c88945a8e46fbc32e8c9cb59b18070fd4df9fafc6b17134eb7a4b2f184f9b0c2",
+    "teacher_render.py": "0f601167575cb9b36e588e308675aa0c5e3c7b9851bc9c3725a1e9d2592f8ae5",
+    "teacher_history.py": "6b62ef63ac6d68e84e27cd1d6a3d44f8fefc500e3114f4701d316e4b25254bbe",
+    "textbook_source.py": "1651a10743113242f9efe00bf2dfe351679ea7d5862dd6fede037105c4a8d89a",
+    "course.py": "e54a71d4a72128c836d58c763665f34890f1bc1c10df903c349d5ff01fd439ab",
+    "grading.py": "4774203b44df6588c51b8ec817e3644f6a33cd133e19db4e2b37f553423a8309",
+    "teacher_source_blobs.json": "59a922a910eb004271f6baab2254db5445f671d2bda08991c27254a3c10fab95",
+    "指定书目.json": "ca2399dc7fcd704702439ba324afc54d50012af9ce1e512abb0997cd4478c99a",
+    "classroom.py": "dde1a58a0ff9b780687b91b892eff36573ebbec76b1b28da20ec00e7db27f4fe",
+    "journal.py": "0aeed54bd965d66b8e820898b1488bc4ff00112616070122aa50a916311eb6ed",
+    "study_clock.py": "10f5962eb913a6f701e0126a09c8a2c9c7502e0875bc532ba111d3be207ec5cd",
+    "verified_delivery.py": "9c4b2cb70f900e30b15be03526fd7f2d3073c468b9de46c5056ae292cf72ec38",
+    "reader_receipt.py": "aa8f988f890d9426120ffc2ec3024628c8e82ac5c4a93a974f771a75838506b0",
+    "storage.py": "8b7b2f555bed4d5899984e19181d11bd855ff842f95e780640d217edeb8466a0",
+    "work_readback.py": "2ddd1a4e7a6ebf8dcdf9867206cbacc415f0d3fe994da212d068da0182cf2261"
+  },
+  "preregSha256": "e110a8d834202711e337a1226bb4982ab5058145f1a83b08d5a3751df7bb8c04",
+  "time": "2026-12-03T21:35:50.284785+00:00",
+  "fixtureHistory": [
+    "原夹具缺确切后继任务与核答，程序拒绝整段",
+    "r2无来源的计费时段及审查者错算均保留",
+    "r3按统一坐标校正图，使用真实净题和核答绑定，重新全审。"
+  ],
+  "note": "真实消息与浏览器由教师主动触发，无人值守及其他设备未验证。"
+}
