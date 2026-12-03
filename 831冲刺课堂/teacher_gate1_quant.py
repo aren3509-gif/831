@@ -1,0 +1,127 @@
+"""Gate 1 单位、量纲、精确数与代数复算。只解释受限的四则运算树。"""
+import ast
+import operator
+import re
+from collections import Counter
+from fractions import Fraction
+
+
+def checked(ok,msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def tree(expr):
+    checked(isinstance(expr,str) and 0<len(expr)<=190 and
+            re.fullmatch(r"[a-zA-Z0-9_ .()+*/^\-]+",expr),"复算输入须使用有限的变量、有理数及四则/整数次幂。")
+    expr=expr.replace("^","**").strip()
+    value=ast.parse(expr,mode="eval").body
+    checked(len(list(ast.walk(value)))<=70,"复算式太长。")
+    return expr,value
+
+
+def expression(expr,symbolic):
+    import sympy as sp
+    expr,node=tree(expr)
+    def walk(n):
+        if isinstance(n,ast.Constant) and type(n.value) in (int,float):
+            word=ast.get_source_segment(expr,n)
+            checked(len(word)<40,"数值超出复算范围。")
+            return sp.Rational(word) if symbolic else Fraction(word)
+        if symbolic and isinstance(n,ast.Name) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,19}",n.id):
+            return sp.Symbol(n.id, real=True)
+        if isinstance(n,ast.UnaryOp) and isinstance(n.op,(ast.UAdd,ast.USub)):
+            return walk(n.operand)*(1 if isinstance(n.op,ast.UAdd) else -1)
+        checked(isinstance(n,ast.BinOp) and type(n.op) in (ast.Add,ast.Sub,ast.Mult,ast.Div,ast.Pow),"复算操作无效。")
+        lhs,rhs=walk(n.left),walk(n.right)
+        if isinstance(n.op,ast.Pow):
+            checked(rhs.is_Integer is True if symbolic else rhs.denominator==1,"指数须是小整数。")
+            checked(abs(int(rhs))<=8,"指数过大。")
+        if isinstance(n.op,ast.Div):
+            checked(rhs!=0,"复算式除零。")
+        return {ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:operator.truediv,ast.Pow:operator.pow}[type(n.op)](lhs,rhs)
+    return walk(node)
+
+
+def dimension(expr):
+    expr,n=tree(expr)
+    def walk(node):
+        if isinstance(node,ast.Name):
+            checked(re.fullmatch("[a-z][a-z0-9_]{0,18}",node.id),"量纲使用小写英文标识。")
+            return Counter({node.id:1})
+        if isinstance(node,ast.Constant) and type(node.value) is int and node.value==1:
+            return Counter()
+        checked(isinstance(node,ast.BinOp) and isinstance(node.op,(ast.Mult,ast.Div,ast.Pow)),"量纲只能使用乘除或整数幂。")
+        left=walk(node.left)
+        if isinstance(node.op,ast.Pow):
+            power=expression(ast.get_source_segment(expr,node.right),False)
+            checked(power.denominator==1 and abs(power)<=8,"量纲需小整数幂。")
+            return Counter({k:v*int(power) for k,v in left.items()})
+        right=walk(node.right)
+        for k,v in right.items(): left[k]+=v if isinstance(node.op,ast.Mult) else -v
+        return left
+    return {k:v for k,v in sorted(walk(n).items()) if v}
+
+
+def computed(body,report):
+    import sympy as sp
+    rows=[]
+    ops={"=":operator.eq,"!=":operator.ne,"<":operator.lt,">":operator.gt,"<=":operator.le,">=":operator.ge}
+    for k in ("numbers","identities","dimensions"):
+        for row in report[k]:
+            checked(isinstance(row,dict) and row["quote"] and row["quote"] in body,"复算须逐字指向候选正文。")
+            if k=="numbers":
+                lhs,rhs=expression(row["left"],False),expression(row["right"],False)
+                valid=ops[row["op"]](lhs,rhs)
+            elif k=="identities":
+                lhs,rhs=expression(row["left"],True),expression(row["right"],True)
+                valid=sp.cancel(lhs-rhs)==0
+                required=set()
+                for side in ("left","right"):
+                    text,root=tree(row[side])
+                    for node in ast.walk(root):
+                        if not isinstance(node,ast.BinOp):
+                            continue
+                        factor=None
+                        if isinstance(node.op,ast.Div):
+                            factor=node.right
+                        elif isinstance(node.op,ast.Pow) and expression(ast.get_source_segment(text,node.right),False)<0:
+                            factor=node.left
+                        if factor is not None:
+                            src=ast.get_source_segment(text,factor)
+                            if expression(src,True).free_symbols:
+                                required.add(src)
+                stated={str(expression(v,True)) for v in row.get("nonzero",[])}
+                covered=all(str(expression(v,True)) in stated for v in required)
+                rows.append({"type":k,"quote":row["quote"],"left":str(lhs),"right":str(rhs),
+                             "requires_nonzero":sorted(required),"domain_evidence":row.get("domain_evidence",""),
+                             "holds":bool(valid and covered and (not required or row.get("domain_evidence","").strip()))})
+                continue
+            else:
+                lhs,rhs=dimension(row["left"]),dimension(row["right"])
+                valid=lhs==rhs
+            rows.append({"type":k,"quote":row["quote"],"left":str(lhs),"right":str(rhs),"holds":bool(valid)})
+    return rows
+
+
+def direct_equalities(body):
+    """Recompute complete arithmetic equalities displayed as mathematics, before trusting a model's inventory."""
+    from teacher_render import pieces
+    rows=[]
+    offset=0
+    for kind,quote,formula in pieces(body):
+        start=offset
+        offset+=len(quote)
+        if kind!="math":
+            continue
+        expr=formula.replace(r"\times","*").replace(r"\cdot","*").replace(r"\div","/").replace("×","*").replace("÷","/")
+        if "=" not in expr or not re.fullmatch(r"[0-9\s.()+*/^=\-]+",expr):
+            continue
+        sides=expr.split("=")
+        values=[expression(side,False) for side in sides]
+        negated=bool(re.match(r"\s*(?:这个等式|的等式|这一步)?(?:是错误的|不成立|是错的)",body[offset:]) or
+                     re.search(r"(?:错误写法|误写为|错写为)[：:\s]*$",body[:start]))
+        equal=all(v==values[0] for v in values[1:])
+        rows.append({"type":"direct_numeric_equality","quote":quote,"values":[str(v) for v in values],
+                     "presented_as_incorrect":negated,"equal":equal,"holds":equal!=negated})
+    return rows

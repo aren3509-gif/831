@@ -42,6 +42,50 @@ def registered_units(gate,spec):
     return units
 
 
+def stage_review(gate,c,context,pairs,protocol_sha,dispatch):
+    """Inspect the registered full stage, even for subgoals and rejected first reviews."""
+    from teacher_gate1 import actual,arr,choice,obj,S,B
+    from teacher_pipeline import canon,digest,demand,nonempty
+    spec=c["spec"]
+    units=registered_units(gate,spec)
+    block=spec["block_id"]
+    stages=gate.catalog.stages(block)
+    target=next(s for s in stages if s["stageId"]==spec["stage_id"])
+    # Actual independent prompt and answer are private comparison material. They never enter the learner role.
+    downstream=[]
+    for s in stages[stages.index(target):]:
+        for m in s["materials"]:
+            if m["contentType"] in ("netQuestion","answer"):
+                actual_material=gate.catalog.material(block,s["stageId"],m["materialId"])
+                downstream.append({"stage":s["stageId"],"kind":m["contentType"],"body":actual_material["body"],
+                                   "figures":[x["sha256"] for x in actual_material["figures"]],"outputs":s["outputKeys"]})
+    chain={"prerequisites":target["prerequisites"],"scheduled_downstream":downstream,
+           "private_successor_reference":context["sources"]["successor"],"private_solution_reference":context["sources"]["solution"]}
+    required="以私有后继净题及核答核对本段目标、先修、示范、下一笔和独立交接，正文不泄露后继独写的解。若无法定位实际所需任务/核答或无法据已教内容接手，判 missing。"
+    units.append({"id":"handoff","material_id":spec["material_id"],"heading":"教学闭环","required_source":required,
+                  "source_sha256":digest(canon(chain))})
+    fingerprint=digest(canon(units))
+    receipts=[]
+    for offset in range(0,len(units),12):
+        chunk=units[offset:offset+12]
+        ids=[x["id"] for x in chunk]
+        packet={"registered_stage":c["spec"]["stage_id"],"all_registered_units":units,"check_units":chunk,
+                "student_visible_body":c["body"],"grounded_context":context,"private_task_and_check":chain}
+        def schema(key):
+            return obj({"request_id":choice(key),"items":arr(obj({"id":choice(*ids),"covered":B,"quote":S,"reason":S}))})
+        record=actual(gate,"coverage",PROMPT,packet,gate._review_images(c["spec"],pairs),protocol_sha,dispatch,custom_schema=schema)
+        rows=record["result"]["items"]
+        demand(len(rows)==len(ids) and {row["id"] for row in rows}==set(ids) and
+               all(type(row["covered"]) is bool and nonempty(row["reason"]) and
+                   (not row["covered"] or nonempty(row["quote"]) and row["quote"] in c["body"]) for row in rows),
+               "整段独审未逐项覆盖实际登记或缺少相应原句。")
+        receipts.append({"ids":ids,"run_id":record["run_id"],"request_id":record["request_id"],"rows":rows,
+                         "receipt_sha256":record["receipt_sha256"]})
+    return {"whole_stage":all(row["covered"] for r in receipts for row in r["rows"]),
+            "registered_units_sha256":fingerprint,"registered_count":len(units),"receipts":receipts,
+            "trigger":"registered-stage-record","scope":c["spec"].get("scope","subgoal")}
+
+
 def certificate(gate,candidate_id,*,dispatch):
     from grading import collect_codex_result
     from teacher_pipeline import canon,digest,load,save,demand,nonempty,invoke

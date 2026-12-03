@@ -1,0 +1,79 @@
+{
+  "type": "开发侧确定性测试，不计入独立盲测",
+  "protocolSha256": "33747ba0992e9bbb324b87e1bf3a2b8bbfed172a451a4fee6b6493ae104f9bc6",
+  "results": [
+    {
+      "check": "无模型见证时，从显示公式抽取真假与显式举错",
+      "observed": [
+        true,
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "check": "有理数精确相加",
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "金额与单价相加的量纲矛盾",
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "单价乘数量的量纲还原",
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "错误代数展开",
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "等价因式分解",
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "约分遗漏原分母",
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "约分保留原分母",
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "原负幂也须保留定义域",
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "上版整段原件保留且可以只读核对",
+      "observed": "archive-read-only",
+      "expected": "archive-read-only"
+    },
+    {
+      "check": "上版封签不能发布",
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "正常冻结入口拒绝缺失独立实审回执",
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "提前调用未创建TEST封签",
+      "observed": 0,
+      "expected": 0
+    }
+  ]
+}

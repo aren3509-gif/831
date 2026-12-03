@@ -1,11 +1,82 @@
-"""本次交付的正式准入裁决；修改裁决必须随独立验证出新版。"""
+"""本版的分阶段准入。由独立验收签收精确版本，只能按顺序评定。"""
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
 
+
+ROOT = Path(__file__).resolve().parent
+# 每次独立正式裁决另存原报告，再在受版本控制的这里登记其完整字节指纹。
+# 空缺明确表示未签收。交接、目录里出现新报告或个人修改状态都不能开锁。
+RECEIPTS = {1: ("重新准入/Gate1独立验收.json", "95092ab378852a2368c8940743956e38fe0310ac01b6f8c4a73e79206bc00bf3")}
+NAMES = ("教师质量机制", "实际内容交付", "实际课程准入")
 DECISION = "未准入"
-REASONS = (
-    "全部拟授目标的独立审查及学生端实际显示证据尚未齐备",
-    "独立留出批 B 为 23/25，最终增量批 C 全部预定检查层为 6/9，未达到事前标准",
-)
+
+
+def _verified_record(number, path, expected_digest):
+    raw = (ROOT / path).read_bytes()
+    if sha256(raw).hexdigest() != expected_digest:
+        raise ValueError("独立裁决版本不符")
+    entry = json.loads(raw)
+    if type(entry["gate"]) is not int or entry["gate"] != number or type(entry["passed"]) is not bool:
+        raise ValueError("独立裁决结构不完整")
+    for name, expected in entry["productSha256"].items():
+        if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
+            raise ValueError("验收后程序或材料发生变动：" + name)
+    if not entry["productSha256"]:
+        raise ValueError("缺少被测版本")
+    cases = entry["cases"]
+    if not cases or len({c["id"] for c in cases}) != len(cases):
+        raise ValueError("独立验收缺少唯一用例")
+    if entry["passed"] and any(c["passed"] is not True or c["criticalFalseRelease"] is not False for c in cases):
+        raise ValueError("独立裁决与逐项结果冲突")
+    return entry
+
+
+def gates():
+    result = []
+    for number, title in enumerate(NAMES, start=1):
+        row = {"gate":number,"name":title,"passed":False}
+        if result and not result[-1]["passed"]:
+            row["status"] = "未进入：前关未通过"
+        elif number not in RECEIPTS:
+            row["status"] = "缺少本版独立准入签收"
+        else:
+            try:
+                entry = _verified_record(number, *RECEIPTS[number])
+                row.update(passed=entry["passed"], status="通过" if entry["passed"] else "独立验收未通过",
+                           report=RECEIPTS[number][0])
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+                row["status"] = "阻断：" + str(error)
+        result.append(row)
+    return result
+
+
+def _day_permit(decisions):
+    for row in decisions:
+        if not row["passed"]:
+            raise RuntimeError(f"831 正式课保持关闭。Gate {row['gate']} {row['status']}。")
+    # 即使三关均通过，本日仍需有明确日签；模考和考前强化不能以零讲授自动获准。
+    today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    day_entry = _verified_record(3, *RECEIPTS[3]).get("approvedDates", {}).get(today)
+    if not day_entry:
+        raise RuntimeError("831 正式课保持关闭。今天缺少独立日签。")
+    from preparation_status import status
+    day = next(iter(status(today)["days"]), None)
+    if (day is None or day["pending"] or day["ready"] != day_entry["materials"] or
+            day["seals"] != day_entry["seals"]):
+        raise RuntimeError("831 正式课保持关闭。当日讲授清单尚未全部通过。")
 
 
 def require_live():
-    raise RuntimeError("831 正式课保持关闭。" + "。".join(REASONS))
+    _day_permit(gates())
+
+
+def report():
+    decisions = gates()
+    try:
+        _day_permit(decisions)
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        return {"decision":DECISION, "stages":decisions, "blocking":str(error)}
+    return {"decision":"可申请当日授权", "stages":decisions,
+            "authorization":"授权与开课仍使用当次真实消息和私人账本"}

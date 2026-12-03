@@ -143,7 +143,7 @@ def invoke(instructions, packet, images, timeout=600, *, schema=None):
                 "completed_at":stamp(),"result":result,"mode":"fresh-codex/no-tools"}
 
 
-AUTHOR = r"""你是831课程的任课教师。只编写给学生的一次可教会的小目标正文，不冒充已开课及学生经历。
+AUTHOR = r"""你是831课程的任课教师。依据 scope 编写本次候选正文。subgoal 只讲一次能接手的小目标；complete-stage 覆盖登记阶段的每个必要教学环节，保留示范、接手和停等。不得把独立题的答案写进讲解。勿冒充已开课及学生经历。
 准确使用源资料，按单一最小目标解释为什么、怎样写、怎样自检，细分初学者第一步和边界；该讲授的示范要真正展示。
 忠实区分教材例、教学改编、邻近真题；若另有独立作答题，只教方法和已准入的例，不剧透净题的解。
 有前稿/真实退回时逐条处理后另交修订。不要把材料名冒充解释，不能把教材未写的假设说成原文明示。
@@ -419,7 +419,10 @@ class TeacherGate:
 
     def generate(self,spec,*,parent=None):
         context,pairs=self._prepare(spec)
-        packet={"objective":spec["objective"],"context":context}
+        packet={"objective":spec["objective"],"scope":spec.get("scope","subgoal"),"context":context}
+        if packet["scope"]=="complete-stage":
+            from teacher_coverage import registered_units
+            packet["registered_stage"]=registered_units(self,spec)
         if parent:
             old=self._candidate(parent)
             packet["previous_body"]=old["body"]
@@ -454,129 +457,92 @@ class TeacherGate:
         return {**record,"allowed":bool(ok)}
 
     def _review_record(self,key):
-        c=self._candidate(key)
-        first=self._first_record(key)
-        if not first["allowed"]:
-            return {**first,"first_run_id":first["run_id"],"counter_run_id":None}
-        second=self._doc("audits",key)
-        sid,result=collect_codex_result(second["witness"]["events"])
-        demand(second["candidate"]==key and sid not in (c["author_id"],first["run_id"])
-               and sid==second["run_id"] and result==second["result"] and result.get("request_id")==key,
-               "两次独审须盲派、异签并绑定同一原稿。")
-        computed,math_ok=counter_evidence(c,result)
-        expected=(c["spec"].get("followup") or {}).get("level","regular")
-        allowed=(math_ok and result["decision"]=="approve" and result["classification"]==expected
-                 and not result["issues"] and all(row["ok"] for row in result["claims"]))
-        return {"candidate":key,"run_id":first["run_id"],"first_run_id":first["run_id"],"counter_run_id":sid,
-                "allowed":allowed,"first":first,"counter":second,"computed":computed,
-                "result":{"decision":"approve" if allowed else "reject","classification":result["classification"],
-                          "checks":first["result"]["checks"],"issues":result["issues"],"claims":result["claims"],
-                          "arithmetic":computed,"counterexample":result["counterexample"],"boundary":result["boundary"]}}
+        return self.preflight(key)
+
+    def preflight(self,candidate_id):
+        from teacher_gate1 import proof
+        return proof(self,identity(candidate_id),dispatch=False)
 
     def review(self,candidate_id):
+        from teacher_gate1 import proof
         identity(candidate_id)
         with exclusive(self.store/"locks"/(candidate_id+".lock")):
-            return self._review_locked(candidate_id)
-
-    def _review_locked(self,candidate_id):
-        c=self._candidate(candidate_id)
-        dest=self.store/"reviews"/(candidate_id+".json")
-        context,pairs=self._prepare(c["spec"])
-        demand(digest(canon(context))==c["context_sha256"],"来源、母稿或题段已变化，须另提新稿。")
-        packet={"request_id":candidate_id,"objective":c["spec"]["objective"],"body":c["body"],"context":context}
-        if not dest.exists():
-            witness=self._dispatch(REVIEWER,packet,self._review_images(c["spec"],pairs))
-            result=witness["result"]
-            demand(isinstance(result,dict) and result.get("request_id")==candidate_id and witness["run_id"]!=c["author_id"]
-                   and result.get("decision") in ("approve","reject") and result.get("classification") in ("regular","A","B","C")
-                   and isinstance(result.get("issues"),list),"实际审查回执不完整。")
-            checks=result.get("checks",{})
-            demand(isinstance(checks,dict) and set(checks)==set(RUBRIC)
-                   and all(isinstance(v,dict) and type(v.get("ok")) is bool and nonempty(v.get("evidence"))
-                           for v in checks.values()),"实审必须逐项给出具体核据。")
-            expected=(c["spec"].get("followup") or {}).get("level","regular")
-            allowed=result["decision"]=="approve" and not result["issues"] and all(x["ok"] for x in checks.values()) and result["classification"]==expected
-            record={"candidate":candidate_id,"run_id":witness["run_id"],"result":result,
-                    "allowed":allowed,"witness":witness}
-            try:
-                save(dest,canon(record))
-            except ValueError:
-                if not dest.exists(): raise
-        first=self._first_record(candidate_id)
-        audit=self.store/"audits"/(candidate_id+".json")
-        if first["allowed"] and not audit.exists():
-            witness=self._dispatch(COUNTER,packet,self._review_images(c["spec"],pairs))
-            result=witness["result"]
-            demand(isinstance(result,dict) and result.get("request_id")==candidate_id
-                   and witness["run_id"] not in (c["author_id"],first["run_id"]),"二审者或二审对象有误。")
-            counter_evidence(c,result)
-            record={"candidate":candidate_id,"run_id":witness["run_id"],"result":result,"witness":witness}
-            try:
-                save(audit,canon(record))
-            except ValueError:
-                if not audit.exists(): raise
-        return self._review_record(candidate_id)
+            return proof(self,candidate_id,dispatch=True)
 
     def freeze(self,candidate_id):
         identity(candidate_id)
         with exclusive(self.store/"locks"/(candidate_id+".lock")):
-            return self._freeze_locked(candidate_id)
-
-    def _freeze_locked(self,candidate_id):
-        from teacher_coverage import certificate
-        c=self._candidate(candidate_id)
-        review=self._review_record(candidate_id)
-        demand(review["allowed"],"本稿实际审查未通过，请保留退回记录并另交修订。")
-        coverage=certificate(self,candidate_id,dispatch=True)
-        demand(coverage["scope"]=="subgoal" or coverage["whole_stage"],
-               "整段独审发现必要教学尚未完善，另修原稿后重审。")
-        stage=self.store/"display"/candidate_id
-        index=stage/"seal-v2.json"
-        if index.exists():
-            key=load(index)["freeze_id"]
-            self.release(key)
+            c=self._candidate(candidate_id)
+            review=self.preflight(candidate_id)
+            demand(review["allowed"],"Gate 1 有实质退回；各独立角色及全阶段覆盖意见已分别封存。")
+            stage=self.store/"display"/candidate_id/("g1-"+review["protocol_sha256"][:16])
+            index=stage/"seal.json"
+            if index.exists():
+                key=load(index)["freeze_id"]
+                self.release(key)
+                return key
+            context,pairs=self._prepare(c["spec"])
+            demand(digest(canon(context))==c["context_sha256"],"当前课程依据与候选不同。")
+            page,formulas=render_page(c["body"],pairs)
+            save(stage/"lesson.html",page)
+            dom,png=browser_proof(stage/"lesson.html",c["body"],formulas,[f for f,_ in pairs])
+            save(stage/"390.png",png)
+            coverage=review["coverage"]
+            scope="complete-stage" if c["spec"].get("scope")=="complete-stage" and coverage["whole_stage"] else "subgoal"
+            record={"version":3,"protocol":review["protocol"],"protocol_sha256":review["protocol_sha256"],"mode":self.mode,
+                    "candidate_id":candidate_id,"body_sha256":c["body_sha256"],"fingerprints":review["fingerprints"],
+                    "review_sha256":digest(canon(review)),"scope":scope,"coverage_sha256":digest(canon(coverage)),
+                    "figures":[f for f,_ in pairs],"formulas":formulas,"html_sha256":digest(page),"display":dom}
+            key=self._content("freezes",record)
+            save(index,canon({"freeze_id":key}))
             return key
-        context,pairs=self._prepare(c["spec"])
-        demand(digest(canon(context))==c["context_sha256"],"来源发生变化。")
-        doc,formulas=render_page(c["body"],pairs)
-        save(stage/"lesson.html",doc)
-        dom,png=browser_proof(stage/"lesson.html",c["body"],formulas,[f for f,_ in pairs])
-        save(stage/"390.png",png)
-        frozen={"version":2,"mode":self.mode,"candidate_id":candidate_id,"body_sha256":c["body_sha256"],
-                "context_sha256":c["context_sha256"],"figures":[f for f,_ in pairs],"formulas":formulas,
-                "html_sha256":digest(doc),"review_sha256":digest(canon(review)),"reviewer_run_id":review["run_id"],
-                "counter_run_id":review["counter_run_id"],"display":dom,
-                "scope":coverage["scope"],"coverage_sha256":digest(canon(coverage))}
-        key=self._content("freezes",frozen)
-        save(index,canon({"freeze_id":key}))
-        return key
+
+    def historical_readback(self,freeze_id):
+        f=self._doc("freezes",freeze_id)
+        demand(digest(canon(f))==freeze_id and f["mode"]==self.mode,"旧封签身份或摘要不符。")
+        c=self._candidate(f["candidate_id"])
+        demand(c["body_sha256"]==f["body_sha256"],"历史正文摘要不符。")
+        return {"freeze_id":freeze_id,"candidate_id":f["candidate_id"],"body":c["body"],
+                "body_sha256":c["body_sha256"],"version":f["version"],"use":"archive-read-only"}
 
     def release(self,freeze_id):
-        from teacher_coverage import certificate
         f=self._doc("freezes",freeze_id)
-        demand(digest(canon(f))==freeze_id and f["mode"]==self.mode and f["version"]==2,"须使用经双独审的新封签。")
+        demand(digest(canon(f))==freeze_id and f["mode"]==self.mode and f["version"]==3,
+               "旧封签保留作历史，放行须有当前 Gate 1 独立证据。")
         c=self._candidate(f["candidate_id"])
-        review=self._review_record(f["candidate_id"])
-        stage=self.store/"display"/f["candidate_id"]
-        demand(review["allowed"] and digest(canon(review))==f["review_sha256"] and review["run_id"]==f["reviewer_run_id"]
-               and review["counter_run_id"]==f["counter_run_id"]
-               and digest((stage/"lesson.html").read_bytes())==f["html_sha256"]
-               and digest((stage/"390.png").read_bytes())==f["display"]["screenshot_sha256"]
-               and f["body_sha256"]==c["body_sha256"] and f["context_sha256"]==c["context_sha256"],
-               "原稿、实审、公式呈现或图件证据不能回读。")
-        context,_=self._prepare(c["spec"])
-        demand(digest(canon(context))==f["context_sha256"],"当前阶段材料、母稿及各类引用与本封签不一致。")
-        coverage=certificate(self,f["candidate_id"],dispatch=False)
-        demand((coverage["scope"]=="subgoal" and "scope" not in f)
-               or (f.get("scope")==coverage["scope"] and f.get("coverage_sha256")==digest(canon(coverage))
-                and (coverage["scope"]=="subgoal" or coverage["whole_stage"])),"整阶段覆盖审查不能回读。")
+        review=self.preflight(f["candidate_id"])
+        coverage=review["coverage"]
+        stage=self.store/"display"/f["candidate_id"]/("g1-"+review["protocol_sha256"][:16])
+        _,pairs=self._prepare(c["spec"])
+        page,formulas=render_page(c["body"],pairs)
+        expected_scope="complete-stage" if c["spec"].get("scope")=="complete-stage" and coverage["whole_stage"] else "subgoal"
+        demand(review["allowed"] and review["protocol_sha256"]==f["protocol_sha256"] and
+               load(stage/"seal.json")=={"freeze_id":freeze_id} and f["scope"]==expected_scope and
+               f["protocol"]==review["protocol"] and f["figures"]==[fig for fig,_ in pairs] and
+               f["formulas"]==formulas and digest(page)==f["html_sha256"] and
+               review["fingerprints"]==f["fingerprints"] and digest(canon(review))==f["review_sha256"] and
+               digest(canon(coverage))==f["coverage_sha256"] and f["body_sha256"]==c["body_sha256"] and
+               digest((stage/"lesson.html").read_bytes())==f["html_sha256"] and
+               digest((stage/"390.png").read_bytes())==f["display"]["screenshot_sha256"] and
+               (f["scope"]=="subgoal" or coverage["whole_stage"]),"独审、完整阶段、版本或显示证据不能回读。")
         return {**{k:c["spec"][k] for k in ("block_id","stage_id","material_id","objective")},
                 "body":c["body"],"body_sha256":f["body_sha256"],"figures":f["figures"],"formulas":f["formulas"],
-                "freeze_id":freeze_id,"candidate_id":f["candidate_id"],"reviewer_run_id":review["run_id"],
-                "counter_run_id":review["counter_run_id"],
-                "scope":coverage["scope"],"coverage":coverage,
-                "mode":self.mode,"presentation_path":str(stage/"lesson.html"),"page_path":str(stage/"lesson.html"),
-                "page_sha256":f["html_sha256"],"display":f["display"]}
+                "freeze_id":freeze_id,"candidate_id":f["candidate_id"],"reviewer_run_id":review["first_run_id"],
+                "counter_run_id":review["counter_run_id"],"role_run_ids":{k:r["run_id"] for k,r in review["roles"].items()},
+                "scope":f["scope"],"coverage":coverage,"mode":self.mode,"protocol":f["protocol"],
+                "fingerprints":review["fingerprints"],"presentation_path":str(stage/"lesson.html"),
+                "page_path":str(stage/"lesson.html"),"page_sha256":f["html_sha256"],"display":f["display"]}
+
+    def verify_reuse(self,freeze_id,spec,body):
+        from teacher_gate1 import raw_sources
+        old=self.release(freeze_id)
+        c=self._candidate(old["candidate_id"])
+        context,_=self._prepare(spec)
+        demand(spec==c["spec"] and body==c["body"] and digest(canon(context))==c["context_sha256"] and
+               digest(canon(raw_sources(context)))==old["fingerprints"]["sources"] and
+               digest(canon(context["sources"]["solution"]))==old["fingerprints"]["answers"],
+               "来源、答案、依赖、目标、正文或协议未满足原签复用条件。")
+        return {"freeze_id":freeze_id,"fingerprints":old["fingerprints"],"scope":old["scope"]}
 
     def compare(self,freeze_id,actual_text,actual_figures):
         f=self.release(freeze_id)

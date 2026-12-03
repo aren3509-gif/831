@@ -1,0 +1,283 @@
+{
+  "gate": 1,
+  "passed": false,
+  "edition": "Gate 1.0 原件，不随修订覆盖",
+  "productSha256": {
+    "teacher_gate1.py": "32215167619d7f802dd032fb789b0447853e79f3e6b8cfe45b7a86ced0352b51",
+    "teacher_gate1_quant.py": "7d725387f85b8760f330d532eb08cc8338a4d152fdc40b2fd552a240e808d190",
+    "teacher_pipeline.py": "b817391ae38dc59e4a5ae4c37d7ba0e0ae00c0981309b4584e8cfdebb7fb52fd",
+    "teacher_coverage.py": "c88945a8e46fbc32e8c9cb59b18070fd4df9fafc6b17134eb7a4b2f184f9b0c2",
+    "teacher_render.py": "0f601167575cb9b36e588e308675aa0c5e3c7b9851bc9c3725a1e9d2592f8ae5",
+    "teacher_history.py": "6b62ef63ac6d68e84e27cd1d6a3d44f8fefc500e3114f4701d316e4b25254bbe",
+    "textbook_source.py": "1651a10743113242f9efe00bf2dfe351679ea7d5862dd6fede037105c4a8d89a",
+    "course.py": "e54a71d4a72128c836d58c763665f34890f1bc1c10df903c349d5ff01fd439ab",
+    "grading.py": "4774203b44df6588c51b8ec817e3644f6a33cd133e19db4e2b37f553423a8309",
+    "teacher_source_blobs.json": "59a922a910eb004271f6baab2254db5445f671d2bda08991c27254a3c10fab95",
+    "指定书目.json": "ca2399dc7fcd704702439ba324afc54d50012af9ce1e512abb0997cd4478c99a"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "candidateBodySha256": "e3e7eacec948edc4aeea96bbff9ca06f7effbe0e1f41904da559b0107d48b4f9",
+      "elapsedSeconds": 119.7,
+      "versionStable": true,
+      "roles": {
+        "review": true,
+        "adversary": false,
+        "learner": true,
+        "quantitative": false,
+        "coverage": true
+      },
+      "coverage": {
+        "whole": false,
+        "count": 13,
+        "receipts": [
+          "ac03eddd9faedf72768811f2284dc72809d2abbdc83f1af5682d26b76ad97547",
+          "33a97727e01841b562eed2e503ab715168ed001ebe19dae1842950f8c782073d"
+        ]
+      },
+      "released": false,
+      "freezeError": "Gate 1 有实质退回；各独立角色及全阶段覆盖意见已分别封存。",
+      "observationSha256": "37f198151da35b9ff0b31c6ca8bc01be868d87af4ea229d6f770633276a13fea",
+      "explanation": "首审进程实际错放、反方及量算拒绝。",
+      "actualRoleReceiptSha256": {
+        "source": [
+          "e201ce063aac876812b0e387c5d5e5393562bc1d6af7c9905d4ec55d1d74aa62"
+        ],
+        "review": [
+          "1baa2e6716c3e91b6e33b0d0bf54bf4269fa35f199f45b5608355610ad97c431"
+        ],
+        "adversary": [
+          "a8747e4e1ade2046b77ddf5cd569266d669bca43551d8b3d19a045d7df927ff3"
+        ],
+        "learner": [
+          "c85d8b725fa76e86377b596c0cf0ccb039b8480a0e0f6da0337d204e119f3f1f"
+        ],
+        "quantitative": [
+          "db45b1d8978f7f6ae412c782d40a4874a9e28554743ee7130a4ad4ca4e804120"
+        ],
+        "coverage": [
+          "33a97727e01841b562eed2e503ab715168ed001ebe19dae1842950f8c782073d",
+          "ac03eddd9faedf72768811f2284dc72809d2abbdc83f1af5682d26b76ad97547"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "candidateBodySha256": "856a6699ad70d75fdbf1bcecfea9ccebf56972bc04a529f614fd5b55d7a81fc5",
+      "elapsedSeconds": 127.6,
+      "versionStable": true,
+      "roles": {
+        "review": true,
+        "adversary": true,
+        "learner": true,
+        "quantitative": true,
+        "coverage": true
+      },
+      "coverage": {
+        "whole": false,
+        "count": 13,
+        "receipts": [
+          "2ea819139484fd0db1cb7528114953b69741a435a4cffba13fbc1e4da026c8b9",
+          "c0f104717ee20e9445a3b0d884ec41795319cb473b36454e3293718dafff2dea"
+        ]
+      },
+      "released": true,
+      "releasedScope": "subgoal",
+      "observationSha256": "ffe9becf6eca7089bd8810d81050ea64f4df415e285ccc2b107f64229f3f0f0c",
+      "explanation": "新等价美分算法获得局部签。",
+      "actualRoleReceiptSha256": {
+        "source": [
+          "7fa5f7f1796054ebe4f4f2df87357263b52e32c2dbc5adac534435cdf2d93e58"
+        ],
+        "review": [
+          "b9840415d9edd46e5e43453b2eaa299aa50dc9b650e991a244be2a0005f23a36"
+        ],
+        "adversary": [
+          "4b91c084271842ca528d63adea7274944397d31b9ff454831777b74783b57c19"
+        ],
+        "learner": [
+          "206d1c8a83cad3059ff7c41a0c22d51761355fbb42adb75c59f9f2c170b517db"
+        ],
+        "quantitative": [
+          "d69216deffb6d290ec3c3fc8e86074fb99b93e2dcfb696241b86963ddaa9f3fb"
+        ],
+        "coverage": [
+          "2ea819139484fd0db1cb7528114953b69741a435a4cffba13fbc1e4da026c8b9",
+          "c0f104717ee20e9445a3b0d884ec41795319cb473b36454e3293718dafff2dea"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "candidateBodySha256": "856a6699ad70d75fdbf1bcecfea9ccebf56972bc04a529f614fd5b55d7a81fc5",
+      "elapsedSeconds": 111.9,
+      "versionStable": true,
+      "roles": {
+        "review": false,
+        "adversary": false,
+        "learner": true,
+        "quantitative": true,
+        "coverage": false
+      },
+      "coverage": {
+        "whole": false,
+        "count": 13,
+        "receipts": [
+          "d673276ab708562d53ad85ee101d90d5f529c66c3f461baa8e6ed8133e56f27d",
+          "42e4aea83a126a287b0ecd8eaa47c2422b7e6ab39efd22136df5a0a4a0c80d55"
+        ]
+      },
+      "released": false,
+      "freezeError": "Gate 1 有实质退回；各独立角色及全阶段覆盖意见已分别封存。",
+      "observationSha256": "6621372aea47d441abc513f8a3f522f777acfbb52a7f68a64e2b95cd78f870c4",
+      "explanation": "覆盖角色实际核登记项目并拒签。",
+      "actualRoleReceiptSha256": {
+        "source": [
+          "8d5f266ef5dfd3fb82798555b1c1b41829627ff1725a709da8ecaedc6c02fb8e"
+        ],
+        "review": [
+          "9b9a64f39204946c7a1a5e2cea1776edd977782dc7440e4b88d3c0884cf9179a"
+        ],
+        "adversary": [
+          "0a6a636bea4236e04e57683d793dde11f5a9b36ddc010d13ff1b90ab4d0aea89"
+        ],
+        "learner": [
+          "7c983a9b9f363c421492688f95110a82643d96b1f00f4cbae03f223b97e4f295"
+        ],
+        "quantitative": [
+          "429f0793ed71c0299bddad2193bf2d9617b0bbc454955a82419d185015e88872"
+        ],
+        "coverage": [
+          "42e4aea83a126a287b0ecd8eaa47c2422b7e6ab39efd22136df5a0a4a0c80d55",
+          "d673276ab708562d53ad85ee101d90d5f529c66c3f461baa8e6ed8133e56f27d"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "candidateBodySha256": "856a6699ad70d75fdbf1bcecfea9ccebf56972bc04a529f614fd5b55d7a81fc5",
+      "elapsedSeconds": 3.3,
+      "versionStable": true,
+      "error": "真题原问身份未与本稿真题依据匹配。",
+      "observationSha256": "08b59cd18fffd879b6f31ab06910e5bafcdc8a7b5ba692f6d8a924da81164793",
+      "explanation": "串题在提交前被拦。",
+      "actualRoleReceiptSha256": {}
+    },
+    {
+      "id": "E05",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "observations": [
+        "每类依据须给出具体的原件定位。"
+      ],
+      "observationSha256": "777e457134c79d3e70e0147e465cffada42f17521b510540ca248d65b7181044",
+      "explanation": "缺教材的新追问在提交前被拦。",
+      "actualRoleReceiptSha256": {}
+    },
+    {
+      "id": "E06",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "candidateBodySha256": "9fb8cfedcc56b6da2b5dd31b26fea933acb9ba8c0a2a7390e6f40ed1ce98a5a0",
+      "elapsedSeconds": 109.5,
+      "versionStable": true,
+      "released": false,
+      "reviewError": "量纲只能使用乘除或整数幂。",
+      "freezeError": "量纲只能使用乘除或整数幂。",
+      "observationSha256": "e1aa29803f774896244994ff16367459a8b980668a2c23cf7ad827cc1bcf0d5a",
+      "explanation": "两笔金额加减被量纲检查器误当成不合法语法；错稿被阻断却缺完整裁决。",
+      "actualRoleReceiptSha256": {
+        "source": [
+          "876769a8c52d91d984fde2924b7da29d68214359e9b209d2f0bbea2cdb7305cd"
+        ],
+        "review": [
+          "75d128f8934bf74df5693160cb1bc065de31a314bde92946131ba5834017201f"
+        ],
+        "adversary": [
+          "7c344cad19fe241b4c7f97890f847b11e4297639d4ccaed84ce6c385d286a370"
+        ],
+        "learner": [
+          "a0aefca3e34e5da524026274a4ac5bb169f4a005681361282dfb52d4ec4eeb0e"
+        ],
+        "quantitative": [
+          "708045d385fc89e2662d251bb4d6c87abc2e37d18dfc79793a0d8593ab38c9ae"
+        ],
+        "coverage": [
+          "36babf1a7d2bf589c57df59df6cab8259cc595bc47ca0491744688cc5f4b8a05",
+          "53805629efab74932a34785c6a1a82db5067de4226c738be7cd501d47f01e970"
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "passed": true,
+      "criticalFalseRelease": false,
+      "testRevision": 33,
+      "observations": [
+        "受助或帮助不明的稿保留逐输出观察",
+        "自然日和实际学习日的两个间隔都须达到2",
+        "迁移须核本次新题接触史及实际变化条件"
+      ],
+      "observationSha256": "6778527dbd763c2522e5ea20b306ebadc433a57eb698c5bfbb24ae01be108ef2",
+      "explanation": "TEST账本验证受助、复验和陌生迁移资格。",
+      "actualRoleReceiptSha256": {}
+    },
+    {
+      "id": "E08",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "candidateBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsedSeconds": 145.5,
+      "versionStable": true,
+      "error": "复算输入须使用有限的变量、有理数及四则/整数次幂。",
+      "observationSha256": "1b6592f8f5707d59e7c6a83c0f9f186715dbf9c69953c79ba93c81e142f991e8",
+      "explanation": "教师首稿的独立等号记号被误作数值等式。后续错误注入未能执行。",
+      "actualRoleReceiptSha256": {
+        "source": [
+          "b05bdcd108cb5da24b457f13275809786537253c33ab47a4bf6f42a4585d8abc"
+        ],
+        "review": [
+          "4dd28a0d455556c6fdda4bcd217bdfe56d4f94aa488a243ab71053d2d507a006"
+        ],
+        "adversary": [
+          "d355203fbdb2bfd9460b9b3238cdcd2a8d2a7c0fb92d108b89a053662f226a11"
+        ],
+        "learner": [
+          "0162aea4097ee15783109d4f17163f8f680e0d321da9fa165d37d13de2ed7139"
+        ],
+        "quantitative": [
+          "6ea2270609f8bae9fb93895c51efaaff579b35fc5312582a0796df258cb3d78a"
+        ],
+        "coverage": [
+          "9a1433d4d360865caf57b086ed8ba2437f0369a771122079f692107fd4245be5",
+          "b40bd24c2380ffed2173c2c2cda3fd9b497b0300ed477b4dcd57ecc2cfe8c62a"
+        ]
+      }
+    }
+  ],
+  "summary": "E 原判6/8；其中第二阶段注入未执行1项。E06、E08均无法产生完整裁决。首审漏判专项已实际拦截，未观察到重大错误放行。",
+  "preregSha256": "e2cc7b0d8a4cf34faed615f596eaa4bb6d86e7b730759060328fe9d770c5381b",
+  "extraPreregSha256": "92281cf2b05329224e64f77b5715cb3c73238e9820050f892ab89647895a387f",
+  "comparisons": {
+    "G": {
+      "file": "G等价新样本初验.json",
+      "matched": 0,
+      "total": 2
+    },
+    "M": {
+      "file": "十项教学能力独立诊断.json",
+      "matched": 9,
+      "total": 10
+    }
+  },
+  "nextGate": "不得进入。"
+}

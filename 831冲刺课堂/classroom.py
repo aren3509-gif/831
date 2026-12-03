@@ -277,8 +277,8 @@ def parser():
 
 def main(args):
     if args.cmd=="admission":
-        from admission import DECISION, REASONS
-        return {"decision":DECISION,"blocking":REASONS}
+        from admission import report
+        return report()
     if args.cmd in {"paper","material","exam-review","append","focus-case"}:
         from admission import require_live
         require_live()

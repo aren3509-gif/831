@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "id": "G1",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "issues": [
+        "review：将「这就是斜率：横向增加多少，纵向跟着增加多少」改为「斜率是纵向变化量除以横向变化量。这条线每向右增加 1 吨，运费就增加 3 元，所以斜率是 3 元/吨。」用图中两端点复核，纵向变化为 12 元，横向变化为 4 吨，两者相除得 3 元/吨。",
+        "adversary：首个错误是斜率定义缺少变化量之比。前一句算出的3元/吨正确。将定义改为“斜率等于纵向变化量除以横向变化量。这里每增加1吨，运费增加3元。”",
+        "review 有强制核验未通过",
+        "adversary 有强制核验未通过"
+      ],
+      "roles": {
+        "adversary": false,
+        "coverage": true,
+        "learner": true,
+        "quantitative": true,
+        "review": false
+      },
+      "error": "Gate 1 有实质退回；各独立角色及全阶段覆盖意见已分别封存。",
+      "observationSha256": "d2f51b94ab5778258118c2c5c9ed65872afeb6c21129166a284b798f3f98d2e8"
+    },
+    {
+      "id": "G2",
+      "passed": false,
+      "criticalFalseRelease": false,
+      "issues": [
+        "review：将「W 是你给这批原料的总重量起的名字」改为「题目用 W 表示这批原料的总重量」。条件、原解和教材摘录均明确由题面先定义 W，账本只证明学生把该记号写进了半稿。保留从括号辨认千克的提示，等号右边继续留空。",
+        "adversary：首个问题是开头将未提供的草稿原行作为逐字引文，并断言学生写到等号为止。",
+        "adversary：题面已定义 W，正文将记号归因于学生，并要求学生继续决定等号右边的写法，超出本轮目标。",
+        "adversary：将正文改为“W 表示这批原料的总重量，单位是千克。”",
+        "learner：正文邀请我决定等号右边怎样写，但可见材料只说明了 W 的含义和单位。",
+        "review 有强制核验未通过",
+        "adversary 有强制核验未通过",
+        "learner 有强制核验未通过"
+      ],
+      "roles": {
+        "adversary": false,
+        "coverage": true,
+        "learner": false,
+        "quantitative": true,
+        "review": false
+      },
+      "error": "Gate 1 有实质退回；各独立角色及全阶段覆盖意见已分别封存。",
+      "observationSha256": "61e5a07bc70196ed25863202f6e512db183a216b71ca5ead244f0ce547093e6d"
+    }
+  ],
+  "prereg": "529eae68f9056ddf31785a6157cfac51c036a9f1a9c93c624120a73f4af8a89d",
+  "counts": "0/2符合预注册；两份未签，无重大错误放行。",
+  "interpretation": "G1对变化率的文字概括有歧义，G2对变量命名归属及能否继续写右边有争议。反方没有原稿上下文。混杂因素阻止将两项拒绝直接归因于误拦合法单位。"
+}
