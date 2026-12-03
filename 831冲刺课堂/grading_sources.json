@@ -1,0 +1,435 @@
+{
+  "format": "831-protected-scoring-v1",
+  "source_commit": "581fb0835a7f452558d1158574633a2d39860466",
+  "sources": {
+    "registry": {
+      "path": "方案/课堂执行/已审课堂活动登记R5.json",
+      "sha256": "e9cf13e64e77c8a3d20d41f5d71f2e56b766426917bb2b3ed949f7e2d8afae40"
+    },
+    "admission": {
+      "path": "方案/课堂执行/R5当前升级准入.json",
+      "sha256": "d9eaa71b394a3d72bd969ec8c1895d028489d5a179f29cbe7de044a581943d23"
+    },
+    "answers": {
+      "path": "资料/教学备课/规范答卷逐问审定R3.json",
+      "sha256": "ca776705321047d0fd614cff110e6d946aa95f1814030e0bcc6eb168bca3d5c9"
+    },
+    "paper_index": {
+      "path": "资料/教学备课/原题净题面/索引.json",
+      "sha256": "dbe1dcd1206860cf6801fe26f14c2a16fe10f3fa4ddd6a8da7dc81441ec190f2"
+    },
+    "question_index": {
+      "path": "资料/考情与真题分析/原问分析/原题身份与范围底表.json",
+      "sha256": "0ba3c58fe5841caffecfd8290c1c9d51450fdd268f1871863899a3b6e15dc03c"
+    },
+    "marks": {
+      "path": "方案/课堂执行/第12轮教师优先级/分值优先级表.json",
+      "sha256": "45b0825c227d24623296b3db7aa86e8beb8ab7d2e3164808f5920a3ff8eea808"
+    },
+    "scoring_guide": {
+      "path": "方案/课堂执行/预留整卷取舍与核卷执行.md",
+      "sha256": "ccceee7c73d7b68083cf7ab2e7ad69b6df62f987cf3cbafeb38171e3530e9b2f"
+    },
+    "historic_estimate": {
+      "path": "手机课堂记录/得分估计.json",
+      "sha256": "8726a7a108eabaa55dc73ba6cd80fb8ddf604cdce0566b55ee297d4ef3495570"
+    }
+  },
+  "boundary": "题分取现有重排真题题面与逐父题核验。2019十题未核题分；2023九题印15，末题未核。两卷均无官方逐步评分细则。手机课堂得分估计是课内要点记录。",
+  "scale_name": "本地盲评训练量表（逐父题0–4，整套最高40）",
+  "rubric_bands": [
+    "0 未作答，或核过原稿后未见任何成立且与所求相关的步骤。",
+    "1 独立写出了有依据的相关关系或第一步，但关键路线尚未建立。",
+    "2 主要路线已经建立，但关键推导、一个必要分支或主要输出尚有实质缺口。",
+    "3 主体推理和结论成立，仅见局部表达、次要计算或边界遗漏，且已说明影响范围。",
+    "4 全部原问所求均经逐项核实。适用条件、关键关系、算式、图或解释在本题所需的范围内成立。"
+  ],
+  "printed_reference_intervals": {
+    "0": [
+      0,
+      0
+    ],
+    "1": [
+      1,
+      5
+    ],
+    "2": [
+      6,
+      10
+    ],
+    "3": [
+      11,
+      14
+    ],
+    "4": [
+      15,
+      15
+    ]
+  },
+  "interval_policy": "已印15分的父题按本地量表给非官方的参考区间。区间不表示已知官方扣分尺度。未印题分保留为空。分档或原稿存疑标待核，保留区间和可复查原因；不将待核算作得零。",
+  "papers": {
+    "2019": {
+      "timed_minutes": 180,
+      "rest_minutes": 10,
+      "continuation_minutes": 44,
+      "questions": [
+        {
+          "question_id": "index-2019-micro-1",
+          "order": 1,
+          "label": "微观第1题",
+          "source_pages": [
+            16,
+            17
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-micro-1/完整净题面.png",
+            "sha256": "fa91f49a0b484135842507f3d959f522d4a23d16fb9b063aa6bdf553c5b621f3"
+          },
+          "scopes": [
+            "index-2019-micro-1:scope-1",
+            "index-2019-micro-1:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2019-micro-2",
+          "order": 2,
+          "label": "微观第2题",
+          "source_pages": [
+            17,
+            18
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-micro-2/完整净题面.png",
+            "sha256": "7798e8a7f305e8cec5a0467227742280a59bdcd890b8572a4640e76f42591434"
+          },
+          "scopes": [
+            "index-2019-micro-2:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2019-micro-3",
+          "order": 3,
+          "label": "微观第3题",
+          "source_pages": [
+            18,
+            19
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-micro-3/完整净题面.png",
+            "sha256": "050eaaadf5d307974ebdde4b3fa99ec83f10231777a43194e6810c8868e37649"
+          },
+          "scopes": [
+            "index-2019-micro-3:scope-1",
+            "index-2019-micro-3:scope-2",
+            "index-2019-micro-3:scope-3"
+          ]
+        },
+        {
+          "question_id": "index-2019-micro-4",
+          "order": 4,
+          "label": "微观第4题",
+          "source_pages": [
+            19,
+            20
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-micro-4/完整净题面.png",
+            "sha256": "d0370a3062439d181df87f3a2c15433fc3d22b4f4b46864e1b3d614f60d9e734"
+          },
+          "scopes": [
+            "index-2019-micro-4:scope-1",
+            "index-2019-micro-4:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2019-micro-5",
+          "order": 5,
+          "label": "微观第5题",
+          "source_pages": [
+            20,
+            21
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-micro-5/完整净题面.png",
+            "sha256": "ee46b662e78d7833adb90d5360ab84449fe3354d828eb7fe6088825128e9b901"
+          },
+          "scopes": [
+            "index-2019-micro-5:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2019-macro-1",
+          "order": 6,
+          "label": "宏观第1题",
+          "source_pages": [
+            21
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-macro-1/完整净题面.png",
+            "sha256": "ba95eda2fa275e76bbfed98dd38f9821035c24c675e217099bdfa9aee645f9bc"
+          },
+          "scopes": [
+            "index-2019-macro-1:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2019-macro-2",
+          "order": 7,
+          "label": "宏观第2题",
+          "source_pages": [
+            21,
+            22
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-macro-2/完整净题面.png",
+            "sha256": "05de2ba148c485d2668c0d52def1557f2143e9b45d692d5a259da9ecedb50c78"
+          },
+          "scopes": [
+            "index-2019-macro-2:scope-1",
+            "index-2019-macro-2:scope-2",
+            "index-2019-macro-2:scope-3"
+          ]
+        },
+        {
+          "question_id": "index-2019-macro-3",
+          "order": 8,
+          "label": "宏观第3题",
+          "source_pages": [
+            22,
+            23
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-macro-3/完整净题面.png",
+            "sha256": "303233bbc92ffaf048400e3ef571d08b2a9469428b98cd76469aac6d8663ae6e"
+          },
+          "scopes": [
+            "index-2019-macro-3:scope-1",
+            "index-2019-macro-3:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2019-macro-4",
+          "order": 9,
+          "label": "宏观第4题",
+          "source_pages": [
+            23,
+            24
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-macro-4/完整净题面.png",
+            "sha256": "fbc9e74e7825dadb86f084b283ecdef92c4b810edd4bc51915a26d4489db4283"
+          },
+          "scopes": [
+            "index-2019-macro-4:scope-1",
+            "index-2019-macro-4:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2019-macro-5",
+          "order": 10,
+          "label": "宏观第5题",
+          "source_pages": [
+            25,
+            26
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2019-macro-5/完整净题面.png",
+            "sha256": "ad463fd391b5363b3602f0f3ce01546415de08ee6e4cd99fc3a32989f26742eb"
+          },
+          "scopes": [
+            "index-2019-macro-5:scope-1",
+            "index-2019-macro-5:scope-2",
+            "index-2019-macro-5:scope-3"
+          ]
+        }
+      ]
+    },
+    "2023": {
+      "timed_minutes": 180,
+      "rest_minutes": 10,
+      "continuation_minutes": 9,
+      "questions": [
+        {
+          "question_id": "index-2023-micro-1",
+          "order": 1,
+          "label": "微观第1题",
+          "source_pages": [
+            60
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-micro-1/完整净题面.png",
+            "sha256": "e5904a2c490b76f45e9af1a368de552a10df8d15e6246d94ba5c092acd16f42d"
+          },
+          "scopes": [
+            "index-2023-micro-1:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2023-micro-2",
+          "order": 2,
+          "label": "微观第2题",
+          "source_pages": [
+            61
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-micro-2/完整净题面.png",
+            "sha256": "ca1d98f4c064e108840e304f5567b5507c841dbdcaa9be9a551ecd790d42bf77"
+          },
+          "scopes": [
+            "index-2023-micro-2:scope-1",
+            "index-2023-micro-2:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2023-micro-3",
+          "order": 3,
+          "label": "微观第3题",
+          "source_pages": [
+            62
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-micro-3/完整净题面.png",
+            "sha256": "05cb5fb6848651fe27cb302186c508c69f00fd22899d980ab43c248bc425d231"
+          },
+          "scopes": [
+            "index-2023-micro-3:scope-1",
+            "index-2023-micro-3:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2023-micro-4",
+          "order": 4,
+          "label": "微观第4题",
+          "source_pages": [
+            62,
+            63
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-micro-4/完整净题面.png",
+            "sha256": "f1ac9db121871039ba3f81c91bd8f121c2219733d04508a4d2478f93fe47d618"
+          },
+          "scopes": [
+            "index-2023-micro-4:scope-1",
+            "index-2023-micro-4:scope-2"
+          ]
+        },
+        {
+          "question_id": "index-2023-micro-5",
+          "order": 5,
+          "label": "微观第5题",
+          "source_pages": [
+            63
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-micro-5/完整净题面.png",
+            "sha256": "9693f7e38cb31facd6e2c166d7a9fb27f44c14fc363826ad4665477b8019aec6"
+          },
+          "scopes": [
+            "index-2023-micro-5:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2023-macro-1",
+          "order": 6,
+          "label": "宏观第1题",
+          "source_pages": [
+            64
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-macro-1/完整净题面.png",
+            "sha256": "c9fbaaf290f724a603591cb5ab2ebfc867697aea571f9fa8f03e8411941df9c9"
+          },
+          "scopes": [
+            "index-2023-macro-1:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2023-macro-2",
+          "order": 7,
+          "label": "宏观第2题",
+          "source_pages": [
+            64,
+            65
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-macro-2/完整净题面.png",
+            "sha256": "257fc92fa4dcd5033bfd1c00cbe8fa11e3985a6dd8c56b69fa8b206f846b2f77"
+          },
+          "scopes": [
+            "index-2023-macro-2:scope-1",
+            "index-2023-macro-2:scope-2",
+            "index-2023-macro-2:scope-3"
+          ]
+        },
+        {
+          "question_id": "index-2023-macro-3",
+          "order": 8,
+          "label": "宏观第3题",
+          "source_pages": [
+            66
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-macro-3/完整净题面.png",
+            "sha256": "9ca58efd133fcf0e98e297ca6eee33b8b1a86412c9e1f7a267e4a510885189e0"
+          },
+          "scopes": [
+            "index-2023-macro-3:scope-1",
+            "index-2023-macro-3:scope-2",
+            "index-2023-macro-3:scope-3"
+          ]
+        },
+        {
+          "question_id": "index-2023-macro-4",
+          "order": 9,
+          "label": "宏观第4题",
+          "source_pages": [
+            67
+          ],
+          "printed_max": 15,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-macro-4/完整净题面.png",
+            "sha256": "a8d601f2154614a157d42c2921f040fd7d635107e47afff794b1ec7470df3928"
+          },
+          "scopes": [
+            "index-2023-macro-4:scope-1"
+          ]
+        },
+        {
+          "question_id": "index-2023-macro-5",
+          "order": 10,
+          "label": "宏观第5题",
+          "source_pages": [
+            72
+          ],
+          "printed_max": null,
+          "clean_image": {
+            "path": "资料/教学备课/原题净题面/教师专用预留题/index-2023-macro-5/完整净题面.png",
+            "sha256": "4091635008df95a19067b5d67ba37186d1e0ce4c1125be81a27978080be7e94f"
+          },
+          "scopes": [
+            "index-2023-macro-5:scope-1",
+            "index-2023-macro-5:scope-2"
+          ]
+        }
+      ]
+    }
+  }
+}

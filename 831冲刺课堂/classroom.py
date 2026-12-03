@@ -1,0 +1,339 @@
+"""831 冲刺课堂的教师入口。打开课堂和查看断点均不会启动课程。"""
+import argparse
+import hashlib
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import uuid
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from journal import JournalError, actual_study_dates
+from storage import Storage, binding, machine_home, read
+
+HERE = Path(__file__).resolve().parent
+BJ = timezone(timedelta(hours=8))
+
+
+def sha(file):
+    return hashlib.sha256(Path(file).read_bytes()).hexdigest()
+
+
+def demand(ok, message):
+    if not ok:
+        raise JournalError(message)
+
+
+def source_root():
+    for candidate in (HERE.parent/"831只读底本", HERE.parent):
+        if (candidate/"方案"/"课堂执行"/"R5当前升级准入.json").is_file():
+            return candidate
+    raise JournalError("缺少已核的仓库底本；教师按恢复说明重新取回锁定提交。")
+
+
+def stores():
+    home = machine_home()
+    backups = Path(binding().get("backupRoot", home/"恢复点"))
+    return Storage(home, backups, HERE/"plan.json", source_root())
+
+
+def verify_sources(full=False):
+    base, pin = source_root(), read(HERE/"baseline.json")
+    quick = ("当前版本.json","交接状态.md","授课权.json",pin["admission"],pin["runtime"],"方案/30天任务配置.json")
+    names = {n:pin["files"][n] for n in quick}
+    if full:
+        names.update(pin["files"])
+        demand(sha(base/pin["admission"])==pin["files"][pin["admission"]],"准入文件与锁定版本不符。")
+        gate = read(base/pin["admission"])
+        names.update(gate["approvedSourceHashes"])
+    drift = [n for n,h in names.items() if not (base/n).is_file() or sha(base/n) != h]
+    demand(not drift, "来源漂移，停止发题。请核对这些路径："+", ".join(drift[:8]))
+    return {"commit":pin["commit"], "filesVerified":len(names), "approvedFiles":pin["approvedFiles"] if full else None}
+
+
+def current(store):
+    book = store.ledger()
+    if not book.path.exists():
+        if store.versions():
+            return store.recover()
+        demand(not store.last_known(),"已有学习回执，工作库和备份暂时不可达。请恢复存储连接再接课。")
+    elif store.last_known():
+        store.check_head(book.state())
+    return book
+
+
+def checkpoint(store, book):
+    try:
+        path = store.snapshot(book)
+        return {"backup":"verified" if path else "empty", "file":str(path) if path else None}
+    except (OSError, ValueError, sqlite3.Error) as err:
+        return {"backup":"pending","error":str(err),"action":"保留工作库并重试同一事件或 resume，核对备份回执。"}
+
+
+def summary(book):
+    state = book.state()
+    old=read(source_root()/"方案/课堂执行/正式课堂运行证据R5.json")
+    result = {k:state.get(k) for k in ("namespace","mode","revision","head_hash","authorized","phase","day",
+                                         "block","handoff","occupied_seconds","remaining_seconds","clock_review_needed")}
+    result["oldCourse"] = {"date":old["formalStartDate"],"day":old["day"],"closed":old["occupiedClock"]["closed"],
+                           "occupiedMinutes":old["occupiedClock"]["occupiedMinutes"],
+                           "reference":"交接状态.md"}
+    result["lastEvents"] = [{k:e[k] for k in ("revision","event_id","kind","at")} for e in book.events(max(0,state["revision"]-5))]
+    result["todayAdjustments"]=state["days"].get(state["day"],{}).get("reschedules",[])
+    if result["todayAdjustments"]:
+        result["currentSchedule"]=state["current_schedule"]
+    result["attempts"] = {aid:{k:a[k] for k in ("target_id","work_block","work_mode","draft_ids","freeze_ids","assessments")}
+                          for aid,a in state["attempts"].items() if not a["assessments"] or a["work_block"] == state["block"]}
+    result["mocks"] = {y:{"phase":m["phase"],"timedDue":m["timed_due"],"continuationDue":m.get("continuation_due"),
+                          "timedFrozen":bool(m.get("timed")),"continuationFrozen":bool(m.get("continuation")),
+                          "signedGrades":len(m.get("grades",[])),
+                          "currentIndependentTrainingTotal":m.get("current_independent_training_total"),
+                          "qualificationRefs":m.get("current_qualification_refs",[])} for y,m in state["mocks"].items()}
+    return result
+
+
+def active(state, block, now=None):
+    demand(state["authorized"] and state["phase"]=="open" and state["block"]==block, "先核课堂授权、实际日期和当前活动。")
+    demand(state["day"] == (now or datetime.now(BJ)).date().isoformat() and state.get("remaining_seconds",0)>0,
+           "当前实际课堂日期或剩余总占用不支持继续发题。")
+    demand(not any(m["phase"] in {"timed","rest","continuation"} for m in state["mocks"].values()),
+           "保护卷仍在进行，只能发本卷净题、收稿和记录时间。")
+
+
+def selected(catalog, block, stage_id, material_id):
+    stages = catalog.stages(block)
+    for stage in stages:
+        if stage["stageId"] == stage_id:
+            for material in stage["materials"]:
+                if material["materialId"] == material_id:
+                    return stage, material
+    raise JournalError("材料、阶段和活动未同时匹配。")
+
+
+def has_frozen_outputs(state, block, stage, required):
+    allowed=set(stage["taskIds"]+stage["scopeIds"])
+    covered=set()
+    for item in state["attempts"].values():
+        if (item["block_id"]==block and item.get("write_stage_id")==stage["stageId"]
+                and item["target_id"] in allowed and item["freeze_ids"]):
+            covered.update(item["output_ids"])
+    return bool(required) and set(required)<=covered
+
+
+def check_stage_order(state, catalog, stage, historical_writes):
+    def verified(stage_id):
+        home, prior=catalog.stage_location(stage_id)
+        kind=prior["kind"]
+        if "write" in kind:
+            return stage_id in historical_writes or has_frozen_outputs(state,home,prior,prior["outputKeys"])
+        if kind=="freeze-draft":
+            deps=prior.get("prerequisites",[])
+            return bool(deps) and all(verified(p["stageId"]) for p in deps)
+        scope="checked_feedback" if "feedback" in kind else "student_prompt" if kind=="preview" else "teacher_explanation"
+        return any(d["block_id"]==home and d["stage_id"]==stage_id and d["scope"]==scope
+                   for d in state["deliveries"])
+    for dep in stage["prerequisites"]:
+        demand(verified(dep["stageId"]),"前一阶段还缺实际发送、冻稿或核答回执："+dep["stageId"])
+
+
+def authorize_material(state, catalog, block, stage_id, material_id, *, now=None):
+    active(state, block, now)
+    stage, material = selected(catalog,block,stage_id,material_id)
+    need = set(material.get("requiresAllFrozenDrafts") or [])
+    if material.get("requiresFrozenDraft"):
+        need.add(material["requiresFrozenDraft"])
+    if material.get("contentType")=="answer":
+        demand(need,"核答材料的冻结绑定缺失。")
+    old = read(source_root()/"方案/课堂执行/正式课堂运行证据R5.json")["frozenDrafts"] if material.get("historicalDrafts") else {}
+    historical_writes=set()
+    for item in material.get("historicalDrafts",[]):
+        key=item["freezeId"]
+        found=old.get(key,{})
+        if (found.get("frozen") and found.get("draftVersionId")==item["draftVersionId"]
+                and found.get("draftContentSHA256")==item["draftContentSHA256"]
+                and sha(source_root()/item["sourceFile"])==item["sourceSHA256"]):
+            need.discard(key)
+            historical_writes.add(item["writeStageId"])
+            # Reviewing an old frozen draft may skip rewriting. The restart still teaches its prerequisite.
+            _, historical_stage=catalog.stage_location(item["writeStageId"])
+            check_stage_order(state,catalog,historical_stage,set())
+    for origin in material.get("freezeSources",[]):
+        if origin["freezeId"] not in need or not origin["blockId"]:
+            continue
+        write = next(s for s in catalog.stages(origin["blockId"]) if s["stageId"]==origin["writeStageId"])
+        if has_frozen_outputs(state,origin["blockId"],write,origin["outputKeys"]):
+            need.remove(origin["freezeId"])
+    demand(not need,"尚缺本任务对应的冻结原稿："+", ".join(sorted(need)))
+    check_stage_order(state,catalog,stage,historical_writes)
+    return stage, material
+
+
+def public_schedule(date):
+    dates = read(HERE/"plan.json")["days"]
+    return [{k:d[k] for k in ("date","theme","minutes","kind")} for d in dates if not date or date==d["date"]]
+
+
+def ensure_prerequisites(state, plan, block_id):
+    blocks={b["id"]:b for d in plan["days"] for b in d["blocks"]}
+    block=blocks.get(block_id)
+    demand(block is not None,"未知课程块")
+    ids={b["activity"]:b["id"] for b in blocks.values() if b.get("activity")}
+    for activity, gap in block.get("prerequisites",{}).items():
+        prior=ids.get(activity)
+        done=next((dt for dt,h in state["days"].items() if h["blocks"].get(prior,{}).get("status")=="complete"),None)
+        demand(done, "先修活动尚未真实完成："+activity)
+        if gap:
+            elapsed=(date.fromisoformat(state["day"])-date.fromisoformat(done)).days
+            actual_days=sum(done < dt <= state["day"] for dt in actual_study_dates(state) | {state["day"]})
+            demand(min(actual_days,elapsed)>=gap,"复验间隔尚未满足："+activity)
+
+
+def exam_review(state, plan, block_id, base, *, now=None):
+    active(state,block_id,now)
+    row=next(b for d in plan["days"] for b in d["blocks"] if b["id"]==block_id)
+    demand(row.get("role")=="examReview","当前活动不是该题的考后讲评")
+    m=state["mocks"].get(str(row["year"]),{})
+    demand(m.get("timed") and m.get("continuation") and m["grades"],"须先分别封存限时稿、续稿并收到本卷独立签回")
+    qid=row["reviewActivity"].removeprefix("CHECK:")
+    from grading import rubric,schema
+    def one(rows):
+        return next(x for x in rows if x["question_id"]==qid)
+    return {"question":qid,"timed":one(m["timed"]["rows"]),"continuation":one(m["continuation"]["rows"]),
+            "currentEligibility":m.get("current_eligibility",{}).get(qid),
+            "qualificationRefs":m.get("current_qualification_refs",[]),
+            "mark":one(m["grades"][-1]["rows"]),"reference":one(rubric(base,row["year"],schema()))}
+
+
+def paper_release(state,plan,base,year,*,now=None):
+    now=now or datetime.now(BJ)
+    m=state["mocks"].get(str(year),{})
+    demand(state["phase"]=="open" and m.get("phase") in {"timed","continuation"} and state["day"]==now.date().isoformat(),
+           "须在该年正式模拟的独立计时窗口内取卷。")
+    day=next(d for d in plan["days"] if d["date"]==state["day"])
+    role="mock" if m["phase"]=="timed" else "continuation"
+    demand(day.get("year")==year and any(b["id"]==state["block"] and b["role"]==role for b in day["blocks"]),
+           "本卷不属于当前活动。")
+    due=m["timed_due"] if role=="mock" else m["continuation_due"]
+    demand(now<datetime.fromisoformat(due) and state["remaining_seconds"]>0,"该窗口已到截止时间。")
+    from grading import paper_files
+    return paper_files(base,year)
+
+
+def enter():
+    ident = binding().get("threadId")
+    if ident:
+        address="codex://threads/"+str(uuid.UUID(ident))
+        os.startfile(address)
+    else:
+        # A restored installation opens its own project with the same classroom rules.
+        subprocess.run(["codex","app",str(HERE)],check=True)
+
+
+def parser():
+    cli=argparse.ArgumentParser(description=__doc__)
+    sub=cli.add_subparsers(dest="cmd",required=True)
+    for name in ("enter","verify","resume","state","events","backup","fields"):
+        sub.add_parser(name)
+    p=sub.add_parser("schedule")
+    p.add_argument("date",nargs="?")
+    p=sub.add_parser("recover")
+    p.add_argument("--confirmed-head")
+    p=sub.add_parser("append")
+    p.add_argument("expected_revision",type=int)
+    p.add_argument("event_id")
+    p.add_argument("kind")
+    p.add_argument("--input",type=Path,help="本机私有 JSON 文件；默认从标准输入读 JSON")
+    p=sub.add_parser("stages")
+    p.add_argument("block")
+    p=sub.add_parser("exam-review")
+    p.add_argument("block")
+    p=sub.add_parser("material")
+    p.add_argument("block")
+    p.add_argument("stage")
+    p.add_argument("material")
+    p=sub.add_parser("paper")
+    p.add_argument("year",type=int,choices=(2019,2023))
+    return cli
+
+
+def main(args):
+    if args.cmd=="enter":
+        enter()
+        return
+    if args.cmd=="fields":
+        from journal import FIELDS
+        return {k:sorted(v) for k,v in FIELDS.items()}
+    if args.cmd=="schedule":
+        if args.date:
+            from course import public_day
+            view=public_day(args.date)
+            state=current(stores()).state()
+            if state["day"]==args.date and state["days"][args.date].get("reschedules"):
+                view["originalMinutes"]=view["minutes"]
+                view["blocks"]=state["current_schedule"]
+                view["minutes"]=sum(b["minutes"] for b in view["blocks"])
+            return view
+        return public_schedule(None)
+    if args.cmd=="verify":
+        return verify_sources(full=True)
+    store=stores()
+    if args.cmd=="recover":
+        return summary(store.recover(args.confirmed_head))
+    book=current(store)
+    if args.cmd=="resume":
+        integrity=verify_sources()
+        return {"source":integrity,"classroom":summary(book),**checkpoint(store,book)}
+    if args.cmd=="backup":
+        return checkpoint(store,book)
+    if args.cmd=="events":
+        return book.events()
+    state=book.state()
+    if args.cmd=="state":
+        return state
+    verify_sources(full=args.cmd=="append" and args.kind in {"authorize","open_day"})
+    plan=read(HERE/"plan.json")
+    if args.cmd=="exam-review":
+        return exam_review(state,plan,args.block,store.source)
+    if args.cmd=="paper":
+        return paper_release(state,plan,store.source,args.year)
+    if args.cmd in {"stages","material"}:
+        from course import Catalog
+        cat=Catalog(store.source)
+        active(state,args.block)
+        if args.cmd=="stages":
+            return cat.stages(args.block)
+        authorize_material(state,cat,args.block,args.stage,args.material)
+        return cat.material(args.block,args.stage,args.material)
+    if args.cmd=="append":
+        payload=read(args.input) if args.input else json.loads(sys.stdin.read().lstrip("\ufeff"))
+        # Identical retried requests are delegated to the ledger even if the class has since advanced.
+        previous = next((row for row in book.events(args.expected_revision) if row["event_id"]==args.event_id),None)
+        if previous is not None:
+            receipt=book.append(args.expected_revision,args.event_id,args.kind,payload)
+            return {"receipt":receipt,**checkpoint(store,book)}
+        if args.kind=="begin_block":
+            ensure_prerequisites(state,plan,payload["block_id"])
+        if args.kind=="exam_feedback":
+            report=exam_review(state,plan,payload["block_id"],store.source)
+            demand(report["question"]==payload.get("question_id"),"本题讲评与日表的原题编号不符。")
+        if args.kind=="delivery":
+            from course import Catalog
+            _, mat=authorize_material(state,Catalog(store.source),payload["block_id"],payload["stage_id"],payload["material_id"])
+            expected={"teaching":"teacher_explanation","netQuestion":"student_prompt","neutralTimerAdministration":"student_prompt",
+                      "answer":"checked_feedback"}.get(mat["contentType"])
+            demand(expected and expected==payload["scope"],"实际发送身份与此材料不符。")
+        receipt=book.append(args.expected_revision,args.event_id,args.kind,payload)
+        return {"receipt":receipt,**checkpoint(store,book)}
+
+
+if __name__=="__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    try:
+        result=main(parser().parse_args())
+        if result is not None:
+            print(json.dumps(result,ensure_ascii=False,indent=2,default=str))
+    except (ValueError,OSError,KeyError,RuntimeError,sqlite3.Error) as err:
+        print("831 课堂 · "+str(err),file=sys.stderr)
+        sys.exit(2)
