@@ -7,8 +7,9 @@ from datetime import datetime
 from pathlib import Path
 
 
-def notice(url):
-    return "[打开本段讲解]("+url+")"
+def notice(url, *, audit=False):
+    title="交付验收阅读页（教师操作）" if audit else "打开本段讲解"
+    return "["+title+"]("+url+")"
 
 
 def readback(body, expected_sha256, after, thread, cwd, *, user_message=None, exclusive_url=None):

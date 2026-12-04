@@ -42,15 +42,26 @@ def math_tree(node):
             [[math_tree(child),child.tail or ""] for child in node]]
 
 
-def launch(folder, page, sha, body, figures, *, mode, delivery=None):
+def launch(folder, page, sha, body, figures, *, mode, delivery=None, audit=False):
     import re
     if mode not in {"LIVE","TEST"}:
         raise ValueError("缺少课堂身份")
     if mode=="LIVE":
-        from admission import require_live
-        require_live()
+        if audit:
+            from admission import gates
+            from classroom import stores
+            store=stores()
+            s=store.ledger().state()
+            if (Path(folder).parent.resolve()!=(store.home/"交付复验").resolve() or s["phase"]!="locked"
+                    or s["revision"]!=0 or not all(g["passed"] for g in gates()[:2])):
+                raise ValueError("交付复验仅用于已通过前两关且仍锁定的账本")
+        else:
+            from admission import require_live
+            require_live()
         if not delivery:
             raise ValueError("正式阅读页须绑定本次 Work 通知")
+    elif audit:
+        raise ValueError("真实交付复验必须使用真实阅读模式")
     folder=Path(folder)
     folder.mkdir(parents=True,exist_ok=False)
     raw=Path(page).read_bytes()
@@ -58,7 +69,7 @@ def launch(folder, page, sha, body, figures, *, mode, delivery=None):
         raise ValueError("阅读页与封签字节不符")
     (folder/"frozen.html").write_bytes(raw)
     shapes=[math_tree(ElementTree.fromstring(xml)) for xml in re.findall(r"<math\b.*?</math>",raw.decode(),re.S)]
-    write_once(folder/"expected.json",{"mode":mode,"delivery":delivery,"body_sha256":digest(body.encode()),"page_sha256":sha,
+    write_once(folder/"expected.json",{"mode":mode,"delivery":delivery,"audit":audit,"body_sha256":digest(body.encode()),"page_sha256":sha,
                "figures":[{"sha256":f["sha256"],"alt":f["alt"]} for f in figures],"math_tree":shapes})
     proc=subprocess.Popen([sys.executable,"-B",str(Path(__file__).resolve()),str(folder)],
           stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
@@ -97,7 +108,7 @@ def serve(folder):
             return expected["mode"]=="TEST"
         from work_readback import notice,readback
         url="http://"+authority+route
-        message=notice(url)
+        message=notice(url,audit=expected.get("audit",False))
         try:
             proof=readback(message,digest(message.encode()),context["after"],context["thread"],context["cwd"],exclusive_url=url)
         except (OSError,ValueError,KeyError):
@@ -121,7 +132,11 @@ def serve(folder):
       s.page_sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
       await fetch(location.pathname+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)});
     })()"""
-    served=raw.replace(b"</body>",b'<script src="'+route.encode()+b'/probe.js"></script></body>')
+    if expected.get("audit"):
+        raw_for_display=raw.replace(b"<body>","<body><aside>教师交付验收 · 正式课堂仍锁定</aside>".encode(),1)
+    else:
+        raw_for_display=raw
+    served=raw_for_display.replace(b"</body>",b'<script src="'+route.encode()+b'/probe.js"></script></body>')
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):
             pass
@@ -159,7 +174,8 @@ def serve(folder):
                 receipt={"mode":expected["mode"],"page_sha256":expected["page_sha256"],"body_sha256":expected["body_sha256"],
                          "mathCount":len(sample["trees"]),"imageCount":len(sample["images"]),"width":sample["width"],
                     "observed":datetime.now(timezone.utc).isoformat(),"humanAttentionProven":False,
-                    "ticket":folder.name,"route_sha256":digest(("http://"+authority+route).encode())}
+                         "ticket":folder.name,"route_sha256":digest(("http://"+authority+route).encode()),
+                         "audit":expected.get("audit",False)}
                 if not (folder/"receipt.json").exists():
                     write_once(folder/"receipt.json",receipt)
                 self.reply(200)

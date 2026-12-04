@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 RECEIPTS = {
     0: ("重新准入/机制验收/Gate0独立复验.json", "b0d3ed607a1b290ed0ea04302b2c7babd517fa6ed6edabae9715954fc1a3af4d"),
     1: ("重新准入/Gate1独立验收-v1.1.json", "ec641aaa36f6c103ec62d4437d0727ff0d84b4a54515bf4802ab96114bbf5b03"),
-    2: ("重新准入/Gate2独立验收-R.json", "7b1514a2f979ef5d602541d8f9b59ce9b9ccb57ccfe2a4d9b8bc652294c13a8f"),
+    2: ("重新准入/首日收尾/Gate2真实独立验收.json", "9da4c9879c8c47af22e0d5a449604fe26d53dce83351d5f1b663354347879203"),
     3: ("重新准入/Gate3独立验收.json", "17d957e8254820a7ea341052d88bd83120b6075599f286adf77267fd3954593a"),
 }
 NAMES = ("系统机制完整性", "教师质量机制", "实际内容交付", "实际课程准入")
