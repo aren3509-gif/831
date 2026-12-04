@@ -47,16 +47,22 @@ class Storage:
         _,rev,head=saved[0].stem.split("-",2)
         return int(rev), head
 
-    def check_head(self, state):
+    def check_head(self, state, ledger=None):
         last=self.last_known()
         if last and (state["revision"]<last[0] or (state["revision"]==last[0] and state["head_hash"]!=last[1])):
             raise JournalError("可读记录落后于已保存回执或内容有分歧，保全两处原件后核对。")
+        if last and ledger and state["revision"]>last[0]>0:
+            prior=next(iter(ledger.events(last[0]-1)),{})
+            if prior.get("hash")!=last[1]:
+                raise JournalError("较新账本没有继承最后一次已保存回执，停止接续。")
 
     def snapshot(self, ledger):
         if not ledger.path.exists():
             return None
         state = ledger.verify()
-        self.check_head(state)
+        if not state["revision"]:
+            return None
+        self.check_head(state,ledger)
         self.home.mkdir(parents=True,exist_ok=True)
         marker=self.home/f"已存-{state['revision']:08d}-{state['head_hash']}.ok"
         try:
@@ -93,8 +99,9 @@ class Storage:
         rev = best.name.split("-",1)[0]
         if sum(x.name.startswith(rev+"-") for x in versions) != 1:
             raise JournalError("同一版本有两条记录链，须核对原始回执")
-        origin = self.journal(best).verify()
-        self.check_head(origin)
+        backup = self.journal(best)
+        origin = backup.verify()
+        self.check_head(origin,backup)
         if best.name != f"r{origin['revision']:08d}-{origin['head_hash']}.sqlite3":
             raise JournalError("最新恢复点的名称与内容不符")
         current = self.ledger()
@@ -105,11 +112,15 @@ class Storage:
                 if confirmed_head != origin["head_hash"]:
                     raise JournalError("工作库损坏；请先与最后一次课堂回执核对，传入 --confirmed-head 后可恢复到新文件。") from exc
                 existing = None
-            if existing and (existing["head_hash"] == origin["head_hash"] or existing["revision"] > origin["revision"]):
+            if existing and existing["revision"]>=origin["revision"]:
+                prefix=next(iter(current.events(origin["revision"]-1)),{})
+                if prefix.get("hash")!=origin["head_hash"]:
+                    raise JournalError("正在使用的账本没有继承备份，已保留两者")
                 return current
-            prefix = self.journal(best).events()
-            if existing and existing["revision"] and prefix[existing["revision"]-1]["hash"] != existing["head_hash"]:
-                raise JournalError("备份与工作库有分歧，已保留两者")
+            if existing and existing["revision"]:
+                prefix=next(iter(backup.events(existing["revision"]-1)),{})
+                if prefix.get("hash")!=existing["head_hash"]:
+                    raise JournalError("备份与工作库有分歧，已保留两者")
         self.home.mkdir(parents=True,exist_ok=True)
         name = f"恢复-{uuid.uuid4().hex}.sqlite3"
         restored = Journal.restore(best, self.home/name, self.plan, sandbox=self.test, source_root=self.source)

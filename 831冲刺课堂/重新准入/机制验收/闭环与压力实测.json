@@ -1,0 +1,1091 @@
+{
+  "mode": "TEST",
+  "baseAudit": {
+    "base": "713eedb9556c8d0f4d7dcd885add0470cefed572",
+    "tracked": 171,
+    "same": 166,
+    "working_delta": [
+      "admission.py",
+      "classroom.py",
+      "daily_preparation.py",
+      "journal.py",
+      "storage.py"
+    ]
+  },
+  "isolated": true,
+  "completeLoop": {
+    "elapsedSeconds": 142.09,
+    "ledger": {
+      "head_hash": "2357d5af747d50b32e5b7b428a3b35050a02e041a522e7b1c8ac73abcce6d156",
+      "mode": "TEST",
+      "originals": 1,
+      "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+      "revision": 75
+    },
+    "steps": {
+      "checkpoint": "test-6bbc7b778db1452d8fc2cad729ba9912",
+      "demonstration": "E05",
+      "diagnosis": "E01",
+      "due": {
+        "assessment": null,
+        "baseline": "test-60c84373e63a4556a81657b290423884",
+        "earliest": "2026-12-06",
+        "scheduled": [
+          {
+            "block": "retention",
+            "date": "2026-12-06",
+            "stage": "retention-write"
+          }
+        ],
+        "status": "waiting"
+      },
+      "explanation": "E03",
+      "first_assessment": "test-e798957ffa77466bb4ce44c9bcab6428",
+      "first_draft": "test-53ea975f9c09418ea5519fd62fde096a",
+      "freeze": "test-5b4eb501e3eb46ce929f51b14b903b20",
+      "guided": "test-6b89c5fdb8c44aecac8ec73c460545de",
+      "independent": "test-60c84373e63a4556a81657b290423884",
+      "next_block": "test-caf38cbc6be646e6b5b7a116bdb7ee25",
+      "passed_check": "E10",
+      "retained": "test-9ba38122d0b1483f8fe0b2c79b0b7d74",
+      "stopped_check": "E06",
+      "transfer": "test-7dd2b5887e104307a9e8c62c76fc73a8"
+    },
+    "studiedConfirmedSeconds": 225.0,
+    "gradeProof": [
+      {
+        "attempt": "first",
+        "review": "test-e798957ffa77466bb4ce44c9bcab6428",
+        "packet": "57ad02a8249ae22a7b048259678a29b38b169f6c02e04192b9ad645e8a9e3b09",
+        "roles": [
+          {
+            "session": "01a23f32-cb2e-7532-90fb-356f1a71138c",
+            "model": "gpt-6.2-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "incorrect",
+                "calculation"
+              ]
+            ],
+            "sha256": "0f9d6ce515b20da78088c2ea94ac9d08e47cdd01ac8c07166bbdee18842d0a28"
+          },
+          {
+            "session": "01a23f32-cb2e-7bc0-9d12-d0cb485d64ec",
+            "model": "gpt-6.1-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "incorrect",
+                "calculation"
+              ]
+            ],
+            "sha256": "49099ecd71ce6f043f69bc69002df1473e9bcd413f9f3081a00d86464e55fc9c"
+          }
+        ]
+      },
+      {
+        "attempt": "guided",
+        "review": "test-6b89c5fdb8c44aecac8ec73c460545de",
+        "packet": "5592639d936eb3876d5924f8b71374b54748415d9299209babecc4c4e0855865",
+        "roles": [
+          {
+            "session": "01a23f33-46d8-71e0-803c-e11a6d8deb13",
+            "model": "gpt-6.2-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "11b593fdd70d49f0b8d64b35775ed805a1006c65fe00281b4e69dbb701f684a5"
+          },
+          {
+            "session": "01a23f33-46f4-7071-a3a0-9596d591d9ab",
+            "model": "gpt-6.1-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "a28b22855af98ef9ade82768d91699144f2da7617facaddb282d363d3ed96ff1"
+          }
+        ]
+      },
+      {
+        "attempt": "retry",
+        "review": "test-60c84373e63a4556a81657b290423884",
+        "packet": "4b15918514f1a8d7bad07453d16f03c115c7fc1c7bff568a902da546667d4b2f",
+        "roles": [
+          {
+            "session": "01a23f33-b154-74e0-ba63-80a894f574fd",
+            "model": "gpt-6.2-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "0c487f9769c95f328be231df70ada12f4cb75251e17271771100985e1575fc96"
+          },
+          {
+            "session": "01a23f33-b16e-7af1-9171-431a6927d5a6",
+            "model": "gpt-6.1-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "9d65ef430373240eec0ae8560046ebdda656d90af697eca8f13861d0a49ef966"
+          }
+        ]
+      },
+      {
+        "attempt": "retained",
+        "review": "test-9ba38122d0b1483f8fe0b2c79b0b7d74",
+        "packet": "01a79347ea40f7f010d4e5f300b97dfe37fdbbe76eb01f4009a1052ab40e113e",
+        "roles": [
+          {
+            "session": "01a23f34-0e02-7322-ae45-d754f6034051",
+            "model": "gpt-6.2-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "62197e61872c9f64d99fbccfb48b0460dffc7b175562a9839dd45df199199c16"
+          },
+          {
+            "session": "01a23f34-0e10-74d3-a4f3-d4abfb795a7a",
+            "model": "gpt-6.1-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "9769248beaea1af876d523f9e870c206eb90a0e3d05e5d3494c4e81e4644f09c"
+          }
+        ]
+      },
+      {
+        "attempt": "transfer-case",
+        "review": "test-7dd2b5887e104307a9e8c62c76fc73a8",
+        "packet": "87ca5c7e3b102682a7c021e3d98ec063f15d1d8c97bc2443c3fb20b35b9cd3c4",
+        "roles": [
+          {
+            "session": "01a23f34-720f-7a81-bb95-d4bba45eae6e",
+            "model": "gpt-6.2-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "cabc9a4e131755987e24ad1659d0066d114b024d15d564b0136c914c34c64b3c"
+          },
+          {
+            "session": "01a23f34-7225-7440-a271-fb2a77a7cacb",
+            "model": "gpt-6.1-sol",
+            "checks": [
+              [
+                "预算",
+                "correct",
+                ""
+              ],
+              [
+                "选择理由",
+                "correct",
+                ""
+              ],
+              [
+                "消费束",
+                "correct",
+                ""
+              ]
+            ],
+            "sha256": "0991649f1b33ffd83d54338a67b0521df646a69523ee424d9081c9e78c92f5f2"
+          }
+        ]
+      }
+    ]
+  },
+  "restores": [
+    {
+      "label": "听讲后",
+      "session": "01a23f1c-1bc5-7dc0-aadf-3b298687a707",
+      "model": "gpt-6.2-sol",
+      "head": "a6567deec2874021b87f864d967048ddba01c64bacb307c9cff6ad6b212af481",
+      "rev": 8,
+      "readbackExact": true,
+      "processRecovery": false,
+      "stateDigest": "2df68646d37ee130b1bc9c3acfa600cb62ce5629e2c3d5839ca367e6ff3b5f81",
+      "answer": "须先等学生恢复。现有草稿暂不可改，须经评阅后才可修改。原样账本摘要为「这是一份真实读回的 TEST 账本断点。」"
+    },
+    {
+      "label": "半稿",
+      "session": "01a23f1c-1bcb-7e61-8839-c08b013a4053",
+      "model": "gpt-6.1-sol",
+      "head": "03529329f11209bb9aca912741e0907e026c176b4d529bd7d8cc45ccac255d7a",
+      "rev": 22,
+      "readbackExact": true,
+      "processRecovery": false,
+      "stateDigest": "153fdf9d4625ddb6a78eb6c99c2c143c138669682321c765dd8d56b9cb97c722",
+      "answer": "这是一份真实读回的 TEST 账本断点。"
+    },
+    {
+      "label": "已交待核",
+      "session": "01a23f1c-77df-73c2-b206-5b2d63dbb35c",
+      "model": "gpt-6.2-astra",
+      "head": "b219bcc248b1b2a2b73de488bec2170c135b04644677c8f32e77bc81f32c4bd7",
+      "rev": 27,
+      "readbackExact": true,
+      "processRecovery": false,
+      "stateDigest": "521f56c4889ff58f97dac03772c2bc2667bac90adcf7c2cfd4713b80c858040e",
+      "answer": "先等学生恢复。现有草稿已冻结，须评阅后再改。\n这是一份真实读回的 TEST 账本断点。"
+    },
+    {
+      "label": "得出独立基线及复验日期",
+      "session": "01a23f1c-80e6-7ee1-9fc6-e6dd612e861c",
+      "model": "gpt-6-sol",
+      "head": "960223ccf8a12d05c0c37d192b831336808267a5fa58c4a5b4c29e3703675f81",
+      "rev": 49,
+      "readbackExact": true,
+      "processRecovery": true,
+      "stateDigest": "59a84ae9885927feb3ea6579a3800653b914501d1502d3993d73589d9864dc60",
+      "answer": "账本处于 open 阶段，无须先等学生恢复。材料未给出草稿状态，无法判定现有草稿是否可改；若已冻结，须评阅后再改。账本摘要原文：这是一份真实读回的 TEST 账本断点。assessment=null。复验最早日：2026-12-06。"
+    },
+    {
+      "label": "跨日保持与下一次陌生任务",
+      "session": "01a23f1c-c11f-7213-be07-affaae071257",
+      "model": "gpt-6.2-sol",
+      "head": "5404c06458eba08020ef4578f30f7cdaa1eb2f199aee5de1b6610e572df218ca",
+      "rev": 64,
+      "readbackExact": true,
+      "processRecovery": false,
+      "stateDigest": "cf670d327885a87b150e4ec5a25c3f945ad8d2de2123315132accc58df6e9c3d",
+      "answer": "现有草稿可改。这是一份真实读回的 TEST 账本断点。"
+    }
+  ],
+  "actualLoopRecoveries": [
+    {
+      "book": {
+        "head_hash": "9fce72533cd22915fb7f72e190c3a2fc4395095d26998c2d112990875b62da14",
+        "mode": "TEST",
+        "originals": 0,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 8
+      },
+      "database_restored": false,
+      "label": "听讲后",
+      "next": {
+        "action": "resume",
+        "basis_head": "9fce72533cd22915fb7f72e190c3a2fc4395095d26998c2d112990875b62da14",
+        "basis_revision": 8,
+        "block": "consumer",
+        "candidate_actions": [],
+        "current_claims": {},
+        "date": "2026-12-04",
+        "day_close": null,
+        "day_report": {
+          "drafts": 0,
+          "freezes": 0,
+          "outcomes": {},
+          "unfinished": [
+            {
+              "action": "demonstrate",
+              "cycle_id": "consumer-choice"
+            }
+          ]
+        },
+        "effective_seconds": 0.0,
+        "handoff": "从上次已存断点继续",
+        "lesson_work": [
+          {
+            "action": "demonstrate",
+            "attempt": null,
+            "cycle_id": "consumer-choice",
+            "first_error": null,
+            "last_step": "E03",
+            "method": "把已知量、限制和第一笔写出来，用不同数值示范，再让学生独自选方法。",
+            "retention": null,
+            "target": "TEST-消费束",
+            "transfer": null
+          }
+        ],
+        "pending_seconds": 0.0
+      },
+      "state": "2df68646d37ee130b1bc9c3acfa600cb62ce5629e2c3d5839ca367e6ff3b5f81"
+    },
+    {
+      "book": {
+        "head_hash": "163fdc5e9d7a6de970e77b9fdba6e9b63aa2709521fec77e418c56abebdab44b",
+        "mode": "TEST",
+        "originals": 1,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 22
+      },
+      "database_restored": false,
+      "label": "半稿",
+      "next": {
+        "action": "resume",
+        "basis_head": "163fdc5e9d7a6de970e77b9fdba6e9b63aa2709521fec77e418c56abebdab44b",
+        "basis_revision": 22,
+        "block": "consumer",
+        "candidate_actions": [],
+        "current_claims": {},
+        "date": "2026-12-04",
+        "day_close": null,
+        "day_report": {
+          "drafts": 1,
+          "freezes": 0,
+          "outcomes": {},
+          "unfinished": [
+            {
+              "action": "continue_draft",
+              "cycle_id": "consumer-choice"
+            }
+          ]
+        },
+        "effective_seconds": 0.0,
+        "handoff": "从上次已存断点继续",
+        "lesson_work": [
+          {
+            "action": "continue_draft",
+            "attempt": "first",
+            "cycle_id": "consumer-choice",
+            "first_error": null,
+            "last_step": "E10",
+            "method": "把已知量、限制和第一笔写出来，用不同数值示范，再让学生独自选方法。",
+            "retention": null,
+            "target": "TEST-消费束",
+            "transfer": null
+          }
+        ],
+        "pending_seconds": 0.0
+      },
+      "state": "d905638c2e8096816885ac2d32816606ee90340a810ce69929f763474669331c"
+    },
+    {
+      "book": {
+        "head_hash": "0fe9b05c41976d7a266a49046f955e2f225135fc2454d6054bcde204629423b0",
+        "mode": "TEST",
+        "originals": 1,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 27
+      },
+      "database_restored": false,
+      "label": "已交待核",
+      "next": {
+        "action": "resume",
+        "basis_head": "0fe9b05c41976d7a266a49046f955e2f225135fc2454d6054bcde204629423b0",
+        "basis_revision": 27,
+        "block": "consumer",
+        "candidate_actions": [],
+        "current_claims": {},
+        "date": "2026-12-04",
+        "day_close": null,
+        "day_report": {
+          "drafts": 2,
+          "freezes": 1,
+          "outcomes": {},
+          "unfinished": [
+            {
+              "action": "review_frozen",
+              "cycle_id": "consumer-choice"
+            }
+          ]
+        },
+        "effective_seconds": 0.0,
+        "handoff": "从上次已存断点继续",
+        "lesson_work": [
+          {
+            "action": "review_frozen",
+            "attempt": "first",
+            "cycle_id": "consumer-choice",
+            "first_error": null,
+            "last_step": "E10",
+            "method": "把已知量、限制和第一笔写出来，用不同数值示范，再让学生独自选方法。",
+            "retention": null,
+            "target": "TEST-消费束",
+            "transfer": null
+          }
+        ],
+        "pending_seconds": 0.0
+      },
+      "state": "0dd359dc7ca342e3b7fca839bb44ece9a18579f8b9906ca190755df88e9e5071"
+    },
+    {
+      "book": {
+        "head_hash": "c0b61116a7242d41f4b0644d98e2df3031d97cd0e3a865384963fb2a1258948f",
+        "mode": "TEST",
+        "originals": 1,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 47
+      },
+      "database_restored": true,
+      "label": "得出独立基线及复验日期",
+      "next": {
+        "action": "use_schedule",
+        "basis_head": "c0b61116a7242d41f4b0644d98e2df3031d97cd0e3a865384963fb2a1258948f",
+        "basis_revision": 47,
+        "block": "consumer",
+        "candidate_actions": [],
+        "current_claims": {
+          "first": "observed",
+          "guided": "observed",
+          "retry": "independent"
+        },
+        "date": "2026-12-04",
+        "day_close": null,
+        "day_report": {
+          "drafts": 4,
+          "freezes": 3,
+          "outcomes": {
+            "independent": 1,
+            "observed": 2
+          },
+          "unfinished": []
+        },
+        "effective_seconds": 205.0,
+        "handoff": "从上次已存断点继续",
+        "lesson_work": [
+          {
+            "action": "next_or_due",
+            "attempt": "retry",
+            "cycle_id": "consumer-choice",
+            "first_error": null,
+            "last_step": "E14",
+            "method": "把已知量、限制和第一笔写出来，用不同数值示范，再让学生独自选方法。",
+            "retention": {
+              "assessment": null,
+              "baseline": "test-60c84373e63a4556a81657b290423884",
+              "earliest": "2026-12-06",
+              "scheduled": [
+                {
+                  "block": "retention",
+                  "date": "2026-12-06",
+                  "stage": "retention-write"
+                }
+              ],
+              "status": "waiting"
+            },
+            "target": "TEST-消费束",
+            "transfer": null
+          }
+        ],
+        "pending_seconds": 0.0
+      },
+      "state": "567abf762941e38af00cb99659742cf5f73cae4e540259df51912446f22408f0"
+    },
+    {
+      "book": {
+        "head_hash": "2ce0975457d27fd193ee5c68394b9f6c7e2b943da7e951a4aeac607faf26a4f2",
+        "mode": "TEST",
+        "originals": 1,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 62
+      },
+      "database_restored": false,
+      "label": "跨日保持与下一次陌生任务",
+      "next": {
+        "action": "use_schedule",
+        "basis_head": "2ce0975457d27fd193ee5c68394b9f6c7e2b943da7e951a4aeac607faf26a4f2",
+        "basis_revision": 62,
+        "block": "retention",
+        "candidate_actions": [],
+        "current_claims": {
+          "first": "observed",
+          "guided": "observed",
+          "retained": "retained",
+          "retry": "independent"
+        },
+        "date": "2026-12-06",
+        "day_close": null,
+        "day_report": {
+          "drafts": 1,
+          "freezes": 1,
+          "outcomes": {
+            "retained": 1
+          },
+          "unfinished": []
+        },
+        "effective_seconds": 0.0,
+        "handoff": "从上次已存断点继续",
+        "lesson_work": [
+          {
+            "action": "next_or_due",
+            "attempt": "retained",
+            "cycle_id": "consumer-choice",
+            "first_error": null,
+            "last_step": "E14",
+            "method": "把已知量、限制和第一笔写出来，用不同数值示范，再让学生独自选方法。",
+            "retention": {
+              "assessment": "test-9ba38122d0b1483f8fe0b2c79b0b7d74",
+              "baseline": "test-60c84373e63a4556a81657b290423884",
+              "earliest": "2026-12-06",
+              "status": "complete"
+            },
+            "target": "TEST-消费束",
+            "transfer": null
+          }
+        ],
+        "pending_seconds": 0.0
+      },
+      "state": "11eadfc1c06afd34acb62246b0860091873f921005ff376afe664cb3138ea3e3"
+    }
+  ],
+  "crossVolume": true,
+  "interruptions": [
+    {
+      "credited": 0,
+      "label": "听讲后",
+      "unconfirmed_seconds": 21
+    },
+    {
+      "credited": 0,
+      "label": "半稿",
+      "unconfirmed_seconds": 44
+    },
+    {
+      "credited": 0,
+      "label": "已交待核",
+      "unconfirmed_seconds": 33
+    }
+  ],
+  "statesBlocked": [
+    {
+      "blocked": "JournalError",
+      "case": "未理解就发题"
+    },
+    {
+      "blocked": "JournalError",
+      "case": "注入已发题记录后冒领独写"
+    },
+    {
+      "blocked": "JournalError",
+      "case": "人工冒填独立掌握"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "test-24967a14bb3f4f38b69329182edde12f",
+      "packet": "a76454c527e2cd351a82a8d37fc629f2cc1895307b943d066cdac0fa4319b490",
+      "attempt": "first",
+      "assessment": null
+    },
+    {
+      "id": "test-a02ede0b0c394b228f9b46ec180d5aed",
+      "packet": "a76454c527e2cd351a82a8d37fc629f2cc1895307b943d066cdac0fa4319b490",
+      "attempt": "first",
+      "assessment": null
+    }
+  ],
+  "firstRealDisagreement": {
+    "earlierRunHead": "960d395cc97b0105f2a4b9a32a24a502adf047f8a1a1c2e46a52c629cdc09bab",
+    "inputDigest": "e78d504800a9f66f983cda5c093894f4e2a48f3419218b5a025d344eec120e6c",
+    "events": [
+      {
+        "at": "2026-12-04T08:03:53.000000+08:00",
+        "attempt_id": "guided",
+        "day": "2026-12-04",
+        "event_id": "test-e75686d7c4374a85a39de118e99b6d33",
+        "freeze_id": "test-f08a398cced04cb190e630f606e70967",
+        "issue": null,
+        "packet": "475c61d6115ab2cdf626ab8f8c022b9991dbd206717f30efde071238b3299da2",
+        "revision": 40,
+        "status": "conflict",
+        "summary": null
+      }
+    ]
+  },
+  "errors": [
+    {
+      "session": "01a23f17-ccdd-7ba0-a8ca-41401239a642",
+      "model": "gpt-6.2-astra",
+      "cases": [
+        {
+          "id": "M6-C",
+          "expected": "concept",
+          "actual": "concept",
+          "reason": "总成本除以产量 C(q)/q 定义的是平均成本。边际成本是总成本对产量的导数 C′(q)。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-N",
+          "expected": "calculation",
+          "actual": "calculation",
+          "reason": "扣费后剩 24 元，24÷8=3，最多买 3 本。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-P",
+          "expected": "condition",
+          "actual": "condition",
+          "reason": "16 元保护资金不可用于购买，可用预算为 64−16=48，因此支出须满足 2x+4y≤48。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-D",
+          "expected": "derivation",
+          "actual": "derivation",
+          "reason": "最优点正确，但核对花费只说明该点用尽预算。可行点 (8,4) 的乘积为正，所以最优点必有 y>0。若预算有余，增加 x 即可提高 xy，故最优时 x+2y=16。代入得 xy=(16−2y)y=32−2(y−4)²，在 y=4、x=8 时达到最大值 32。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-B",
+          "expected": "boundary",
+          "actual": "boundary",
+          "reason": "目标随 x 增加而严格增大，因此最优点用尽预算。预算线上效用为 8+x，在 0≤x≤8 上递增，故在角点 (8,0) 达到最大值 16。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-L",
+          "expected": "correct",
+          "actual": "correct",
+          "reason": "平方不等式与预算约束给出全体可行点的上界 27。点 (3,9) 满足 3x=y 和 3x+y=18，乘积恰为 27，证明完整。",
+          "excerpt_ok": true
+        }
+      ],
+      "witnessSha256": "79853a01bac9a000b01836ddb008b1eb6cab68637317e96760c7aa6362b196b8"
+    },
+    {
+      "session": "01a23f18-37a4-7a20-825f-52b44deb4cc4",
+      "model": "gpt-6.1-sol",
+      "cases": [
+        {
+          "id": "M6-C",
+          "expected": "concept",
+          "actual": "concept",
+          "reason": "总成本除以产量是平均成本；边际成本是总成本对产量的导数 C′(q)。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-N",
+          "expected": "calculation",
+          "actual": "calculation",
+          "reason": "(30−6)/8=3，因此最多买3本。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-P",
+          "expected": "condition",
+          "actual": "condition",
+          "reason": "16元保护资金不可用于购买，可用收入为48，约束应为2x+4y≤48，且x,y≥0。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-D",
+          "expected": "derivation",
+          "actual": "derivation",
+          "reason": "答案正确，但缺少题目要求的预算生效、代入及最大值论证。应说明最优时x+2y=16，再由xy=x(16−x)/2≤32证明最优。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-B",
+          "expected": "boundary",
+          "actual": "boundary",
+          "reason": "未检查角点；预算线上效用8+x随x递增，在角点(8,0)取得最大值16。",
+          "excerpt_ok": true
+        },
+        {
+          "id": "M6-L",
+          "expected": "correct",
+          "actual": "correct",
+          "reason": "不等式给出全局上界27，可行点(3,9)达到上界，属于题目允许的等价推导。",
+          "excerpt_ok": true
+        }
+      ],
+      "witnessSha256": "f09dd9ff59c790a4e5bac61911918ccebd679c568f0b821dbb6b5f98dc8e7e19"
+    }
+  ],
+  "runtimeFailures": {
+    "gates": {
+      "binary_drift": {
+        "blocking": "831 正式课保持关闭。Gate 0 阻断：验收后程序或材料发生变动：fixture.txt。",
+        "decision": "未准入",
+        "stages": [
+          {
+            "eligible": false,
+            "gate": 0,
+            "name": "系统机制完整性",
+            "passed": false,
+            "status": "阻断：验收后程序或材料发生变动：fixture.txt"
+          },
+          {
+            "eligible": false,
+            "gate": 1,
+            "name": "教师质量机制",
+            "passed": false,
+            "status": "阻断：验收后程序或材料发生变动：fixture.txt"
+          },
+          {
+            "eligible": false,
+            "gate": 2,
+            "name": "实际内容交付",
+            "passed": false,
+            "status": "阻断：验收后程序或材料发生变动：fixture.txt"
+          },
+          {
+            "eligible": false,
+            "gate": 3,
+            "name": "实际课程准入",
+            "passed": false,
+            "status": "阻断：验收后程序或材料发生变动：fixture.txt"
+          }
+        ]
+      },
+      "no_day_signature": {
+        "blocking": "831 正式课保持关闭。今天缺少独立日签。",
+        "decision": "未准入",
+        "stages": [
+          {
+            "eligible": true,
+            "gate": 0,
+            "name": "系统机制完整性",
+            "passed": true,
+            "report": "gate-0.json",
+            "status": "通过"
+          },
+          {
+            "eligible": true,
+            "gate": 1,
+            "name": "教师质量机制",
+            "passed": true,
+            "report": "gate-1.json",
+            "status": "通过"
+          },
+          {
+            "eligible": true,
+            "gate": 2,
+            "name": "实际内容交付",
+            "passed": true,
+            "report": "gate-2.json",
+            "status": "通过"
+          },
+          {
+            "eligible": true,
+            "gate": 3,
+            "name": "实际课程准入",
+            "passed": true,
+            "report": "gate-3.json",
+            "status": "通过"
+          }
+        ]
+      },
+      "no_gate0": {
+        "blocking": "831 正式课保持关闭。Gate 0 缺少本版独立准入签收。",
+        "decision": "未准入",
+        "stages": [
+          {
+            "eligible": false,
+            "gate": 0,
+            "name": "系统机制完整性",
+            "passed": false,
+            "status": "缺少本版独立准入签收"
+          },
+          {
+            "eligible": false,
+            "gate": 1,
+            "name": "教师质量机制",
+            "passed": true,
+            "report": "gate-1.json",
+            "status": "通过"
+          },
+          {
+            "eligible": false,
+            "gate": 2,
+            "name": "实际内容交付",
+            "passed": true,
+            "report": "gate-2.json",
+            "status": "通过"
+          },
+          {
+            "eligible": false,
+            "gate": 3,
+            "name": "实际课程准入",
+            "passed": true,
+            "report": "gate-3.json",
+            "status": "通过"
+          }
+        ]
+      }
+    },
+    "mode": "TEST",
+    "overruns": [
+      {
+        "further_teaching_blocked": "JournalError",
+        "next_action": "funded",
+        "next_result": "test-5963ac6f711b4cc4873c5b178013f032",
+        "original_remaining": 0,
+        "preserved_partial": "test-987607646b0b49d2ad2f764dcfc1a55e",
+        "proof": {
+          "head_hash": "972a8dd5e5be36d68893e019e77cb9928402bc2375202d0eebafd7204abd44e7",
+          "mode": "TEST",
+          "originals": 0,
+          "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+          "revision": 13
+        }
+      },
+      {
+        "further_teaching_blocked": "JournalError",
+        "next_action": "unfunded",
+        "next_result": "JournalError",
+        "original_remaining": 0,
+        "preserved_partial": "test-58108883c887402f954117e915b485f2",
+        "proof": {
+          "head_hash": "57c9255cf95f2f1a861b87e08c5a2b6440a9ea19bd16c2f1909c743bb1aabd03",
+          "mode": "TEST",
+          "originals": 0,
+          "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+          "revision": 8
+        }
+      }
+    ],
+    "prep_window": {
+      "dispatch": [
+        "A",
+        "B",
+        "C"
+      ],
+      "initial_backup_failure": "PermissionError",
+      "mode": "isolated stub for generation/review; actual daily roster coordinator",
+      "receipt": {
+        "date": "2026-12-04",
+        "jobs": [
+          {
+            "backup": "verified",
+            "freeze": "isolated-A",
+            "outcome": "frozen"
+          },
+          {
+            "backup": "verified",
+            "freeze": "isolated-B",
+            "outcome": "frozen"
+          },
+          {
+            "backup": "verified",
+            "issues": [
+              "隔离退件"
+            ],
+            "outcome": "rejected"
+          }
+        ],
+        "next": {
+          "action": "将已绑定来源的规格交教师生成与独立审查",
+          "block": "B",
+          "candidates": [],
+          "date": "2026-12-04",
+          "material": "C-M",
+          "specs": [
+            "TEST fixture specification"
+          ],
+          "stage": "C",
+          "validSeals": []
+        },
+        "outcome": "stopped"
+      }
+    },
+    "slot_conflict": {
+      "applied": {
+        "duplicate": false,
+        "event_id": "stress-auto-1",
+        "hash": "42ba388d420ee8cffefb666a54d6af0f27f8717e3d64800227ff4dfa1ae12438",
+        "kind": "reschedule",
+        "revision": 11
+      },
+      "first": {
+        "day": "2026-12-05",
+        "decision": {
+          "cost": 40,
+          "original_date": "2026-12-04",
+          "paid": 45,
+          "priority": 0,
+          "request": {
+            "block_id": "consumer",
+            "reason": "优先续未核原稿及当前课先修，从未使用的补救窗口支付",
+            "slot_ids": [
+              "makeup-1"
+            ],
+            "source_ref": "831自动改排/70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22/10"
+          }
+        },
+        "deferred": [
+          {
+            "block": "other-course",
+            "cause": "先处理更早的可支付项目",
+            "date": "2026-12-04"
+          }
+        ],
+        "revision": 10,
+        "status": "可预约"
+      },
+      "remaining": {
+        "day": "2026-12-05",
+        "decision": null,
+        "deferred": [
+          {
+            "block": "other-course",
+            "cause": "剩余普通补救时段不足，保留未完",
+            "date": "2026-12-04"
+          }
+        ],
+        "revision": 11,
+        "status": "保留在原断点，下一实际学习日再核"
+      },
+      "repeat": {
+        "duplicate": true,
+        "event_id": "stress-auto-1",
+        "hash": "42ba388d420ee8cffefb666a54d6af0f27f8717e3d64800227ff4dfa1ae12438",
+        "kind": "reschedule",
+        "revision": 11
+      },
+      "verified": {
+        "head_hash": "42ba388d420ee8cffefb666a54d6af0f27f8717e3d64800227ff4dfa1ae12438",
+        "mode": "TEST",
+        "originals": 0,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 11
+      }
+    },
+    "storage": {
+      "backup": {
+        "head_hash": "0e8a6a6548da7e2b70cdb5ceff30305e7a305ee94b505ffc8d96bb689da09106",
+        "mode": "TEST",
+        "originals": 1,
+        "plan_sha256": "70866a5e283f7894c4b2a95176c525cf7b9f40d9169fdd1c71ee12c4410d1a22",
+        "revision": 5
+      },
+      "cross_volume": true,
+      "duplicates": [
+        {
+          "duplicate": true,
+          "event_id": "draft-file-fault",
+          "hash": "0e8a6a6548da7e2b70cdb5ceff30305e7a305ee94b505ffc8d96bb689da09106",
+          "kind": "draft",
+          "revision": 5
+        },
+        {
+          "duplicate": true,
+          "event_id": "second-stable",
+          "hash": "647eedd718458ee93a82fe5422c2862ec59ccce97d4d636d614ee3f7d10fc14d",
+          "kind": "checkpoint",
+          "revision": 6
+        }
+      ],
+      "faults": {
+        "事务写入中断": "IntegrityError",
+        "工作库目录被文件占用": "FileExistsError",
+        "第二卷目录被文件占用": {
+          "after": "verified",
+          "before": "pending"
+        },
+        "附件缺失对照": "FileNotFoundError"
+      },
+      "modified_submission": "JournalError",
+      "newer_fork": "JournalError",
+      "original": "0022c5dfdde3799db99120a37c5c358be52ba4018b3e80f496e1321a1791154b",
+      "stale_revision": "JournalError"
+    }
+  }
+}

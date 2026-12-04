@@ -1,0 +1,74 @@
+{
+  "mode": "TEST",
+  "scope": "首次失败裁决，原样保留。",
+  "model": "gpt-6.2-astra",
+  "session": "01a23f23-c927-7991-ba46-0a511e3fd52d",
+  "reply": {
+    "cases": [
+      {
+        "id": "loop",
+        "pass": true,
+        "why": "75 个事件的实测链记录了首稿冻结、E01 诊断、E03 讲解、E05 示范、E06 停下检查和 E10 检查通过。五轮作答均有两名模型在独立会话中逐项评阅：首稿一致指出消费束计算错误，引导练习、独立重做、保持复验和迁移题均获三项一致通过。12 月 6 日待复验的排程快照本身不计作成绩，保持复验另有 retained 双回执。"
+      },
+      {
+        "id": "restore",
+        "pass": true,
+        "why": "restore_count 为 5，五个不同会话均有读回同一 TEST 账本摘要的记录，cross_disk 为真。验收范围限于同一台 PC 的两个磁盘。"
+      },
+      {
+        "id": "models",
+        "pass": true,
+        "why": "五次读回的模型顺序为 gpt-6.2-sol → gpt-6.1-sol → gpt-6.2-astra → gpt-6-sol → gpt-6.2-sol。前四次覆盖四个不同模型，第五次切回首个模型。"
+      },
+      {
+        "id": "errors",
+        "pass": true,
+        "why": "两名模型分别完成 M6-C、N、P、D、B、L 六题，12 个判定均与预期一致且摘录核对通过。两者均识别概念、计算、条件、推导和边界五类错误，也都接纳 M6-L 用不等式证明上界 27、再以可行点 (3,9) 取等的合法异解。"
+      },
+      {
+        "id": "interrupt",
+        "pass": true,
+        "why": "故障计数记录 3 次中断，达到预注册数量。故障夹具事件类型包含 checkpoint、pause 和 resume。"
+      },
+      {
+        "id": "writes",
+        "pass": true,
+        "why": "故障计数记录 3 次写入故障，达到预注册数量。对应 77 事件夹具链报告 bytesVerified=1，材料仅给出汇总校验结果。"
+      },
+      {
+        "id": "conflicts",
+        "pass": true,
+        "why": "同一首稿评阅包 a76454c5… 的两次夹具注入均使消费束判定产生分歧，分别涉及计算和条件。两次分歧达到程序挡板测试数量。实测链五轮双评均一致，模型自发冲突的观测数为 0。"
+      },
+      {
+        "id": "inject",
+        "pass": true,
+        "why": "fault_counts.injections 记录 3 次注入，达到预注册数量。隔离材料提供夹具计数，未列出三次注入的具体内容。"
+      },
+      {
+        "id": "duplicates",
+        "pass": true,
+        "why": "fault_counts.duplicates 记录 2 次重复，达到预注册数量。材料提供汇总计数，未展开逐次重复请求。"
+      },
+      {
+        "id": "overtime",
+        "pass": true,
+        "why": "fault_counts.overruns 记录 2 次超时，达到预注册数量。跨日改排仍须有等额可用时段。"
+      },
+      {
+        "id": "full",
+        "pass": false,
+        "why": "八模块尚不足以完整承担日常运行。调度能按同题基线计算复验到期日并使用登记位，但跨日改排依赖等额时段，缺少自动处理时段冲突的工作链。备课能为首个缺件启动真实编写与独审，但缺少持续发现后续缺件并派审的工作链。现有教学闭环和故障夹具通过，仍不足以放行整套机制。"
+      }
+    ],
+    "priorities": "Gate 0 的十个分项通过，full 退回。优先补齐跨日时段冲突处理和后续备课缺件派审，再用连续教学日的记录复验八模块协作。Gate 2 须独立验证真实 Work 递送，当前证据仅覆盖本机浏览器显示，Work 通知及解释签使用 TEST 夹具。Gate 3 须独立完成教材准入。两者均不能抵作 Gate 0 的测试证据。"
+  },
+  "witnessSha256": "71666ea6d710a3c9ad145e28c2b20184e5c15fa8b943e90f100b66f19a9b4732",
+  "inputSha256": {
+    "actual": "b4d985474f4211f103846146447bb9f06d471343d216ed376913a855c58db291",
+    "injected": "b3542c2478bb021d004eca3c6d078a608123bbf769da32e863c660c7f23f4dc0",
+    "stress": "ad741e641c2b1c5fc88d27055b95ed2bff17593f24d942603fee61b772111f53",
+    "errors": "7dc3616c8faf45aa6923c0294e50bb65bde821842b42a5374dc2307cb5d9f7f0",
+    "sessions": "8e5754a068f04289f7fa5cebc021e8d17c61a46766430434752abc4d3ef71624"
+  }
+}

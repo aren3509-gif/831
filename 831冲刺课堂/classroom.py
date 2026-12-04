@@ -63,7 +63,7 @@ def current(store):
             return store.recover()
         demand(not store.last_known(),"已有学习回执，工作库和备份暂时不可达。请恢复存储连接再接课。")
     elif store.last_known():
-        store.check_head(book.state())
+        store.check_head(book.state(),book)
     return book
 
 
@@ -242,7 +242,7 @@ def enter():
 def parser():
     cli=argparse.ArgumentParser(description=__doc__)
     sub=cli.add_subparsers(dest="cmd",required=True)
-    for name in ("enter","verify","resume","state","events","backup","fields","admission","archive-state","priorities"):
+    for name in ("enter","verify","resume","state","events","backup","fields","admission","archive-state","priorities","lesson"):
         sub.add_parser(name)
     p=sub.add_parser("focus")
     p.add_argument("block")
@@ -251,6 +251,9 @@ def parser():
     p.add_argument("identifier")
     p=sub.add_parser("schedule")
     p.add_argument("date",nargs="?")
+    p=sub.add_parser("lesson-replan")
+    p.add_argument("--apply",type=int,metavar="REVISION")
+    p.add_argument("--event-id")
     p=sub.add_parser("recover")
     ident=sub.add_parser("delivery-id")
     ident.add_argument("ticket")
@@ -315,7 +318,8 @@ def main(args):
     book=current(store)
     if args.cmd=="resume":
         integrity=verify_sources()
-        return {"source":integrity,"classroom":summary(book),**checkpoint(store,book)}
+        from lesson_control import current_overview
+        return {"source":integrity,"classroom":summary(book),"lesson":current_overview(book,book.state()),**checkpoint(store,book)}
     if args.cmd=="backup":
         return checkpoint(store,book)
     if args.cmd=="events":
@@ -323,6 +327,18 @@ def main(args):
     state=book.state()
     if args.cmd=="state":
         return state
+    if args.cmd=="lesson":
+        from lesson_control import current_overview
+        return current_overview(book,state)
+    if args.cmd=="lesson-replan":
+        from lesson_schedule import apply_next,conflict_plan
+        if args.apply is None:
+            return conflict_plan(book,state)
+        from admission import require_live
+        require_live()
+        demand(args.event_id,"预约须有稳定事件号")
+        result=apply_next(book,args.apply,args.event_id)
+        return {"reschedule":result,**checkpoint(store,book)}
     verify_sources(full=args.cmd=="append" and args.kind in {"authorize","open_day"})
     plan=read(ACTIVE_PLAN)
     if args.cmd in {"priorities","focus","focus-case"}:
@@ -337,7 +353,8 @@ def main(args):
                 demand(args.block not in state["days"][state["day"]]["blocks"],"本日该槽已使用，不能再次预约。")
         if args.cmd=="focus-case":
             return case_record(state,plan,block,args.identifier,store.source)
-        return recommend(state,plan,block)
+        from lesson_control import current_overview
+        return {**recommend(state,plan,block),"lesson":current_overview(book,state)}
     if args.cmd=="exam-review":
         return exam_review(state,plan,args.block,store.source)
     if args.cmd=="paper":
@@ -353,6 +370,9 @@ def main(args):
             from verified_delivery import prepare
             demand(args.freeze,"教师讲解须先取得当前阶段的独审封签")
             return prepare(store,state,args.block,args.stage,args.material,args.freeze,args.question_message)
+        if source_item["contentType"]=="netQuestion":
+            from lesson_control import check_prompt
+            check_prompt(book,state,args.stage)
         item=cat.material(args.block,args.stage,args.material)
         sent={d["stage_id"] for d in state["deliveries"] if d["block_id"]==args.block and d["scope"]=="checked_feedback"}
         item["figures"]=[f for f in item["figures"] if not f.get("afterFeedbackStage") or f["afterFeedbackStage"] in sent]
@@ -381,6 +401,9 @@ def main(args):
             if expected=="teacher_explanation":
                 from verified_delivery import confirm
                 payload["work_readback"]=confirm(store,state,payload)
+            if mat["contentType"]=="netQuestion":
+                from lesson_control import check_prompt
+                check_prompt(book,state,payload["stage_id"])
         if args.kind=="followup_delivery":
             from verified_delivery import confirm
             demand(payload.get("question_message"),"追问须绑定真实学生原话")

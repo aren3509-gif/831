@@ -9,11 +9,12 @@ ROOT = Path(__file__).resolve().parent
 # 每次独立正式裁决另存原报告，再在受版本控制的这里登记其完整字节指纹。
 # 空缺明确表示未签收。交接、目录里出现新报告或个人修改状态都不能开锁。
 RECEIPTS = {
+    0: ("重新准入/机制验收/Gate0独立复验.json", "b0d3ed607a1b290ed0ea04302b2c7babd517fa6ed6edabae9715954fc1a3af4d"),
     1: ("重新准入/Gate1独立验收-v1.1.json", "ec641aaa36f6c103ec62d4437d0727ff0d84b4a54515bf4802ab96114bbf5b03"),
     2: ("重新准入/Gate2独立验收-R.json", "7b1514a2f979ef5d602541d8f9b59ce9b9ccb57ccfe2a4d9b8bc652294c13a8f"),
     3: ("重新准入/Gate3独立验收.json", "17d957e8254820a7ea341052d88bd83120b6075599f286adf77267fd3954593a"),
 }
-NAMES = ("教师质量机制", "实际内容交付", "实际课程准入")
+NAMES = ("系统机制完整性", "教师质量机制", "实际内容交付", "实际课程准入")
 DECISION = "未准入"
 
 
@@ -39,11 +40,9 @@ def _verified_record(number, path, expected_digest):
 
 def gates():
     result = []
-    for number, title in enumerate(NAMES, start=1):
+    for number, title in enumerate(NAMES):
         row = {"gate":number,"name":title,"passed":False}
-        if result and not result[-1]["passed"]:
-            row["status"] = "未进入：前关未通过"
-        elif number not in RECEIPTS:
+        if number not in RECEIPTS:
             row["status"] = "缺少本版独立准入签收"
         else:
             try:
@@ -52,6 +51,7 @@ def gates():
                            report=RECEIPTS[number][0])
             except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
                 row["status"] = "阻断：" + str(error)
+        row["eligible"] = row["passed"] and (not result or result[-1]["eligible"])
         result.append(row)
     return result
 
@@ -60,7 +60,7 @@ def _day_permit(decisions):
     for row in decisions:
         if not row["passed"]:
             raise RuntimeError(f"831 正式课保持关闭。Gate {row['gate']} {row['status']}。")
-    # 即使三关均通过，本日仍需有明确日签；模考和考前强化不能以零讲授自动获准。
+    # 四关均通过后，本日仍需有明确日签。
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     day_entry = _verified_record(3, *RECEIPTS[3]).get("approvedDates", {}).get(today)
     if not day_entry:

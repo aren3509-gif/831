@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 from classroom import source_root
 from course import Catalog
@@ -85,6 +86,45 @@ def status(home,date):
                      "candidates":sorted(c for c,(s,_) in candidates.items() if s in available),"validSeals":seals[target]})
     return {"date":date,"registered":len(rows),"withSpecs":sum(bool(x["specs"]) for x in rows),
             "withValidSeal":sum(bool(x["validSeals"]) for x in rows),"stages":rows,"unusableSeals":stale}
+
+
+def choose_next(report):
+    """Pick in course order. An earlier incomplete prerequisite keeps its place."""
+    row=next((x for x in report["stages"] if not x["validSeals"]),None)
+    if row is None:
+        return {"date":report["date"],"action":"登记讲授清单均有有效封签"}
+    if not row["specs"]:
+        action="先核本段原件和接手任务"
+    elif row["candidates"]:
+        action="复查本段现存稿与独审记录，保留退件并针对原因修订"
+    elif len(row["specs"])!=1:
+        action="核唯一适用的来源规格"
+    else:
+        action="将已绑定来源的规格交教师生成与独立审查"
+    return {"date":report["date"],"action":action,**row}
+
+
+def run_window(home,date,limit):
+    """Keep dispatching in calendar order while the current piece and backup are valid."""
+    demand(limit>0,"本次工作窗口须给出正数段数")
+    # A seal can exist before its mirror finishes. Repair this boundary before
+    # considering the sealed stage no longer pending.
+    backup()
+    receipts=[]
+    for _ in range(limit):
+        next_row=choose_next(status(home,date))
+        if "stage" not in next_row or len(next_row["specs"])!=1 or len(next_row["candidates"])>1:
+            return {"date":date,"outcome":"waiting","next":next_row,"jobs":receipts}
+        spec=next_row["specs"][0]
+        candidate=next(iter(next_row["candidates"]),None)
+        outcome=run(home,SimpleNamespace(date=date,stage=None,spec=spec,candidate=candidate,parent=None,retry_of=None))
+        receipts.append(outcome)
+        if outcome.get("outcome")!="frozen" or outcome.get("backup")!="verified":
+            return {"date":date,"outcome":"stopped","next":next_row,"jobs":receipts}
+        key=(next_row["block"],next_row["stage"],next_row["material"])
+        current=next((x for x in status(home,date)["stages"] if (x["block"],x["stage"],x["material"])==key),{})
+        demand(outcome["freeze"] in current.get("validSeals",[]),"备课任务成功回执没有对应可取回的整段封签，停止推进")
+    return {"date":date,"outcome":"window_complete","jobs":receipts,"next":choose_next(status(home,date))}
 
 
 def run(home,args):
@@ -174,18 +214,29 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest="cmd",required=True)
     show=commands.add_parser("status");show.add_argument("date")
+    todo=commands.add_parser("next");todo.add_argument("date")
+    window=commands.add_parser("window");window.add_argument("date");window.add_argument("--limit",required=True,type=int)
     execute=commands.add_parser("run");execute.add_argument("date")
     select=execute.add_mutually_exclusive_group(required=True)
     select.add_argument("--spec");select.add_argument("--stage")
     execute.add_argument("--candidate");execute.add_argument("--parent");execute.add_argument("--retry-of")
     args=parser.parse_args()
     try:
-        result=status(machine_home(),args.date) if args.cmd=="status" else run(machine_home(),args)
+        if args.cmd=="run":
+            result=run(machine_home(),args)
+        elif args.cmd=="window":
+            from admission import gates
+            demand(gates()[0]["passed"], "教学机制未完成独立准入，暂不连续派备课")
+            result=run_window(machine_home(),args.date,args.limit)
+        else:
+            result=status(machine_home(),args.date)
+            if args.cmd=="next":
+                result=choose_next(result)
     except (ValueError,OSError,KeyError) as exc:
         print(json.dumps({"outcome":"blocked","reason":str(exc)},ensure_ascii=False))
         return 2
     print(json.dumps(result,ensure_ascii=False,indent=2))
-    return 1 if result.get("outcome") in ("error","rejected") or result.get("backup")=="pending" else 0
+    return 1 if result.get("outcome") in ("error","rejected","stopped") or result.get("backup")=="pending" else 0
 
 
 if __name__=="__main__":

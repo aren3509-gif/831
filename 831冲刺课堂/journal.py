@@ -326,6 +326,9 @@ class Journal:
                     "独评由账本派发；成绩和签回不得手填")
             return self.grade_independent(expected_revision, event_id, payload["year"], payload["grader_id"],
                                           retry_reason=payload.get("retry_reason"))
+        if kind == "lesson_grade":
+            require(isinstance(payload,dict) and set(payload)=={"attempt_id"}, "普通独评分由程序派发，不能代填回执或结论")
+            return self.grade_lesson(expected_revision,event_id,payload)
         return self._append(expected_revision, event_id, kind, payload)
 
     def _append(self, expected_revision, event_id, kind, payload, *, independent_receipt=None):
@@ -360,6 +363,24 @@ class Journal:
                 payload["contract"] = self._block_contract(state, payload)
             if kind == "legacy_review":
                 payload = self._legacy_binding(state, payload)
+            if kind == "coach_step":
+                require("student_readback" not in payload, "学生消息回执由程序读取")
+                if "student_text" in payload and self.mode=="LIVE":
+                    from work_readback import readback
+                    from storage import binding
+                    began=state["days"][state["day"]]["blocks"][state["block"]]["began"]
+                    text=field(payload,"student_text")
+                    payload["student_readback"]=readback(text,hashlib.sha256(text.encode()).hexdigest(),
+                        began,binding()["threadId"],Path(__file__).resolve().parents[2],
+                        user_message=field(payload,"source_ref"))
+            if kind == "begin_attempt" and self.mode=="LIVE" and self.effective_clock and payload.get("work_mode")=="independent":
+                require(payload.get("cycle_id"), "本次独写须走教师诊断和理解检查")
+            if kind == "lesson_grade":
+                from ordinary_review import packet
+                request,_=packet(self,state,field(payload,"attempt_id"))
+                require(isinstance(independent_receipt,dict) and independent_receipt.get("packet")==request["request_id"],
+                        "本活动、原稿或评阅材料在等待时发生变化")
+                payload["review"]=independent_receipt
             if kind == "mock_grade":
                 from grading import validate_receipt
                 m = state["mocks"][str(payload["year"])]
@@ -378,6 +399,40 @@ class Journal:
                        (e["revision"], event_id, kind, stamp, canonical(payload), req_hash, prev, e["hash"]))
             db.commit()
             return self._receipt(e, False)
+
+    def grade_lesson(self, expected_revision, event_id, payload):
+        """Keep model replies bound to a specific freeze. The ledger alone issues a finding."""
+        from ordinary_review import dispatch, packet
+        from reader_receipt import write_once
+
+        require(type(expected_revision) is int and expected_revision>=0, "缺读回版本")
+        require(isinstance(event_id,str) and 0<len(event_id)<=256, "缺稳定事件号")
+        folder=self.path.parent/"普通独评待提交"/digest([str(self.path.name),event_id])
+        with grader_lock(folder/"dispatch.lock"):
+            state=self.state()
+            history=self.events()
+            if any(e["event_id"]==event_id for e in history):
+                return self._append(expected_revision,event_id,"lesson_grade",payload)
+            require(state["revision"]==expected_revision, "先读回最新断点再派评")
+            a=self._attempt(state,payload,for_check=True)
+            require(state["phase"]=="open" and state["block"] and not self._protected(state),
+                    "普通独评须在本次普通核答活动")
+            require(a.get("cycle_id") and not a["assessments"],"同一冻结稿已有核答，修正另开尝试")
+            request,images=packet(self,state,payload["attempt_id"])
+            path=folder/(request["request_id"]+".json")
+            if not path.is_file():
+                prior=next((e for e in reversed(history) if e["kind"]=="lesson_grade"
+                            and e["payload"]["attempt_id"]==payload["attempt_id"]),None)
+                reusable=()
+                if prior and state["lesson_reviews"][prior["event_id"]]["status"]=="pending":
+                    old=prior["payload"]["review"]
+                    if old["packet"]==request["request_id"]:
+                        reusable=old["witnesses"]
+                result=dispatch(self,request,images,reuse=reusable) if reusable else dispatch(self,request,images)
+                review={"packet":request["request_id"],"witnesses":result}
+                write_once(path,review)
+            review=json.loads(path.read_bytes())
+            return self._append(expected_revision,event_id,"lesson_grade",payload,independent_receipt=review)
 
     def grade_independent(self, expected_revision, event_id, year, grader_id, *, retry_reason=None):
         """只发送本卷限时原件。评阅等待期间其他会话仍可保存原稿和断点。"""
@@ -1017,6 +1072,11 @@ class Journal:
         field(p, "source_ref")
         s["handoff"] = field(p, "next")
 
+    def _on_coach_step(self,s,p,e):
+        from lesson_control import register_step
+        require(not self._protected(s), "保护卷期间不能执行普通教学")
+        register_step(s,e,self._current_evidence(s))
+
     def _attempt(self, s, p, *, current=True, for_check=False):
         aid = field(p, "attempt_id")
         require(aid in s["attempts"], "须先绑定本轮真实任务和尝试")
@@ -1056,6 +1116,14 @@ class Journal:
             require(novelty != "reviewed_unseen", "已核任务的修正不能作陌生题")
         else:
             require("correction_action" not in p, "修正过程缺少原判编号")
+        cycle=p.get("cycle_id")
+        if cycle is not None:
+            from lesson_control import start_attempt
+            stage=next((st for st in self._contract(s).get("stages",[]) if st["id"]==p.get("write_stage_id")),None)
+            start_attempt(self,s,p,stage,self._current_evidence(s))
+        else:
+            require(not {"intent","prompt_event","baseline_id","changed_condition"}.intersection(p),
+                    "没有教学轮次的作答不能带受控身份")
         s["attempts"][aid] = {
             **ID_fields(e), "target_id": target, "output_ids": p["output_ids"], "source_ref": p["source_ref"],
             "novelty": novelty, "history_ref": p.get("history_ref"), "block_id": s["block"],
@@ -1065,6 +1133,9 @@ class Journal:
             "day": s["day"], "work_day": s["day"], "work_block": s["block"], "carries": [],
             "draft_ids": [], "freeze_ids": [], "assessments": [], "help": [], "exposure": [],
         }
+        if cycle is not None:
+            s["attempts"][aid].update({k:p[k] for k in ("cycle_id","intent","prompt_event","baseline_id","changed_condition") if k in p})
+            s["lessons"][cycle]["attempts"].append(aid)
         if self.effective_clock:
             # A reviewed changed-condition prompt can reuse its mother's output IDs.
             # Only the registered independent variant stage can supply this distinct identity.
@@ -1196,6 +1267,7 @@ class Journal:
     def _on_assess(self, s, p, e):
         require(not self._protected(s), "整卷两个稿件须先分别封存")
         a = self._attempt(s, p, for_check=True)
+        require(not a.get("cycle_id") or e["kind"]=="lesson_grade", "受控任务须使用实际普通独评签回")
         fid = field(p, "freeze_id")
         field(p, "reviewer")
         field(p, "source_ref")
@@ -1273,6 +1345,48 @@ class Journal:
         s["assessments"][e["event_id"]] = {**ID_fields(e), **p, "draft_sha256": raw["content_sha256"],
                                            "review_block":s["block"]}
         a["assessments"].append(e["event_id"])
+
+    def _on_lesson_grade(self,s,p,e):
+        from ordinary_review import checked,packet
+        a=self._attempt(s,p,for_check=True)
+        require(a.get("cycle_id") and not a["assessments"] and not self._protected(s), "普通独评不属于尚待核答的受控任务")
+        request,_=packet(self,s,p["attempt_id"])
+        review=p["review"]
+        require(review["packet"]==request["request_id"], "原题、冻结稿或核答材料绑定出现分歧")
+        raw=s["drafts"][s["freezes"][request["freeze"]]["draft_id"]]
+        try:
+            status,rows=checked(request,review["witnesses"],s["authorization"]["teacher_id"],
+                originals=lambda text:self._actual_evidence(text,raw))
+        except (ValueError,KeyError,TypeError,AttributeError) as error:
+            status,rows="unverified",None
+            issue=str(error)
+        else:
+            issue=None
+        s.setdefault("lesson_reviews",{})[e["event_id"]]={**ID_fields(e),"attempt_id":p["attempt_id"],
+            "freeze_id":request["freeze"],"status":status,"issue":issue,"packet":request["request_id"]}
+        if status!="agree":
+            return
+        observed=any(x["result"]!="correct" for x in rows) or a["work_mode"]!="independent" or any(
+            o["level"] in {"hint","solution","unknown"} and (o["revision"]<=s["freezes"][request["freeze"]]["revision"]
+            or o.get("before_submission") is True) for o in a["help"]+a["exposure"])
+        assessment={"attempt_id":p["attempt_id"],"freeze_id":request["freeze"],
+                    "reviewer":" / ".join(w["session"] for w in review["witnesses"]),
+                    "source_ref":request["request_id"],"outputs":rows,
+                    "claim":"observed" if observed else {"retention":"retained","transfer":"transfer"}.get(a["intent"],"independent")}
+        if assessment["claim"] in {"retained","transfer"}:
+            baseline=a["baseline_id"]
+            base=s["assessments"][baseline]
+            if self._current_evidence(s).get(base["attempt_id"],{}).get("claim") in {"independent","retained","transfer"} and not (
+                a["intent"]=="transfer" and any(o["level"]=="seen" for o in a["exposure"])):
+                assessment["baseline_id"]=baseline
+                if a["intent"]=="transfer":
+                    assessment["changed_condition"]=a["changed_condition"]
+            else:
+                assessment["claim"]="independent"
+        wrong=next((x for x in rows if x["result"]=="incorrect"),None)
+        if wrong:
+            assessment["first_error_output"]=wrong["id"]
+        self._on_assess(s,assessment,e)
 
     @staticmethod
     def _year(p):
@@ -1472,6 +1586,9 @@ class Journal:
 
 
 FIELDS = {
+    "coach_step":{"cycle_id","step","target_id","knowledge","starting_point","student_text",
+                  "source_ref","note","delivery_id","ready"},
+    "lesson_grade":{"attempt_id"},
     "followup_delivery":{"block_id","stage_id","material_id","question_message","source_ref","send_ticket","work_readback"},
     "study_start": {"block_id","study_mode","source_ref"},
     "study_stop": {"start_event","end_at","disposition","source_ref"},
@@ -1488,7 +1605,8 @@ FIELDS = {
     "pause": {"reason", "quote", "source_ref"},
     "resume": {"quote", "source_ref"},
     "checkpoint": {"next", "source_ref"},
-    "begin_attempt": {"attempt_id", "target_id", "output_ids", "source_ref", "novelty", "history_ref", "work_mode","write_stage_id","corrects_assessment","correction_action"},
+    "begin_attempt": {"attempt_id", "target_id", "output_ids", "source_ref", "novelty", "history_ref", "work_mode","write_stage_id","corrects_assessment","correction_action",
+                      "cycle_id","intent","prompt_event","baseline_id","changed_condition"},
     "carry_attempt": {"attempt_id", "source_ref", "reason"},
     "draft": {"attempt_id", "text", "source_ref", "attachments"},
     "help": {"attempt_id", "year", "question_id", "level", "text", "source_ref", "before_submission"},
