@@ -87,6 +87,8 @@ def blank(mode):
 
 
 def actual_study_dates(state):
+    if state.get("course_day_one"):
+        return set(study_clock.confirmed_by_date(state,BJ))
     evidence = (state.get("deliveries",[]),state.get("drafts",{}).values(),state.get("assessments",{}).values(),
                 state.get("legacy_reviews",{}).values(),state.get("exam_feedback",[]),state.get("mocks",{}).values())
     return ({item["day"] for group in evidence for item in group if item.get("day")} |
@@ -101,7 +103,11 @@ def occupied(day, stamp):
 
 
 def ID_fields(e):
-    return {"event_id": e["event_id"], "revision": e["revision"], "at": e["at"], "day": date_at(e["at"])}
+    natural = date_at(e["at"])
+    fields={"event_id":e["event_id"],"revision":e["revision"],"at":e["at"],"day":e.get("_course_day") or natural}
+    if "_course_day" in e:
+        fields["natural_date"]=natural
+    return fields
 
 
 SCHEMA = (
@@ -178,7 +184,13 @@ class Journal:
                         "日表须支付恰好480分钟的有效学习")
             else:
                 require(sum(b["minutes"] for b in blocks) <= 300.000001, "旧版日计划超过总占用300分钟")
-        self.plan_hash = digest(plan)
+        revision=plan.get("curriculumRevision")
+        self.course_day_one=revision["courseDayOne"] if revision else None
+        self.plan_hash = revision["baselineJournalSHA256"] if revision else digest(plan)
+        self.curriculum_sha = digest(plan) if revision else None
+        if revision and not sandbox:
+            require(self.plan_hash=="a266b1c7ce43c29f1f670a1cda33529e76596a300437ad91ae8b14f2c7ca2a40",
+                    "修订课表不属于现行只增账本")
         self._known_outputs = None
         self._catalog = None
 
@@ -187,12 +199,29 @@ class Journal:
         if self.effective_clock:
             state.update(namespace="831-sprint-effective-480", plan_version=self.plan["version"],
                          effective_seconds=0.0, pending_study_seconds=0.0, effective_target_seconds=self.daily_seconds)
+        if self.course_day_one:
+            state.update(course_day_one=self.course_day_one,preparation_dates=list(self.days),
+                         curriculum_sha256=self.curriculum_sha)
         return state
 
     def _used(self,day,stamp):
         if self.effective_clock:
             return day["effective_seconds"] + study_clock.pending(day,stamp)
         return occupied(day,stamp)
+
+    def _course_date_available(self, course_day, stamp):
+        natural=date_at(stamp)
+        return course_day==natural or (self.course_day_one and course_day==self.course_day_one and
+                                       natural in self.days and natural>=course_day)
+
+    def _natural_used(self,state,stamp):
+        natural=date_at(stamp)
+        total=study_clock.confirmed_by_date(state,BJ).get(natural,0.0)
+        active=state["days"].get(state["day"],{}).get("active_study")
+        if active:
+            parts=study_clock.split_dates(datetime.fromisoformat(active["began"]),study_clock.effective_end(active,stamp),BJ)
+            total+=parts.get(natural,0.0)
+        return total
 
     def _cost(self,block):
         return study_clock.portion(block) if self.effective_clock else block["minutes"]
@@ -240,7 +269,7 @@ class Journal:
 
     def state(self):
         if not self.path.exists():
-            return self._empty()
+            return self._calendar_state(self._empty(),self._now())
         with self._reader() as db:
             state, _, last = self._load(db)
         state["current_evidence"] = self._current_evidence(state)
@@ -269,7 +298,18 @@ class Journal:
                 state["effective_remaining_confirmed_seconds"]=max(0.0,self.daily_seconds-day["effective_seconds"])
                 state["active_study"]=day["active_study"]
             state["clock_review_needed"] = bool((last and second(last, stamp) < 0) or
-                (state["phase"] == "open" and date_at(stamp) != state["day"]))
+                (state["phase"] == "open" and not self._course_date_available(state["day"],stamp)))
+        return self._calendar_state(state,self._now())
+
+    def _calendar_state(self,state,stamp):
+        if self.course_day_one:
+            state["natural_date"]=date_at(stamp)
+            state["effective_seconds_by_natural_date"]=study_clock.confirmed_by_date(state,BJ)
+            remaining=max(0.0,self.daily_seconds-self._natural_used(state,stamp))
+            state["natural_remaining_seconds"]=remaining
+            if "remaining_seconds" in state:
+                state["remaining_seconds"]=(remaining if state["day"]==self.course_day_one
+                                            else min(state["remaining_seconds"],remaining))
         return state
 
     def events(self, after=0):
@@ -318,7 +358,7 @@ class Journal:
     def append(self, expected_revision, event_id, kind, payload):
         if self.mode == "LIVE":
             from admission import require_live
-            require_live()
+            require_live(payload.get("date") if kind=="open_day" and isinstance(payload,dict) else None)
         require(kind not in {"mock_grade_dispatch", "mock_grade_failure"}, "阅卷运行回执由程序登记")
         if kind == "mock_grade":
             require(isinstance(payload, dict) and {"year", "grader_id"} <= set(payload)
@@ -332,9 +372,10 @@ class Journal:
         return self._append(expected_revision, event_id, kind, payload)
 
     def _append(self, expected_revision, event_id, kind, payload, *, independent_receipt=None):
+        day_signature=None
         if self.mode == "LIVE":
             from admission import require_live
-            require_live()
+            day_signature=require_live(payload.get("date") if kind=="open_day" and isinstance(payload,dict) else None)
         require(type(expected_revision) is int and expected_revision >= 0, "须提交上次读回的版本号")
         require(isinstance(event_id, str) and event_id.strip() and len(event_id) <= 256, "缺少稳定事件编号")
         require(kind in FIELDS and isinstance(payload, dict), "无效的教师记录类型")
@@ -357,6 +398,15 @@ class Journal:
             require(expected_revision == state["revision"], "其他会话已写入；先按最新断点读回，不能覆盖")
             stamp = self._now()
             require(last is None or second(last, stamp) >= 0, "本机时钟早于最后事件，请核对时间")
+            if kind == "authorize" and self.course_day_one:
+                payload["curriculum_sha256"]=self.curriculum_sha
+                if self.mode=="LIVE":
+                    from storage import binding
+                    from work_readback import readback
+                    quote=field(payload,"quote")
+                    payload["consent_readback"]=readback(quote,hashlib.sha256(quote.encode()).hexdigest(),
+                        day_signature["admittedAt"],binding()["threadId"],Path(__file__).resolve().parents[2],
+                        user_message=field(payload,"source_ref"))
             if kind == "begin_attempt":
                 self._bind_attempt(state, payload)
             if kind == "begin_block":
@@ -628,6 +678,8 @@ class Journal:
 
     def _apply(self, s, e):
         kind, p, stamp = e["kind"], e["payload"], e["at"]
+        if self.course_day_one:
+            e["_course_day"]=p.get("date") if kind=="open_day" else s["day"]
         if kind != "authorize":
             require(s["authorized"], "须先保存学生本次对冲刺模式的明确开课授权")
         late_observation = kind in {"help", "exposure"} and ((str(p.get("year")) in s["mocks"]
@@ -639,9 +691,11 @@ class Journal:
                 require(kind in {"resume", "close_day", "checkpoint", "draft", "mock_draft", "help", "exposure"},
                         "学生离开中；只接收原文、断点或真实返课")
             if kind not in RECORD_ONLY:
-                require(s["day"] == date_at(stamp), "跨日断点待核，先保存未完与日结")
-                require(self._used(s["days"][s["day"]], stamp) < self.daily_seconds,
+                require(self._course_date_available(s["day"],stamp), "跨日断点待核，先保存未完与日结")
+                require(s["day"]==self.course_day_one or self._used(s["days"][s["day"]], stamp) < self.daily_seconds,
                         "已达本版日学习容量，先保存原稿、计时依据和未完事项")
+                if self.course_day_one:
+                    require(self._natural_used(s,stamp)<self.daily_seconds,"已使用本自然日的计划容量，保留原课程断点")
                 running=s["days"][s["day"]]["blocks"].get(s["block"],{})
                 if running.get("reschedule_event"):
                     elapsed=self._used(s["days"][s["day"]],stamp)-running["occupied_at_start"]
@@ -658,12 +712,18 @@ class Journal:
                           "正式开始831冲刺", "正式开始17天831冲刺"}, "开课原话不明确")
         field(p, "teacher_id")
         field(p, "source_ref")
+        if self.course_day_one:
+            require(p.get("curriculum_sha256")==self.curriculum_sha,"开课授权与本版课程修订不符")
+            if self.mode=="LIVE":
+                require(p.get("consent_readback",{}).get("message")==p["source_ref"],"缺少学生本次授权原话回执")
         s.update(authorized=True, authorization={**ID_fields(e), **p}, phase="ready")
 
     def _on_open_day(self, s, p, e):
         day = field(p, "date")
-        require(s["phase"] in {"ready", "closed"} and day in self.days and day == date_at(e["at"]),
+        require(s["phase"] in {"ready", "closed"} and day in self.days and self._course_date_available(day,e["at"]),
                 "只能按北京时间开实际当天的计划")
+        if self.course_day_one and not s["days"]:
+            require(day==self.course_day_one,"首次开场必须归属第1课程日")
         require(day not in s["days"] and (not s["day"] or day > s["day"]), "同日重复开场或日期倒退")
         for key in ("purpose", "product", "checkpoint"):
             field(p, key)
@@ -677,7 +737,8 @@ class Journal:
 
     def _on_study_start(self,s,p,e):
         require(self.effective_clock and s["block"],"学习时段仅属于新版已开始的具体活动")
-        study_clock.begin(s,self._dayblocks(s)[s["block"]],p,e,require)
+        study_clock.begin(s,self._dayblocks(s)[s["block"]],p,e,require,
+                          course_day_clock=self.course_day_one==s["day"])
 
     def _on_study_stop(self,s,p,e):
         require(self.effective_clock,"旧版没有有效学习时段")
@@ -719,14 +780,18 @@ class Journal:
             return {d for d,h in s["days"].items() if s["block"] in h["blocks"]}
         return {s["day"]}
 
-    def _reschedule_prerequisites(self,s,info):
+    def _reschedule_prerequisites(self,s,info,stamp):
         old_ids={b.get("activity"):b["id"] for d in self.days.values() for b in d["blocks"] if b.get("activity")}
         for dep,gap in info.get("prerequisites",{}).items():
-            done=next((d for d,h in s["days"].items() if h["blocks"].get(old_ids.get(dep),{}).get("status")=="complete"),None)
+            done=next(((d,h["blocks"][old_ids[dep]]) for d,h in s["days"].items()
+                       if h["blocks"].get(old_ids.get(dep),{}).get("status")=="complete"),None)
             require(done, "改排保留原先修，尚未完成："+dep)
             if gap:
-                actual=sum(done < d <= s["day"] for d in actual_study_dates(s) | {s["day"]})
-                require((date.fromisoformat(s["day"])-date.fromisoformat(done)).days >= gap and actual >= gap,
+                old_day, block=done
+                day=date_at(stamp) if self.course_day_one else s["day"]
+                old_day=date_at(block["ended"]) if self.course_day_one and block.get("ended") else old_day
+                actual=sum(old_day < d <= day for d in actual_study_dates(s) | {day})
+                require((date.fromisoformat(day)-date.fromisoformat(old_day)).days >= gap and actual >= gap,
                         "改排不能提前复验的实际间隔："+dep)
 
     def _on_reschedule(self,s,p,e):
@@ -737,6 +802,8 @@ class Journal:
         homes=self.source_blocks.get(target,[])
         require(len(homes)==1, "改排需要唯一的原活动编号")
         source_day,source=homes[0]
+        require(not self.course_day_one or source_day!=self.course_day_one or s["day"]==self.course_day_one,
+                "第1课程日未完活动须保留原课程身份")
         day=s["days"][s["day"]]
         previous=day["blocks"].get(target,{})
         require(source.get("activity") and (source_day < s["day"] or
@@ -744,7 +811,7 @@ class Journal:
                 "此入口只接较早的普通原活动或本日明确未完的续段")
         require(not any(d["blocks"].get(target,{}).get("status")=="complete" for d in s["days"].values()),
                 "已完整收尾的原活动不能重复领取时间")
-        self._reschedule_prerequisites(s,source)
+        self._reschedule_prerequisites(s,source,e["at"])
         changes=day["reschedules"]
         prior=[m for m in changes if m["block_id"]==target]
         if prior:
@@ -786,7 +853,7 @@ class Journal:
         info = self._dayblocks(s)[block]
         if changed:
             require(self._used(day,e["at"]) + self._cost(info)*60 <= self.daily_seconds, "实际剩余学习容量已不足该次预约")
-            self._reschedule_prerequisites(s,info)
+            self._reschedule_prerequisites(s,info,e["at"])
         preceding = []
         for part in self._dayblocks(s).values():
             if part["id"] == block:
@@ -1031,6 +1098,10 @@ class Journal:
             field(p, key)
         require(strings(p.get("unfinished")), "日结须列未完动作，可为空列表")
         day = s["days"][s["day"]]
+        if s["day"]==self.course_day_one:
+            incomplete=[b["id"] for b in self._dayblocks(s).values() if b.get("activity") and self._cost(b)>0
+                        and day["blocks"].get(b["id"],{}).get("status")!="complete"]
+            require(not incomplete,"第1课程日还有必要活动；保存断点并暂停，保留原课程日："+", ".join(incomplete))
         if s["block"]:
             require(p["unfinished"], "正在进行的活动必须列入未完")
             day["blocks"][s["block"]].update(status="partial", ended=e["at"], next=p["next"])
@@ -1328,9 +1399,11 @@ class Journal:
                 require(a["target_id"] == ba["target_id"] and a.get("variant_stage")==ba.get("variant_stage")
                         and set(a["output_ids"]) == set(ba["output_ids"]),
                         "保持只对同一目标的完整输出")
-                interval = (date.fromisoformat(a["day"]) - date.fromisoformat(base["day"])).days
+                first = base.get("natural_date",base["day"])
+                next_date = a.get("natural_date",a["day"])
+                interval = (date.fromisoformat(next_date)-date.fromisoformat(first)).days
                 actual_days = actual_study_dates(s)
-                used = [d for d in actual_days if base["day"] < d <= a["day"]]
+                used = [d for d in actual_days if first < d <= next_date]
                 require(interval >= 2 and len(used) >= 2, "自然日和实际学习日的两个间隔都须达到2")
             else:
                 field(p, "changed_condition")

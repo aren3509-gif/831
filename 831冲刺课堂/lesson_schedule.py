@@ -1,14 +1,14 @@
 """Assign a partial or missed lesson only to actual unused repair time."""
 from copy import deepcopy
 
-from journal import JournalError, date_at, require
+from journal import JournalError, require
 
 
 def conflict_plan(book,state):
     date=state["day"]
     result={"revision":state["revision"],"day":date,"decision":None,"deferred":[]}
     now=book._now()
-    if state["phase"]!="open" or date!=date_at(now) or state["block"] or book._protected(state):
+    if state["phase"]!="open" or not book._course_date_available(date,now) or state["block"] or book._protected(state):
         return result | {"status":"须先收好当前活动，并在实际备考日的非保护卷窗口改排"}
     current=state["days"][date]
     schedule=book.days[date]["blocks"]
@@ -37,6 +37,8 @@ def conflict_plan(book,state):
     for d in book.plan["days"]:
         if d["date"]>date:
             break
+        if book.course_day_one and d["date"]==book.course_day_one and d["date"]!=date:
+            continue
         for block in d["blocks"]:
             key=block["id"]
             if (not block.get("activity") or key in completed or key in reserved or
@@ -55,6 +57,9 @@ def conflict_plan(book,state):
         for available,_,ids in windows:
             if available<cost:
                 continue
+            if book.course_day_one and cost*60>state.get("remaining_seconds",0):
+                reason="本自然日剩余有效时间不足，保留原课程断点"
+                break
             p={"block_id":block["id"],"slot_ids":ids,
                "reason":"优先续未核原稿及当前课先修，从未使用的补救窗口支付",
                "source_ref":f"831自动改排/{book.plan_hash}/{state['revision']}"}

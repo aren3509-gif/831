@@ -5,7 +5,7 @@
   "lastStudyDate": "2026-12-19",
   "sourceCommit": "581fb0835a7f452558d1158574633a2d39860466",
   "sources": {
-    "方案/课堂执行/已审课堂活动登记R5.json": "e9cf13e64e77c8a3d20d41f5d71f2e56b766426917bb2b3ed949f7e2d8afae40",
+    "方案/课堂执行/已审课堂活动登记R5.json": "ee0bea046f4b37fcf46fcdb887deb2b21d8e3f325806ca59648040023c9ac819",
     "资料/教学备课/逐日分包与规范答卷释放.json": "85363b9f257bc2284f15906ae10910889c74726bedc7c745111d0a6ce55d16f4",
     "方案/课堂执行/第12轮教师优先级/分值优先级表.json": "45b0825c227d24623296b3db7aa86e8beb8ab7d2e3164808f5920a3ff8eea808",
     "资料/教学备课/原题净题面/索引.json": "dbe1dcd1206860cf6801fe26f14c2a16fe10f3fa4ddd6a8da7dc81441ec190f2",
@@ -18,14 +18,15 @@
     "方案/课堂执行/日结三方复盘与次日改进闭环.md": "0320bf37ea5fd68055f195d2e4285972dd983aea347596f70e7f6c528c9f2a8a",
     "方案/课堂执行/正式课堂运行证据R5.json": "045a23d59195208404f9e12fd1ed2932444f1ba111df67e3dfa9b34c15156529",
     "资料/教学备课/图解库/R3/宏观桌面/动态冲击时间路径.png": "22aa4ff01c153c2413f55afc2a30668ca383e9ca3a37f548d140884c1d8855a4",
-    "资料/教学备课/图解库/R3/宏观桌面/需求供给冲击图.png": "4c169aac1bc870b25ba59709dccec67b5ffd3eec2b7e0674581a5ef3223004d8"
+    "资料/教学备课/图解库/R3/宏观桌面/需求供给冲击图.png": "4c169aac1bc870b25ba59709dccec67b5ffd3eec2b7e0674581a5ef3223004d8",
+    "资料/冲刺课堂第1课程日修订/闭区间跟写-v2.json": "50d92cc38fa7631f30c83aaa285dea20888f0b79cbc13106056cd8a97dae3fb8"
   },
   "delayedFigures": {
     "资料/教学备课/图解库/R3/宏观桌面/动态冲击时间路径.png": "R5-DAD-IMPULSES:R3#CHECK",
     "资料/教学备课/图解库/R3/宏观桌面/需求供给冲击图.png": "R5-CYCLE-EVIDENCE:R1#CHECK"
   },
   "schema": 2,
-  "version": "2026-12-04-effective480-v2",
+  "version": "2026-12-04-effective480-v2-course-day",
   "mode": "16日有效学习8小时",
   "clockPolicy": {
     "basis": "confirmed-student-work",
@@ -1017,7 +1018,7 @@
           "id": "V2-D01-26"
         },
         {
-          "title": "在刚完成的闭区间题上，说明全域依据与合法反例，单独交齐逻辑结论",
+          "title": "将闭区间比较法用于新题，单独完成全域证明与反例",
           "minutes": 14.5,
           "effectiveMinutes": 14.0,
           "role": "teaching",
@@ -12520,9 +12521,23 @@
           "id": "V2-D12-25"
         },
         {
+          "id": "V2-24M1-TEACH",
+          "title": "两期预算、政府债务与李嘉图等价的成立边界",
+          "role": "teaching",
+          "minutes": 8,
+          "effectiveMinutes": 8,
+          "activity": "SUPPLEMENT-TEACH:index-2024-macro-1",
+          "prerequisites": {
+            "BRIDGE:GAP-DEBT-18-R4R5": 0
+          },
+          "scopeIds": [],
+          "stageCount": 1,
+          "fundedBy": "V2-D12-26"
+        },
+        {
           "title": "修正当天首个有原稿支持的失分点，再写完整答案",
-          "minutes": 15.75,
-          "effectiveMinutes": 15.75,
+          "minutes": 7.75,
+          "effectiveMinutes": 7.75,
           "role": "repair",
           "focusMode": "repair",
           "sourceFiles": [
@@ -13624,9 +13639,26 @@
           "id": "V2-D13-33"
         },
         {
+          "id": "V2-24M1-WRITE",
+          "title": "独立作答 2024 年宏观第一题两问",
+          "role": "practice",
+          "minutes": 12,
+          "effectiveMinutes": 12,
+          "activity": "SUPPLEMENT-ORIGINAL:index-2024-macro-1",
+          "prerequisites": {
+            "SUPPLEMENT-TEACH:index-2024-macro-1": 1
+          },
+          "scopeIds": [
+            "index-2024-macro-1:scope-1",
+            "index-2024-macro-1:scope-2"
+          ],
+          "stageCount": 1,
+          "fundedBy": "V2-D13-34"
+        },
+        {
           "title": "修正当天首个有原稿支持的失分点，再写完整答案",
-          "minutes": 15.75,
-          "effectiveMinutes": 15.75,
+          "minutes": 3.75,
+          "effectiveMinutes": 3.75,
           "role": "repair",
           "focusMode": "repair",
           "sourceFiles": [
@@ -14042,9 +14074,26 @@
           "id": "V2-D14-23"
         },
         {
+          "id": "V2-24M1-CHECK",
+          "title": "按冻结原稿逐问核对 2024 年宏观第一题",
+          "role": "review",
+          "minutes": 6,
+          "effectiveMinutes": 6,
+          "activity": "SUPPLEMENT-CHECK:index-2024-macro-1",
+          "prerequisites": {
+            "SUPPLEMENT-ORIGINAL:index-2024-macro-1": 0
+          },
+          "scopeIds": [
+            "index-2024-macro-1:scope-1",
+            "index-2024-macro-1:scope-2"
+          ],
+          "stageCount": 1,
+          "fundedBy": "V2-D14-24"
+        },
+        {
           "title": "修正当天首个有原稿支持的失分点，再写完整答案",
-          "minutes": 24.5,
-          "effectiveMinutes": 24.5,
+          "minutes": 18.5,
+          "effectiveMinutes": 18.5,
           "role": "repair",
           "focusMode": "repair",
           "sourceFiles": [
@@ -15126,9 +15175,26 @@
           "id": "V2-D16-26"
         },
         {
+          "id": "V2-24M1-KEEP",
+          "title": "撤提示复验 2024 年宏观第一题两问",
+          "role": "practice",
+          "minutes": 6,
+          "effectiveMinutes": 6,
+          "activity": "SUPPLEMENT-KEEP:index-2024-macro-1",
+          "prerequisites": {
+            "SUPPLEMENT-CHECK:index-2024-macro-1": 2
+          },
+          "scopeIds": [
+            "index-2024-macro-1:scope-1",
+            "index-2024-macro-1:scope-2"
+          ],
+          "stageCount": 5,
+          "fundedBy": "V2-D16-27"
+        },
+        {
           "title": "从真实受助稿撤掉最后一次提示，独立重做并核差异",
-          "minutes": 23.5,
-          "effectiveMinutes": 23.5,
+          "minutes": 17.5,
+          "effectiveMinutes": 17.5,
           "role": "repair",
           "focusMode": "repair",
           "sourceFiles": [
@@ -15190,5 +15256,15 @@
         }
       ]
     }
-  ]
+  ],
+  "curriculumRevision": {
+    "courseDayOne": "2026-12-04",
+    "baselineJournalSHA256": "a266b1c7ce43c29f1f670a1cda33529e76596a300437ad91ae8b14f2c7ca2a40",
+    "baselineRegistrySHA256": "e9cf13e64e77c8a3d20d41f5d71f2e56b766426917bb2b3ed949f7e2d8afae40",
+    "registrySHA256": "ee0bea046f4b37fcf46fcdb887deb2b21d8e3f325806ca59648040023c9ac819",
+    "assets": {
+      "方案/课堂执行/已审课堂活动登记R5.json": "ee0bea046f4b37fcf46fcdb887deb2b21d8e3f325806ca59648040023c9ac819",
+      "资料/冲刺课堂第1课程日修订/闭区间跟写-v2.json": "50d92cc38fa7631f30c83aaa285dea20888f0b79cbc13106056cd8a97dae3fb8"
+    }
+  }
 }

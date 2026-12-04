@@ -1,5 +1,5 @@
 """Verified student work, distinct from classroom occupancy and the examination stopwatch."""
-from datetime import datetime
+from datetime import datetime, time, timedelta
 
 
 STUDY_MODES = {
@@ -18,9 +18,38 @@ def initialize(day):
 
 
 def elapsed(span, stamp):
-    end = min(datetime.fromisoformat(stamp), datetime.fromisoformat(span["until"]))
+    end = effective_end(span, stamp)
     start = datetime.fromisoformat(span["began"])
     return max(0.0, (end-start).total_seconds())
+
+
+def effective_end(span, stamp):
+    end = datetime.fromisoformat(stamp)
+    return min(end, datetime.fromisoformat(span["until"])) if span.get("until") else end
+
+
+def split_dates(start, stop, zone):
+    """Split a verified half-open interval at calendar boundaries."""
+    start, stop = start.astimezone(zone), stop.astimezone(zone)
+    result = {}
+    while start < stop:
+        midnight = datetime.combine(start.date()+timedelta(days=1),time.min,zone)
+        boundary = min(stop,midnight)
+        result[start.date().isoformat()] = (boundary-start).total_seconds()
+        start = boundary
+    return result
+
+
+def confirmed_by_date(state, zone):
+    totals = {}
+    for day in state["days"].values():
+        intervals = ((r["began"], effective_end(r,r["ended"])) for r in day.get("study_intervals",[])
+                     if r["disposition"]=="confirmed")
+        reconciled = ((r["began"],datetime.fromisoformat(r["ended"])) for r in day.get("study_reconciliations",[]))
+        for start, stop in (*intervals,*reconciled):
+            for date, seconds in split_dates(datetime.fromisoformat(start),stop,zone).items():
+                totals[date] = totals.get(date,0.0)+seconds
+    return totals
 
 
 def pending(day, stamp):
@@ -28,7 +57,7 @@ def pending(day, stamp):
     return elapsed(span, stamp) if span else 0.0
 
 
-def begin(state, block, p, event, require):
+def begin(state, block, p, event, require, *, course_day_clock=False):
     day = state["days"][state["day"]]
     mode = p.get("study_mode")
     require(state["phase"] == "open" and state["block"] == p.get("block_id") == block["id"], "先进入对应活动再开始实际学习计时")
@@ -42,7 +71,7 @@ def begin(state, block, p, event, require):
         require(not any(m.get("phase") in {"timed","rest","continuation"} for m in state["mocks"].values()),
                 "保护卷窗口不能另记普通学习")
     stamp = datetime.fromisoformat(event["at"])
-    until = stamp.replace(hour=23, minute=59, second=59, microsecond=999999).isoformat()
+    until = None if course_day_clock else stamp.replace(hour=23, minute=59, second=59, microsecond=999999).isoformat()
     if block["role"] in {"mock", "continuation"}:
         paper = state["mocks"].get(str(block["year"]), {})
         phase = "timed" if block["role"] == "mock" else "continuation"
@@ -94,7 +123,7 @@ def reconcile(day,p,event,require):
     require(all(isinstance(p.get(k),str) and p[k].strip() for k in ("began","ended")),"补核需要带时区的真实起止")
     start=datetime.fromisoformat(p["began"]);end=datetime.fromisoformat(p["ended"])
     require(start.utcoffset() is not None and end.utcoffset() is not None and datetime.fromisoformat(span["began"])<=start<end
-            <=min(datetime.fromisoformat(span["ended"]),datetime.fromisoformat(span["until"]),datetime.fromisoformat(event["at"])),
+            <=min(effective_end(span,span["ended"]),datetime.fromisoformat(event["at"])),
             "补核起止须位于原始未证实执行窗口内")
     seconds=(end-start).total_seconds()
     day["study_reconciliations"].append({**p,"event_id":event["event_id"],"recorded":event["at"],"seconds":seconds})

@@ -15,7 +15,7 @@ def tree(expr):
     if isinstance(expr,str):
         expr=expr.translate(str.maketrans({"−":"-","×":"*","÷":"/","（":"(","）":")","·":"*"}))
     checked(isinstance(expr,str) and 0<len(expr)<=190 and
-            re.fullmatch(r"[a-zA-Z0-9_ .()+*/^\-]+",expr),"复算输入须使用有限的变量、有理数及四则/整数次幂。")
+            re.fullmatch(r"[a-zA-Z0-9_ .()+*/^\-]+",expr),"复算输入须使用有限的变量、有理数及四则和有界幂。")
     expr=expr.replace("^","**").strip()
     value=ast.parse(expr,mode="eval").body
     checked(len(list(ast.walk(value)))<=70,"复算式太长。")
@@ -37,8 +37,21 @@ def expression(expr,symbolic):
         checked(isinstance(n,ast.BinOp) and type(n.op) in (ast.Add,ast.Sub,ast.Mult,ast.Div,ast.Pow),"复算操作无效。")
         lhs,rhs=walk(n.left),walk(n.right)
         if isinstance(n.op,ast.Pow):
-            checked(rhs.is_Integer is True if symbolic else rhs.denominator==1,"指数须是小整数。")
-            checked(abs(int(rhs))<=8,"指数过大。")
+            if symbolic:
+                checked(rhs.is_Integer is True,"符号恒等式的指数须是小整数。")
+                checked(abs(int(rhs))<=8,"指数过大。")
+            elif rhs.denominator!=1:
+                order=rhs.denominator
+                checked(order<=8 and abs(rhs.numerator)<=8,"分数幂的分子或分母超出精确复算范围。")
+                checked(lhs!=0 or rhs>0,"零的负幂无定义。")
+                checked(lhs>=0 or order%2==1,"负底数的偶次实根无定义。")
+                numerator, n_exact=sp.integer_nthroot(abs(lhs.numerator),order)
+                denominator, d_exact=sp.integer_nthroot(lhs.denominator,order)
+                checked(n_exact and d_exact,"分数幂无法表示为精确有理数，须用可核的整数等式说明。")
+                root=Fraction(-numerator if lhs<0 else numerator,denominator)
+                return root**rhs.numerator
+            else:
+                checked(abs(int(rhs))<=8,"指数过大。")
         if isinstance(n.op,ast.Div):
             checked(rhs!=0,"复算式除零。")
         return {ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:operator.truediv,ast.Pow:operator.pow}[type(n.op)](lhs,rhs)
@@ -56,19 +69,19 @@ def dimension(expr):
         if isinstance(node,ast.UnaryOp) and isinstance(node.op,(ast.UAdd,ast.USub)):
             return walk(node.operand)
         checked(isinstance(node,ast.BinOp) and isinstance(node.op,(ast.Mult,ast.Div,ast.Pow,ast.Add,ast.Sub)),
-                "量纲只接受已定义单位的四则和整数幂。")
+                "量纲只接受已定义单位的四则和有界有理幂。")
         left=walk(node.left)
         if isinstance(node.op,ast.Pow):
             power=expression(ast.get_source_segment(expr,node.right),False)
-            checked(power.denominator==1 and abs(power)<=8,"量纲需小整数幂。")
-            return Counter({k:v*int(power) for k,v in left.items()})
+            checked(power.denominator<=8 and abs(power)<=8,"量纲指数超出精确复算范围。")
+            return Counter({k:v*power for k,v in left.items()})
         right=walk(node.right)
         if isinstance(node.op,(ast.Add,ast.Sub)):
             checked(left==right,"加减项量纲不一致。")
             return left
         for k,v in right.items(): left[k]+=v if isinstance(node.op,ast.Mult) else -v
         return left
-    return {k:v for k,v in sorted(walk(n).items()) if v}
+    return {k:int(v) if v==int(v) else v for k,v in sorted(walk(n).items()) if v}
 
 
 def computed(body,report):

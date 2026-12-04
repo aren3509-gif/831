@@ -10,7 +10,7 @@ import uuid
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from journal import JournalError, actual_study_dates
+from journal import JournalError, actual_study_dates, date_at
 from storage import Storage, binding, machine_home, read
 from course import ACTIVE_PLAN, ARCHIVED_PLAN
 
@@ -27,23 +27,49 @@ def demand(ok, message):
         raise JournalError(message)
 
 
-def source_root():
+def locked_source_root():
     for candidate in (HERE.parent/"831只读底本", HERE.parent):
         if (candidate/"方案"/"课堂执行"/"R5当前升级准入.json").is_file():
             return candidate
     raise JournalError("缺少已核的仓库底本；教师按恢复说明重新取回锁定提交。")
 
 
+def projected_source_root(locked, plan):
+    revision = plan.get("curriculumRevision")
+    if not revision:
+        return locked
+    from course import REG
+    active = revision["registrySHA256"]
+    assets = revision["assets"]
+    lesson = "资料/冲刺课堂第1课程日修订/闭区间跟写-v2.json"
+    demand(set(assets)=={REG,lesson} and assets[REG]==active
+           and len(active)==64 and all(c in "0123456789abcdef" for c in active)
+           and sha(locked/REG)==revision["baselineRegistrySHA256"], "课表修订与锁定登记不符")
+    folder=(machine_home()/"课程底本版本").resolve()
+    view=(folder/active).resolve()
+    demand(view.parent==folder and all((view/n).is_file() and sha(view/n)==h for n,h in assets.items()),
+           "缺少对应课程修订实物，停止取用")
+    return view
+
+
+def source_root():
+    # Faculty evidence continues to resolve original cited files in this root.
+    # Only the catalogue reads the explicitly replaced materials.
+    locked=locked_source_root()
+    projected_source_root(locked,read(ACTIVE_PLAN))
+    return locked
+
+
 def stores(*,archive=False):
     home = machine_home()
     backups = Path(binding().get("backupRoot", home/"恢复点"))
     if archive:
-        return Storage(home,backups,ARCHIVED_PLAN,source_root())
+        return Storage(home,backups,ARCHIVED_PLAN,locked_source_root())
     return Storage(home/"有效学习480",backups/"有效学习480",ACTIVE_PLAN,source_root())
 
 
 def verify_sources(full=False):
-    base, pin = source_root(), read(HERE/"baseline.json")
+    base, pin = locked_source_root(), read(HERE/"baseline.json")
     quick = ("当前版本.json","交接状态.md","授课权.json",pin["admission"],pin["runtime"],"方案/30天任务配置.json")
     names = {n:pin["files"][n] for n in quick}
     if full:
@@ -53,6 +79,13 @@ def verify_sources(full=False):
         names.update(gate["approvedSourceHashes"])
     drift = [n for n,h in names.items() if not (base/n).is_file() or sha(base/n) != h]
     demand(not drift, "来源漂移，停止发题。请核对这些路径："+", ".join(drift[:8]))
+    active_plan=read(ACTIVE_PLAN)
+    current_base=projected_source_root(base,active_plan)
+    if current_base!=base:
+        from course import REG
+        revision = active_plan["curriculumRevision"]
+        demand(all((current_base/n).is_file() and sha(current_base/n)==(revision["registrySHA256"] if n==REG else h)
+                   for n,h in names.items()), "课堂修订底本存在额外漂移")
     return {"commit":pin["commit"], "filesVerified":len(names), "approvedFiles":pin["approvedFiles"] if full else None}
 
 
@@ -77,10 +110,11 @@ def checkpoint(store, book):
 
 def summary(book):
     state = book.state()
-    old=read(source_root()/"方案/课堂执行/正式课堂运行证据R5.json")
+    old=read(locked_source_root()/"方案/课堂执行/正式课堂运行证据R5.json")
     result = {k:state.get(k) for k in ("namespace","mode","revision","head_hash","authorized","phase","day",
                                          "block","handoff","occupied_seconds","remaining_seconds","clock_review_needed",
-                                         "plan_version","effective_seconds","pending_study_seconds","effective_target_seconds","active_study")}
+                                         "plan_version","effective_seconds","pending_study_seconds","effective_target_seconds","active_study",
+                                         "course_day_one","natural_date","effective_seconds_by_natural_date","natural_remaining_seconds")}
     result["oldCourse"] = {"date":old["formalStartDate"],"day":old["day"],"closed":old["occupiedClock"]["closed"],
                            "occupiedMinutes":old["occupiedClock"]["occupiedMinutes"],
                            "reference":"交接状态.md"}
@@ -100,7 +134,10 @@ def summary(book):
 
 def active(state, block, now=None):
     demand(state["authorized"] and state["phase"]=="open" and state["block"]==block, "先核课堂授权、实际日期和当前活动。")
-    demand(state["day"] == (now or datetime.now(BJ)).date().isoformat() and state.get("remaining_seconds",0)>0,
+    natural=(now or datetime.now(BJ)).astimezone(BJ).date().isoformat()
+    carry=(state["day"]==state.get("course_day_one") and natural in state.get("preparation_dates",[])
+           and state["day"]<=natural)
+    demand((state["day"]==natural or carry) and state.get("remaining_seconds",0)>0,
            "实际课堂日期或本版剩余学习容量不支持继续发题。")
     demand(not any(m["phase"] in {"timed","rest","continuation"} for m in state["mocks"].values()),
            "保护卷仍在进行，只能发本卷净题、收稿和记录时间。")
@@ -190,11 +227,15 @@ def ensure_prerequisites(state, plan, block_id):
     ids={b["activity"]:b["id"] for b in blocks.values() if b.get("activity")}
     for activity, gap in block.get("prerequisites",{}).items():
         prior=ids.get(activity)
-        done=next((dt for dt,h in state["days"].items() if h["blocks"].get(prior,{}).get("status")=="complete"),None)
-        demand(done, "先修活动尚未真实完成："+activity)
+        completed=next(((dt,h["blocks"][prior]) for dt,h in state["days"].items()
+                        if h["blocks"].get(prior,{}).get("status")=="complete"),None)
+        demand(completed, "先修活动尚未真实完成："+activity)
         if gap:
-            elapsed=(date.fromisoformat(state["day"])-date.fromisoformat(done)).days
-            actual_days=sum(done < dt <= state["day"] for dt in actual_study_dates(state) | {state["day"]})
+            done,record=completed
+            current=state.get("natural_date") or state["day"]
+            done=date_at(record["ended"]) if state.get("course_day_one") and record.get("ended") else done
+            elapsed=(date.fromisoformat(current)-date.fromisoformat(done)).days
+            actual_days=sum(done < dt <= current for dt in actual_study_dates(state) | {current})
             demand(min(actual_days,elapsed)>=gap,"复验间隔尚未满足："+activity)
 
 

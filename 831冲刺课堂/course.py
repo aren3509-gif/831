@@ -126,6 +126,10 @@ class Catalog:
     def __init__(self, root=None, plan=None):
         self.root = Path(root or HERE.parent/"831只读底本").resolve(strict=True)
         self.plan = _plan(plan)
+        self._projection = None
+        if self.plan.get("curriculumRevision"):
+            from classroom import projected_source_root
+            self._projection = projected_source_root(self.root,self.plan)
         self._docs = {}
         self.blocks = {b["id"]: b for d in self.plan["days"] for b in d["blocks"]}
         self.activity_blocks = {b["activity"]: b["id"] for b in self.blocks.values() if "activity" in b}
@@ -167,8 +171,10 @@ class Catalog:
             raise ValueError("冻结身份出现两个不同写稿阶段。")
 
     def _file(self, rel):
-        file = (self.root / rel).resolve(strict=True)
-        if not file.is_relative_to(self.root) or not file.is_file():
+        projected_assets=self.plan.get("curriculumRevision",{}).get("assets",{})
+        root=self._projection if self._projection and rel in projected_assets else self.root
+        file = (root / rel).resolve(strict=True)
+        if not file.is_relative_to(root) or not file.is_file():
             raise ValueError("来源路径越出底本。")
         return file
 

@@ -54,6 +54,30 @@ def protocol():
             "algebra":sympy.__version__,"mathml":latex2mathml.__version__}
 
 
+def proven_protocol(gate,key,candidate):
+    current=protocol()
+    if gate.mode!="LIVE" or not gate.catalog.plan.get("curriculumRevision"):
+        return current,False
+    raw=(HERE/"重新准入/首日最终/原封签续验索引.json").read_bytes()
+    demand(digest(raw)=="e7143bf6cceeaec8d97f6fb185904badfaff8c8cac0e629377a8f88886125b7a",
+           "原封签清单的精确版本已改变")
+    archive=json.loads(raw)
+    prior=next((r for r in archive["seals"] if r["candidate"]==key),None)
+    if prior is None:
+        return current,False
+    spec=candidate["spec"]
+    demand(prior["bodySHA256"]==candidate["body_sha256"] and all(
+        prior[p]==spec[s] for p,s in (("block","block_id"),("stage","stage_id"),("material","material_id"))),
+        "原封签与当前教学内容或登记不符")
+    previous=archive["protocol"]
+    changed={k for k,v in current["files"].items() if previous["files"].get(k)!=v}
+    demand(changed<= {"course.py","teacher_gate1.py","teacher_gate1_quant.py","teacher_pipeline.py"} and
+           all(current[k]==previous[k] for k in ("id","algebra","mathml")),
+           "续验以外的原审查环境发生漂移")
+    # The current projected prompts and stage requirements still enter all receipt lookups.
+    return previous,True
+
+
 def schema(role,key):
     base={"request_id":choice(key)}
     if role=="source":
@@ -228,7 +252,10 @@ def proof(gate,key,*,dispatch):
     spec=c["spec"]
     context,pairs=gate._prepare(spec)
     demand(digest(canon(context))==c["context_sha256"],"候选绑定的来源与当前课程不一致。")
-    pv=digest(canon(protocol()))
+    bound_protocol,old_seal=proven_protocol(gate,key,c)
+    pv=digest(canon(bound_protocol))
+    if old_seal:
+        dispatch=False
     source=derive(gate,spec,context,dispatch,pv)
     parent=context.get("approved_parent")
     bound={"declared_followup":spec.get("followup"),"approved_parent":parent}
