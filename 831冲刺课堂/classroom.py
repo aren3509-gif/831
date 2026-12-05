@@ -119,7 +119,8 @@ def summary(book):
     result = {k:state.get(k) for k in ("namespace","mode","revision","head_hash","authorized","phase","day",
                                          "block","handoff","occupied_seconds","remaining_seconds","clock_review_needed",
                                          "plan_version","effective_seconds","pending_study_seconds","effective_target_seconds","active_study",
-                                         "course_day_one","natural_date","effective_seconds_by_natural_date","natural_remaining_seconds")}
+                                         "course_day_one","natural_date","effective_seconds_by_natural_date","natural_remaining_seconds",
+                                         "formal_seconds_by_natural_date","carryover_seconds_by_natural_date","effective_seconds_by_course_day","carrying_prior_course","daily_opening")}
     result["oldCourse"] = {"date":old["formalStartDate"],"day":old["day"],"closed":old["occupiedClock"]["closed"],
                            "occupiedMinutes":old["occupiedClock"]["occupiedMinutes"],
                            "reference":"交接状态.md"}
@@ -140,8 +141,11 @@ def summary(book):
 def active(state, block, now=None):
     demand(state["authorized"] and state["phase"]=="open" and state["block"]==block, "先核课堂授权、实际日期和当前活动。")
     natural=(now or datetime.now(BJ)).astimezone(BJ).date().isoformat()
-    carry=(state["day"] in ([state.get("course_day_one")]+state.get("task_based_course_days",[])) and natural in state.get("preparation_dates",[])
-           and state["day"]<=natural)
+    carry=(state.get("course_day_one")=="2026-12-04" and state["day"] in state.get("preparation_dates",[])
+           and natural in state.get("preparation_dates",[]) and state["day"]<natural)
+    if carry:
+        opening=state.get("daily_opening",{})
+        demand(not opening.get("ask") and opening.get("course_date")==state["day"],"按学生当天的补学选择接续。")
     demand((state["day"]==natural or carry) and state.get("remaining_seconds",0)>0,
            "实际课堂日期或本版剩余学习容量不支持继续发题。")
     demand(not any(m["phase"] in {"timed","rest","continuation"} for m in state["mocks"].values()),

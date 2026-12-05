@@ -120,17 +120,18 @@ def register_step(state, event, evidence):
 
 
 def elapsed_days(state, day, mark, *, opening_task=False):
-    gap = (date.fromisoformat(day)-date.fromisoformat(mark["day"])).days
+    origin=mark.get("natural_date",mark["day"])
+    gap = (date.fromisoformat(day)-date.fromisoformat(origin)).days
     attended_days=actual_study_dates(state)
     if opening_task:
         # Today's beginning is provisional during question release. The actual
         # prompt, draft, and assessment must later supply the day's evidence.
         attended_days.add(day)
-    attended = sum(mark["day"] < dt <= day for dt in attended_days)
+    attended = sum(origin < dt <= day for dt in attended_days)
     return gap, attended
 
 
-def start_attempt(book,state,payload,stage,evidence):
+def start_attempt(book,state,payload,stage,evidence,*,natural_date=None):
     p = payload
     lesson = cycles(state).get(field(p, "cycle_id"))
     require(lesson, "须从已有诊断和理解检查进入提交")
@@ -147,8 +148,15 @@ def start_attempt(book,state,payload,stage,evidence):
     require(prompt,
             "须有本日期本写阶段实际发出的净题")
     require(intent=="repair" or stage["kind"].startswith("complete-"), "登记为跟写的任务不能获得独立身份")
-    require(not any(a.get("prompt_event") == p["prompt_event"] for a in state["attempts"].values()),
-            "该次净题已绑定尝试；须重发或继续原稿")
+    same_prompt=[a for a in state["attempts"].values() if a.get("prompt_event")==p["prompt_event"]]
+    if same_prompt:
+        # An original question may contain multiple registered independent
+        # scopes. The same actual delivery may support disjoint output sets.
+        require(p["target_id"] in stage["targets"] and all(
+            a["target_id"] in stage["targets"] and a["target_id"]!=p["target_id"]
+            and a.get("write_stage_id")==stage["id"]
+            and not set(a["output_ids"]).intersection(p["output_ids"])
+            for a in same_prompt), "该次净题已绑定同一目标或重叠输出；须重发或继续原稿")
     if intent not in ADVANCED:
         require(not p.get("baseline_id") and not p.get("changed_condition"), "普通练习不能引用保持或迁移身份")
         require(intent == action, "目前不能进入该作答模式："+action)
@@ -168,7 +176,7 @@ def start_attempt(book,state,payload,stage,evidence):
     require(not p.get("corrects_assessment"), "已知修订不能作为保持或迁移作答")
     require(prompt["revision"]>mark["revision"], "复验净题须在基线核答后提供")
     if intent == "retention":
-        require(min(elapsed_days(state, state["day"], mark)) >= 2, "还未达到两个自然日且两个实际学习日的复验间隔")
+        require(min(elapsed_days(state,natural_date or state.get("natural_date") or state["day"],mark)) >= 2, "还未达到两个自然日且两个实际学习日的复验间隔")
         require(not p.get("changed_condition") and stage["kind"] == "complete-retention-write", "须使用登记同题保持任务")
     else:
         field(p, "changed_condition")
@@ -212,16 +220,22 @@ def check_prompt(book, state, stage_id):
     evidence=state["current_evidence"]
     passing = [c for c in cycles(state).values() if c["target_id"] in targets
                and milestone(state,c,evidence) in {"initial","repair","retry","continue_draft","next_or_due"}]
+    registered=set(stage["scopeIds"]+stage["taskIds"])
+    combined=len(registered)>1
     if stage["kind"] not in {"complete-retention-write","complete-condition-variant-write"}:
         require(passing, "准备度尚未取证，暂停发独立净题")
+        if combined:
+            require(registered<={c["target_id"] for c in passing}, "组合净题各独立范围的准备度尚未全部取证")
     else:
-        require(any(independent(state, m, evidence) and (stage["kind"]!="complete-retention-write"
-                    or min(elapsed_days(state,state["day"],m,opening_task=True))>=2) for c in passing for a in c["attempts"]
-                    if (m:=latest_mark(state,a))), "该复验还缺有间隔的有效独立基线")
+        ready={c["target_id"] for c in passing if any(independent(state, m, evidence) and (stage["kind"]!="complete-retention-write"
+                    or min(elapsed_days(state,state.get("natural_date") or state["day"],m,opening_task=True))>=2) for a in c["attempts"]
+                    if (m:=latest_mark(state,a)))}
+        require(ready and (not combined or registered<=ready), "该复验还缺有间隔的有效独立基线")
 
 
 def overview(state, plan, catalog=None):
     date_text = state.get("day")
+    calendar_date=state.get("natural_date") or date_text
     evidence = state["current_evidence"]
     earned = {k:v["claim"] for k,v in evidence.items()}
     work = []
@@ -234,8 +248,8 @@ def overview(state, plan, catalog=None):
         transfer = next((m for m in reversed(marked) if earned.get(m["attempt_id"])=="transfer"),None)
         retention = None
         if original:
-            earliest = date.fromisoformat(original["day"])+timedelta(days=2)
-            reached = min(elapsed_days(state,date_text,original))>=2
+            earliest = date.fromisoformat(original.get("natural_date",original["day"]))+timedelta(days=2)
+            reached = bool(calendar_date and min(elapsed_days(state,calendar_date,original))>=2)
             retention={"baseline":original["event_id"],"earliest":earliest.isoformat(),
                        "status":"complete" if retained else "after_exam" if earliest.isoformat() not in {d["date"] for d in plan["days"]}
                        else "due" if reached else "waiting", "assessment":retained["event_id"] if retained else None}
@@ -243,13 +257,14 @@ def overview(state, plan, catalog=None):
                 retention["scheduled"]=retention_routes(plan,catalog,lesson["target_id"],earliest)
         mark = marked[-1] if marked else None
         first = next((v for v in mark["outputs"] if v["id"]==mark.get("first_error_output")),None) if mark else None
+        first_gap = next((v for v in mark["outputs"] if v["result"]!="correct"),None) if mark else None
         current=lesson["attempts"][-1] if lesson["attempts"] else None
         pending = [v for v in state.get("lesson_reviews",{}).values() if v["attempt_id"]==current]
         action = milestone(state,lesson,evidence)
         if action == "review_frozen" and pending and pending[-1]["status"] != "agree":
             action = "review_conflict"
         work.append({"cycle_id":key,"target":lesson["target_id"],"method":lesson["method"],"action":action,
-                     "attempt":current,"last_step":lesson["steps"][-1]["event_id"],"first_error":first,
+                     "attempt":current,"last_step":lesson["steps"][-1]["event_id"],"first_error":first,"first_gap":first_gap,
                      "retention":retention,"transfer":transfer["event_id"] if transfer else None})
     day = state.get("days",{}).get(date_text,{})
     block = state.get("block")

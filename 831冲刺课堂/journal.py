@@ -211,9 +211,8 @@ class Journal:
 
     def _course_date_available(self, course_day, stamp):
         natural=date_at(stamp)
-        return course_day==natural or (self.course_day_one and course_day==self.course_day_one and
-                                       natural in self.days and natural>=course_day) or (
-            self.course_day_one=="2026-12-04" and course_day=="2026-12-05" and natural in self.days and natural>=course_day)
+        return course_day==natural or (self.course_day_one=="2026-12-04" and
+                                       course_day in self.days and natural in self.days and natural>course_day)
 
     def _special_course(self,course_day):
         return self.course_day_one=="2026-12-04" and course_day in {"2026-12-04","2026-12-05"}
@@ -222,8 +221,12 @@ class Journal:
         # User's 2026-12-05 instruction: this date alone is task-based.
         return self.course_day_one=="2026-12-04" and date_at(stamp)=="2026-12-05"
 
-    def _course_limit(self,course_day):
-        return float("inf") if self._special_course(course_day) else self.daily_seconds
+    def _carryover(self,course_day,stamp):
+        return bool(self.course_day_one=="2026-12-04" and course_day in self.days
+                    and date_at(stamp) in self.days and course_day<date_at(stamp))
+
+    def _course_limit(self,course_day,stamp):
+        return float("inf") if self._special_course(course_day) or self._carryover(course_day,stamp) else self.daily_seconds
 
     def _natural_remaining(self,state,stamp):
         if self._unlimited_natural_date(stamp):
@@ -232,8 +235,11 @@ class Journal:
 
     def _natural_used(self,state,stamp):
         natural=date_at(stamp)
-        total=study_clock.confirmed_by_date(state,BJ).get(natural,0.0)
-        active=state["days"].get(state["day"],{}).get("active_study")
+        day=state["days"].get(natural,{})
+        # Today's formal allowance pays only for today's course, not a prior
+        # course resumed today. The calendar total is reported separately.
+        total=study_clock.confirmed_by_date({"days":{natural:day}},BJ).get(natural,0.0)
+        active=day.get("active_study")
         if active:
             parts=study_clock.split_dates(datetime.fromisoformat(active["began"]),study_clock.effective_end(active,stamp),BJ)
             total+=parts.get(natural,0.0)
@@ -321,17 +327,27 @@ class Journal:
         if self.course_day_one:
             state["natural_date"]=date_at(stamp)
             state["effective_seconds_by_natural_date"]=study_clock.confirmed_by_date(state,BJ)
+            formal={}; carry={}
+            for course_day,day in state["days"].items():
+                for natural,seconds in study_clock.confirmed_by_date({"days":{course_day:day}},BJ).items():
+                    bucket=formal if natural==course_day else carry
+                    bucket[natural]=bucket.get(natural,0.0)+seconds
+            state["formal_seconds_by_natural_date"]=formal
+            state["carryover_seconds_by_natural_date"]=carry
+            state["effective_seconds_by_course_day"]={d:v.get("effective_seconds",0.0) for d,v in state["days"].items()}
+            state["carrying_prior_course"]=self._carryover(state["day"],stamp)
+            state["daily_opening"]=self.daily_opening(state,stamp)
             remaining=self._natural_remaining(state,stamp)
             state["natural_remaining_seconds"]=remaining
             state["natural_plan_limit_seconds"]=None if self._unlimited_natural_date(stamp) else self.daily_seconds
             state["task_based_course_days"]=["2026-12-04","2026-12-05"]
-            if self._special_course(state["day"]):
+            if self._special_course(state["day"]) or state["carrying_prior_course"]:
                 state["effective_target_seconds"]=None
                 state["effective_remaining_confirmed_seconds"]=None
             if "remaining_seconds" in state:
                 # No fixed study budget on the exceptional date. This finite
                 # number is its remaining wall-clock span, never a quota.
-                if remaining is None:
+                if remaining is None or state["carrying_prior_course"]:
                     now=datetime.fromisoformat(stamp).astimezone(BJ)
                     midnight=datetime.combine(now.date()+timedelta(days=1),datetime.min.time(),BJ)
                     state["remaining_seconds"]=max(0.0,(midnight-now).total_seconds())
@@ -339,6 +355,42 @@ class Journal:
                     state["remaining_seconds"]=(remaining if self._special_course(state["day"])
                                                 else min(state["remaining_seconds"],remaining))
         return state
+
+    def daily_opening(self, state, stamp):
+        natural=date_at(stamp)
+        unfinished=[]
+        owners={}
+        for course_day in sorted(d for d in self.days if d<natural):
+            saved=state["days"].get(course_day,{})
+            schedule=self._dayblocks({**state,"day":course_day}) if saved else {b["id"]:b for b in self.days[course_day]["blocks"]}
+            remaining=[]
+            for block in schedule.values():
+                ident=block["id"]
+                if self._cost(block)<=0 or block["role"] in {"mock","continuation"}:
+                    continue
+                if saved.get("blocks",{}).get(ident,{}).get("status")!="complete":
+                    remaining.append({"id":ident,"title":block["title"]})
+                    if block.get("activity"):
+                        owners[block["activity"]]=block["title"]
+            if remaining:
+                unfinished.append({"course_date":course_day,"blocks":remaining})
+        dependencies=[{"today":b["title"],"missing":owners[dep]} for b in self.days.get(natural,{}).get("blocks",[])
+                      for dep in b.get("prerequisites",{}) if dep in owners]
+        choice=state.get("opening_choices",{}).get(natural)
+        needed=bool(natural in self.days and unfinished and not choice)
+        target=(unfinished[0]["course_date"] if unfinished and choice and choice["choice"]=="carryover" else natural)
+        return {"ask":needed,"choice":choice,"course_date":target,"unfinished":unfinished,
+                "dependencies":dependencies,"recommend_carryover":bool(dependencies),
+                "question":"先补完之前的内容，还是直接开始今天的课？" if needed else None}
+
+    def _require_admission(self,kind,payload):
+        from admission import require_live
+        if kind=="opening_choice" and isinstance(payload,dict):
+            stamp=self._now()
+            opening=self.daily_opening(self.state(),stamp)
+            target=opening["unfinished"][0]["course_date"] if payload.get("choice")=="carryover" and opening["unfinished"] else date_at(stamp)
+            return require_live(target, switching=True)
+        return require_live(payload.get("date") if kind=="open_day" and isinstance(payload,dict) else None)
 
     def events(self, after=0):
         if not self.path.exists():
@@ -385,8 +437,7 @@ class Journal:
 
     def append(self, expected_revision, event_id, kind, payload):
         if self.mode == "LIVE":
-            from admission import require_live
-            require_live(payload.get("date") if kind=="open_day" and isinstance(payload,dict) else None)
+            self._require_admission(kind,payload)
         require(kind not in {"mock_grade_dispatch", "mock_grade_failure"}, "阅卷运行回执由程序登记")
         if kind == "mock_grade":
             require(isinstance(payload, dict) and {"year", "grader_id"} <= set(payload)
@@ -402,8 +453,7 @@ class Journal:
     def _append(self, expected_revision, event_id, kind, payload, *, independent_receipt=None):
         day_signature=None
         if self.mode == "LIVE":
-            from admission import require_live
-            day_signature=require_live(payload.get("date") if kind=="open_day" and isinstance(payload,dict) else None)
+            day_signature=self._require_admission(kind,payload)
         require(type(expected_revision) is int and expected_revision >= 0, "须提交上次读回的版本号")
         require(isinstance(event_id, str) and event_id.strip() and len(event_id) <= 256, "缺少稳定事件编号")
         require(kind in FIELDS and isinstance(payload, dict), "无效的教师记录类型")
@@ -435,6 +485,13 @@ class Journal:
                     payload["consent_readback"]=readback(quote,hashlib.sha256(quote.encode()).hexdigest(),
                         day_signature["admittedAt"],binding()["threadId"],Path(__file__).resolve().parents[2],
                         user_message=field(payload,"source_ref"))
+            if kind=="opening_choice" and self.mode=="LIVE":
+                from storage import binding
+                from work_readback import readback
+                quote=field(payload,"quote")
+                midnight=date_at(stamp)+"T00:00:00+08:00"
+                payload["choice_readback"]=readback(quote,hashlib.sha256(quote.encode()).hexdigest(),
+                    midnight,binding()["threadId"],Path(__file__).resolve().parents[2],user_message=field(payload,"source_ref"))
             if kind == "begin_attempt":
                 self._bind_attempt(state, payload)
             if kind == "begin_block":
@@ -713,19 +770,23 @@ class Journal:
         late_observation = kind in {"help", "exposure"} and ((str(p.get("year")) in s["mocks"]
             and s["mocks"][str(p["year"])].get("timed")) or (p.get("before_submission") is True and
             p.get("attempt_id") in s["attempts"] and s["attempts"][p["attempt_id"]]["freeze_ids"]))
-        if not late_observation and kind not in {"authorize", "open_day", "mock_grade", "mock_grade_dispatch", "mock_grade_failure","study_reconcile"}:
+        if not late_observation and kind not in {"authorize", "open_day", "opening_choice", "mock_grade", "mock_grade_dispatch", "mock_grade_failure","study_reconcile"}:
             require(s["day"] and s["phase"] in ("open", "paused"), "先核真实日期及当日开场")
             if s["phase"] == "paused":
                 require(kind in {"resume", "close_day", "checkpoint", "draft", "mock_draft", "help", "exposure"},
                         "学生离开中；只接收原文、断点或真实返课")
-            if kind not in RECORD_ONLY:
+            clock_control=self.course_day_one and kind in {"pause","resume"}
+            if kind not in RECORD_ONLY and not clock_control:
                 require(self._course_date_available(s["day"],stamp), "跨日断点待核，先保存未完与日结")
-                require(self._used(s["days"][s["day"]], stamp) < self._course_limit(s["day"]),
+                if self._carryover(s["day"],stamp):
+                    opening=self.daily_opening(s,stamp)
+                    require(not opening["ask"] and opening["course_date"]==s["day"], "按学生当天的补学选择接续")
+                require(self._used(s["days"][s["day"]], stamp) < self._course_limit(s["day"],stamp),
                         "已达本版日学习容量，先保存原稿、计时依据和未完事项")
-                if self.course_day_one:
-                    require(self._unlimited_natural_date(stamp) or self._natural_used(s,stamp)<self.daily_seconds,"已使用本自然日的计划容量，保留原课程断点")
+                if self.course_day_one and not self._carryover(s["day"],stamp):
+                    require(self._unlimited_natural_date(stamp) or self._natural_used(s,stamp)<self.daily_seconds,"已使用本自然日正式课程的计划容量，保留原课程断点")
                 running=s["days"][s["day"]]["blocks"].get(s["block"],{})
-                if running.get("reschedule_event"):
+                if running.get("reschedule_event") and not self._carryover(s["day"],stamp):
                     elapsed=self._used(s["days"][s["day"]],stamp)-running["occupied_at_start"]
                     require(elapsed < running["reserved_minutes"]*60, "本次置换槽位已用尽，保存原稿和未完断点")
         handler = getattr(self, "_on_" + kind)
@@ -750,9 +811,15 @@ class Journal:
         day = field(p, "date")
         require(s["phase"] in {"ready", "closed"} and day in self.days and self._course_date_available(day,e["at"]),
                 "只能按北京时间开实际当天的计划")
-        if self.course_day_one and not s["days"]:
-            require(day==self.course_day_one,"首次开场必须归属第1课程日")
-        require(day not in s["days"] and (not s["day"] or day > s["day"]), "同日重复开场或日期倒退")
+        if self.course_day_one:
+            opening=self.daily_opening(s,e["at"])
+            require(not opening["ask"], "有早前未完课程，先询问并保存学生当天的补学选择")
+            require(day==opening["course_date"], "先按学生选择的课程日开场")
+            if day in s["days"]:
+                require(self._carryover(day,e["at"]) or bool(s["days"][day].get("saved_position")), "该课程日已开场")
+                self._activate_day(s,day,e["at"])
+                return
+        require(day not in s["days"] and (self.course_day_one or not s["day"] or day > s["day"]), "同日重复开场或日期倒退")
         for key in ("purpose", "product", "checkpoint"):
             field(p, key)
         s.update(day=day, phase="open", block=None, handoff=p["checkpoint"])
@@ -763,10 +830,43 @@ class Journal:
         if self.effective_clock:
             study_clock.initialize(s["days"][day])
 
+    def _activate_day(self,s,day,stamp):
+        saved=s["days"].get(day)
+        if saved is None:
+            s.update(day=None,phase="ready",block=None,handoff=None)
+            return
+        pos=saved.pop("saved_position",{})
+        closed=saved.get("closed")
+        if closed:
+            saved.setdefault("prior_closures",[]).append(closed)
+        saved.update(closed=None,engaged_since=stamp)
+        s.update(day=day,phase="open",block=pos.get("block"),handoff=pos.get("handoff"))
+
+    def _on_opening_choice(self,s,p,e):
+        require(self.course_day_one=="2026-12-04", "只有冲刺课堂使用当日补学选择")
+        opening=self.daily_opening(s,e["at"])
+        require(opening["ask"], "今天没有待询问的补学选择")
+        choice=field(p,"choice")
+        require(choice in {"carryover","today"}, "学生须选择先补学或先上今天的课")
+        field(p,"quote")
+        field(p,"source_ref")
+        if self.mode=="LIVE":
+            require(p.get("choice_readback",{}).get("message")==p["source_ref"], "补学选择缺少学生原话回执")
+        require(not self._protected(s), "正在作答的保护卷保持独立，中断按保护卷流程保存")
+        current=s["days"].get(s["day"])
+        if current and s["phase"] in {"open","paused"}:
+            require(not current["active_study"], "选择课程前先核实并结束上一段计时")
+            current["saved_position"]={"block":s["block"],"handoff":s["handoff"]}
+            current.update(stopped_seconds=occupied(current,e["at"]),engaged_since=None)
+        natural=date_at(e["at"])
+        s.setdefault("opening_choices",{})[natural]={**ID_fields(e),**p}
+        target=opening["unfinished"][0]["course_date"] if choice=="carryover" else natural
+        self._activate_day(s,target,e["at"])
+
     def _on_study_start(self,s,p,e):
         require(self.effective_clock and s["block"],"学习时段仅属于新版已开始的具体活动")
         study_clock.begin(s,self._dayblocks(s)[s["block"]],p,e,require,
-                          course_day_clock=self._special_course(s["day"]))
+                          course_day_clock=self.course_day_one=="2026-12-04")
 
     def _on_study_stop(self,s,p,e):
         require(self.effective_clock,"旧版没有有效学习时段")
@@ -875,12 +975,17 @@ class Journal:
         day = s["days"][s["day"]]
         changed=[m for m in day.get("reschedules",[]) if m["block_id"]==block]
         old=day["blocks"].get(block,{})
-        reopening=old.get("status")=="partial" and changed and old.get("reschedule_event")!=changed[-1]["event_id"]
+        carryover=self._carryover(s["day"],e["at"])
+        reopening=old.get("status")=="partial" and (carryover or changed and old.get("reschedule_event")!=changed[-1]["event_id"])
         require(s["block"] is None and block in self._dayblocks(s) and (not old or reopening),
                 "活动不在当日日表、已有活动或重复开始")
         info = self._dayblocks(s)[block]
+        if carryover:
+            opening=self.daily_opening(s,e["at"])
+            require(opening["unfinished"] and opening["unfinished"][0]["blocks"][0]["id"]==block,
+                    "补学按原课程顺序，从最早的未完活动接续")
         if changed:
-            require(self._used(day,e["at"]) + self._cost(info)*60 <= self.daily_seconds, "实际剩余学习容量已不足该次预约")
+            require(carryover or self._used(day,e["at"]) + self._cost(info)*60 <= self.daily_seconds, "实际剩余学习容量已不足该次预约")
             self._reschedule_prerequisites(s,info,e["at"])
         preceding = []
         for part in self._dayblocks(s).values():
@@ -1126,7 +1231,11 @@ class Journal:
             field(p, key)
         require(strings(p.get("unfinished")), "日结须列未完动作，可为空列表")
         day = s["days"][s["day"]]
-        if self._special_course(s["day"]):
+        if self._carryover(s["day"],e["at"]):
+            outstanding=next((row["blocks"] for row in self.daily_opening(s,e["at"])["unfinished"]
+                              if row["course_date"]==s["day"]),[])
+            require(not outstanding,"本课程日还有必要活动，保留原断点："+", ".join(b["id"] for b in outstanding))
+        elif self._special_course(s["day"]):
             incomplete=[b["id"] for b in self._dayblocks(s).values() if b.get("activity") and self._cost(b)>0
                         and day["blocks"].get(b["id"],{}).get("status")!="complete"]
             label="第1课程日" if s["day"]==self.course_day_one else "第2课程日"
@@ -1220,7 +1329,7 @@ class Journal:
         if cycle is not None:
             from lesson_control import start_attempt
             stage=next((st for st in self._contract(s).get("stages",[]) if st["id"]==p.get("write_stage_id")),None)
-            start_attempt(self,s,p,stage,self._current_evidence(s))
+            start_attempt(self,s,p,stage,self._current_evidence(s),natural_date=date_at(e["at"]))
         else:
             require(not {"intent","prompt_event","baseline_id","changed_condition"}.intersection(p),
                     "没有教学轮次的作答不能带受控身份")
@@ -1697,6 +1806,7 @@ FIELDS = {
     "study_reconcile": {"date","start_event","began","ended","source_ref"},
     "authorize": {"quote", "source_ref", "teacher_id"},
     "open_day": {"date", "purpose", "product", "checkpoint"},
+    "opening_choice": {"choice", "quote", "source_ref"},
     "begin_block": {"block_id", "reorder_reason"},
     "reschedule": {"block_id","slot_ids","reason","source_ref"},
     "delivery": {"block_id", "stage_id", "material_id", "scope", "source_ref", "attempt_id","legacy_review_id","send_ticket","work_readback"},

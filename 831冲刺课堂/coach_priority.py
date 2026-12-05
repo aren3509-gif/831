@@ -12,7 +12,8 @@ def recommend(state, plan, focus=None):
     if any(m.get("phase") in {"timed","rest","continuation"} for m in state.get("mocks",{}).values()):
         return result | {"nextAction":"保护卷进行中，继续本卷独立作答与原稿保存。"}
     mode=result["focus"] or "priority"
-    actual_dates=actual_study_dates(state)|{day}
+    calendar_date=state.get("natural_date") or day
+    actual_dates=actual_study_dates(state)|{calendar_date}
     attempts=state.get("attempts",{})
     rows=[]
     def propose(rank,kind,action,**details):
@@ -62,8 +63,9 @@ def recommend(state, plan, focus=None):
         if identity=="observed" or a.get("work_mode")!="independent":
             propose(4,"help_or_unconfirmed_independence","撤去原提示，单独再写完整步骤；保留原稿受助记录。",**info)
             continue
-        delta=(date.fromisoformat(day)-date.fromisoformat(m["day"])).days
-        worked=sum(m["day"]<d<=day for d in actual_dates)
+        origin=m.get("natural_date",m["day"])
+        delta=(date.fromisoformat(calendar_date)-date.fromisoformat(origin)).days
+        worked=sum(origin<d<=calendar_date for d in actual_dates)
         if delta>=2 and worked>=2:
             propose(2 if mode=="retention" else 5,"retention_due","脱离规范答卷，在同一目标上完成新稿，再逐问核。",
                     **info,calendarDays=delta,actualStudyDays=worked)

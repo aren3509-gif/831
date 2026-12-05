@@ -16,6 +16,41 @@ RECEIPTS = {
 }
 NAMES = ("系统机制完整性", "教师质量机制", "实际内容交付", "实际课程准入")
 DECISION = "未准入"
+RUN_CONTINUATION = (
+    "重新准入/开课运行预检/首日实战运行版本独立续验-ace88dccc8e1.json",
+    "ace88dccc8e1e6290de0219402a44b5edc8d074029811af477a1a3844125485e",
+)
+RUN_REHEARSAL = (
+    "重新准入/开课运行预检/首日最终完整复跑验收-1a626a9d5da7.json",
+    "1a626a9d5da70599fb4d4e9ac462cebad53ad214a8202f18ced956bc9f366120",
+)
+
+
+def _verified_runtime_change(number, baseline, name, old, current):
+    if name not in {"classroom.py", "journal.py", "lesson_control.py", "coach_priority.py", "ordinary_review.py"}:
+        return False
+    path, pin = RUN_CONTINUATION
+    raw = (ROOT / path).read_bytes()
+    if sha256(raw).hexdigest() != pin:
+        return False
+    report = json.loads(raw)
+    if (report["passed"] is not True or report["baseReceiptSHA256"].get(str(number)) != baseline
+            or report["changes"].get(name) != {"before": old, "after": current}):
+        return False
+    run_path, run_pin = RUN_REHEARSAL
+    rehearsal_raw = (ROOT / run_path).read_bytes()
+    if sha256(rehearsal_raw).hexdigest() != run_pin:
+        return False
+    rehearsal = json.loads(rehearsal_raw)
+    if (rehearsal["passed"] is not True or rehearsal["priorIndependentContinuationSHA256"] != pin
+            or rehearsal["frozenProducts"].get(name) != current or rehearsal["registeredPositions"] != 87
+            or rehearsal["frozenMaterials"] != 28 or rehearsal["realLearningEvents"] != 0):
+        return False
+    evidence = (ROOT / path).parent
+    return bool(report["tests"]) and all(
+        sha256((evidence / file).read_bytes()).hexdigest() == expected
+        for file, expected in report["tests"].items()
+    )
 
 
 def _verified_record(number, path, expected_digest):
@@ -26,7 +61,8 @@ def _verified_record(number, path, expected_digest):
     if type(entry["gate"]) is not int or entry["gate"] != number or type(entry["passed"]) is not bool:
         raise ValueError("独立裁决结构不完整")
     for name, expected in entry["productSha256"].items():
-        if sha256((ROOT / name).read_bytes()).hexdigest() != expected:
+        current = sha256((ROOT / name).read_bytes()).hexdigest()
+        if current != expected and not _verified_runtime_change(number, expected_digest, name, expected, current):
             raise ValueError("验收后程序或材料发生变动：" + name)
     if not entry["productSha256"]:
         raise ValueError("缺少被测版本")
@@ -56,7 +92,7 @@ def gates():
     return result
 
 
-def _day_permit(decisions, requested_date=None):
+def _day_permit(decisions, requested_date=None, *, switching=False):
     for row in decisions:
         if not row["passed"]:
             raise RuntimeError(f"831 正式课保持关闭。Gate {row['gate']} {row['status']}。")
@@ -66,9 +102,13 @@ def _day_permit(decisions, requested_date=None):
     book=stores().ledger()
     state=book.state()
     active_day=state["day"] if state["phase"] in {"open","paused"} else None
-    pending_special=next((date for date in ("2026-12-04","2026-12-05")
-        if book.course_day_one=="2026-12-04" and date<=today and not state["days"].get(date,{}).get("closed")),None)
-    course_day=active_day or requested_date or pending_special or (book.course_day_one if not state["day"] else None) or today
+    pending=next((date for date in sorted(book.days)
+        if book.course_day_one=="2026-12-04" and date<=today and
+        (not state["day"] or date>=state["day"]) and not state["days"].get(date,{}).get("closed")),None)
+    next_date=state.get("daily_opening",{}).get("course_date")
+    if state.get("daily_opening",{}).get("ask"):
+        next_date=None
+    course_day=(requested_date if switching else active_day) or requested_date or next_date or pending or today
     if today not in book.days or not book._course_date_available(course_day,today+"T00:00:00+08:00"):
         raise RuntimeError("831 正式课保持关闭。课程日与实际备考日期不匹配。")
     if requested_date is not None and course_day!=requested_date:
@@ -84,8 +124,8 @@ def _day_permit(decisions, requested_date=None):
     return day_entry
 
 
-def require_live(course_day=None):
-    return _day_permit(gates(),course_day)
+def require_live(course_day=None, *, switching=False):
+    return _day_permit(gates(),course_day,switching=switching)
 
 
 def report():
