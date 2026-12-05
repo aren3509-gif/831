@@ -64,12 +64,27 @@ def proven_protocol(gate,key,candidate):
     archive=json.loads(raw)
     prior=next((r for r in archive["seals"] if r["candidate"]==key),None)
     if prior is None:
-        return current,False
+        # The last curriculum revision broadened only the permitted source path.
+        # Preserve the precise protocols of the already-replayed seals, while
+        # still requiring all current input, mathematical and display checks.
+        path=HERE/"重新准入/首日最终/整日补修/末轮封签续验索引.json"
+        continuation=path.read_bytes()
+        demand(digest(continuation)=="e531899d8ab7afb34cdf8981efe22a3cdc7c343c1020573accc82b29d87f34ad",
+               "末轮原封签续验索引的完整摘要不符")
+        prior=next((r for r in json.loads(continuation)["seals"] if r["candidate"]==key),None)
+        if prior is None:
+            return current,False
+        sealed=(gate.store/"freezes"/(prior["seal"]+".json")).read_bytes()
+        demand(digest(sealed)==prior["seal"] and json.loads(sealed)["candidate_id"]==key and
+               json.loads(sealed)["protocol_sha256"]==digest(canon(prior["protocol"])),
+               "续验封签的原始协议或候选不符")
+        previous=prior["protocol"]
+    else:
+        previous=archive["protocol"]
     spec=candidate["spec"]
     demand(prior["bodySHA256"]==candidate["body_sha256"] and all(
         prior[p]==spec[s] for p,s in (("block","block_id"),("stage","stage_id"),("material","material_id"))),
         "原封签与当前教学内容或登记不符")
-    previous=archive["protocol"]
     changed={k for k,v in current["files"].items() if previous["files"].get(k)!=v}
     demand(changed<= {"course.py","teacher_gate1.py","teacher_gate1_quant.py","teacher_pipeline.py"} and
            all(current[k]==previous[k] for k in ("id","algebra","mathml")),

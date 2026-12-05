@@ -212,7 +212,23 @@ class Journal:
     def _course_date_available(self, course_day, stamp):
         natural=date_at(stamp)
         return course_day==natural or (self.course_day_one and course_day==self.course_day_one and
-                                       natural in self.days and natural>=course_day)
+                                       natural in self.days and natural>=course_day) or (
+            self.course_day_one=="2026-12-04" and course_day=="2026-12-05" and natural in self.days and natural>=course_day)
+
+    def _special_course(self,course_day):
+        return self.course_day_one=="2026-12-04" and course_day in {"2026-12-04","2026-12-05"}
+
+    def _unlimited_natural_date(self,stamp):
+        # User's 2026-12-05 instruction: this date alone is task-based.
+        return self.course_day_one=="2026-12-04" and date_at(stamp)=="2026-12-05"
+
+    def _course_limit(self,course_day):
+        return float("inf") if self._special_course(course_day) else self.daily_seconds
+
+    def _natural_remaining(self,state,stamp):
+        if self._unlimited_natural_date(stamp):
+            return None
+        return max(0.0,self.daily_seconds-self._natural_used(state,stamp))
 
     def _natural_used(self,state,stamp):
         natural=date_at(stamp)
@@ -305,11 +321,23 @@ class Journal:
         if self.course_day_one:
             state["natural_date"]=date_at(stamp)
             state["effective_seconds_by_natural_date"]=study_clock.confirmed_by_date(state,BJ)
-            remaining=max(0.0,self.daily_seconds-self._natural_used(state,stamp))
+            remaining=self._natural_remaining(state,stamp)
             state["natural_remaining_seconds"]=remaining
+            state["natural_plan_limit_seconds"]=None if self._unlimited_natural_date(stamp) else self.daily_seconds
+            state["task_based_course_days"]=["2026-12-04","2026-12-05"]
+            if self._special_course(state["day"]):
+                state["effective_target_seconds"]=None
+                state["effective_remaining_confirmed_seconds"]=None
             if "remaining_seconds" in state:
-                state["remaining_seconds"]=(remaining if state["day"]==self.course_day_one
-                                            else min(state["remaining_seconds"],remaining))
+                # No fixed study budget on the exceptional date. This finite
+                # number is its remaining wall-clock span, never a quota.
+                if remaining is None:
+                    now=datetime.fromisoformat(stamp).astimezone(BJ)
+                    midnight=datetime.combine(now.date()+timedelta(days=1),datetime.min.time(),BJ)
+                    state["remaining_seconds"]=max(0.0,(midnight-now).total_seconds())
+                else:
+                    state["remaining_seconds"]=(remaining if self._special_course(state["day"])
+                                                else min(state["remaining_seconds"],remaining))
         return state
 
     def events(self, after=0):
@@ -692,10 +720,10 @@ class Journal:
                         "学生离开中；只接收原文、断点或真实返课")
             if kind not in RECORD_ONLY:
                 require(self._course_date_available(s["day"],stamp), "跨日断点待核，先保存未完与日结")
-                require(s["day"]==self.course_day_one or self._used(s["days"][s["day"]], stamp) < self.daily_seconds,
+                require(self._used(s["days"][s["day"]], stamp) < self._course_limit(s["day"]),
                         "已达本版日学习容量，先保存原稿、计时依据和未完事项")
                 if self.course_day_one:
-                    require(self._natural_used(s,stamp)<self.daily_seconds,"已使用本自然日的计划容量，保留原课程断点")
+                    require(self._unlimited_natural_date(stamp) or self._natural_used(s,stamp)<self.daily_seconds,"已使用本自然日的计划容量，保留原课程断点")
                 running=s["days"][s["day"]]["blocks"].get(s["block"],{})
                 if running.get("reschedule_event"):
                     elapsed=self._used(s["days"][s["day"]],stamp)-running["occupied_at_start"]
@@ -738,7 +766,7 @@ class Journal:
     def _on_study_start(self,s,p,e):
         require(self.effective_clock and s["block"],"学习时段仅属于新版已开始的具体活动")
         study_clock.begin(s,self._dayblocks(s)[s["block"]],p,e,require,
-                          course_day_clock=self.course_day_one==s["day"])
+                          course_day_clock=self._special_course(s["day"]))
 
     def _on_study_stop(self,s,p,e):
         require(self.effective_clock,"旧版没有有效学习时段")
@@ -1098,10 +1126,11 @@ class Journal:
             field(p, key)
         require(strings(p.get("unfinished")), "日结须列未完动作，可为空列表")
         day = s["days"][s["day"]]
-        if s["day"]==self.course_day_one:
+        if self._special_course(s["day"]):
             incomplete=[b["id"] for b in self._dayblocks(s).values() if b.get("activity") and self._cost(b)>0
                         and day["blocks"].get(b["id"],{}).get("status")!="complete"]
-            require(not incomplete,"第1课程日还有必要活动；保存断点并暂停，保留原课程日："+", ".join(incomplete))
+            label="第1课程日" if s["day"]==self.course_day_one else "第2课程日"
+            require(not incomplete,label+"还有必要活动；保存断点并暂停，保留原课程日："+", ".join(incomplete))
         if s["block"]:
             require(p["unfinished"], "正在进行的活动必须列入未完")
             day["blocks"][s["block"]].update(status="partial", ended=e["at"], next=p["next"])

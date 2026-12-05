@@ -42,7 +42,12 @@ def projected_source_root(locked, plan):
     active = revision["registrySHA256"]
     assets = revision["assets"]
     lesson = "资料/冲刺课堂第1课程日修订/闭区间跟写-v2.json"
-    demand(set(assets)=={REG,lesson} and assets[REG]==active
+    correction = "资料/冲刺课堂第1课程日修订/整日防泄露补修-v2.json"
+    followup = "资料/冲刺课堂第1课程日修订/整日防泄露补修-次轮-v3.json"
+    final = "资料/冲刺课堂第1课程日修订/存量购买力定点修订-v4.json"
+    allowed = ({REG, lesson}, {REG, lesson, correction}, {REG, lesson, correction, followup},
+               {REG, lesson, correction, followup, final})
+    demand(set(assets) in allowed and assets[REG]==active
            and len(active)==64 and all(c in "0123456789abcdef" for c in active)
            and sha(locked/REG)==revision["baselineRegistrySHA256"], "课表修订与锁定登记不符")
     folder=(machine_home()/"课程底本版本").resolve()
@@ -135,7 +140,7 @@ def summary(book):
 def active(state, block, now=None):
     demand(state["authorized"] and state["phase"]=="open" and state["block"]==block, "先核课堂授权、实际日期和当前活动。")
     natural=(now or datetime.now(BJ)).astimezone(BJ).date().isoformat()
-    carry=(state["day"]==state.get("course_day_one") and natural in state.get("preparation_dates",[])
+    carry=(state["day"] in ([state.get("course_day_one")]+state.get("task_based_course_days",[])) and natural in state.get("preparation_dates",[])
            and state["day"]<=natural)
     demand((state["day"]==natural or carry) and state.get("remaining_seconds",0)>0,
            "实际课堂日期或本版剩余学习容量不支持继续发题。")

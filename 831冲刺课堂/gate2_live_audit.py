@@ -30,15 +30,18 @@ def read(file):
 
 
 def issue(store,seal):
-    s=store.ledger().state()
+    book=store.ledger()
+    s=book.state()
     demand(s["phase"]=="locked" and not s["revision"] and not s["authorized"],"本次真实验收须在零学习事件的锁定状态下进行")
     gate=_gate(store,s,None)
     item=gate.release(seal)
     spec=gate._candidate(item["candidate_id"])["spec"]
     demand(item["mode"]=="LIVE" and item["scope"]=="complete-stage" and not spec.get("followup"),"须有实审的常规完整封签")
     date=datetime.now(BJ).date().isoformat()
-    day=next((d for d in gate.catalog.plan["days"] if d["date"]==date),{})
-    demand(any(b["id"]==item["block_id"] for b in day.get("blocks",[])),"验收只使用实际当日登记的讲解封签")
+    course_day=s["day"] or book.course_day_one or date
+    demand(date in book.days and book._course_date_available(course_day,date+"T00:00:00+08:00"),"验收须在本版实际备考日期内")
+    day=next((d for d in gate.catalog.plan["days"] if d["date"]==course_day),{})
+    demand(any(b["id"]==item["block_id"] for b in day.get("blocks",[])),"验收只使用当前待开课程日登记的讲解封签")
     ticket=_issue(store,s,item,seal,None,folder(store),audit=True)
     return {**ticket,"formulaCount":len(item["formulas"]),"figureCount":len(item["figures"])}
 

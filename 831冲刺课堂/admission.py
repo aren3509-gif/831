@@ -9,10 +9,10 @@ ROOT = Path(__file__).resolve().parent
 # 每次独立正式裁决另存原报告，再在受版本控制的这里登记其完整字节指纹。
 # 空缺明确表示未签收。交接、目录里出现新报告或个人修改状态都不能开锁。
 RECEIPTS = {
-    0: ("重新准入/首日最终/Gate0本次变更续验.json", "be5d0edb91a4b67e9a9ff9dfb4f7baf46a3c7180c32c3c751aa1f94c19638a6b"),
-    1: ("重新准入/首日最终/Gate1本次变更续验.json", "b159904e893c85fd413db0c9aa7ddd4e7865bbc8b75071d051a11618d0dfd989"),
-    2: ("重新准入/首日最终/Gate2本次变更续验.json", "40a358c7ed97d4a23fe22f8e264a7bf774aefac377f10bcdc4bb081955069a48"),
-    3: ("重新准入/首日最终/Gate3首日独立裁决.json", "614d15362c889259ce3e6b5f972cfaf6961c2c2aa490475b0230a6ff9490e9bd"),
+    0: ("重新准入/首日最终/整日补修/最终冻结/Gate0定点续验-32352c73e90d.json", "32352c73e90d4144951b92c0dc141a43f8851b87a8c41f253ca68ee9b4575666"),
+    1: ("重新准入/首日最终/整日补修/最终冻结/Gate1定点续验-6bb1f590ad2e.json", "6bb1f590ad2e2cf93945d62052652345aeb1a5921d97590628dafdc95a9bb3d4"),
+    2: ("重新准入/首日最终/整日补修/最终冻结/Gate2第七条交付补证-064eda6ac8a4.json", "064eda6ac8a4fe96d5f89e87d8d5ab13e52c2799a5fd84b56fe54b30b065ff49"),
+    3: ("重新准入/首日最终/整日补修/最终冻结/Gate3首日独立裁决-9c397f26bbdf.json", "9c397f26bbdf8d7c3021af27e7f832a5547c2f57471af72c9058db1068a5be21"),
 }
 NAMES = ("系统机制完整性", "教师质量机制", "实际内容交付", "实际课程准入")
 DECISION = "未准入"
@@ -66,7 +66,9 @@ def _day_permit(decisions, requested_date=None):
     book=stores().ledger()
     state=book.state()
     active_day=state["day"] if state["phase"] in {"open","paused"} else None
-    course_day=active_day or requested_date or (book.course_day_one if not state["day"] else None) or today
+    pending_special=next((date for date in ("2026-12-04","2026-12-05")
+        if book.course_day_one=="2026-12-04" and date<=today and not state["days"].get(date,{}).get("closed")),None)
+    course_day=active_day or requested_date or pending_special or (book.course_day_one if not state["day"] else None) or today
     if today not in book.days or not book._course_date_available(course_day,today+"T00:00:00+08:00"):
         raise RuntimeError("831 正式课保持关闭。课程日与实际备考日期不匹配。")
     if requested_date is not None and course_day!=requested_date:

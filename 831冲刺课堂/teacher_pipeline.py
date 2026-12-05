@@ -283,12 +283,16 @@ class TeacherGate:
         demand(isinstance(ref,dict) and nonempty(ref.get("path")) and isinstance(ref.get("sha256"),str),
                "各类依据须有底本相对路径与摘要。")
         rel = ref["path"]
-        if rel=="资料/冲刺课堂第1课程日修订/闭区间跟写-v2.json":
+        revised_sources = {
+            "资料/冲刺课堂第1课程日修订/闭区间跟写-v2.json",
+            "资料/冲刺课堂第1课程日修订/整日防泄露补修-v2.json",
+        }
+        if rel in revised_sources:
             revision=self.catalog.plan.get("curriculumRevision",{})
             pin=revision.get("assets",{}).get(rel)
-            demand(pin and self.mode=="LIVE" and pin==ref["sha256"],"新版跟写依据未与当前登记绑定。")
+            demand(pin and self.mode=="LIVE" and pin==ref["sha256"],"修订备课依据未与当前登记绑定。")
             raw=self.catalog._file(rel).read_bytes()
-            demand(digest(raw)==pin,"新版跟写依据已经改变。")
+            demand(digest(raw)==pin,"修订备课依据已经改变。")
             return raw
         path = (self.root/rel).resolve(strict=True)
         demand(path.is_relative_to(self.root) and path.relative_to(self.root).as_posix()==rel,
