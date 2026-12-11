@@ -1,0 +1,37 @@
+name: 831 remote runtime isolation
+
+on:
+  push:
+    branches: [work/sprint-20261204]
+    paths:
+      - '方案/831远程接续/**'
+      - '.github/workflows/831-remote-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Read the exact pushed revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/831-clean"
+          mkdir -p "$dir"
+          git -C "$dir" init --quiet
+          git -C "$dir" remote add origin https://github.com/aren3509-gif/831.git
+          git -C "$dir" config remote.origin.promisor true
+          git -C "$dir" config remote.origin.partialclonefilter blob:none
+          git -C "$dir" sparse-checkout set --no-cone '/方案/831远程接续/'
+          git -C "$dir" fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git -C "$dir" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$dir" rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check TQ-10, S17 schedule and isolated runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python3 -B -X utf8 "$RUNNER_TEMP/831-clean/方案/831远程接续/remote_smoke.py"
