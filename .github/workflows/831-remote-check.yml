@@ -35,3 +35,11 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           python3 -B -X utf8 "$RUNNER_TEMP/831-clean/方案/831远程接续/remote_smoke.py"
+      - name: Render and read back the synthetic text, equation and graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/831-venv"
+          "$RUNNER_TEMP/831-venv/bin/pip" --disable-pip-version-check install 'latex2mathml==3.81.1' 'websocket-client==1.9.0'
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/831-venv/bin/python" -B -X utf8 "$RUNNER_TEMP/831-clean/方案/831远程接续/remote_render.py"
