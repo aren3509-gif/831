@@ -1,0 +1,39 @@
+name: 831 remote classroom HTTP acceptance
+
+on:
+  push:
+    branches: [work/sprint-20261204]
+    paths:
+      - '方案/831远程后台/**'
+      - '.github/workflows/831-remote-backend.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  hosted-isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - name: Check out exact revision on the hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/831-http"
+          mkdir -p "$dir"
+          git -C "$dir" init --quiet
+          git -C "$dir" remote add origin https://github.com/aren3509-gif/831.git
+          git -C "$dir" config remote.origin.promisor true
+          git -C "$dir" config remote.origin.partialclonefilter blob:none
+          git -C "$dir" sparse-checkout set --no-cone '/方案/831远程后台/' '/方案/831远程接续/'
+          git -C "$dir" fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git -C "$dir" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$dir" rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Exercise shared ledger over HTTP, verify browser DOM, and restore in a fresh process
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/831-http-venv"
+          "$RUNNER_TEMP/831-http-venv/bin/pip" --disable-pip-version-check install 'latex2mathml==3.81.1' 'websocket-client==1.9.0'
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/831-http-venv/bin/python" -B -X utf8 "$RUNNER_TEMP/831-http/方案/831远程后台/hosted_test.py"
